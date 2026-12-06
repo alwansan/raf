@@ -1,0 +1,660 @@
+{
+  "run_id": 47658145618,
+  "run_attempt": 1,
+  "job_id": 146109298817,
+  "head_sha": "c05ee809c2a425a6b36ba3140da5d7cfdd55cdda",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_numeric_values_verified": false,
+    "all_scalar_names_exact_owner_setter": true,
+    "game_runtime": false,
+    "managed_files_authenticated": 152,
+    "managed_methods_scanned": 185632,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "provenance": {
+      "anonymous_rows": [
+        {
+          "dimension": 3,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 2
+          },
+          "ordinal": 0,
+          "saved": false,
+          "setter_sites": 2,
+          "setter_value_types": {
+            "vec4": 2
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 3,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 2
+          },
+          "ordinal": 1,
+          "saved": false,
+          "setter_sites": 2,
+          "setter_value_types": {
+            "vec4": 2
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "vertex_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 2,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 4,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 3,
+          "saved": true,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "color": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 4,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 1
+          },
+          "ordinal": 4,
+          "saved": true,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "color": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 1
+          },
+          "ordinal": 5,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "vertex_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 6,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "vertex_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 7,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 8,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 9,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 10,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "other_field_receiver": 1
+          },
+          "ordinal": 11,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 4,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 12,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "color": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 3,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 1
+          },
+          "ordinal": 13,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "vec4": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 14,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 4,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 15,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "color": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 16,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 4,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 17,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "color": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 3,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 1
+          },
+          "ordinal": 18,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "vec4": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 19,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 0,
+          "group": "shared",
+          "operand_kinds": {
+            "other_field_receiver": 1
+          },
+          "ordinal": 21,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 22,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "literal_f32": 1
+          },
+          "ordinal": 24,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": true
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "literal_f32": 1
+          },
+          "ordinal": 25,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": true
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "literal_f32": 1
+          },
+          "ordinal": 26,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": true
+        },
+        {
+          "dimension": 4,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 27,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "color": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "other": 1
+          },
+          "ordinal": 29,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 3,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 1
+          },
+          "ordinal": 31,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "vec4": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 32,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 3,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 1,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "method_result": 1
+          },
+          "ordinal": 33,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "vec4": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 4,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 34,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "color": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": true,
+          "distinct_direct_fields": 1,
+          "distinct_method_results": 0,
+          "group": "fragment_only",
+          "operand_kinds": {
+            "direct_this_field": 1
+          },
+          "ordinal": 35,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        },
+        {
+          "dimension": 1,
+          "direct_field_with_observed_writes": false,
+          "distinct_direct_fields": 0,
+          "distinct_method_results": 0,
+          "group": "vertex_only",
+          "operand_kinds": {
+            "other_field_receiver": 1
+          },
+          "ordinal": 37,
+          "saved": false,
+          "setter_sites": 1,
+          "setter_value_types": {
+            "float": 1
+          },
+          "unique_finite_f32_literal": false
+        }
+      ],
+      "direct_field_write_count_disagreements": 0,
+      "direct_fields_shared_across_partitions": 0,
+      "distinct_direct_fields": 18,
+      "distinct_method_results": 3,
+      "groups": {
+        "fragment_only": {
+          "direct_field_names": 15,
+          "direct_field_with_observed_writes_names": 15,
+          "direct_field_without_observed_writes_names": 0,
+          "method_result_names": 8,
+          "multiple_setter_names": 2,
+          "saved_material_names": 2,
+          "saved_rgba_candidate_names": 2,
+          "setter_sites": 30,
+          "sites_direct_this_field": 15,
+          "sites_literal_f32": 3,
+          "sites_method_result": 10,
+          "sites_other": 1,
+          "sites_other_field_receiver": 1,
+          "source_names": 28,
+          "unique_direct_field_names": 15,
+          "unique_finite_f32_literal_names": 3,
+          "unique_method_result_names": 6,
+          "unresolved_or_other_operand_names": 2
+        },
+        "shared": {
+          "direct_field_names": 0,
+          "direct_field_with_observed_writes_names": 0,
+          "direct_field_without_observed_writes_names": 0,
+          "method_result_names": 0,
+          "multiple_setter_names": 0,
+          "saved_material_names": 0,
+          "saved_rgba_candidate_names": 0,
+          "setter_sites": 1,
+          "sites_other_field_receiver": 1,
+          "source_names": 1,
+          "unique_direct_field_names": 0,
+          "unique_finite_f32_literal_names": 0,
+          "unique_method_result_names": 0,
+          "unresolved_or_other_operand_names": 1
+        },
+        "vertex_only": {
+          "direct_field_names": 3,
+          "direct_field_with_observed_writes_names": 3,
+          "direct_field_without_observed_writes_names": 0,
+          "method_result_names": 0,
+          "multiple_setter_names": 0,
+          "saved_material_names": 0,
+          "saved_rgba_candidate_names": 0,
+          "setter_sites": 4,
+          "sites_direct_this_field": 3,
+          "sites_other_field_receiver": 1,
+          "source_names": 4,
+          "unique_direct_field_names": 3,
+          "unique_finite_f32_literal_names": 0,
+          "unique_method_result_names": 0,
+          "unresolved_or_other_operand_names": 1
+        }
+      },
+      "method_results_shared_across_partitions": 0
+    },
+    "scalar_vector_source_names": 33,
+    "status": "OBSERVED_SCALAR_VALUE_PROVENANCE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15992000453,
+    "name": "wm01-skybox-scalar-value-provenance-47658145618-1",
+    "size_in_bytes": 3380,
+    "digest": "sha256:f62b319cbbeb18f5802a3d53b56a22ac9d146c602082880348ea9c97e3678f92",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
