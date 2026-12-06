@@ -651,7 +651,7 @@ internal static partial class Program
                 if(local>=0&&local<d.Body.Variables.Count&&ScalarRaw(body,p,4,local))
                 {
                     var (cfg,stores)=ArgumentProducers.InputLocalStores(d,p);
-                    if(cfg.Entry||stores.Count==0){a.Unresolved++;continue;}
+                    if(cfg.Entry||stores.Length==0){a.Unresolved++;continue;}
                     foreach(var store in stores)
                     {
                         var (flow,origins)=ArgumentProducers.InputStackOrigins(d,store);

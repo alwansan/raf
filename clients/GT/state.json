@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_dynamic_palette_checkpoint": {
-    "status": "PREPARED_ORIGINAL_AMBIENT_DYNAMIC_PALETTE_RETURN_CHAIN",
+    "status": "ACTUAL_COMPILE_FAILURE_CORRECTED_RETRY_PREPARED",
     "head": "b34b9b3386e8864c808de2ab137745306a033b3e",
     "prior_run": 47656396065,
     "prior_receipt_blob": "e8e71491c12723c2df97037804c5088e6d6b17df",
@@ -9,7 +9,7 @@
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-dynamic-palette.yml",
     "workflow_blob": "23f579ebb3c4bca155ba9e34759d2dda09f9afc6",
     "run": 47657307732,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed_failure",
     "runner_guard_run": 47657307596,
     "expected_prior_controls": 374,
     "planned_new_controls": 5,
@@ -26,7 +26,11 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-dynamic-palette-prepared.json",
-    "next": "Observe 379 controls and exact alternate palette trace. If constructor and data sources are admitted, stage private source scene/asset join with original serialization identity and authenticated resource bytes. If traversal boundary is unresolved, identify exact obstruction and choose highest-impact independent graphics integration rather than repeat completed proofs."
+    "next": "Observe corrected push run; require all 379 controls, exact prior aggregate, 151 original provider hashes, independent partition and cleanup. No original result inferred from the compile failure.",
+    "failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-dynamic-palette-failure-47657307732.json",
+    "corrected_source_blob": "133730ba72e4fbd6d7993a0c379ea3256218a739",
+    "corrected_workflow_blob": "5e079248bea2568a7796da149632541a481ddc35",
+    "retry_run": null
   },
   "latest_g6_original_managed_light_palette_sources_checkpoint": {
     "status": "ACTUAL_ORIGINAL_AMBIENT_THREE_BLACK_PALETTE_GETTERS_PASS",

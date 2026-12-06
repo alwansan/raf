@@ -116,7 +116,7 @@ jobs:
           test "$(git hash-object tools/gt_original_light_provider_return_equivalence/ReturnEquivalence.cs)" = 75be1aa1b89869815ec73c9a8bad2d0f3d9d23eb
           test "$(git hash-object tools/gt_original_light_provider_scalar_branch/ScalarBranch.cs)" = cc05cff1764ed0877b2f711568dc41b0f63e0e91
           test "$(git hash-object tools/gt_original_light_provider_renderer_prefix/ScalarPartition.cs)" = 7640812806d5e6040ec66eafea0cc715b85afab1
-          test "$(git hash-object tools/gt_original_light_provider_dynamic_palette/SinkAssociation.cs)" = 7a035d7d2d5c5719db181a7946bb80e1d0b2f4cc
+          test "$(git hash-object tools/gt_original_light_provider_dynamic_palette/SinkAssociation.cs)" = 133730ba72e4fbd6d7993a0c379ea3256218a739
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-sources-actual-47656396065.json)" = e8e71491c12723c2df97037804c5088e6d6b17df
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-target-helper-actual-47655306767.json)" = 7454a65741d953113c7da41ae07a617cf4b64514
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-target-factory-actual-47654439987.json)" = d65cbe86752197f7a64afe527d06371ff7b646ea
