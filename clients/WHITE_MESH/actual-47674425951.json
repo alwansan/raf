@@ -1,0 +1,836 @@
+{
+  "run_id": 47674425951,
+  "run_attempt": 1,
+  "job_id": 146160800258,
+  "head_sha": "2cc3c708d54a1d3ba2e8260bb1d22603c2655dfc",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_guest_renderer": true,
+    "authored_sky_controls_exact": true,
+    "authored_sky_rollback_exact": true,
+    "candidate_native_slices_exact": 24,
+    "candidate_native_uploads_exact": 5,
+    "clean_exit": true,
+    "clear_control_exact": true,
+    "color_api_contrasts_admitted": true,
+    "combined_repeat_exact": true,
+    "custom_cube_positive_control_exact": true,
+    "dual_clear_finite_pixels": {
+      "authored_a": 1536,
+      "authored_a_rollback": 1536,
+      "authored_b": 1536,
+      "clear": 0,
+      "combined": 1536,
+      "combined_repeat": 1536,
+      "custom": 0,
+      "literal_only": 1536,
+      "saved_colors_only": 1536,
+      "textures_only": 1536,
+      "textures_only_final": 1536,
+      "textures_only_rollback": 1536
+    },
+    "finite_nonblack_pixels": {
+      "authored_a": 1536,
+      "authored_a_rollback": 1536,
+      "authored_b": 1536,
+      "clear": 1536,
+      "combined": 0,
+      "combined_repeat": 0,
+      "custom": 1536,
+      "literal_only": 0,
+      "saved_colors_only": 0,
+      "textures_only": 0,
+      "textures_only_final": 0,
+      "textures_only_rollback": 0
+    },
+    "full_script_layout_verified": false,
+    "game_runtime": false,
+    "global_restore_exact": true,
+    "isolated_combined_nonblack_contrast_verified": false,
+    "measurement_complete": true,
+    "numeric_candidate_contrasts": {
+      "combined": {
+        "finite_both_pixels": 1536,
+        "finite_changed_pixels": 0,
+        "new_finite_nonblack_pixels": 0
+      },
+      "literal_only": {
+        "finite_both_pixels": 1536,
+        "finite_changed_pixels": 0,
+        "new_finite_nonblack_pixels": 0
+      },
+      "saved_colors_only": {
+        "finite_both_pixels": 1536,
+        "finite_changed_pixels": 0,
+        "new_finite_nonblack_pixels": 0
+      }
+    },
+    "numeric_readback_exact_all_arms": true,
+    "numeric_restore_exact": true,
+    "original_face_order_verified": false,
+    "original_game_repair_verified": false,
+    "original_numeric_values_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_field_value_verified": false,
+    "perturbation": {
+      "baseline_rollback_exact": true,
+      "comparisons": [
+        {
+          "case": "3",
+          "color_api_vector_getter_matches_input": [
+            true
+          ],
+          "color_getter_equal_lanes": [
+            4
+          ],
+          "finite_rgb_changed": 0,
+          "raster_all_bytes_equal": true,
+          "vector_getter_equal_lanes": [
+            4
+          ]
+        },
+        {
+          "case": "4",
+          "color_api_vector_getter_matches_input": [
+            true
+          ],
+          "color_getter_equal_lanes": [
+            4
+          ],
+          "finite_rgb_changed": 0,
+          "raster_all_bytes_equal": true,
+          "vector_getter_equal_lanes": [
+            4
+          ]
+        },
+        {
+          "case": "pair",
+          "color_api_vector_getter_matches_input": [
+            true,
+            true
+          ],
+          "color_getter_equal_lanes": [
+            4,
+            4
+          ],
+          "finite_rgb_changed": 0,
+          "raster_all_bytes_equal": true,
+          "vector_getter_equal_lanes": [
+            4,
+            4
+          ]
+        }
+      ],
+      "cross_arm_repeats": {
+        "color_3": true,
+        "color_4": true,
+        "color_pair": true,
+        "raw_pair": true
+      },
+      "pixels_per_arm": 384,
+      "rows": {
+        "baseline": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 0,
+          "repeat_exact": true
+        },
+        "baseline_rollback": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 0,
+          "repeat_exact": true
+        },
+        "color_3": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "color_3_repeat": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "color_4": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "color_4_repeat": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "color_pair": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "color_pair_repeat": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "constructor_only": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 0,
+          "repeat_exact": true
+        },
+        "raw_3": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "raw_4": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "raw_pair": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        },
+        "raw_pair_repeat": {
+          "dual_clear_independent": 384,
+          "finite": 384,
+          "finite_nonblack": 192,
+          "repeat_exact": true
+        }
+      }
+    },
+    "phase": "complete",
+    "physical_phone": false,
+    "saved_candidate_api_contrast_only": true,
+    "sky_rows": {
+      "authored_a": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "authored_a_rollback": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "authored_b": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "clear": [
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "combined": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "combined_repeat": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "custom": [
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 0,
+          "exact_black": 0,
+          "exact_white": 0,
+          "finite_nonblack": 256,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "literal_only": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "saved_colors_only": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "textures_only": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "textures_only_final": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ],
+      "textures_only_rollback": [
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        },
+        {
+          "dual_clear_equal": 256,
+          "exact_black": 256,
+          "exact_white": 0,
+          "finite_nonblack": 0,
+          "finite_rgb": 256,
+          "repeat_exact": true
+        }
+      ]
+    },
+    "source_program_arithmetic_equivalence_verified": false,
+    "source_program_uniform_delivery_verified": false,
+    "status": "OBSERVED_COLOR_API_CONTRAST_ANDROID",
+    "textures_only_rollback_exact": true,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15998902337,
+    "name": "wm01-skybox-color-api-contrast-runtime-47674425951-1",
+    "size_in_bytes": 7650,
+    "digest": "sha256:dcdc8b16fbfc4df07d9e5b14c31e675bf8fb1eaa6f8ff6b5cce55d97ce91798e",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
