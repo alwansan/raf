@@ -36,3 +36,10 @@ need(o["section_join_exact"])
 ```
 
 لا تغيّر pair_compose أو stage_guard (هما صحيحان)، ولا تخفف شرط exact. أضف اختبار authored بثلاثة أقسام مختلفة + JSON roundtrip، ثم افحص phase الفعلية للأعمال الجارية قبل إعادة التشغيل. [اختبار المختبر](qa/skybox_stage_join_regression.py)؛ لا كتابة إلى فرع WM من المختبر ولا ادعاء حل register conflict.
+
+
+## تأكيد عائق التركيب من التشغيل الفعلي ومراجعة التصحيح — 6 ديسمبر
+
+- [47616473789/job145977637767](https://github.com/alwansan/raf/actions/runs/47616473789/job/145977637767) و[47616493546/job145978619655](https://github.com/alwansan/raf/actions/runs/47616493546/job/145978619655): كلاهما FAILURE، 12 خطوة ناجحة بما فيها التنظيف، مرحلة `composer_sections` و`section_join_exact=false` مع `offline_pair_receipt_exact=true` و`source_owners_rehashed=true`، ValueError وexit2. تخطي Unity والقياس المستقل. بذلك يرتبط عيب join الذي أثبته المختبر بهذين التشغيلين الفعليين، لا يثبت سبب register_conflict الأصلي.
+- راجع المختبر تصحيح العامل `3049e28f12131a6e7beb0de85a552c9e11b77a5a`، blob `14d5dfc1de87f07d7464981e7e6f49f0b3ff4e7e`، دالة join_sections تتحقق من القائمة/tuple والثلاثة أقسام ثم تستخدم slice tail الصحيح، وشرط المساواة التامة محفوظ. عامل WM أطلق [47617346597/job145980400418](https://github.com/alwansan/raf/actions/runs/47617346597)، عند المراجعة 4 خطوات ناجحة بينها controls الخمسة، تجهيز المحرر جارٍ. لا نتيجة actual variant بعد. لا تكرر التشغيل.
+- [مدقق مستقل للنتائج المجمعة](qa/evidence/audit_wm01_skybox_variants.mjs) commit `6e90a0764a963465bc79a3ab8274aaa9ee1ee891` blob `f3767cf98a620f2faed9f4afff638c1fbc6fbbad`: 23/23 حالات مؤلفة ناجحة في V8، 2/2 إيصالات الفشل الفعلية من سجلات Actions تصنف PRE_COMPILER_SECTION_JOIN_FAILURE. أمر `node qa/evidence/audit_wm01_skybox_variants.mjs --self-test` أو `node qa/evidence/audit_wm01_skybox_variants.mjs stage.json layout.json`. يتحقق من ترابط المرشحين ومحاولات الإثبات، ويعيد حساب built/exact IO ومرشح serialized strict (يشترط أيضاً ترتيب الخامة/الوسوم/الحالة)، ولا يساوي اكتمال القياس بنجاح أي بديل، ولا يثبت GPU أو تشغيل اللعبة. تحقق بصورة منفصلة من run/job/head/steps وupload/API digest. لم تُفتح حزم ZIP الخاصة، ولا تعديل لفرع العامل.
