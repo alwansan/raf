@@ -173,7 +173,7 @@ jobs:
           assert all(q[k] is False for k in flags)
           assert all(type(q[k]) is int and 0<=q[k]<=10000000 for k in counts)
           assert q["providers_read"]==151 and q["game_assemblies_scanned"]==1 and 0<q["bodies"]<=q["methods"]<=200000
-          for k,n in vectors.items():assert len(q[k])==n and all(type(x) is int and 0<=x<=10000000 for x in q[k])
+          for k,vector_width in vectors.items():assert len(q[k])==vector_width and all(type(x) is int and 0<=x<=10000000 for x in q[k])
           assert all(x<=151 for x in q["target_type_definition_counts"])
           assert sum(q["exact_declaring_type_call_sites"])+sum(q["unresolved_declaring_type_call_sites"])<=q["instructions"]
           assert all(m<=min(s,q["bodies"]) for m,s in zip(q["methods_with_exact_declaring_type_call_sites"],q["exact_declaring_type_call_sites"]))
