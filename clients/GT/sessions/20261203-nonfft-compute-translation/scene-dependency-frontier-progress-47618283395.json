@@ -1,0 +1,50 @@
+{
+  "status": "PARTIAL_OBSERVED_FRONTIER_CONTROLS_AND_EXPORT_PASS",
+  "run": 47618283395,
+  "job": 145983320650,
+  "head": "fe5bd9cb629769145edf6956eaf73c147547bf1b",
+  "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-frontier-prepared.json",
+  "prepared_receipt_blob": "8e108e3c46189897d82dcb7f4d73a50697dcd3c2",
+  "job_status": "in_progress",
+  "job_conclusion": null,
+  "observed_steps": {
+    "Authenticate prior actual closure and run authored frontier controls before acquisition": {
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "Restore complete 134 SHA-authentic original graphics and scenes to real exporter input": {
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "Run genuine exporter on fully restored Raft scene/texture/mesh streams": {
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "Attribute prior bounded frontier without additional document expansion": {
+      "status": "pending",
+      "conclusion": null
+    },
+    "Scrub private originals, export, traces and logs": {
+      "status": "pending",
+      "conclusion": null
+    },
+    "Publish only fixed aggregate": {
+      "status": "pending",
+      "conclusion": null
+    }
+  },
+  "authored_control_step_pass": true,
+  "planned_controls": 16,
+  "original_restore_step_pass": true,
+  "original_export_step_pass": true,
+  "actual_frontier_aggregate_verified": false,
+  "cleanup_verified": false,
+  "plan_guard_run": 47618358616,
+  "plan_guard_conclusion": "success",
+  "projection_authorized": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe completed frontier aggregate and cleanup; do not repeat active run. G6 independent operand/return-flow work not committed in this cycle because write was declined."
+}
