@@ -155,10 +155,10 @@ jobs:
           root=Path(sys.argv[1])
           def replace(path,old,new):
               s=path.read_text(encoding="utf-8")
-              if s.count(old)!=1:raise SystemExit("GT_CALL_MISMATCH_INSTRUMENTATION_INCONCLUSIVE")
+              if s.count(old)!=1:raise SystemExit("GT_CALL_FLOW_INSTRUMENTATION_INCONCLUSIVE:"+path.name+":"+str(s.count(old)))
               path.write_text(s.replace(old,new),encoding="utf-8")
           p=root/"StackProducers.cs"
-          replace(p,"private static StackOrigin TraceStack(MethodDefinition m,Instruction store)","private static StackOrigin TraceStack(MethodDefinition m,Instruction store,int initialDepth=0)")
+          replace(p,"private static StackOrigin TraceStack(MethodDefinition m,Instruction store,Action<Instruction,int>? observe=null)","private static StackOrigin TraceStack(MethodDefinition m,Instruction store,int depth)=>TraceStack(m,store,null,depth);\n    private static StackOrigin TraceStack(MethodDefinition m,Instruction store,Action<Instruction,int>? observe=null,int initialDepth=0)")
           replace(p,"if(at<0||LocalIndex(store,true)<0)return EmptyStack(0);","if(at<0||initialDepth<0||initialDepth>DepthLimit||(LocalIndex(store,true)<0&&store.OpCode.Code!=Code.Ret&&CallInputs(store)<=initialDepth))return EmptyStack(0);")
           replace(p,"Visit(at,0,0);","Visit(at,initialDepth,0);")
           p=root/"CallBody.cs"
