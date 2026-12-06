@@ -1,4 +1,22 @@
 {
+  "latest_g4_original_script_scene_destination_join_diagnostic_checkpoint": {
+    "status": "PREPARED_SOURCE_FREE_SCENE_DESTINATION_JOIN_DIAGNOSTIC",
+    "run": 47600279131,
+    "head": "75b7593760526126a58d99d2b5cac3fc3604a72a",
+    "prior_failed_run": 47596933654,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-diagnostic-prepared.json",
+    "planned_prior_controls": 11,
+    "planned_new_controls": 18,
+    "source_free": true,
+    "synthetic_editor_verifier_stubbed": true,
+    "root_cause_verified": false,
+    "actual_observed": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Inspect authored controls; only promote exact tested candidate if passed. Preserve all other pins and predicates, no original retry without controls."
+  },
   "latest_g6_original_managed_light_stack_producers_checkpoint": {
     "status": "ACTUAL_STATIC_MANAGED_LIGHT_STACK_PRODUCER_CENSUS",
     "run": 47597794009,
