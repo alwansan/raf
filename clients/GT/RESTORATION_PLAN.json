@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_call_body_checkpoint": {
-    "status": "PREPARED_BOUNDED_CALL_BODY_CENSUS",
+    "status": "ACTUAL_BOUNDED_CALL_BODY_CENSUS_PASS",
     "base": "c857edf91418815f734d451411be80137361831a",
     "prior_run": 47613500128,
     "prior_receipt_blob": "1d4b73e876e09ebc5e75f71119f23ec27f2a29a4",
@@ -12,7 +12,7 @@
     "planned_new_controls": 7,
     "expected_providers": 151,
     "scope": "Replay exact two static raw candidate definitions; deduplicate four occurrences, authenticate MethodDef metadata attributes/RVA and bounded PE body size, Cecil instruction layout and aggregate control/field/call categories; distinguish no body and inconsistent/unsupported. No execution, no raw IL publication, no strict resolution claim.",
-    "actual_observed": false,
+    "actual_observed": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
     "actual_sh_values_verified": false,
@@ -20,13 +20,83 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe 217 controls and exact prior replay, bounded body aggregate and cleanup. Separately G4 needs bounded dependency type/closure classification before original scene projection.",
+    "next": "Both distinct static candidates have bounded managed bodies. Next classify their exact static call/field operand provenance and return/argument flow, without runtime execution or strict match changes. G4 bounded dependency closure is independent.",
     "head": "c6f63345ed6b63a22925e9a3f51da850f4265e5b",
     "run": 47614310866,
     "job": 145970841604,
-    "status_at_observation": "in_progress",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-body-prepared.json",
-    "runner_guard_run": 47614310709
+    "status_at_observation": "completed",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-body-actual-47614310866.json",
+    "runner_guard_run": 47614310709,
+    "conclusion": "success",
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-body-prepared.json",
+    "artifact": 15972448541,
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "observed": {
+      "body_counts": [
+        [
+          18,
+          13,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          107,
+          49,
+          1,
+          0,
+          1,
+          2,
+          12,
+          1,
+          0
+        ]
+      ],
+      "body_outcomes": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "distinct_definitions": 2,
+      "distinct_refs": 2,
+      "occurrences": [
+        1,
+        3
+      ]
+    },
+    "evidence_source": "Exact aggregate log, independent verifier, job outcomes and artifact metadata; ZIP not separately downloaded."
   },
   "latest_g6_original_managed_light_call_endpoint_checkpoint": {
     "status": "ACTUAL_CODED_CALL_ENDPOINT_CENSUS_PASS",
@@ -787,102 +857,6 @@
     "intermediate_observed_failure": "47610902964 FileNotFoundError on workflow sparse checkout; Unity skipped; cleanup pass.",
     "evidence_source": "Actual aggregate log, job outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
-  "latest_g6_original_managed_light_call_mismatch_checkpoint": {
-    "status": "ACTUAL_BOUNDED_ORIGINAL_CALL_SIGNATURE_MISMATCH_DIAGNOSTIC_PASS",
-    "run": 47608567286,
-    "head": "d4502fb3b5254a7ce879bd35e442bb548da73755",
-    "job": 145952747244,
-    "status_at_observation": "completed",
-    "prior_run": 47602719925,
-    "prior_receipt_blob": "05eea6c17d8b64b8f7cfafde122e313ddf3a1501",
-    "source_blob": "ae3009ca745e9881fa1109083452891bc8f2914f",
-    "workflow_blob": "d4182140d478c3d591773377c7f57a554c7cd228",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-mismatch-actual-47608567286.json",
-    "workflow": ".github/workflows/raft-gt-original-managed-light-provider-call-mismatch.yml",
-    "expected_prior_controls": 167,
-    "planned_new_controls": 16,
-    "expected_occurrences": [
-      0,
-      3,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-    ],
-    "expected_provider_count": 151,
-    "dimensions": [
-      "has_this",
-      "explicit_this",
-      "calling_convention",
-      "parameter_count",
-      "return_name",
-      "return_cecil_scope",
-      "aligned_parameter_names",
-      "aligned_parameter_cecil_scopes",
-      "return_raw_encoding",
-      "aligned_parameter_raw_encodings"
-    ],
-    "scope": "Private build-copy instrumentation only; keep exact prior reference aggregate, compare every same-name definition in the exact authenticated owner for each of four previously rejected call occurrences, no overload selection. Bound 128 candidates per occurrence; independently authenticate raw simple signature header, arity, slot forms and coded owner/type tokens; preserve unsupported pairs and distinguish intrinsic scope-only differences from coded scope differences. Raw shape equality is not endpoint or runtime resolution. 167 prior controls and 16 authored controls required before acquiring 151 providers; original files rehashed before/after, fixed aggregate only and private cleanup.",
-    "actual_observed": true,
-    "method_signature_resolution_verified": false,
-    "runtime_reachability_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "G6: compare exact distinct call tokens and fully authenticated raw intrinsic-slot/owner/definition identity, preserve strict rejected classification, distinguish normalized raw signature candidates from runtime resolution; then inspect bounded provider bodies only if exact candidate uniqueness and independent controls pass. G4: independent isolated scene consumer controls.",
-    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-mismatch-prepared.json",
-    "conclusion": "success",
-    "controls_passed": [
-      16,
-      14,
-      16,
-      16,
-      16,
-      21,
-      20,
-      16,
-      16,
-      16,
-      16
-    ],
-    "authenticated_providers_before_after": [
-      151,
-      151
-    ],
-    "exact_prior_aggregate_replayed": true,
-    "cleanup_pass": true,
-    "artifact": 15970387252,
-    "interpretation": {
-      "occurrences": 4,
-      "unique_same_name_candidates": 4,
-      "all_supported_simple_raw_shapes": 4,
-      "intrinsic_cecil_scope_only_pairs": 4,
-      "parameter_scope_difference_occurrences": 4,
-      "return_scope_difference_occurrences": 1,
-      "other_difference_dimensions": 0,
-      "strict_match_still_unresolved": 4,
-      "raw_shape_is_not_runtime_or_endpoint_proof": true
-    },
-    "evidence_source": "Actual fixed aggregate and markers from Actions job log, job success, artifact metadata; ZIP contents not separately downloaded.",
-    "aggregate": {
-      "occurrences": 4,
-      "unique_same_name_candidates": 4,
-      "all_supported_simple_raw_shapes": 4,
-      "intrinsic_cecil_scope_only_pairs": 4,
-      "parameter_scope_difference_occurrences": 4,
-      "return_scope_difference_occurrences": 1,
-      "other_difference_dimensions": 0,
-      "strict_match_still_unresolved": 4,
-      "raw_shape_is_not_runtime_or_endpoint_proof": true
-    }
-  },
   "latest_gt_ledger_consolidation_revalidation_20261206": {
     "status": "ACTUAL_BOUNDED_LEDGER_REVALIDATION_PASS",
     "run": 47607712360,
@@ -1072,43 +1046,6 @@
       16
     ]
   },
-  "latest_g6_original_managed_light_reference_provenance_checkpoint": {
-    "status": "ACTUAL_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE",
-    "run": 47602719925,
-    "head": "e6f8617cb7c37841e445dbdc4e916ef772cb5f6a",
-    "prior_run": 47597794009,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-actual-47602719925.json",
-    "planned_prior_controls": 151,
-    "planned_new_controls": 16,
-    "expected_reference_total": 11,
-    "expected_provider_count": 151,
-    "actual_observed": true,
-    "method_signature_resolution_verified": false,
-    "runtime_reachability_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Independently diagnose four strict call mismatch occurrences using raw signature and exact definition metadata; preserve all four stores and both distinct fields.",
-    "prior_failed_run": 47601944835,
-    "compiler_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-failure-47601944835.json",
-    "compiler_error": "CS8619",
-    "compiler_diagnostics": 4,
-    "original_acquisition_skipped_on_failure": true,
-    "job": 145934367475,
-    "artifact": 15968215796,
-    "conclusion": "success",
-    "controls_passed": 167,
-    "authenticated_providers_before_after": [
-      151,
-      151
-    ],
-    "reference_occurrences": 11,
-    "unique_strict_field_candidates": 7,
-    "strict_call_mismatch_occurrences": 4,
-    "structural_stack_origins_distinct_exact_field_definitions": 2,
-    "cleanup_pass": true
-  },
   "latest_g4_original_script_scene_destination_join_diagnostic_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_SCENE_DESTINATION_JOIN_DIAGNOSTIC_CONTROLS_PASS",
     "run": 47600364344,
@@ -1136,34 +1073,6 @@
     "authored_controls_passed": 18,
     "old_false_rejection_reproduced": true,
     "actual_original_join_verified": false
-  },
-  "latest_g6_original_managed_light_stack_producers_checkpoint": {
-    "status": "ACTUAL_STATIC_MANAGED_LIGHT_STACK_PRODUCER_CENSUS",
-    "run": 47597794009,
-    "head": "784e6610f1442fd1a8500817b832593c1576057a",
-    "prior_run": 47596003423,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-stack-producers-actual-47597794009.json",
-    "planned_prior_controls": 135,
-    "planned_new_controls": 16,
-    "expected_unknown_store_sites": 1,
-    "actual_observed": true,
-    "method_signature_resolution_verified": false,
-    "runtime_reachability_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Authenticate exact field/call producer reference provenance; preserve four reaching stores and two structural origins, no executed-path inference.",
-    "job": 145918761498,
-    "artifact": 15965164989,
-    "controls_passed": 151,
-    "authenticated_providers_before_after": [
-      151,
-      151
-    ],
-    "reaching_stores": 4,
-    "stack_unknown_store_outcome": 2,
-    "structural_origins_same_category": 2
   },
   "latest_g4_original_script_scene_destination_join_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_SAME_EXPORT_SCENE_DESTINATION_SCRIPT_TUPLE_JOIN",
@@ -1198,34 +1107,6 @@
     "old_query_sha_change_predicate_satisfied": false,
     "private_cleanup_success": true
   },
-  "latest_g6_original_managed_light_cfg_producers_checkpoint": {
-    "status": "ACTUAL_STATIC_MANAGED_LIGHT_CFG_PRODUCER_CENSUS",
-    "run": 47596003423,
-    "head": "ba75100bac5033975d6d8d012c6b4895cdca3e37",
-    "prior_run": 47594324374,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-cfg-producers-actual-47596003423.json",
-    "planned_prior_controls": 119,
-    "planned_new_controls": 16,
-    "expected_target_local_sites": 1,
-    "actual_observed": true,
-    "method_signature_resolution_verified": false,
-    "runtime_reachability_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Bounded cross-block stack operand provenance; do not infer executed path.",
-    "job": 145913006574,
-    "artifact": 15965027052,
-    "controls_passed": 135,
-    "authenticated_providers_before_after": [
-      151,
-      151
-    ],
-    "reaching_stores": 4,
-    "untraced_stores": 1,
-    "entry_without_store_paths": 0
-  },
   "latest_g4_original_script_constructor_suffix_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_CONSTRUCTOR_SUFFIX_DIAGNOSTIC",
     "run": 47595139469,
@@ -1254,46 +1135,6 @@
       1
     ],
     "same_run_loaded_assembly_pin_verified": true
-  },
-  "latest_g6_original_managed_light_argument_producers_checkpoint": {
-    "status": "ACTUAL_STATIC_MANAGED_LIGHT_ARGUMENT_PRODUCER_CENSUS",
-    "run": 47594324374,
-    "head": "3e49bc330cdfe1ec9e8a7b92470a902d6d5f12ba",
-    "prior_run": 47592632172,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-actual-47594324374.json",
-    "planned_prior_controls": 99,
-    "planned_new_controls": 20,
-    "expected_static_candidates": [
-      4,
-      7
-    ],
-    "provider_authentication_required": [
-      151,
-      151
-    ],
-    "actual_observed": true,
-    "strict_method_key_unchanged": true,
-    "method_signature_resolution_verified": false,
-    "runtime_reachability_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Bounded CFG for the one unresolved local and exact field/call result provenance; no runtime inference.",
-    "job": 145907657955,
-    "artifact": 15963932259,
-    "controls_passed": 119,
-    "authenticated_providers_before_after": [
-      151,
-      151
-    ],
-    "direct_producer_sites": 11,
-    "terminal_producer_sites": 10,
-    "terminal_field_sites": 5,
-    "terminal_call_result_sites": 3,
-    "terminal_null_sites": 1,
-    "terminal_numeric_sites": 1,
-    "untraced_local_sites": 1
   },
   "latest_sh_paired_member_load_actual_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_SH_PAIRED_MEMBER_LOAD_DIAGNOSTIC",
@@ -1391,70 +1232,6 @@
     "original_destination_script_identity_verified": false,
     "original_runtime_binding_verified": false
   },
-  "latest_g6_original_managed_light_complete_signature_source_free_checkpoint": {
-    "status": "ACTUAL_SOURCE_FREE_COMPLETE_SIGNATURE_CONTROLS_PASS",
-    "run": 47592541455,
-    "head": "623e0c3f625668ba856dd64744321eefeef074a2",
-    "prior_failed_run": 47591741902,
-    "second_actual_workflow_failed_run": 47590871478,
-    "source_free": true,
-    "expected_controls": 99,
-    "second_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47590871478.json",
-    "source_free_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-failure-47591741902.json",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json",
-    "actual_observed": true,
-    "strict_gate_unchanged": true,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Promoted exact scanner; authenticated original census 47592632172 completed successfully.",
-    "job": 145901998455,
-    "controls_passed": 99
-  },
-  "latest_g6_original_managed_light_complete_signature_checkpoint": {
-    "status": "ACTUAL_STATIC_MANAGED_LIGHT_COMPLETE_SIGNATURE_CANDIDATES",
-    "run": 47592632172,
-    "head": "3423f3a297d632040dfdf49c2dee3bf8dac796ba",
-    "prior_run": 47588158333,
-    "planned_new_controls": 21,
-    "planned_total_controls": 99,
-    "expected_sites": 11,
-    "expected_slots": 22,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-actual-47592632172.json",
-    "actual_observed": true,
-    "strict_gate_unchanged": true,
-    "method_signature_resolution_verified": false,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Bounded independent argument producer analysis with authenticated complete static candidates; no runtime inference.",
-    "prior_failed_run": 47589928170,
-    "prior_controls_passed": 78,
-    "failed_synthetic_control": 13,
-    "original_acquisition_skipped": true,
-    "failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json",
-    "latest_failed_run": 47590871478,
-    "latest_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47590871478.json",
-    "source_free_retry_run": 47591872941,
-    "job": 145902282217,
-    "artifact": 15963780640,
-    "source_free_run": 47592541455,
-    "controls_passed": 99,
-    "authenticated_providers_before_after": [
-      151,
-      151
-    ],
-    "complete_static_candidates": 11,
-    "ambient_candidates": 4,
-    "sky_reflection_candidates": 7,
-    "intrinsic_slot_pairs": 14,
-    "exact_coded_slot_pairs": 8,
-    "strict_method_signature_matches": 0,
-    "runtime_reachability_verified": false
-  },
   "latest_g4_original_script_full_initializer_forwarding_checkpoint": {
     "status": "ACTUAL_PRIVATE_ORIGINAL_IL_FULL_INITIALIZER_FORWARDING_PARITY",
     "run": 47589069017,
@@ -1486,152 +1263,6 @@
     "editor_identity_observed": true,
     "same_run_loaded_assembly_pin_verified": true,
     "whole_method_equivalence_verified": false
-  },
-  "latest_g6_original_managed_light_raw_signature_checkpoint": {
-    "status": "ACTUAL_RAW_MEMBERREF_METHODDEF_SIGNATURE_FORM_CENSUS",
-    "run": 47588158333,
-    "head": "22ebb7f247b4c18c8fc34a8676708d89e0ee4ae3",
-    "prior_run": 47587300069,
-    "planned_new_controls": 16,
-    "expected_scope_slot_counts": [
-      4,
-      1,
-      7,
-      2
-    ],
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json",
-    "actual_observed": true,
-    "strict_gate_unchanged": true,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Complete independent raw signature candidate checks before any static dataflow; do not substitute scope or accept method/runtime identity. G4 full original-IL initializer trial proceeding independently.",
-    "job": 145887983821,
-    "artifact": 15961074433,
-    "controls_passed": [
-      16,
-      14,
-      16,
-      16,
-      16
-    ],
-    "provider_authentication": [
-      151,
-      151
-    ],
-    "raw_supported_pairs": 11,
-    "raw_identical_intrinsic_scope_slots": 14,
-    "method_signature_resolution_verified": false,
-    "original_runtime_binding_verified": false
-  },
-  "latest_g6_original_managed_light_scope_identity_checkpoint": {
-    "status": "ACTUAL_EXACT_SCOPE_IDENTITY_AND_EXPLICIT_FORWARDER_CENSUS",
-    "run": 47587300069,
-    "head": "916fd346610c4ad220fa5bee4b661d905ecc99e8",
-    "prior_run": 47586376620,
-    "planned_controls": 16,
-    "expected_scope_slot_counts": [
-      4,
-      1,
-      7,
-      2
-    ],
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json",
-    "actual_observed": true,
-    "strict_gate_unchanged": true,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Independent private raw MemberRef/MethodDef signature form census; preserve strict comparison and do not infer runtime binding.",
-    "job": 145885228006,
-    "artifact": 15960434930,
-    "controls_passed": [
-      16,
-      14,
-      16,
-      16
-    ],
-    "provider_authentication": [
-      151,
-      151
-    ],
-    "scope_slots": 14,
-    "scope_identity_mask": 11,
-    "reference_forwarded": 14,
-    "definition_exact_provider_missing": 14,
-    "same_exact_endpoints": 0,
-    "method_signature_resolution_verified": false,
-    "original_runtime_binding_verified": false
-  },
-  "latest_g6_original_managed_light_focus_signature_difference_checkpoint": {
-    "status": "ACTUAL_ORIGINAL_MANAGED_LIGHT_FOCUS_SIGNATURE_DIFFERENCES",
-    "as_of": "2026-12-06 Baghdad",
-    "prior_run": 47578216128,
-    "prior_head": "4359e214126756456a5e2bccf8be963f68423a42",
-    "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json",
-    "workflow": ".github/workflows/raft-gt-original-managed-light-provider-signature-difference.yml",
-    "scanner": "tools/gt_original_light_provider_signature_difference/Program.cs",
-    "prior_controls": [
-      16,
-      14
-    ],
-    "planned_new_controls": 16,
-    "planned_focus_sites": 11,
-    "prior_exact_signature_matches": 0,
-    "diagnosis_partition": [
-      "no_same_name",
-      "multiple_same_name",
-      "unique_unsupported",
-      "unique_exact",
-      "unique_mismatch"
-    ],
-    "mismatch_dimension_order": [
-      "owner_name",
-      "owner_scope",
-      "return_name",
-      "return_scope",
-      "has_this",
-      "explicit_this",
-      "calling_convention",
-      "parameter_count",
-      "parameter_names_equal_arity_only",
-      "parameter_scopes_equal_arity_only"
-    ],
-    "same_name_property_partition": [
-      "not_verified_property_setter",
-      "verified_property_setter"
-    ],
-    "prior_replay_required": true,
-    "original_strict_gate_unchanged": true,
-    "actual_observed": true,
-    "method_signature_resolution_verified": false,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json",
-    "next": "Observe source-free 16 controls and exact authenticated replay of all prior aggregates; classify unique same-name metadata differences without selecting overloads, publishing signatures, changing strict matching or inferring runtime values.",
-    "run": 47586376620,
-    "job": 145882250778,
-    "head": "ae928e5815fa7b8b97e4c590343c2af6f4d2fe90",
-    "artifact": 15960722192,
-    "controls_passed": [
-      16,
-      14,
-      16
-    ],
-    "provider_authentication": [
-      151,
-      151
-    ],
-    "focus_sites": 11,
-    "unique_property_definitions": 11,
-    "strict_signature_matches": 0,
-    "return_scope_mismatch": 11,
-    "parameter_scope_mismatch": 3
   },
   "latest_g2_g3_g6_sh_layout_multiset_checkpoint": {
     "status": "ACTUAL_DIAGNOSTIC_COMPLETE_LAYOUT_MULTISET",
@@ -1770,25 +1401,6 @@
     "XAPK": false,
     "all_gates_open": true
   },
-  "latest_g6_original_managed_light_provider_focus_actual_checkpoint": {
-    "status": "ACTUAL_ORIGINAL_MANAGED_LIGHT_FOCUS_EXACT_SIGNATURE_NO_MATCH",
-    "as_of": "2026-12-06 Baghdad",
-    "run": 47578216128,
-    "job": 145856400062,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json",
-    "actual_observed": true,
-    "authenticated_providers": 151,
-    "prior_controls_passed": 16,
-    "new_controls_passed": 14,
-    "focus_sites": 11,
-    "exact_signature_matches": 0,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Diagnose scope/signature mismatch before argument provenance."
-  },
   "latest_gt_ledger_revalidation_20261206_focus": {
     "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
     "as_of": "2026-12-06 Baghdad",
@@ -1803,27 +1415,6 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true
-  },
-  "latest_g6_original_managed_light_provider_focus_failure_checkpoint": {
-    "status": "BLOCKED_FOCUS_SYNTHETIC_CONTROLS",
-    "as_of": "2026-12-06 Baghdad",
-    "run": 47577357091,
-    "job": 145853623942,
-    "head": "33ed4383735108ac05716a0dd49c14df1a0246e5",
-    "conclusion": "failure",
-    "prior_controls_passed": 16,
-    "new_controls_passed": null,
-    "source_acquired": false,
-    "observed_from": "completed job log: compile succeeded, prior 16 controls pass, focus selftest inconclusive without ordinal",
-    "failure": "Unlocalized authored fixture failure before source checkout; no actual focus result.",
-    "retry": "Persist and reread synthetic Cecil property metadata, set explicit static HasThis and exact full assembly identity, split first positive control into three numbered assertions; 14 controls total. Original strict parser unchanged. Retry is diagnostic; root cause unconfirmed.",
-    "actual_observed": true,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-failure-47577357091.json"
   },
   "latest_g4_compiled_prefix_diagnostic_actual_observed_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_COMPILED_PREFIX_ARGUMENT_LITERAL_DIFFERENCE",
@@ -1851,60 +1442,6 @@
     "device": false,
     "XAPK": false
   },
-  "latest_g6_original_managed_light_provider_focus_checkpoint": {
-    "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_FOCUS_SIGNATURE_CANDIDATES",
-    "as_of": "2026-12-06 Baghdad",
-    "prior_run": 47575574965,
-    "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json",
-    "adapter": "tools/gt_original_light_provider_focus/Program.cs",
-    "workflow": ".github/workflows/raft-gt-original-managed-light-provider-focus.yml",
-    "planned_prior_controls": 16,
-    "planned_new_controls": 14,
-    "planned_focus_sites": 11,
-    "focus_name_order": [
-      "ambientMode",
-      "ambientIntensity",
-      "ambientLight",
-      "ambientSkyColor",
-      "ambientEquatorColor",
-      "ambientGroundColor",
-      "sun",
-      "skybox",
-      "reflectionIntensity",
-      "customReflection"
-    ],
-    "signature_partition_order": [
-      "unsupported_signature",
-      "no_exact_match",
-      "ambiguous_exact_matches",
-      "unique_non_property_match",
-      "unique_exact_property_match"
-    ],
-    "previous_opcode_order": [
-      "entry",
-      "null",
-      "numeric_literal",
-      "string_literal",
-      "local",
-      "argument",
-      "field",
-      "call_or_newobj",
-      "other"
-    ],
-    "scope": "CPU-only original manifest verification before/after; replay all prior static census counts exactly; exact simple assembly-scoped metadata signatures, unique declared RenderSettings property setter linkage, fixed predecessor opcode categories only. No operand provenance, runtime reachability, scene association, actual lighting values or production claim.",
-    "actual_observed": false,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "parallel_sh_run": 47576473170,
-    "parallel_g4_run": 47574478237,
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-prepared.json",
-    "next": "Verify persisted authored fixture and numbered controls; then replay authenticated focus census. No acceptance relaxation.",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-prepared.json",
-    "prior_failed_run": 47577357091
-  },
   "latest_g2_g3_g6_sh_layout_rejection_diagnostic_checkpoint": {
     "status": "PREPARED_PAIRED_SH_LAYOUT_FIRST_REJECTION_DIAGNOSTIC",
     "as_of": "2026-12-06 Baghdad",
@@ -1921,28 +1458,6 @@
     "run": 47574478041,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-actual-47574478041.json",
     "actual_observed": true,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false
-  },
-  "latest_g6_original_managed_light_provider_actual_checkpoint": {
-    "status": "ACTUAL_STATIC_ORIGINAL_MANAGED_LIGHT_PROVIDER_CANDIDATE_CENSUS",
-    "as_of": "2026-12-06 Baghdad",
-    "run": 47575574965,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json",
-    "actual_observed": true,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false
-  },
-  "latest_g6_original_managed_light_provider_checkpoint": {
-    "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_PROVIDER_STATIC_CANDIDATES",
-    "as_of": "2026-12-06 Baghdad",
-    "prior_run": 47537568269,
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-prepared.json",
-    "actual_observed": false,
     "original_runtime_binding_verified": false,
     "production": false,
     "device": false,
@@ -4653,6 +4168,27 @@
         "latest_top_exact_prestaged_resource_recheck",
         "latest_top_original_scene_draw",
         "latest_visual_integration"
+      ]
+    },
+    {
+      "path": "ledger/20261206-common-03.json",
+      "blob_sha": "0fc722a816b6fd3661663bbc73443cdfdd2b4a3b",
+      "keys": [
+        "latest_g6_original_managed_light_argument_producers_checkpoint",
+        "latest_g6_original_managed_light_call_mismatch_checkpoint",
+        "latest_g6_original_managed_light_cfg_producers_checkpoint",
+        "latest_g6_original_managed_light_complete_signature_checkpoint",
+        "latest_g6_original_managed_light_complete_signature_source_free_checkpoint",
+        "latest_g6_original_managed_light_focus_signature_difference_checkpoint",
+        "latest_g6_original_managed_light_provider_actual_checkpoint",
+        "latest_g6_original_managed_light_provider_checkpoint",
+        "latest_g6_original_managed_light_provider_focus_actual_checkpoint",
+        "latest_g6_original_managed_light_provider_focus_checkpoint",
+        "latest_g6_original_managed_light_provider_focus_failure_checkpoint",
+        "latest_g6_original_managed_light_raw_signature_checkpoint",
+        "latest_g6_original_managed_light_reference_provenance_checkpoint",
+        "latest_g6_original_managed_light_scope_identity_checkpoint",
+        "latest_g6_original_managed_light_stack_producers_checkpoint"
       ]
     }
   ],
