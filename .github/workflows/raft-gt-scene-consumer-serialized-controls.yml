@@ -50,6 +50,24 @@ jobs:
           assert a["source_export_unchanged"] and a["isolated_same_run_compute_import_verified"]
           assert all(a[k] is False for k in ("scene_loaded","semantic_binding_verified","dispatch_executed","production","device","XAPK"))
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,re
+          path=Path(".github/workflows/raft-gt-scene-consumer-serialized-controls.yml")
+          lines=path.read_text().splitlines()
+          starts=[i for i,line in enumerate(lines) if line=="        run: |"]
+          assert len(starts)==6
+          for i in starts:
+              body=[]
+              for line in lines[i+1:]:
+                  if line and not line.startswith("          "):break
+                  body.append(line[10:] if line else "")
+              text="\n".join(body)+"\n"
+              text=re.sub(r"\$\{\{[^\n]*?\}\}","GT_EXPRESSION",text)
+              result=subprocess.run(["bash","-n"],input=text,text=True,capture_output=True)
+              if result.returncode or result.stderr:raise SystemExit("GT_SCENE_CONTROL_SHELL_PREFLIGHT_FAILED")
+          print("GT_SCENE_CONTROL_SHELL_PREFLIGHT_PASS="+str(len(starts)))
+          PY
           python3 tools/gt_scene_consumer_serialized_controls/verify.py --selftest
       - name: Check Unity activation
         env:
@@ -219,18 +237,18 @@ jobs:
           sudo chown -hR "$(id -u):$(id -g)" gt-compute-editor-project gt-mip-import-private
           if [ "$FIRST" != success ] || [ "$RESTART" != success ]; then
             python3 - <<'PY'
-            import json
-            from pathlib import Path
-            for name in ("result.json","restart-result.json"):
-                p=Path("gt-mip-import-private")/name
-                if p.is_file():
-                    try:
-                        r=json.loads(p.read_text())
-                        phase=r.get("phase")
-                        if phase in ("guard","fixture","inspect","complete"):
-                            print("GT_SCENE_CONTROL_EDITOR_PHASE "+name+" "+phase)
-                    except Exception:pass
-            PY
+          import json
+          from pathlib import Path
+          for name in ("result.json","restart-result.json"):
+              p=Path("gt-mip-import-private")/name
+              if p.is_file():
+                  try:
+                      r=json.loads(p.read_text())
+                      phase=r.get("phase")
+                      if phase in ("guard","fixture","inspect","complete"):
+                          print("GT_SCENE_CONTROL_EDITOR_PHASE "+name+" "+phase)
+                  except Exception:pass
+          PY
             echo GT_SCENE_CONTROL_EDITOR_INCONCLUSIVE
             exit 2
           fi
