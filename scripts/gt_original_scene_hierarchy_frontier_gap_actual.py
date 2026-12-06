@@ -83,7 +83,7 @@ def bounded_endpoint_scan(path,selected,guids,limit=LIMIT):
                 cls,local=int(m[1]),int(m[2])
                 need(local!=0 and -2**63<=local<2**63 and local not in headers and len(headers)<HARD_DOCUMENT_LIMIT,
                      "bounded_scan_header_identity")
-                headers[local]=(cls,line.rstrip(b"\\r\\n").endswith(b" stripped"))
+                headers[local]=(cls,line.rstrip(b"\r\n").endswith(b" stripped"))
                 active=local if local in selected else None
                 continue
             need(not line.startswith(b"---"),"bounded_scan_header")
