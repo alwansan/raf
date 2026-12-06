@@ -1,6 +1,8 @@
 """Source-free controls of replay, batching, outcome preservation and load scope."""
 import unittest
-from scripts.gt_original_scene_hierarchy_frontier_gap_actual import reconstruct,audit_nonchild
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from scripts.gt_original_scene_hierarchy_frontier_gap_actual import reconstruct,audit_nonchild,bounded_endpoint_scan,safe_code
 from scripts.gt_original_scene_hierarchy_frontier_gap import uncovered_parent_pairs
 
 def doc(label,body):return (label+":\n"+body).encode()
@@ -62,4 +64,34 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):audit_nonchild([(0,2,1)],{1:(1,False),2:(114,False)},lambda ids:{})
     def test_population_bound(self):
         with self.assertRaises(ValueError):audit_nonchild([(4,1,i) for i in range(2,93)],{},self.load({},[]))
+class EndpointControls(unittest.TestCase):
+    def run_scan(self,b,ids,limit=128):
+        with TemporaryDirectory() as d:
+            path=Path(d)/"authored.unity";path.write_bytes(b)
+            return bounded_endpoint_scan(path,ids,{"a"*32},limit)
+    def test_exact_selected_document(self):
+        body=comp(2)
+        h,d=self.run_scan(b"--- !u!114 &1\n"+body+b"--- !u!1 &2\n"+go([1]),{1})
+        self.assertEqual(h,{1:(114,False),2:(1,False)});self.assertEqual(d,{1:body})
+    def test_bounded_selected_document(self):
+        h,d=self.run_scan(b"--- !u!114 &1\n"+b"x"*130+b"\n--- !u!1 &2\n"+go([1]),{1,2})
+        self.assertEqual(d,{1:None,2:go([1])})
+        q=audit_nonchild([(0,1,2)],h,lambda ids:{i:d[i] for i in ids})
+        self.assertEqual(q["outcomes"][0][3],1)
+        self.assertEqual(q["distinct_endpoint_documents_loaded"],1)
+        self.assertEqual(q["unavailable_endpoint_documents"],1)
+    def test_empty_document(self):
+        _,d=self.run_scan(b"--- !u!114 &1\n--- !u!1 &2\n"+go([1]),{1})
+        self.assertEqual(d,{1:None})
+    def test_missing_document_remains_failure(self):
+        with self.assertRaises(ValueError):self.run_scan(b"--- !u!1 &2\n"+go([]),{1})
+    def test_duplicate_header_remains_failure(self):
+        with self.assertRaises(ValueError):self.run_scan(b"--- !u!1 &2\n"+go([])+b"--- !u!1 &2\n"+go([]),{2})
+    def test_unselected_oversize_not_loaded(self):
+        _,d=self.run_scan(b"--- !u!114 &1\n"+b"x"*130+b"\n--- !u!1 &2\n"+go([1]),{2})
+        self.assertEqual(d,{2:go([1])})
+    def test_only_allowlisted_diagnostics(self):
+        self.assertEqual(safe_code(ValueError("selected_document_bound")),"selected_document_bound")
+        self.assertEqual(safe_code(ValueError("private_name")),"unclassified")
+        self.assertEqual(safe_code(KeyError("private_name")),"key_error")
 if __name__=="__main__":unittest.main()
