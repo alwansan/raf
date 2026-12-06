@@ -16,7 +16,7 @@ cleanup(){
 trap cleanup EXIT
 phase=source-free-controls
 test "$(git hash-object qa/vk_bc6h_cube_seam.c)" = 9d4e4c8e964802fc4c3602810236dfae7cdb59ee
-test "$(git hash-object qa/vk_bc6h_cube_seam.comp)" = a18d1cd27d7c9bd6d78bcbc5526654c5ab47fefe
+test "$(git hash-object qa/vk_cube_seam_probe.comp)" = a18d1cd27d7c9bd6d78bcbc5526654c5ab47fefe
 test "$(git hash-object qa/vk_bc6h_cube_seam_audit.py)" = 19d1de709ecd36e747578801c8251af51ab2ec0b
 python3 qa/vk_bc6h_cube_seam_audit.py --self-test
 test "$(git -C bcdec-reference rev-parse HEAD)" = 80859ed3b7afb1c527a2a99d70c61457bea72d0c
@@ -112,7 +112,7 @@ if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null
   sudo apt-get update -qq
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
 fi
-glslangValidator -V --target-env vulkan1.0 -S comp -o "$tmp/bc.spv" qa/vk_bc6h_cube_seam.comp
+glslangValidator -V --target-env vulkan1.0 -S comp -o "$tmp/bc.spv" qa/vk_cube_seam_probe.comp
 spirv-val --target-env vulkan1.0 "$tmp/bc.spv"
 python3 - "$tmp" <<'PY'
 from pathlib import Path
@@ -123,7 +123,7 @@ w=struct.unpack("<"+"I"*(len(data)//4),data)
 assert w[0]==0x07230203
 (p/"vk_hdr_cube_spirv.h").write_text("#include <stdint.h>\nstatic const uint32_t hdr_sample[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
-sha256sum qa/vk_bc6h_cube_seam.comp "$tmp/bc.spv" "$tmp/vk_hdr_cube_spirv.h" | tee evidence/vhc-shaders.txt
+sha256sum qa/vk_cube_seam_probe.comp "$tmp/bc.spv" "$tmp/vk_hdr_cube_spirv.h" | tee evidence/vhc-shaders.txt
 ndk=27.2.12479018
 cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi
