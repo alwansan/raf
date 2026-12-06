@@ -1,0 +1,117 @@
+{
+  "run_id": 47682438520,
+  "run_attempt": 1,
+  "job_id": 146186383568,
+  "head_sha": "50b9b61c674836c274377f39f446be6c02d3130e",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_branch_selection_verified": false,
+    "game_runtime": false,
+    "literal_return_indices_all_in_bounds": true,
+    "measurement_complete": true,
+    "native_arrays": [
+      {
+        "all_literal_indices_in_bounds": true,
+        "array_length": 3,
+        "distinct_literal_indices": 3,
+        "element_census": [
+          {
+            "active_alpha_time_nondecreasing": true,
+            "active_color_time_nondecreasing": true,
+            "alpha_keys": 2,
+            "color_keys": 6,
+            "color_space_field_present": false,
+            "finite_active_components": true
+          },
+          {
+            "active_alpha_time_nondecreasing": true,
+            "active_color_time_nondecreasing": true,
+            "alpha_keys": 2,
+            "color_keys": 3,
+            "color_space_field_present": false,
+            "finite_active_components": true
+          },
+          {
+            "active_alpha_time_nondecreasing": true,
+            "active_color_time_nondecreasing": true,
+            "alpha_keys": 2,
+            "color_keys": 2,
+            "color_space_field_present": false,
+            "finite_active_components": true
+          }
+        ],
+        "exact_public_version_schema": true,
+        "literal_index_sites": 3,
+        "literal_indices_cover_array": true,
+        "matching_references": 2,
+        "native_category": "gradient",
+        "semantic_state": "exact_schema_key_fields"
+      },
+      {
+        "all_literal_indices_in_bounds": true,
+        "array_length": 3,
+        "distinct_literal_indices": 3,
+        "element_census": [
+          {
+            "active_time_nondecreasing": true,
+            "curve_keys": 6,
+            "finite_active_components": true,
+            "rotation_order_field_present": true,
+            "weighted_key_fields": 6
+          },
+          {
+            "active_time_nondecreasing": true,
+            "curve_keys": 2,
+            "finite_active_components": true,
+            "rotation_order_field_present": true,
+            "weighted_key_fields": 2
+          },
+          {
+            "active_time_nondecreasing": true,
+            "curve_keys": 2,
+            "finite_active_components": true,
+            "rotation_order_field_present": true,
+            "weighted_key_fields": 2
+          }
+        ],
+        "exact_public_version_schema": true,
+        "literal_index_sites": 3,
+        "literal_indices_cover_array": true,
+        "matching_references": 2,
+        "native_category": "animation_curve",
+        "semantic_state": "exact_schema_key_fields"
+      }
+    ],
+    "original_engine_evaluation_verified": false,
+    "original_managed_execution_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_pointer_receipt_reproduced": true,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_source_owners_rehashed": true,
+    "phase": "complete",
+    "physical_phone": false,
+    "semantic_key_schema_verified": true,
+    "status": "OBSERVED_COLOR_NATIVE_KEYS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16002056296,
+    "name": "wm01-skybox-color-native-keys-47682438520-1",
+    "size_in_bytes": 2921,
+    "digest": "sha256:fc244a9200caf1f03b7082232ce77e827d5d786e93da630651e692d20b9f993b",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 27,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
