@@ -1,0 +1,653 @@
+{
+  "run_id": 47673485336,
+  "run_attempt": 1,
+  "job_id": 146157810730,
+  "head_sha": "da8ab55b502478c9944ea0c6802fd674d76e2e1a",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "ordinal": 4,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_FIELD_WRITERS",
+    "white_mesh_repair_verified": false,
+    "writer_provenance": {
+      "additional_dependency_fields": [
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 3,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "other",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 0,
+          "writer_expression_counts": {
+            "roots": 1,
+            "unresolved": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 4,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "other",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_other_unity": 1,
+            "bounded_stack_graph_complete": 1,
+            "constructor": 1,
+            "roots": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 5,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 3,
+          "field_root_store_sites": 3,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "other",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 3,
+          "this_receiver_stores": 3,
+          "writer_expression_counts": {
+            "bounded_stack_graph_complete": 3,
+            "instance_field": 3,
+            "roots": 3,
+            "this": 3
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 6,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 1,
+          "field_type": "int",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "int",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "bounded_stack_graph_complete": 1,
+            "instance_field": 1,
+            "roots": 1,
+            "this": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 7,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 0,
+          "field_root_store_sites": 0,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "other",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 0,
+          "this_receiver_stores": 0,
+          "writer_expression_counts": {}
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 8,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "other",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_other_system": 1,
+            "bounded_stack_graph_complete": 1,
+            "constructor": 1,
+            "roots": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 9,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 2,
+          "field_root_store_sites": 0,
+          "field_type": "int",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "int",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 2,
+          "this_receiver_stores": 2,
+          "writer_expression_counts": {
+            "argument": 1,
+            "bounded_stack_graph_complete": 1,
+            "local_unexpanded": 1,
+            "roots": 2
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 10,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 1,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 1,
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 2,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 2,
+          "this_receiver_stores": 2,
+          "writer_expression_counts": {
+            "api_time": 1,
+            "arithmetic": 2,
+            "bounded_stack_graph_complete": 2,
+            "call": 1,
+            "instance_field": 2,
+            "numeric_literal": 1,
+            "roots": 2,
+            "this": 2
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 11,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "other",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 0,
+          "writer_expression_counts": {
+            "roots": 1,
+            "unresolved": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 12,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "other",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_other_unity": 1,
+            "bounded_stack_graph_complete": 1,
+            "constructor": 1,
+            "roots": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 13,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 1,
+          "field_type": "int",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "operand_type": "int",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "bounded_stack_graph_complete": 1,
+            "instance_field": 1,
+            "roots": 1,
+            "this": 1
+          }
+        }
+      ],
+      "constructor_constant_candidate_fields": [
+        0,
+        2
+      ],
+      "distinct_additional_fields": 11,
+      "distinct_call_declarations": 7,
+      "exact_writer_expressions": 7,
+      "original_runtime_values_admitted": false,
+      "primary_fields": [
+        {
+          "anonymous_field": 0,
+          "exact_writer_expressions": 3,
+          "field_type": "color",
+          "writer_sites": [
+            {
+              "bounded_expression_exact": true,
+              "constant_constructor_candidate": false,
+              "constructor": false,
+              "expression": [
+                "call",
+                0,
+                "other_unity",
+                "other",
+                "direct",
+                true,
+                true,
+                false,
+                [
+                  "this"
+                ],
+                [
+                  "field",
+                  3,
+                  "other",
+                  [
+                    "field",
+                    4,
+                    "other",
+                    [
+                      "field",
+                      5,
+                      "other",
+                      [
+                        "this"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "field",
+                  6,
+                  "int",
+                  [
+                    "field",
+                    4,
+                    "other",
+                    [
+                      "field",
+                      5,
+                      "other",
+                      [
+                        "this"
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "named_lifecycle": true,
+              "operations": {
+                "call": 1,
+                "field": 6,
+                "this": 3
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "constant_constructor_candidate": false,
+              "constructor": false,
+              "expression": [
+                "call",
+                1,
+                "color",
+                "UnityEngine.Color::get_black",
+                "direct",
+                true,
+                true,
+                false
+              ],
+              "named_lifecycle": false,
+              "operations": {
+                "call": 1
+              }
+            },
+            {
+              "bounded_expression_exact": false,
+              "constant_constructor_candidate": false,
+              "constructor": false,
+              "expression": null,
+              "named_lifecycle": false,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": true,
+              "constant_constructor_candidate": true,
+              "constructor": true,
+              "expression": [
+                "call",
+                2,
+                "color",
+                "UnityEngine.Color::get_white",
+                "direct",
+                true,
+                true,
+                false
+              ],
+              "named_lifecycle": false,
+              "operations": {
+                "call": 1
+              }
+            }
+          ]
+        },
+        {
+          "anonymous_field": 1,
+          "exact_writer_expressions": 1,
+          "field_type": "float",
+          "writer_sites": [
+            {
+              "bounded_expression_exact": true,
+              "constant_constructor_candidate": false,
+              "constructor": false,
+              "expression": [
+                "call",
+                3,
+                "curve",
+                "UnityEngine.AnimationCurve::Evaluate",
+                "virtual",
+                true,
+                false,
+                true,
+                [
+                  "field",
+                  7,
+                  "other",
+                  [
+                    "call",
+                    4,
+                    "other_system",
+                    "other",
+                    "virtual",
+                    false,
+                    false,
+                    false,
+                    [
+                      "field",
+                      8,
+                      "other",
+                      [
+                        "this"
+                      ]
+                    ],
+                    [
+                      "field",
+                      9,
+                      "int",
+                      [
+                        "this"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "call",
+                  5,
+                  "math",
+                  "UnityEngine.Mathf::Clamp01",
+                  "direct",
+                  true,
+                  true,
+                  false,
+                  [
+                    "field",
+                    10,
+                    "float",
+                    [
+                      "this"
+                    ]
+                  ]
+                ]
+              ],
+              "named_lifecycle": true,
+              "operations": {
+                "call": 3,
+                "field": 4,
+                "this": 3
+              }
+            }
+          ]
+        },
+        {
+          "anonymous_field": 2,
+          "exact_writer_expressions": 3,
+          "field_type": "float",
+          "writer_sites": [
+            {
+              "bounded_expression_exact": true,
+              "constant_constructor_candidate": false,
+              "constructor": false,
+              "expression": [
+                "call",
+                6,
+                "other_unity",
+                "other",
+                "direct",
+                true,
+                true,
+                false,
+                [
+                  "this"
+                ],
+                [
+                  "field",
+                  11,
+                  "other",
+                  [
+                    "field",
+                    12,
+                    "other",
+                    [
+                      "field",
+                      5,
+                      "other",
+                      [
+                        "this"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "field",
+                  13,
+                  "int",
+                  [
+                    "field",
+                    12,
+                    "other",
+                    [
+                      "field",
+                      5,
+                      "other",
+                      [
+                        "this"
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "named_lifecycle": true,
+              "operations": {
+                "call": 1,
+                "field": 6,
+                "this": 3
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "constant_constructor_candidate": false,
+              "constructor": false,
+              "expression": [
+                "f32",
+                "literal"
+              ],
+              "named_lifecycle": false,
+              "operations": {
+                "f32": 1
+              }
+            },
+            {
+              "bounded_expression_exact": false,
+              "constant_constructor_candidate": false,
+              "constructor": false,
+              "expression": null,
+              "named_lifecycle": false,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": true,
+              "constant_constructor_candidate": true,
+              "constructor": true,
+              "expression": [
+                "f32",
+                "literal"
+              ],
+              "named_lifecycle": false,
+              "operations": {
+                "f32": 1
+              }
+            }
+          ]
+        }
+      ],
+      "total_direct_writer_sites": 9
+    }
+  },
+  "artifact": {
+    "id": 15997841999,
+    "name": "wm01-skybox-color-field-writers-47673485336-1",
+    "size_in_bytes": 3600,
+    "digest": "sha256:b3169c0653ea7f72c099246585ef5050b5559b24c979ff5be85b9a40d06df585",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
