@@ -1,0 +1,187 @@
+name: WHITE MESH exact skybox numeric writer and return dependencies
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-skybox-numeric-dependencies.yml
+      - tools/white_mesh_batch/wm01_skybox_numeric_dependencies.py
+      - tools/white_mesh_batch/Wm01SkyboxNumericDependencies.cs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-skybox-numeric-dependencies-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Verify source-free skybox pair receipt and material binding controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
+          python3 -B -m unittest tools.white_mesh_batch.wm01_skybox_numeric_dependencies -v
+      - name: Install bounded public shader translation and SPIR-V tools
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools mono-mcs mono-runtime libmono-cecil-private-cil
+          for tool in vkd3d-compiler spirv-val spirv-dis spirv-opt spirv-cross glslangValidator; do command -v "$tool" >/dev/null; done
+      - name: Compile authored numeric setter analyzer and calibrate exact literal and field provenance
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/wm01-managed-tools"
+          mkdir -m 700 "$d"
+          cecil="$(find /usr/lib/mono/gac/Mono.Cecil -path '*/0.11*/*' -name Mono.Cecil.dll -print -quit)"
+          test -f "$cecil"
+          mcs -r:"$cecil" -out:"$d/audit.exe" tools/white_mesh_batch/Wm01SkyboxNumericDependencies.cs
+          cat >"$d/control.cs" <<'CS'
+          namespace UnityEngine {
+              public static class Shader {
+                  public static int PropertyToID(string p) { return 0; }
+                  public static void SetGlobalTexture(int p, object tex) {}
+                  public static void SetGlobalFloat(string p, float v) {}
+                  public static void SetGlobalFloat(int p, float v) {}
+              }
+          }
+          public class Control {
+              static readonly int A=UnityEngine.Shader.PropertyToID("_A");
+              static readonly int B=UnityEngine.Shader.PropertyToID("_B");
+              static readonly int C=UnityEngine.Shader.PropertyToID("_C");
+              static readonly int D=UnityEngine.Shader.PropertyToID("_D");
+              static readonly int E=UnityEngine.Shader.PropertyToID("_E");
+              static readonly int N=UnityEngine.Shader.PropertyToID("_N");
+              public float val;
+              public Control() { val=1f; }
+              public void Update() { val=val*2f; }
+              static float Calculate(float v) { return v+1f; }
+              public void Run(object t) {
+                  UnityEngine.Shader.SetGlobalTexture(A,t);
+                  UnityEngine.Shader.SetGlobalTexture(B,t);
+                  UnityEngine.Shader.SetGlobalTexture(C,t);
+                  UnityEngine.Shader.SetGlobalTexture(D,t);
+                  UnityEngine.Shader.SetGlobalTexture(E,t);
+                  UnityEngine.Shader.SetGlobalFloat(N,val);
+                  UnityEngine.Shader.SetGlobalFloat("_F",2.0f);
+                  UnityEngine.Shader.SetGlobalFloat("_R",Calculate(val));
+              }
+              public void Other(float v) { UnityEngine.Shader.SetGlobalFloat(UnityEngine.Shader.PropertyToID("_G"),v); }
+          }
+          public class OtherType {
+              public static void Run() { UnityEngine.Shader.SetGlobalFloat("_H",3f); }
+          }
+          CS
+          mcs -target:library -out:"$d/control.dll" "$d/control.cs"
+          printf '%s\n' _A _B _C _D _E _N _F _G _H _R _Missing >"$d/control-names.txt"
+          mono "$d/audit.exe" "$d/control-names.txt" "$d/control-plan.tsv" "$d/control.dll" >"$d/control.txt"
+          python3 -B - "$d" <<'PY'
+          from pathlib import Path
+          from tools.white_mesh_batch.wm01_skybox_numeric_setters import summarize
+          from tools.white_mesh_batch.wm01_skybox_numeric_operands import parse_details
+          from tools.white_mesh_batch.wm01_skybox_numeric_dependencies import parse_census
+          import sys
+          d=Path(sys.argv[1]);names=set((d/"control-names.txt").read_text().splitlines())
+          rows,details=parse_details((d/"control-plan.tsv").read_text(),names)
+          n=next(x for x in details if x["prop"]=="_N")
+          assert n["kind"]=="direct_this_field" and n["operand_name"]=="val" and n["operand_type"]==n["value_type"]=="System.Single"
+          f=next(x for x in details if x["prop"]=="_F")
+          assert f["kind"]=="literal_f32" and f["literal"]=="40000000" and f["value_type"]=="System.Single"
+          q=summarize({"numeric":names-{"_A","_B","_C","_D","_E"}},rows,{"_A","_B","_C","_D","_E"})["numeric"]
+          assert q["unique_numeric_inputs"]==6 and q["inputs_with_exact_setter"]==5
+          assert q["inputs_with_same_texture_caller_type_setter"]==4 and q["inputs_with_same_texture_caller_method_setter"]==3
+          assert q["value_producer_instance_field"]==1 and q["value_producer_numeric_literal"]==2 and q["value_producer_argument"]==1
+          assert q["property_id_mode_single_cctor_field"]==1 and q["property_id_mode_direct_property_id"]==1
+          c=parse_census((d/"control-plan.tsv.deps.tsv").read_text())
+          assert c["direct_fields_distinct"]==c["direct_fields_unique_definitions"]==1
+          assert c["writer_store_sites"]==c["writer_this_receiver_exact"]==2
+          assert c["distinct_writer_lifecycle_named_methods"]==1 and c["writer_constructor_store_sites"]==1
+          assert c["writer_expr_arithmetic"]==1 and c["writer_expr_bounded_stack_graph_complete"]==2
+          assert c["method_result_setter_sites"]==c["callee_declaration_exact"]==c["callee_managed_body"]==1
+          assert c["return_expr_roots"]==c["return_expr_arithmetic"]==c["return_expr_bounded_stack_graph_complete"]==1
+          assert c["setter_expr_roots"]==5
+          print("WM01_NUMERIC_DEPENDENCY_AUTHORED_CONTROL=PASS")
+          PY
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Trace exact numeric field writes and method return dependencies
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-scene-context-safe"
+          timeout 4500s python3 -B -m tools.white_mesh_batch.wm01_skybox_numeric_dependencies --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --run-id "$WM01_LAYOUT_RUN_ID" --exe "$RUNNER_TEMP/wm01-managed-tools/audit.exe" --out "$RUNNER_TEMP/wm01-scene-context-safe/context.json"
+      - name: Publish bounded context aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-skybox-numeric-dependencies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm01-scene-context-safe/context.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove private source staging
+        if: always()
+        run: |
+          rm -rf zip2-original "$RUNNER_TEMP/wm01-scene-context-safe" "$RUNNER_TEMP/wm01-managed-tools"
