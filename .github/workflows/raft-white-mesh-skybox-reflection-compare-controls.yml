@@ -1,0 +1,26 @@
+name: WHITE MESH source-free skybox reflection comparison controls
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-skybox-reflection-compare-controls.yml
+      - tools/white_mesh_batch/wm01_skybox_reflection_compare.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch
+      - name: Verify exact coordinate, stale control, face swap and nonfinite rejection
+        run: python3 -B -m unittest tools.white_mesh_batch.wm01_skybox_reflection_compare -v
