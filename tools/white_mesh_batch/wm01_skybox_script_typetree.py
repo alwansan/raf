@@ -36,57 +36,101 @@ def graft(base,generated,fields):
     need(all(by[k].m_Type.startswith("PPtr<") and [n.m_Name for n in by[k].m_Children]==["m_FileID","m_PathID"] for k in fields))
     return TypeTreeNode(base.m_Level,base.m_Type,base.m_Name,base.m_ByteSize,base.m_Version,b+g[len(b):],m_MetaFlag=base.m_MetaFlag if base.m_MetaFlag is not None else 0)
 
+def safe_error(e):
+    # Never emit exception messages or paths from source metadata.
+    return type(e).__name__ if type(e).__name__ in ("AssertionError","ValueError","TypeError","RuntimeError","ImportError","AttributeError","KeyError","OSError","EOFError","IndexError","TypeTreeError") else "OtherError"
+
+def load_generator(factory,version,paths,assembly):
+    q=dict(attempted=0,loaded=0,load_errors={},target_assembly_loaded=False,core_assembly_loaded=False,mscorlib_loaded=False)
+    try:gen=factory(version)
+    except Exception as e:q.update(state="initialization_failed",error=safe_error(e));return None,q
+    # The generator can reject duplicate assembly identities or unsupported DLL
+    # metadata. Record each failure, never treat rejection as a successful load.
+    # Load the exact target and core dependencies first, deterministic thereafter.
+    target=assembly+".dll"
+    priority={"mscorlib.dll":0,"netstandard.dll":1,"UnityEngine.CoreModule.dll":2,"UnityEngine.dll":3,target:4}
+    for p in sorted(paths,key=lambda p:(priority.get(p.name,5),p.name)):
+        q["attempted"]+=1
+        try:
+            gen.load_dll(p.read_bytes())
+        except Exception as e:
+            k=safe_error(e);q["load_errors"][k]=q["load_errors"].get(k,0)+1
+            continue
+        q["loaded"]+=1
+        if p.name==target:q["target_assembly_loaded"]=True
+        if p.name=="UnityEngine.CoreModule.dll":q["core_assembly_loaded"]=True
+        if p.name=="mscorlib.dll":q["mscorlib_loaded"]=True
+    q["state"]="required_assemblies_loaded" if all(q[k] for k in ("target_assembly_loaded","core_assembly_loaded","mscorlib_loaded")) else "required_assembly_unproved"
+    return (gen if q["state"]=="required_assemblies_loaded" else None),q
+
 def decode(obj,head,identity,fields,paths,generators):
     from UnityPy.helpers.TypeTreeGenerator import TypeTreeGenerator
     from UnityPy.helpers import TypeTreeHelper
     from UnityPy.streams import EndianBinaryWriter
     raw=obj.get_raw_data();need(0<len(raw)==obj.byte_size<=1024**2)
-    result=dict(bytes=len(raw),embedded_node_present=bool(obj.serialized_type and obj.serialized_type.node),base_fields=len(head),missing_target_fields=sum(k not in head for k in fields))
+    result=dict(bytes=len(raw),embedded_node_present=bool(obj.serialized_type and obj.serialized_type.node),base_fields=len(head),missing_target_fields=sum(k not in head for k in fields),phase="strict_prior_read")
     try:
         strict=obj.read_typetree(check_read=True)
         result["prior_strict_read"]="complete"
         if set(fields)<=set(strict):result["source"]="embedded_or_default";full=strict;node=obj._get_typetree_node()
         else:full=None
-    except Exception:result["prior_strict_read"]="failed";full=None
+    except Exception as e:result["prior_strict_read"]="failed";result["prior_strict_error"]=safe_error(e);full=None
     if full is None:
         result["source"]="generated_custom_fields"
-        base=obj._get_typetree_node()
+        result["phase"]="base_header"
+        try:base=obj._get_typetree_node()
+        except Exception as e:
+            result.update(admission="base_header_unproved",error=safe_error(e));return None,result
         # Version is taken from exact authenticated serialized file.
         version=obj.assets_file.unity_version
         need(type(version) is str and 0<len(version)<=64)
-        if version not in generators:
-            need(len(generators)<4)
-            gen=TypeTreeGenerator(version)
-            for p in paths:gen.load_dll(p.read_bytes())
-            generators[version]=gen
-        gen=generators[version]
         a,n,c=identity;fullname=n+"."+c if n else c
-        try:
-            generated=gen.get_nodes_up(a,fullname)
-            node=graft(base,generated,fields)
-        except Exception:
-            result["admission"]="generated_schema_unproved";return None,result
+        result["phase"]="generator_assembly_load"
+        key=(version,a)
+        if key not in generators:
+            need(len(generators)<4)
+            generators[key]=load_generator(TypeTreeGenerator,version,paths,a)
+        gen,load=generators[key];result["generator_load"]=load
+        if gen is None:
+            result["admission"]="required_generator_assembly_unproved";return None,result
+        result["phase"]="generator_custom_schema"
+        try:generated=gen.get_nodes_up(a,fullname)
+        except Exception as e:
+            result.update(admission="generated_schema_unproved",error=safe_error(e));return None,result
+        result["phase"]="graft_original_header"
+        result["generated_children"]=len(generated.m_Children)
+        result["generated_header_names_exact"]=tuple(x.m_Name for x in generated.m_Children[:len(BASE)])==BASE
+        result["original_base_header_names_exact"]=tuple(x.m_Name for x in base.m_Children)==BASE
+        result["generated_exact_target_count"]=sum(k in {x.m_Name for x in generated.m_Children} for k in fields)
+        try:node=graft(base,generated,fields)
+        except Exception as e:
+            result.update(admission="generated_header_or_field_schema_unproved",error=safe_error(e));return None,result
         result["generated_target_fields"]=sum(k in {x.m_Name for x in node.m_Children} for k in fields)
+        result["phase"]="strict_generated_read"
         try:full=obj.read_typetree(nodes=node,check_read=True)
-        except Exception:
-            result["admission"]="strict_generated_read_failed";return None,result
+        except Exception as e:
+            result.update(admission="strict_generated_read_failed",error=safe_error(e));return None,result
+    result["phase"]="header_compare"
     result["header_exact"]=all(k in full and k in head and full[k]==head[k] for k in BASE)
     if not result["header_exact"] or not all(k in full for k in fields):
         result["admission"]="header_or_fields_unproved";return None,result
     # Independently serialize in memory; do not call save_typetree/set_raw_data.
+    result["phase"]="raw_roundtrip"
     try:
         w=EndianBinaryWriter(endian=obj.reader.endian)
         TypeTreeHelper.write_typetree(full,node,w,obj.assets_file)
         result["exact_raw_roundtrip"]=w.bytes==raw
-    except Exception:result["exact_raw_roundtrip"]=False
+    except Exception as e:result["exact_raw_roundtrip"]=False;result["error"]=safe_error(e)
     if not result["exact_raw_roundtrip"]:
         result["admission"]="raw_roundtrip_unproved";return None,result
-    result["admission"]="strict_full_body_header_roundtrip_exact"
+    result["phase"]="complete";result["admission"]="strict_full_body_header_roundtrip_exact"
     return full,result
 
 def scan(ctx,plan,paths,o):
+    o["script_layout_phase"]="reproduce_permissive_scan"
     old_candidates,old_scan=ORIGINAL_SCAN(ctx,plan)
     need(old_scan["caller_type_instances"]==2 and old_scan["distinct_setter_caller_types"]==1 and all(len(x)==2 and all(s=="field_absent" for s,_,_ in x) for x in old_candidates.values()))
+    o["script_layout_phase"]="admit_exact_script_identity"
     g,chosen,chains,owner,owners,file=ctx
     keys={(x["assembly"],x["namespace"],x["cls"]) for x in plan};need(len(keys)==1)
     identity=next(iter(keys));fields={x["fields"][0][0]:x["fields"][0][1] for x in plan};need(len(fields)==5 and all(len(x["fields"])==1 for x in plan))
@@ -111,6 +155,7 @@ def scan(ctx,plan,paths,o):
             return cache[k]
         except Exception:return None
     candidates={x["prop"]:[] for x in plan};diagnostics=[];generators={};matches=0;headers=0
+    o["script_layout_phase"]="strict_target_instance_scan";o["script_layout_partial_instances"]=diagnostics
     scene_ids=set(g.table)
     for n in sorted(owners):
         for obj in file(n).objects.values():
@@ -120,15 +165,19 @@ def scan(ctx,plan,paths,o):
             if d is None or script_identity(n,d)!=identity:continue
             matches+=1;need(matches<=2)
             scene=n==owner and obj.path_id in scene_ids
-            full,diag=decode(obj,d,identity,fields,paths,generators)
+            try:full,diag=decode(obj,d,identity,fields,paths,generators)
+            except Exception as e:full=None;diag=dict(admission="unexpected_instance_decode_failure",error=safe_error(e))
             diagnostics.append(diag)
             for row in plan:
                 if full is None:s,k="full_script_layout_unproved",None
                 else:s,k=operand.field_candidate(full,row["fields"],resolve,lookup,n,script_identity)
                 candidates[row["prop"]].append((s,k,scene))
+    o["script_layout_phase"]="compare_instance_population"
     need(headers==76161 and matches==2)
+    o.pop("script_layout_partial_instances",None)
     o["script_layout"]={"instances":diagnostics,"both_strict_full_body_roundtrip_exact":all(x["admission"]=="strict_full_body_header_roundtrip_exact" for x in diagnostics),
         "generated_schema_versions":len(generators),"original_asset_modified":False}
+    o["script_layout_phase"]="complete"
     return candidates,old_scan
 
 ORIGINAL_SCAN=operand.scan
@@ -165,6 +214,21 @@ class Controls(unittest.TestCase):
         self.assertEqual(len(base.m_Children),4);self.assertEqual(q.m_Children[1].m_MetaFlag,1)
         self.assertEqual(q.m_Children[4].m_Name,"tex")
         with self.assertRaises(ValueError):graft(base,generated,{"unknown":"UnityEngine.Texture2D"})
+    def test_generator_load_failure_isolated(self):
+        from tempfile import TemporaryDirectory
+        class Fake:
+            def __init__(self,v):pass
+            def load_dll(self,b):
+                if b==b"bad":raise AssertionError()
+        with TemporaryDirectory() as d:
+            root=Path(d);files=[]
+            for name,raw in (("mscorlib.dll",b"ok"),("UnityEngine.CoreModule.dll",b"ok"),("Target.dll",b"ok"),("Other.dll",b"bad")):
+                p=root/name;p.write_bytes(raw);files.append(p)
+            g,q=load_generator(Fake,"2021.3.45f2",files,"Target")
+            self.assertIsNotNone(g);self.assertEqual(q["loaded"],3);self.assertEqual(q["load_errors"],{"AssertionError":1})
+            files[2].write_bytes(b"bad")
+            g,q=load_generator(Fake,"2021.3.45f2",files,"Target")
+            self.assertIsNone(g);self.assertEqual(q["state"],"required_assembly_unproved")
     def test_grafted_binary_roundtrip(self):
         import struct
         from UnityPy.helpers.TypeTreeNode import TypeTreeNode as N
