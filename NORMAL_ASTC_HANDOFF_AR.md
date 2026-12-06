@@ -34,8 +34,18 @@
 python3 qa/normal_astc_private_bridge.py /private/scratch/manifest.json /usr/bin/astcenc
 ```
 
-الجسر يفرض السلسلة الكاملة وهويات الملفات المحلية، ويقارن 4 مرشحين: packed/native × thorough/weighted exhaustive، ASTC4x4 LDR، كل mip مستقلة، لا إعادة تحجيم أو توليد mip. يقيس المرشح نسبة إلى packed الأصلي؛ يقيس native أيضاً كمرجع منفصل، ويشترط أولاً تطابق حاصل R*A وG لكل texel مع native. مقياس الترشيح يقيّم 64 نقطة لكل mip صحيح و3*64 نقاط للـLOD الكسري بين كل مستويين، مع clamp-to-edge؛ 4 سلاسل / 41 mip تعني 9,728 عينة لكل مرشح على هذه الشبكة، لا جميع نقاط UV. يحسب raw product/green وأخطاء العينات والمقاييس الزاوية وفق نموذج افتراضي معلن، وليس دليلاً على shader decode أو sampler الحقيقي. حجم ASTC4x4 النظري للدفعة 3,233,216 بايت مقابل 12,932,432 RGBA8 (لا قياس للذاكرة). لا يخزن المرشح النهائي ولا يصدر أصولاً؛ يعيد فقط aggregate آمن ويزيل scratch. وضع self-test لا يستدعي الأصل. [47609356053](https://github.com/alwansan/raf/actions/runs/47609356053) قيد التنفيذ عند إعداد التسليم؛ لا يُعتمد الجسر حتى نجاحه.
+الجسر يفرض السلسلة الكاملة وهويات الملفات المحلية، ويقارن 4 مرشحين: packed/native × thorough/weighted exhaustive، ASTC4x4 LDR، كل mip مستقلة، لا إعادة تحجيم أو توليد mip. يقيس المرشح نسبة إلى packed الأصلي؛ يقيس native أيضاً كمرجع منفصل، ويشترط أولاً تطابق حاصل R*A وG لكل texel مع native. مقياس الترشيح يقيّم 64 نقطة لكل mip صحيح و3*64 نقاط للـLOD الكسري بين كل مستويين، مع clamp-to-edge؛ 4 سلاسل / 41 mip تعني 9,728 عينة لكل مرشح على هذه الشبكة، لا جميع نقاط UV. يحسب raw product/green وأخطاء العينات والمقاييس الزاوية وفق نموذج افتراضي معلن، وليس دليلاً على shader decode أو sampler الحقيقي. حجم ASTC4x4 النظري للدفعة 3,233,216 بايت مقابل 12,932,432 RGBA8 (لا قياس للذاكرة). لا يخزن المرشح النهائي ولا يصدر أصولاً؛ يعيد فقط aggregate آمن ويزيل scratch. وضع self-test لا يستدعي الأصل. [47609356053](https://github.com/alwansan/raf/actions/runs/47609356053) ناجح؛ تم إثبات تثبيت النسخ المحددة ومرور جميع بوابات التكامل والاختبارات السلبية في سجل job145955226510. لم تُختبر الأصول الأصلية في هذا التشغيل.
 
 ## بوابات تالية
 
 البيانات المرجعية للدفعة معروفة للـWM، فلا تُكرر اختبارات الاصطناعي ولا تدخل البيانات إلى هذا الفرع. عند نجاح الجسر، يختار العامل مرشحاً بناء على نتائج المصدر، ويثبت ترميز كل mip مستقل، هوية المصدر، sampler الأصل الفعلي، ثم يختبر المرشح على نفس المشهد/المادة/الشيدر والقناة الأصلية بتجربة A/B/A. لا يلزم أن يكون أي ترميز أفضل من الآخر لكل العينات. لا يتم اعتماد أي إنتاج أو XAPK أو استنتاج توافق GPU الهاتف من هذه الخطوة.
+
+## فحص حدود UV وفق sampler المصدر
+
+أضيف [normal_edge_filter_contract.py](qa/normal_edge_filter_contract.py) blob `ada2c870dcc0c403ceaa900d31f6fc14db835a42`، commit `5886e7ec1133baf574a4cb38f893f4c479bae53e`. يقبل سلسلة packed/native/candidate المفكوكة مسبقاً عبر manifest محلي RAFT_NORMAL_FILTER_INPUT_V1 (المستويات والملفات والبصمات وفق `normal_filter_source_contract.py`) وملف JSON خاص يتضمن حقول sampler الستة كما يعيدها `source_sampler` في WM: filter_mode, aniso, mip_bias_bits, wrap_u, wrap_v, wrap_w. يجب أن تكون القيم موثقة لدى العامل لا مفترضة. يدعم point / bilinear-nearest-mip / trilinear وRepeat / Clamp / Mirror لكل محور. يرفض القيم الأخرى بما فيها MirrorOnce دون تخمين. ينفذ 132 إحداثية حافة/زاوية لكل LOD على شبكة Q16، تشمل قبل وبعد 0 و1 بربع texel تقريباً. يختبر LOD الكسري 0.25/0.75 للجميع ويضيف 0.5 للـtrilinear فقط لتجنب تعادل nearest-mip. يفصل مقاييس R*A وG لكل محور وزاوية ومستوى، ولا يطبع محتوى العينات أو hashes الخاصة. لا يحاكي anisotropy أو mip bias أو implicit derivatives ولا يثبت sampler الفعلي أو GPU أو shader. يمكن استدعاء compare مباشرة في مرحلة فك الضغط الخاصة لتجنب إعادة الترميز.
+
+```bash
+python3 qa/normal_edge_filter_contract.py /private/scratch/mip-manifest.json /private/scratch/sampler.json
+```
+
+[47610133719](https://github.com/alwansan/raf/actions/runs/47610133719): ستة controls مؤلفة؛ كانت قيد التنفيذ عند إعداد هذه الإضافة. لا تستخدم أداة الحواف حتى قبول الاختبار. لا مصدر خاص في المختبر.
