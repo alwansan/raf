@@ -1,0 +1,225 @@
+{
+  "run_id": 47660212716,
+  "run_attempt": 1,
+  "job_id": 146115800848,
+  "head_sha": "fdc83273077428717bc69d185f51d8533e35ca60",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_numeric_values_verified": false,
+    "exact_field_definitions": 4,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "runtime_field_write_order_verified": false,
+    "status": "OBSERVED_VERTEX_FIELD_PROVIDERS",
+    "vertex_provider_rows": [
+      {
+        "exact_field": {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 2,
+          "distinct_writer_methods": 3,
+          "field_root_store_sites": 1,
+          "field_type": "float",
+          "finite_literal_stores": 2,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 4,
+          "this_receiver_stores": 4,
+          "writer_expression_counts": {
+            "arithmetic": 2,
+            "bounded_stack_graph_complete": 3,
+            "instance_field": 6,
+            "local_unexpanded": 2,
+            "numeric_literal": 2,
+            "roots": 4,
+            "this": 2
+          }
+        },
+        "operand_kind": "direct_this_field",
+        "ordinal": 2,
+        "receiver_field": null,
+        "receiver_kind": "this",
+        "setter_expression_counts": {
+          "bounded_stack_graph_complete": 1,
+          "instance_field": 1,
+          "roots": 1,
+          "this": 1
+        }
+      },
+      {
+        "exact_field": {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 2,
+          "distinct_writer_methods": 3,
+          "field_root_store_sites": 1,
+          "field_type": "float",
+          "finite_literal_stores": 2,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 4,
+          "this_receiver_stores": 4,
+          "writer_expression_counts": {
+            "arithmetic": 2,
+            "bounded_stack_graph_complete": 3,
+            "instance_field": 6,
+            "local_unexpanded": 2,
+            "numeric_literal": 2,
+            "roots": 4,
+            "this": 2
+          }
+        },
+        "operand_kind": "direct_this_field",
+        "ordinal": 6,
+        "receiver_field": null,
+        "receiver_kind": "this",
+        "setter_expression_counts": {
+          "bounded_stack_graph_complete": 1,
+          "instance_field": 1,
+          "roots": 1,
+          "this": 1
+        }
+      },
+      {
+        "exact_field": {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 2,
+          "distinct_writer_methods": 3,
+          "field_root_store_sites": 1,
+          "field_type": "float",
+          "finite_literal_stores": 2,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 4,
+          "this_receiver_stores": 4,
+          "writer_expression_counts": {
+            "arithmetic": 2,
+            "bounded_stack_graph_complete": 3,
+            "instance_field": 6,
+            "local_unexpanded": 2,
+            "numeric_literal": 2,
+            "roots": 4,
+            "this": 2
+          }
+        },
+        "operand_kind": "direct_this_field",
+        "ordinal": 7,
+        "receiver_field": null,
+        "receiver_kind": "this",
+        "setter_expression_counts": {
+          "bounded_stack_graph_complete": 1,
+          "instance_field": 1,
+          "roots": 1,
+          "this": 1
+        }
+      },
+      {
+        "exact_field": {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": true,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 1,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 1,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": true,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "bounded_stack_graph_complete": 1,
+            "numeric_literal": 1,
+            "roots": 1
+          }
+        },
+        "operand_kind": "other_field_receiver",
+        "ordinal": 37,
+        "receiver_field": {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "other",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 0,
+          "not_serialized": false,
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_other_unity": 1,
+            "bounded_stack_graph_complete": 1,
+            "constructor": 1,
+            "roots": 1
+          }
+        },
+        "receiver_kind": "instance_field",
+        "setter_expression_counts": {
+          "bounded_stack_graph_complete": 1,
+          "instance_field": 2,
+          "roots": 1,
+          "this": 1
+        }
+      }
+    ],
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15992541146,
+    "name": "wm01-skybox-vertex-field-providers-47660212716-1",
+    "size_in_bytes": 3072,
+    "digest": "sha256:1ad7f990fa35b6f50f02b87610b4fd6c99fa4bfe23dedb119f08b38fb4d38a7b",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
