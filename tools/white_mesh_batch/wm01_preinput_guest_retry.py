@@ -125,7 +125,13 @@ class Controls(unittest.TestCase):
 
 def main():
     p=argparse.ArgumentParser()
-    for k in ("transport","apk","root","build","layer"):p.add_argument("--"+k,required=True,type=Path)
-    p.add_argument("--run-id",required=True);p.add_argument("--arm",required=True,choices=("baseline","observed"))
-    a=p.parse_args();return run(a.transport,a.apk,a.root,a.run_id,a.build,a.arm,a.layer)
+    p.add_argument("--self-test",action="store_true")
+    for k in ("transport","apk","root","build","layer"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--run-id");p.add_argument("--arm",choices=("baseline","observed"))
+    a=p.parse_args()
+    if a.self_test:
+        suite=unittest.defaultTestLoader.loadTestsFromTestCase(Controls)
+        return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 2
+    if not all((a.transport,a.apk,a.root,a.run_id,a.build,a.arm,a.layer)):p.error("all transport arguments required")
+    return run(a.transport,a.apk,a.root,a.run_id,a.build,a.arm,a.layer)
 if __name__=="__main__":raise SystemExit(main())
