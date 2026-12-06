@@ -1,0 +1,125 @@
+{
+  "run_id": 47606856677,
+  "run_attempt": 1,
+  "job_id": 145947329233,
+  "head_sha": "bb27bd18df70913d9100ca87a773e97c2fc1250a",
+  "conclusion": "success",
+  "authored_controls": 6,
+  "observation": {
+    "XAPK": false,
+    "authored_18_face_mip_control_pass": true,
+    "bc6h_samples": {
+      "alpha_one": 48,
+      "exact_center_candidates": 48,
+      "samples": 48,
+      "tolerance_center_candidates": 48
+    },
+    "bc6h_supported": true,
+    "clean_exit": true,
+    "exact_guest_storage": true,
+    "game_runtime": false,
+    "half_rollback_exact": true,
+    "half_samples": {
+      "alpha_one": 48,
+      "exact_center_candidates": 48,
+      "samples": 48,
+      "tolerance_center_candidates": 48
+    },
+    "original_face_order_verified": false,
+    "original_shader_hdr_decode_verified": false,
+    "original_signedness_verified": false,
+    "physical_phone": false,
+    "same_coordinate_exact": 48,
+    "same_coordinate_tolerance": 48,
+    "source_sampler_restored": true,
+    "status": "OBSERVED_ANDROID_CUBEMAP_SAMPLE_CANDIDATES",
+    "white_mesh_repair_verified": false
+  },
+  "stage": {
+    "XAPK": false,
+    "alpha_one_authored": true,
+    "bc6h_bytes": 131232,
+    "candidate_faces": 6,
+    "candidate_mips": 8,
+    "decoded_rgb_half_exact": true,
+    "exact_historical_bc6h_census": true,
+    "face_major_candidate": true,
+    "game_runtime": false,
+    "original_dimension_semantics_verified": false,
+    "original_face_order_verified": false,
+    "original_payload_exported": false,
+    "original_sampler_observed": true,
+    "original_shader_hdr_decode_verified": false,
+    "original_signedness_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "provider_rehashed": true,
+    "rgba_half_bytes": 1048560,
+    "source_owners_rehashed": true,
+    "status": "PREPARED_PRIVATE_CUBEMAP_CANDIDATES",
+    "unsigned_candidate": true,
+    "white_mesh_repair_verified": false
+  },
+  "native_verify": {
+    "XAPK": false,
+    "actual_android_target_bundle": true,
+    "android_bundle_face_mip_slices_exact": 96,
+    "assets": [
+      {
+        "face_mip_slices_exact": 48,
+        "format": 24,
+        "payload_bytes": 131232,
+        "source_sampler_exact": true
+      },
+      {
+        "face_mip_slices_exact": 48,
+        "format": 17,
+        "payload_bytes": 1048560,
+        "source_sampler_exact": true
+      }
+    ],
+    "bundle": [
+      {
+        "face_mip_slices_exact": 48,
+        "format": 24,
+        "payload_bytes": 131232,
+        "source_sampler_exact": true
+      },
+      {
+        "face_mip_slices_exact": 48,
+        "format": 17,
+        "payload_bytes": 1048560,
+        "source_sampler_exact": true
+      }
+    ],
+    "candidate_face_major": true,
+    "candidate_raw_compressed_bytes_exact": true,
+    "candidate_unsigned": true,
+    "decoded_rgba_half_bytes_exact": true,
+    "editor_phase": "complete",
+    "game_runtime": false,
+    "native_asset_face_mip_slices_exact": 96,
+    "original_dimension_semantics_verified": false,
+    "original_face_order_verified": false,
+    "original_payload_exported": false,
+    "original_sampler_observed": true,
+    "original_shader_hdr_decode_verified": false,
+    "original_signedness_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_PRIVATE_ORIGINAL_DERIVED_CUBEMAP_CANDIDATES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15970016706,
+    "name": "wm01-cube-vulkan-sample-47606856677-1",
+    "size_in_bytes": 2239,
+    "digest": "sha256:ec6369da4a321cf9a36c9b6153318e7543256f921f26e9cac4bd175b07396cd1",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
