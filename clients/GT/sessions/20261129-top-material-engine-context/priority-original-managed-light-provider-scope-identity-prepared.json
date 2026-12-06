@@ -1,0 +1,58 @@
+{
+  "status": "PREPARED_EXACT_SCOPE_IDENTITY_AND_EXPLICIT_FORWARDER_CENSUS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47586376620,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json",
+  "prior_receipt_blob": "3959978ed9df2a7a8da463f4eeac173aef0eb3a4",
+  "scanner": "tools/gt_original_light_provider_scope_identity/Program.cs",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-scope-identity.yml",
+  "scope_rows": [
+    "ambient_return",
+    "ambient_parameter",
+    "sky_reflection_return",
+    "sky_reflection_parameter"
+  ],
+  "expected_counts": [
+    4,
+    1,
+    7,
+    2
+  ],
+  "scope_mask_bits": [
+    "assembly_name",
+    "version",
+    "culture",
+    "public_key_token"
+  ],
+  "scope_mask_other": 16,
+  "endpoint_states": [
+    "direct_definition",
+    "explicit_forwarder_definition",
+    "missing_exact_provider",
+    "missing_type",
+    "ambiguous_or_unsupported",
+    "cycle_or_hop_limit"
+  ],
+  "pair_states": [
+    "same_exact_endpoint",
+    "different_exact_endpoints",
+    "reference_only",
+    "definition_only",
+    "neither"
+  ],
+  "controls": [
+    16,
+    14,
+    16,
+    16
+  ],
+  "actual_observed": false,
+  "strict_gate_unchanged": true,
+  "method_signature_resolution_verified": false,
+  "original_runtime_binding_verified": false,
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe all authored controls and prior aggregate replay before considering exact endpoint candidates; no name-only equivalence, runtime or original argument inference."
+}
