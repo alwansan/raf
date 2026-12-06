@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_BOUNDED_LEDGER_REVALIDATION_PASS",
+  "run": 47607712360,
+  "job": 145950023240,
+  "conclusion": "success",
+  "repair_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/ledger-consolidation-repair-47606977016.json",
+  "controls_passed": 11,
+  "observed": {
+    "device_proof_workstreams": 0,
+    "milestones": 6,
+    "native_build_latest_result_unverified": true,
+    "original_source_sha_pinned": true,
+    "owner_device_water_error_count": 42229,
+    "remaining_postvendor_dummy_material_docs": 770,
+    "source_owner_count": 82,
+    "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+    "workstreams": 12
+  },
+  "historical_baseline_counts_not_fresh_inventory": true,
+  "live_plan_state_bytes": [
+    229524,
+    220198
+  ],
+  "manifest_parts": 31,
+  "guard_limit_bytes": 262144,
+  "guard_unchanged": true,
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
