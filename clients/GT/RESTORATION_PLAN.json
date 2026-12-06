@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_palette_upstream_inputs_checkpoint": {
-    "status": "PREPARED_ORIGINAL_AMBIENT_UPSTREAM_CONSTRUCTOR_CFG_INPUTS",
+    "status": "ACTUAL_SYNTHETIC_FAILURE_CORRECTED_RETRY_PREPARED",
     "base": "3aab7ef6ceba8e6dab4835104c1382a369a7258e",
     "prior_run": 47667877463,
     "prior_receipt_blob": "feb13d1604bcad1da8dedcdddf842b346c534915",
@@ -22,7 +22,16 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-constructor-inputs-prepared.json",
-    "next": "Observe 409 controls and exact replay; inspect remaining unsupported stack paths and authenticated source field roots. Only then join eligible serialized identities to source assets."
+    "next": "Observe corrected push. Require all 409 controls, unchanged original aggregate replay, 151 providers authenticated before and after, independent upstream CFG input census and cleanup. If synthetic fixture fails, use printed ordinal; no original input evidence inferred from failure.",
+    "failed_head": "9d36d3d836f2e8bdd34d72bdff740958fc098b6c",
+    "failed_run": 47668306376,
+    "failed_job": 146141280098,
+    "runner_guard_run": 47668306443,
+    "plan_guard_run": 47668306382,
+    "failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-upstream-inputs-failure-47668306376.json",
+    "corrected_source_blob": "d8986149250ebffe15a6cf837a21fa139f34e501",
+    "corrected_workflow_blob": "7f14c6c010b7bafcfe517a98d19b81bad9b9f0b0",
+    "retry_run": null
   },
   "latest_g6_original_managed_light_palette_construction_checkpoint": {
     "status": "ACTUAL_ORIGINAL_AMBIENT_SEVEN_CONSTRUCTOR_STORES_TWO_UPSTREAM_CALLS_PASS",

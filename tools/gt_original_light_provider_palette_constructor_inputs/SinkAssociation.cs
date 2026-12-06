@@ -1598,7 +1598,7 @@ internal static partial class Program
     }
     private static void SinkAssociationSelftest()
     {
-        int n=0;void Check(bool b){n++;if(!b)throw new InvalidOperationException("sink_association_fixture_"+n);}
+        int n=0;void Check(bool b){n++;if(!b){Console.Error.WriteLine("GT_MANAGED_LIGHT_SINK_ASSOCIATION_SYNTHETIC_FAILED="+n);throw new InvalidOperationException("sink_association_fixture_"+n);}}
         using var asm=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("SinkAssociationFixture",new Version(1,0)),"SinkAssociationFixture",ModuleKind.Dll);
         var mod=asm.MainModule;
         var t=new TypeDefinition("Fixtures","Caller",TypeAttributes.Public,mod.TypeSystem.Object);mod.Types.Add(t);
@@ -1886,7 +1886,8 @@ internal static partial class Program
         var fiNo=ArgumentProducers.ConstructorStackOrigins(fixtureCaller,newsite,64);
         Check(fiNo.Result.Outcome==0&&fiNo.Terminals.Count==0);
         var fiEntry=ArgumentProducers.ConstructorStackOrigins(fixtureCaller,fixtureCaller.Body.Instructions[0],0);
-        Check(fiEntry.Result.Outcome==1&&fiEntry.Terminals.Count==0);
+        // A non-call, non-store, non-return instruction is rejected before CFG tracing.
+        Check(fiEntry.Result.Outcome==0&&fiEntry.Terminals.Count==0);
         Check(fi.Origins[0].Kind==2&&fi.Origins[0].Match==2);
         Console.WriteLine("GT_MANAGED_LIGHT_SINK_ASSOCIATION_SELFTEST_PASS="+n);
     }
