@@ -1,0 +1,83 @@
+{
+  "run_id": 47629096001,
+  "run_attempt": 1,
+  "job_id": 146017238442,
+  "head_sha": "55a94eb9562de45ac7eb2c27ab5b9b1a8304965b",
+  "conclusion": "success",
+  "authored_controls": 5,
+  "observation": {
+    "XAPK": false,
+    "actual_global_setter_verified": false,
+    "black_sky_root_cause_verified": false,
+    "candidate_groups": {
+      "texture2D": {
+        "counts": {
+          "image_inputs": 3,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 3
+        },
+        "serialized_edge_states": {
+          "field_absent": 6
+        }
+      },
+      "textureCube": {
+        "counts": {
+          "image_inputs": 2,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 2
+        },
+        "serialized_edge_states": {
+          "field_absent": 4
+        }
+      }
+    },
+    "exact_original_pair_reproduced": true,
+    "game_runtime": false,
+    "managed_files_rehashed": true,
+    "operand_classes": {
+      "this_field_chain": 5
+    },
+    "original_payload_exported": false,
+    "original_texture_argument_verified": false,
+    "original_texture_payload_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "scan": {
+      "all_behaviour_headers_decoded": true,
+      "attempted_body_bytes": 32351148,
+      "behaviour_headers": 76161,
+      "caller_type_instances": 2,
+      "caller_types_with_serialized_instances": 1,
+      "decoded_behaviours": 76161,
+      "distinct_setter_caller_types": 1,
+      "owner_count": 82,
+      "script_identity_admitted": 76160,
+      "selected_scene_caller_type_instances": 0
+    },
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SKYBOX_TEXTURE_OPERANDS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15978577645,
+    "name": "wm01-skybox-texture-operands-47629096001-1",
+    "size_in_bytes": 703,
+    "digest": "sha256:c78291bcc849c3c077b3e171ce285fe1e948e988b2d0e3df45046ccddbf75b3f",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
