@@ -1,0 +1,26 @@
+name: RAFT four-chain normal aggregate gate controls
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/normal-astc-batch-controls.yml'
+      - 'qa/normal_astc_batch_gate.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-normal-batch-gate-controls
+  cancel-in-progress: false
+jobs:
+  batch-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test exact safe aggregate partitions without source or encoder
+        run: |
+          set -euo pipefail
+          python3 qa/normal_astc_batch_gate.py --self-test
+          echo NORMAL_ASTC_BATCH_GATE_CONTROLS_PASS
