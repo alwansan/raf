@@ -49,3 +49,16 @@ python3 qa/normal_edge_filter_contract.py /private/scratch/mip-manifest.json /pr
 ```
 
 [47610133719](https://github.com/alwansan/raf/actions/runs/47610133719): نجحت الاختبارات الستة (job145957677302، 5 خطوات ناجحة)، وأصبحت الأداة جاهزة لاستخدام العامل في البيئة الخاصة. لا مصدر خاص في المختبر.
+
+
+## دمج المقارنة الداخلية والحواف في مرور ترميز واحد
+
+النسخة الجديدة من `qa/normal_astc_private_bridge.py` عند [affb9e1deeb946e6d9b7f81ac89d5e6b7fafa2a3](https://github.com/alwansan/raf/commit/affb9e1deeb946e6d9b7f81ac89d5e6b7fafa2a3)، blob `014bf42db057f685c95632b72fed82b458ec6309`. احتفظ بالنسخة السابقة المثبتة أعلاه كمرجع تاريخي. تستورد النسخة الجديدة oracle الحواف المثبت أعلاه. عند تمرير sampler المصدر الخاص، يُحسب القياس الداخلي clamp التشخيصي وقياس الحواف على نفس مخرجات فك ضغط كل مرشح، بلا إعادة ترميز إضافية:
+
+```bash
+python3 qa/normal_astc_private_bridge.py /private/scratch/manifest.json /usr/bin/astcenc /private/scratch/sampler.json
+```
+
+ناتج RAFT_PRIVATE_NORMAL_CHAIN_COMPARISON_V2 يفصل النتائج الداخلية عن نموذج الحواف وفق sampler المُدخل. يضم 37 هدفاً مستقلاً للمقارنة Pareto (raw product/G وthresholds، interior product/G، edge product/G لكل نطاق all/U/V/corner)، دون جمع وحدات مختلفة أو أوزان اعتباطية. المرشح غير المهيمن عليه ليس اختيار إنتاج؛ يمكن وجود عدة مرشحين متعارضين أو متساويين. الأعداد الكبيرة في Q16 exact integers؛ اقرأ JSON في Python أو محلل يحفظ دقة الأعداد الصحيحة، لا JavaScript Number لحقول المقاييس الكبيرة. لا يثبت anisotropy أو mip bias أو implicit LOD أو shader أو GPU أو المصدر. لا ينشر bytes أو hashes خاصة. إذا لم يمر sampler، يبقى ناتج V1 دون edge أو Pareto. [اختبار الدمج 47611761720](https://github.com/alwansan/raf/actions/runs/47611761720) queued عند إعداد التسليم؛ لا يُستخدم V2 حتى إثبات نجاحه. لا يُطلب نقل الأصول إلى المختبر.
+
+اختبار Vulkan للحواف [47610952343](https://github.com/alwansan/raf/actions/runs/47610952343) نجح على العينة الاصطناعية المثبتة، 6144/6144 ضمن حد التحقق،1024/1024 rollback bit-exact، max GPU-vs-decoded 1/255، أربعة أذرع exact raw transport. التطابق الحسابي للـRGBA8 في R*A/G بين packed/swapped ثابت في 1536/1536 مقارنات؛ ASTC weighted ليس مكافئاً على كل عينة (1440/1536 اختلاف حاصل الضرب). هذا اختبار فعلي لمجموعة UV وحدود وأوضاع wrap محددة في Lavapipe، ليس اختباراً للأصول الأصلية أو الهاتف.
