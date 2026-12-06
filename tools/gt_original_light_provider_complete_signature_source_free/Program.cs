@@ -586,8 +586,8 @@ internal static class Program
             rawOwnerScopeKind=refRow.Parent.Kind.ToString(),assemblyReferenceCount=reader.AssemblyReferences.Count,
             rawOk,ownerOk,paramOk,assemblyOk,complete=r is not null
         }));
-        Need(param.Scope is AssemblyNameReference&&paramRow.ResolutionScope.Kind==System.Reflection.Metadata.HandleKind.AssemblyReference);
-        var syntheticScope=(AssemblyNameReference)param.Scope;
+        if(param.Scope is not AssemblyNameReference syntheticScope||paramRow.ResolutionScope.Kind!=System.Reflection.Metadata.HandleKind.AssemblyReference)
+            throw new InvalidOperationException("authored_scope_kind");
         var syntheticRaw=reader.GetAssemblyReference((System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope);
         var rawCulture=syntheticRaw.Culture.IsNil?"":reader.GetString(syntheticRaw.Culture);
         var rawKey=syntheticRaw.PublicKeyOrToken.IsNil?Array.Empty<byte>():reader.GetBlobBytes(syntheticRaw.PublicKeyOrToken);
@@ -607,8 +607,8 @@ internal static class Program
         Check(!VerifiedTypeToken(reader,pr.Parameters[0].ParameterType,pt.MetadataToken.ToInt32()));
         // Exact raw assembly identity: reject wrong scope, version, name, and
         // an explicit conflicting RID; allow a zero wrapper RID only if all raw identity fields match.
-        Need(param.Scope is AssemblyNameReference);
-        var correct=(AssemblyNameReference)param.Scope;
+        if(param.Scope is not AssemblyNameReference correct)
+            throw new InvalidOperationException("authored_scope_kind");
         var handle=(System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope;
         Check(ExactAssemblyRefRow(reader,handle,correct));
         var same=new AssemblyNameReference(correct.Name,correct.Version){Culture=correct.Culture,Attributes=correct.Attributes};
