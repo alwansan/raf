@@ -1,0 +1,103 @@
+name: WHITE MESH authored BC6H cubemap serialization and format calibration
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-cubemap-layout.yml
+      - tools/white_mesh_batch/wm01_cubemap_layout.py
+      - tools/white_mesh_batch/Wm01CubemapLayout.cs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-cubemap-layout-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  layout:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 60
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+      - name: Verify authored independent layout and receipt controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          python3 -B -m unittest tools.white_mesh_batch.wm01_cubemap_layout -v
+      - name: Require scoped editor activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then exit 2; fi
+      - name: Prepare exact pinned editor and guarded authored project
+        run: |
+          set -euo pipefail
+          umask 077
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/wm01-cubemap-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/wm01-cubemap-docker"
+          sed -e 's/Wm01MultiSampleDiagnostics.Build/Wm01CubemapLayout.Run/g' -e 's/wm01-multi-layout-private/wm01-cubemap-layout-private/g' tools/white_mesh_batch/wm01_multi_sample_private_editor.sh > "$RUNNER_TEMP/wm01-cubemap-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-cubemap-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-cubemap-layout:local "$RUNNER_TEMP/wm01-cubemap-docker" > "$RUNNER_TEMP/wm01-cubemap-docker.log" 2>&1
+          mkdir -m 700 wm01-cubemap-layout-private "$RUNNER_TEMP/wm01-cubemap-safe"
+          mkdir -p wm01-cubemap-layout-project/Assets/Editor wm01-cubemap-layout-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/Wm01CubemapLayout.cs wm01-cubemap-layout-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' > wm01-cubemap-layout-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-cubemap-layout-project/ProjectSettings/ProjectVersion.txt
+      - name: Create authored BC6H cubemap and actual Android asset bundle
+        id: layout_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-cubemap-layout:local
+          projectPath: wm01-cubemap-layout-project
+          targetPlatform: Android
+          buildMethod: Wm01CubemapLayout.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+      - name: Independently classify actual serialized face-mip storage
+        if: always() && (steps.layout_unity.outcome == 'success' || steps.layout_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-cubemap-layout-private wm01-cubemap-layout-project
+          python3 -B -m tools.white_mesh_batch.wm01_cubemap_layout --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-cubemap-safe/layout.json"
+          test '${{ steps.layout_unity.outcome }}' = success
+      - name: Publish aggregate authored calibration only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-cubemap-layout-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm01-cubemap-safe/layout.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Clean temporary authored project and private logs
+        if: always()
+        run: |
+          sudo rm -rf wm01-cubemap-layout-private wm01-cubemap-layout-project "$RUNNER_TEMP/wm01-cubemap-safe" "$RUNNER_TEMP/wm01-cubemap-docker" "$RUNNER_TEMP/wm01-cubemap-pull.log" "$RUNNER_TEMP/wm01-cubemap-docker.log"
+          docker image rm raft-wm01-cubemap-layout:local >/dev/null 2>&1 || true
