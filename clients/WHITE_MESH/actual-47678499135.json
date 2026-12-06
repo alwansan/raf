@@ -1,0 +1,541 @@
+{
+  "run_id": 47678499135,
+  "run_attempt": 1,
+  "job_id": 146173776280,
+  "head_sha": "b9633d386283b61a4508d0db6dbddcc2050ce751",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "game_runtime": false,
+    "indexed_return_provenance": {
+      "additional_return_fields": [
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 14,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 0,
+          "framework_type_category": "float",
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 2,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 2,
+          "this_receiver_stores": 2,
+          "writer_expression_counts": {
+            "arithmetic": 2,
+            "bounded_stack_graph_complete": 2,
+            "instance_field": 4,
+            "numeric_literal": 2,
+            "roots": 2,
+            "this": 2
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 15,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 0,
+          "framework_type_category": "float",
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_math": 1,
+            "bounded_stack_graph_complete": 1,
+            "call": 1,
+            "instance_field": 1,
+            "numeric_literal": 2,
+            "roots": 1,
+            "this": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 16,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 0,
+          "framework_type_category": "float",
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_math": 1,
+            "bounded_stack_graph_complete": 1,
+            "call": 1,
+            "instance_field": 1,
+            "numeric_literal": 2,
+            "roots": 1,
+            "this": 1
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 17,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 2,
+          "field_type": "float",
+          "finite_literal_stores": 0,
+          "framework_type_category": "float",
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 2,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 2,
+          "this_receiver_stores": 2,
+          "writer_expression_counts": {
+            "bounded_stack_graph_complete": 2,
+            "instance_field": 4,
+            "roots": 2,
+            "this": 2
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 18,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 0,
+          "framework_type_category": "float",
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_other_unity": 2,
+            "api_scene_engine_state": 2,
+            "api_vector_matrix": 2,
+            "bounded_stack_graph_complete": 1,
+            "call": 6,
+            "instance_field": 1,
+            "roots": 1,
+            "this": 2,
+            "virtual_dispatch_unproved": 3
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 19,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 0,
+          "framework_type_category": "float",
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_other_unity": 2,
+            "api_scene_engine_state": 2,
+            "api_vector_matrix": 2,
+            "bounded_stack_graph_complete": 1,
+            "call": 6,
+            "instance_field": 1,
+            "roots": 1,
+            "this": 2,
+            "virtual_dispatch_unproved": 3
+          }
+        }
+      ],
+      "distinct_new_fields": 6,
+      "exact_return_expressions": 8,
+      "newly_recovered_returns": 6,
+      "original_array_values_verified": false,
+      "original_runtime_values_admitted": false,
+      "prior_exact_returns": 2,
+      "prior_exact_returns_preserved": true,
+      "provider_rows": [
+        {
+          "actual_index_and_branch_verified": false,
+          "exact_return_expressions": 4,
+          "newly_recovered": 3,
+          "primary_field": 0,
+          "prior_exact_returns": 1,
+          "provider_group": 0,
+          "return_sites": [
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                7,
+                "color",
+                "UnityEngine.Gradient::Evaluate",
+                "virtual",
+                true,
+                true,
+                false,
+                [
+                  "array_ref",
+                  [
+                    "arg",
+                    1
+                  ],
+                  [
+                    "i32",
+                    "literal"
+                  ]
+                ],
+                [
+                  "field",
+                  14,
+                  "float",
+                  [
+                    "this"
+                  ]
+                ]
+              ],
+              "newly_recovered": true,
+              "operations": {
+                "arg": 1,
+                "array_ref": 1,
+                "call": 1,
+                "field": 1,
+                "i32": 1,
+                "this": 1
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                7,
+                "color",
+                "UnityEngine.Gradient::Evaluate",
+                "virtual",
+                true,
+                true,
+                false,
+                [
+                  "array_ref",
+                  [
+                    "arg",
+                    1
+                  ],
+                  [
+                    "i32",
+                    "literal"
+                  ]
+                ],
+                [
+                  "field",
+                  15,
+                  "float",
+                  [
+                    "this"
+                  ]
+                ]
+              ],
+              "newly_recovered": true,
+              "operations": {
+                "arg": 1,
+                "array_ref": 1,
+                "call": 1,
+                "field": 1,
+                "i32": 1,
+                "this": 1
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                7,
+                "color",
+                "UnityEngine.Gradient::Evaluate",
+                "virtual",
+                true,
+                true,
+                false,
+                [
+                  "array_ref",
+                  [
+                    "arg",
+                    1
+                  ],
+                  [
+                    "i32",
+                    "literal"
+                  ]
+                ],
+                [
+                  "field",
+                  16,
+                  "float",
+                  [
+                    "this"
+                  ]
+                ]
+              ],
+              "newly_recovered": true,
+              "operations": {
+                "arg": 1,
+                "array_ref": 1,
+                "call": 1,
+                "field": 1,
+                "i32": 1,
+                "this": 1
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                2,
+                "color",
+                "UnityEngine.Color::get_white",
+                "direct",
+                true,
+                true,
+                false
+              ],
+              "newly_recovered": false,
+              "operations": {
+                "call": 1
+              }
+            }
+          ],
+          "total_return_sites": 4
+        },
+        {
+          "actual_index_and_branch_verified": false,
+          "exact_return_expressions": 4,
+          "newly_recovered": 3,
+          "primary_field": 2,
+          "prior_exact_returns": 1,
+          "provider_group": 6,
+          "return_sites": [
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                3,
+                "curve",
+                "UnityEngine.AnimationCurve::Evaluate",
+                "virtual",
+                true,
+                false,
+                true,
+                [
+                  "array_ref",
+                  [
+                    "arg",
+                    1
+                  ],
+                  [
+                    "i32",
+                    "literal"
+                  ]
+                ],
+                [
+                  "field",
+                  17,
+                  "float",
+                  [
+                    "this"
+                  ]
+                ]
+              ],
+              "newly_recovered": true,
+              "operations": {
+                "arg": 1,
+                "array_ref": 1,
+                "call": 1,
+                "field": 1,
+                "i32": 1,
+                "this": 1
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                3,
+                "curve",
+                "UnityEngine.AnimationCurve::Evaluate",
+                "virtual",
+                true,
+                false,
+                true,
+                [
+                  "array_ref",
+                  [
+                    "arg",
+                    1
+                  ],
+                  [
+                    "i32",
+                    "literal"
+                  ]
+                ],
+                [
+                  "field",
+                  18,
+                  "float",
+                  [
+                    "this"
+                  ]
+                ]
+              ],
+              "newly_recovered": true,
+              "operations": {
+                "arg": 1,
+                "array_ref": 1,
+                "call": 1,
+                "field": 1,
+                "i32": 1,
+                "this": 1
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                3,
+                "curve",
+                "UnityEngine.AnimationCurve::Evaluate",
+                "virtual",
+                true,
+                false,
+                true,
+                [
+                  "array_ref",
+                  [
+                    "arg",
+                    1
+                  ],
+                  [
+                    "i32",
+                    "literal"
+                  ]
+                ],
+                [
+                  "field",
+                  19,
+                  "float",
+                  [
+                    "this"
+                  ]
+                ]
+              ],
+              "newly_recovered": true,
+              "operations": {
+                "arg": 1,
+                "array_ref": 1,
+                "call": 1,
+                "field": 1,
+                "i32": 1,
+                "this": 1
+              }
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "f32",
+                "literal"
+              ],
+              "newly_recovered": false,
+              "operations": {
+                "f32": 1
+              }
+            }
+          ],
+          "total_return_sites": 4
+        }
+      ],
+      "total_return_sites": 8
+    },
+    "measurement_complete": true,
+    "ordinal": 4,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_INDEXED_RETURNS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15999714829,
+    "name": "wm01-skybox-color-indexed-returns-47678499135-1",
+    "size_in_bytes": 3425,
+    "digest": "sha256:1d7fa3c325b65310ea8c51043291fd8cd6e4a4ce26693d27d77e100c02862d6f",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
