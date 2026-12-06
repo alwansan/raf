@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_SCRIPT_COMPUTE_REMAP_FIXTURE_REJECTION",
+  "run": 47603698230,
+  "job": 145937432182,
+  "head": "c3722b469af55963ff166ba244ed75c82ff5194e",
+  "conclusion": "failure",
+  "prior_controls_passed": 34,
+  "new_fixture_errors": 16,
+  "original_acquisition": false,
+  "observed_error": "meta_identity",
+  "cause": "The authored GUID fixture contained all-digit unquoted YAML GUID scalars; parsed as integers rather than exact GUID strings. Existing importer rejects these; no new join predicates reached.",
+  "fix": "Change only two authored GUIDs to nonnumeric hex strings; leave candidate adapter and guards unchanged.",
+  "retry_run": 47603773545,
+  "retry_head": "9e923714d1413f47513b0e15a5a4be84a35d3ba7",
+  "retry_tests_blob": "ba93cd2f268ee992ee8fdaff2400a8ee447b1dcf",
+  "adapter_blob": "1a34ce517acbf63535df33b972ad2cdc64d65891",
+  "actual_original_join_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
