@@ -1,0 +1,47 @@
+; Authored fragment fixture: three sampled-image constructions,
+; two sample sites, one extraction followed by a fetch. Not original code.
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint Fragment %main "main" %out
+OpExecutionMode %main OriginUpperLeft
+OpDecorate %out Location 0
+OpDecorate %image DescriptorSet 0
+OpDecorate %image Binding 0
+OpDecorate %sampler DescriptorSet 0
+OpDecorate %sampler Binding 1
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%float = OpTypeFloat 32
+%int = OpTypeInt 32 1
+%v2f = OpTypeVector %float 2
+%v2i = OpTypeVector %int 2
+%v4f = OpTypeVector %float 4
+%tex = OpTypeImage %float 2D 0 0 0 1 Unknown
+%samp = OpTypeSampler
+%combined = OpTypeSampledImage %tex
+%ptex = OpTypePointer UniformConstant %tex
+%psamp = OpTypePointer UniformConstant %samp
+%pout = OpTypePointer Output %v4f
+%image = OpVariable %ptex UniformConstant
+%sampler = OpVariable %psamp UniformConstant
+%out = OpVariable %pout Output
+%fzero = OpConstant %float 0
+%izero = OpConstant %int 0
+%uv = OpConstantComposite %v2f %fzero %fzero
+%coord = OpConstantComposite %v2i %izero %izero
+%main = OpFunction %void None %fn
+%entry = OpLabel
+%img = OpLoad %tex %image
+%s = OpLoad %samp %sampler
+%si1 = OpSampledImage %combined %img %s
+%a = OpImageSampleImplicitLod %v4f %si1 %uv
+%si2 = OpSampledImage %combined %img %s
+%b = OpImageSampleExplicitLod %v4f %si2 %uv Lod %fzero
+%si3 = OpSampledImage %combined %img %s
+%extracted = OpImage %tex %si3
+%c = OpImageFetch %v4f %extracted %coord Lod %izero
+%ab = OpFAdd %v4f %a %b
+%abc = OpFAdd %v4f %ab %c
+OpStore %out %abc
+OpReturn
+OpFunctionEnd
