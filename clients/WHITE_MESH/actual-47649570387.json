@@ -1,0 +1,818 @@
+{
+  "run_id": 47649570387,
+  "run_attempt": 1,
+  "job_id": 146082298733,
+  "head_sha": "690967850508978d234757b4f7825c1dbb5db73d",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_uniform_delivery_verified": false,
+    "authored_measurement_complete": true,
+    "game_runtime": false,
+    "held_out_observations": 0,
+    "held_out_tag_candidates": [],
+    "lanes": [
+      {
+        "built": true,
+        "label": "raw_default",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 3,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 3,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 3,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 3,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 3,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 3,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "built": true,
+        "label": "binding_control",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 0,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 0,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 0,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 0,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 0,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 0,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "built": true,
+        "label": "shared_control",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 0,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 0,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 0,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 0,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 0,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 0,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "built": true,
+        "label": "samplerless_control",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 3,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 3,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 3,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 3,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "authored_binding_observations": [],
+            "counts": {
+              "authored_reflection_candidate_unique": 3,
+              "binding_unique": 2,
+              "expected": 7,
+              "full_authored_offset_group_unique": 0,
+              "full_metadata_offset_group_unique": 1,
+              "groups": 2,
+              "metadata_offset_candidate_unique": 6,
+              "metadata_offset_exact": 3,
+              "metadata_unique": 7
+            },
+            "numeric_shape_rows": {
+              "float": [
+                [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "mat4": [
+                [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ]
+              ],
+              "vec2": [
+                [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ]
+              ],
+              "vec3": [
+                [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ]
+              ],
+              "vec4": [
+                [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "measurement_complete": true,
+    "original_source_accessed": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_binding_calibrated": false,
+    "status": "OBSERVED_AUTHORED_CBUFFER_LAYOUT",
+    "training_observations": 0,
+    "training_tag_candidates": [],
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15987622073,
+    "name": "wm01-authored-cbuffer-layout-47649570387-1",
+    "size_in_bytes": 1024,
+    "digest": "sha256:b410a42f1d9c8d1c64e3e3035badc11fa2e5f4e169f3aef3402e9967168290f3",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe authored aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
