@@ -1,0 +1,186 @@
+{
+  "run_id": 47651375846,
+  "run_attempt": 1,
+  "job_id": 146087981779,
+  "head_sha": "ce7b796fc34b892b1e244cc025a3fdc266d3c16f",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_uniform_delivery_verified": false,
+    "authored_control_tables": [
+      {
+        "counts": {
+          "expected": 7,
+          "matrix_candidate": 1,
+          "metadata_multiplicity_exact": 6,
+          "static_direct_load": 7,
+          "unique_member": 7
+        },
+        "exact": true
+      },
+      {
+        "counts": {
+          "expected": 7,
+          "matrix_candidate": 1,
+          "metadata_multiplicity_exact": 6,
+          "static_direct_load": 7,
+          "unique_member": 7
+        },
+        "exact": true
+      },
+      {
+        "counts": {
+          "expected": 7,
+          "matrix_candidate": 1,
+          "metadata_multiplicity_exact": 6,
+          "static_direct_load": 7,
+          "unique_member": 7
+        },
+        "exact": true
+      }
+    ],
+    "authored_distinct_stage_coordinates": 2,
+    "authored_new_stage_coordinates": 0,
+    "exact_source_buffer_layout_verified": false,
+    "game_runtime": false,
+    "general_encoding_proven": false,
+    "matrix_orientation_verified": false,
+    "measurement_complete": true,
+    "original_numeric_values_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "same_run_candidate_calibration_exact": true,
+    "source_candidate_counts": {
+      "fragment": [
+        {
+          "saved_material": {
+            "actual_direct_load": 2,
+            "both_direct_load": 2,
+            "matrix_representation_candidate": 0,
+            "original_direct_load": 2,
+            "original_named_rows": 2,
+            "unique_stage_tagged_member_candidate": 2
+          },
+          "unresolved_owner": {
+            "actual_direct_load": 27,
+            "both_direct_load": 27,
+            "matrix_representation_candidate": 0,
+            "original_direct_load": 28,
+            "original_named_rows": 28,
+            "unique_stage_tagged_member_candidate": 27,
+            "unsupported_source_shape": 1
+          }
+        },
+        {
+          "saved_material": {
+            "actual_direct_load": 2,
+            "both_direct_load": 2,
+            "matrix_representation_candidate": 0,
+            "original_direct_load": 2,
+            "original_named_rows": 2,
+            "unique_stage_tagged_member_candidate": 2
+          },
+          "unresolved_owner": {
+            "actual_direct_load": 27,
+            "both_direct_load": 27,
+            "matrix_representation_candidate": 0,
+            "original_direct_load": 28,
+            "original_named_rows": 28,
+            "unique_stage_tagged_member_candidate": 27,
+            "unsupported_source_shape": 1
+          }
+        },
+        {
+          "saved_material": {
+            "actual_direct_load": 2,
+            "both_direct_load": 2,
+            "matrix_representation_candidate": 0,
+            "original_direct_load": 2,
+            "original_named_rows": 2,
+            "unique_stage_tagged_member_candidate": 2
+          },
+          "unresolved_owner": {
+            "actual_direct_load": 27,
+            "both_direct_load": 27,
+            "matrix_representation_candidate": 0,
+            "original_direct_load": 28,
+            "original_named_rows": 28,
+            "unique_stage_tagged_member_candidate": 27,
+            "unsupported_source_shape": 1
+          }
+        }
+      ],
+      "vertex": [
+        {
+          "known_engine_symbol": {
+            "actual_direct_load": 4,
+            "both_direct_load": 4,
+            "matrix_representation_candidate": 3,
+            "original_direct_load": 4,
+            "original_named_rows": 4,
+            "unique_stage_tagged_member_candidate": 4
+          },
+          "unresolved_owner": {
+            "actual_direct_load": 11,
+            "both_direct_load": 11,
+            "matrix_representation_candidate": 6,
+            "original_direct_load": 11,
+            "original_named_rows": 11,
+            "unique_stage_tagged_member_candidate": 11
+          }
+        },
+        {
+          "known_engine_symbol": {
+            "actual_direct_load": 4,
+            "both_direct_load": 4,
+            "matrix_representation_candidate": 3,
+            "original_direct_load": 4,
+            "original_named_rows": 4,
+            "unique_stage_tagged_member_candidate": 4
+          },
+          "unresolved_owner": {
+            "actual_direct_load": 11,
+            "both_direct_load": 11,
+            "matrix_representation_candidate": 6,
+            "original_direct_load": 11,
+            "original_named_rows": 11,
+            "unique_stage_tagged_member_candidate": 11
+          }
+        },
+        {
+          "known_engine_symbol": {
+            "actual_direct_load": 4,
+            "both_direct_load": 4,
+            "matrix_representation_candidate": 3,
+            "original_direct_load": 4,
+            "original_named_rows": 4,
+            "unique_stage_tagged_member_candidate": 4
+          },
+          "unresolved_owner": {
+            "actual_direct_load": 11,
+            "both_direct_load": 11,
+            "matrix_representation_candidate": 6,
+            "original_direct_load": 11,
+            "original_named_rows": 11,
+            "unique_stage_tagged_member_candidate": 11
+          }
+        }
+      ]
+    },
+    "status": "OBSERVED_SKYBOX_STAGE_TAGGED_UNIFORMS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15988827090,
+    "name": "wm01-skybox-stage-tagged-uniforms-47651375846-1",
+    "size_in_bytes": 2943,
+    "digest": "sha256:a791fb66e2a7b1c6efd5a63a0ceb867995cf0636b0a67d14bc64f4832b32e841",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
