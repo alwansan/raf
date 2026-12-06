@@ -194,8 +194,16 @@ class Controls(unittest.TestCase):
         q=inspect_prefix(raw,"<",node,{"enabled":True},{"tex"})
         self.assertEqual(q["state"],"prefix_roundtrip_mismatch");self.assertEqual(q["verified_children"],0)
     def test_public_version_catalog(self):
-        from UnityPy.helpers.UnityVersion import UnityVersion
-        _,q=templates(UnityVersion.from_str("2021.3.45f2"))
+        # UnityPy 1.23.0 uses a four-integer SerializedFile.version tuple,
+        # not the later UnityVersion helper. Match the actual reader API.
+        from types import SimpleNamespace
+        from UnityPy.files.SerializedFile import SerializedFile
+        from importlib.metadata import version
+        self.assertEqual(version("UnityPy"),"1.23.0")
+        asset=SimpleNamespace()
+        SerializedFile.set_version(asset,"2021.3.45f2")
+        self.assertEqual(asset.version,(2021,3,45,2))
+        _,q=templates(asset.version)
         self.assertGreater(q["builtin_classes_read"],0)
         self.assertEqual(q["builtin_classes_read"]+q["builtin_classes_unavailable"],len(CLASS_IDS))
 
