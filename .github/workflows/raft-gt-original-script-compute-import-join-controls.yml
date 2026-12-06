@@ -1,0 +1,61 @@
+name: GT G4 script compute importer remap authored controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-script-compute-import-join-controls.yml
+      - scripts/gt_original_script_compute_import_join.py
+      - tests/test_gt_original_script_compute_import_join.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-g4-script-compute-import-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            config
+            clients/GT/sessions/20261203-nonfft-compute-translation
+      - name: Authenticate prior scripts and authored controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_original_script_scene_destination_join.py)" = ecc7c2e89b2939a859cad3683059b817b4b83036
+          test "$(git hash-object scripts/gt_original_script_full_initializer_promotion.py)" = cd69c74b04dd16718fc1546a7482318390e249cb
+          test "$(git hash-object scripts/gt_original_script_scene_destination_join_diagnostic.py)" = e5a019b3d61a4729623277362f9b9f9b7659eace
+          test "$(git hash-object tests/test_gt_original_script_scene_destination_join_diagnostic.py)" = 49ba168fe411bca423eba2d1baa3565b7636ee8b
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-constructor-suffix-actual-47595139469.json)" = efa7c7f87e9d7619a24190caed99a0c9e99c25d5
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_editor.py)" = 5ee82a74813cf688b6e63cccafbfd9ffde61846a
+          test "$(git hash-object scripts/gt_full_nonfft_private_install.py)" = bb50e898cacd5bd65d7ec65d83f3a9725b6b1ffd
+          test "$(git hash-object scripts/gt_full_nonfft_consumer_census.py)" = 7c8e455572f36b236854f1ae754f8e0cb0bc702f
+          test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6
+          test "$(git hash-object scripts/gt_full_nonfft_scene_documents.py)" = 93dbd1bdd328e90f23b3132a91dee382dac050ac
+          test "$(git hash-object scripts/gt_full_nonfft_scene_script_lineage.py)" = 9ce8b58a6649b4b135eea60a853e75f4bbceccfe
+          test "$(git hash-object tests/test_gt_full_nonfft_projected_resource_editor.py)" = 2ca5723d228baabfa207acaa578eb0eb01dffa89
+          test "$(git hash-object scripts/gt_nonfft_singleton_editor.py)" = db2d76f7770170159424c4d6fcf6e6b19178186c
+          test "$(git hash-object scripts/gt_original_script_compute_import_join.py)" = 1a34ce517acbf63535df33b972ad2cdc64d65891
+          test "$(git hash-object tests/test_gt_original_script_compute_import_join.py)" = 495c440fc4689da8e10c218b5d5aa66ddca2f8fa
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-actual-47600990269.json)" = d4e2b4189aa99a397070949d74564c33dfd25471
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3 dnfile==0.18.0
+      - name: Exercise prior and new importer remap controls without original acquisition
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/gt_original_script_scene_destination_join_diagnostic.py tests/test_gt_original_script_scene_destination_join_diagnostic.py
+          python3 -B -c 'from scripts.gt_original_script_scene_destination_join import selftest; selftest()'
+          python3 -B -m unittest discover -s tests -p test_gt_original_script_scene_destination_join_diagnostic.py -v
+          python3 -m py_compile scripts/gt_original_script_compute_import_join.py tests/test_gt_original_script_compute_import_join.py
+          python3 -B -m unittest discover -s tests -p test_gt_full_nonfft_projected_resource_editor.py -v
+          python3 -B -m unittest discover -s tests -p test_gt_original_script_compute_import_join.py -v
+          echo GT_G4_SCRIPT_COMPUTE_IMPORT_REMAP_AUTHORED_CONTROLS_PASS
