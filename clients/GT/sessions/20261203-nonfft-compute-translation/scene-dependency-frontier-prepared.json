@@ -28,5 +28,7 @@
   "XAPK": false,
   "all_gates_open": true,
   "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-frontier-prepared.json",
-  "next": "Observe actual run listing, 16 controls, exact prior closure replay, independent matrices and cleanup. If run not listed inspect workflow/guard before starting another. Do not infer safety from structural path labels. G6 operand/return-flow independent."
+  "next": "Observe actual run listing, 16 controls, exact prior closure replay, independent matrices and cleanup. If run not listed inspect workflow/guard before starting another. Do not infer safety from structural path labels. G6 operand/return-flow independent.",
+  "job": 145983320650,
+  "runner_guard_conclusion": "success"
 }
