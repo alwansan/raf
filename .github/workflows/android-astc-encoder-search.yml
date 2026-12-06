@@ -1,0 +1,50 @@
+name: RAFT isolated ASTC encoder settings comparison
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-astc-encoder-search.yml'
+      - 'qa/astc_encoder_search.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-astc-encoder-search
+  cancel-in-progress: false
+jobs:
+  astc-encoder-search:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce exact previous encoded baseline and compare candidate settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git hash-object qa/astc_encoder_quality.py)" = 98ae12b13d888f364cef87918a5272d34f7335f4
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'astcenc=4.7.0+ds-2build3'
+          test "$(dpkg-query -W -f='${Version}' astcenc)" = '4.7.0+ds-2build3'
+          dpkg-query -W astcenc | tee evidence/encoder-version.txt
+          encoder=$(command -v astcenc)
+          sha256sum "$encoder" | tee evidence/encoder-sha256.txt
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          python3 -m venv "$tmp/venv"
+          printf '%s\n' 'texture2ddecoder==1.0.6 --hash=sha256:09b98ea4d66e21aca42558727dc609a8a952e2b6eb09d0ee8e0e52ba14b7848a' > "$tmp/requirements.txt"
+          "$tmp/venv/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r "$tmp/requirements.txt"
+          "$tmp/venv/bin/python" -m pip freeze | tee evidence/decoder-version.txt
+          "$tmp/venv/bin/python" qa/astc_encoder_search.py --self-test
+          "$tmp/venv/bin/python" qa/astc_encoder_search.py "$tmp/results" "$encoder"
+          cp "$tmp/results/comparison.json" evidence/
+      - name: Upload aggregate authored comparison
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-astc-encoder-settings-comparison
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
