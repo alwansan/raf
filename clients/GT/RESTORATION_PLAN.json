@@ -1,4 +1,30 @@
 {
+  "latest_g6_original_managed_light_argument_producers_checkpoint": {
+    "status": "PREPARED_STATIC_MANAGED_LIGHT_ARGUMENT_PRODUCER_CENSUS",
+    "run": 47594324374,
+    "head": "3e49bc330cdfe1ec9e8a7b92470a902d6d5f12ba",
+    "prior_run": 47592632172,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-prepared.json",
+    "planned_prior_controls": 99,
+    "planned_new_controls": 20,
+    "expected_static_candidates": [
+      4,
+      7
+    ],
+    "provider_authentication_required": [
+      151,
+      151
+    ],
+    "actual_observed": false,
+    "strict_method_key_unchanged": true,
+    "method_signature_resolution_verified": false,
+    "runtime_reachability_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe controls and authenticated exact replay, then bounded intrablock producer and local store partitions. Do not repeat active run."
+  },
   "latest_sh_paired_member_load_actual_checkpoint": {
     "status": "PREPARED_AUTHENTICATED_SH_PAIRED_MEMBER_LOAD_DIAGNOSTIC",
     "run": 47593467850,
