@@ -1,8 +1,8 @@
 {
   "latest_g4_original_script_compute_import_remap_join_controls_checkpoint": {
-    "status": "PREPARED_SOURCE_FREE_SCRIPT_COMPUTE_IMPORT_REMAP_JOIN_CONTROLS",
-    "run": 47603698230,
-    "head": "c3722b469af55963ff166ba244ed75c82ff5194e",
+    "status": "PREPARED_SOURCE_FREE_SCRIPT_COMPUTE_IMPORT_REMAP_JOIN_CONTROLS_FIXTURE_RETRY",
+    "run": 47603773545,
+    "head": "9e923714d1413f47513b0e15a5a4be84a35d3ba7",
     "prior_run": 47600990269,
     "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compute-import-remap-join-controls-prepared.json",
     "planned_prior_controls": 34,
@@ -18,7 +18,11 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe source-free controls; promote only passing exact adapter into same-export script and compute resource editor workflow."
+    "next": "Observe corrected fixture retry; promote only passing exact adapter into same-export original workflow.",
+    "prior_failed_run": 47603698230,
+    "fixture_failure_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compute-import-remap-join-controls-failure-47603698230.json",
+    "fixture_defect": "all-digit YAML GUID parsed as integer; importer correctly rejected",
+    "adapter_unchanged": true
   },
   "latest_g6_original_managed_light_reference_provenance_checkpoint": {
     "status": "ACTUAL_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE",
