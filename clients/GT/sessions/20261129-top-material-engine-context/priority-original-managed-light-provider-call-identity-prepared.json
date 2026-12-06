@@ -33,5 +33,12 @@
   "device": false,
   "XAPK": false,
   "all_gates_open": true,
-  "next": "Observe compile, 197 controls, exact replay, identity aggregate and cleanup. Only after unique candidates and independent validation consider bounded static body census. G4 original scene dependency census 47611978951 remains independent."
+  "next": "Observe compile, 197 controls, exact replay, identity aggregate and cleanup. Only after unique candidates and independent validation consider bounded static body census. G4 original scene dependency census 47611978951 remains independent.",
+  "run": 47612617366,
+  "job": 145965483924,
+  "head": "886b7cff10fe6c8b1cce3aae8e1240cb805348bf",
+  "status_at_observation": "in_progress",
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-identity-prepared.json",
+  "runner_guard_run": 47612617365,
+  "runner_guard_conclusion": "success"
 }
