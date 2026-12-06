@@ -30,6 +30,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/gt_scene_consumer_serialized_controls/
+            /.github/workflows/raft-gt-scene-consumer-serialized-controls.yml
             /tools/gt_top_engine_mip_import/private-editor.sh
             /clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compute-import-remap-join-actual-47604464397.json
       - name: Verify exact prior result, pin fixture and run byte verifier controls
