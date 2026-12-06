@@ -1,4 +1,35 @@
 {
+  "latest_g6_original_managed_light_weight_tree_checkpoint": {
+    "status": "PREPARED_ORIGINAL_AMBIENT_INTERPOLATION_WEIGHT_TREE_AND_GETTER_ROLES",
+    "head": "15394e35de34b234f5a733a75c2b2d7c85895206",
+    "prior_run": 47647897879,
+    "prior_receipt_blob": "423a7ceb8d441986c8cc3ea50bfabec40db9ca23",
+    "source": "tools/gt_original_light_provider_weight_tree/SinkAssociation.cs",
+    "source_blob": "f81ed1fc035558db6d85e70f0f43a0dbe601ed53",
+    "workflow": ".github/workflows/raft-gt-original-managed-light-provider-weight-tree.yml",
+    "workflow_blob": "84c0a03b29a653cff41be7302bbf42feeccf6b3d",
+    "run": 47649657704,
+    "status_at_observation": "in_progress",
+    "runner_guard_run": 47649657638,
+    "expected_prior_controls": 328,
+    "planned_new_controls": 8,
+    "planned_total_controls": 336,
+    "expected_providers": 151,
+    "expected_sites": 4,
+    "expected_vector_weight_roots": 3,
+    "scope": "Retain exact previous per-setter input aggregate. Trace ordered multiply-root operand trees within bounded intrablock flow, authenticate raw opcode and typed float32 argument, literal, field, method or local leaves; preserve unsupported or untyped branches. Classify same-property RenderSettings getter references with exact declaring scope and return type vs other calls; no endpoint resolution or live values. No original execution, scene loading, integration or build.",
+    "actual_observed": false,
+    "scene_association_verified": false,
+    "actual_sh_values_verified": false,
+    "runtime_reachability_verified": false,
+    "method_signature_resolution_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-weight-tree-prepared.json",
+    "next": "Observe exact 336 controls and 151 authenticated providers. If all 3 weight expression trees type-admitted, inspect exact storage/receiver roles rather than infer equal live values. Trace single vector reaching store producer beyond block if needed. Preserve G4 independent streamed ownership."
+  },
   "latest_g4_scene_frontier_stream_owner_checkpoint": {
     "status": "PREPARED_ORIGINAL_FRONTIER_STREAM_OWNER_RECIPROCITY",
     "head": "95494e1b66b36b4eea1d940945b55bc6326aa85d",
@@ -39,7 +70,11 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-stream-owner-actual-prepared.json",
-    "next": "Observe 8 new controls and actual independent receipt. If reciprocal, explicit frontier reaches 6520/6520 only; do not claim closure, semantic binding, callback or runtime proof. If parser rejects, preserve 6519 and narrow exact failure. G6 original input-role receipt retained."
+    "next": "Observe 8 new controls and actual independent receipt. If reciprocal, explicit frontier reaches 6520/6520 only; do not claim closure, semantic binding, callback or runtime proof. If parser rejects, preserve 6519 and narrow exact failure. G6 original input-role receipt retained.",
+    "runner_guard_conclusion": "success",
+    "preflight_controls_step": "success",
+    "original_134_input_authentication_step": "success",
+    "current_phase": "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
   },
   "latest_g6_original_managed_light_input_roles_checkpoint": {
     "status": "ACTUAL_ORIGINAL_INTERPOLATION_PER_SETTER_INPUT_ROLES_PASS",
