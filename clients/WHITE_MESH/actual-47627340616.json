@@ -1,0 +1,131 @@
+{
+  "run_id": 47627340616,
+  "run_attempt": 1,
+  "job_id": 146011705353,
+  "head_sha": "6963fc049d104319987263fc26df64bad5b681a3",
+  "conclusion": "success",
+  "authored_controls": 11,
+  "observation": {
+    "XAPK": false,
+    "actual_global_setter_verified": false,
+    "all_scanned_owner_lanes_complete": true,
+    "black_sky_root_cause_verified": false,
+    "declared_image_metadata_candidates": 5,
+    "exact_original_pair_reproduced": true,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "original_texture_ownership_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "scan": {
+      "actual_shader_binding_verified": false,
+      "behaviour_pointer_walk_states": {
+        "pointer_walk_complete": 76161
+      },
+      "distinct_material_linked_texture_candidates": 0,
+      "headers": {
+        "Cubemap": 30,
+        "LightingSettings": 40,
+        "Material": 1556,
+        "MonoBehaviour": 76161,
+        "ReflectionProbe": 4,
+        "RenderSettings": 40,
+        "Texture2D": 4050,
+        "Texture2DArray": 9
+      },
+      "lanes": {
+        "behaviours": {
+          "all_headers_decoded": true,
+          "attempted_bodies": 76161,
+          "attempted_body_bytes": 32351148,
+          "body_states": {
+            "MonoBehaviour:decoded": 76161
+          },
+          "decoded_bodies": 76161,
+          "headers": 76161,
+          "nested_walks_unproved": 0
+        },
+        "settings_materials": {
+          "all_headers_decoded": true,
+          "attempted_bodies": 1640,
+          "attempted_body_bytes": 1589852,
+          "body_states": {
+            "LightingSettings:decoded": 40,
+            "Material:decoded": 1556,
+            "ReflectionProbe:decoded": 4,
+            "RenderSettings:decoded": 40
+          },
+          "decoded_bodies": 1640,
+          "headers": 1640,
+          "nested_walks_unproved": 0
+        },
+        "textures": {
+          "all_headers_decoded": true,
+          "attempted_bodies": 4089,
+          "attempted_body_bytes": 97280884,
+          "body_states": {
+            "Cubemap:decoded": 30,
+            "Texture2D:decoded": 4050,
+            "Texture2DArray:decoded": 9
+          },
+          "decoded_bodies": 4089,
+          "headers": 4089,
+          "nested_walks_unproved": 0
+        }
+      },
+      "material_linked_behaviour_count": 0,
+      "material_linked_behaviours_with_textures": 0,
+      "material_linked_scene_behaviour_count": 0,
+      "material_linked_texture_name_clues": {},
+      "material_linked_texture_reference_counts": {},
+      "owner_count": 82
+    },
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SKYBOX_IMAGE_OWNERSHIP_COVERAGE",
+    "stream_payloads_acquired": false,
+    "used_image_candidate_groups": {
+      "texture2D": {
+        "asset_name_candidate_categories": {},
+        "counts": {
+          "image_inputs": 3,
+          "inputs_with_any_typed_candidate_edge": 0,
+          "inputs_with_exact_asset_name_candidate": 0,
+          "inputs_with_exact_typed_candidate_edge": 0,
+          "inputs_with_multiple_exact_typed_candidates": 0,
+          "inputs_with_scene_exact_typed_candidate": 0,
+          "inputs_with_underscore_asset_name_candidate": 0,
+          "inputs_with_unique_exact_typed_candidate": 0
+        },
+        "serialized_candidate_edge_categories": {}
+      },
+      "textureCube": {
+        "asset_name_candidate_categories": {},
+        "counts": {
+          "image_inputs": 2,
+          "inputs_with_any_typed_candidate_edge": 0,
+          "inputs_with_exact_asset_name_candidate": 0,
+          "inputs_with_exact_typed_candidate_edge": 0,
+          "inputs_with_multiple_exact_typed_candidates": 0,
+          "inputs_with_scene_exact_typed_candidate": 0,
+          "inputs_with_underscore_asset_name_candidate": 0,
+          "inputs_with_unique_exact_typed_candidate": 0
+        },
+        "serialized_candidate_edge_categories": {}
+      }
+    },
+    "used_images": 5,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15978745021,
+    "name": "wm01-skybox-image-coverage-47627340616-1",
+    "size_in_bytes": 982,
+    "digest": "sha256:a19b94f9a34d175acfc499039070afa990b826f9e9647dad16e7ae941e8db17f",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
