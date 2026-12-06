@@ -1,0 +1,404 @@
+{
+  "status": "ACTUAL_EXACT_SCOPE_IDENTITY_AND_EXPLICIT_FORWARDER_CENSUS",
+  "run": 47587300069,
+  "job": 145885228006,
+  "head": "916fd346610c4ad220fa5bee4b661d905ecc99e8",
+  "artifact": 15960434930,
+  "conclusion": "success",
+  "prior_run": 47586376620,
+  "controls_passed": [
+    16,
+    14,
+    16,
+    16
+  ],
+  "authenticated_providers_before_after": [
+    151,
+    151
+  ],
+  "cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "actual_sh_values_verified": false,
+    "bodies": 19118,
+    "device": false,
+    "exact_declaring_type_call_sites": [
+      0,
+      4,
+      7,
+      0,
+      40,
+      0,
+      0,
+      0,
+      129,
+      147
+    ],
+    "focus_name_counts": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      2,
+      2,
+      3
+    ],
+    "focus_previous_opcode_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0
+      ]
+    ],
+    "focus_signature_partition": [
+      [
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_assemblies_scanned": 1,
+    "instructions": 491490,
+    "method_signature_resolution_verified": false,
+    "methods": 19512,
+    "methods_with_exact_declaring_type_call_sites": [
+      0,
+      2,
+      4,
+      0,
+      25,
+      0,
+      0,
+      0,
+      35,
+      72
+    ],
+    "mismatch_cardinality": [
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "mismatch_dimensions": [
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "production": false,
+    "providers_read": 151,
+    "runtime_reachability_verified": false,
+    "same_name_definition_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scene_association_verified": false,
+    "scope_definition_resolution": [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope_endpoint_partition": [
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    "scope_identity_mask_histogram": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope_reference_resolution": [
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "status": "OBSERVED_STATIC_MANAGED_LIGHT_SCOPE_IDENTITIES",
+    "target_type_definition_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unique_name_diagnosis_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        7
+      ]
+    ],
+    "unique_name_property_partition": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "unresolved_declaring_type_call_sites": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Read exact MemberRef and MethodDef metadata signature blobs from the same authenticated assemblies and classify differing scope slots by raw intrinsic element encoding, coded type handle, unsupported or mismatch. Do not infer method binding from raw primitive parity alone."
+}
