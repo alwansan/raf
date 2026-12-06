@@ -1,0 +1,739 @@
+{
+  "status": "ACTUAL_ORIGINAL_FULL_EXPLICIT_TRANSFORM_FRONTIER_RECIPROCAL_PASS",
+  "base": "c927180a87bcf7354aa99fbde14081b10c007835",
+  "head": "a8f6db63646907843816babaeb5542fa3c28ec8b",
+  "prior_run": 47630846536,
+  "prior_receipt_blob": "ea98cbd6f7d572940981514d7a93420900a10e7c",
+  "controls_run": 47633542674,
+  "controls_receipt_blob": "bf040f08b0090d5eaddc40175ee124f063118cf4",
+  "source": "scripts/gt_original_scene_hierarchy_stream_actual.py",
+  "source_blob": "9e75a8a984775b04a32722b6bbc62f1f2cd85a4b",
+  "stream_source_blob": "bdb84133dbaba5b3b90b67605f7095d25aa069da",
+  "tests_blob": "a934d83b2b999a409d60eef85ad3ea4eeed675f9",
+  "workflow": ".github/workflows/raft-gt-original-scene-hierarchy-stream-actual.yml",
+  "workflow_blob": "e891a6c9f08571c5f12c8b374a2145b190d88477",
+  "run": 47634344962,
+  "status_at_observation": "completed",
+  "runner_guard_run": 47634344865,
+  "runner_guard_conclusion": "success",
+  "planned_stream_controls": 19,
+  "planned_prior_gap_controls": 41,
+  "expected_candidate_pairs": 6430,
+  "expected_candidate_parents": 57,
+  "expected_sample_pairs": 73,
+  "expected_remaining_pairs": 6357,
+  "max_pairs_per_scene": 8192,
+  "document_byte_bound": 8388608,
+  "retained_nonchild_unavailable": 1,
+  "retained_unadmitted": 8,
+  "actual_observed": true,
+  "explicit_transform_frontier_classified": true,
+  "all_explicit_transform_pairs_reciprocal": true,
+  "whole_frontier_verified": false,
+  "original_scene_loaded": false,
+  "projection_authorized": false,
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-stream-actual-47634344962.json",
+  "next": "All 6430 explicit frontier Transform pairs are reciprocal, with 6357 newly verified. Remaining 1 unavailable nonchild endpoint and 8 structurally unadmitted routes need exact path-specific bounded classification. Preserve whole frontier and runtime gates open. No need to repeat full child stream solely for another unrelated check.",
+  "job": 146033886927,
+  "conclusion": "success",
+  "authored_stream_controls_passed": 19,
+  "authored_prior_gap_controls_passed": 41,
+  "exact_prior_nonchild_aggregate_replayed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "artifact": 15982685304,
+  "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-stream-actual-prepared.json",
+  "totals": {
+    "candidate_pairs": 6430,
+    "candidate_parents": 57,
+    "outcomes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6430
+    ],
+    "remaining_outcomes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6357
+    ],
+    "remaining_pairs": 6357,
+    "retained_nonchild_unavailable": 1,
+    "retained_unadmitted": 8,
+    "sample_outcomes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      73
+    ],
+    "sample_pairs": 73,
+    "distinct_endpoint_documents_available_sum": 6487,
+    "unavailable_transform_endpoint_documents": 0,
+    "nonchild_reciprocal": 81,
+    "combined_classified_reciprocal": 6511,
+    "combined_frontier": 6520
+  },
+  "observed": {
+    "XAPK": false,
+    "all_explicit_transform_pairs_reciprocal": true,
+    "device": false,
+    "dispatch_executed": false,
+    "document_byte_bound": 8388608,
+    "exact_prior_nonchild_aggregate_replayed": true,
+    "explicit_transform_frontier_classified": true,
+    "external_resolution_verified": false,
+    "max_pairs_per_scene": 8192,
+    "original_export_unchanged": true,
+    "original_scene_loaded": false,
+    "outcome_columns": [
+      "missing_header",
+      "stripped_header",
+      "wrong_class",
+      "invalid_document",
+      "parent_child_missing",
+      "parent_child_duplicate",
+      "child_father_mismatch",
+      "reciprocal"
+    ],
+    "production": false,
+    "projection_authorized": false,
+    "scene_aggregates": [
+      {
+        "frontier_replay": {
+          "first_discovery_route_counts": [
+            11,
+            29,
+            12,
+            220,
+            6,
+            29
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            8,
+            224,
+            9,
+            0,
+            0,
+            5,
+            0
+          ],
+          "frontier_origin_counts": [
+            8,
+            9,
+            12,
+            212,
+            5,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              212,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            37,
+            38,
+            34,
+            226,
+            6,
+            29
+          ],
+          "prior": {
+            "already_discovered_local_edges": 63,
+            "depth_counts": [
+              3,
+              32,
+              29
+            ],
+            "direct_other_local_partition": [
+              23,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 310,
+            "distinct_external": 3,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              3
+            ],
+            "frontier": 246,
+            "local_closure_complete": false,
+            "local_edges": 370,
+            "missing_local_edges": 0,
+            "null_edges": 272,
+            "outcomes": [
+              63,
+              0,
+              1,
+              0
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        "stream": {
+          "XAPK": false,
+          "callback_safety_verified": false,
+          "device": false,
+          "distinct_candidate_children": 212,
+          "distinct_candidate_parents": 25,
+          "distinct_endpoint_documents_available": 237,
+          "distinct_endpoint_documents_requested": 237,
+          "external_resolution_verified": false,
+          "full_header_replay": true,
+          "max_selected_body_bytes": 6245,
+          "original_scene_loaded": false,
+          "outcome_columns": [
+            "missing_header",
+            "stripped_header",
+            "wrong_class",
+            "invalid_document",
+            "parent_child_missing",
+            "parent_child_duplicate",
+            "child_father_mismatch",
+            "reciprocal"
+          ],
+          "outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            212
+          ],
+          "pairs": 212,
+          "production": false,
+          "projection_authorized": false,
+          "remaining_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            187
+          ],
+          "remaining_pairs": 187,
+          "sample_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25
+          ],
+          "sample_pairs": 25,
+          "scene_passes": 1,
+          "unavailable_endpoint_documents": 0
+        }
+      },
+      {
+        "frontier_replay": {
+          "first_discovery_route_counts": [
+            26,
+            13,
+            1,
+            4302,
+            6,
+            13
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            18,
+            4280,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "frontier_origin_counts": [
+            18,
+            0,
+            1,
+            4279,
+            2,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4279,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            41,
+            26,
+            34,
+            4307,
+            6,
+            21
+          ],
+          "prior": {
+            "already_discovered_local_edges": 74,
+            "depth_counts": [
+              3,
+              16,
+              22,
+              23
+            ],
+            "direct_other_local_partition": [
+              8,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 4364,
+            "distinct_external": 4,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              7
+            ],
+            "frontier": 4300,
+            "local_closure_complete": false,
+            "local_edges": 4435,
+            "missing_local_edges": 0,
+            "null_edges": 246,
+            "outcomes": [
+              57,
+              0,
+              4,
+              3
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        "stream": {
+          "XAPK": false,
+          "callback_safety_verified": false,
+          "device": false,
+          "distinct_candidate_children": 4279,
+          "distinct_candidate_parents": 10,
+          "distinct_endpoint_documents_available": 4289,
+          "distinct_endpoint_documents_requested": 4289,
+          "external_resolution_verified": false,
+          "full_header_replay": true,
+          "max_selected_body_bytes": 79628,
+          "original_scene_loaded": false,
+          "outcome_columns": [
+            "missing_header",
+            "stripped_header",
+            "wrong_class",
+            "invalid_document",
+            "parent_child_missing",
+            "parent_child_duplicate",
+            "child_father_mismatch",
+            "reciprocal"
+          ],
+          "outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4279
+          ],
+          "pairs": 4279,
+          "production": false,
+          "projection_authorized": false,
+          "remaining_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4255
+          ],
+          "remaining_pairs": 4255,
+          "sample_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          "sample_pairs": 24,
+          "scene_passes": 1,
+          "unavailable_endpoint_documents": 0
+        }
+      },
+      {
+        "frontier_replay": {
+          "first_discovery_route_counts": [
+            9,
+            28,
+            19,
+            1945,
+            6,
+            28
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            6,
+            1958,
+            9,
+            0,
+            0,
+            1,
+            0
+          ],
+          "frontier_origin_counts": [
+            6,
+            9,
+            19,
+            1939,
+            1,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1939,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            34,
+            37,
+            31,
+            1951,
+            6,
+            28
+          ],
+          "prior": {
+            "already_discovered_local_edges": 52,
+            "depth_counts": [
+              3,
+              31,
+              30
+            ],
+            "direct_other_local_partition": [
+              22,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 2038,
+            "distinct_external": 3,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              3
+            ],
+            "frontier": 1974,
+            "local_closure_complete": false,
+            "local_edges": 2087,
+            "missing_local_edges": 0,
+            "null_edges": 259,
+            "outcomes": [
+              59,
+              0,
+              5,
+              0
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        "stream": {
+          "XAPK": false,
+          "callback_safety_verified": false,
+          "device": false,
+          "distinct_candidate_children": 1939,
+          "distinct_candidate_parents": 22,
+          "distinct_endpoint_documents_available": 1961,
+          "distinct_endpoint_documents_requested": 1961,
+          "external_resolution_verified": false,
+          "full_header_replay": true,
+          "max_selected_body_bytes": 21713,
+          "original_scene_loaded": false,
+          "outcome_columns": [
+            "missing_header",
+            "stripped_header",
+            "wrong_class",
+            "invalid_document",
+            "parent_child_missing",
+            "parent_child_duplicate",
+            "child_father_mismatch",
+            "reciprocal"
+          ],
+          "outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1939
+          ],
+          "pairs": 1939,
+          "production": false,
+          "projection_authorized": false,
+          "remaining_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1915
+          ],
+          "remaining_pairs": 1915,
+          "sample_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          "sample_pairs": 24,
+          "scene_passes": 1,
+          "unavailable_endpoint_documents": 0
+        }
+      }
+    ],
+    "scene_count": 3,
+    "script_callback_safety_verified": false,
+    "semantic_binding_verified": false,
+    "status": "OBSERVED_ORIGINAL_FULL_EXPLICIT_TRANSFORM_FRONTIER",
+    "totals": {
+      "candidate_pairs": 6430,
+      "candidate_parents": 57,
+      "outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6430
+      ],
+      "remaining_outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6357
+      ],
+      "remaining_pairs": 6357,
+      "retained_nonchild_unavailable": 1,
+      "retained_unadmitted": 8,
+      "sample_outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        73
+      ],
+      "sample_pairs": 73
+    },
+    "whole_frontier_verified": false
+  },
+  "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
+}
