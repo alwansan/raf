@@ -1,4 +1,23 @@
 {
+  "latest_g6_original_managed_light_reference_provenance_checkpoint": {
+    "status": "PREPARED_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE",
+    "run": 47601944835,
+    "head": "fcef05f09f89154c383af105e14818e165451b65",
+    "prior_run": 47597794009,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-prepared.json",
+    "planned_prior_controls": 151,
+    "planned_new_controls": 16,
+    "expected_reference_total": 11,
+    "expected_provider_count": 151,
+    "actual_observed": false,
+    "method_signature_resolution_verified": false,
+    "runtime_reachability_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe actual reference provenance partitions and exact prior replay, retaining all reaching stores and structural origins. No runtime path or value claim."
+  },
   "latest_g4_original_script_scene_destination_join_diagnostic_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_SCENE_DESTINATION_JOIN_DIAGNOSTIC_CONTROLS_PASS",
     "run": 47600364344,
