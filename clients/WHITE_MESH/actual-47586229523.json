@@ -1,0 +1,563 @@
+{
+  "run_id": 47586229523,
+  "run_attempt": 1,
+  "job_id": 145881786312,
+  "head_sha": "fc64475a726cdab5bf3d7af4233225773e571d25",
+  "conclusion": "success",
+  "authored_controls": 64,
+  "observation": [
+    {
+      "XAPK": false,
+      "actual_selected_module_identity_verified": true,
+      "both_clean_exit": true,
+      "case_index": 0,
+      "cohort_index": 2,
+      "four_inputs_exact": true,
+      "game_runtime": false,
+      "historical_aba_counters_exact": true,
+      "layer_off_on_frames_exact": 80,
+      "original_lighting_verified": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "raster": {
+        "XAPK": false,
+        "actual_selected_module_identity_verified": false,
+        "game_runtime": false,
+        "original_lighting_verified": false,
+        "private_frames": 80,
+        "repeat_and_light_rollback_exact": true,
+        "source_bundle_rollback_exact": true,
+        "views": [
+          {
+            "baseline_union": 544,
+            "baseline_white_black": 0,
+            "baseline_white_to_chromatic_same_pixel": 0,
+            "baseline_white_to_nonwhite_same_pixel": 0,
+            "baseline_white_to_unobserved": 0,
+            "changed_alpha_black": 0,
+            "changed_alpha_white": 0,
+            "changed_rgb_black": 515,
+            "changed_rgb_white": 515,
+            "dual_background_rgb_union_mask_equal": true,
+            "gained": 0,
+            "half_union": 544,
+            "half_white_black": 0,
+            "lost": 0,
+            "view": 0
+          },
+          {
+            "baseline_union": 1015,
+            "baseline_white_black": 12,
+            "baseline_white_to_chromatic_same_pixel": 4,
+            "baseline_white_to_nonwhite_same_pixel": 12,
+            "baseline_white_to_unobserved": 0,
+            "changed_alpha_black": 0,
+            "changed_alpha_white": 0,
+            "changed_rgb_black": 794,
+            "changed_rgb_white": 794,
+            "dual_background_rgb_union_mask_equal": true,
+            "gained": 0,
+            "half_union": 1015,
+            "half_white_black": 0,
+            "lost": 0,
+            "view": 1
+          }
+        ],
+        "white_mesh_repair_verified": false
+      },
+      "receipt_pair_exact": true,
+      "route": {
+        "catalog_exact_markers": 6,
+        "catalog_pairs": 524,
+        "game_runtime": false,
+        "markers": [
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_base_v0"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_base_v1"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_half_v0"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_half_v1"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_restore_v0"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_restore_v1"
+          }
+        ],
+        "original_lighting_verified": false,
+        "same_modules_across_intensities": true,
+        "status": "OBSERVED_EXACT_INTENSITY_MODULE_IDENTITY",
+        "unique_catalog_key_markers": 6,
+        "unique_target_markers": 6,
+        "views": [
+          {
+            "all_three_pair_exact": true,
+            "half_pair_exact": true,
+            "light_rollback_pair_exact": true,
+            "view": 0
+          },
+          {
+            "all_three_pair_exact": true,
+            "half_pair_exact": true,
+            "light_rollback_pair_exact": true,
+            "view": 1
+          }
+        ]
+      },
+      "status": "OBSERVED_SECOND_COHORT_RESIDUAL_LIGHT_CONTRAST",
+      "white_mesh_repair_verified": false
+    },
+    {
+      "XAPK": false,
+      "actual_selected_module_identity_verified": true,
+      "both_clean_exit": true,
+      "case_index": 3,
+      "cohort_index": 2,
+      "four_inputs_exact": true,
+      "game_runtime": false,
+      "historical_aba_counters_exact": true,
+      "layer_off_on_frames_exact": 80,
+      "original_lighting_verified": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "raster": {
+        "XAPK": false,
+        "actual_selected_module_identity_verified": false,
+        "game_runtime": false,
+        "original_lighting_verified": false,
+        "private_frames": 80,
+        "repeat_and_light_rollback_exact": true,
+        "source_bundle_rollback_exact": true,
+        "views": [
+          {
+            "baseline_union": 3715,
+            "baseline_white_black": 0,
+            "baseline_white_to_chromatic_same_pixel": 0,
+            "baseline_white_to_nonwhite_same_pixel": 0,
+            "baseline_white_to_unobserved": 0,
+            "changed_alpha_black": 0,
+            "changed_alpha_white": 0,
+            "changed_rgb_black": 2903,
+            "changed_rgb_white": 2903,
+            "dual_background_rgb_union_mask_equal": true,
+            "gained": 0,
+            "half_union": 3715,
+            "half_white_black": 0,
+            "lost": 0,
+            "view": 0
+          },
+          {
+            "baseline_union": 3698,
+            "baseline_white_black": 9,
+            "baseline_white_to_chromatic_same_pixel": 1,
+            "baseline_white_to_nonwhite_same_pixel": 9,
+            "baseline_white_to_unobserved": 0,
+            "changed_alpha_black": 0,
+            "changed_alpha_white": 0,
+            "changed_rgb_black": 2121,
+            "changed_rgb_white": 2121,
+            "dual_background_rgb_union_mask_equal": true,
+            "gained": 0,
+            "half_union": 3698,
+            "half_white_black": 0,
+            "lost": 0,
+            "view": 1
+          }
+        ],
+        "white_mesh_repair_verified": false
+      },
+      "receipt_pair_exact": true,
+      "route": {
+        "catalog_exact_markers": 6,
+        "catalog_pairs": 524,
+        "game_runtime": false,
+        "markers": [
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_base_v0"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_base_v1"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_half_v0"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_half_v1"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_restore_v0"
+          },
+          {
+            "catalog_key_candidates": 1,
+            "catalog_key_unique": true,
+            "catalog_pair_exact": true,
+            "key_ordinal": 20,
+            "lane_ordinal": 0,
+            "marker": "b_restore_v1"
+          }
+        ],
+        "original_lighting_verified": false,
+        "same_modules_across_intensities": true,
+        "status": "OBSERVED_EXACT_INTENSITY_MODULE_IDENTITY",
+        "unique_catalog_key_markers": 6,
+        "unique_target_markers": 6,
+        "views": [
+          {
+            "all_three_pair_exact": true,
+            "half_pair_exact": true,
+            "light_rollback_pair_exact": true,
+            "view": 0
+          },
+          {
+            "all_three_pair_exact": true,
+            "half_pair_exact": true,
+            "light_rollback_pair_exact": true,
+            "view": 1
+          }
+        ]
+      },
+      "status": "OBSERVED_SECOND_COHORT_RESIDUAL_LIGHT_CONTRAST",
+      "white_mesh_repair_verified": false
+    }
+  ],
+  "transport": [
+    {
+      "android_api": 30,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "four_input_byte_comparisons": true,
+      "java_fatal_count": 0,
+      "layer_arm": "baseline",
+      "layer_disabled_exact": true,
+      "layer_enabled_exact": false,
+      "matched_process_records": 0,
+      "process_exit_observed": true,
+      "raster_pulled": true,
+      "requested_gpu": "lavapipe",
+      "run_id": "47586229523-1"
+    },
+    {
+      "android_api": 30,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "four_input_byte_comparisons": true,
+      "java_fatal_count": 0,
+      "layer_arm": "observed",
+      "layer_disabled_exact": false,
+      "layer_enabled_exact": true,
+      "matched_process_records": 0,
+      "process_exit_observed": true,
+      "raster_pulled": true,
+      "requested_gpu": "lavapipe",
+      "run_id": "47586229523-1"
+    },
+    {
+      "android_api": 30,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "four_input_byte_comparisons": true,
+      "java_fatal_count": 0,
+      "layer_arm": "baseline",
+      "layer_disabled_exact": true,
+      "layer_enabled_exact": false,
+      "matched_process_records": 0,
+      "process_exit_observed": true,
+      "raster_pulled": true,
+      "requested_gpu": "lavapipe",
+      "run_id": "47586229523-1"
+    },
+    {
+      "android_api": 30,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "four_input_byte_comparisons": true,
+      "java_fatal_count": 0,
+      "layer_arm": "observed",
+      "layer_disabled_exact": false,
+      "layer_enabled_exact": true,
+      "matched_process_records": 0,
+      "process_exit_observed": true,
+      "raster_pulled": true,
+      "requested_gpu": "lavapipe",
+      "run_id": "47586229523-1"
+    }
+  ],
+  "boot": [
+    {
+      "activity_snapshot_observed": false,
+      "actual_runtime_receipt_pulled": true,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "app_exit_records": [],
+      "app_process_observed": true,
+      "app_scoped_log_lines": 511,
+      "autonomous_embedded_input_admitted": false,
+      "categories": [
+        "process_death"
+      ],
+      "display_awake_observed": false,
+      "exit": 0,
+      "global_fatal_exception_seen": false,
+      "global_native_signal_seen": false,
+      "input_published": true,
+      "internal_awake_hash_verified": false,
+      "internal_before_scene_hash_verified": false,
+      "internal_first_frame_hash_verified": false,
+      "launcher_resolved": true,
+      "markers": [
+        "ready_written"
+      ],
+      "observed_android_api": 30,
+      "original_assets_loaded": null,
+      "original_mesh_bundle_loaded": false,
+      "phase": "complete",
+      "power_snapshot_observed": false,
+      "process_alive": false,
+      "ready_pulled": true,
+      "receipt_pulled": true,
+      "requested_android_api": 30,
+      "requested_emulator_gpu": "lavapipe",
+      "run_as_admitted": true,
+      "surface_snapshot_observed": false,
+      "target_activity_resumed_observed": false,
+      "target_surface_observed": false,
+      "target_window_focus_observed": false,
+      "transport_mode": "actual",
+      "vkjson_device_families": [],
+      "vkjson_device_name_fields": 0,
+      "vkjson_parsed": true,
+      "vulkan_level_feature": true,
+      "vulkan_version_feature": true,
+      "window_snapshot_observed": false
+    },
+    {
+      "activity_snapshot_observed": false,
+      "actual_runtime_receipt_pulled": true,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "app_exit_records": [],
+      "app_process_observed": true,
+      "app_scoped_log_lines": 523,
+      "autonomous_embedded_input_admitted": false,
+      "categories": [
+        "process_death"
+      ],
+      "display_awake_observed": false,
+      "exit": 0,
+      "global_fatal_exception_seen": false,
+      "global_native_signal_seen": false,
+      "input_published": true,
+      "internal_awake_hash_verified": false,
+      "internal_before_scene_hash_verified": false,
+      "internal_first_frame_hash_verified": false,
+      "launcher_resolved": true,
+      "markers": [
+        "ready_written"
+      ],
+      "observed_android_api": 30,
+      "original_assets_loaded": null,
+      "original_mesh_bundle_loaded": false,
+      "phase": "complete",
+      "power_snapshot_observed": false,
+      "process_alive": false,
+      "ready_pulled": true,
+      "receipt_pulled": true,
+      "requested_android_api": 30,
+      "requested_emulator_gpu": "lavapipe",
+      "run_as_admitted": true,
+      "surface_snapshot_observed": false,
+      "target_activity_resumed_observed": false,
+      "target_surface_observed": false,
+      "target_window_focus_observed": false,
+      "transport_mode": "actual",
+      "vkjson_device_families": [],
+      "vkjson_device_name_fields": 0,
+      "vkjson_parsed": true,
+      "vulkan_level_feature": true,
+      "vulkan_version_feature": true,
+      "window_snapshot_observed": false
+    },
+    {
+      "activity_snapshot_observed": false,
+      "actual_runtime_receipt_pulled": true,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "app_exit_records": [],
+      "app_process_observed": true,
+      "app_scoped_log_lines": 512,
+      "autonomous_embedded_input_admitted": false,
+      "categories": [
+        "process_death"
+      ],
+      "display_awake_observed": false,
+      "exit": 0,
+      "global_fatal_exception_seen": false,
+      "global_native_signal_seen": false,
+      "input_published": true,
+      "internal_awake_hash_verified": false,
+      "internal_before_scene_hash_verified": false,
+      "internal_first_frame_hash_verified": false,
+      "launcher_resolved": true,
+      "markers": [
+        "ready_written"
+      ],
+      "observed_android_api": 30,
+      "original_assets_loaded": null,
+      "original_mesh_bundle_loaded": false,
+      "phase": "complete",
+      "power_snapshot_observed": false,
+      "process_alive": false,
+      "ready_pulled": true,
+      "receipt_pulled": true,
+      "requested_android_api": 30,
+      "requested_emulator_gpu": "lavapipe",
+      "run_as_admitted": true,
+      "surface_snapshot_observed": false,
+      "target_activity_resumed_observed": false,
+      "target_surface_observed": false,
+      "target_window_focus_observed": false,
+      "transport_mode": "actual",
+      "vkjson_device_families": [],
+      "vkjson_device_name_fields": 0,
+      "vkjson_parsed": true,
+      "vulkan_level_feature": true,
+      "vulkan_version_feature": true,
+      "window_snapshot_observed": false
+    },
+    {
+      "activity_snapshot_observed": false,
+      "actual_runtime_receipt_pulled": true,
+      "apk_sha256": "411e0248877a490853aadc1cb0c86341f03a5340b8667221f5944a3824171afb",
+      "app_exit_records": [],
+      "app_process_observed": true,
+      "app_scoped_log_lines": 529,
+      "autonomous_embedded_input_admitted": false,
+      "categories": [
+        "process_death"
+      ],
+      "display_awake_observed": false,
+      "exit": 0,
+      "global_fatal_exception_seen": false,
+      "global_native_signal_seen": false,
+      "input_published": true,
+      "internal_awake_hash_verified": false,
+      "internal_before_scene_hash_verified": false,
+      "internal_first_frame_hash_verified": false,
+      "launcher_resolved": true,
+      "markers": [
+        "ready_written"
+      ],
+      "observed_android_api": 30,
+      "original_assets_loaded": null,
+      "original_mesh_bundle_loaded": false,
+      "phase": "complete",
+      "power_snapshot_observed": false,
+      "process_alive": false,
+      "ready_pulled": true,
+      "receipt_pulled": true,
+      "requested_android_api": 30,
+      "requested_emulator_gpu": "lavapipe",
+      "run_as_admitted": true,
+      "surface_snapshot_observed": false,
+      "target_activity_resumed_observed": false,
+      "target_surface_observed": false,
+      "target_window_focus_observed": false,
+      "transport_mode": "actual",
+      "vkjson_device_families": [],
+      "vkjson_device_name_fields": 0,
+      "vkjson_parsed": true,
+      "vulkan_level_feature": true,
+      "vulkan_version_feature": true,
+      "window_snapshot_observed": false
+    }
+  ],
+  "integrated_observation": {
+    "status": "OBSERVED_INTEGRATED_ORIGINAL_ROUTES",
+    "decoded_pairs": 524,
+    "source_named_graph_exact_pairs": 524,
+    "source_exact_io_pairs": 484,
+    "source_compatible_pairs": 524
+  },
+  "bundle_observation": {
+    "status": "OBSERVED_FOUR_TRACED_ANDROID_SCENE_BUNDLES_ABA",
+    "editor_scene_bundles_built": 12,
+    "verified_binary_cases": 4,
+    "total_exact_candidate_pairs_across_cases": 2096
+  },
+  "artifact": {
+    "id": 15961991194,
+    "name": "wm01-residual-light-actual-47586229523-1",
+    "size_in_bytes": 17148,
+    "digest": "sha256:97f30b0fe757abc88227fde7433e7d5dedfd4efc09662e170a7fb6f7131bb578",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
