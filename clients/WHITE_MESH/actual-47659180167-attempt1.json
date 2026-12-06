@@ -1,0 +1,57 @@
+{
+  "run_id": 47659180167,
+  "run_attempt": 1,
+  "job_id": 146112531195,
+  "head_sha": "1c681e1822ea9fef50fca4988022a81173bf7203",
+  "conclusion": "failure",
+  "observation": {
+    "XAPK": false,
+    "apk_present": false,
+    "build": {
+      "android_gles3_only": false,
+      "android_vulkan_only": true,
+      "apk_bytes": 0,
+      "apk_sha256": "",
+      "debuggable_requested": true,
+      "failure_category": "InvalidOperationException",
+      "graphics_api": "Vulkan",
+      "linear": true,
+      "phase": "build",
+      "probe_mode": "boot",
+      "run_id": "47659180167-1",
+      "status": "INCONCLUSIVE",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [
+      "gradle_dependency_resolution",
+      "gradle_failure",
+      "gradle_network_timeout"
+    ],
+    "child_exit": 2,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "boot",
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47659180167-1",
+    "status": "INCONCLUSIVE",
+    "wrapper_guard_exact": true
+  },
+  "guest_executed": false,
+  "pixel_measurement": false,
+  "artifact": {
+    "id": 15991929224,
+    "name": "wm01-skybox-vertex-singleton-runtime-47659180167-1",
+    "size_in_bytes": 6318,
+    "digest": "sha256:9069788d4b8300e71fc16167e7cd9fdded333d308e9d9ba23a72937386f53de4",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate build diagnostic, completed job steps, upload/API metadata; ZIP unopened"
+}
