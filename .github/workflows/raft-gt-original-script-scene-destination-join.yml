@@ -363,6 +363,24 @@ jobs:
           test "$(git hash-object scripts/gt_full_nonfft_original_script_destination_audit.py)" = e3e425dee6bd434bf6fbc0e8dd6dfc440e3cee78
           python3 -m py_compile scripts/gt_original_script_scene_destination_join.py scripts/gt_full_nonfft_original_script_destination_audit.py
           python3 -B -c 'from scripts.gt_original_script_scene_destination_join import selftest; selftest()'
+          test "$(git hash-object scripts/gt_original_script_scene_destination_join_diagnostic.py)" = e5a019b3d61a4729623277362f9b9f9b7659eace
+          test "$(git hash-object tests/test_gt_original_script_scene_destination_join_diagnostic.py)" = 49ba168fe411bca423eba2d1baa3565b7636ee8b
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-diagnostic-actual-47600364344.json)" = 0b4d9f95e4c41e5e2d1eaf4aaac8edcfaf9b6bc5
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-diagnostic-actual-47600364344.json')
+          q=json.loads(p.read_text())
+          assert q["run"]==47600364344 and q["conclusion"]=="success" and q["prior_failed_run"]==47596933654
+          assert q["prior_controls_passed"]==11 and q["authored_controls_passed"]==18
+          assert q["source_free"] is True and q["synthetic_editor_verifier_stubbed"] is True and q["original_acquisition"] is False
+          assert q["candidate_blob"]=="e5a019b3d61a4729623277362f9b9f9b7659eace" and q["tests_blob"]=="49ba168fe411bca423eba2d1baa3565b7636ee8b"
+          assert all(q[k] is True for k in ("old_false_rejection_reproduced","same_file_join_passed","separate_file_join_passed","pin_drift_rejected","scene_replay_drift_rejected","fixed_failure_stage_only"))
+          assert all(q[k] is False for k in ("root_cause_verified","actual_original_join_verified","production","device","XAPK"))
+          PY
+          python3 -m py_compile scripts/gt_original_script_scene_destination_join_diagnostic.py tests/test_gt_original_script_scene_destination_join_diagnostic.py
+          python3 -B -m unittest discover -s tests -p test_gt_original_script_scene_destination_join_diagnostic.py -v
+          echo GT_G4_EXACT_AUTHORED_DIAGNOSTIC_REPLAY_PASS
           python3 -m py_compile scripts/gt_original_script_compiled_forwarding_compare.py scripts/gt_original_script_compiled_prefix_diagnostic.py scripts/gt_original_script_compiled_prefix_slots.py
           python3 - <<'PY'
           import json
@@ -1045,13 +1063,14 @@ jobs:
             --tool "$RUNNER_TEMP/gt-script-cast-tool/ScriptSiteContext.dll" \
             --outcome "$TRIAL_OUTCOME" --output "$RUNNER_TEMP/gt-full-compute-safe/constructor-suffix.json"
       - name: Join exact original scene pointers to same-run compiled script destination
+        id: destination_join
         if: steps.trial_unity.outcome == 'success'
         env:
           TRIAL_OUTCOME: ${{ steps.trial_unity.outcome }}
         run: |
           set -euo pipefail
           umask 077
-          python3 -B -m scripts.gt_original_script_scene_destination_join \
+          python3 -B -m scripts.gt_original_script_scene_destination_join_diagnostic \
             --source "$RUNNER_TEMP/gt-input/Raft_Data" \
             --project "$RUNNER_TEMP/gt-project/ExportedProject" \
             --stage gt-compute-editor-project --private gt-mip-import-private \
@@ -1060,6 +1079,43 @@ jobs:
             --suffix "$RUNNER_TEMP/gt-full-compute-safe/constructor-suffix.json" \
             --run "$GT_MIP_RUN_ID" --outcome "$TRIAL_OUTCOME" \
             --output "$RUNNER_TEMP/gt-full-compute-safe/scene-destination-join.json"
+      - name: Independently admit fixed join aggregate and authenticated edit relationship
+        if: steps.destination_join.outcome == 'success'
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          from types import SimpleNamespace
+          from scripts.gt_original_script_scene_destination_join_diagnostic import query_join,read_json
+          try:
+              root=Path(os.environ["RUNNER_TEMP"])
+              safe=root/"gt-full-compute-safe"
+              r=read_json(safe/"scene-destination-join.json",65536)
+              counts=dict(original_roundtrip_rows=9,scene_pointer_replayed_rows=9,scene_count=3,exact_compiled_script_tuple_rows=9,exact_declared_compute_field_rows=9,exact_source_compute_tuple_rows=9,distinct_referenced_compute_targets=1,authenticated_target_candidates=7,pinned_export_files=19,strict_suffix_replayed_sites=2)
+              yes=("loaded_assembly_pin_verified","source_export_unchanged","projected_editor_only")
+              no=("full_export_editor_import_verified","scene_loaded","actual_compute_resource_import_in_same_run","semantic_binding_verified","original_runtime_binding_verified","whole_method_equivalence_verified","production","device","XAPK")
+              assert set(r)=={"status",*counts,*yes,*no}
+              assert r["status"]=="OBSERVED_SAME_EXPORT_SCENE_DESTINATION_SCRIPT_TUPLE_JOIN"
+              assert all(type(r[k]) is int and r[k]==v for k,v in counts.items())
+              assert all(r[k] is True for k in yes) and all(r[k] is False for k in no)
+              a=SimpleNamespace(backup=root/"gt-forward-trial-backup",private=Path("gt-mip-import-private"),project=root/"gt-project/ExportedProject",stage=Path("gt-compute-editor-project"),run=os.environ["GT_MIP_RUN_ID"])
+              p=read_json(root/"gt-full-scene-scratch/gt-private-scene-destination-join.json",65536)
+              assert p["run"]==a.run
+              relation=query_join(a,p["query"])
+              assert relation in (1,2)
+              b=read_json(a.backup/"private/query.json")
+              t=read_json(a.private/"query.json")
+              old_accepted=b["sha"]!=t["sha"]
+              assert old_accepted is (relation==1)
+              proof=dict(status="OBSERVED_AUTHENTICATED_EDIT_RELATIONSHIP",edit_is_query_file=relation==1,old_query_sha_change_predicate_satisfied=old_accepted,original_join_aggregate_verified=True,prior_run_root_cause_verified=False,production=False,device=False,XAPK=False)
+              with (safe/"scene-destination-join-admission.json").open("x",encoding="utf-8") as f:json.dump(proof,f,sort_keys=True)
+          except Exception:
+              print("GT_G4_FIXED_JOIN_ADMISSION_INCONCLUSIVE")
+              raise SystemExit(2) from None
+          print("GT_G4_FIXED_JOIN_ADMISSION "+json.dumps(proof,sort_keys=True))
+          PY
       - name: Scrub private originals, export, traces and logs
         if: always()
         run: |
@@ -1087,5 +1143,6 @@ jobs:
             ${{ runner.temp }}/gt-full-compute-safe/surgical-result.json
             ${{ runner.temp }}/gt-full-compute-safe/constructor-suffix.json
             ${{ runner.temp }}/gt-full-compute-safe/scene-destination-join.json
+            ${{ runner.temp }}/gt-full-compute-safe/scene-destination-join-admission.json
           if-no-files-found: error
           retention-days: 14
