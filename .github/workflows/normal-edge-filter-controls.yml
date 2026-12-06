@@ -1,0 +1,28 @@
+name: RAFT private-input normal edge sampler controls
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/normal-edge-filter-controls.yml'
+      - 'qa/normal_edge_filter_contract.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-normal-edge-filter-controls
+  cancel-in-progress: false
+jobs:
+  edge-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate rational edge and corner sampling
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object qa/normal_filter_source_contract.py)" = c6f5eb6b2b526f5d6ab63f73549f1d947d1263e8
+          python3 qa/normal_edge_filter_contract.py --self-test
+          echo NORMAL_EDGE_FILTER_CONTROLS_PASS
