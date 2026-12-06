@@ -25,6 +25,18 @@ function audit(stage,obs){
  }
  function material(m){need(obj(m)&&m.colors_exact===6&&m.floats_exact===20&&m.ints===0&&m.textures===0&&m.keywords===0&&m.source_saved_order_exact===true,"material")}
  const complete=obs.status==="OBSERVED_SKYBOX_CALIBRATED_BINDING_DRIFT";
+ // Legacy assembly-count observations remain supported. Consumer-aware receipts
+ // are stricter: a transport sampler is not a generic samplerless sentinel.
+ const consumerAware=obs.bundle_rows?.some(r=>r.consumer_measurement!==undefined)||obs.actual_consumer_measurement!==undefined||obs.original_consumer_measurement!==undefined;
+ const consumerFields=["real_sample_ops","sampled_image_assemblies","direct_ops","direct_via_sampled_image"];
+ function consumer(g,m){
+   need(obj(g)&&consumerFields.every(k=>int(g[k]))&&g.direct_via_sampled_image<=g.direct_ops,"consumer_census");
+   if(m)need(g.sampled_image_assemblies===m.sampled_edges&&g.direct_ops===m.direct_ops&&m.sampled_unknown===0&&m.direct_unknown===0,"consumer_raw_crosscheck");
+   // A construction can be shared by multiple consumers, so no generic
+   // equality of static instruction counts is assumed.
+   need(g.sampled_image_assemblies<=g.real_sample_ops+g.direct_via_sampled_image,"consumer_coverage");
+   return g;
+ }
  need(complete||obs.status==="INCONCLUSIVE","observation_status");
  if(!complete)need(obs.phase!=="complete"&&!obs.measurement_complete&&!obs.all_named_image_graphs_exact,"partial_not_admitted");
  if(obs.material)material(obs.material);
@@ -50,8 +62,14 @@ function audit(stage,obs){
    const m=r.fragment_measurement;
    need(obj(m)&&["image_count","sampler_count","sampled_edges","sampled_unknown","direct_ops","direct_unknown"].every(k=>int(m[k]))&&m.sampled_unknown<=m.sampled_edges&&m.direct_unknown<=m.direct_ops,"fragment_counts");
    need(Array.isArray(r.metadata_table_sizes)&&r.metadata_table_sizes.length>=1&&r.metadata_table_sizes.length<=32&&r.metadata_table_count===r.metadata_table_sizes.length&&r.metadata_table_sizes.every(int),"table_counts");
+   const g=consumerAware?consumer(r.consumer_measurement,m):null;
    if(source){material(obs.material);continue;}
-   need(r.metadata_table_sizes.every(n=>n===3)&&m.image_count===3&&m.sampler_count===(i===1?3:2)&&m.sampled_edges===(i===3?2:3)&&m.sampled_unknown===0,"control_fragment");
+   need(r.metadata_table_sizes.every(n=>n===3)&&m.image_count===3&&m.sampler_count===(i===1?3:2)&&m.sampled_unknown===0,"control_fragment");
+   if(consumerAware){
+     need(g.real_sample_ops===(i===3?2:3)&&g.direct_ops===(i===3?1:0),"true_control_consumers");
+     if(i!==3)need(g.sampled_image_assemblies===3&&g.direct_via_sampled_image===0,"control_assemblies");
+     else need([2,3].includes(g.sampled_image_assemblies),"fetch_assemblies");
+   }else need(m.sampled_edges===(i===3?2:3),"legacy_control_assemblies");
    const c=controls[r.label];need(obj(c),"control_receipt");
    const n=r.metadata_table_count;
    if(i===1){
@@ -60,7 +78,13 @@ function audit(stage,obs){
      need(c.measurement_complete===true&&c.authored_shared_sampler_graph_exact===true&&c.authored_variant_comparisons===n&&int(c.authored_explicit_shared_index_rows)&&int(c.authored_missing_shared_index_rows)&&c.authored_explicit_shared_index_rows+c.authored_missing_shared_index_rows===n,"shared_partition");
      need(c.shared_sentinel_calibrated===(c.authored_missing_shared_index_rows===n&&c.authored_explicit_shared_index_rows===0),"shared_calibration");
    }else{
-     need(m.direct_ops===1&&m.direct_unknown===0&&c.measurement_complete===true&&c.authored_variant_comparisons===n&&c.authored_fetch_proven===true&&c.authored_sampled_edges_exact===true&&Number.isSafeInteger(c.sentinel),"samplerless_control");
+     need(m.direct_ops===1&&m.direct_unknown===0&&c.measurement_complete===true&&c.authored_variant_comparisons===n&&c.authored_fetch_proven===true&&c.authored_sampled_edges_exact===true,"samplerless_control");
+     if(consumerAware){
+       need(bool(c.fetch_transport_present)&&c.fetch_transport_present===(g.direct_via_sampled_image===1)&&int(c.fetch_transport_metadata_explicit_rows)&&int(c.fetch_metadata_missing_rows)&&c.fetch_transport_metadata_explicit_rows+c.fetch_metadata_missing_rows===n&&(c.fetch_transport_metadata_explicit_rows===n||c.fetch_metadata_missing_rows===n),"fetch_metadata_partition");
+       need(!c.fetch_transport_metadata_explicit_rows||c.fetch_transport_present,"transport_explicit_requires_transport");
+       const calibrated=!c.fetch_transport_present&&c.fetch_metadata_missing_rows===n;
+       need(c.sentinel_calibrated===calibrated&&(calibrated?Number.isSafeInteger(c.sentinel)&&c.sentinel<0:c.sentinel===null),"no_false_sentinel");
+     }else need(Number.isSafeInteger(c.sentinel),"legacy_sentinel");
    }
  }
  need(Object.keys(controls).every(k=>controlLabels.includes(k)&&rows.some(r=>r.label===k&&r.phase==="complete")),"control_coverage");
@@ -85,21 +109,26 @@ function audit(stage,obs){
  const bc=controls.binding_control,sc=controls.shared_control,dc=controls.samplerless_control;
  need(JSON.stringify(bc.image_candidates)==='["tag08_set0_low8"]'&&JSON.stringify(bc.sampler_candidates)==='["tag08_set0_low8"]'&&sc.shared_sentinel_calibrated===true&&dc.measurement_complete===true,"calibrated_gate");
  const src=rows[0],m=src.fragment_measurement,graphs=obs.graph_rows;
+ const ac=consumerAware?consumer(obs.actual_consumer_measurement,m):null;
+ const oc=consumerAware?consumer(obs.original_consumer_measurement,null):null;
+ if(consumerAware)need(consumerFields.every(k=>ac[k]===src.consumer_measurement[k]),"source_consumer_join");
  need(Array.isArray(graphs)&&graphs.length===src.metadata_table_count&&obs.metadata_table_count===graphs.length,"graph_count");
  const flags=["metadata_image_map_exact","metadata_sampler_map_exact","named_sampling_multiplicity_exact","named_direct_access_exact","sampler_groups_exact"];
  for(const g of graphs){
    need(obj(g)&&[...flags,"graph_exact"].every(k=>bool(g[k])),"graph_flags");
-   need(g.actual_images===m.image_count&&g.actual_samplers===m.sampler_count&&g.actual_samples===m.sampled_edges&&g.actual_direct_ops===m.direct_ops&&["original_images","original_samplers","original_samples","original_direct_ops","unresolved_ops"].every(k=>int(g[k])),"graph_population");
+   need(g.actual_images===m.image_count&&g.actual_samplers===m.sampler_count&&g.actual_samples===(consumerAware?ac.real_sample_ops:m.sampled_edges)&&g.actual_direct_ops===m.direct_ops&&["original_images","original_samplers","original_samples","original_direct_ops","unresolved_ops"].every(k=>int(g[k])),"graph_population");
    need(g.unresolved_ops>=m.sampled_unknown+m.direct_unknown,"unresolved_partition");
+   if(consumerAware)need(g.original_samples===oc.real_sample_ops&&g.original_direct_ops===oc.direct_ops&&g.actual_direct_ops===ac.direct_ops,"original_consumer_join");
    need(g.graph_exact===flags.every(k=>g[k]),"graph_exactness");
    if(g.metadata_image_map_exact)need(g.actual_images===g.original_images&&g.unresolved_ops===0,"image_map");
    if(g.metadata_sampler_map_exact)need(g.metadata_image_map_exact&&int(g.shared_sentinel_rows)&&int(g.samplerless_sentinel_rows)&&g.shared_sentinel_rows+g.samplerless_sentinel_rows<=g.actual_images,"sampler_metadata");
+   if(consumerAware&&g.metadata_sampler_map_exact)need(!g.samplerless_sentinel_rows||dc.sentinel_calibrated===true,"uncalibrated_sentinel_admission");
    if(g.sampler_groups_exact)need(g.actual_samplers===g.original_samplers,"sampler_groups");
    if(g.named_sampling_multiplicity_exact)need(g.actual_samples===g.original_samples,"sample_count");
    if(g.named_direct_access_exact)need(g.actual_direct_ops===g.original_direct_ops,"direct_count");
  }
  need(obs.all_named_image_graphs_exact===graphs.every(g=>g.graph_exact),"aggregate_graph");
- return {classification:"MEASUREMENT_ONLY",completed_arms:4,source_bundle_admitted:true,source_interface_measured:true,graph_admitted:obs.all_named_image_graphs_exact,runtime_verified:false};
+ return {classification:"MEASUREMENT_ONLY",completed_arms:4,source_bundle_admitted:true,source_interface_measured:true,graph_admitted:obs.all_named_image_graphs_exact,...(consumerAware?{consumer_aware:true,graph_rows:graphs.length,exact_graph_rows:graphs.filter(g=>g.graph_exact).length,fetch_transport_present:dc.fetch_transport_present,samplerless_sentinel_calibrated:dc.sentinel_calibrated}:{}),runtime_verified:false};
 }
 function selfTest(){
  const scope={original_payload_exported:false,game_runtime:false,physical_phone:false,white_mesh_repair_verified:false,XAPK:false};
@@ -128,5 +157,30 @@ function selfTest(){
  bad((s,o)=>o.runtime_binding_verified=true);bad((s,o)=>o.game_runtime=true);
  return n;
 }
+function consumerControls(receipt){
+ const p=receipt.stage,o=receipt.observation;
+ const good=audit(p,o);
+ if(!good.graph_admitted||good.exact_graph_rows!==3||!good.fetch_transport_present||good.samplerless_sentinel_calibrated||good.runtime_verified)throw Error("actual_v2");
+ let n=1;
+ function bad(fn){const s=JSON.parse(JSON.stringify(p)),v=JSON.parse(JSON.stringify(o));fn(s,v);let rejected=false;try{audit(s,v)}catch{rejected=true}if(!rejected)throw Error("consumer_negative");n++}
+ bad((s,o)=>o.bundle_rows[3].consumer_measurement.real_sample_ops=3);
+ bad((s,o)=>o.bundle_rows[3].consumer_measurement.sampled_image_assemblies=2);
+ bad((s,o)=>o.bundle_rows[3].consumer_measurement.direct_via_sampled_image=0);
+ bad((s,o)=>o.bundle_rows[3].fragment_measurement.direct_unknown=1);
+ bad((s,o)=>o.same_run_controls.samplerless_control.sentinel_calibrated=true);
+ bad((s,o)=>o.same_run_controls.samplerless_control.sentinel=-1);
+ bad((s,o)=>o.same_run_controls.samplerless_control.fetch_metadata_missing_rows=2);
+ bad((s,o)=>o.same_run_controls.samplerless_control.fetch_transport_metadata_explicit_rows=1);
+ bad((s,o)=>o.original_consumer_measurement.real_sample_ops=5);
+ bad((s,o)=>o.actual_consumer_measurement.direct_via_sampled_image=1);
+ bad((s,o)=>o.graph_rows[0].samplerless_sentinel_rows=1);
+ bad((s,o)=>o.graph_rows[1].named_sampling_multiplicity_exact=false);
+ bad((s,o)=>delete o.bundle_rows[2].consumer_measurement);
+ bad((s,o)=>o.original_skybox_render_verified=true);
+ bad((s,o)=>o.graph_rows[2].actual_samples=5);
+ return n;
+}
 if(process.argv[2]==="--self-test")console.log("SKYBOX_BINDING_DRIFT_AUDIT_CONTROLS_PASS",selfTest());
+else if(process.argv[2]==="--consumer-controls"&&process.argv.length===4)console.log("SKYBOX_CONSUMER_RECEIPT_CONTROLS_PASS",consumerControls(JSON.parse(fs.readFileSync(process.argv[3],"utf8"))));
+else if(process.argv[2]==="--receipt"&&process.argv.length===4){const q=JSON.parse(fs.readFileSync(process.argv[3],"utf8"));console.log(JSON.stringify(audit(q.stage,q.observation)));}
 else {if(process.argv.length!==4)throw Error("usage: stage.json observed.json");console.log(JSON.stringify(audit(JSON.parse(fs.readFileSync(process.argv[2],"utf8")),JSON.parse(fs.readFileSync(process.argv[3],"utf8")))));}
