@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_call_flow_checkpoint": {
-    "status": "PREPARED_CORRECTED_BOUNDED_ORIGINAL_CALL_OPERAND_AND_FLOW_CENSUS",
+    "status": "ACTUAL_BOUNDED_ORIGINAL_CALL_OPERAND_AND_FLOW_CENSUS_PASS",
     "base": "f40fb2e9b0c4ee855bfbb6f54bfe43fffadb4713",
     "head": "326558d59f35bef3c93eb57ede9728c44b674521",
     "prior_run": 47614310866,
@@ -10,15 +10,15 @@
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-call-flow.yml",
     "workflow_blob": "614a4ca68e9469eb27873820cd45e4fdffb6b143",
     "run": 47629892280,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47629892235,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "expected_prior_controls": 217,
     "planned_new_controls": 12,
     "expected_providers": 151,
     "expected_unique_bodies": 2,
     "scope": "Exact original body aggregate replay; authenticate raw IL operand token bytes and metadata row kind, partition owner scope relative to authenticated providers, bound incoming return and call receiver/argument stack origins using staged extension of existing structural CFG stack tracer. Preserve unknown/unsupported; no raw IL, strict resolution, runtime, actual SH values or production claim.",
-    "actual_observed": false,
+    "actual_observed": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
     "actual_sh_values_verified": false,
@@ -26,13 +26,193 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-retry-prepared.json",
-    "next": "Require staged exact-anchor check, 229 total authored controls before original acquisition, 151 provider hashes before/after and exact aggregate replay. No inferred runtime or SH values.",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-actual-47629892280.json",
+    "next": "Both bounded original definitions reference only raw local MethodDef/FieldDef operands (3 calls, 12 field instructions); all six incoming call stack slots have single structural origin categories (2 argument, 4 other fixed one-value). Two return traces retain unknown categories; investigate address-exposed locals/byref writes and exact structural return origins without value/runtime inference. No strict resolution changes.",
     "previous_failure_run": 47629142388,
-    "previous_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-failure-47629142388.json"
+    "previous_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-failure-47629142388.json",
+    "job": 146019770552,
+    "conclusion": "success",
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7,
+      12
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "artifact": 15979377216,
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-retry-prepared.json",
+    "observed": {
+      "groups": [
+        {
+          "argument_categories": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "argument_outcomes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "argument_states": 1,
+          "input_slots": 1,
+          "raw": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "return_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "return_states": 1,
+          "scope": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unsupported_call_input_shapes": 0
+        },
+        {
+          "argument_categories": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "argument_outcomes": [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          "argument_states": 65,
+          "input_slots": 5,
+          "raw": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              12
+            ]
+          ],
+          "return_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "return_states": 1,
+          "scope": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unsupported_call_input_shapes": 0
+        }
+      ]
+    },
+    "evidence_source": "Actual aggregate in independent validator log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_hierarchy_frontier_gap_actual_checkpoint": {
-    "status": "PREPARED_BOUNDED_ORIGINAL_NONCHILD_AND_PARENT_GAP",
+    "status": "ACTUAL_ORIGINAL_NONCHILD_AUDIT_INCONCLUSIVE",
     "base": "5d09f5d9d93356a4e59b5cc105093389e09a402d",
     "head": "98043d6b77f573f0a6960f3213bbc37a9f2865b6",
     "prior_run": 47620687331,
@@ -44,9 +224,9 @@
     "workflow": ".github/workflows/raft-gt-original-scene-hierarchy-frontier-gap-actual.yml",
     "workflow_blob": "7bc11986a808c5887d240a405707ed53f8887577",
     "run": 47628279292,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47628279286,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "planned_new_controls": 14,
     "planned_gap_controls": 34,
     "max_batch_pairs": 24,
@@ -66,8 +246,17 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-prepared.json",
-    "next": "Observe exact head workflow, require new source-free controls before original acquisition; replay original 72-pair aggregate, authenticate and verify 82 non-child rows plus one previously omitted-parent pair, independently account for every outcome (do not assume reciprocal), source rehash and private cleanup. Retain 8 unadmitted and 6357 untested child links only after successful execution. If blocked, preserve failure and proceed with an independent G6 path."
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-failure-47628279292.json",
+    "next": "Add safe allowlisted failure codes/substages to distinguish load bounds from structural checks, and exercise selected over-limit documents without widening bounds; only retry after targeted controls.",
+    "job": 146014658497,
+    "conclusion": "failure",
+    "authored_controls_passed": 34,
+    "prior_sample_replay_pass": true,
+    "cleanup_pass": true,
+    "failure_stage": "audit",
+    "failure_marker": "INCONCLUSIVE_BOUNDED_ORIGINAL_NONCHILD_AND_PARENT_GAP",
+    "reason": "Exact internal reason not emitted by prior generic exception handler. Prior sample 72/72 replay and cleanup confirmed, no new endpoint result admitted.",
+    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-prepared.json"
   },
   "latest_g4_scene_hierarchy_frontier_gap_controls_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_HIERARCHY_FRONTIER_GAP_CONTROLS_PASS",
