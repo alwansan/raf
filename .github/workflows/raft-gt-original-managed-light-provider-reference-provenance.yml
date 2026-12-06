@@ -64,7 +64,7 @@ jobs:
           test "$(git hash-object tools/gt_original_light_provider_stack_producers/CfgProducers.cs)" = 672ebb62dddbf92e0dbdb300b124713859f6fac0
           test "$(git hash-object tools/gt_original_light_provider_stack_producers/StackProducers.cs)" = f5f80308d4699188a43935f6f19ba7ec30aed68f
           test "$(git hash-object tools/gt_original_light_provider_reference_provenance/TraceReferences.cs)" = 453e29af4de226254b1125d1940d32d9088917b4
-          test "$(git hash-object tools/gt_original_light_provider_reference_provenance/ReferenceProvenance.cs)" = 7ffd32a0f85a4503ca6d522018e18f1fdf4b3f8f
+          test "$(git hash-object tools/gt_original_light_provider_reference_provenance/ReferenceProvenance.cs)" = 57d1a8626d37ebc52899ae2ac09930a5b480211d
           test "$(git hash-object tools/gt_original_light_provider_reference_provenance/instrument.py)" = 6a89abb6f4fcfdcc84d57df9ef6a8bff44d47cb3
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-stack-producers-actual-47597794009.json)" = 3eeb43f70340391cf2751c2fe6d9f3ea3cc3a3e4
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-cfg-producers-actual-47596003423.json)" = bf86f480ea19762ea71f38a0c6c915162eb534df
