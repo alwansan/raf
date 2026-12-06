@@ -1,10 +1,28 @@
 {
+  "latest_g4_original_script_constructor_suffix_checkpoint": {
+    "status": "PREPARED_AUTHENTICATED_CONSTRUCTOR_SUFFIX_DIAGNOSTIC",
+    "run": 47595139469,
+    "head": "64887ee491438e5f1b0d2e8d04f1686f706a3c3f",
+    "prior_run": 47591825688,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-constructor-suffix-prepared.json",
+    "planned_csharp_controls": 12,
+    "planned_schema_controls": 7,
+    "expected_prefix_sites": 2,
+    "actual_observed": false,
+    "whole_method_equivalence_verified": false,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe authored controls before original export; classify both authenticated post-base-call suffixes with exact prior prefix replay and pinned loaded assembly."
+  },
   "latest_g6_original_managed_light_argument_producers_checkpoint": {
-    "status": "PREPARED_STATIC_MANAGED_LIGHT_ARGUMENT_PRODUCER_CENSUS",
+    "status": "ACTUAL_STATIC_MANAGED_LIGHT_ARGUMENT_PRODUCER_CENSUS",
     "run": 47594324374,
     "head": "3e49bc330cdfe1ec9e8a7b92470a902d6d5f12ba",
     "prior_run": 47592632172,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-prepared.json",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-actual-47594324374.json",
     "planned_prior_controls": 99,
     "planned_new_controls": 20,
     "expected_static_candidates": [
@@ -15,7 +33,7 @@
       151,
       151
     ],
-    "actual_observed": false,
+    "actual_observed": true,
     "strict_method_key_unchanged": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
@@ -23,15 +41,29 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe controls and authenticated exact replay, then bounded intrablock producer and local store partitions. Do not repeat active run."
+    "next": "Bounded CFG for the one unresolved local and exact field/call result provenance; no runtime inference.",
+    "job": 145907657955,
+    "artifact": 15963932259,
+    "controls_passed": 119,
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "direct_producer_sites": 11,
+    "terminal_producer_sites": 10,
+    "terminal_field_sites": 5,
+    "terminal_call_result_sites": 3,
+    "terminal_null_sites": 1,
+    "terminal_numeric_sites": 1,
+    "untraced_local_sites": 1
   },
   "latest_sh_paired_member_load_actual_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_SH_PAIRED_MEMBER_LOAD_DIAGNOSTIC",
+    "status": "ACTUAL_AUTHENTICATED_SH_PAIRED_MEMBER_LOAD_DIAGNOSTIC",
     "run": 47593467850,
     "head": "5502f316c0b99e17bdd4cc31a49d7e46f60746f3",
     "prior_run": 47582036976,
     "source_free_run": 47592715764,
-    "receipt": "clients/GT/sessions/20261206-sh-paired-member-load-actual-prepared.json",
+    "receipt": "clients/GT/sessions/20261206-sh-paired-member-load-actual-47593467850.json",
     "planned_controls": [
       15,
       6
@@ -39,7 +71,7 @@
     "planned_stage_pairs": 8,
     "expected_member_pairs": 28,
     "expected_unique_layout_candidates": 58,
-    "actual_observed": false,
+    "actual_observed": true,
     "diagnostic_only": true,
     "strict_layout_gate_unchanged": true,
     "semantic_identity_verified": false,
@@ -49,7 +81,22 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe CI source-free controls and exact eight-pair replay, classify literal access multisets; do not duplicate queued/active run."
+    "next": "Bounded use-chain or independently calibrated binding diagnostic; no runtime claim.",
+    "job": 145904972428,
+    "artifact": 15964176777,
+    "controls_passed": [
+      15,
+      6
+    ],
+    "paired_stage_pairs": 8,
+    "member_pairs": 28,
+    "cpu_exact_access_loads": 54,
+    "unity_exact_access_loads": 54,
+    "equal_nonzero_access_multisets": 14,
+    "equal_zero_access_multisets": 14,
+    "differing_access_multisets": 0,
+    "unsupported_member_pairs": 0,
+    "strict_admitted_layout_stages": 0
   },
   "latest_sh_paired_member_load_controls_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_PAIRED_SH_MEMBER_LOAD_CONTROLS_PASS",
