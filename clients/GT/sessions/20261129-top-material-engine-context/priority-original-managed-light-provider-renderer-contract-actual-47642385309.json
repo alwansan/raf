@@ -1,0 +1,2840 @@
+{
+  "status": "ACTUAL_ORIGINAL_ORDERED_INTERPOLATION_SHAPE_PASS_PREFIX_BINDING_PENDING",
+  "head": "56299f852bacfb574f168ff97ab6d70c14a2689d",
+  "prior_run": 47641488814,
+  "prior_receipt_blob": "42fc6861012cb8f2808276b8beb8e81b0555b53c",
+  "source": "tools/gt_original_light_provider_renderer_contract/ScalarPartition.cs",
+  "source_blob": "41ed6996b0492b0f0abcc13e230468f9a1c247de",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-renderer-contract.yml",
+  "workflow_blob": "a4435298b6d37759c504caed0ab14d3002b5bd68",
+  "run": 47642385309,
+  "status_at_observation": "completed",
+  "runner_guard_run": 47642385164,
+  "expected_prior_controls": 301,
+  "planned_new_controls": 6,
+  "planned_total_controls": 307,
+  "expected_providers": 151,
+  "scope": "Match scalar ordered interpolation tree against independently authored canonical expression with Clamp01 and static physical slot ordering; match each of four constructor-mapped output fields against channelwise candidate using same field identity and slot ordering. Census preceding parameter writes, calls, address loads and branches separately. Exact prior aggregate required; unsupported and shape mismatches remain explicit. No original code execution or live renderer mapping.",
+  "actual_observed": true,
+  "renderer_contract_verified": false,
+  "actual_sh_values_verified": false,
+  "runtime_reachability_verified": false,
+  "method_signature_resolution_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-contract-actual-47642385309.json",
+  "next": "Scalar ordered candidate matches; all 4 channel expressions match constructor-mapped fields. Vector prefix contains exactly 4 instructions, one call and one store to physical slot 2; prove exact call operand and typed reaching argument value (including clamp identity) with strict rejection of other calls/stores/branches. Only then admit complete arithmetic candidate for isolated renderer canary. No runtime SH claim.",
+  "ordered_expression_shape_verified": true,
+  "prefix_binding_verified": false,
+  "conclusion": "success",
+  "job": 146059469924,
+  "runner_guard_conclusion": "success",
+  "controls_passed": [
+    16,
+    14,
+    16,
+    16,
+    16,
+    21,
+    20,
+    16,
+    16,
+    16,
+    16,
+    14,
+    13,
+    7,
+    12,
+    11,
+    10,
+    9,
+    10,
+    7,
+    10,
+    21
+  ],
+  "authenticated_providers_before_after": [
+    151,
+    151
+  ],
+  "exact_prior_aggregate_replayed": true,
+  "cleanup_pass": true,
+  "artifact": 15984373449,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-contract-prepared.json",
+  "observed": {
+    "XAPK": false,
+    "actual_sh_values_verified": false,
+    "bodies": 19118,
+    "call_body_diagnostic": {
+      "body_counts": [
+        [
+          18,
+          13,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          107,
+          49,
+          1,
+          0,
+          1,
+          2,
+          12,
+          1,
+          0
+        ]
+      ],
+      "body_outcomes": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "distinct_definitions": 2,
+      "distinct_refs": 2,
+      "occurrences": [
+        1,
+        3
+      ]
+    },
+    "call_endpoint_diagnostic": {
+      "distinct_coded_definitions": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_coded_refs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "global_distinct_coded_definitions": 1,
+      "global_distinct_coded_refs": 1,
+      "occurrences": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "outcomes": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "slots": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          9,
+          9
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "call_flow_diagnostic": {
+      "groups": [
+        {
+          "argument_categories": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "argument_outcomes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "argument_states": 1,
+          "input_slots": 1,
+          "raw": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "return_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "return_states": 1,
+          "scope": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unsupported_call_input_shapes": 0
+        },
+        {
+          "argument_categories": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "argument_outcomes": [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          "argument_states": 65,
+          "input_slots": 5,
+          "raw": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              12
+            ]
+          ],
+          "return_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "return_states": 1,
+          "scope": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unsupported_call_input_shapes": 0
+        }
+      ]
+    },
+    "call_identity_diagnostic": {
+      "distinct_candidate_definitions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_candidate_owners": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_refs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "global_distinct_candidate_definitions": 1,
+      "global_distinct_candidate_owners": 1,
+      "global_distinct_candidate_refs": 1,
+      "global_distinct_refs": 2,
+      "occurrences": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "outcomes": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "call_mismatch_diagnostic": {
+      "candidate_pairs": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cardinality": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "coverage": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "dimensions": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "intrinsic_scope_only_pairs": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name_multiplicity": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "occurrences": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_shape_equal_pairs": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "supported_pairs": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unsupported_pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "cfg_entry_path_counts": [
+      0,
+      0
+    ],
+    "cfg_outcome_partition": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "cfg_reaching_store_counts": [
+      0,
+      4
+    ],
+    "cfg_store_origin_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2
+      ]
+    ],
+    "complete_signature_candidate_partition": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "complete_signature_slot_partition": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        5,
+        0,
+        0,
+        0
+      ]
+    ],
+    "device": false,
+    "exact_declaring_type_call_sites": [
+      0,
+      4,
+      7,
+      0,
+      40,
+      0,
+      0,
+      0,
+      129,
+      147
+    ],
+    "focus_name_counts": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      2,
+      2,
+      3
+    ],
+    "focus_previous_opcode_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0
+      ]
+    ],
+    "focus_signature_partition": [
+      [
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_assemblies_scanned": 1,
+    "instructions": 491490,
+    "method_signature_resolution_verified": false,
+    "methods": 19512,
+    "methods_with_exact_declaring_type_call_sites": [
+      0,
+      2,
+      4,
+      0,
+      25,
+      0,
+      0,
+      0,
+      35,
+      72
+    ],
+    "mismatch_cardinality": [
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "mismatch_dimensions": [
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "producer_boundary_partition": [
+      [
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        7
+      ]
+    ],
+    "producer_direct_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "producer_local_trace_partition": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "producer_terminal_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "production": false,
+    "providers_read": 151,
+    "raw_scope_slot_partition": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "raw_signature_pair_support": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "reference_distinct_exact_definitions": [
+      1,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "reference_distinct_raw_tokens": [
+      1,
+      1,
+      4,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0
+    ],
+    "reference_instruction_counts": [
+      1,
+      3,
+      4,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0
+    ],
+    "reference_provenance_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "reference_raw_token_partition": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "renderer_contract_diagnostic": {
+      "groups": [
+        {
+          "matched_channels": 1,
+          "prefix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shape": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "matched_channels": 4,
+          "prefix": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "shape": [
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "return_equivalence_diagnostic": {
+      "groups": [
+        {
+          "call_body_counts": [
+            47,
+            24,
+            3,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            1
+          ],
+          "call_input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_input_slots": 1,
+          "call_leaf_partition": [
+            0,
+            0,
+            1
+          ],
+          "call_return_types": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "expression_outcomes": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "output_mappings": 0,
+          "root_partition": [
+            0,
+            1,
+            0
+          ],
+          "shape_nodes": 0,
+          "stack_instructions": 0,
+          "synthetic_cases": 0,
+          "synthetic_pass": 0
+        },
+        {
+          "call_body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            0
+          ],
+          "call_input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_input_slots": 0,
+          "call_leaf_partition": [
+            0,
+            0,
+            0
+          ],
+          "call_return_types": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expression_outcomes": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "output_mappings": 4,
+          "root_partition": [
+            0,
+            0,
+            1
+          ],
+          "shape_nodes": 28,
+          "stack_instructions": 40,
+          "synthetic_cases": 64,
+          "synthetic_pass": 64
+        }
+      ]
+    },
+    "return_local_diagnostic": {
+      "groups": [
+        {
+          "address_sites": 0,
+          "address_use_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cfg_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "direct_stores": 1,
+          "entry_paths": 0,
+          "inblock_local_partition": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "reaching_store_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "reaching_stores": 1,
+          "site_partition": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "address_sites": 0,
+          "address_use_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cfg_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "direct_stores": 1,
+          "entry_paths": 0,
+          "inblock_local_partition": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "reaching_store_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "reaching_stores": 1,
+          "site_partition": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "return_producer_diagnostic": {
+      "groups": [
+        {
+          "admission": [
+            0,
+            0,
+            1
+          ],
+          "call_body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_categories": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "input_slots": 2,
+          "opcode_family": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "operand_partition": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "producer_kind": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "admission": [
+            0,
+            0,
+            1
+          ],
+          "call_body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "input_slots": 4,
+          "opcode_family": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "operand_partition": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "producer_kind": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "return_shape_diagnostic": {
+      "groups": [
+        {
+          "constructor_body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "constructor_instance_store_partition": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constructor_outcomes": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "constructor_parameters": 0,
+          "distinct_field_definitions": 0,
+          "distinct_parameter_slots": 0,
+          "input_arithmetic": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_families": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "input_slots": 2,
+          "repeated_admitted_field_stores": 0,
+          "root_arithmetic": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "root_partition": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "constructor_body_counts": [
+            31,
+            14,
+            0,
+            0,
+            1,
+            0,
+            4,
+            0,
+            0
+          ],
+          "constructor_instance_store_partition": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "constructor_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "constructor_parameters": 4,
+          "distinct_field_definitions": 4,
+          "distinct_parameter_slots": 4,
+          "input_arithmetic": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_families": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "input_slots": 4,
+          "repeated_admitted_field_stores": 0,
+          "root_arithmetic": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "root_partition": [
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "return_tree_diagnostic": {
+      "groups": [
+        {
+          "arithmetic_nodes": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "constructor_input_mappings": 0,
+          "distinct_argument_field_pairs": 0,
+          "distinct_argument_slots": 2,
+          "distinct_field_definitions": 0,
+          "distinct_output_fields": 0,
+          "exact_field_references": 0,
+          "field_forms": [
+            0,
+            0,
+            0
+          ],
+          "field_receiver_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_tree_outcomes": [
+            0,
+            0,
+            1
+          ],
+          "input_widths": [
+            1,
+            7,
+            3
+          ],
+          "leaf_partition": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "output_field_mappings": 0,
+          "root_partition": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "arithmetic_nodes": [
+            0,
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "constructor_input_mappings": 4,
+          "distinct_argument_field_pairs": 8,
+          "distinct_argument_slots": 3,
+          "distinct_field_definitions": 4,
+          "distinct_output_fields": 4,
+          "exact_field_references": 12,
+          "field_forms": [
+            12,
+            0,
+            0
+          ],
+          "field_receiver_partition": [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_tree_outcomes": [
+            0,
+            4,
+            0
+          ],
+          "input_widths": [
+            4,
+            28,
+            3
+          ],
+          "leaf_partition": [
+            0,
+            4,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_field_mappings": 4,
+          "root_partition": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "runtime_reachability_verified": false,
+    "same_name_definition_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scalar_branch_diagnostic": {
+      "groups": [
+        {
+          "abstract_return_paths": 3,
+          "abstract_visited_instructions": 24,
+          "admission": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "body_counts": [
+            47,
+            24,
+            3,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0
+          ],
+          "candidate_sample_matches": [
+            37,
+            269,
+            137,
+            36,
+            169,
+            137
+          ],
+          "conditional_branches": 2,
+          "synthetic_both_branch_directions": 2,
+          "synthetic_cases": 269,
+          "synthetic_completed": 269
+        },
+        {
+          "abstract_return_paths": 0,
+          "abstract_visited_instructions": 0,
+          "admission": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "candidate_sample_matches": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "conditional_branches": 0,
+          "synthetic_both_branch_directions": 0,
+          "synthetic_cases": 0,
+          "synthetic_completed": 0
+        }
+      ]
+    },
+    "scalar_partition_diagnostic": {
+      "groups": [
+        {
+          "admission": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "caller_argument_slots": 3,
+          "caller_instructions": 8,
+          "caller_nodes": 8,
+          "caller_outcomes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "partition_return_symbols": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1
+          ],
+          "synthetic_cases": 2197,
+          "synthetic_pass": 2197
+        },
+        {
+          "admission": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "caller_argument_slots": 0,
+          "caller_instructions": 0,
+          "caller_nodes": 0,
+          "caller_outcomes": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "partition_return_symbols": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "synthetic_cases": 0,
+          "synthetic_pass": 0
+        }
+      ]
+    },
+    "scene_association_verified": false,
+    "scope_definition_resolution": [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope_endpoint_partition": [
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    "scope_identity_mask_histogram": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope_reference_resolution": [
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "stack_origin_category_counts": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "stack_unknown_store_outcome_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "stack_visited_state_counts": [
+      0,
+      2
+    ],
+    "status": "OBSERVED_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE_PARTITION",
+    "target_type_definition_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unique_name_diagnosis_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        7
+      ]
+    ],
+    "unique_name_property_partition": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "unresolved_declaring_type_call_sites": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "evidence_source": "Actual GitHub Actions job 146059469924 independent fixed aggregate, 307 controls, two 151-provider authentication markers, cleanup, artifact listing."
+}
