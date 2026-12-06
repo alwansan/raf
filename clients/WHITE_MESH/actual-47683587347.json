@@ -1,0 +1,49 @@
+{
+  "run_id": 47683587347,
+  "run_attempt": 1,
+  "job_id": 146190006766,
+  "head_sha": "f115b35c2e3ddcdbf1e02e6a4e445bb5f3a5a6d3",
+  "conclusion": "failure",
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "verify",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "stage_observation": {
+    "XAPK": false,
+    "game_runtime": false,
+    "original_engine_evaluation_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_source_owners_rehashed": true,
+    "phase": "prepared",
+    "physical_phone": false,
+    "source_semantics_verified": true,
+    "status": "PREPARED_COLOR_NATIVE_REPLAY",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16002446401,
+    "name": "wm01-skybox-color-native-replay-47683587347-1",
+    "size_in_bytes": 2497,
+    "digest": "sha256:54d2a388db8f0af33e304cd9ab798a95088fc7828c5795987710a726ddfc1cf5",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 27,
+    "indexed_il_control": "PASS"
+  },
+  "editor_action": "success",
+  "independent_verifier": "failure",
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}

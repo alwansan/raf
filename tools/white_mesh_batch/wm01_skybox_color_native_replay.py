@@ -5,7 +5,7 @@ or use guessed defaults. Compare source members (including inactive slots)
 with both reserialized engine objects before admitting evaluation counts.
 No original values, identifiers, raw editor logs or source hashes published.
 """
-import argparse,contextlib,json,math,os,struct,tempfile,unittest
+import argparse,contextlib,hashlib,json,math,os,struct,tempfile,unittest
 from pathlib import Path
 from collections import Counter
 from tools.white_mesh_batch import wm01_skybox_color_native_keys as keys
@@ -48,6 +48,7 @@ def stage(a,o):
     packet=dict(gradients=box["gradient"],curves=box["animation_curve"])
     private_write(ROOT/"native-keys-input.json",json.dumps(packet,allow_nan=False,separators=(",",":")))
     private_write(ROOT/"native-keys-run-id",a.run_id+"\n")
+    private_write(ROOT/"native-keys-input.sha256",hashlib.sha256((ROOT/"native-keys-input.json").read_bytes()).hexdigest()+"\n")
     box.clear()
     o.update(status="PREPARED_COLOR_NATIVE_REPLAY",phase="prepared",source_semantics_verified=True,
         original_source_owners_rehashed=True,original_managed_files_rehashed=True,original_engine_evaluation_verified=False)
@@ -76,28 +77,70 @@ def same_members(source_value,engine_value,c,depth=0):
     need(sum(c.values())<=100000)
 
 def matched(c):
-    return not any(v for k,v in c.items() if k.endswith(("_mismatches","_members")) and (k.endswith("_mismatches") or k=="missing_members"))
+    return not any(v for k,v in c.items() if k.endswith("_mismatches") or k=="missing_members")
 
-def verify(a,o):
-    history();need(json.loads(a.out.read_text())["status"]=="PREPARED_COLOR_NATIVE_REPLAY")
-    need((ROOT/"native-keys-run-id").read_text().strip()==a.run_id)
-    need((ROOT/"editor-output-private").read_text().strip()==a.run_id and (ROOT/"editor-exit-code").read_text().strip()=="0")
-    r=json.loads((ROOT/"native-keys-engine-receipt.json").read_text())
-    need(r["run_id"]==a.run_id and r["unity_version"]=="2021.3.45f2")
-    need(all(r[k] is True for k in ("private_guard","authored_roundtrip","authored_evaluation","original_objects_loaded","complete")))
-    need(r["gradients"]==r["curves"]==3 and all(r[k]==51 for k in ("gradient_samples","curve_samples","finite_gradient_samples","finite_curve_samples","identical_gradient_samples","identical_curve_samples")))
-    original=json.loads((ROOT/"native-keys-input.json").read_text())
-    a1=json.loads((ROOT/"native-keys-roundtrip-a.json").read_text());b1=json.loads((ROOT/"native-keys-roundtrip-b.json").read_text())
+def compare_objects(original,a1,b1):
     rows={}
     for k in ("gradients","curves"):
-        c=Counter();d=Counter()
+        c=Counter();d=Counter();independent=Counter()
         same_members(original[k],a1.get(k),c);same_members(original[k],b1.get(k),d)
-        need(c==d);rows[k]=dict(c,all_source_members_exact=matched(c))
+        same_members(a1.get(k),b1.get(k),independent)
+        rows[k]=dict(first=dict(c),second=dict(d),independent=dict(independent),
+            same_mismatch_census=c==d,
+            all_source_members_exact=matched(c) and matched(d) and matched(independent))
+    return rows
+
+def check(o,phase,condition):
+    o["phase"]=phase
+    need(condition)
+
+def verify(a,o):
+    o["phase"]="immutable_history";history()
+    o["phase"]="prepared_stage_receipt"
+    prepared=json.loads(a.out.read_text())
+    check(o,"prepared_stage_gate",prepared["status"]=="PREPARED_COLOR_NATIVE_REPLAY"
+        and prepared["source_semantics_verified"] is True
+        and prepared["original_payload_exported"] is False
+        and prepared["original_source_owners_rehashed"] is True
+        and prepared["original_managed_files_rehashed"] is True)
+    o["phase"]="private_run_guard"
+    need((ROOT/"native-keys-run-id").read_text().strip()==a.run_id)
+    o["phase"]="private_editor_guard"
+    o["editor_guard_run_matches"]=(ROOT/"editor-output-private").read_text().strip()==a.run_id
+    o["editor_guard_exit_zero"]=(ROOT/"editor-exit-code").read_text().strip()=="0"
+    need(o["editor_guard_run_matches"] and o["editor_guard_exit_zero"])
+    o["phase"]="private_engine_receipt"
+    r=json.loads((ROOT/"native-keys-engine-receipt.json").read_text())
+    check(o,"engine_receipt_identity",r["run_id"]==a.run_id and r["unity_version"]=="2021.3.45f2")
+    o["phase"]="engine_receipt_controls"
+    flags=("private_guard","authored_roundtrip","authored_evaluation","original_objects_loaded","complete")
+    o["engine_control_flags"]={k:r.get(k) is True for k in flags}
+    # Never copy arbitrary private exception messages or paths.
+    o["engine_phase"]=r.get("phase") if r.get("phase") in ("entry","authored_control","native_json_overwrite","evaluate_grid","complete") else "unproved"
+    need(all(o["engine_control_flags"].values()))
+    o["phase"]="engine_sample_counts"
+    counts=("gradients","curves","gradient_samples","curve_samples","finite_gradient_samples",
+        "finite_curve_samples","identical_gradient_samples","identical_curve_samples","changed_gradient_intervals","changed_curve_intervals")
+    need(all(type(r.get(k)) is int and 0<=r[k]<=102 for k in counts))
+    o["engine_sample_counts"]={k:r[k] for k in counts}
+    need(r["gradients"]==r["curves"]==3 and all(r[k]==51 for k in counts[2:8]))
+    o["phase"]="private_input_integrity"
+    raw=(ROOT/"native-keys-input.json").read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    need(digest==(ROOT/"native-keys-input.sha256").read_text().strip()==r["input_sha256"])
+    o["input_integrity_verified"]=True
+    o["phase"]="parse_private_roundtrips"
+    original=json.loads(raw)
+    a1=json.loads((ROOT/"native-keys-roundtrip-a.json").read_text());b1=json.loads((ROOT/"native-keys-roundtrip-b.json").read_text())
+    need(set(original)=={"gradients","curves"})
+    o["phase"]="compare_independent_source_members"
+    rows=compare_objects(original,a1,b1)
+    o["source_native_roundtrip"]=rows
     exact=all(x["all_source_members_exact"] for x in rows.values())
     o.update(status="OBSERVED_COLOR_NATIVE_REPLAY",phase="complete",measurement_complete=True,
         engine_authored_control_passed=True,engine_version="2021.3.45f2",android_target_editor=True,
         original_source_owners_rehashed=True,original_managed_files_rehashed=True,
-        source_native_roundtrip=rows,engine_native_roundtrip_exact=exact,
+        engine_native_roundtrip_exact=exact,
         finite_gradient_samples=r["finite_gradient_samples"],finite_curve_samples=r["finite_curve_samples"],
         identical_gradient_samples=r["identical_gradient_samples"],identical_curve_samples=r["identical_curve_samples"],
         changed_gradient_intervals=r["changed_gradient_intervals"],changed_curve_intervals=r["changed_curve_intervals"],
@@ -128,6 +171,18 @@ class Controls(unittest.TestCase):
         self.assertEqual(c["float_mismatches"],1);self.assertEqual(c["missing_members"],1);self.assertFalse(matched(c))
     def test_array_count(self):
         c=Counter();same_members([1,2],[1],c);self.assertFalse(matched(c))
+    def test_independent_roundtrip_disagreement(self):
+        original={"gradients":[{"v":.5}],"curves":[{"v":1}]}
+        a={"gradients":[{"v":.5}],"curves":[{"v":1}]}
+        b={"gradients":[{"v":.6}],"curves":[{"v":1}]}
+        q=compare_objects(original,a,b)
+        self.assertFalse(q["gradients"]["all_source_members_exact"])
+        self.assertTrue(q["curves"]["all_source_members_exact"])
+        self.assertFalse(q["gradients"]["same_mismatch_census"])
+    def test_checkpoint_preserved(self):
+        q={}
+        with self.assertRaises(Exception):check(q,"engine_receipt_identity",False)
+        self.assertEqual(q["phase"],"engine_receipt_identity")
     def test_float32_roundtrip(self):
         c=Counter();same_members(0.10000000149011612,.1,c);self.assertTrue(matched(c))
 

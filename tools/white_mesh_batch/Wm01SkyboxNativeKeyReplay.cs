@@ -2,6 +2,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using UnityEngine;
 using UnityEditor;
 
@@ -11,7 +13,7 @@ public sealed class Wm01NativeKeyHolder : ScriptableObject {
 }
 public static class Wm01SkyboxNativeKeyReplay {
     [Serializable] sealed class Receipt {
-        public string run_id,unity_version,phase="entry",failure_category;
+        public string run_id,unity_version,phase="entry",failure_category,input_sha256;
         public bool private_guard,authored_roundtrip,authored_evaluation,original_objects_loaded,complete;
         public int gradients,curves,gradient_samples,curve_samples,finite_gradient_samples,finite_curve_samples;
         public int identical_gradient_samples,identical_curve_samples,changed_gradient_intervals,changed_curve_intervals;
@@ -59,7 +61,10 @@ public static class Wm01SkyboxNativeKeyReplay {
                 File.ReadAllText(Path.Combine(root,"editor-output-private")).Trim()==run&&File.ReadAllText(Path.Combine(root,"native-keys-run-id")).Trim()==run);
             r.private_guard=true;r.phase="authored_control";Control(r);
             r.phase="native_json_overwrite";
-            string raw=File.ReadAllText(Path.Combine(root,"native-keys-input.json"));Need(raw.Length>0&&raw.Length<=1024*1024);
+            var bytes=File.ReadAllBytes(Path.Combine(root,"native-keys-input.json"));Need(bytes.Length>0&&bytes.Length<=1024*1024);
+            using(var sha=SHA256.Create())r.input_sha256=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+            Need(r.input_sha256==File.ReadAllText(Path.Combine(root,"native-keys-input.sha256")).Trim());
+            string raw=Encoding.UTF8.GetString(bytes);
             var a=Read(raw);var b=Read(raw);
             Need(a.gradients.Length==3&&a.curves.Length==3&&b.gradients.Length==3&&b.curves.Length==3);
             r.gradients=3;r.curves=3;r.original_objects_loaded=true;
