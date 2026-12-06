@@ -1,0 +1,54 @@
+{
+  "status": "REPAIRED_BOUNDED_LEDGER_CONSOLIDATION_GUARD_PENDING",
+  "failed_run": 47606977016,
+  "failed_job": 145947699843,
+  "failed_head": "250637cdfdfee5c0e7d3e8928997aa6731b0fb3c",
+  "failure": "unsafe_or_oversized_plan_document",
+  "failure_before_tests": true,
+  "limit_bytes": 262144,
+  "manifest_limit": 32,
+  "live_bytes_before": {
+    "plan": 264122,
+    "state": 254796
+  },
+  "live_bytes_after": {
+    "plan": 229524,
+    "state": 220198
+  },
+  "manifest_count_before": 32,
+  "manifest_count_after": 31,
+  "consolidated_part": {
+    "path": "clients/GT/ledger/20261206-common-02.json",
+    "blob_sha": "d4a5a00de2a3c196245b6fc69a1aefef380123e0",
+    "bytes": 200036,
+    "prior_parts": [
+      {
+        "path": "ledger/20261205-common-01.json",
+        "blob_sha": "2ab08d9ba538586809abefd054cf5c6a88a7a140",
+        "keys": 53
+      },
+      {
+        "path": "ledger/20261206-common-01.json",
+        "blob_sha": "48e4f9a9f5e4f82c41eb510e8eafd7230513d11f",
+        "keys": 27
+      }
+    ],
+    "historical_shared_keys_moved": 14,
+    "total_keys": 94,
+    "old_part_files_retained": true
+  },
+  "migration_commits": [
+    "7b210a238fa11411f96f15315ec7659a09717a36",
+    "b0cd49a42aa793ba5a5b63bc31bff2958dddf500",
+    "3a7ad3021cf6abeb661f81d4af4acfd0b6fcf031"
+  ],
+  "raw_top_level_value_token_roundtrip": true,
+  "unaffected_manifest_entries_unchanged": true,
+  "previous_checkpoint_update_only_changed_intended_key": true,
+  "guard_code_unchanged": true,
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe plan guard after repair; continue isolated G4 scene consumer controls and independent G6 raw signature mismatch diagnostic; do not rerun completed 47604464397."
+}
