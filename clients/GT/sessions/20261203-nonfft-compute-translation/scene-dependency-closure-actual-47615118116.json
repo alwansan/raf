@@ -1,0 +1,188 @@
+{
+  "status": "ACTUAL_BOUNDED_ORIGINAL_SCENE_DEPENDENCY_CLOSURE_PASS_FRONTIER_REMAINS",
+  "base": "9c36325de74e3f7a75635102bb43ecc14a9d34ca",
+  "prior_run": 47611978951,
+  "prior_receipt_blob": "5885dc832cbd7fc4b7200c19dcbb79ca2a04aeb5",
+  "source": "scripts/gt_original_scene_dependency_closure.py",
+  "source_blob": "455a18550be60386fb58b287bceae4dc1e94059f",
+  "tests": "tests/test_gt_original_scene_dependency_closure.py",
+  "tests_blob": "36b37402226aeac6ee1be297d205633ef4a2a2c3",
+  "workflow": ".github/workflows/raft-gt-original-scene-dependency-closure.yml",
+  "workflow_blob": "827c954dad7e96baf35c0f0182c387145168a52b",
+  "planned_new_controls": 14,
+  "scope": "Exact same-export prior admission replay; classify 70 direct other-local occurrences by target class, traverse local document graph up to 64 nodes and depth 3 per scene. Preserve missing, stripped, unsupported and invalid documents, unexpanded frontier, external references unresolved. No projection, callbacks, original scene load, execution or device proof. Authored controls gated before original checkout; independent fixed aggregate and private cleanup.",
+  "actual_observed": true,
+  "projection_authorized": false,
+  "script_callback_safety_verified": false,
+  "original_scene_loaded": false,
+  "external_resolution_verified": false,
+  "semantic_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Do not expand the full scene blindly. Classify the existing frontier by exact header class/stripped status and attribute first-discovery fan-out to structural owner/hierarchy versus other serialized pointer paths using the same pinned export. Replay the fixed prior aggregate; retain unknown/invalid/unsupported/external dependencies, do not omit edges for projection. Add source-free controls for duplicate discoveries, frontier cap/depth, path ambiguity and accounting before acquisition. Independently continue G6 exact static operand/return-flow analysis.",
+  "head": "9262bb8282d60812fd322e883a645d149ef6d707",
+  "run": 47615118116,
+  "job": 145973376308,
+  "status_at_observation": "completed",
+  "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-closure-actual-47615118116.json",
+  "runner_guard_run": 47615118058,
+  "ledger_archive_revalidation_run": 47615056721,
+  "ledger_archive_revalidation_conclusion": "success",
+  "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-closure-prepared.json",
+  "prepared_receipt_blob": "998ce4ea4ac17c1696a5d05b43a1fc21f079dd27",
+  "conclusion": "success",
+  "artifact": 15973672401,
+  "controls_passed": 14,
+  "exact_prior_aggregate_replayed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "direct_columns": [
+      "gameobject",
+      "transform",
+      "monobehaviour",
+      "mesh_renderer_filter",
+      "other",
+      "stripped",
+      "missing"
+    ],
+    "dispatch_executed": false,
+    "exact_prior_admission_replay": true,
+    "external_resolution_verified": false,
+    "max_depth": 3,
+    "max_nodes": 64,
+    "original_export_unchanged": true,
+    "original_scene_loaded": false,
+    "outcome_columns": [
+      "parsed",
+      "stripped",
+      "unsupported_class",
+      "invalid_document"
+    ],
+    "production": false,
+    "projection_authorized": false,
+    "reference_rows": 9,
+    "scene_aggregates": [
+      {
+        "already_discovered_local_edges": 52,
+        "depth_counts": [
+          3,
+          31,
+          30
+        ],
+        "direct_other_local_partition": [
+          22,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discovered": 2038,
+        "distinct_external": 3,
+        "distinct_missing_local": 0,
+        "external_edges": [
+          6,
+          3
+        ],
+        "frontier": 1974,
+        "local_closure_complete": false,
+        "local_edges": 2087,
+        "missing_local_edges": 0,
+        "null_edges": 259,
+        "outcomes": [
+          59,
+          0,
+          5,
+          0
+        ],
+        "seeds": 3,
+        "visited": 64
+      },
+      {
+        "already_discovered_local_edges": 63,
+        "depth_counts": [
+          3,
+          32,
+          29
+        ],
+        "direct_other_local_partition": [
+          23,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discovered": 310,
+        "distinct_external": 3,
+        "distinct_missing_local": 0,
+        "external_edges": [
+          6,
+          3
+        ],
+        "frontier": 246,
+        "local_closure_complete": false,
+        "local_edges": 370,
+        "missing_local_edges": 0,
+        "null_edges": 272,
+        "outcomes": [
+          63,
+          0,
+          1,
+          0
+        ],
+        "seeds": 3,
+        "visited": 64
+      },
+      {
+        "already_discovered_local_edges": 74,
+        "depth_counts": [
+          3,
+          16,
+          22,
+          23
+        ],
+        "direct_other_local_partition": [
+          8,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discovered": 4364,
+        "distinct_external": 4,
+        "distinct_missing_local": 0,
+        "external_edges": [
+          6,
+          7
+        ],
+        "frontier": 4300,
+        "local_closure_complete": false,
+        "local_edges": 4435,
+        "missing_local_edges": 0,
+        "null_edges": 246,
+        "outcomes": [
+          57,
+          0,
+          4,
+          3
+        ],
+        "seeds": 3,
+        "visited": 64
+      }
+    ],
+    "scene_count": 3,
+    "script_callback_safety_verified": false,
+    "semantic_binding_verified": false,
+    "status": "OBSERVED_BOUNDED_ORIGINAL_SCENE_DEPENDENCY_CLOSURE"
+  }
+}
