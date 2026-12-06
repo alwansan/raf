@@ -1,4 +1,22 @@
 {
+  "latest_g6_original_managed_light_stack_producers_checkpoint": {
+    "status": "PREPARED_STATIC_MANAGED_LIGHT_STACK_PRODUCER_CENSUS",
+    "run": 47597794009,
+    "head": "784e6610f1442fd1a8500817b832593c1576057a",
+    "prior_run": 47596003423,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-stack-producers-prepared.json",
+    "planned_prior_controls": 135,
+    "planned_new_controls": 16,
+    "expected_unknown_store_sites": 1,
+    "actual_observed": false,
+    "method_signature_resolution_verified": false,
+    "runtime_reachability_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe authored stack controls, replay exact prior aggregate, and classify one unresolved store conservatively."
+  },
   "latest_g4_original_script_scene_destination_join_checkpoint": {
     "status": "PREPARED_SAME_EXPORT_SCENE_DESTINATION_SCRIPT_TUPLE_JOIN",
     "run": 47596933654,
