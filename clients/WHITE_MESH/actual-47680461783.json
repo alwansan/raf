@@ -1,0 +1,34 @@
+{
+  "run_id": 47680461783,
+  "run_attempt": 1,
+  "job_id": 146180063984,
+  "head_sha": "6285c4c46170694cb06d2b14c08c4d0f09f04e5f",
+  "conclusion": "failure",
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "verify_exact_referenced_color_asset_prefix",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16000901547,
+    "name": "wm01-skybox-color-pointer-targets-47680461783-1",
+    "size_in_bytes": 2525,
+    "digest": "sha256:82b5d884475e9e6246065564483dcc8eda619fb76456ea9abe7dc7b668eb1823",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 27,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
