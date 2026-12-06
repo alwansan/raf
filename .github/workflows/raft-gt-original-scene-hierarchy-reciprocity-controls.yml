@@ -1,0 +1,55 @@
+name: GT G4 reciprocal hierarchy controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-scene-hierarchy-reciprocity-controls.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-g4-reciprocal-hierarchy-controls
+  cancel-in-progress: false
+jobs:
+  authored-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            config
+            clients/GT/sessions/20261203-nonfft-compute-translation
+      - name: Authenticate actual prior frontier and authored hierarchy controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2
+          test "$(git hash-object scripts/gt_original_scene_consumer_admission.py)" = 51438d509a06f957245f65810a5b65a3dc2f97f0
+          test "$(git hash-object scripts/gt_original_scene_dependency_closure.py)" = 455a18550be60386fb58b287bceae4dc1e94059f
+          test "$(git hash-object scripts/gt_original_scene_dependency_frontier.py)" = 773752844f3c721e7ea013701e4d0285be10f908
+          test "$(git hash-object scripts/gt_original_scene_hierarchy_reciprocity.py)" = c5c775f3ba4372712d03c5e4c3bc06e548280277
+          test "$(git hash-object tests/test_gt_original_scene_hierarchy_reciprocity.py)" = 325f4f17fd4d8d52865c5814bf835d270262b9fc
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-frontier-actual-47618283395.json)" = 41a2cbc2e0b1835c01c76af8292281877990460a
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-frontier-actual-47618283395.json").read_text())
+          assert p["run"]==47618283395 and p["conclusion"]=="success"
+          assert p["controls_passed"]==16 and p["cleanup_pass"] is True and p["independent_aggregate_pass"] is True
+          assert p["totals"]==dict(frontier=6520,frontier_kind_counts=[32,6462,18,0,0,8,0],frontier_origin_counts=[32,18,32,6430,8,0],frontier_bodies_loaded=0)
+          assert p["observed"]["projection_authorized"] is False and p["observed"]["original_export_unchanged"] is True
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3 dnfile==0.18.0
+      - name: Verify reciprocal hierarchy classifier using authored fixtures only
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -p test_gt_original_scene_hierarchy_reciprocity.py -v
+          test ! -e Raft && test ! -e .gt-zip2
+          echo GT_G4_HIERARCHY_RECIPROCITY_AUTHORED_CONTROLS_PASS=20
