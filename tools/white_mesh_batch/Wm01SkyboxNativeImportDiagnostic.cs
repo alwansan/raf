@@ -99,7 +99,7 @@ public static class Wm01SkyboxNativeImportDiagnostic {
  static BuildRow Control(string root){
    const string asset="Assets/wm01_authored_control.shader",matPath="Assets/wm01_authored_control.mat";
    // Same zero Property table, DXC, Android target, material and bundle shape.
-   const string body="Shader \"Hidden/WM01/AuthoredSkyboxImportControl\" { Properties {} SubShader { Tags { \"Queue\"=\"Background\" \"RenderType\"=\"Background\" } Pass { Cull Off ZWrite Off HLSLPROGRAM\n#pragma target 5.0\n#pragma only_renderers vulkan\n#pragma use_dxc vulkan\n#pragma vertex v\n#pragma fragment f\nstruct V { float4 p:SV_POSITION; };\nV v(float4 p:POSITION){V o;o.p=p;return o;}\nfloat4 f(V i):SV_Target{return float4(.25,.5,.75,1);}\nENDHLSL\n} } Fallback Off }";
+   const string body="Shader \"Hidden/WM01/AuthoredSkyboxImportControl\" { Properties {} SubShader { Tags { \"Queue\"=\"Background\" \"RenderType\"=\"Background\" } Pass { Cull Off ZWrite Off\nHLSLPROGRAM\n#pragma target 5.0\n#pragma only_renderers vulkan\n#pragma use_dxc vulkan\n#pragma vertex v\n#pragma fragment f\nstruct V { float4 p:SV_POSITION; };\nV v(float4 p:POSITION){V o;o.p=p;return o;}\nfloat4 f(V i):SV_Target{return float4(.25,.5,.75,1);}\nENDHLSL\n} } Fallback Off }";
    try{
      File.WriteAllText(asset,body);AssetDatabase.ImportAsset(asset,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
      var sh=AssetDatabase.LoadAssetAtPath<Shader>(asset);Need(sh!=null&&sh.GetPropertyCount()==0&&!ShaderUtil.ShaderHasError(sh));
