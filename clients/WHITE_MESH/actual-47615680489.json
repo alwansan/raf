@@ -1,0 +1,31 @@
+{
+  "run_id": 47615680489,
+  "run_attempt": 1,
+  "job_id": 145975172391,
+  "head_sha": "0ca9bb4ee28978f732d0dff03bbcf73b37a9caf2",
+  "conclusion": "failure",
+  "authored_controls": 2,
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15973382390,
+    "name": "wm01-skybox-compiler-variants-47615680489-1",
+    "size_in_bytes": 297,
+    "digest": "sha256:206d2a24d485e1fbbabc525a9bc104023dfee2c849949b8ba6a73c94a7c8cbc6",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
