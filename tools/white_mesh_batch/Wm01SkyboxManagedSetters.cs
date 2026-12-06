@@ -89,7 +89,7 @@ public static class Wm01SkyboxManagedSetters {
             Need(targets.Count==5 && lines.Length==5 && targets.All(x=>x.Length>0&&x.Length<=256));
             var assemblies=new List<AssemblyDefinition>();var methods=new List<MethodDefinition>();
             foreach(var path in args.Skip(1)) {
-                var a=AssemblyDefinition.ReadAssembly(path,new ReaderParameters{ReadingMode=ReadingMode.Immediate,ReadSymbols=false});
+                var a=AssemblyDefinition.ReadAssembly(path,new ReaderParameters{ReadingMode=ReadingMode.Deferred,ReadSymbols=false});
                 assemblies.Add(a);
                 foreach(var t in Types(a.MainModule.Types))foreach(var m in t.Methods)if(m.HasBody)methods.Add(m);
             }
