@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_return_equivalence_checkpoint": {
-    "status": "PREPARED_ORIGINAL_TYPED_RETURN_ARITHMETIC_EQUIVALENCE_AND_CALL_LEAF",
+    "status": "ACTUAL_ORIGINAL_TYPED_RETURN_ARITHMETIC_EQUIVALENCE_AND_CALL_LEAF_PASS",
     "base": "6b8bc072ad4d7665c632931aaa99abe7abd98f3a",
     "head": "3a38eb65d9fe7b2a3b00deb1825b3b29764b4e90",
     "prior_run": 47636601817,
@@ -10,17 +10,17 @@
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-return-equivalence.yml",
     "workflow_blob": "b349833d15a0538c6cbddf786ab6b0da96b90828",
     "run": 47638895147,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47638895025,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "expected_prior_controls": 269,
     "planned_new_controls": 7,
     "expected_providers": 151,
     "expected_unique_bodies": 2,
     "planned_synthetic_cases_if_admitted": 64,
     "scope": "Authenticate the unresolved arithmetic call leaf and any exact local MethodDef body. Admit only typed float32 add/sub/mul, exact direct argument/field identities and constructor mapping. Compare backward ordered expression with independent forward stack reconstruction and numerical interpreter on synthetic values, not original managed execution or SH values.",
-    "actual_observed": false,
-    "typed_equivalence_verified": false,
+    "actual_observed": true,
+    "typed_equivalence_verified": true,
     "original_managed_execution": false,
     "actual_sh_values_verified": false,
     "runtime_reachability_verified": false,
@@ -29,8 +29,165 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-equivalence-prepared.json",
-    "next": "Observe actual run and 276 authored controls. Require exact prior aggregate, 151 provider hashes before/after, bounded call leaf outcome, typed eligibility and synthetic cross-check only if admitted. Preserve unknowns and assess how to use validated shape in restoration, rather than claim live lighting. Also observe G4 47637911306."
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-equivalence-actual-47638895147.json",
+    "next": "Group1 ordered float32 expressions, four constructor field mappings, 28 backward nodes, 40 forward instructions and 64/64 independent synthetic cases pass. Group0 one exact local MethodDef call, float32 return and one direct argument input; bounded callee 47 bytes/24 instructions/3 locals/5 branches, no calls/fields/EH/throws. Next implement a bounded nonexecuting typed scalar IL interpreter with explicit control-flow and local initialization checks, compare to independent private symbolic/control-flow reconstruction or reference test cases, preserve unsupported paths, then seek integration and actual SH proof. No original managed execution.",
+    "job": 146048459250,
+    "conclusion": "success",
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7,
+      12,
+      11,
+      10,
+      9,
+      10,
+      7
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "artifact": 15982359247,
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-equivalence-prepared.json",
+    "observed": {
+      "groups": [
+        {
+          "call_body_counts": [
+            47,
+            24,
+            3,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            1
+          ],
+          "call_input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_input_slots": 1,
+          "call_leaf_partition": [
+            0,
+            0,
+            1
+          ],
+          "call_return_types": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "expression_outcomes": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "output_mappings": 0,
+          "root_partition": [
+            0,
+            1,
+            0
+          ],
+          "shape_nodes": 0,
+          "stack_instructions": 0,
+          "synthetic_cases": 0,
+          "synthetic_pass": 0
+        },
+        {
+          "call_body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            0
+          ],
+          "call_input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_input_slots": 0,
+          "call_leaf_partition": [
+            0,
+            0,
+            0
+          ],
+          "call_return_types": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expression_outcomes": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "output_mappings": 4,
+          "root_partition": [
+            0,
+            0,
+            1
+          ],
+          "shape_nodes": 28,
+          "stack_instructions": 40,
+          "synthetic_cases": 64,
+          "synthetic_pass": 64
+        }
+      ]
+    },
+    "evidence_source": "Actual independent aggregate log, completed job and step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_frontier_residual_actual_checkpoint": {
     "status": "PREPARED_ORIGINAL_FRONTIER_RESIDUAL_COMPONENT_ADMISSION",
