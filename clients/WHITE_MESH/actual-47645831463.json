@@ -1,0 +1,341 @@
+{
+  "run_id": 47645831463,
+  "run_attempt": 1,
+  "job_id": 146070424811,
+  "head_sha": "5caa32521a72ecb249d46921d8485f2aab227fac",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_numeric_values_verified": false,
+    "actual_uniform_delivery_verified": false,
+    "game_runtime": false,
+    "matrix_stride_orientation_verified": false,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "original_unique_name_stage_counts": {
+      "fragment": 29,
+      "shared": 1,
+      "vertex": 14
+    },
+    "phase": "complete",
+    "physical_phone": false,
+    "source_stage_assignment_is_diagnostic": true,
+    "stage_calibration": {
+      "calibrated_shapes": 5,
+      "fragment_tables": 0,
+      "multiplicity_calibrated": true,
+      "rows": [
+        {
+          "block_anchor_classes": {
+            "fragment": 1,
+            "vertex": 1
+          },
+          "counts": {
+            "fragment_anchor_match": 3,
+            "fragment_expected": 3,
+            "fragment_observed": 3,
+            "fragment_shape_consistent": 3,
+            "shared_anchor_match": 1,
+            "shared_distinct_block_names": 2,
+            "shared_distinct_complete_rows": 2,
+            "shared_distinct_offsets": 2,
+            "shared_expected": 2,
+            "shared_observed": 2,
+            "shared_shape_consistent": 1,
+            "vertex_anchor_match": 2,
+            "vertex_expected": 2,
+            "vertex_observed": 2,
+            "vertex_shape_consistent": 2
+          },
+          "metadata_nested_rows": 0,
+          "metadata_numeric_rows": 7,
+          "multiplicity_and_shapes_exact": true,
+          "stage_anchors_exact": true
+        },
+        {
+          "block_anchor_classes": {
+            "fragment": 1,
+            "vertex": 1
+          },
+          "counts": {
+            "fragment_anchor_match": 3,
+            "fragment_expected": 3,
+            "fragment_observed": 3,
+            "fragment_shape_consistent": 3,
+            "shared_anchor_match": 1,
+            "shared_distinct_block_names": 2,
+            "shared_distinct_complete_rows": 2,
+            "shared_distinct_offsets": 2,
+            "shared_expected": 2,
+            "shared_observed": 2,
+            "shared_shape_consistent": 1,
+            "vertex_anchor_match": 2,
+            "vertex_expected": 2,
+            "vertex_observed": 2,
+            "vertex_shape_consistent": 2
+          },
+          "metadata_nested_rows": 0,
+          "metadata_numeric_rows": 7,
+          "multiplicity_and_shapes_exact": true,
+          "stage_anchors_exact": true
+        },
+        {
+          "block_anchor_classes": {
+            "fragment": 1,
+            "vertex": 1
+          },
+          "counts": {
+            "fragment_anchor_match": 3,
+            "fragment_expected": 3,
+            "fragment_observed": 3,
+            "fragment_shape_consistent": 3,
+            "shared_anchor_match": 1,
+            "shared_distinct_block_names": 2,
+            "shared_distinct_complete_rows": 2,
+            "shared_distinct_offsets": 2,
+            "shared_expected": 2,
+            "shared_observed": 2,
+            "shared_shape_consistent": 1,
+            "vertex_anchor_match": 2,
+            "vertex_expected": 2,
+            "vertex_observed": 2,
+            "vertex_shape_consistent": 2
+          },
+          "metadata_nested_rows": 0,
+          "metadata_numeric_rows": 7,
+          "multiplicity_and_shapes_exact": true,
+          "stage_anchors_exact": true
+        }
+      ],
+      "stage_anchor_calibrated": true,
+      "vertex_tables": 3
+    },
+    "stage_comparisons": {
+      "fragment": [
+        {
+          "groups": {
+            "saved_material": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 2,
+              "calibrated_shape_exact": 2,
+              "calibrated_shape_mismatch": 0,
+              "offset_exact": 2,
+              "source_named_rows": 2,
+              "unique_name_match": 2,
+              "unique_stage_anchor_match": 2
+            },
+            "unresolved_owner": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 26,
+              "calibrated_shape_exact": 26,
+              "calibrated_shape_mismatch": 0,
+              "duplicate_all_shapes_exact": 1,
+              "duplicate_name_rows": 1,
+              "duplicate_stage_unresolved": 1,
+              "offset_exact": 19,
+              "shape_unproved": 1,
+              "source_named_rows": 28,
+              "unique_name_match": 27,
+              "unique_stage_anchor_match": 27
+            }
+          },
+          "metadata_block_anchor_classes": {
+            "fragment": 1,
+            "unanchored": 2,
+            "vertex": 4
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "saved_material": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 2,
+              "calibrated_shape_exact": 2,
+              "calibrated_shape_mismatch": 0,
+              "offset_exact": 2,
+              "source_named_rows": 2,
+              "unique_name_match": 2,
+              "unique_stage_anchor_match": 2
+            },
+            "unresolved_owner": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 26,
+              "calibrated_shape_exact": 26,
+              "calibrated_shape_mismatch": 0,
+              "duplicate_all_shapes_exact": 1,
+              "duplicate_name_rows": 1,
+              "duplicate_stage_unresolved": 1,
+              "offset_exact": 19,
+              "shape_unproved": 1,
+              "source_named_rows": 28,
+              "unique_name_match": 27,
+              "unique_stage_anchor_match": 27
+            }
+          },
+          "metadata_block_anchor_classes": {
+            "fragment": 1,
+            "unanchored": 2,
+            "vertex": 4
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "saved_material": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 2,
+              "calibrated_shape_exact": 2,
+              "calibrated_shape_mismatch": 0,
+              "offset_exact": 2,
+              "source_named_rows": 2,
+              "unique_name_match": 2,
+              "unique_stage_anchor_match": 2
+            },
+            "unresolved_owner": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 26,
+              "calibrated_shape_exact": 26,
+              "calibrated_shape_mismatch": 0,
+              "duplicate_all_shapes_exact": 1,
+              "duplicate_name_rows": 1,
+              "duplicate_stage_unresolved": 1,
+              "offset_exact": 19,
+              "shape_unproved": 1,
+              "source_named_rows": 28,
+              "unique_name_match": 27,
+              "unique_stage_anchor_match": 27
+            }
+          },
+          "metadata_block_anchor_classes": {
+            "fragment": 1,
+            "unanchored": 2,
+            "vertex": 4
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        }
+      ],
+      "vertex": [
+        {
+          "groups": {
+            "known_engine_symbol": {
+              "block_name_exact": 4,
+              "calibrated_shape_compared": 4,
+              "calibrated_shape_exact": 4,
+              "calibrated_shape_mismatch": 0,
+              "offset_exact": 4,
+              "source_named_rows": 4,
+              "unique_name_match": 4,
+              "unique_stage_anchor_match": 4
+            },
+            "unresolved_owner": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 10,
+              "calibrated_shape_exact": 10,
+              "calibrated_shape_mismatch": 0,
+              "duplicate_all_shapes_exact": 1,
+              "duplicate_name_rows": 1,
+              "duplicate_stage_unresolved": 1,
+              "offset_exact": 7,
+              "source_named_rows": 11,
+              "unique_name_match": 10,
+              "unique_stage_anchor_match": 10
+            }
+          },
+          "metadata_block_anchor_classes": {
+            "fragment": 1,
+            "unanchored": 2,
+            "vertex": 4
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "known_engine_symbol": {
+              "block_name_exact": 4,
+              "calibrated_shape_compared": 4,
+              "calibrated_shape_exact": 4,
+              "calibrated_shape_mismatch": 0,
+              "offset_exact": 4,
+              "source_named_rows": 4,
+              "unique_name_match": 4,
+              "unique_stage_anchor_match": 4
+            },
+            "unresolved_owner": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 10,
+              "calibrated_shape_exact": 10,
+              "calibrated_shape_mismatch": 0,
+              "duplicate_all_shapes_exact": 1,
+              "duplicate_name_rows": 1,
+              "duplicate_stage_unresolved": 1,
+              "offset_exact": 7,
+              "source_named_rows": 11,
+              "unique_name_match": 10,
+              "unique_stage_anchor_match": 10
+            }
+          },
+          "metadata_block_anchor_classes": {
+            "fragment": 1,
+            "unanchored": 2,
+            "vertex": 4
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "known_engine_symbol": {
+              "block_name_exact": 4,
+              "calibrated_shape_compared": 4,
+              "calibrated_shape_exact": 4,
+              "calibrated_shape_mismatch": 0,
+              "offset_exact": 4,
+              "source_named_rows": 4,
+              "unique_name_match": 4,
+              "unique_stage_anchor_match": 4
+            },
+            "unresolved_owner": {
+              "block_name_exact": 0,
+              "calibrated_shape_compared": 10,
+              "calibrated_shape_exact": 10,
+              "calibrated_shape_mismatch": 0,
+              "duplicate_all_shapes_exact": 1,
+              "duplicate_name_rows": 1,
+              "duplicate_stage_unresolved": 1,
+              "offset_exact": 7,
+              "source_named_rows": 11,
+              "unique_name_match": 10,
+              "unique_stage_anchor_match": 10
+            }
+          },
+          "metadata_block_anchor_classes": {
+            "fragment": 1,
+            "unanchored": 2,
+            "vertex": 4
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        }
+      ]
+    },
+    "status": "OBSERVED_SKYBOX_NUMERIC_STAGE_METADATA",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15986615780,
+    "name": "wm01-skybox-numeric-stage-metadata-47645831463-1",
+    "size_in_bytes": 3137,
+    "digest": "sha256:9b237593a1f32467ba1cd9dc4db2557fc01e6f6d44da8b03b3ebd42537713a7f",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
