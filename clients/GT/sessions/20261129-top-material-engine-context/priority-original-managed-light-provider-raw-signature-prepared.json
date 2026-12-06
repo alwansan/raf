@@ -1,0 +1,50 @@
+{
+  "status": "PREPARED_EXACT_RAW_MEMBERREF_METHODDEF_SIGNATURE_FORM_CENSUS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47587300069,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json",
+  "prior_receipt_blob": "1b754d1fdf0d0973e1178ddf9aa6cc6c6e33fef7",
+  "scanner": "tools/gt_original_light_provider_raw_signature/Program.cs",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-raw-signature.yml",
+  "scope_rows": [
+    "ambient_return",
+    "ambient_parameter",
+    "sky_reflection_return",
+    "sky_reflection_parameter"
+  ],
+  "expected_counts": [
+    4,
+    1,
+    7,
+    2
+  ],
+  "raw_signature_pair_support": [
+    "both_supported",
+    "reference_only",
+    "definition_only",
+    "neither"
+  ],
+  "raw_slot_partition": [
+    "same_intrinsic_encoding_and_name",
+    "different_intrinsic_encoding",
+    "same_coded_handle_form_only",
+    "mixed_or_different_form",
+    "unsupported_or_name_inconsistency"
+  ],
+  "controls": [
+    16,
+    14,
+    16,
+    16,
+    16
+  ],
+  "actual_observed": false,
+  "strict_gate_unchanged": true,
+  "method_signature_resolution_verified": false,
+  "original_runtime_binding_verified": false,
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe all authored controls and exact prior aggregate replay; private raw signatures by exact metadata row only, no raw blobs or coded handle identity publication, no method or runtime equivalence."
+}
