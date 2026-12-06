@@ -1,0 +1,60 @@
+{
+  "status": "PREPARED_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE",
+  "run": 47601944835,
+  "head": "fcef05f09f89154c383af105e14818e165451b65",
+  "prior_run": 47597794009,
+  "prior_receipt_blob": "3eeb43f70340391cf2751c2fe6d9f3ea3cc3a3e4",
+  "prior_controls": 151,
+  "planned_new_controls": 16,
+  "expected_provider_count": 151,
+  "expected_reference_instruction_counts": [
+    1,
+    3,
+    4,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0
+  ],
+  "expected_reference_total": 11,
+  "reference_sources": [
+    "bounded terminal producer",
+    "reaching store",
+    "structural stack origin"
+  ],
+  "row_order": "channel x sink group x field/call",
+  "raw_token_categories": [
+    "unsupported or inconsistent",
+    "MemberRef",
+    "local definition"
+  ],
+  "strict_reference_categories": [
+    "unsupported",
+    "exact provider absent",
+    "exact owner absent",
+    "ambiguous owner",
+    "member name absent",
+    "strict signature/staticness mismatch",
+    "ambiguous strict match",
+    "unique strict metadata candidate"
+  ],
+  "blobs": {
+    "trace": "453e29af4de226254b1125d1940d32d9088917b4",
+    "reference": "7ffd32a0f85a4503ca6d522018e18f1fdf4b3f8f",
+    "instrument": "6a89abb6f4fcfdcc84d57df9ef6a8bff44d47cb3"
+  },
+  "scope": "Build temporary instrumented copies of previously pinned scanner without modifying prior workflow; preserve exact aggregate and all reaching stores; compare source member table row/name/owner/kind and strict Cecil keys against only authenticated provider files; no runtime resolution or inferred forwarding. Emit counts only; distinguish distinct tokens and exact definition counts. Original acquisition starts only after synthetic controls pass.",
+  "actual_observed": false,
+  "method_signature_resolution_verified": false,
+  "runtime_reachability_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect actual run; record only measured counts, exact replay and cleanup. Unsupported/missing/ambiguous references remain unresolved."
+}
