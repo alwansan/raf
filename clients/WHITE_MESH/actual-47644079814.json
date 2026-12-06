@@ -1,0 +1,578 @@
+{
+  "run_id": 47644079814,
+  "run_attempt": 1,
+  "job_id": 146064893133,
+  "head_sha": "fbd4f723b61ddbb8d99b0ff94c420031a31a6465",
+  "conclusion": "success",
+  "authored_controls": 5,
+  "observation": {
+    "XAPK": false,
+    "actual_global_setter_verified": false,
+    "actual_numeric_values_verified": false,
+    "actual_setter_execution_verified": false,
+    "actual_texture_contents_verified": false,
+    "black_sky_root_cause_verified": false,
+    "candidate_groups": {
+      "texture2D": {
+        "counts": {
+          "image_inputs": 3,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 3
+        },
+        "serialized_edge_states": {
+          "full_script_layout_unproved": 6
+        }
+      },
+      "textureCube": {
+        "counts": {
+          "image_inputs": 2,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 2
+        },
+        "serialized_edge_states": {
+          "full_script_layout_unproved": 4
+        }
+      }
+    },
+    "cross_instance_variants": [
+      {
+        "both_cross_original_failure": false,
+        "both_padding_equivalent_full": false,
+        "both_raw_exact_full": false,
+        "both_raw_exact_through_37": false,
+        "padding_equivalent_prefix_children": [
+          35,
+          103
+        ],
+        "raw_exact_prefix_children": [
+          35,
+          36
+        ],
+        "variant": "generated"
+      },
+      {
+        "both_cross_original_failure": false,
+        "both_padding_equivalent_full": false,
+        "both_raw_exact_full": false,
+        "both_raw_exact_through_37": false,
+        "padding_equivalent_prefix_children": [
+          35,
+          103
+        ],
+        "raw_exact_prefix_children": [
+          35,
+          36
+        ],
+        "variant": "public_curve_0"
+      },
+      {
+        "both_cross_original_failure": false,
+        "both_padding_equivalent_full": false,
+        "both_raw_exact_full": false,
+        "both_raw_exact_through_37": false,
+        "padding_equivalent_prefix_children": [
+          35,
+          104
+        ],
+        "raw_exact_prefix_children": [
+          35,
+          36
+        ],
+        "variant": "public_curve_1"
+      },
+      {
+        "both_cross_original_failure": false,
+        "both_padding_equivalent_full": false,
+        "both_raw_exact_full": false,
+        "both_raw_exact_through_37": false,
+        "padding_equivalent_prefix_children": [
+          35,
+          103
+        ],
+        "raw_exact_prefix_children": [
+          35,
+          36
+        ],
+        "variant": "public_curve_2"
+      }
+    ],
+    "curve_alignment_instances": [
+      {
+        "body_bytes": 6552,
+        "variants": [
+          {
+            "observation": {
+              "alignment_bytes": 14,
+              "body_bytes": 6552,
+              "bytes_consumed": 4852,
+              "failed_child_ordinal": 36,
+              "failed_child_type": "struct",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "nonzero_alignment_bytes": 1,
+              "padding_equivalent_prefix_bytes": 4744,
+              "padding_equivalent_prefix_children": 35,
+              "padding_only_prefixes": 0,
+              "raw_exact_prefix_bytes": 4744,
+              "raw_exact_prefix_children": 35,
+              "remaining_bytes": 1700,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "generated"
+          },
+          {
+            "observation": {
+              "alignment_bytes": 14,
+              "body_bytes": 6552,
+              "bytes_consumed": 4852,
+              "failed_child_ordinal": 36,
+              "failed_child_type": "struct",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "nonzero_alignment_bytes": 1,
+              "padding_equivalent_prefix_bytes": 4744,
+              "padding_equivalent_prefix_children": 35,
+              "padding_only_prefixes": 0,
+              "raw_exact_prefix_bytes": 4744,
+              "raw_exact_prefix_children": 35,
+              "remaining_bytes": 1700,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "public_curve_0"
+          },
+          {
+            "observation": {
+              "alignment_bytes": 14,
+              "body_bytes": 6552,
+              "bytes_consumed": 4852,
+              "failed_child_ordinal": 36,
+              "failed_child_type": "struct",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "nonzero_alignment_bytes": 1,
+              "padding_equivalent_prefix_bytes": 4744,
+              "padding_equivalent_prefix_children": 35,
+              "padding_only_prefixes": 0,
+              "raw_exact_prefix_bytes": 4744,
+              "raw_exact_prefix_children": 35,
+              "remaining_bytes": 1700,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "public_curve_1"
+          },
+          {
+            "observation": {
+              "alignment_bytes": 14,
+              "body_bytes": 6552,
+              "bytes_consumed": 4852,
+              "failed_child_ordinal": 36,
+              "failed_child_type": "struct",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "nonzero_alignment_bytes": 1,
+              "padding_equivalent_prefix_bytes": 4744,
+              "padding_equivalent_prefix_children": 35,
+              "padding_only_prefixes": 0,
+              "raw_exact_prefix_bytes": 4744,
+              "raw_exact_prefix_children": 35,
+              "remaining_bytes": 1700,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "public_curve_2"
+          }
+        ]
+      },
+      {
+        "body_bytes": 6604,
+        "variants": [
+          {
+            "observation": {
+              "alignment_bytes": 32,
+              "body_bytes": 6604,
+              "bytes_consumed": 5560,
+              "failed_child_ordinal": 104,
+              "failed_child_type": "array",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "first_padding_only_roundtrip": {
+                "child_ordinal": 37,
+                "different_bytes": 2,
+                "different_nonpadding_bytes": 0,
+                "different_padding_bytes": 2,
+                "extent_exact": true,
+                "independent_writer_extent": 5080,
+                "native_writer_extent": 5080,
+                "writers_agree": true
+              },
+              "nonzero_alignment_bytes": 2,
+              "padding_equivalent_prefix_bytes": 5556,
+              "padding_equivalent_prefix_children": 103,
+              "padding_only_prefixes": 67,
+              "raw_exact_prefix_bytes": 4972,
+              "raw_exact_prefix_children": 36,
+              "remaining_bytes": 1044,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "generated"
+          },
+          {
+            "observation": {
+              "alignment_bytes": 32,
+              "body_bytes": 6604,
+              "bytes_consumed": 5680,
+              "failed_child_ordinal": 104,
+              "failed_child_type": "array",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "first_padding_only_roundtrip": {
+                "child_ordinal": 37,
+                "different_bytes": 8,
+                "different_nonpadding_bytes": 0,
+                "different_padding_bytes": 8,
+                "extent_exact": true,
+                "independent_writer_extent": 5200,
+                "native_writer_extent": 5200,
+                "writers_agree": true
+              },
+              "nonzero_alignment_bytes": 8,
+              "padding_equivalent_prefix_bytes": 5676,
+              "padding_equivalent_prefix_children": 103,
+              "padding_only_prefixes": 67,
+              "raw_exact_prefix_bytes": 5092,
+              "raw_exact_prefix_children": 36,
+              "remaining_bytes": 924,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "public_curve_0"
+          },
+          {
+            "observation": {
+              "alignment_bytes": 32,
+              "body_bytes": 6604,
+              "bytes_consumed": 5644,
+              "failed_child_ordinal": 105,
+              "failed_child_type": "array",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "first_padding_only_roundtrip": {
+                "child_ordinal": 37,
+                "different_bytes": 1,
+                "different_nonpadding_bytes": 0,
+                "different_padding_bytes": 1,
+                "extent_exact": true,
+                "independent_writer_extent": 5160,
+                "native_writer_extent": 5160,
+                "writers_agree": true
+              },
+              "nonzero_alignment_bytes": 1,
+              "padding_equivalent_prefix_bytes": 5640,
+              "padding_equivalent_prefix_children": 104,
+              "padding_only_prefixes": 68,
+              "raw_exact_prefix_bytes": 5052,
+              "raw_exact_prefix_children": 36,
+              "remaining_bytes": 960,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "public_curve_1"
+          },
+          {
+            "observation": {
+              "alignment_bytes": 32,
+              "body_bytes": 6604,
+              "bytes_consumed": 5560,
+              "failed_child_ordinal": 104,
+              "failed_child_type": "array",
+              "failure_category": "array",
+              "failure_reason": "count_budget",
+              "first_padding_only_roundtrip": {
+                "child_ordinal": 37,
+                "different_bytes": 2,
+                "different_nonpadding_bytes": 0,
+                "different_padding_bytes": 2,
+                "extent_exact": true,
+                "independent_writer_extent": 5080,
+                "native_writer_extent": 5080,
+                "writers_agree": true
+              },
+              "nonzero_alignment_bytes": 2,
+              "padding_equivalent_prefix_bytes": 5556,
+              "padding_equivalent_prefix_children": 103,
+              "padding_only_prefixes": 67,
+              "raw_exact_prefix_bytes": 4972,
+              "raw_exact_prefix_children": 36,
+              "remaining_bytes": 1044,
+              "schema_children": 105,
+              "state": "bounded_reader_stopped",
+              "texture_fields_verified": 5
+            },
+            "variant": "public_curve_2"
+          }
+        ]
+      }
+    ],
+    "exact_original_pair_reproduced": true,
+    "full_script_layout_verified": false,
+    "game_runtime": false,
+    "managed_files_rehashed": true,
+    "operand_classes": {
+      "this_field_chain": 5
+    },
+    "original_native_type_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_texture_argument_verified": false,
+    "original_texture_ownership_verified": false,
+    "original_texture_payload_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "prefix_asset_metadata": {
+      "dimension_counts": {
+        "1024x1024": 1,
+        "256x256": 2,
+        "512x512": 2
+      },
+      "distinct_prefix_candidate_assets": 5,
+      "mip_count_counts": {
+        "1": 4,
+        "10": 1
+      },
+      "payload_authenticated": false,
+      "states": {
+        "strict_metadata_read": 5
+      },
+      "stream_descriptor_counts": {
+        "external": 5
+      },
+      "texture_format_enum_counts": {
+        "10": 2,
+        "12": 2,
+        "25": 1
+      }
+    },
+    "prefix_candidate_groups": {
+      "texture2D": {
+        "counts": {
+          "image_inputs": 3,
+          "inputs_with_both_typed_prefix_candidates": 3,
+          "inputs_with_matching_dimension_serialized_candidate": 3,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_two_agreeing_typed_prefix_candidates": 3,
+          "inputs_with_two_disagreeing_typed_prefix_candidates": 0,
+          "inputs_with_unique_matching_dimension_candidate": 3
+        },
+        "operand_classes": {
+          "this_field_chain": 3
+        },
+        "serialized_edge_states": {
+          "typed_Texture2D": 6
+        }
+      },
+      "textureCube": {
+        "counts": {
+          "image_inputs": 2,
+          "inputs_with_both_typed_prefix_candidates": 2,
+          "inputs_with_matching_dimension_serialized_candidate": 2,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_two_agreeing_typed_prefix_candidates": 2,
+          "inputs_with_two_disagreeing_typed_prefix_candidates": 0,
+          "inputs_with_unique_matching_dimension_candidate": 2
+        },
+        "operand_classes": {
+          "this_field_chain": 2
+        },
+        "serialized_edge_states": {
+          "typed_Cubemap": 4
+        }
+      }
+    },
+    "prefix_only_diagnostic": true,
+    "scan": {
+      "all_behaviour_headers_decoded": true,
+      "attempted_body_bytes": 32351148,
+      "behaviour_headers": 76161,
+      "caller_type_instances": 2,
+      "caller_types_with_serialized_instances": 1,
+      "decoded_behaviours": 76161,
+      "distinct_setter_caller_types": 1,
+      "owner_count": 82,
+      "script_identity_admitted": 76160,
+      "selected_scene_caller_type_instances": 0
+    },
+    "script_layout": {
+      "both_strict_full_body_roundtrip_exact": false,
+      "generated_schema_versions": 1,
+      "instances": [
+        {
+          "admission": "layout_unproved",
+          "base_fields": 4,
+          "bytes": 6552,
+          "embedded_node_present": false,
+          "generated_children": 105,
+          "generator_load": {
+            "attempted": 152,
+            "core_assembly_loaded": true,
+            "load_errors": {
+              "AssertionError": 1
+            },
+            "loaded": 151,
+            "mscorlib_loaded": true,
+            "state": "required_assemblies_loaded",
+            "target_assembly_loaded": true
+          },
+          "independent_walk": {
+            "alignment_bytes": 14,
+            "array_and_string_counts": 6,
+            "body_bytes": 6552,
+            "bytes_consumed": 4852,
+            "completed_children": 35,
+            "completed_prefix_bytes": 4744,
+            "completed_target_fields": 5,
+            "failed_child_category": "struct",
+            "failure_category": "array",
+            "failure_reason": "count_budget",
+            "max_count_observed": 366,
+            "node_categories": {
+              "array": 5,
+              "pointer": 391,
+              "scalar": 804,
+              "string": 2,
+              "struct": 3
+            },
+            "nodes_visited": 1205,
+            "nonzero_alignment_bytes": 1,
+            "remaining_bytes": 1700,
+            "schema_children": 105,
+            "state": "bounded_walk_stopped"
+          },
+          "missing_target_fields": 5,
+          "native_graft_read": {
+            "category": "other",
+            "error": "ValueError"
+          },
+          "prefix": {
+            "admission": "metadata_prefix_two_readers_roundtrip_exact",
+            "both_prefix_raw_roundtrips_exact": true,
+            "complete_body_bytes": 6552,
+            "header_exact": true,
+            "nonzero_alignment_bytes": 0,
+            "prefix_bytes": 140,
+            "prefix_children": 13,
+            "remaining_bytes": 6412,
+            "target_pointer_values_agree": true
+          },
+          "prior_strict": {
+            "category": "extent_mismatch",
+            "consumed_bytes": 32,
+            "expected_bytes": 6552
+          }
+        },
+        {
+          "admission": "layout_unproved",
+          "base_fields": 4,
+          "bytes": 6604,
+          "embedded_node_present": false,
+          "generated_children": 105,
+          "generator_load": {
+            "attempted": 152,
+            "core_assembly_loaded": true,
+            "load_errors": {
+              "AssertionError": 1
+            },
+            "loaded": 151,
+            "mscorlib_loaded": true,
+            "state": "required_assemblies_loaded",
+            "target_assembly_loaded": true
+          },
+          "independent_walk": {
+            "alignment_bytes": 32,
+            "array_and_string_counts": 7,
+            "body_bytes": 6604,
+            "bytes_consumed": 5560,
+            "completed_children": 103,
+            "completed_prefix_bytes": 5556,
+            "completed_target_fields": 5,
+            "failed_child_category": "array",
+            "failure_category": "array",
+            "failure_reason": "count_budget",
+            "max_count_observed": 366,
+            "node_categories": {
+              "array": 6,
+              "pointer": 395,
+              "scalar": 976,
+              "string": 2,
+              "struct": 28
+            },
+            "nodes_visited": 1407,
+            "nonzero_alignment_bytes": 2,
+            "remaining_bytes": 1044,
+            "schema_children": 105,
+            "state": "bounded_walk_stopped"
+          },
+          "missing_target_fields": 5,
+          "native_graft_read": {
+            "category": "other",
+            "error": "ValueError"
+          },
+          "prefix": {
+            "admission": "metadata_prefix_two_readers_roundtrip_exact",
+            "both_prefix_raw_roundtrips_exact": true,
+            "complete_body_bytes": 6604,
+            "header_exact": true,
+            "nonzero_alignment_bytes": 0,
+            "prefix_bytes": 140,
+            "prefix_children": 13,
+            "remaining_bytes": 6464,
+            "target_pointer_values_agree": true
+          },
+          "prior_strict": {
+            "category": "extent_mismatch",
+            "consumed_bytes": 32,
+            "expected_bytes": 6604
+          }
+        }
+      ],
+      "original_asset_modified": false
+    },
+    "script_layout_phase": "complete",
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SKYBOX_SCRIPT_CURVE_ALIGNMENT",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15984859916,
+    "name": "wm01-skybox-script-curve-alignment-47644079814-1",
+    "size_in_bytes": 2165,
+    "digest": "sha256:1ec1ff0427f50b97dcd4e7a555188e59b12b8b318c3be942522495a021f06115",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
