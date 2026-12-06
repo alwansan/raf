@@ -960,8 +960,8 @@ jobs:
           test ! -e .gt-zip2
           test "$(git hash-object scripts/gt_original_scene_hierarchy_frontier_gap.py)" = a46884cf496bfe20ac51b4c3c5a1b1d524a76ace
           test "$(git hash-object tests/test_gt_original_scene_hierarchy_frontier_gap.py)" = 6a6575e16c4325af38832edd36adf0bdea58713f
-          test "$(git hash-object scripts/gt_original_scene_hierarchy_frontier_gap_actual.py)" = 0d34cb2287709c5998308c04a25e4a0b6a0eb43a
-          test "$(git hash-object tests/test_gt_original_scene_hierarchy_frontier_gap_actual.py)" = 4ebbda13edb877ff2ded92d0dac8a9fa7c325bed
+          test "$(git hash-object scripts/gt_original_scene_hierarchy_frontier_gap_actual.py)" = 2040795fddedfb25aaa29988ae07fa421b35c123
+          test "$(git hash-object tests/test_gt_original_scene_hierarchy_frontier_gap_actual.py)" = 51df8f15d97b7d83df8e3a5c50b7eb12e6f9b44b
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-original-audit-actual-47620687331.json)" = 6ba926ba6a7734168e814f551882a10dab023cbd
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-controls-actual-47627371281.json)" = 55b86e58aebefcd5c0c587543c7713780fb30448
           python3 -B - <<'PY'
@@ -976,7 +976,7 @@ jobs:
           PY
           python3 -B -m unittest discover -s tests -p test_gt_original_scene_hierarchy_frontier_gap.py -v
           python3 -B -m unittest discover -s tests -p test_gt_original_scene_hierarchy_frontier_gap_actual.py -v
-          echo GT_G4_NONCHILD_AND_PARENT_GAP_AUTHORED_CONTROLS_PASS=34
+          echo GT_G4_NONCHILD_AND_PARENT_GAP_AUTHORED_CONTROLS_PASS=41
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -1702,7 +1702,7 @@ jobs:
               counts(r["new_gap_outcomes"],8,r["new_gap_pairs"])
               assert sum(r["new_gap_outcomes"])==r["new_gap_pairs"]
               a=r["nonchild"];origin=r["frontier_replay"]["frontier_origin_counts"]
-              assert set(a)=={"route_counts","outcomes","retained_unadmitted","batch_sizes","distinct_endpoint_documents_loaded"}
+              assert set(a)=={"route_counts","outcomes","retained_unadmitted","batch_sizes","distinct_endpoint_documents_loaded","unavailable_endpoint_documents"}
               counts(a["route_counts"],3,90);counts(a["retained_unadmitted"],2,90)
               assert a["route_counts"]==origin[:3] and a["retained_unadmitted"]==origin[4:]
               assert len(a["outcomes"])==3
@@ -1710,6 +1710,9 @@ jobs:
                   counts(v,8,a["route_counts"][i]);assert sum(v)==a["route_counts"][i]
               n=sum(a["route_counts"]);assert a["batch_sizes"]==[24]*(n//24)+([n%24] if n%24 else [])
               assert type(a["distinct_endpoint_documents_loaded"]) is int and 0<=a["distinct_endpoint_documents_loaded"]<=2*n
+              u=a["unavailable_endpoint_documents"]
+              assert type(u) is int and 0<=u<=2*sum(v[3] for v in a["outcomes"])
+              assert a["distinct_endpoint_documents_loaded"]+u<=2*n
           rows=q["scene_aggregates"]
           assert sum(r["new_gap_pairs"] for r in rows)==1 and sum(r["untested_child_pairs"] for r in rows)==6357
           assert [sum(r["nonchild"]["route_counts"][i] for r in rows) for i in range(3)]==[32,18,32]
