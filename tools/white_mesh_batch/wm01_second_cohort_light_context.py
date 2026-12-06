@@ -35,7 +35,7 @@ def history():
     need([x["raster"]["views"][1]["baseline_white_black"] for x in b["observation"]]==[12,9])
     s=Path(second.__file__).read_text();mine=Path(__file__).read_text()
     def selection(t,tail):
-        i=t.index("def capture(");return t[i:t.index(tail,i)]
+        i=t.index("\ndef capture(")+1;return t[i:t.index(tail,i)]
     need(selection(s,"    del g;gc.collect()")==selection(mine,"    # End exact selection prefix."))
     return q
 
