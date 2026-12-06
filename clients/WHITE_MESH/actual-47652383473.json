@@ -1,0 +1,1065 @@
+{
+  "run_id": 47652383473,
+  "run_attempt": 1,
+  "job_id": 146091150735,
+  "head_sha": "868294943e9f84e0797b6069f89c647382123f79",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_uniform_delivery_verified": false,
+    "authored_matrix_controls": [
+      {
+        "all16_static_lanes": true,
+        "coverage": {
+          "load_sites": 4,
+          "static_lane_count": 16,
+          "vector": 4
+        }
+      },
+      {
+        "all16_static_lanes": true,
+        "coverage": {
+          "load_sites": 4,
+          "static_lane_count": 16,
+          "vector": 4
+        }
+      },
+      {
+        "all16_static_lanes": true,
+        "coverage": {
+          "load_sites": 4,
+          "static_lane_count": 16,
+          "vector": 4
+        }
+      }
+    ],
+    "exact_source_buffer_layout_verified": false,
+    "game_runtime": false,
+    "matrix_orientation_verified": false,
+    "measurement_complete": true,
+    "original_numeric_values_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "prior_stage_tag_results_reproduced": true,
+    "source_tables": {
+      "fragment": [
+        {
+          "counts": {},
+          "matrix_census": [],
+          "unsupported_rows": [
+            {
+              "actual_candidate_shapes": [
+                {
+                  "array_lengths": [],
+                  "array_rank": 0,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "row_major": false,
+                  "type": "uint"
+                }
+              ],
+              "admitted": false,
+              "counts": {
+                "metadata_occurrences": 1,
+                "offset_member_candidates": 1,
+                "same_reflected_shape": 1,
+                "stage_descriptor_candidates": 1,
+                "static_direct_load_candidate": 1
+              },
+              "metadata_shapes": [
+                [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "source_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "uint"
+              }
+            }
+          ]
+        },
+        {
+          "counts": {},
+          "matrix_census": [],
+          "unsupported_rows": [
+            {
+              "actual_candidate_shapes": [
+                {
+                  "array_lengths": [],
+                  "array_rank": 0,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "row_major": false,
+                  "type": "uint"
+                }
+              ],
+              "admitted": false,
+              "counts": {
+                "metadata_occurrences": 1,
+                "offset_member_candidates": 1,
+                "same_reflected_shape": 1,
+                "stage_descriptor_candidates": 1,
+                "static_direct_load_candidate": 1
+              },
+              "metadata_shapes": [
+                [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "source_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "uint"
+              }
+            }
+          ]
+        },
+        {
+          "counts": {},
+          "matrix_census": [],
+          "unsupported_rows": [
+            {
+              "actual_candidate_shapes": [
+                {
+                  "array_lengths": [],
+                  "array_rank": 0,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "row_major": false,
+                  "type": "uint"
+                }
+              ],
+              "admitted": false,
+              "counts": {
+                "metadata_occurrences": 1,
+                "offset_member_candidates": 1,
+                "same_reflected_shape": 1,
+                "stage_descriptor_candidates": 1,
+                "static_direct_load_candidate": 1
+              },
+              "metadata_shapes": [
+                [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ]
+              ],
+              "source_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "uint"
+              }
+            }
+          ]
+        }
+      ],
+      "vertex": [
+        {
+          "counts": {
+            "both_all16_static_lanes": 2,
+            "both_static_coverage_resolved": 9,
+            "matrix_members": 9,
+            "static_physical_lane_coverage_equal": 2
+          },
+          "matrix_census": [
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 4,
+                "static_lane_count": 16,
+                "vector": 4
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 16,
+                "scalar": 16,
+                "static_lane_count": 16
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": true
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 4,
+                "static_lane_count": 16,
+                "vector": 4
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 16,
+                "scalar": 16,
+                "static_lane_count": 16
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": true
+            }
+          ],
+          "unsupported_rows": []
+        },
+        {
+          "counts": {
+            "both_all16_static_lanes": 2,
+            "both_static_coverage_resolved": 9,
+            "matrix_members": 9,
+            "static_physical_lane_coverage_equal": 2
+          },
+          "matrix_census": [
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 4,
+                "static_lane_count": 16,
+                "vector": 4
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 16,
+                "scalar": 16,
+                "static_lane_count": 16
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": true
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 4,
+                "static_lane_count": 16,
+                "vector": 4
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 16,
+                "scalar": 16,
+                "static_lane_count": 16
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": true
+            }
+          ],
+          "unsupported_rows": []
+        },
+        {
+          "counts": {
+            "both_all16_static_lanes": 2,
+            "both_static_coverage_resolved": 9,
+            "matrix_members": 9,
+            "static_physical_lane_coverage_equal": 2
+          },
+          "matrix_census": [
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 4,
+                "static_lane_count": 16,
+                "vector": 4
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 16,
+                "scalar": 16,
+                "static_lane_count": 16
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": true
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 3,
+                "static_lane_count": 12,
+                "vector": 3
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 9,
+                "scalar": 9,
+                "static_lane_count": 9
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": false
+            },
+            {
+              "actual_coverage": {
+                "load_sites": 4,
+                "static_lane_count": 16,
+                "vector": 4
+              },
+              "actual_shape": {
+                "array_lengths": [
+                  4
+                ],
+                "array_rank": 1,
+                "array_stride": 16,
+                "matrix_stride": null,
+                "row_major": false,
+                "type": "vec4"
+              },
+              "original_coverage": {
+                "load_sites": 16,
+                "scalar": 16,
+                "static_lane_count": 16
+              },
+              "original_shape": {
+                "array_lengths": [],
+                "array_rank": 0,
+                "array_stride": null,
+                "matrix_stride": 16,
+                "row_major": true,
+                "type": "mat4"
+              },
+              "physical_lane_coverage_equal": true
+            }
+          ],
+          "unsupported_rows": []
+        }
+      ]
+    },
+    "status": "OBSERVED_SKYBOX_MATRIX_ACCESS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15988398812,
+    "name": "wm01-skybox-matrix-access-47652383473-1",
+    "size_in_bytes": 3157,
+    "digest": "sha256:c8f65fab2a67332ab2a9a4ee04f077f2355a07d3220f9f37e87d9853bf246e16",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
