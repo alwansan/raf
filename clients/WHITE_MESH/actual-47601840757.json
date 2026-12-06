@@ -1,0 +1,301 @@
+{
+  "run_id": 47601840757,
+  "run_attempt": 1,
+  "job_id": 145931597486,
+  "head_sha": "a6968beec83b5247fff17fd492e44dfbdd76b1f0",
+  "conclusion": "success",
+  "authored_controls": 68,
+  "observation": {
+    "status": "OBSERVED_TWO_SOURCE_AMBIENT_ONLY_CASES",
+    "cases": [
+      {
+        "XAPK": false,
+        "both_clean_exit": true,
+        "case_index": 0,
+        "cohort_index": 2,
+        "diagnostic_sun_disabled_in_ambient_arm": true,
+        "four_inputs_exact": true,
+        "game_runtime": false,
+        "historical_aba_counters_exact": true,
+        "layer_off_on_frames_exact": 80,
+        "original_lighting_verified": false,
+        "original_payload_exported": false,
+        "original_reflection_payload_verified": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "raster": {
+          "XAPK": false,
+          "actual_selected_module_identity_verified": false,
+          "game_runtime": false,
+          "original_lighting_verified": false,
+          "private_frames": 80,
+          "repeat_and_light_rollback_exact": true,
+          "source_bundle_rollback_exact": true,
+          "views": [
+            {
+              "ambient_union": 544,
+              "ambient_white_black": 0,
+              "baseline_union": 544,
+              "baseline_white_black": 0,
+              "baseline_white_to_chromatic_same_pixel": 0,
+              "baseline_white_to_nonwhite_same_pixel": 0,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 544,
+              "changed_rgb_white": 544,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "view": 0
+            },
+            {
+              "ambient_union": 1015,
+              "ambient_white_black": 0,
+              "baseline_union": 1015,
+              "baseline_white_black": 12,
+              "baseline_white_to_chromatic_same_pixel": 12,
+              "baseline_white_to_nonwhite_same_pixel": 12,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 1015,
+              "changed_rgb_white": 1015,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "view": 1
+            }
+          ],
+          "white_mesh_repair_verified": false
+        },
+        "receipt_pair_exact": true,
+        "reflection_and_probes_isolated_off": true,
+        "route": {
+          "catalog_exact_markers": 6,
+          "catalog_pairs": 524,
+          "markers": [
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v1"
+            }
+          ],
+          "same_modules_across_contexts": true,
+          "unique_catalog_key_markers": 6,
+          "unique_target_markers": 6,
+          "views": [
+            {
+              "ambient_pair_equals_diagnostic": true,
+              "rollback_pair_exact": true,
+              "view": 0
+            },
+            {
+              "ambient_pair_equals_diagnostic": true,
+              "rollback_pair_exact": true,
+              "view": 1
+            }
+          ]
+        },
+        "source_ambient_only_subset": true,
+        "source_ambient_settings_readback_exact": true,
+        "source_linear_color_space_matched": true,
+        "status": "OBSERVED_SECOND_COHORT_SOURCE_AMBIENT_ONLY_CONTRAST",
+        "white_mesh_repair_verified": false
+      },
+      {
+        "XAPK": false,
+        "both_clean_exit": true,
+        "case_index": 3,
+        "cohort_index": 2,
+        "diagnostic_sun_disabled_in_ambient_arm": true,
+        "four_inputs_exact": true,
+        "game_runtime": false,
+        "historical_aba_counters_exact": true,
+        "layer_off_on_frames_exact": 80,
+        "original_lighting_verified": false,
+        "original_payload_exported": false,
+        "original_reflection_payload_verified": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "raster": {
+          "XAPK": false,
+          "actual_selected_module_identity_verified": false,
+          "game_runtime": false,
+          "original_lighting_verified": false,
+          "private_frames": 80,
+          "repeat_and_light_rollback_exact": true,
+          "source_bundle_rollback_exact": true,
+          "views": [
+            {
+              "ambient_union": 3715,
+              "ambient_white_black": 0,
+              "baseline_union": 3715,
+              "baseline_white_black": 0,
+              "baseline_white_to_chromatic_same_pixel": 0,
+              "baseline_white_to_nonwhite_same_pixel": 0,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 3715,
+              "changed_rgb_white": 3715,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "view": 0
+            },
+            {
+              "ambient_union": 3698,
+              "ambient_white_black": 0,
+              "baseline_union": 3698,
+              "baseline_white_black": 9,
+              "baseline_white_to_chromatic_same_pixel": 8,
+              "baseline_white_to_nonwhite_same_pixel": 9,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 3698,
+              "changed_rgb_white": 3698,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "view": 1
+            }
+          ],
+          "white_mesh_repair_verified": false
+        },
+        "receipt_pair_exact": true,
+        "reflection_and_probes_isolated_off": true,
+        "route": {
+          "catalog_exact_markers": 6,
+          "catalog_pairs": 524,
+          "markers": [
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v1"
+            }
+          ],
+          "same_modules_across_contexts": true,
+          "unique_catalog_key_markers": 6,
+          "unique_target_markers": 6,
+          "views": [
+            {
+              "ambient_pair_equals_diagnostic": true,
+              "rollback_pair_exact": true,
+              "view": 0
+            },
+            {
+              "ambient_pair_equals_diagnostic": true,
+              "rollback_pair_exact": true,
+              "view": 1
+            }
+          ]
+        },
+        "source_ambient_only_subset": true,
+        "source_ambient_settings_readback_exact": true,
+        "source_linear_color_space_matched": true,
+        "status": "OBSERVED_SECOND_COHORT_SOURCE_AMBIENT_ONLY_CONTRAST",
+        "white_mesh_repair_verified": false
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15968562615,
+    "name": "wm01-source-ambient-actual-47601840757-1",
+    "size_in_bytes": 17229,
+    "digest": "sha256:3be064a0a979c0e4c118ba5ae2220227b880b695d9f4dd8605d013a149160c42",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
