@@ -1,4 +1,29 @@
 {
+  "latest_g6_original_managed_light_palette_getters_checkpoint": {
+    "status": "PREPARED_ORIGINAL_AMBIENT_PALETTE_GETTER_PROVENANCE",
+    "base": "831abe52d8451291d808eec9861e4ec47ccba70f",
+    "prior_run": 47659217679,
+    "prior_receipt_blob": "7063ba6a842c4dfc76623dee98d2711f70fa433e",
+    "source": "tools/gt_original_light_provider_palette_getters/SinkAssociation.cs",
+    "source_blob": "b79957138ab53fe191c3c199b2ce652840f6a347",
+    "workflow": ".github/workflows/raft-gt-original-managed-light-provider-palette-getters.yml",
+    "workflow_blob": "9d12984cc10f2486e351e4bc596e1a1cb495c4c6",
+    "expected_prior_controls": 379,
+    "planned_new_controls": 6,
+    "planned_total_controls": 385,
+    "expected_providers": 151,
+    "scope": "Authenticate raw same-module zero-argument instance MethodDef endpoints, distinguish call and callvirt, exact physical receiver, bounded body, direct return field paths with exact raw field and serialization shape. Preserve unresolved non-field returns. Publish only counts and fixed categories. No original execution, runtime dispatch, scene identity or values.",
+    "actual_observed": false,
+    "scene_association_verified": false,
+    "actual_sh_values_verified": false,
+    "runtime_reachability_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-getters-prepared.json",
+    "next": "Observe 385 controls and exact replay. Inspect per-slot field paths and unresolved origins; only exact admitted source fields can enter subsequent source scene/asset join."
+  },
   "latest_g6_original_managed_light_dynamic_palette_checkpoint": {
     "status": "ACTUAL_ORIGINAL_AMBIENT_DYNAMIC_PALETTE_FIVE_GETTERS_PASS",
     "head": "7098cdaf09ead68cdab87fe8b33b2ae4342d5b73",
@@ -4770,7 +4795,7 @@
     "XAPK": false
   },
   "latest_gt_ledger_repair_20261206_dynamic_palette": {
-    "status": "PREPARED_BOUNDED_LEDGER_REPAIR",
+    "status": "ACTUAL_BOUNDED_LEDGER_REVALIDATION_PASS",
     "failed_run": 47659217708,
     "failed_job": 146112649143,
     "failed_head": "7098cdaf09ead68cdab87fe8b33b2ae4342d5b73",
@@ -4786,8 +4811,27 @@
     "original_limit_bytes": 262144,
     "parts": 32,
     "exact_lexical_value_roundtrip": true,
-    "actual_observed": false,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/ledger-repair-prepared-47659217708.json",
-    "next": "Observe plan guard; require 11 tests and entrypoint verification, with identical prior values and unchanged guard."
+    "actual_observed": true,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/ledger-repair-actual-47660281083.json",
+    "next": "Observe plan guard; require 11 tests and entrypoint verification, with identical prior values and unchanged guard.",
+    "new_state_bytes": 213867,
+    "new_plan_bytes": 222669,
+    "head": "831abe52d8451291d808eec9861e4ec47ccba70f",
+    "run": 47660281083,
+    "job": 146115999577,
+    "conclusion": "success",
+    "tests_passed": 11,
+    "entrypoint_verified": true,
+    "observed": {
+      "device_proof_workstreams": 0,
+      "milestones": 6,
+      "native_build_latest_result_unverified": true,
+      "original_source_sha_pinned": true,
+      "owner_device_water_error_count": 42229,
+      "remaining_postvendor_dummy_material_docs": 770,
+      "source_owner_count": 82,
+      "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+      "workstreams": 12
+    }
   }
 }
