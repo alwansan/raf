@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_call_endpoint_checkpoint": {
-    "status": "PREPARED_CODED_CALL_ENDPOINT_CENSUS",
+    "status": "ACTUAL_CODED_CALL_ENDPOINT_CENSUS_PASS",
     "base": "95bad275a84d1eb43719cb86a0d1d998be128b29",
     "prior_run": 47612617366,
     "prior_receipt_blob": "686c728e9725771e1a2ea3aa66c610ab52b5f9c8",
@@ -12,20 +12,252 @@
     "planned_new_controls": 13,
     "expected_providers": 151,
     "scope": "Replay exact prior aggregate; independently compare raw coded slot type references and unique TypeDef identity in exact authenticated provider, including name/scope/token/value-kind; do not resolve forwarders or promote strict matching. Keep unsupported or missing endpoints separate; no execution. Repeated-reference consistency, fixed aggregate, cleanup.",
-    "actual_observed": false,
+    "actual_observed": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
     "production": false,
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe all 210 controls, exact replay and endpoint aggregate; only admit static candidates when exact proof passes. No runtime or SH claim.",
+    "next": "Bounded static body census of the two authenticated raw candidate definitions, deduplicate repeated references, preserve historical strict rejection and no runtime claim.",
     "head": "675e3258042738fdd4748fc329fc462d3d0416bf",
     "run": 47613500128,
     "job": 145968284348,
-    "status_at_observation": "in_progress",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-endpoint-prepared.json",
-    "runner_guard_run": 47613500046
+    "status_at_observation": "completed",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-endpoint-actual-47613500128.json",
+    "runner_guard_run": 47613500046,
+    "conclusion": "success",
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-endpoint-prepared.json",
+    "artifact": 15971944488,
+    "cleanup_pass": true,
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "runner_guard_conclusion": "success",
+    "observed": {
+      "distinct_coded_definitions": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_coded_refs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "global_distinct_coded_definitions": 1,
+      "global_distinct_coded_refs": 1,
+      "occurrences": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "outcomes": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "slots": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          9,
+          9
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "evidence_source": "Exact aggregate job log, independent verifier/cleanup outcomes and artifact metadata; ZIP not separately downloaded."
   },
   "latest_g6_original_managed_light_call_identity_checkpoint": {
     "status": "ACTUAL_BOUNDED_RAW_CALL_IDENTITY_CENSUS_PASS_PARTIAL_CANDIDATE_ADMISSION",
@@ -232,12 +464,12 @@
     }
   },
   "latest_g4_scene_consumer_dependency_admission_checkpoint": {
-    "status": "PREPARED_SAME_EXPORT_ORIGINAL_SCENE_CONSUMER_DEPENDENCY_CENSUS",
+    "status": "ACTUAL_ORIGINAL_SCENE_DEPENDENCY_CENSUS_PASS_PROJECTION_BLOCKED",
     "run": 47611978951,
     "job": 145963476716,
     "head": "9e2323ed223f144a4aa94f531458e44bdaeeaf8e",
-    "status_at_observation": "in_progress",
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-dependency-admission-actual-prepared.json",
+    "status_at_observation": "completed",
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-dependency-admission-actual-47611978951.json",
     "workflow": ".github/workflows/raft-gt-original-scene-consumer-admission.yml",
     "workflow_blob": "ef29634e02158aa0f5815bb52766623b8e8af81d",
     "adapter_blob": "51438d509a06f957245f65810a5b65a3dc2f97f0",
@@ -249,8 +481,8 @@
     "new_unique_controls_passed": 23,
     "source_free_scene_run": 47610919093,
     "scope": "One guarded same-export acquisition using prior authenticated original source, script projection and same-run loaded assembly/scene tuple replay. New read-only dependency census of the exact nine reference rows; owner GameObject backlinks and other local/external dependency counts. Removed separate seven-compute editor resource stage and its image/translation tool preparation because not needed for this static census. No scene loaded, original script execution or projection authorized. Fixed aggregate only, private cleanup.",
-    "actual_observed": false,
-    "actual_original_observed": false,
+    "actual_observed": true,
+    "actual_original_observed": true,
     "projection_authorized": false,
     "script_callback_safety_verified": false,
     "original_scene_loaded": false,
@@ -260,7 +492,143 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe 47611978951 and its exact aggregate/failure stage. Require independent validation and cleanup before accepting. G6 exact raw call/definition identity remains independent."
+    "next": "Nine documents have other local and external references; no minimal direct candidate. Next classify direct dependencies by type and recursive closure with bounded source-only controls; independently prove script callback safety before any original document projection or load.",
+    "conclusion": "success",
+    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-dependency-admission-actual-prepared.json",
+    "artifact": 15972297712,
+    "cleanup_pass": true,
+    "independent_validation_pass": true,
+    "join_replay": {
+      "XAPK": false,
+      "actual_compute_resource_import_in_same_run": false,
+      "authenticated_target_candidates": 7,
+      "device": false,
+      "distinct_referenced_compute_targets": 1,
+      "exact_compiled_script_tuple_rows": 9,
+      "exact_declared_compute_field_rows": 9,
+      "exact_source_compute_tuple_rows": 9,
+      "full_export_editor_import_verified": false,
+      "loaded_assembly_pin_verified": true,
+      "original_roundtrip_rows": 9,
+      "original_runtime_binding_verified": false,
+      "pinned_export_files": 19,
+      "production": false,
+      "projected_editor_only": true,
+      "scene_count": 3,
+      "scene_loaded": false,
+      "scene_pointer_replayed_rows": 9,
+      "semantic_binding_verified": false,
+      "source_export_unchanged": true,
+      "status": "OBSERVED_SAME_EXPORT_SCENE_DESTINATION_SCRIPT_TUPLE_JOIN",
+      "strict_suffix_replayed_sites": 2,
+      "whole_method_equivalence_verified": false
+    },
+    "observed": {
+      "XAPK": false,
+      "device": false,
+      "dispatch_executed": false,
+      "original_export_unchanged": true,
+      "original_scene_loaded": false,
+      "pointer_columns": [
+        "null",
+        "owner_gameobject",
+        "other_local",
+        "script",
+        "target_compute",
+        "other_external"
+      ],
+      "production": false,
+      "projection_authorized": false,
+      "reference_rows": 9,
+      "scene_aggregates": [
+        {
+          "documents": 3,
+          "documents_with_other_external": 3,
+          "documents_with_other_local": 3,
+          "local_link_partition": [
+            16,
+            0
+          ],
+          "minimal_direct_dependency_candidates": 0,
+          "owner_partition": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "pointer_partition": [
+            68,
+            3,
+            13,
+            3,
+            3,
+            3
+          ],
+          "reference_rows": 3,
+          "stripped_consumers": 0
+        },
+        {
+          "documents": 3,
+          "documents_with_other_external": 3,
+          "documents_with_other_local": 3,
+          "local_link_partition": [
+            31,
+            0
+          ],
+          "minimal_direct_dependency_candidates": 0,
+          "owner_partition": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "pointer_partition": [
+            66,
+            3,
+            28,
+            3,
+            3,
+            3
+          ],
+          "reference_rows": 3,
+          "stripped_consumers": 0
+        },
+        {
+          "documents": 3,
+          "documents_with_other_external": 3,
+          "documents_with_other_local": 3,
+          "local_link_partition": [
+            32,
+            0
+          ],
+          "minimal_direct_dependency_candidates": 0,
+          "owner_partition": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "pointer_partition": [
+            66,
+            3,
+            29,
+            3,
+            3,
+            3
+          ],
+          "reference_rows": 3,
+          "stripped_consumers": 0
+        }
+      ],
+      "scene_count": 3,
+      "script_callback_safety_verified": false,
+      "semantic_binding_verified": false,
+      "status": "OBSERVED_ORIGINAL_SCENE_CONSUMER_DEPENDENCY_ADMISSION_CENSUS"
+    },
+    "evidence_source": "Exact aggregate job log, independent verifier/cleanup outcomes and artifact metadata; ZIP not separately downloaded."
   },
   "latest_g4_scene_consumer_serialized_controls_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_SERIALIZED_SCENE_CONSUMER_CONTROLS_PASS",
