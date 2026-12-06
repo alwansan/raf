@@ -1,0 +1,223 @@
+{
+  "run_id": 47647916578,
+  "run_attempt": 1,
+  "job_id": 146077033162,
+  "head_sha": "9d0fa876c0288aef5f91649a2a7f223745e1ba67",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_numeric_values_verified": false,
+    "actual_uniform_delivery_verified": false,
+    "authored_calibration_counts": {
+      "binding": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      },
+      "binding16_set": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      },
+      "binding24_set": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      },
+      "binding8_set": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      },
+      "set16_binding": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      },
+      "set24_binding": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      },
+      "set8_binding": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      },
+      "tag08_set0_low8": {
+        "expected": 21,
+        "missing": 21,
+        "shared_distinct_occurrences": 0
+      }
+    },
+    "descriptor_encoding_calibrated": false,
+    "descriptor_encoding_candidates": [],
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "output_dependency_or_runtime_reachability_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_comparisons": {
+      "fragment": [
+        {
+          "saved_material": {
+            "encoding_unproved": 2,
+            "original_direct_load": 2,
+            "original_named_rows": 2,
+            "original_retained_direct_load": 2
+          },
+          "unresolved_owner": {
+            "encoding_unproved": 27,
+            "original_direct_load": 28,
+            "original_named_rows": 28,
+            "original_retained_direct_load": 28,
+            "unsupported_shape": 1
+          }
+        },
+        {
+          "saved_material": {
+            "encoding_unproved": 2,
+            "original_direct_load": 2,
+            "original_named_rows": 2,
+            "original_retained_direct_load": 2
+          },
+          "unresolved_owner": {
+            "encoding_unproved": 27,
+            "original_direct_load": 28,
+            "original_named_rows": 28,
+            "original_retained_direct_load": 28,
+            "unsupported_shape": 1
+          }
+        },
+        {
+          "saved_material": {
+            "encoding_unproved": 2,
+            "original_direct_load": 2,
+            "original_named_rows": 2,
+            "original_retained_direct_load": 2
+          },
+          "unresolved_owner": {
+            "encoding_unproved": 27,
+            "original_direct_load": 28,
+            "original_named_rows": 28,
+            "original_retained_direct_load": 28,
+            "unsupported_shape": 1
+          }
+        }
+      ],
+      "vertex": [
+        {
+          "known_engine_symbol": {
+            "encoding_unproved": 4,
+            "original_direct_load": 4,
+            "original_named_rows": 4,
+            "original_retained_direct_load": 4
+          },
+          "unresolved_owner": {
+            "encoding_unproved": 11,
+            "original_direct_load": 11,
+            "original_named_rows": 11,
+            "original_retained_direct_load": 11
+          }
+        },
+        {
+          "known_engine_symbol": {
+            "encoding_unproved": 4,
+            "original_direct_load": 4,
+            "original_named_rows": 4,
+            "original_retained_direct_load": 4
+          },
+          "unresolved_owner": {
+            "encoding_unproved": 11,
+            "original_direct_load": 11,
+            "original_named_rows": 11,
+            "original_retained_direct_load": 11
+          }
+        },
+        {
+          "known_engine_symbol": {
+            "encoding_unproved": 4,
+            "original_direct_load": 4,
+            "original_named_rows": 4,
+            "original_retained_direct_load": 4
+          },
+          "unresolved_owner": {
+            "encoding_unproved": 11,
+            "original_direct_load": 11,
+            "original_named_rows": 11,
+            "original_retained_direct_load": 11
+          }
+        }
+      ]
+    },
+    "stage_loads": {
+      "fragment": {
+        "actual_after": {
+          "direct_uniform_member_load_sites": 89,
+          "distinct_direct_uniform_members": 30,
+          "other_or_unresolved_loads": 374,
+          "potential_other_pointer_or_call_sites": 0
+        },
+        "actual_before": {
+          "direct_uniform_member_load_sites": 89,
+          "distinct_direct_uniform_members": 30,
+          "other_or_unresolved_loads": 374,
+          "potential_other_pointer_or_call_sites": 0
+        },
+        "original_after": {
+          "direct_uniform_member_load_sites": 120,
+          "distinct_direct_uniform_members": 30,
+          "other_or_unresolved_loads": 33,
+          "potential_other_pointer_or_call_sites": 0
+        },
+        "original_before": {
+          "direct_uniform_member_load_sites": 120,
+          "distinct_direct_uniform_members": 30,
+          "other_or_unresolved_loads": 33,
+          "potential_other_pointer_or_call_sites": 0
+        }
+      },
+      "vertex": {
+        "actual_after": {
+          "direct_uniform_member_load_sites": 38,
+          "distinct_direct_uniform_members": 15,
+          "other_or_unresolved_loads": 112,
+          "potential_other_pointer_or_call_sites": 0
+        },
+        "actual_before": {
+          "direct_uniform_member_load_sites": 38,
+          "distinct_direct_uniform_members": 15,
+          "other_or_unresolved_loads": 112,
+          "potential_other_pointer_or_call_sites": 0
+        },
+        "original_after": {
+          "direct_uniform_member_load_sites": 102,
+          "distinct_direct_uniform_members": 15,
+          "other_or_unresolved_loads": 28,
+          "potential_other_pointer_or_call_sites": 0
+        },
+        "original_before": {
+          "direct_uniform_member_load_sites": 102,
+          "distinct_direct_uniform_members": 15,
+          "other_or_unresolved_loads": 28,
+          "potential_other_pointer_or_call_sites": 0
+        }
+      }
+    },
+    "status": "OBSERVED_SKYBOX_UNIFORM_MEMBER_LOADS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15987032887,
+    "name": "wm01-skybox-uniform-loads-47647916578-1",
+    "size_in_bytes": 3019,
+    "digest": "sha256:700cf89a7ed66aa719baa35f96cc57c9b8db256ae4b7190b0450a8fe32dbf60a",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
