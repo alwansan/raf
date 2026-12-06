@@ -1,0 +1,64 @@
+name: WHITE MESH exact original global settings context
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-original-global-settings.yml
+      - tools/white_mesh_batch/wm01_original_global_settings.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-original-global-settings-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  settings:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+      - name: Verify source-free global settings contracts
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          python3 -B -m unittest tools.white_mesh_batch.wm01_original_global_settings -v
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Authenticate and inspect only the original global settings owner
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-global-settings-safe"
+          timeout 1200s python3 -B -m tools.white_mesh_batch.wm01_original_global_settings --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-global-settings-safe/settings.json"
+      - name: Publish bounded settings aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-original-global-settings-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm01-global-settings-safe/settings.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove private source and temporary files
+        if: always()
+        run: |
+          rm -rf zip2-original "$RUNNER_TEMP/wm01-global-settings-safe"
