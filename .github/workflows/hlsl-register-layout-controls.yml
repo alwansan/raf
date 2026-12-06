@@ -1,0 +1,26 @@
+name: RAFT private HLSL register footprint census controls
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/hlsl-register-layout-controls.yml'
+      - 'qa/hlsl_register_layout_audit.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-hlsl-register-layout-controls
+  cancel-in-progress: false
+jobs:
+  layout-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test bounded exact lane footprint classification
+        run: |
+          set -euo pipefail
+          python3 qa/hlsl_register_layout_audit.py --self-test
+          echo HLSL_REGISTER_LAYOUT_CONTROLS_PASS
