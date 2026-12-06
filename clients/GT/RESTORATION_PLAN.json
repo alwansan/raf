@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_return_local_checkpoint": {
-    "status": "PREPARED_BOUNDED_ORIGINAL_UNRESOLVED_RETURN_LOCAL_CENSUS",
+    "status": "ACTUAL_BOUNDED_ORIGINAL_UNRESOLVED_RETURN_LOCAL_CENSUS_PASS",
     "base": "6e050a574654a6a150250994a03e52998ca0913e",
     "head": "ed6376bfdf24b0d37e6fcc40b7b89a6446672288",
     "prior_run": 47629892280,
@@ -10,16 +10,16 @@
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-return-local.yml",
     "workflow_blob": "7be49963a78517c3b500afdf0855db15279c5dcf",
     "run": 47631679420,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47631679411,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "expected_prior_controls": 229,
     "planned_new_controls": 11,
     "expected_providers": 151,
     "expected_unique_bodies": 2,
     "expected_prior_unknown_returns": 2,
     "scope": "Only previously unresolved return sites: exact direct incoming local slot, in-block local state, address exposure and bounded first consumption categories (initobj, field stores/reads/address, receiver, byref parameter, other/unknown), CFG reaching stores when no address exposure. No inference that an address use writes; retain mixed/unknown and no runtime values.",
-    "actual_observed": false,
+    "actual_observed": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
     "actual_sh_values_verified": false,
@@ -27,8 +27,147 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-local-prepared.json",
-    "next": "Require 240 authored controls, 151 provider hashes before and after, exact prior aggregate replay, independent return-local count partition and cleanup. Observe G4 retry separately; no runtime inference."
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-local-actual-47631679420.json",
+    "next": "Both previously unknown returns load one exact non-address-exposed local; one structurally reaching store each, no entry path. One store has other fixed one-value producer; the other is call result. Next isolate exact reaching-store producer opcode family and authenticate local call target/body; retain scope and no runtime value or signature claim.",
+    "job": 146025439727,
+    "conclusion": "success",
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7,
+      12,
+      11
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "artifact": 15980375586,
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-local-prepared.json",
+    "observed": {
+      "groups": [
+        {
+          "address_sites": 0,
+          "address_use_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cfg_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "direct_stores": 1,
+          "entry_paths": 0,
+          "inblock_local_partition": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "reaching_store_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "reaching_stores": 1,
+          "site_partition": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "address_sites": 0,
+          "address_use_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cfg_outcomes": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "direct_stores": 1,
+          "entry_paths": 0,
+          "inblock_local_partition": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "reaching_store_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "reaching_stores": 1,
+          "site_partition": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "evidence_source": "Actual independent aggregate log, completed job and step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g6_original_managed_light_call_flow_checkpoint": {
     "status": "ACTUAL_BOUNDED_ORIGINAL_CALL_OPERAND_AND_FLOW_CENSUS_PASS",
