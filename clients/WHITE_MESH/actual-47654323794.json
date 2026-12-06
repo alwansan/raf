@@ -1,0 +1,2153 @@
+{
+  "run_id": 47654323794,
+  "run_attempt": 1,
+  "job_id": 146097174239,
+  "head_sha": "bdfff400ed9cda7189b19161ffa0959716dcf5b5",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_uniform_delivery_verified": false,
+    "game_runtime": false,
+    "lanes": [
+      {
+        "built": true,
+        "label": "raw_default",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 2,
+              "expected": 6,
+              "groups": 2,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 3,
+                "index": 67174401,
+                "rows": 3,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 3,
+                "index": 134283264,
+                "rows": 3,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 8,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 8,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 0,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 0,
+                "compiled_offset": 8,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 8,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 2,
+              "expected": 6,
+              "groups": 2,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 3,
+                "index": 67174401,
+                "rows": 3,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 3,
+                "index": 134283264,
+                "rows": 3,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 8,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 8,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 0,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 0,
+                "compiled_offset": 8,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 8,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 2,
+              "expected": 6,
+              "groups": 2,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 3,
+                "index": 67174401,
+                "rows": 3,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 3,
+                "index": 134283264,
+                "rows": 3,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 8,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 8,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 0,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 0,
+                "compiled_offset": 8,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 8,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "built": true,
+        "label": "binding_control",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 4,
+              "expected": 6,
+              "groups": 4,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174402,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 67174403,
+                "rows": 2,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283264,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 134283265,
+                "rows": 2,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 3,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 4,
+              "expected": 6,
+              "groups": 4,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174402,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 67174403,
+                "rows": 2,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283264,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 134283265,
+                "rows": 2,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 3,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 4,
+              "expected": 6,
+              "groups": 4,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174402,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 67174403,
+                "rows": 2,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283264,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 134283265,
+                "rows": 2,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 3,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "built": true,
+        "label": "shared_control",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 6,
+              "expected": 6,
+              "groups": 6,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174403,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 4,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174404,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 5,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174405,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283264,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283265,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283266,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 4,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 5,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 6,
+              "expected": 6,
+              "groups": 6,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174403,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 4,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174404,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 5,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174405,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283264,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283265,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283266,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 4,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 5,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 6,
+              "expected": 6,
+              "groups": 6,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174403,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 4,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174404,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 5,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174405,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283264,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283265,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283266,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 4,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 5,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "built": true,
+        "label": "samplerless_control",
+        "measurement_complete": true,
+        "shader_errors": 0,
+        "table_counts": {
+          "fragment": 0,
+          "vertex": 3
+        },
+        "table_rows": [
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 4,
+              "expected": 6,
+              "groups": 4,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 67174402,
+                "rows": 2,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174403,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 134283264,
+                "rows": 2,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283265,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 2,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 0,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 4,
+              "expected": 6,
+              "groups": 4,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 67174402,
+                "rows": 2,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174403,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 134283264,
+                "rows": 2,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283265,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 2,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 0,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          },
+          {
+            "collision": false,
+            "counts": {
+              "exact_stage_tag_groups": 4,
+              "expected": 6,
+              "groups": 4,
+              "metadata_offset_exact": 6,
+              "unique_direct_type": 6,
+              "unique_metadata_name": 6
+            },
+            "group_rows": [
+              {
+                "binding": 2,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 67174402,
+                "rows": 2,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 3,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 67174403,
+                "rows": 1,
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 0,
+                "complete": true,
+                "expected_rows": 2,
+                "index": 134283264,
+                "rows": 2,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "binding": 1,
+                "complete": true,
+                "expected_rows": 1,
+                "index": 134283265,
+                "rows": 1,
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ],
+            "rows": [
+              {
+                "authored_type": "uint",
+                "binding": 2,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 2,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 3,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "vertex",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "uint",
+                "binding": 0,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "int",
+                "binding": 0,
+                "compiled_offset": 4,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 4,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  1,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              },
+              {
+                "authored_type": "float",
+                "binding": 1,
+                "compiled_offset": 0,
+                "independent_direct_type_candidates": 1,
+                "metadata_occurrences": 1,
+                "metadata_offset": 0,
+                "metadata_offset_exact": true,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "set": 1,
+                "stage": "fragment",
+                "stage_tag_exact": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "measurement_complete": true,
+    "original_source_accessed": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_uint_metadata_admitted": false,
+    "status": "OBSERVED_AUTHORED_INTEGER_METADATA",
+    "summary": {
+      "additional_stage_coordinates": 6,
+      "all_authored_scalar_metadata_and_loads_exact": true,
+      "authored_shapes": {
+        "float": [
+          [
+            0,
+            1,
+            1,
+            false,
+            0
+          ]
+        ],
+        "int": [
+          [
+            1,
+            1,
+            1,
+            false,
+            0
+          ]
+        ],
+        "uint": [
+          [
+            1,
+            1,
+            1,
+            false,
+            0
+          ]
+        ]
+      },
+      "counts": {
+        "float_exact": 24,
+        "float_expected": 24,
+        "int_exact": 24,
+        "int_expected": 24,
+        "uint_exact": 24,
+        "uint_expected": 24
+      },
+      "distinct_stage_coordinates": 8,
+      "raw_uint_int_shapes_equal": true,
+      "uint_metadata_shape_calibrated": true
+    },
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15989573341,
+    "name": "wm01-authored-integer-metadata-47654323794-1",
+    "size_in_bytes": 1626,
+    "digest": "sha256:3f5675b20e6ca483c95f5ba4a070281fdc0660d0e8891f322010b44ffff11d69",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
