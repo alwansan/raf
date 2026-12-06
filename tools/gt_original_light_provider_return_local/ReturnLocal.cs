@@ -106,7 +106,7 @@ internal static partial class ArgumentProducers
     internal static void ReturnLocalSelftest()
     {
         using var asm=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("ReturnLocalFixture",new Version(1,0)),"ReturnLocalFixture",ModuleKind.Dll);
-        var m=asm.MainModule;var t=new TypeDefinition("Fixtures","Value",TypeAttributes.Public|TypeAttributes.Sealed,m.TypeSystem.ValueType);m.Types.Add(t);
+        var m=asm.MainModule;var t=new TypeDefinition("Fixtures","Value",TypeAttributes.Public|TypeAttributes.Sealed,new TypeReference("System","ValueType",m,m.TypeSystem.CoreLibrary));m.Types.Add(t);
         var f=new FieldDefinition("F",FieldAttributes.Public,m.TypeSystem.Int32);t.Fields.Add(f);
         var helper=new MethodReference("ByRef",m.TypeSystem.Void,t){HasThis=false};
         helper.Parameters.Add(new ParameterDefinition(new ByReferenceType(t)));
