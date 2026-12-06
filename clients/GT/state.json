@@ -1,17 +1,17 @@
 {
   "latest_g6_original_managed_light_call_flow_checkpoint": {
-    "status": "PREPARED_BOUNDED_ORIGINAL_CALL_OPERAND_AND_FLOW_CENSUS",
+    "status": "PREPARED_CORRECTED_BOUNDED_ORIGINAL_CALL_OPERAND_AND_FLOW_CENSUS",
     "base": "f40fb2e9b0c4ee855bfbb6f54bfe43fffadb4713",
-    "head": "14c0297c201bb435f043ce1d868f39eacbe6738c",
+    "head": "326558d59f35bef3c93eb57ede9728c44b674521",
     "prior_run": 47614310866,
     "prior_receipt_blob": "b73a8bfe46fe4ab7d68c71faef541da47a802104",
     "source": "tools/gt_original_light_provider_call_flow/CallFlow.cs",
     "source_blob": "553738f7dadf3b440c8af182cdf338a673cc02d5",
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-call-flow.yml",
-    "workflow_blob": "d09cdb80aa143ead42f9c6ac14b97ec92f963ffc",
-    "run": 47629142388,
+    "workflow_blob": "614a4ca68e9469eb27873820cd45e4fdffb6b143",
+    "run": 47629892280,
     "status_at_observation": "in_progress",
-    "runner_guard_run": 47629142237,
+    "runner_guard_run": 47629892235,
     "runner_guard_conclusion": null,
     "expected_prior_controls": 217,
     "planned_new_controls": 12,
@@ -26,8 +26,10 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-prepared.json",
-    "next": "Observe exact head workflow, require all authored controls and both provider rehash counts. Independently reconcile raw call/field operand partition and static incoming stack categories to previous body aggregate; retain unsupported/unknown and distinguish scope presence from resolution. G4 47628279292 remains independent."
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-retry-prepared.json",
+    "next": "Require staged exact-anchor check, 229 total authored controls before original acquisition, 151 provider hashes before/after and exact aggregate replay. No inferred runtime or SH values.",
+    "previous_failure_run": 47629142388,
+    "previous_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-failure-47629142388.json"
   },
   "latest_g4_scene_hierarchy_frontier_gap_actual_checkpoint": {
     "status": "PREPARED_BOUNDED_ORIGINAL_NONCHILD_AND_PARENT_GAP",
