@@ -1,0 +1,134 @@
+// Isolated Android-target import of the source-derived skybox candidate.
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEditor;
+public static class Wm01SkyboxCompilerVariants {
+ [Serializable] class ColorRow { public string name; public float[] value; }
+ [Serializable] class FloatRow { public string name; public float value; }
+ [Serializable] class Input { public string run_id,shader_sha256; public ColorRow[] colors; public FloatRow[] floats; public Variant[] variants; }
+ [Serializable] class Variant { public string label,compiler,sha256; public bool admitted; }
+ [Serializable] class BuildRow {
+   public string label,phase="entry",failure_category;
+   public bool manifest_nonnull,exact_bundle_names,no_dependencies,file_exists,shader_has_error,completed;
+   public int shader_errors,log_errors;public long bundle_bytes;public string[] compiler_error_classes,build_log_classes;
+ }
+ [Serializable] class Receipt {
+   public BuildRow control,shader_only,shader_material;
+   public bool independent_saved_asset_written;
+   public string run_id,input_sha256,unity_version,status="INCONCLUSIVE",phase="entry",failure_category,bundle_sha256;
+   public bool android_target,private_guard,vulkan_only,shader_imported,shader_zero_properties,material_shader_exact,material_reload_exact,assets_removed;
+   public int shader_errors,colors_written,floats_written,reloaded_colors,reloaded_floats,exposed_saved_colors,exposed_saved_floats; public long bundle_bytes;
+ }
+ const string ShaderPath="Assets/wm01_skybox.shader", MaterialPath="Assets/wm01_skybox.mat", ShaderName="Hidden/WM01/SourceSkyboxCandidate";
+ static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 skybox import");}
+ static string Hash(byte[] b){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(b)).Replace("-","").ToLowerInvariant();}
+ static bool Same(float a,float b){return BitConverter.ToInt32(BitConverter.GetBytes(a),0)==BitConverter.ToInt32(BitConverter.GetBytes(b),0);}
+ static bool Same(Color a,float[] b){return b!=null&&b.Length==4&&Same(a.r,b[0])&&Same(a.g,b[1])&&Same(a.b,b[2])&&Same(a.a,b[3]);}
+ static SerializedProperty Array(SerializedObject s,string n){var a=s.FindProperty("m_SavedProperties."+n);Need(a!=null&&a.isArray);return a;}
+ static void Write(Material m,Input p){
+   var so=new SerializedObject(m);so.Update();
+   var colors=Array(so,"m_Colors");colors.arraySize=p.colors.Length;
+   for(int i=0;i<p.colors.Length;i++){var row=colors.GetArrayElementAtIndex(i);var v=p.colors[i];Need(v.value.Length==4&&v.value.All(x=>!Single.IsNaN(x)&&!Single.IsInfinity(x)));row.FindPropertyRelative("first").stringValue=v.name;row.FindPropertyRelative("second").colorValue=new Color(v.value[0],v.value[1],v.value[2],v.value[3]);}
+   var floats=Array(so,"m_Floats");floats.arraySize=p.floats.Length;
+   for(int i=0;i<p.floats.Length;i++){var row=floats.GetArrayElementAtIndex(i);var v=p.floats[i];Need(!Single.IsNaN(v.value)&&!Single.IsInfinity(v.value));row.FindPropertyRelative("first").stringValue=v.name;row.FindPropertyRelative("second").floatValue=v.value;}
+   Array(so,"m_TexEnvs").arraySize=0;Array(so,"m_Ints").arraySize=0;
+   so.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(m);
+ }
+ static void Verify(Material m,Input p,Shader shader,Receipt r,bool reload){
+   Need(m!=null&&m.shader==shader&&m.shaderKeywords.Length==0);
+   var so=new SerializedObject(m);so.Update();var colors=Array(so,"m_Colors");var floats=Array(so,"m_Floats");
+   Need(colors.arraySize==p.colors.Length&&floats.arraySize==p.floats.Length&&Array(so,"m_TexEnvs").arraySize==0&&Array(so,"m_Ints").arraySize==0);
+   var seen=new HashSet<string>();
+   for(int i=0;i<colors.arraySize;i++){var row=colors.GetArrayElementAtIndex(i);var n=row.FindPropertyRelative("first").stringValue;Need(seen.Add(n)&&Same(row.FindPropertyRelative("second").colorValue,p.colors.Single(x=>x.name==n).value));}
+   seen.Clear();
+   for(int i=0;i<floats.arraySize;i++){var row=floats.GetArrayElementAtIndex(i);var n=row.FindPropertyRelative("first").stringValue;Need(seen.Add(n)&&Same(row.FindPropertyRelative("second").floatValue,p.floats.Single(x=>x.name==n).value));}
+   if(reload){r.reloaded_colors=colors.arraySize;r.reloaded_floats=floats.arraySize;r.material_reload_exact=true;r.exposed_saved_colors=p.colors.Count(x=>m.HasProperty(x.name));r.exposed_saved_floats=p.floats.Count(x=>m.HasProperty(x.name));}
+   else{r.colors_written=colors.arraySize;r.floats_written=floats.arraySize;}
+ }
+ // Fixed categories only: no private paths, program text, property names or messages.
+ static string Classify(string s){
+   s=(s??"").ToLowerInvariant();
+   if(s.Contains("overlapping")||s.Contains("overlap"))return "overlapping_registers";
+   if(s.Contains("packoffset")||s.Contains("pack offset"))return "packoffset";
+   if(s.Contains("register")&&(s.Contains("invalid")||s.Contains("conflict")||s.Contains("already")))return "register_conflict";
+   if(s.Contains("redefinition")||s.Contains("redefined")||s.Contains("duplicate"))return "duplicate_declaration";
+   if(s.Contains("undeclared identifier")||s.Contains("unrecognized identifier")||s.Contains("unknown identifier"))return "undeclared_identifier";
+   if(s.Contains("semantic")||s.Contains("location"))return "semantic_or_location";
+   if(s.Contains("spir-v")||s.Contains("spirv"))return "spirv";
+   if(s.Contains("dxc")||s.Contains("dxil"))return "dxc";
+   if(s.Contains("shader error")||s.Contains("shader compilation")||s.Contains("compile shader"))return "shader_compilation";
+   if(s.Contains("assetbundle")||s.Contains("asset bundle"))return "asset_bundle";
+   if(s.Contains("dependency"))return "dependency";
+   if(s.Contains("failed"))return "generic_failure";
+   return "other";
+ }
+ static BuildRow Build(string root,string dirName,string name,string[] paths,string[] addresses,Shader shader){
+   var row=new BuildRow{label=dirName};var classes=new List<string>();int logErrors=0;
+   Application.LogCallback handler=(condition,stack,type)=>{
+     if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert){
+       logErrors++;if(classes.Count<128)classes.Add(Classify(condition));
+     }
+   };
+   Application.logMessageReceived+=handler;
+   try{
+     row.phase="directory";string dir=Path.Combine(root,dirName);Need(!Directory.Exists(dir));Directory.CreateDirectory(dir);
+     row.phase="build_call";
+     var manifest=BuildPipeline.BuildAssetBundles(dir,new[]{new AssetBundleBuild{assetBundleName=name,assetNames=paths,addressableNames=addresses}},BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle|BuildAssetBundleOptions.ChunkBasedCompression,BuildTarget.Android);
+     row.manifest_nonnull=manifest!=null;
+     string file=Path.Combine(dir,name);row.file_exists=File.Exists(file);
+     if(manifest!=null){row.exact_bundle_names=manifest.GetAllAssetBundles().SequenceEqual(new[]{name});if(row.exact_bundle_names)row.no_dependencies=manifest.GetAllDependencies(name).Length==0;}
+     if(row.file_exists)row.bundle_bytes=new FileInfo(file).Length;
+     row.phase="manifest_check";Need(row.manifest_nonnull&&row.exact_bundle_names&&row.no_dependencies&&row.file_exists);
+     row.phase="compiler_check";Need(!ShaderUtil.ShaderHasError(shader)&&ShaderUtil.GetShaderMessages(shader).All(m=>m.severity.ToString()!="Error"));
+     row.phase="size_check";Need(row.bundle_bytes>0&&row.bundle_bytes<=16*1024*1024);
+     row.completed=true;row.phase="complete";
+   }catch(Exception e){row.failure_category=e.GetType().Name;}
+   finally{
+     Application.logMessageReceived-=handler;row.log_errors=logErrors;row.build_log_classes=classes.ToArray();
+     try{
+       var errors=ShaderUtil.GetShaderMessages(shader).Where(m=>m.severity.ToString()=="Error").ToArray();row.shader_errors=errors.Length;row.shader_has_error=ShaderUtil.ShaderHasError(shader);
+       row.compiler_error_classes=errors.Take(64).Select(m=>Classify(m.message)).ToArray();
+     }catch(Exception){row.compiler_error_classes=new[]{"diagnostic_unavailable"};}
+   }
+   return row;
+ }
+ [Serializable] class VariantRow {
+   public string label,phase="entry",bundle_sha256;
+   public bool built; public int shader_errors; public string[] diagnostics;
+ }
+ [Serializable] class VariantReceipt {
+   public string run_id,input_sha256,unity_version;public bool private_guard,vulkan_only,complete;
+   public List<VariantRow> rows=new List<VariantRow>();
+ }
+ static readonly string[] Labels={"raw_dxc","guard_dxc","guard_resources_dxc","raw_default","guard_default","guard_coordinate_dxc","guard_coordinate_default"};
+ public static void Run(){
+   string project=Path.GetFullPath(Path.Combine(Application.dataPath,"..")),root=Path.GetFullPath(Path.Combine(project,"../wm01-skybox-private"));
+   var args=Environment.GetCommandLineArgs();int i=System.Array.IndexOf(args,"-gtMipRunId");string run=i>=0&&i+1<args.Length?args[i+1]:"";
+   var r=new VariantReceipt{run_id=run,unity_version=Application.unityVersion};int rc=2;
+   try{
+     Need(Application.isBatchMode&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android&&r.unity_version=="2021.3.45f2"&&run.Length>0&&File.ReadAllText(Path.Combine(root,"editor-output-private")).Trim()==run);r.private_guard=true;
+     var raw=File.ReadAllBytes(Path.Combine(root,"input.json"));r.input_sha256=Hash(raw);var p=JsonUtility.FromJson<Input>(System.Text.Encoding.UTF8.GetString(raw));
+     Need(p!=null&&p.run_id==run&&p.colors.Length==6&&p.floats.Length==20&&p.variants.Length>=2&&p.variants.Length<=7&&p.variants.Select(x=>x.label).Distinct().Count()==p.variants.Length&&p.variants.All(x=>Labels.Contains(x.label)));
+     PlayerSettings.colorSpace=ColorSpace.Linear;PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});r.vulkan_only=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{GraphicsDeviceType.Vulkan})&&PlayerSettings.colorSpace==ColorSpace.Linear;Need(r.vulkan_only);
+     EditorSettings.serializationMode=SerializationMode.ForceBinary;
+     foreach(var x in p.variants.Where(v=>v.admitted)){
+       var row=new VariantRow{label=x.label};r.rows.Add(row);Shader sh=null;
+       try{
+         row.phase="import";var b=File.ReadAllBytes(Path.Combine(root,x.label+".shader"));Need(b.Length>0&&b.Length<=4*1024*1024&&Hash(b)==x.sha256&&!File.Exists(ShaderPath)&&!File.Exists(MaterialPath));File.WriteAllBytes(ShaderPath,b);
+         AssetDatabase.ImportAsset(ShaderPath,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);sh=AssetDatabase.LoadAssetAtPath<Shader>(ShaderPath);Need(sh!=null&&sh.name==ShaderName+"/"+x.label&&sh.GetPropertyCount()==0&&!ShaderUtil.ShaderHasError(sh));
+         row.phase="material";var m=new Material(sh);AssetDatabase.CreateAsset(m,MaterialPath);Write(m,p);Verify(m,p,sh,new Receipt(),false);AssetDatabase.SaveAssets();
+         row.phase="bundle";var bld=Build(root,x.label,"wm01-skybox",new[]{ShaderPath,MaterialPath},new[]{"wm01_skybox_shader","wm01_skybox_material"},sh);row.phase=bld.phase;row.shader_errors=bld.shader_errors;row.diagnostics=(bld.compiler_error_classes??new string[0]).Concat(bld.build_log_classes??new string[0]).Take(64).ToArray();
+         if(bld.completed){var bytes=File.ReadAllBytes(Path.Combine(root,x.label,"wm01-skybox"));Need(bytes.Length==bld.bundle_bytes);row.bundle_sha256=Hash(bytes);row.built=true;}
+       }catch(Exception){if(sh!=null){var errors=ShaderUtil.GetShaderMessages(sh).Where(m=>m.severity.ToString()=="Error").ToArray();row.shader_errors=errors.Length;row.diagnostics=errors.Take(64).Select(m=>Classify(m.message)).ToArray();}}
+       finally{AssetDatabase.DeleteAsset(MaterialPath);AssetDatabase.DeleteAsset(ShaderPath);AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);Need(!File.Exists(MaterialPath)&&!File.Exists(ShaderPath));}
+     }
+     r.complete=r.rows.Count==p.variants.Count(x=>x.admitted);Need(r.complete);rc=0;
+   }catch(Exception){}
+   try{File.WriteAllText(Path.Combine(root,"compiler-receipt.json"),JsonUtility.ToJson(r,true));}catch{rc=2;}EditorApplication.Exit(rc);
+ }
+}
