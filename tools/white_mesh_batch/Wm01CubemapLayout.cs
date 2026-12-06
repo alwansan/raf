@@ -41,6 +41,8 @@ public static class Wm01CubemapLayout {
      r.phase="format_support";r.format_supported=SystemInfo.SupportsTextureFormat(TextureFormat.BC6H);
      Need(r.format_supported);
      r.phase="native_creation";Need(!File.Exists(asset)&&!File.Exists(asset+".meta"));
+     // Disposable calibration project: require binary .asset serialization for the independent parser.
+     EditorSettings.serializationMode=SerializationMode.ForceBinary;Need(EditorSettings.serializationMode==SerializationMode.ForceBinary);
      var c=new Cubemap(W,TextureFormat.BC6H,Mips);c.name=bundle;
      for(int f=0;f<6;f++)for(int m=0;m<Mips;m++)c.SetPixelData(Pattern(f,m),m,(CubemapFace)f,0);
      c.Apply(false,false);r.initial_slices=Verify(c);
