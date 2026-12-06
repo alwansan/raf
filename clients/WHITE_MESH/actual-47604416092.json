@@ -1,0 +1,39 @@
+{
+  "run_id": 47604416092,
+  "run_attempt": 1,
+  "job_id": 145939667985,
+  "head_sha": "4455138ddf7f57573b694d559f7bbe4396af154b",
+  "conclusion": "failure",
+  "authored_controls": 3,
+  "observation": {
+    "XAPK": false,
+    "editor_format_supported": true,
+    "editor_format_unsigned": true,
+    "editor_initial_slices": 48,
+    "editor_linear_format": true,
+    "editor_phase": "complete",
+    "editor_reloaded_slices": 48,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_assets_acquired": false,
+    "original_face_order_verified": false,
+    "original_signedness_verified": false,
+    "phase": "serialized_asset",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15968538277,
+    "name": "wm01-cubemap-layout-47604416092-1",
+    "size_in_bytes": 386,
+    "digest": "sha256:1d250555cfb70205bc866bc84ee65e219fca694e09a76a16569356539a92eed2",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
