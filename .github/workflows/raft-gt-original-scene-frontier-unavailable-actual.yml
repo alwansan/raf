@@ -965,7 +965,7 @@ jobs:
           test "$(git hash-object scripts/gt_original_scene_frontier_unavailable.py)" = 2e5218d50426f728a89762f6896d03549e64bd5b
           test "$(git hash-object scripts/gt_original_scene_frontier_unavailable_actual.py)" = eb5e652f53db5c37af1a10cf1ba07cd42a26052c
           test "$(git hash-object tests/test_gt_original_scene_frontier_unavailable.py)" = cda51db05ace91a1a8af2c4de94b0722a85953d0
-          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-residual-actual-47637911306.json)" = 075bd3f06f7f4a7f5aa583dbbd40da6b64ee6e1
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-residual-actual-47637911306.json)" = 075bd3f06f7f4a7f5aa583dbbd40da6b64ee6ee1
           test "$(git hash-object tests/test_gt_original_scene_frontier_residual.py)" = 75d8fa1ec9a54602fee295294af2e8cfe0cd29aa
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-47630846536.json)" = ea98cbd6f7d572940981514d7a93420900a10e7c
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-stream-actual-47634344962.json)" = 6364fb7ba2e3b26ef779ebf1826bc38350edced3
@@ -987,7 +987,7 @@ jobs:
           python3 -B -m unittest discover -s tests -p test_gt_original_scene_hierarchy_frontier_gap_actual.py -v
           echo GT_G4_NONCHILD_AND_PARENT_GAP_AUTHORED_CONTROLS_PASS=41
           python3 -B -m unittest discover -s tests -p test_gt_original_scene_frontier_unavailable.py -v
-          echo GT_G4_FRONTIER_RESIDUAL_AUTHORED_CONTROLS_PASS=17
+          echo GT_G4_FRONTIER_UNAVAILABLE_AUTHORED_CONTROLS_PASS=9
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
