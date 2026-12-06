@@ -49,19 +49,43 @@ def payload(obj,d):
     need(isinstance(raw,(bytes,bytearray,list)))
     return bytes(raw)
 
-def inspect(path):
+class InspectionError(ValueError):
+    def __init__(self,reason):
+        super().__init__(reason);self.reason=reason
+
+def check(ok,reason):
+    if not ok:raise InspectionError(reason)
+
+def inspect(path,out):
     import UnityPy
-    need(path.is_file() and 0<path.stat().st_size<=8*1024**2)
-    env=UnityPy.load(str(path));objects=list(env.objects);need(0<len(objects)<=64)
-    cubes=[x for x in objects if x.type.name=="Cubemap"];need(len(cubes)==1)
+    check(path.is_file() and 0<path.stat().st_size<=8*1024**2,"file_extent")
+    with path.open("rb") as f:prefix=f.read(16)
+    out["container_type"]="unityfs" if prefix.startswith(b"UnityFS") else "text_yaml" if prefix.startswith(b"%YAML") else "binary_or_unknown"
+    check(out["container_type"]!="text_yaml","text_asset_not_binary")
+    env=UnityPy.load(str(path));objects=list(env.objects)
+    out["object_count"]=len(objects)
+    check(0<len(objects)<=64,"object_population")
+    cubes=[x for x in objects if x.type.name=="Cubemap"];out["cubemap_count"]=len(cubes)
+    check(len(cubes)==1,"cubemap_population")
     x=cubes[0];d=x.read_typetree(check_read=False)
-    dims=[d.get(k) for k in ("m_Width","m_Height","m_MipCount","m_ImageCount","m_TextureFormat","m_ColorSpace")]
-    need(dims[:5]==[128,128,8,6,24] and type(dims[5]) is int and dims[5] in (0,1))
-    raw=payload(x,d);order=classify(raw)
-    need(order!="unproved")
-    return dict(width=dims[0],height=dims[1],mips=dims[2],faces=dims[3],raw_format=dims[4],raw_color_space=dims[5],
-        raw_dimension=d.get("m_TextureDimension"),complete_image_size=d.get("m_CompleteImageSize"),
-        payload_bytes=len(raw),authored_face_mip_slices_exact=48,serialized_order=order)
+    keys=("m_Width","m_Height","m_MipCount","m_ImageCount","m_TextureFormat","m_ColorSpace","m_TextureDimension","m_CompleteImageSize")
+    for k in keys:
+        v=d.get(k);out[k]=v if type(v) is int and -1<=v<=2**31-1 else None
+    check([out[k] for k in keys[:5]]==[128,128,8,6,24],"geometry_or_format_mismatch")
+    check(out["m_ColorSpace"] in (0,1),"color_space_unproved")
+    try:raw=payload(x,d)
+    except Exception:raise InspectionError("payload_access") from None
+    out["payload_bytes"]=len(raw)
+    check(len(raw)==131232,"payload_extent")
+    order=classify(raw);out["serialized_order"]=order
+    if order=="unproved":
+        q=layouts()
+        out["byte_matches_by_candidate"]={k:sum(a==b for a,b in zip(raw,v)) for k,v in q.items()}
+        out["uniquely_present_authored_slices"]=sum(raw.count(pattern(f,m))==1 for f in range(6) for m in range(MIPS))
+        check(False,"payload_order_or_bytes_mismatch")
+    out.update(width=out["m_Width"],height=out["m_Height"],mips=out["m_MipCount"],faces=out["m_ImageCount"],raw_format=out["m_TextureFormat"],raw_color_space=out["m_ColorSpace"],
+        raw_dimension=out["m_TextureDimension"],complete_image_size=out["m_CompleteImageSize"],authored_face_mip_slices_exact=48)
+    return out
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -76,15 +100,16 @@ def main():
         need(r["status"]=="OBSERVED" and r["phase"]=="complete" and r["format_unsigned"] is r["linear_format"] is r["format_supported"] is r["native_asset_removed"] is r["bundle_built"] is True)
         need(r["initial_slices"]==r["reloaded_slices"]==48 and int((ROOT/"editor-exit-code").read_text().strip())==0)
         o["phase"]="serialized_asset"
-        o["asset"]=inspect(ROOT/"authored.asset")
+        o["asset"]={};inspect(ROOT/"authored.asset",o["asset"])
         o["phase"]="android_bundle"
-        b=ROOT/"bundle"/"wm01-cubemap-layout";need(b.stat().st_size==r["bundle_bytes"]);o["bundle"]=inspect(b)
+        b=ROOT/"bundle"/"wm01-cubemap-layout";need(b.stat().st_size==r["bundle_bytes"]);o["bundle"]={};inspect(b,o["bundle"])
         o["asset_bundle_face_mip_order_equal"]=o["asset"]["serialized_order"]==o["bundle"]["serialized_order"]
         need(o["asset_bundle_face_mip_order_equal"])
         original=h["source_descriptor"]
         o["original_metadata_compatible"]={k:o["bundle"][x]==original[y] for k,x,y in (
             ("format","raw_format","format"),("color_space","raw_color_space","raw_color_space"),("dimension","raw_dimension","texture_dimension_raw"))}
         o.update(status="OBSERVED_AUTHORED_BC6H_CUBEMAP_LAYOUT",phase="complete",actual_android_target_bundle=True,editor_texture_format_maps_unsigned=True)
+    except InspectionError as e:o.update(failure_type=type(e).__name__,failure_reason=e.reason)
     except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_CUBEMAP_LAYOUT "+json.dumps(o,sort_keys=True))
     return 0 if o["phase"]=="complete" else 2
@@ -96,6 +121,9 @@ class Controls(unittest.TestCase):
         for k,v in q.items():self.assertEqual(classify(v),k)
         self.assertEqual(classify(bytes(131232)),"unproved")
         with self.assertRaises(ValueError):classify(bytes(16))
+    def test_inspection_gate(self):
+        with self.assertRaises(InspectionError) as e:check(False,"payload_extent")
+        self.assertEqual(e.exception.reason,"payload_extent")
     def test_pattern(self):
         b=pattern(0,0);self.assertEqual(len(b),16384)
         self.assertTrue(all(b[i]&3==0 for i in range(0,len(b),16)))
