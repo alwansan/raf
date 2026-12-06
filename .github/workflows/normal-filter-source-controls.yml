@@ -1,0 +1,29 @@
+name: RAFT source-ready normal filter oracle controls
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/normal-filter-source-controls.yml'
+      - 'qa/normal_filter_source_contract.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-normal-filter-source-controls
+  cancel-in-progress: false
+jobs:
+  normal-filter-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run only source-free controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          git hash-object qa/normal_filter_source_contract.py
+          python3 qa/normal_filter_source_contract.py --self-test
+          echo NORMAL_FILTER_SOURCE_CONTROLS_PASS
