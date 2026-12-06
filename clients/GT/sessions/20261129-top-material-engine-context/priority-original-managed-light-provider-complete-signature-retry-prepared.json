@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_COMPLETE_RAW_SIGNATURE_SYNTHETIC_CONTROL_RETRY",
+  "as_of": "2026-12-06 Baghdad",
+  "failure_run": 47589928170,
+  "failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json",
+  "failure_receipt_blob": "b93ad0344148d11d8209e15196bc4052f9da24d7",
+  "prior_actual_run": 47588158333,
+  "scanner": "tools/gt_original_light_provider_complete_signature/Program.cs",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-complete-signature.yml",
+  "change": "Compare independently selected raw AssemblyRef row identity fields, reject conflicting nonzero wrapper token; authored fixture booleans isolate raw/owner/parameter/scope subchecks. Hypothesis not yet proven.",
+  "prior_controls": 78,
+  "new_controls": 21,
+  "strict_method_gate_unchanged": true,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Require 21 synthetic controls before source acquisition; if control13 persists use the authored fixture-only booleans, not original data, to isolate first failure."
+}

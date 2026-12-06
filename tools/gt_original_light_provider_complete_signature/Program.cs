@@ -401,6 +401,26 @@ internal static class Program
     // an authenticated direct/forwarded endpoint. Never change MethodKey.
     private sealed record CompleteSlot(int Code,string Name,string? Scope);
     private sealed record CompleteShape(string Owner,CompleteSlot[] Slots);
+
+    // Compare the exact AssemblyRef row identity rather than assuming Cecil
+    // assigned a nonzero metadata RID to its AssemblyNameReference wrapper.
+    // The raw TypeRef still selects the assembly row; a conflicting nonzero
+    // Cecil token is rejected, and identity fields must match independently.
+    private static bool ExactAssemblyRefRow(System.Reflection.Metadata.MetadataReader reader,
+        System.Reflection.Metadata.AssemblyReferenceHandle handle,AssemblyNameReference a)
+    {
+        if(handle.IsNil)return false;
+        int token=System.Reflection.Metadata.Ecma335.MetadataTokens.GetToken(handle);
+        if(a.MetadataToken.RID!=0&&a.MetadataToken.ToInt32()!=token)return false;
+        var row=reader.GetAssemblyReference(handle);
+        string culture=row.Culture.IsNil?"":reader.GetString(row.Culture);
+        byte[] raw=row.PublicKeyOrToken.IsNil?Array.Empty<byte>():reader.GetBlobBytes(row.PublicKeyOrToken);
+        bool full=((int)row.Flags&1)!=0;
+        byte[] cecil=full?(a.PublicKey??Array.Empty<byte>()):(a.PublicKeyToken??Array.Empty<byte>());
+        return reader.GetString(row.Name)==a.Name&&row.Version==a.Version&&culture==(a.Culture??"")&&
+            full==a.HasPublicKey&&raw.SequenceEqual(cecil)&&((int)row.Flags&0x301)==((int)a.Attributes&0x301);
+    }
+
     private static bool VerifiedTypeToken(System.Reflection.Metadata.MetadataReader reader,TypeReference t,int token)
     {
         if(t is TypeSpecification or GenericParameter||t.DeclaringType is not null||
@@ -412,7 +432,7 @@ internal static class Program
             var row=reader.GetTypeReference(System.Reflection.Metadata.Ecma335.MetadataTokens.TypeReferenceHandle(rid));
             return row.ResolutionScope.Kind==System.Reflection.Metadata.HandleKind.AssemblyReference&&
                 t.Scope is AssemblyNameReference a&&
-                System.Reflection.Metadata.Ecma335.MetadataTokens.GetToken(row.ResolutionScope)==a.MetadataToken.ToInt32()&&
+                ExactAssemblyRefRow(reader,(System.Reflection.Metadata.AssemblyReferenceHandle)row.ResolutionScope,a)&&
                 reader.GetString(row.Name)==t.Name&&reader.GetString(row.Namespace)==t.Namespace;
         }
         if(table==0x02000000)
@@ -546,10 +566,33 @@ internal static class Program
         var pd=pt.Methods.Single(x=>x.Name=="Set");
         var pr=(MethodReference)pt.Methods.Single(x=>x.Name=="Caller").Body.Instructions.Single(i=>i.OpCode.Code==Code.Call).Operand;
         var r=ReadComplete(reader,pr);var d=ReadComplete(reader,pd);
+        // Only authored fixture diagnostics; no original token or identity output.
+        var refRow=reader.GetMemberReference(System.Reflection.Metadata.Ecma335.MetadataTokens.MemberReferenceHandle((int)pr.MetadataToken.RID));
+        var refOwnerToken=System.Reflection.Metadata.Ecma335.MetadataTokens.GetToken(refRow.Parent);
+        var param=pr.Parameters[0].ParameterType;
+        var paramRow=reader.GetTypeReference(System.Reflection.Metadata.Ecma335.MetadataTokens.TypeReferenceHandle((int)param.MetadataToken.RID));
+        bool rawOk=ReadRaw(reader,pr) is not null;
+        bool ownerOk=VerifiedTypeToken(reader,pr.DeclaringType,refOwnerToken);
+        bool paramOk=VerifiedTypeToken(reader,param,param.MetadataToken.ToInt32());
+        bool assemblyOk=paramRow.ResolutionScope.Kind==System.Reflection.Metadata.HandleKind.AssemblyReference&&param.Scope is AssemblyNameReference sa&&
+            ExactAssemblyRefRow(reader,(System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope,sa);
+        Console.WriteLine("GT_MANAGED_LIGHT_COMPLETE_SYNTHETIC_CHECKS "+JsonSerializer.Serialize(new {rawOk,ownerOk,paramOk,assemblyOk,complete=r is not null,scopeMatches=r is not null&&r.Slots[1].Scope==ext.FullName}));
         Check(r is not null&&r.Slots[1].Code==18&&r.Slots[1].Scope==ext.FullName&&r.Slots[0].Code==1);
         Check(d is not null&&d.Slots[1].Code==18&&d.Slots[1].Scope==persisted.Name.FullName);
         Check(CompleteSlotState(r,d,1,new())==3);
         Check(!VerifiedTypeToken(reader,pr.Parameters[0].ParameterType,pt.MetadataToken.ToInt32()));
+        // Exact raw assembly identity: reject wrong scope, version, name, and
+        // an explicit conflicting RID; allow a zero wrapper RID only if all raw identity fields match.
+        Need(param.Scope is AssemblyNameReference);
+        var correct=(AssemblyNameReference)param.Scope;
+        var handle=(System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope;
+        Check(ExactAssemblyRefRow(reader,handle,correct));
+        var same=new AssemblyNameReference(correct.Name,correct.Version){Culture=correct.Culture,Attributes=correct.Attributes};
+        same.PublicKeyToken=correct.PublicKeyToken;
+        Check(ExactAssemblyRefRow(reader,handle,same));
+        same.Version=new Version(99,0);Check(!ExactAssemblyRefRow(reader,handle,same));
+        same.Version=correct.Version;same.Name="SyntheticWrong";Check(!ExactAssemblyRefRow(reader,handle,same));
+        same.Name=correct.Name;same.MetadataToken=new MetadataToken(TokenType.AssemblyRef,999);Check(!ExactAssemblyRefRow(reader,handle,same));
         Console.WriteLine("GT_MANAGED_LIGHT_COMPLETE_SELFTEST_PASS="+count);
     }
 

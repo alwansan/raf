@@ -32,6 +32,7 @@ jobs:
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json
       - name: Authenticate source point-range evidence before original managed acquisition
         run: |
           set -euo pipefail
@@ -44,8 +45,11 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json)" = 3959978ed9df2a7a8da463f4eeac173aef0eb3a4
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json)" = 1b754d1fdf0d0973e1178ddf9aa6cc6c6e33fef7
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json)" = 3edc6b65d181c6a98f8f37214aa597829021a1f3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json)" = b93ad0344148d11d8209e15196bc4052f9da24d7
           python3 - <<'PY'
           import json
+          f=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json"))
+          assert f["run"]==47589928170 and f["conclusion"]=="failure" and f["new_control_failed"]==13 and f["original_acquisition_skipped"] is True
           raw=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json"))
           assert raw["run"]==47588158333 and raw["conclusion"]=="success"
           assert raw["observed"]["raw_scope_slot_partition"]==[[4,0,0,0,0],[1,0,0,0,0],[7,0,0,0,0],[2,0,0,0,0]]
@@ -83,7 +87,7 @@ jobs:
           grep -Fxq GT_MANAGED_LIGHT_DIFFERENCE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-complete-selftest.log"
           grep -Fxq GT_MANAGED_LIGHT_SCOPE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-complete-selftest.log"
           grep -Fxq GT_MANAGED_LIGHT_RAW_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-complete-selftest.log"
-          grep -Fxq GT_MANAGED_LIGHT_COMPLETE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-complete-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_COMPLETE_SELFTEST_PASS=21 "$RUNNER_TEMP/gt-light-complete-selftest.log"
       - name: Obtain pinned original source manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
