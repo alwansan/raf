@@ -1,6 +1,26 @@
 {
+  "latest_g4_original_script_full_initializer_forwarding_checkpoint": {
+    "status": "PREPARED_PRIVATE_ORIGINAL_IL_FULL_INITIALIZER_FORWARDING_TRIAL",
+    "run": 47589069017,
+    "head": "a8928704e00544f2a79868d284feec81572b9df8",
+    "prior_run": 47580993901,
+    "planned_sites": 2,
+    "planned_initializer_spans": 2,
+    "planned_new_csharp_controls": 12,
+    "planned_new_schema_controls": 9,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-full-initializer-forwarding-prepared.json",
+    "actual_observed": false,
+    "strict_prefix_gate_unchanged": true,
+    "original_compiled_prefix_parity_verified": false,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe 21 new controls and exact source replay; isolated full initializer trial must preserve all other input pins and satisfy independent strict original/rebuilt prefix parity."
+  },
   "latest_g6_original_managed_light_raw_signature_checkpoint": {
-    "status": "PREPARED_EXACT_RAW_MEMBERREF_METHODDEF_SIGNATURE_FORM_CENSUS",
+    "status": "ACTUAL_RAW_MEMBERREF_METHODDEF_SIGNATURE_FORM_CENSUS",
     "run": 47588158333,
     "head": "22ebb7f247b4c18c8fc34a8676708d89e0ee4ae3",
     "prior_run": 47587300069,
@@ -11,14 +31,31 @@
       7,
       2
     ],
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-prepared.json",
-    "actual_observed": false,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json",
+    "actual_observed": true,
     "strict_gate_unchanged": true,
     "production": false,
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe 16 new controls, exact prior replay, and count-only raw intrinsic/coded-handle diagnostics; no method equivalence or runtime inference."
+    "next": "Complete independent raw signature candidate checks before any static dataflow; do not substitute scope or accept method/runtime identity. G4 full original-IL initializer trial proceeding independently.",
+    "job": 145887983821,
+    "artifact": 15961074433,
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16
+    ],
+    "provider_authentication": [
+      151,
+      151
+    ],
+    "raw_supported_pairs": 11,
+    "raw_identical_intrinsic_scope_slots": 14,
+    "method_signature_resolution_verified": false,
+    "original_runtime_binding_verified": false
   },
   "latest_g6_original_managed_light_scope_identity_checkpoint": {
     "status": "ACTUAL_EXACT_SCOPE_IDENTITY_AND_EXPLICIT_FORWARDER_CENSUS",
