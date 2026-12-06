@@ -1,0 +1,12 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2DArray src;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[64];uint guards[4];} result;
+layout(push_constant) uniform Params {uint layer;uint lod_q;} p;
+const int coord[8]=int[8](-1,0,1,12,20,31,32,33);
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    vec2 uv=vec2(coord[xy.x],coord[xy.y])/32.0;
+    vec4 v=textureLod(src,vec3(uv,float(p.layer)),float(p.lod_q)*0.25);
+    result.pixels[xy.y*8+xy.x]=uvec4(round(clamp(v,0.0,1.0)*255.0));
+}
