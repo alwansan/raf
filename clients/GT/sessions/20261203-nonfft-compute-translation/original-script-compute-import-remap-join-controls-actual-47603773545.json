@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_SCRIPT_COMPUTE_IMPORT_REMAP_JOIN_CONTROLS_PASS",
+  "run": 47603773545,
+  "head": "9e923714d1413f47513b0e15a5a4be84a35d3ba7",
+  "job": 145937688301,
+  "conclusion": "success",
+  "prior_run": 47600990269,
+  "prior_failed_run": 47603698230,
+  "controls_workflow_blob": "a4f35d2ab3e98ebb4497900f0127ecb5fb5712b0",
+  "adapter_blob": "1a34ce517acbf63535df33b972ad2cdc64d65891",
+  "corrected_tests_blob": "ba93cd2f268ee992ee8fdaff2400a8ee447b1dcf",
+  "prior_controls_passed": 34,
+  "authored_controls_passed": 16,
+  "control_groups": [
+    11,
+    18,
+    5,
+    16
+  ],
+  "source_free": true,
+  "synthetic_editor_receipts": true,
+  "adapter_unchanged": true,
+  "actual_original_join_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed_marker": "GT_G4_SCRIPT_COMPUTE_IMPORT_REMAP_AUTHORED_CONTROLS_PASS",
+  "scope": "Successful source-free corrected fixture run, verified job steps and log. Same-export real importer/restart and script proof remain unobserved.",
+  "next": "Run pinned combined same-export original script destination plus isolated resource importer/restart verifier; retain original and private input pins; publish aggregates only."
+}
