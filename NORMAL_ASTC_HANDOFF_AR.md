@@ -48,4 +48,4 @@ python3 qa/normal_astc_private_bridge.py /private/scratch/manifest.json /usr/bin
 python3 qa/normal_edge_filter_contract.py /private/scratch/mip-manifest.json /private/scratch/sampler.json
 ```
 
-[47610133719](https://github.com/alwansan/raf/actions/runs/47610133719): ستة controls مؤلفة؛ كانت قيد التنفيذ عند إعداد هذه الإضافة. لا تستخدم أداة الحواف حتى قبول الاختبار. لا مصدر خاص في المختبر.
+[47610133719](https://github.com/alwansan/raf/actions/runs/47610133719): نجحت الاختبارات الستة (job145957677302، 5 خطوات ناجحة)، وأصبحت الأداة جاهزة لاستخدام العامل في البيئة الخاصة. لا مصدر خاص في المختبر.
