@@ -25,7 +25,7 @@ class Controls(unittest.TestCase):
         target="Assets/Target.cs";edit=target if same else "Assets/Other.cs"
         for rel in {target,edit}:
             put(a.project/rel,("original "+rel).encode());put(a.project/(rel+".meta"),b"synthetic meta")
-        g="a"*32;gs=[c*32 for c in "bcdef01"]
+        g="a"*32;gs=[c*32 for c in "bcdef12"]
         targets={x:"Assets/Compute/c"+str(i)+".asset" for i,x in enumerate(gs)}
         for rel in targets.values():
             put(a.project/rel,b"authored resource");put(a.project/(rel+".meta"),b"authored meta")
