@@ -1,0 +1,109 @@
+{
+  "run_id": 47590732446,
+  "run_attempt": 1,
+  "job_id": 145896264291,
+  "head_sha": "11553ef021515427c1eaa4290bbeb29294bcae41",
+  "conclusion": "success",
+  "authored_controls": 17,
+  "observation": {
+    "XAPK": false,
+    "actual_new_runtime_selection_verified": false,
+    "catalog_pairs": 524,
+    "compiled": {
+      "channel_consumption_verified": false,
+      "complete_dataflow": false,
+      "direct_R_times_A_observed": true,
+      "direct_same_sample_fmul_instruction_sites": 1,
+      "direct_same_sample_fmul_lane_counts": {
+        "RA": 1
+      },
+      "exact_alias_lane_counts": {
+        "A": 2,
+        "B": 1,
+        "G": 2,
+        "R": 1
+      },
+      "executed_samples_verified": false,
+      "fmul_lanes_with_any_exact_sample_alias": 1,
+      "game_runtime": false,
+      "original_encoding_verified": false,
+      "status": "OBSERVED_DIRECT_COMPONENT_ALIASES",
+      "target_direct_vec4_sites": 1,
+      "unresolved_sample_sites": 0
+    },
+    "cross_run_module_bytes_exact": false,
+    "direct_R_times_A_in_both": true,
+    "distinct_module_pairs": 436,
+    "exact_direct_fmul_lane_count_equality": true,
+    "game_runtime": false,
+    "key_ordinal": 20,
+    "lane_ordinal": 0,
+    "metadata_rows_exact": 3,
+    "original_encoding_verified": false,
+    "original_payload_exported": false,
+    "original_pc_instruction_equivalence_verified": false,
+    "phase": "complete",
+    "source_composed": {
+      "channel_consumption_verified": false,
+      "complete_dataflow": false,
+      "direct_R_times_A_observed": true,
+      "direct_same_sample_fmul_instruction_sites": 1,
+      "direct_same_sample_fmul_lane_counts": {
+        "RA": 1
+      },
+      "exact_alias_lane_counts": {
+        "A": 2,
+        "B": 1,
+        "G": 2,
+        "R": 1
+      },
+      "executed_samples_verified": false,
+      "fmul_lanes_with_any_exact_sample_alias": 1,
+      "game_runtime": false,
+      "original_encoding_verified": false,
+      "status": "OBSERVED_DIRECT_COMPONENT_ALIASES",
+      "target_direct_vec4_sites": 1,
+      "unresolved_sample_sites": 0
+    },
+    "source_sample_sites": {
+      "channel_consumption_verified": false,
+      "complete": true,
+      "executed_samples_verified": false,
+      "runtime_binding_verified": false,
+      "static_core_sites": 10,
+      "target_site_kinds": {
+        "implicit_lod": 1
+      },
+      "target_static_sites": 1,
+      "unresolved_core_sites": 0,
+      "unsupported_sparse_sites": 0
+    },
+    "status": "OBSERVED_REBUILT_NORMAL_COMPONENT_CENSUS",
+    "unique_historical_key_rebuilt": true,
+    "white_mesh_repair_verified": false
+  },
+  "integrated_observation": {
+    "status": "OBSERVED_INTEGRATED_ORIGINAL_ROUTES",
+    "decoded_pairs": 524,
+    "source_named_graph_exact_pairs": 524,
+    "source_exact_io_pairs": 484,
+    "source_compatible_pairs": 524
+  },
+  "stage": {
+    "status": "PREPARED_INTEGRATED_ORIGINAL_ROUTES",
+    "source_owners_rehashed": true,
+    "integrated_projected_pass_keys": 524
+  },
+  "artifact": {
+    "id": 15962692052,
+    "name": "wm01-normal-component-actual-47590732446-1",
+    "size_in_bytes": 6101,
+    "digest": "sha256:37772e381bde7141a404d925e661590b9e1f2833899e39a961d1dcd8b30d26b9",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
