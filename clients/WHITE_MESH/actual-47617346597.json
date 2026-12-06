@@ -1,0 +1,338 @@
+{
+  "run_id": 47617346597,
+  "run_attempt": 1,
+  "job_id": 145980400418,
+  "head_sha": "3049e28f12131a6e7beb0de85a552c9e11b77a5a",
+  "conclusion": "success",
+  "authored_controls": 5,
+  "stage": {
+    "XAPK": false,
+    "fragment_only_resource_declarations": 10,
+    "game_runtime": false,
+    "offline_pair_receipt_exact": true,
+    "offline_variant_attempts": [
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "raw_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_resources_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "raw_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_coordinate_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_coordinate_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      }
+    ],
+    "offline_variants": [
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "raw_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_resources_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "raw_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_coordinate_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_coordinate_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      }
+    ],
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "recognized_coordinate_calls": 6,
+    "saved_color_rows": 6,
+    "saved_float_rows": 20,
+    "section_join_exact": true,
+    "source_custom_editor_present": false,
+    "source_fallback_present": false,
+    "source_owners_rehashed": true,
+    "source_property_count": 0,
+    "status": "PREPARED_SKYBOX_COMPILER_VARIANTS",
+    "vertex_image_opcode_count": 0,
+    "vertex_image_resource_count": 0,
+    "white_mesh_repair_verified": false
+  },
+  "observation": {
+    "XAPK": false,
+    "built_variants": 3,
+    "exact_io_resource_variants": 0,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "original_skybox_render_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "rows": [
+      {
+        "built": false,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "diagnostic_classes": {
+          "register_conflict": 1,
+          "spirv": 1
+        },
+        "label": "raw_dxc",
+        "offline_normalized_exact": true,
+        "phase": "compiler_check",
+        "shader_errors": 1
+      },
+      {
+        "built": false,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "diagnostic_classes": {
+          "register_conflict": 1,
+          "spirv": 1
+        },
+        "label": "guard_dxc",
+        "offline_normalized_exact": true,
+        "phase": "compiler_check",
+        "shader_errors": 1
+      },
+      {
+        "built": false,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "diagnostic_classes": {
+          "register_conflict": 1,
+          "spirv": 1
+        },
+        "label": "guard_resources_dxc",
+        "offline_normalized_exact": true,
+        "phase": "compiler_check",
+        "shader_errors": 1
+      },
+      {
+        "built": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "diagnostic_classes": {},
+        "exact_io_and_resource_types": false,
+        "label": "raw_default",
+        "material": {
+          "colors_exact": 6,
+          "floats_exact": 20,
+          "ints": 0,
+          "keywords": 0,
+          "source_saved_order_exact": true,
+          "textures": 0
+        },
+        "modules": {
+          "fragment_inputs_exact": false,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "interstage_compatible": true,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": false,
+          "vertex_resource_names_types_exact": true
+        },
+        "offline_normalized_exact": false,
+        "phase": "complete",
+        "shader_errors": 0,
+        "source_tags_and_lod_exact": false,
+        "state_exact_excluding_compiler_id_and_pass_name": false
+      },
+      {
+        "built": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "diagnostic_classes": {},
+        "exact_io_and_resource_types": false,
+        "label": "guard_default",
+        "material": {
+          "colors_exact": 6,
+          "floats_exact": 20,
+          "ints": 0,
+          "keywords": 0,
+          "source_saved_order_exact": true,
+          "textures": 0
+        },
+        "modules": {
+          "fragment_inputs_exact": false,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "interstage_compatible": true,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": false,
+          "vertex_resource_names_types_exact": true
+        },
+        "offline_normalized_exact": false,
+        "phase": "complete",
+        "shader_errors": 0,
+        "source_tags_and_lod_exact": false,
+        "state_exact_excluding_compiler_id_and_pass_name": false
+      },
+      {
+        "built": false,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "diagnostic_classes": {
+          "register_conflict": 1,
+          "spirv": 1
+        },
+        "label": "guard_coordinate_dxc",
+        "offline_normalized_exact": true,
+        "phase": "compiler_check",
+        "shader_errors": 1
+      },
+      {
+        "built": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "diagnostic_classes": {},
+        "exact_io_and_resource_types": false,
+        "label": "guard_coordinate_default",
+        "material": {
+          "colors_exact": 6,
+          "floats_exact": 20,
+          "ints": 0,
+          "keywords": 0,
+          "source_saved_order_exact": true,
+          "textures": 0
+        },
+        "modules": {
+          "fragment_inputs_exact": false,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "interstage_compatible": true,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": false,
+          "vertex_resource_names_types_exact": true
+        },
+        "offline_normalized_exact": false,
+        "phase": "complete",
+        "shader_errors": 0,
+        "source_tags_and_lod_exact": false,
+        "state_exact_excluding_compiler_id_and_pass_name": false
+      }
+    ],
+    "runtime_verified": false,
+    "status": "OBSERVED_SKYBOX_COMPILER_VARIANTS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15973719962,
+    "name": "wm01-skybox-compiler-variants-47617346597-1",
+    "size_in_bytes": 1364,
+    "digest": "sha256:0493441bb3ee003ac9b644eb38f2df43b009f1d6181a079daa12d548461aacb0",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
