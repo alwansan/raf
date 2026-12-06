@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_PAIRED_SH_MEMBER_LOAD_CONTROLS_PASS",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47592715764,
+  "job": 145902546201,
+  "head": "14c6cd9d1e26472971a0f10511802d9c061b9299",
+  "conclusion": "success",
+  "controls_passed": 15,
+  "source_free": true,
+  "tool_blob": "ca794f8ac4207d7e34be8ddffdaffe5dc1ba5334",
+  "actual_original_observed": false,
+  "semantic_identity_verified": false,
+  "runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Use exact proved tool on independently authenticated eight same-run stage pairs."
+}
