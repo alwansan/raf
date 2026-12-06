@@ -1,0 +1,281 @@
+{
+  "run_id": 47607690121,
+  "run_attempt": 1,
+  "job_id": 145949961820,
+  "head_sha": "8315d84f8e6f0132a7e30afd308aa04eb020f476",
+  "conclusion": "success",
+  "authored_controls": 3,
+  "observation": {
+    "XAPK": false,
+    "actual_engine_resource_binding_verified": false,
+    "actual_shader_instructions_verified": false,
+    "game_runtime": false,
+    "lane_binding_census": {
+      "fragment": {
+        "cube_presence": {
+          "unity_SpecCube0": 80,
+          "unity_SpecCube1": 80
+        },
+        "hdr_member_presence": {
+          "unity_SpecCube0_HDR": 0,
+          "unity_SpecCube1_HDR": 0
+        }
+      },
+      "vertex": {
+        "cube_presence": {
+          "unity_SpecCube0": 0,
+          "unity_SpecCube1": 0
+        },
+        "hdr_member_presence": {
+          "unity_SpecCube0_HDR": 0,
+          "unity_SpecCube1_HDR": 0
+        }
+      }
+    },
+    "lane_pairs": 80,
+    "original_payload_exported": false,
+    "original_runtime_hdr_values_verified": false,
+    "phase": "complete",
+    "projected_key_private": true,
+    "selected_binding_metadata": {
+      "fragment": {
+        "cube_resources": {
+          "unity_SpecCube0": {
+            "count": 1,
+            "kind_counts": {
+              "0": 1
+            },
+            "texture_flag_counts": {
+              "8": 1
+            },
+            "texture_kind_exact": true
+          },
+          "unity_SpecCube1": {
+            "count": 1,
+            "kind_counts": {
+              "0": 1
+            },
+            "texture_flag_counts": {
+              "8": 1
+            },
+            "texture_kind_exact": true
+          }
+        },
+        "known_numeric_members": {
+          "unity_IndirectSpecColor": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHAb": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHAg": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHAr": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHBb": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHBg": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHBr": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHC": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_BoxMax": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_BoxMin": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_HDR": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_ProbePosition": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_BoxMax": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_BoxMin": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_HDR": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_ProbePosition": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          }
+        },
+        "known_sampler_records": {
+          "sampler_unity_SpecCube0": 0,
+          "sampler_unity_SpecCube1": 0,
+          "samplerunity_SpecCube0": 0,
+          "samplerunity_SpecCube1": 0
+        },
+        "total_numeric_records": 10,
+        "total_resource_records": 11
+      },
+      "vertex": {
+        "cube_resources": {
+          "unity_SpecCube0": {
+            "count": 0,
+            "kind_counts": {},
+            "texture_flag_counts": {},
+            "texture_kind_exact": false
+          },
+          "unity_SpecCube1": {
+            "count": 0,
+            "kind_counts": {},
+            "texture_flag_counts": {},
+            "texture_kind_exact": false
+          }
+        },
+        "known_numeric_members": {
+          "unity_IndirectSpecColor": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHAb": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHAg": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHAr": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHBb": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHBg": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHBr": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SHC": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_BoxMax": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_BoxMin": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_HDR": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube0_ProbePosition": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_BoxMax": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_BoxMin": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_HDR": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          },
+          "unity_SpecCube1_ProbePosition": {
+            "count": 0,
+            "shape_counts": {},
+            "single_float4_shape": false
+          }
+        },
+        "known_sampler_records": {
+          "sampler_unity_SpecCube0": 0,
+          "sampler_unity_SpecCube1": 0,
+          "samplerunity_SpecCube0": 0,
+          "samplerunity_SpecCube1": 0
+        },
+        "total_numeric_records": 11,
+        "total_resource_records": 5
+      }
+    },
+    "selected_lane": 0,
+    "selected_projected_key_ordinal": 20,
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SELECTED_SOURCE_REFLECTION_PARAMETER_CONTRACT",
+    "unique_parameter_blobs_parsed": 52,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15969773014,
+    "name": "wm01-selected-reflection-contract-47607690121-1",
+    "size_in_bytes": 802,
+    "digest": "sha256:5545d3b582ae9e11809c0f0680c2df6e3f960917f35c0af7d9cda395cb8708a1",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
