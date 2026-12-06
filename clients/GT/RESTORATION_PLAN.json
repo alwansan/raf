@@ -1,8 +1,8 @@
 {
   "latest_g6_original_managed_light_reference_provenance_checkpoint": {
-    "status": "PREPARED_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE",
-    "run": 47601944835,
-    "head": "fcef05f09f89154c383af105e14818e165451b65",
+    "status": "PREPARED_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE_COMPILER_RETRY",
+    "run": 47602719925,
+    "head": "e6f8617cb7c37841e445dbdc4e916ef772cb5f6a",
     "prior_run": 47597794009,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-prepared.json",
     "planned_prior_controls": 151,
@@ -16,7 +16,12 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe actual reference provenance partitions and exact prior replay, retaining all reaching stores and structural origins. No runtime path or value claim."
+    "next": "Observe compiler-corrected retry; require synthetic controls and exact prior replay before original reference result.",
+    "prior_failed_run": 47601944835,
+    "compiler_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-failure-47601944835.json",
+    "compiler_error": "CS8619",
+    "compiler_diagnostics": 4,
+    "original_acquisition_skipped_on_failure": true
   },
   "latest_g4_original_script_scene_destination_join_diagnostic_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_SCENE_DESTINATION_JOIN_DIAGNOSTIC_CONTROLS_PASS",
@@ -75,24 +80,37 @@
     "structural_origins_same_category": 2
   },
   "latest_g4_original_script_scene_destination_join_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_ORIGINAL_SCENE_DESTINATION_JOIN_RETRY",
+    "status": "ACTUAL_AUTHENTICATED_SAME_EXPORT_SCENE_DESTINATION_SCRIPT_TUPLE_JOIN",
     "run": 47600990269,
     "head": "7cec3b728e8d0a0ed4187dbdd87724b3b4526651",
     "prior_failed_run": 47596933654,
     "source_free_controls_run": 47600364344,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-diagnostic-promotion-prepared.json",
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-actual-47600990269.json",
     "expected_scene_rows": 9,
     "expected_scenes": 3,
     "expected_target_candidates": 7,
     "expected_pinned_export_files": 19,
-    "actual_observed": false,
+    "actual_observed": true,
     "root_cause_verified": false,
     "original_runtime_binding_verified": false,
     "production": false,
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe original run and fixed safe admission aggregate or failure stage; preserve gates."
+    "next": "Combine same-run compute importer identity and exact remap of type-2 pointers with admitted script tuple evidence; no runtime claim.",
+    "job": 145928938259,
+    "artifact": 15967745802,
+    "conclusion": "success",
+    "scene_pointer_replayed_rows": 9,
+    "exact_compiled_script_tuple_rows": 9,
+    "exact_declared_compute_field_rows": 9,
+    "exact_source_compute_tuple_rows": 9,
+    "pinned_export_files": 19,
+    "loaded_assembly_pin_verified": true,
+    "strict_suffix_replayed_sites": 2,
+    "edit_is_query_file": false,
+    "old_query_sha_change_predicate_satisfied": false,
+    "private_cleanup_success": true
   },
   "latest_g6_original_managed_light_cfg_producers_checkpoint": {
     "status": "ACTUAL_STATIC_MANAGED_LIGHT_CFG_PRODUCER_CENSUS",
