@@ -107,7 +107,7 @@ def compare_chain(reference,source,w,h,n,b,exe,root):
     need(offset==len(reference)==len(source))
     return dict(bytes=sum(r["bytes"] for r in rows),levels=len(rows),
         independent_decoder_max_error=max(r["independent_decoder_max_error"] for r in rows),
-        total=product.merge([r["metrics"] for r in rows]),rows=rows)
+        total=product.merge([r["metrics"] for r in rows]),rows=[dict(level=r["level"],width=r["width"],height=r["height"],bytes=r["bytes"],independent_decoder_max_error=r["independent_decoder_max_error"],texels=r["metrics"]["texels"],exact=r["metrics"]["product_green_exact"],max_error=r["metrics"]["product_green_max_abs_error"],severe_count=r["metrics"]["product_green_max_gt_32_over_255"]) for r in rows])
 
 def verify(a,o):
     prior=history()
