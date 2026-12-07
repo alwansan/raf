@@ -1,0 +1,61 @@
+{
+  "run_id": 47921671861,
+  "run_attempt": 1,
+  "job_id": 146986059424,
+  "head_sha": "808cdcaa79c89362d4210a7c231f11949674cc46",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_curve_value_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_count_consumer_receipt_reproduced": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "range_local_provenance": {
+      "actual_index_store_execution_verified": false,
+      "actual_random_result_verified": false,
+      "complete_interprocedural_flow_verified": false,
+      "exclusive_range_consumer_counts": {
+        "call_argument": 6,
+        "field_store": 1
+      },
+      "exclusive_range_direct_index_stores": 1,
+      "exclusive_range_exact_callee_argument_sites": 1,
+      "exclusive_range_exact_callee_index_store_sites": 0,
+      "local_read_sites": 7,
+      "range_operands": {
+        "count_operand_position": "maximum",
+        "local_address_taken": false,
+        "local_store_sites": 1,
+        "normal_reaching_definitions_admitted": true,
+        "other_operand_shape": "literal_zero"
+      },
+      "reaching_definition_counts": {
+        "exclusive_range": 7
+      }
+    },
+    "status": "OBSERVED_COLOR_RANGE_LOCAL_FLOW",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16105772600,
+    "name": "wm01-skybox-color-range-local-flow-47921671861-1",
+    "size_in_bytes": 2799,
+    "digest": "sha256:1ada77fd03de00983d268799ba6e9054ad3f8a65208dd04adecb0741f6cddaa1",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
