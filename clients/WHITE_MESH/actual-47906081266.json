@@ -1,0 +1,72 @@
+{
+  "run_id": 47906081266,
+  "run_attempt": 1,
+  "job_id": 146930864261,
+  "head_sha": "1ebf956b19c09f3a57835164770d7497c530aaeb",
+  "conclusion": "failure",
+  "observation": {
+    "status": "INCONCLUSIVE_ANDROID_STAGING",
+    "editor": {
+      "XAPK": false,
+      "active_source_keys_exact": true,
+      "actual_android_player": false,
+      "actual_branch_selection_verified": false,
+      "actual_time_inputs_verified": false,
+      "curve_results_equal": true,
+      "curve_samples": 2,
+      "exact_candidate_input_readback": true,
+      "finite_float_lanes": 10,
+      "game_runtime": false,
+      "gradient_results_equal": true,
+      "gradient_samples": 2,
+      "independent_repeat_exact": true,
+      "measurement_complete": true,
+      "original_managed_execution_verified": false,
+      "original_payload_exported": false,
+      "original_runtime_numeric_value_verified": false,
+      "original_scene_repair_verified": false,
+      "original_scene_selected": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "source_candidate_rows": 2,
+      "status": "OBSERVED_SAVED_TIME_EDITOR_EVALUATION",
+      "white_mesh_repair_verified": false
+    },
+    "android_stage": {
+      "XAPK": false,
+      "game_runtime": false,
+      "graphics_jobs_disabled_requested": true,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "same_run_editor_receipt_exact": true,
+      "single_threaded_mobile_rendering_requested": true,
+      "source_active_keys_exact": true,
+      "source_candidate_rows": 2,
+      "status": "PREPARED_SAVED_TIME_ANDROID",
+      "white_mesh_repair_verified": false
+    },
+    "actual_android_player": false,
+    "failure_category": "premature_runtime_project_cleanup",
+    "original_payload_exported": false,
+    "white_mesh_repair_verified": false,
+    "game_runtime": false,
+    "XAPK": false
+  },
+  "artifact": {
+    "id": 16098963552,
+    "name": "wm01-skybox-saved-time-android-47906081266-1",
+    "size_in_bytes": 3242,
+    "digest": "sha256:354d6920e467e825fab74b9845598642a2512aff31ea976aaeb8475f447b565c",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 30,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "runtime_staging_deleted_before_build": true,
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions aggregate logs and artifact metadata; ZIP unopened"
+}
