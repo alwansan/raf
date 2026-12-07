@@ -1,0 +1,124 @@
+{
+  "run_id": 47925320567,
+  "run_attempt": 1,
+  "job_id": 146998989591,
+  "head_sha": "9782e3c9fe90997370f89f12290059e33bcd1f39",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_collection_empty_verified": false,
+    "actual_script_execution_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "original_registry_receipt_reproduced": true,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "owner_route_provenance": {
+      "authenticated_owner_count": 82,
+      "declared_owner_routes_are_not_object_pointer_proof": true,
+      "distinct_declared_owner_edges": 688,
+      "external_header_resolution_counts": {
+        "outside_authenticated_owners": 124,
+        "within_authenticated_owners": 688
+      },
+      "loaded_scene_verified": false,
+      "owner_category_counts": {
+        "global_managers_file": 1,
+        "level_serialized_file": 40,
+        "resources_file": 1,
+        "shared_assets_file": 40
+      },
+      "root_owners_have_declared_routes_to_each_other": [
+        null,
+        null
+      ],
+      "root_rows": [
+        {
+          "body_bytes": 6552,
+          "direct_declared_external_from_selected_scene": false,
+          "direct_declared_external_to_selected_scene": false,
+          "distinct_authenticated_inbound_owners": 0,
+          "distinct_authenticated_outbound_owners": 2,
+          "header_class_counts": {
+            "AssetBundle": 0,
+            "GameObject": 7031,
+            "LightmapSettings": 1,
+            "MonoBehaviour": 7508,
+            "NavMeshSettings": 1,
+            "OcclusionCullingSettings": 0,
+            "PreloadData": 0,
+            "RectTransform": 1644,
+            "RenderSettings": 1,
+            "ResourceManager": 0,
+            "SceneAsset": 0,
+            "Transform": 5387
+          },
+          "owner_category": "level_serialized_file",
+          "root_to_selected_owner_hops": null,
+          "selected_to_root_owner_hops": null
+        },
+        {
+          "body_bytes": 6604,
+          "direct_declared_external_from_selected_scene": false,
+          "direct_declared_external_to_selected_scene": false,
+          "distinct_authenticated_inbound_owners": 0,
+          "distinct_authenticated_outbound_owners": 4,
+          "header_class_counts": {
+            "AssetBundle": 0,
+            "GameObject": 3164,
+            "LightmapSettings": 1,
+            "MonoBehaviour": 5928,
+            "NavMeshSettings": 1,
+            "OcclusionCullingSettings": 0,
+            "PreloadData": 0,
+            "RectTransform": 3033,
+            "RenderSettings": 1,
+            "ResourceManager": 0,
+            "SceneAsset": 0,
+            "Transform": 131
+          },
+          "owner_category": "level_serialized_file",
+          "root_to_selected_owner_hops": null,
+          "selected_to_root_owner_hops": null
+        }
+      ],
+      "selected_owner_category": "level_serialized_file",
+      "selected_owner_header_class_counts": {
+        "AssetBundle": 0,
+        "GameObject": 61215,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 5189,
+        "NavMeshSettings": 1,
+        "OcclusionCullingSettings": 0,
+        "PreloadData": 0,
+        "RectTransform": 213,
+        "RenderSettings": 1,
+        "ResourceManager": 0,
+        "SceneAsset": 0,
+        "Transform": 61002
+      }
+    },
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_SAVED_ROOT_OWNER_ROUTES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16107247014,
+    "name": "wm01-skybox-saved-root-owner-routes-47925320567-1",
+    "size_in_bytes": 3114,
+    "digest": "sha256:60b386a4fcde108e17b102bd43b2e5b9c50399ade6de962908d27431354547d9",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
