@@ -1,0 +1,25 @@
+// Independent ASTC Android bundle aggregate audit; no private archive access.
+import {readFileSync} from 'node:fs';
+function marker(log,name,status){const p=" "+name+" ";const a=log.split(/\r?\n/).filter(l=>l.includes(p+"{")&&!l.includes("\u001b")).map(l=>JSON.parse(l.slice(l.indexOf(p)+p.length))).filter(q=>q.status===status);if(a.length!==1)throw Error("marker "+name+" "+status);return a[0];}
+export function audit(logs,jobs,arts,prior){
+ const need=(v,m)=>{if(!v)throw Error(m)},norm=v=>Array.isArray(v)?v.map(norm):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,norm(v[k])])):v,eq=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b)),sum=a=>a.reduce((s,n)=>s+n,0),flags=(o,k,v=false)=>k.every(x=>o[x]===v);
+ const j=jobs[0],a=arts[0],digest="facd44c95cd4e2380e0f273371a23888d61797cfb6b6fcc378bd23cf8ec9a412";
+ need(jobs.length===1&&j.id===147062387223&&j.status==="completed"&&j.conclusion==="success"&&j.steps.length===22&&j.steps.every(s=>s.status==="completed"&&s.conclusion==="success"),"job");
+ need(["Create native textures and actual Android bundle","Independently verify raw mip and sampler parity in Android bundle","Remove private original source and export staging"].every(n=>j.steps.some(s=>s.name===n)),"steps");
+ need(arts.length===1&&a.id===16116495880&&a.name==="wm01-astc-normal-bundle-47943374367-1"&&a.size_in_bytes===3659&&a.digest==="sha256:"+digest&&a.workflow_run.id===47943374367&&a.workflow_run.head_branch==="experiment/white-mesh-batch"&&a.workflow_run.head_sha==="fa9f493d2196d0e52b572e4cb665dbd67cb4a2c0"&&!a.expired,"artifact");
+ need(logs[0].includes("SHA256 digest of uploaded artifact zip is "+digest)&&logs[0].includes("Artifact ID 16116495880")&&/Z Ran 25 tests in /.test(logs[0])&&/Z OK\r?$/m.test(logs[0]),"official markers");
+ for(const l of logs.slice(2))need(/Z Ran 8 tests in /.test(l)&&/Z OK\r?$/m.test(l),"additive controls");
+ need(prior.run_id===47941863214&&prior.job_id===147057160231&&prior.head_sha==="0e4ced51cbfe53b9e405c2ef9986b2b7a66fd1af"&&prior.conclusion==="success"&&eq(prior.observation,marker(logs[1],"WM01_ASTC_NORMAL_MIP","OBSERVED_CPU_ASTC_NORMAL_MIP_CANDIDATES")),"whole prior receipt");
+ const old=prior.observation,c=marker(logs[0],"WM01_ASTC_NORMAL_MIP","AUTHORED_ASTC_DECODER_CONTROL"),s=marker(logs[0],"WM01_NATIVE_NORMAL_STAGE","PREPARED_FIRST_COHORT_NATIVE_NORMAL_CHAIN"),p=marker(logs[0],"WM01_ASTC_NORMAL_BUNDLE","PREPARED_ORIGINAL_PACKED_ASTC_ANDROID_BUNDLE"),q=marker(logs[0],"WM01_ASTC_NORMAL_BUNDLE","OBSERVED_ORIGINAL_PACKED_ASTC_ANDROID_BUNDLE");
+ const f=["XAPK","android_gpu_support_verified","filtered_sample_equivalence_verified","game_runtime","original_payload_exported","physical_phone","production_format_admitted","white_mesh_repair_verified"];
+ need(flags(p,f)&&flags(q,f)&&p.phase==="complete"&&q.phase==="complete"&&p.measurement_complete===false&&q.measurement_complete===true&&p.source_stage_replayed===true&&p.historical_cpu_metrics_exact===true&&q.historical_cpu_metrics_exact===true&&q.android_bundle_serialization_verified===true,"scope");
+ need(eq(c.calibration,p.calibration)&&eq(p.calibration,old.calibration)&&c.measurement_complete===false&&c.cases.length===0,"decoder calibration");
+ need(s.source_owners_rehashed===true&&s.new_sample_input_rehashed===true&&s.historical_first_cohort_selection_reproduced===true&&s.normal_source_textures===4&&s.source_mips===41&&s.native_controls===8&&s.native_control_mips===82,"source stage");
+ need(q.editor_status==="OBSERVED"&&q.editor_phase==="complete"&&q.editor_failure_category===""&&q.editor_rows===8&&p.textures===8&&q.textures===8&&p.mips===82&&q.levels_exact===82&&q.payload_exact_textures===8&&q.sampler_exact_textures===8,"editor counts");
+ const expected=[];for(const x of old.cases){const [w,h,n]=x.shape;for(const b of [4,6]){const enc=x.encoded.filter(z=>z.mode==="packed"&&z.block===b);need(enc.length===1&&enc[0].levels===n,"prior candidate");const bytes=sum(Array.from({length:n},(_,i)=>Math.ceil(Math.max(1,w>>i)/b)*Math.ceil(Math.max(1,h>>i)/b)*16));need(bytes===enc[0].bytes,"prior extent");expected.push({block:b,bytes,case_index:x.case_index,mips:n});}}
+ need(expected.length===8&&eq(p.rows,expected.map(x=>({...x,historical_cpu_metrics_exact:true})))&&eq(q.rows,expected.map(x=>({...x,geometry_format_space_exact:true,levels_exact:x.mips,payload_exact:true,sampler_exact:true}))),"per texture parity");
+ need(sum(expected.map(x=>x.mips))===82&&sum(expected.map(x=>x.bytes))===4684320&&p.compressed_bytes===q.compressed_bytes&&q.compressed_bytes===4684320,"total parity");
+ for(const b of [4,6]){const enc=old.candidates.find(x=>x.mode==="packed"&&x.block===b);need(enc&&sum(expected.filter(x=>x.block===b).map(x=>x.bytes))===enc.bytes,"block total");}
+ return {textures:8,mips:82,bytes:4684320,packed4:3233216,packed6:1451104,serialization:true,gpu:false};
+}
+if(process.argv.length===9){const a=process.argv.slice(2),read=f=>readFileSync(f,'utf8'),json=f=>JSON.parse(read(f));console.log(JSON.stringify(audit(a.slice(0,4).map(read),json(a[4]).jobs,json(a[5]).artifacts,json(a[6])),null,2));}
