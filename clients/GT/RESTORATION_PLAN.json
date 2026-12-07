@@ -1435,7 +1435,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Bounded paired SH use-chain source-free controls staged: clients/GT/sessions/20261207-sh-paired-member-use-controls-prepared.json",
+    "next": "31/31 source-free use controls actual 47918068927: clients/GT/sessions/20261207-sh-paired-member-use-controls-actual-47918068927.json; exact paired stage diagnostic prepared clients/GT/sessions/20261207-sh-paired-member-use-actual-prepared.json",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [

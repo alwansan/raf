@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_AUTHENTICATED_PAIRED_SH_MEMBER_USE_DIAGNOSTIC",
+  "base": "a2186258dcd13ed1d2476b6f7e7987e102418a6c",
+  "source": "tools/gt_full_b46_native_arrays/priority_sh_paired_member_use_actual.py",
+  "source_blob": "b4f00d61d2fe2cbd5acb966fffdcfe9baa037bda",
+  "control": "tools/gt_full_b46_native_arrays/priority_sh_paired_member_use_controls.py",
+  "control_blob": "775d69cc3359d475b82f3f4208b6b92fea0a9430",
+  "workflow": ".github/workflows/raft-gt-priority-sh-paired-member-use-actual.yml",
+  "prior_run": 47593467850,
+  "prior_receipt": "clients/GT/sessions/20261206-sh-paired-member-load-actual-47593467850.json",
+  "prior_receipt_blob": "ce1cac7d2926e293d102c3aa447bc940198db163",
+  "source_free_run": 47918068927,
+  "source_free_receipt": "clients/GT/sessions/20261207-sh-paired-member-use-controls-actual-47918068927.json",
+  "source_free_receipt_blob": "eeff17275aca5123a3551d4c8220347978ca6087",
+  "planned_controls": [
+    15,
+    6,
+    16,
+    8
+  ],
+  "expected_stage_pairs": 8,
+  "expected_candidate_members": 28,
+  "expected_equal_nonzero_load_member_pairs": 14,
+  "expected_cpu_and_unity_loads_each": 54,
+  "scope": "Replay exact prior eight same-run authenticated paired stage reports and complete prior aggregate; independently compare bounded syntactic terminal use signatures for equal nonzero member load multisets. Strict descriptor admission unchanged. Existing UNITY_LICENSE environment and input presence guard unchanged; no source acquisition if scoped inputs missing. No player build, runtime identity, actual SH values, output causality, or semantic identity.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe new adapter controls and licensed independent paired stage diagnostic; if scoped activation missing, preserve controls and switch independent path; no repeated blocked run."
+}
