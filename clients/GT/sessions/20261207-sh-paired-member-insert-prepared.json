@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_AUTHENTICATED_PAIRED_SH_TYPED_VECTOR_INSERT_DIAGNOSTIC",
+  "base": "4f47e6409161705e892b1e411eacf1eeb8fb7792",
+  "source": "tools/gt_full_b46_native_arrays/priority_sh_paired_member_insert.py",
+  "source_blob": "30024737259d78248aa87b933d78eee5b13eda21",
+  "workflow": ".github/workflows/raft-gt-priority-sh-paired-member-insert-actual.yml",
+  "prior_run": 47923808909,
+  "prior_receipt": "clients/GT/sessions/20261207-sh-paired-member-boundary-actual-47923808909.json",
+  "prior_receipt_blob": "9f76c0ad68210a05a9bfdc5659166d861f462678",
+  "planned_new_controls": 16,
+  "scope": "Admit one literal in-range index on exact float32 vector result, scalar and vector operands of matching types, trace syntactic insertion edges distinguishing inserted scalar and existing vector. No lane survival, output causality, runtime binding, semantic identity or unknown GLSL instruction admission. Exact old boundary and full stage replay; licensed environment and strict descriptor gate unchanged.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe actual new insertion and residual partitions. Preserve unresolved lanes and GLSL instruction families; do not infer causality from syntactic continuation."
+}
