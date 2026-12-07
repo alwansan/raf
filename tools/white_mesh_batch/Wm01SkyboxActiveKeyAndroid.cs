@@ -13,7 +13,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
     [Serializable] public class BootInput {public string run_id,expected_backend;}
     [Serializable] sealed class Receipt {
         public string run_id,status="INCONCLUSIVE",phase="start",backend,unity_version,device_family,failure_category,input_sha256,active_readback_a,active_readback_b,grid_a,grid_b,grid_repeat;
-        public bool android_player,linear,graphics_multi_threaded,independent_construction;
+        public bool android_player,linear,graphics_multi_threaded,independent_construction,boot_resource_loaded,boot_identity_checked;
         public int guest_api,gradient_samples,curve_samples,explicit_draw_count,authored_gpu_resource_count;
     }
     static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 active keys Android");}
@@ -79,20 +79,27 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
             android_player=Application.platform==RuntimePlatform.Android,linear=QualitySettings.activeColorSpace==ColorSpace.Linear,
             graphics_multi_threaded=SystemInfo.graphicsMultiThreaded};
         try{
+            r.phase="storage";
             using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
             using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))
             using(var dir=activity.Call<AndroidJavaObject>("getFilesDir"))root=Path.Combine(dir.Call<string>("getAbsolutePath"),"wm01-layer-capture");
             Need(!Directory.Exists(root));Directory.CreateDirectory(root);
-            var boot=Resources.Load<TextAsset>("Wm01BootInput");Need(boot!=null);
-            var b=JsonUtility.FromJson<BootInput>(boot.text);Need(b!=null&&!String.IsNullOrEmpty(b.run_id)&&b.expected_backend=="Vulkan");r.run_id=b.run_id;
-            using(var version=new AndroidJavaClass("android.os.Build$VERSION"))r.guest_api=version.GetStatic<int>("SDK_INT");
-            var dev=SystemInfo.graphicsDeviceName??"";
+            r.phase="boot_resource";var boot=Resources.Load<TextAsset>("Wm01BootInput");Need(boot!=null);r.boot_resource_loaded=true;
+            r.phase="boot_identity";var b=JsonUtility.FromJson<BootInput>(boot.text);Need(b!=null&&!String.IsNullOrEmpty(b.run_id)&&b.expected_backend=="Vulkan");r.run_id=b.run_id;r.boot_identity_checked=true;
+            r.phase="android_api";using(var version=new AndroidJavaClass("android.os.Build$VERSION"))r.guest_api=version.GetStatic<int>("SDK_INT");
+            r.phase="device_family";var dev=SystemInfo.graphicsDeviceName??"";
             r.device_family=dev.IndexOf("lavapipe",StringComparison.OrdinalIgnoreCase)>=0||dev.IndexOf("llvmpipe",StringComparison.OrdinalIgnoreCase)>=0?"lavapipe":"other_or_unknown";
-            Need(r.android_player&&r.linear&&r.backend=="Vulkan"&&r.guest_api==30&&r.device_family=="lavapipe"&&r.unity_version=="2021.3.45f2"&&!r.graphics_multi_threaded);
+            r.phase="android_platform";Need(r.android_player);
+            r.phase="linear_space";Need(r.linear);
+            r.phase="vulkan_backend";Need(r.backend=="Vulkan");
+            r.phase="api_level";Need(r.guest_api==30);
+            r.phase="lavapipe_device";Need(r.device_family=="lavapipe");
+            r.phase="unity_version";Need(r.unity_version=="2021.3.45f2");
+            r.phase="single_threaded";Need(!r.graphics_multi_threaded);
             r.phase="setup";foreach(var camera in FindObjectsOfType<Camera>())camera.enabled=false;
-            var input=Resources.Load<TextAsset>("Wm01ActiveKeys");Need(input!=null&&input.bytes.Length>0&&input.bytes.Length<=1024*1024);
-            r.input_sha256=Hash(input.bytes);var a=Construct(input.text);var c=Construct(input.text);
-            r.active_readback_a=ActiveReadback(a);r.active_readback_b=ActiveReadback(c);
+            r.phase="active_resource";var input=Resources.Load<TextAsset>("Wm01ActiveKeys");Need(input!=null&&input.bytes.Length>0&&input.bytes.Length<=1024*1024);
+            r.input_sha256=Hash(input.bytes);r.phase="first_construct";var a=Construct(input.text);r.phase="second_construct";var c=Construct(input.text);
+            r.phase="readback";r.active_readback_a=ActiveReadback(a);r.active_readback_b=ActiveReadback(c);
             r.phase="evaluate";var g=Grid(a);var w=Grid(c);var repeat=Grid(a);
             Need(g.SequenceEqual(w)&&g.SequenceEqual(repeat));
             r.grid_a=Convert.ToBase64String(g);r.grid_b=Convert.ToBase64String(w);r.grid_repeat=Convert.ToBase64String(repeat);

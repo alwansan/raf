@@ -1,0 +1,186 @@
+{
+  "run_id": 47882190542,
+  "run_attempt": 1,
+  "job_id": 146849602874,
+  "head_sha": "dc7b8636554481e9ff296035ba650024cbbeb478",
+  "conclusion": "failure",
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "guest_receipt",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "stage_observation": {
+    "XAPK": false,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "same_run_editor_reference": true,
+    "source_active_keys_exact": true,
+    "status": "PREPARED_ACTIVE_KEYS_ANDROID",
+    "white_mesh_repair_verified": false
+  },
+  "editor_observation": {
+    "XAPK": false,
+    "active_projection_census": {
+      "curve_keys": 10,
+      "gradient_alpha_keys": 6,
+      "gradient_color_keys": 11,
+      "gradient_mode_mappings": 2,
+      "post_wrap_mappings": 4,
+      "pre_wrap_mappings": 4
+    },
+    "active_public_api_grid_verified": true,
+    "active_public_api_values_exact": true,
+    "actual_branch_selection_verified": false,
+    "android_target_editor": true,
+    "authored_template_shape": {
+      "curves": {
+        "kind": "absent_or_scalar",
+        "length": 0
+      },
+      "gradients": {
+        "kind": "absent_or_scalar",
+        "length": 0
+      }
+    },
+    "changed_curve_intervals": 0,
+    "changed_gradient_intervals": 15,
+    "editor_guard_exit_zero": true,
+    "editor_guard_run_matches": true,
+    "engine_authored_control_passed": true,
+    "engine_control_flags": {
+      "authored_evaluation": true,
+      "authored_roundtrip": true,
+      "complete": true,
+      "original_objects_loaded": true,
+      "private_guard": true
+    },
+    "engine_failure_category": "none",
+    "engine_native_roundtrip_exact": false,
+    "engine_phase": "complete",
+    "engine_receipt_present": true,
+    "engine_sample_counts": {
+      "changed_curve_intervals": 0,
+      "changed_gradient_intervals": 15,
+      "curve_samples": 51,
+      "curves": 3,
+      "finite_curve_samples": 51,
+      "finite_gradient_samples": 51,
+      "gradient_samples": 51,
+      "gradients": 3,
+      "identical_curve_samples": 51,
+      "identical_gradient_samples": 51
+    },
+    "engine_version": "2021.3.45f2",
+    "finite_curve_samples": 51,
+    "finite_gradient_samples": 51,
+    "full_native_state_not_admitted": true,
+    "game_runtime": false,
+    "identical_curve_samples": 51,
+    "identical_gradient_samples": 51,
+    "input_integrity_verified": true,
+    "measurement_complete": true,
+    "original_engine_evaluation_verified": false,
+    "original_managed_execution_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_source_owners_rehashed": true,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_active_key_roundtrip": {
+      "curves": {
+        "all_source_members_exact": true,
+        "first": {
+          "float_members": 60,
+          "float_mismatches": 0,
+          "integer_members": 16,
+          "integer_mismatches": 0
+        },
+        "independent": {
+          "float_members": 60,
+          "float_mismatches": 0,
+          "integer_members": 16,
+          "integer_mismatches": 0
+        },
+        "same_mismatch_census": true,
+        "second": {
+          "float_members": 60,
+          "float_mismatches": 0,
+          "integer_members": 16,
+          "integer_mismatches": 0
+        }
+      },
+      "gradients": {
+        "all_source_members_exact": true,
+        "first": {
+          "float_members": 39,
+          "float_mismatches": 0,
+          "integer_members": 20,
+          "integer_mismatches": 0
+        },
+        "independent": {
+          "float_members": 39,
+          "float_mismatches": 0,
+          "integer_members": 20,
+          "integer_mismatches": 0
+        },
+        "same_mismatch_census": true,
+        "second": {
+          "float_members": 39,
+          "float_mismatches": 0,
+          "integer_members": 20,
+          "integer_mismatches": 0
+        }
+      }
+    },
+    "status": "OBSERVED_COLOR_NATIVE_REPLAY",
+    "strict_native_transport_projected": false,
+    "white_mesh_repair_verified": false
+  },
+  "build_observation": {
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "child_exit": 0,
+    "graphics_api": "Vulkan",
+    "apk_bytes": 12354978
+  },
+  "guest_safe_observation": {
+    "mode": "baseline",
+    "status": "INCONCLUSIVE",
+    "phase": "start",
+    "files": 1,
+    "capture_error": false,
+    "original_game_scene_loaded": false
+  },
+  "transport": {
+    "phase": "pull_baseline",
+    "exit": 1,
+    "exact_receipt_archive": true,
+    "teardown_verified": false
+  },
+  "artifact": {
+    "id": 16088058804,
+    "name": "wm01-skybox-active-keys-android-47882190542-1",
+    "size_in_bytes": 4637,
+    "digest": "sha256:7afc5b080981b0d54bb60d4b93db2a28306ff6d5a8f9a451b1a1669ad92da0b5",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 36,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, job steps and artifact metadata; ZIP unopened"
+}

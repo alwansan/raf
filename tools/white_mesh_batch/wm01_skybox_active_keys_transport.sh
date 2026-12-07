@@ -141,11 +141,15 @@ import json,sys
 from pathlib import Path
 from tools.white_mesh_batch.wm01_android_layer_canary import read_tar
 f=read_tar(Path(sys.argv[1]));assert f["receipt.json"]==Path(sys.argv[2]).read_bytes()
-r=json.loads(f["receipt.json"]);print("WM01_LAYER_GUEST "+json.dumps(dict(mode=sys.argv[3],status=r.get("status") if r.get("status") in ("OBSERVED","INCONCLUSIVE") else "UNKNOWN",phase=r.get("phase") if r.get("phase") in ("start","setup","evaluate","complete") else "unknown",files=len(f),capture_error="capture-error" in f,original_game_scene_loaded=False)))
+from tools.white_mesh_batch.wm01_skybox_active_keys_android import guest_diagnostics
+r=json.loads(f["receipt.json"])
+print("WM01_ACTIVE_KEYS_GUEST "+json.dumps(guest_diagnostics(r,sys.argv[4]),sort_keys=True))
 assert set(f)=={"receipt.json"}
 assert r["run_id"]==sys.argv[4] and r["status"]=="OBSERVED" and r["phase"]=="complete"
 assert r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2" and r["guest_api"]==30 and r["device_family"]=="lavapipe"
-assert r["android_player"] is True and r["linear"] is True and r["independent_construction"] is True and r["gradient_samples"]==r["curve_samples"]==51
+assert r["android_player"] is True and r["linear"] is True and r["graphics_multi_threaded"] is False
+assert r["boot_resource_loaded"] is True and r["boot_identity_checked"] is True
+assert r["independent_construction"] is True and r["gradient_samples"]==r["curve_samples"]==51
 assert type(r["explicit_draw_count"]) is int and r["explicit_draw_count"]==0 and type(r["authored_gpu_resource_count"]) is int and r["authored_gpu_resource_count"]==0
 print("WM01_ACTIVE_KEYS_RECEIPT=PASS explicit_draws=0 authored_gpu_resources=0")
 PY

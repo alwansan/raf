@@ -1,0 +1,84 @@
+{
+  "run_id": 47883522977,
+  "run_attempt": 1,
+  "job_id": 146854323900,
+  "head_sha": "c950b1dc0e2f2f719a482880186b33e3cca37e34",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_branch_selection_verified": false,
+    "actual_time_inputs_verified": false,
+    "exact_saved_normalized_candidates": 2,
+    "exact_saved_time_inputs": 2,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_saved_selector_receipt_reproduced": true,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_source_owners_rehashed": true,
+    "original_time_receipt_reproduced": true,
+    "path_state_counts": {
+      "exact_saved_finite_float32": 2,
+      "outside_exact_prefix": 2
+    },
+    "phase": "complete",
+    "physical_phone": false,
+    "same_saved_inputs_across_roots": [
+      false,
+      false
+    ],
+    "status": "OBSERVED_COLOR_SAVED_TIME_INPUTS",
+    "time_input_rows": [
+      {
+        "anonymous_input": 0,
+        "body_bytes": 6552,
+        "state": "outside_exact_prefix"
+      },
+      {
+        "anonymous_input": 1,
+        "body_bytes": 6552,
+        "state": "outside_exact_prefix"
+      },
+      {
+        "anonymous_input": 0,
+        "body_bytes": 6604,
+        "container_category": "struct",
+        "normalized_finite": true,
+        "normalized_unit_interval": true,
+        "raw_unit_interval": true,
+        "state": "exact_saved_finite_float32"
+      },
+      {
+        "anonymous_input": 1,
+        "body_bytes": 6604,
+        "container_category": "struct",
+        "normalized_finite": true,
+        "normalized_unit_interval": true,
+        "raw_unit_interval": true,
+        "state": "exact_saved_finite_float32"
+      }
+    ],
+    "time_rows_attempted": 4,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16089013699,
+    "name": "wm01-skybox-color-saved-time-inputs-47883522977-1",
+    "size_in_bytes": 2834,
+    "digest": "sha256:9f8a4e4eefdc6e24e31a93bf3517ce2da28a7ff05b299a21f32014340ab5ecfb",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, job steps and artifact metadata; ZIP unopened"
+}
