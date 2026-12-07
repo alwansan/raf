@@ -1,0 +1,106 @@
+{
+  "run_id": 47936439132,
+  "run_attempt": 1,
+  "job_id": 147038231727,
+  "head_sha": "cbfecde076a56c08821f40d7655608a426aa43ed",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_additive_scene_verified": false,
+    "argument_provenance": {
+      "actual_scene_argument_verified": false,
+      "complete_dynamic_caller_coverage_verified": false,
+      "mode_rows": [
+        {
+          "leaf_state_counts": {
+            "instance_field": 3,
+            "method_result": 1,
+            "parameter_no_declared_caller": 4,
+            "unproved_local": 1,
+            "unproved_stack": 1
+          },
+          "mode": "scene_load_explicit_additive",
+          "root_expression_counts": {
+            "instance_field": 3,
+            "local": 1,
+            "parameter": 4,
+            "unproved_local": 1,
+            "unproved_stack": 1
+          },
+          "sites": 10,
+          "sites_with_literal_and_unresolved_leaf": 0,
+          "sites_with_literal_candidate": 0,
+          "sites_with_one_declared_literal_and_no_unresolved_leaf": 0
+        },
+        {
+          "leaf_state_counts": {
+            "instance_field": 1,
+            "parameter_no_declared_caller": 4,
+            "static_field": 2,
+            "unproved_stack": 1
+          },
+          "mode": "scene_load_single_or_default",
+          "root_expression_counts": {
+            "instance_field": 1,
+            "parameter": 5
+          },
+          "sites": 6,
+          "sites_with_literal_and_unresolved_leaf": 0,
+          "sites_with_literal_candidate": 0,
+          "sites_with_one_declared_literal_and_no_unresolved_leaf": 0
+        },
+        {
+          "leaf_state_counts": {
+            "instance_field": 4,
+            "method_result": 1,
+            "parameter_no_declared_caller": 14,
+            "static_field": 2,
+            "unproved_local": 1,
+            "unproved_stack": 2
+          },
+          "mode": "scene_load_mode_unproved",
+          "root_expression_counts": {
+            "parameter": 9
+          },
+          "sites": 9,
+          "sites_with_literal_and_unresolved_leaf": 0,
+          "sites_with_literal_candidate": 0,
+          "sites_with_one_declared_literal_and_no_unresolved_leaf": 0
+        }
+      ],
+      "scene_index_owner_mapping_verified": false,
+      "scene_table_count": 40
+    },
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_build_scene_table_receipt_reproduced": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_load_receipt_reproduced": true,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_SCENE_LOAD_ARGUMENT_CANDIDATES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16111713850,
+    "name": "wm01-scene-load-argument-candidates-47936439132-1",
+    "size_in_bytes": 2931,
+    "digest": "sha256:9858379bf7ebddf5d6888e2917691db5bc9af7fe99bf1348f5917962bb79bfd1",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_reported": 26,
+    "python_tests_passed": 25,
+    "python_tests_skipped": 1,
+    "indexed_il": "pass"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
