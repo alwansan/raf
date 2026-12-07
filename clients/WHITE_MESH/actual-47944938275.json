@@ -1,0 +1,324 @@
+{
+  "run_id": 47944938275,
+  "run_attempt": 1,
+  "job_id": 147067876397,
+  "head_sha": "26b11745e2e656f13057023ee6a08a3b7269cae6",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_game_shader_sampling_verified": false,
+    "android_astc_gpu_load_verified": true,
+    "calibration_mismatch_channels": 0,
+    "calibration_points": 16,
+    "clean_exit": true,
+    "explicit_gpu_texel_load_verified": true,
+    "filtered_sample_equivalence_verified": false,
+    "game_runtime": false,
+    "guest_failure_category": "other_or_none",
+    "guest_phase": "complete",
+    "guest_rows": 8,
+    "mismatch_channels": 0,
+    "native_textures": 8,
+    "normalized_channel_tolerance": 0.00393156862745098,
+    "observed_levels": 82,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "production_format_admitted": false,
+    "reported_support": {
+      "astc4_sample_supported": true,
+      "astc4_texture_supported": true,
+      "astc6_sample_supported": true,
+      "astc6_texture_supported": true
+    },
+    "rows": [
+      {
+        "block": 4,
+        "case_index": 0,
+        "levels": 11,
+        "max_abs_normalized_error": 0.0039216401530247635,
+        "mismatch_channels": 0,
+        "sample_points": 533
+      },
+      {
+        "block": 6,
+        "case_index": 0,
+        "levels": 11,
+        "max_abs_normalized_error": 0.00392163968553727,
+        "mismatch_channels": 0,
+        "sample_points": 533
+      },
+      {
+        "block": 4,
+        "case_index": 1,
+        "levels": 9,
+        "max_abs_normalized_error": 3.0152937924299295e-8,
+        "mismatch_channels": 0,
+        "sample_points": 405
+      },
+      {
+        "block": 6,
+        "case_index": 1,
+        "levels": 9,
+        "max_abs_normalized_error": 3.0152937924299295e-8,
+        "mismatch_channels": 0,
+        "sample_points": 405
+      },
+      {
+        "block": 4,
+        "case_index": 2,
+        "levels": 11,
+        "max_abs_normalized_error": 0.0039215980791578176,
+        "mismatch_channels": 0,
+        "sample_points": 533
+      },
+      {
+        "block": 6,
+        "case_index": 2,
+        "levels": 11,
+        "max_abs_normalized_error": 0.0039215980791578176,
+        "mismatch_channels": 0,
+        "sample_points": 533
+      },
+      {
+        "block": 4,
+        "case_index": 3,
+        "levels": 10,
+        "max_abs_normalized_error": 0.0039215980791578176,
+        "mismatch_channels": 0,
+        "sample_points": 469
+      },
+      {
+        "block": 6,
+        "case_index": 3,
+        "levels": 10,
+        "max_abs_normalized_error": 0.0039215980791578176,
+        "mismatch_channels": 0,
+        "sample_points": 469
+      }
+    ],
+    "sample_points": 3880,
+    "status": "OBSERVED_ASTC_NORMAL_EXPLICIT_GPU_LOAD",
+    "white_mesh_repair_verified": false
+  },
+  "stage": {
+    "XAPK": false,
+    "android_gpu_support_verified": false,
+    "calibration": [
+      {
+        "asymmetric_rgba_control": true,
+        "block": 4,
+        "bytes": 64,
+        "independent_decoder_max_error": 0
+      },
+      {
+        "asymmetric_rgba_control": true,
+        "block": 6,
+        "bytes": 64,
+        "independent_decoder_max_error": 0
+      }
+    ],
+    "compressed_bytes": 4684320,
+    "filtered_sample_equivalence_verified": false,
+    "game_runtime": false,
+    "historical_cpu_metrics_exact": true,
+    "measurement_complete": false,
+    "mips": 82,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "production_format_admitted": false,
+    "rows": [
+      {
+        "block": 4,
+        "bytes": 1398128,
+        "case_index": 0,
+        "historical_cpu_metrics_exact": true,
+        "mips": 11
+      },
+      {
+        "block": 6,
+        "bytes": 626288,
+        "case_index": 0,
+        "historical_cpu_metrics_exact": true,
+        "mips": 11
+      },
+      {
+        "block": 4,
+        "bytes": 87408,
+        "case_index": 1,
+        "historical_cpu_metrics_exact": true,
+        "mips": 9
+      },
+      {
+        "block": 6,
+        "bytes": 40096,
+        "case_index": 1,
+        "historical_cpu_metrics_exact": true,
+        "mips": 9
+      },
+      {
+        "block": 4,
+        "bytes": 1398128,
+        "case_index": 2,
+        "historical_cpu_metrics_exact": true,
+        "mips": 11
+      },
+      {
+        "block": 6,
+        "bytes": 626288,
+        "case_index": 2,
+        "historical_cpu_metrics_exact": true,
+        "mips": 11
+      },
+      {
+        "block": 4,
+        "bytes": 349552,
+        "case_index": 3,
+        "historical_cpu_metrics_exact": true,
+        "mips": 10
+      },
+      {
+        "block": 6,
+        "bytes": 158432,
+        "case_index": 3,
+        "historical_cpu_metrics_exact": true,
+        "mips": 10
+      }
+    ],
+    "source_stage_replayed": true,
+    "status": "PREPARED_ORIGINAL_PACKED_ASTC_ANDROID_BUNDLE",
+    "textures": 8,
+    "white_mesh_repair_verified": false
+  },
+  "bundle": {
+    "XAPK": false,
+    "android_bundle_serialization_verified": true,
+    "android_gpu_support_verified": false,
+    "compressed_bytes": 4684320,
+    "editor_failure_category": "",
+    "editor_phase": "complete",
+    "editor_rows": 8,
+    "editor_status": "OBSERVED",
+    "filtered_sample_equivalence_verified": false,
+    "game_runtime": false,
+    "historical_cpu_metrics_exact": true,
+    "levels_exact": 82,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "payload_exact_textures": 8,
+    "phase": "complete",
+    "physical_phone": false,
+    "production_format_admitted": false,
+    "rows": [
+      {
+        "block": 4,
+        "bytes": 1398128,
+        "case_index": 0,
+        "geometry_format_space_exact": true,
+        "levels_exact": 11,
+        "mips": 11,
+        "payload_exact": true,
+        "sampler_exact": true
+      },
+      {
+        "block": 6,
+        "bytes": 626288,
+        "case_index": 0,
+        "geometry_format_space_exact": true,
+        "levels_exact": 11,
+        "mips": 11,
+        "payload_exact": true,
+        "sampler_exact": true
+      },
+      {
+        "block": 4,
+        "bytes": 87408,
+        "case_index": 1,
+        "geometry_format_space_exact": true,
+        "levels_exact": 9,
+        "mips": 9,
+        "payload_exact": true,
+        "sampler_exact": true
+      },
+      {
+        "block": 6,
+        "bytes": 40096,
+        "case_index": 1,
+        "geometry_format_space_exact": true,
+        "levels_exact": 9,
+        "mips": 9,
+        "payload_exact": true,
+        "sampler_exact": true
+      },
+      {
+        "block": 4,
+        "bytes": 1398128,
+        "case_index": 2,
+        "geometry_format_space_exact": true,
+        "levels_exact": 11,
+        "mips": 11,
+        "payload_exact": true,
+        "sampler_exact": true
+      },
+      {
+        "block": 6,
+        "bytes": 626288,
+        "case_index": 2,
+        "geometry_format_space_exact": true,
+        "levels_exact": 11,
+        "mips": 11,
+        "payload_exact": true,
+        "sampler_exact": true
+      },
+      {
+        "block": 4,
+        "bytes": 349552,
+        "case_index": 3,
+        "geometry_format_space_exact": true,
+        "levels_exact": 10,
+        "mips": 10,
+        "payload_exact": true,
+        "sampler_exact": true
+      },
+      {
+        "block": 6,
+        "bytes": 158432,
+        "case_index": 3,
+        "geometry_format_space_exact": true,
+        "levels_exact": 10,
+        "mips": 10,
+        "payload_exact": true,
+        "sampler_exact": true
+      }
+    ],
+    "sampler_exact_textures": 8,
+    "status": "OBSERVED_ORIGINAL_PACKED_ASTC_ANDROID_BUNDLE",
+    "textures": 8,
+    "white_mesh_repair_verified": false
+  },
+  "transport": {
+    "android_api": 30,
+    "requested_gpu": "lavapipe",
+    "clean_exit": true,
+    "layer_disabled_exact": true,
+    "two_input_byte_comparisons": true,
+    "process_exit_observed": true,
+    "fatal_signal_count": 0,
+    "java_fatal_count": 0,
+    "matched_process_records": 0
+  },
+  "artifact": {
+    "id": 16117955238,
+    "name": "wm01-astc-normal-gpu-47944938275-1",
+    "size_in_bytes": 5361,
+    "digest": "sha256:61146bdb5f342b6adc2c09a8885b48ab052e69b3d8197c38fdde61a548153c34",
+    "zip_opened": false
+  },
+  "authored_controls": 29,
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
