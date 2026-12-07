@@ -26,7 +26,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json",
-    "next": "Inspect the nine unresolved Evaluate receivers and three unresolved/other array receiver sites without changing prior proven joins. First add source-free bounded predecessor-origin controls (unique predecessor, equal/differing joins, loop, exception boundary, stack mismatch, local redefinition/address escape, byref/virtual and unknown index). Admit only identical exact origins across all reachable admitted predecessors; keep ambiguous paths and 14 unresolved call operands unresolved. Do not retry Unity activation until the documented blocker changes. Preserve G4 independent work and all G0–G6 open; no production/device/XAPK.",
+    "next": "Source-free CFG controls prepared; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-controls-prepared.json",
     "failed_run": 47883901414,
     "failed_receipt_blob": "4273c1ca8c7dad2de5713c5d2c5e8522a0903dab",
     "fixture_changes": "Persist and parse fixture DLL before token identity; explicit source-free failure line; reject PopAll, mutable/byref arguments and argument-address loads; require exact array parameter shape for direct transfer joins. Run new controls before original checkout.",
@@ -458,6 +458,11 @@
       "unresolved_evaluate_sites": 0,
       "unresolved_selected_call_operands": 14,
       "unresolved_watched_field_operands": 0
+    },
+    "documentation_guard": {
+      "run": 47900456173,
+      "conclusion": "startup_failure",
+      "jobs": 0
     }
   },
   "latest_g6_original_managed_light_palette_gradient_consumer_il_checkpoint": {

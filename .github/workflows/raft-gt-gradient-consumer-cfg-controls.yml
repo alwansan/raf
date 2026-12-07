@@ -1,0 +1,37 @@
+name: GT G6 Gradient consumer predecessor controls (SOURCE FREE)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - tools/gt_gradient_consumer_cfg/**
+      - .github/workflows/raft-gt-gradient-consumer-cfg-controls.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-free-cfg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            tools/gt_gradient_consumer_cfg
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile and verify predecessor controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build tools/gt_gradient_consumer_cfg/GradientConsumerCfg.csproj -c Release -o "$RUNNER_TEMP/gt-gradient-cfg"
+          dotnet "$RUNNER_TEMP/gt-gradient-cfg/GradientConsumerCfg.dll" --selftest | tee "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
+          grep -Fxq GT_GRADIENT_CONSUMER_IL_SELFTEST_PASS=8 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
+          grep -Fxq GT_GRADIENT_CONSUMER_OPERAND_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
+          grep -Fxq GT_GRADIENT_CFG_SOURCE_FREE_SELFTEST_PASS=20 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
+          if dotnet "$RUNNER_TEMP/gt-gradient-cfg/GradientConsumerCfg.dll"; then exit 1; fi
+          test ! -e Raft/Raft_Data/Managed
+          echo GT_GRADIENT_CFG_PRIVATE_SOURCE_ABSENT=true
