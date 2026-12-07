@@ -6,7 +6,7 @@ unresolved virtual dispatch, branch feasibility or execution proof).
 Generic public setter routes do not establish a target shader property.
 Private identities and original IL never published.
 """
-import argparse,contextlib,json,tempfile,unittest
+import argparse,base64,contextlib,json,tempfile,unittest
 from collections import Counter
 from pathlib import Path
 from tools.white_mesh_batch import wm01_skybox_saved_root_owner_routes as owners
@@ -101,7 +101,14 @@ def patch(s):
     return s.replace(marker,CS+"\n"+marker).replace(call,call+'\n            SelectedSceneRouteRows(assemblies,methods,setterKeys,args[1]+".selected-scene-routes.tsv");')
 
 def identity(s):
-    p=tuple(fields.decode(s).split("\t"));need(len(p)==3 and p[0] and p[2])
+    # The private envelope intentionally contains exactly two TAB separators.
+    # The inherited field decoder rejects control characters before splitting.
+    # Decode this distinct tuple format strictly; retain control rejection
+    # inside every component and allow only the namespace to be empty.
+    need(type(s) is str and 0<len(s)<=16384)
+    p=tuple(base64.b64decode(s,validate=True).decode("utf-8",errors="strict").split("\t"))
+    need(len(p)==3 and bool(p[0]) and bool(p[2]))
+    need(all(len(v)<=4096 and all(ord(c)>=32 and not 127<=ord(c)<=159 for c in v) for v in p))
     return p
 
 def parse(raw):
@@ -210,6 +217,12 @@ class Controls(unittest.TestCase):
         q=join(p,s);self.assertEqual(q["route_rows"][0]["selected_scene_candidate_instances"],3)
         self.assertEqual(q["route_rows"][0]["selected_scene_table_candidate_instances"],2)
         self.assertNotIn("private-",json.dumps(q))
+    def test_identity_envelope(self):
+        b=lambda v:base64.b64encode(v.encode("utf-8")).decode("ascii")
+        self.assertEqual(identity(b("Assembly\t\tClass")),("Assembly","","Class"))
+        for v in ("Assembly\tNamespace\tClass\textra","\tNamespace\tClass","Assembly\tNamespace\t","Assembly\tN\nS\tClass","Assembly\tN\x00S\tClass"):
+            with self.assertRaises(Exception):identity(b(v))
+        with self.assertRaises(Exception):identity("not!base64")
     def test_duplicate_type_rejected(self):
         import base64
         b=base64.b64encode(b"A\tN\tC").decode()
