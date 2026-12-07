@@ -9,7 +9,7 @@
   "wrapper": "tools/gt_gradient_original_editor/package-smoke-private-editor.sh",
   "wrapper_blob": "9aeb65f43e2059fabd08362d97116d2818fb4710",
   "workflow": ".github/workflows/raft-gt-gradient-editor-package-baseline.yml",
-  "workflow_blob": "4403b72a0fee0e80ec2bbcb1109085ce9e5713c9",
+  "workflow_blob": "c16b980c0fc8e27bdb8f4bc10712bb5457ac32fd",
   "planned_controls": 22,
   "planned_new_controls": 6,
   "scope": "Capture two fixed source-free files before target Unity launch (after setup/activation) and compare against original staged and final copies. Classify changed/missing requested dependencies, added builtin or other dependencies and extra manifest keys; bounded duplicate-rejecting parser, only safe aggregates. Strict byte acceptance unchanged; no original acquisition or player.",
@@ -18,5 +18,8 @@
   "device": false,
   "XAPK": false,
   "all_gates_open": true,
-  "next": "Observe phase partitions, preserve failed strict gate if drift persists. Only after exact new evidence determine whether explicit input normalization or isolated plugin-reference diagnosis is appropriate."
+  "next": "Observe phase partitions, preserve failed strict gate if drift persists. Only after exact new evidence determine whether explicit input normalization or isolated plugin-reference diagnosis is appropriate.",
+  "expected_requested_module_count": 31,
+  "preflight_correction": "Independent workflow verifier corrected from 29 to 31, counted from the pinned source MODULES tuple; no original package, diagnostic source, gate, or fixture changes.",
+  "supersedes_prepared_commit": "a101f48551fb30dba65cf14246ddec075b27137a"
 }
