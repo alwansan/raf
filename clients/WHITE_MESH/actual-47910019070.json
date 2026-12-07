@@ -1,0 +1,72 @@
+{
+  "run_id": 47910019070,
+  "run_attempt": 1,
+  "job_id": 146944641157,
+  "head_sha": "bf905bb03e33d78201a0a22c65af3fe3e0c67bda",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_script_execution_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_hierarchy_receipt_reproduced": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "registry_route_provenance": {
+      "both_script_roots_share_serialized_owner": false,
+      "complete_registry_scan": true,
+      "live_resource_load_verified": false,
+      "pointer_resolution_census": {},
+      "prefab_instantiation_verified": false,
+      "registry_class_census": {},
+      "registry_decode_census": {},
+      "registry_scan_limit_reached": false,
+      "root_rows": [
+        {
+          "attached_game_object_is_hierarchy_root": true,
+          "body_bytes": 6552,
+          "distinct_matching_registries": 0,
+          "distinct_registry_owners": 0,
+          "exact_registry_route_counts": {},
+          "hierarchy_owner_is_selected_scene_owner": false,
+          "script_and_hierarchy_share_owner": true,
+          "script_owner_is_selected_scene_owner": false,
+          "selected_scene_registry_route_counts": {}
+        },
+        {
+          "attached_game_object_is_hierarchy_root": false,
+          "body_bytes": 6604,
+          "distinct_matching_registries": 0,
+          "distinct_registry_owners": 0,
+          "exact_registry_route_counts": {},
+          "hierarchy_owner_is_selected_scene_owner": false,
+          "script_and_hierarchy_share_owner": true,
+          "script_owner_is_selected_scene_owner": false,
+          "selected_scene_registry_route_counts": {}
+        }
+      ]
+    },
+    "status": "OBSERVED_SAVED_ROOT_REGISTRY_ROUTES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16100329399,
+    "name": "wm01-skybox-saved-root-registry-routes-47910019070-1",
+    "size_in_bytes": 2838,
+    "digest": "sha256:5d7d80520cd9348f957b05ffa95b9385dba3b8c1f158caeca3fe75052e7beb5e",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
