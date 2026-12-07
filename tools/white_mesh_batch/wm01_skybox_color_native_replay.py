@@ -31,6 +31,49 @@ def private_write(path,s):
     fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
     with os.fdopen(fd,"w") as f:f.write(s)
 
+def adapt_native(value,template,c,depth=0):
+    """Transport-only projection using the engine's own authored template.
+    Never substitute authored key data, invent native members or rename fields.
+    Only version metadata and explicit array wrappers may be introduced."""
+    need(depth<=40 and sum(c.values())<=100000)
+    if isinstance(value,list):
+        if isinstance(template,list):
+            need(len(value)==len(template))
+            c["arrays"]+=1
+            return [adapt_native(v,t,c,depth+1) for v,t in zip(value,template)]
+        if isinstance(template,dict) and set(template)=={"Array"}:
+            c["array_wrappers"]+=1
+            return {"Array":adapt_native(value,template["Array"],c,depth+1)}
+        if isinstance(template,dict) and set(template)=={"size","data"}:
+            need(type(template["size"]) is int and template["size"]==len(value))
+            c["sized_array_wrappers"]+=1
+            return {"size":len(value),"data":adapt_native(value,template["data"],c,depth+1)}
+        c["unmatched_array_shapes"]+=1
+        raise ValueError("native array transport shape")
+    if isinstance(value,dict):
+        if not isinstance(template,dict):
+            c["unmatched_object_shapes"]+=1
+            raise ValueError("native object transport shape")
+        absent=set(value)-set(template);extra=set(template)-set(value)
+        c["source_members_absent"]+=len(absent)
+        c["unproved_template_members"]+=len(extra-{"serializedVersion"})
+        need(not absent and extra<={"serializedVersion"})
+        out={k:adapt_native(v,template[k],c,depth+1) for k,v in value.items()}
+        if "serializedVersion" in extra:
+            version=template["serializedVersion"]
+            need(type(version) is int and 0<=version<=100 or type(version) is str and version.isascii() and version.isdigit() and len(version)<=3 and int(version)<=100)
+            out["serializedVersion"]=version;c["authored_version_markers"]+=1
+        return out
+    if type(value) in (int,float):
+        need(type(template) in (int,float) and math.isfinite(value) and math.isfinite(template))
+    else:need(type(value) is type(template) and type(value) in (bool,str))
+    c["source_leaves_preserved"]+=1
+    return value
+
+def adapt_packet(packet,template,c):
+    need(set(packet)=={"gradients","curves"} and set(packet)<=set(template))
+    return {k:adapt_native(packet[k],template[k],c) for k in packet}
+
 def stage(a,o):
     expected=history();box={};old=source.terminal
     def terminal(node,values,list_path):
@@ -49,6 +92,15 @@ def stage(a,o):
     private_write(ROOT/"native-keys-input.json",json.dumps(packet,allow_nan=False,separators=(",",":")))
     private_write(ROOT/"native-keys-run-id",a.run_id+"\n")
     private_write(ROOT/"native-keys-input.sha256",hashlib.sha256((ROOT/"native-keys-input.json").read_bytes()).hexdigest()+"\n")
+    o["phase"]="adapt_authored_native_json_structure"
+    need((ROOT/"native-keys-template-run-id").read_text().strip()==a.run_id)
+    template_path=ROOT/"native-keys-authored-template.json"
+    need(0<template_path.stat().st_size<=1024**2)
+    template=json.loads(template_path.read_text());c=Counter()
+    try:adapted=adapt_packet(packet,template,c)
+    finally:o["transport_census"]=dict(c)
+    private_write(ROOT/"native-keys-adapted.json",json.dumps(adapted,allow_nan=False,separators=(",",":")))
+    private_write(ROOT/"native-keys-adapted.sha256",hashlib.sha256((ROOT/"native-keys-adapted.json").read_bytes()).hexdigest()+"\n")
     box.clear()
     o.update(status="PREPARED_COLOR_NATIVE_REPLAY",phase="prepared",source_semantics_verified=True,
         original_source_owners_rehashed=True,original_managed_files_rehashed=True,original_engine_evaluation_verified=False)
@@ -147,14 +199,19 @@ def verify(a,o):
     o["phase"]="private_input_integrity"
     raw=(ROOT/"native-keys-input.json").read_bytes()
     digest=hashlib.sha256(raw).hexdigest()
-    need(digest==(ROOT/"native-keys-input.sha256").read_text().strip()==r["input_sha256"])
-    o["input_integrity_verified"]=True
+    need(digest==(ROOT/"native-keys-input.sha256").read_text().strip())
+    adapted_raw=(ROOT/"native-keys-adapted.json").read_bytes()
+    need(hashlib.sha256(adapted_raw).hexdigest()==(ROOT/"native-keys-adapted.sha256").read_text().strip()==r["input_sha256"])
+    need((ROOT/"native-keys-template-run-id").read_text().strip()==a.run_id)
+    c=Counter();original=json.loads(raw)
+    template=json.loads((ROOT/"native-keys-authored-template.json").read_text())
+    adapted=adapt_packet(original,template,c)
+    need(adapted==json.loads(adapted_raw) and dict(c)==prepared["transport_census"])
+    o["input_integrity_verified"]=True;o["transport_census"]=dict(c)
     o["phase"]="parse_private_roundtrips"
-    original=json.loads(raw)
     a1=json.loads((ROOT/"native-keys-roundtrip-a.json").read_text());b1=json.loads((ROOT/"native-keys-roundtrip-b.json").read_text())
-    need(set(original)=={"gradients","curves"})
     o["phase"]="compare_independent_source_members"
-    rows=compare_objects(original,a1,b1)
+    rows=compare_objects(adapted,a1,b1)
     o["source_native_roundtrip"]=rows
     exact=all(x["all_source_members_exact"] for x in rows.values())
     o.update(status="OBSERVED_COLOR_NATIVE_REPLAY",phase="complete",measurement_complete=True,
@@ -215,6 +272,17 @@ class Controls(unittest.TestCase):
         q={}
         with self.assertRaises(Exception):check(q,"engine_receipt_identity",False)
         self.assertEqual(q["phase"],"engine_receipt_identity")
+    def test_authored_transport_wrappers_and_versions(self):
+        c=Counter();source=[{"key":.25,"m_Curve":[{"time":.5}]}]
+        template={"Array":[{"serializedVersion":"2","key":.75,"m_Curve":{"Array":{"size":1,"data":[{"serializedVersion":3,"time":0.}]}}}]}
+        q=adapt_native(source,template,c)
+        self.assertEqual(q,{"Array":[{"serializedVersion":"2","key":.25,"m_Curve":{"Array":{"size":1,"data":[{"serializedVersion":3,"time":.5}]}}}]})
+        self.assertEqual(c["source_leaves_preserved"],2);self.assertEqual(c["authored_version_markers"],2)
+        self.assertEqual(c["array_wrappers"],2);self.assertEqual(c["sized_array_wrappers"],1)
+    def test_authored_transport_rejects_defaults_and_loss(self):
+        for template in ({"x":0.,"new_native_field":1},{"y":0.},{"x":False}):
+            with self.assertRaises(Exception):adapt_native({"x":.5},template,Counter())
+        with self.assertRaises(Exception):adapt_native([1,2],[0],Counter())
     def test_float32_roundtrip(self):
         c=Counter();same_members(0.10000000149011612,.1,c);self.assertTrue(matched(c))
 

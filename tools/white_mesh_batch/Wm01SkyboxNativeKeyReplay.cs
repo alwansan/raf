@@ -58,6 +58,38 @@ public static class Wm01SkyboxNativeKeyReplay {
         r.authored_evaluation=true;
         UnityEngine.Object.DestroyImmediate(a);UnityEngine.Object.DestroyImmediate(b);
     }
+    // Calibrate the exact native JSON transport in the first, already
+    // guarded Unity invocation. All values here are authored; only array
+    // extents follow the admitted semantic census, never source key values.
+    public static void CalibrateAndBuild(){
+        string root=Path.GetFullPath(Path.Combine(Application.dataPath,"../../wm01-skybox-private"));
+        var args=Environment.GetCommandLineArgs();int arg=Array.IndexOf(args,"-gtMipRunId");
+        string run=arg>=0&&arg+1<args.Length?args[arg+1]:"";
+        try{
+            Need(Application.isBatchMode&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android&&
+                Application.unityVersion=="2021.3.45f2"&&run.Length>0&&File.ReadAllText(Path.Combine(root,"editor-output-private")).Trim()==run);
+            var h=ScriptableObject.CreateInstance<Wm01NativeKeyHolder>();
+            int[] gn={6,3,2},cn={6,2,2};
+            h.gradients=gn.Select(n=>{
+                var g=new Gradient();g.mode=GradientMode.Blend;
+                g.SetKeys(Enumerable.Range(0,n).Select(j=>new GradientColorKey(new Color(j/(n-1f),.2f,.8f-j/(2f*n),1f),j/(n-1f))).ToArray(),
+                    new[]{new GradientAlphaKey(.25f,0f),new GradientAlphaKey(.75f,1f)});
+                Need(g.colorKeys.Length==n&&g.alphaKeys.Length==2);return g;
+            }).ToArray();
+            h.curves=cn.Select(n=>{
+                var c=new AnimationCurve(Enumerable.Range(0,n).Select(j=>{
+                    var k=new Keyframe(j/(n-1f),j/(n-1f),1f,1f,.25f,.25f);k.weightedMode=WeightedMode.Both;return k;
+                }).ToArray());c.preWrapMode=WrapMode.ClampForever;c.postWrapMode=WrapMode.Loop;Need(c.length==n);return c;
+            }).ToArray();
+            string json=EditorJsonUtility.ToJson(h);
+            var b=Read(json);
+            Need(b.gradients.Select(g=>g.colorKeys.Length).SequenceEqual(gn)&&b.gradients.All(g=>g.alphaKeys.Length==2)&&b.curves.Select(c=>c.length).SequenceEqual(cn));
+            File.WriteAllText(Path.Combine(root,"native-keys-authored-template.json"),json);
+            File.WriteAllText(Path.Combine(root,"native-keys-template-run-id"),run+"\n");
+            UnityEngine.Object.DestroyImmediate(h);UnityEngine.Object.DestroyImmediate(b);
+        }catch(Exception){EditorApplication.Exit(2);return;}
+        Wm01SkyboxBindingDrift.Run();
+    }
     public static void Run(){
         string root=Path.GetFullPath(Path.Combine(Application.dataPath,"../../wm01-skybox-private"));
         var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-gtMipRunId");
@@ -69,9 +101,10 @@ public static class Wm01SkyboxNativeKeyReplay {
                 File.ReadAllText(Path.Combine(root,"editor-output-private")).Trim()==run&&File.ReadAllText(Path.Combine(root,"native-keys-run-id")).Trim()==run);
             r.private_guard=true;r.phase="authored_control";Control(r);
             r.phase="native_input_digest";
-            var bytes=File.ReadAllBytes(Path.Combine(root,"native-keys-input.json"));Need(bytes.Length>0&&bytes.Length<=1024*1024);
+            var bytes=File.ReadAllBytes(Path.Combine(root,"native-keys-adapted.json"));Need(bytes.Length>0&&bytes.Length<=1024*1024);
             using(var sha=SHA256.Create())r.input_sha256=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
-            Need(r.input_sha256==File.ReadAllText(Path.Combine(root,"native-keys-input.sha256")).Trim());
+            Need(r.input_sha256==File.ReadAllText(Path.Combine(root,"native-keys-adapted.sha256")).Trim()&&
+                File.ReadAllText(Path.Combine(root,"native-keys-template-run-id")).Trim()==run);
             string raw=Encoding.UTF8.GetString(bytes);
             r.phase="native_first_load";var a=Read(raw);
             r.phase="native_second_load";var b=Read(raw);

@@ -95,7 +95,9 @@ jobs:
           mkdir "$RUNNER_TEMP/wm01-skybox-docker"
           sed -e 's/Wm01MultiSampleDiagnostics.Build/Wm01SkyboxBindingDrift.Run/g' -e 's/wm01-multi-layout-private/wm01-skybox-private/g' tools/white_mesh_batch/wm01_multi_sample_private_editor.sh > "$RUNNER_TEMP/wm01-skybox-docker/private-editor.sh"
           sed -i 's/== Wm01SkyboxBindingDrift.Run/== Wm01SkyboxBindingDrift.Run || "${args[i+1]:-}" == Wm01SkyboxNativeKeyReplay.Run/' "$RUNNER_TEMP/wm01-skybox-docker/private-editor.sh"
+          sed -i 's/== Wm01SkyboxBindingDrift.Run/== Wm01SkyboxNativeKeyReplay.CalibrateAndBuild/' "$RUNNER_TEMP/wm01-skybox-docker/private-editor.sh"
           grep -F '== Wm01SkyboxNativeKeyReplay.Run' "$RUNNER_TEMP/wm01-skybox-docker/private-editor.sh" >/dev/null
+          grep -F '== Wm01SkyboxNativeKeyReplay.CalibrateAndBuild' "$RUNNER_TEMP/wm01-skybox-docker/private-editor.sh" >/dev/null
           bash -n "$RUNNER_TEMP/wm01-skybox-docker/private-editor.sh"
           printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-skybox-docker/Dockerfile"
           timeout 180s docker build --pull=false --tag raft-wm01-skybox-native:local "$RUNNER_TEMP/wm01-skybox-docker" > "$RUNNER_TEMP/wm01-skybox-docker.log" 2>&1
@@ -153,7 +155,7 @@ jobs:
           customImage: raft-wm01-skybox-native:local
           projectPath: wm01-skybox-project
           targetPlatform: Android
-          buildMethod: Wm01SkyboxBindingDrift.Run
+          buildMethod: Wm01SkyboxNativeKeyReplay.CalibrateAndBuild
           manualExit: true
           versioning: None
           allowDirtyBuild: true

@@ -1,0 +1,73 @@
+{
+  "run_id": 47685651823,
+  "run_attempt": 1,
+  "job_id": 146196463001,
+  "head_sha": "6f8f23f87b11bbdce2dfb381452b13205d5e24b9",
+  "conclusion": "failure",
+  "observation": {
+    "XAPK": false,
+    "editor_guard_exit_zero": false,
+    "editor_guard_run_matches": true,
+    "engine_control_flags": {
+      "authored_evaluation": true,
+      "authored_roundtrip": true,
+      "complete": false,
+      "original_objects_loaded": false,
+      "private_guard": true
+    },
+    "engine_failure_category": "InvalidOperationException",
+    "engine_phase": "native_first_load",
+    "engine_receipt_present": true,
+    "engine_sample_counts": {
+      "changed_curve_intervals": 0,
+      "changed_gradient_intervals": 0,
+      "curve_samples": 0,
+      "curves": 0,
+      "finite_curve_samples": 0,
+      "finite_gradient_samples": 0,
+      "gradient_samples": 0,
+      "gradients": 0,
+      "identical_curve_samples": 0,
+      "identical_gradient_samples": 0
+    },
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "actual_editor_exit_gate",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "stage_observation": {
+    "XAPK": false,
+    "game_runtime": false,
+    "original_engine_evaluation_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_source_owners_rehashed": true,
+    "phase": "prepared",
+    "physical_phone": false,
+    "source_semantics_verified": true,
+    "status": "PREPARED_COLOR_NATIVE_REPLAY",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16002558976,
+    "name": "wm01-skybox-color-native-replay-47685651823-1",
+    "size_in_bytes": 2724,
+    "digest": "sha256:6173f820f7137c4931302949cf32e6da15344103a86ce1e5446d9e1bc5f12499",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 30,
+    "indexed_il_control": "PASS"
+  },
+  "editor_action": "success",
+  "independent_verifier": "failure",
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
