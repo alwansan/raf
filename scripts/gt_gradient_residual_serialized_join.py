@@ -90,7 +90,7 @@ def run(a):
             scripts[k]=rec
             for i in wanted[rec]:counts[i]["matching_scripts"]+=1
         del o,env;gc.collect();checked(n)
-    generators={};pins={};objects=0
+    generators={};pins={};objects=0;private=[]
     # Second pass: admit only exact script PPtr routes. The original
     # header, generated tree and byte-for-byte serialization must agree.
     for n in OWNERS:
@@ -128,19 +128,27 @@ def run(a):
                     else:
                         if not match_header(tree,base):category=3
                         elif not rt:category=4
+            captured=[]
             for i in selected:
                 result=category if category is not None else assess(node,tree,rows[i][1])
                 counts[i]["categories"][result]+=1
+                if result==7:captured.append({"ordinal":i,"name":rows[i][1],"keys":tree[rows[i][1]]})
+            if a.capture is not None and captured:private.append({"source":{"owner":n,"path_id":ob.path_id},"script":{"owner":target,"path_id":base[1]},"fields":captured})
             del tree,node
         del o,env;gc.collect();checked(n)
     need(all(fingerprint(p)==pin for p,pin in pins.items()),"provider_rehash")
     need(all(sum(r["categories"])==r["matching_objects"] for r in counts),"partition")
     result={"scope":"three_direct_scalar_scriptableobject_fields_exact_source_payload_only","owners_examined":82,"original_bytes_verified":sum(records["Raft_Data/"+n][1] for n in OWNERS),"script_total":script_total,"script_unreadable":script_unreadable,"component_total":component_total,"header_unreadable":header_unreadable,"unrouted_or_null_script":unrouted,"unique_matching_scripts":len(scripts),"unique_matching_objects":objects,"generator_provider_rehash_count":len(pins),"candidate_categories":list(CATS),"candidate_rows":counts,"source_unchanged":True,"complete_occurrence_coverage":False,"unity_import_verified":False,"runtime_identity_verified":False,"production":False,"device":False,"XAPK":False}
+    if a.capture is not None:
+        safe(a.capture)
+        need(len(private)==17 and all(len(r["fields"])==3 for r in private) and sum(len(r["fields"]) for r in private)==51,"exact_private_capture")
+        need(len({(r["source"]["owner"],r["source"]["path_id"]) for r in private})==17,"unique_private_capture")
+        with a.capture.open("x",encoding="utf-8") as f:json.dump(private,f,allow_nan=False)
     with a.report.open("x",encoding="utf-8") as f:json.dump(result,f,sort_keys=True)
     print("GT_GRADIENT_SERIALIZED_JOIN_CENSUS "+json.dumps(result,sort_keys=True))
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true")
-    for k in ("query","zip2","scratch","managed","report"):p.add_argument("--"+k,type=Path)
+    for k in ("query","zip2","scratch","managed","report","capture"):p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     if a.selftest:selftest()
     else:

@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_ORIGINAL_51_SCALAR_GRADIENT_SAME_EXPORT_PARITY",
+  "base": "69aa67f62793a00d7431a4c469370612a607efb0",
+  "prior_run": 47914295726,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-serialized-payload-actual-47914295726.json",
+  "prior_receipt_blob": "8569ee03590ea14b8aac742b7b7e5db4f4f654b9",
+  "source": "scripts/gt_gradient_residual_serialized_join.py",
+  "source_blob": "929564f5f4ef2f15ef86b01d1476c3b2dd3f67c0",
+  "comparison": "scripts/gt_gradient_residual_export_join.py",
+  "comparison_blob": "dbc065be3e1cef37e15801fd6b4820a3b32c7aa2",
+  "workflow": ".github/workflows/raft-gt-original-gradient-consumer-cfg-delta.yml",
+  "planned_source_free_controls": 118,
+  "planned_new_controls": 14,
+  "expected_objects": 17,
+  "expected_fields": 51,
+  "scope": "Capture admitted 17 objects / 51 original scalar Gradient payloads runner-private only after exact source replay; reuse pinned full 134-resource exporter and historical consumer lineage, join exact document and script tuple, compare all keys and IEEE float bits, report explicit failure partitions. No original payload or exported GUID published; no production installation, Unity import, runtime or device proof. Require all source-free controls and exact prior source and consumer export replay.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe full export and exact script/document/key partitions. If parity proven, preserve receipt and pursue original integration prerequisites without retrying unavailable Unity activation; if mismatch, isolate exact cause."
+}
