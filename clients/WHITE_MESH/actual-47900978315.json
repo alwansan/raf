@@ -1,0 +1,151 @@
+{
+  "run_id": 47900978315,
+  "run_attempt": 1,
+  "job_id": 146919923794,
+  "head_sha": "52f2f45685628a77c76b78a8f1a7c25e5a7d4dfd",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_branch_selection_verified": false,
+    "actual_time_inputs_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_time_receipt_reproduced": true,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_TRANSFORM_TIME_API",
+    "transform_time_provenance": {
+      "distinct_private_scene_field_roots": true,
+      "exact_normalization_dependencies": 2,
+      "exact_public_api_calls": 12,
+      "rows": [
+        {
+          "call_topology": [
+            "call",
+            "UnityEngine.Vector3::Dot",
+            "vector_matrix",
+            "direct",
+            [
+              "call",
+              "UnityEngine.Vector3::op_UnaryNegation",
+              "vector_matrix",
+              "direct",
+              [
+                "call",
+                "UnityEngine.Transform::get_forward",
+                "scene_engine_state",
+                "virtual",
+                [
+                  "call",
+                  "UnityEngine.Component::get_transform",
+                  "other_unity",
+                  "virtual",
+                  [
+                    "scene_field"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "call",
+              "UnityEngine.Transform::get_up",
+              "scene_engine_state",
+              "virtual",
+              [
+                "call",
+                "UnityEngine.Component::get_transform",
+                "other_unity",
+                "direct",
+                [
+                  "this"
+                ]
+              ]
+            ]
+          ],
+          "distinct_literal_bounds": true,
+          "exact_public_api_count": 6,
+          "exact_raw_writer_dependency": true,
+          "finite_literal_bounds": true,
+          "normalized_writer_ordinal": 15,
+          "raw_writer_ordinal": 18,
+          "unresolved_api_count": 0
+        },
+        {
+          "call_topology": [
+            "call",
+            "UnityEngine.Vector3::Dot",
+            "vector_matrix",
+            "direct",
+            [
+              "call",
+              "UnityEngine.Vector3::op_UnaryNegation",
+              "vector_matrix",
+              "direct",
+              [
+                "call",
+                "UnityEngine.Transform::get_forward",
+                "scene_engine_state",
+                "virtual",
+                [
+                  "call",
+                  "UnityEngine.Component::get_transform",
+                  "other_unity",
+                  "virtual",
+                  [
+                    "scene_field"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "call",
+              "UnityEngine.Transform::get_up",
+              "scene_engine_state",
+              "virtual",
+              [
+                "call",
+                "UnityEngine.Component::get_transform",
+                "other_unity",
+                "direct",
+                [
+                  "this"
+                ]
+              ]
+            ]
+          ],
+          "distinct_literal_bounds": true,
+          "exact_public_api_count": 6,
+          "exact_raw_writer_dependency": true,
+          "finite_literal_bounds": true,
+          "normalized_writer_ordinal": 16,
+          "raw_writer_ordinal": 19,
+          "unresolved_api_count": 0
+        }
+      ],
+      "same_public_call_topology": true,
+      "unresolved_api_calls": 0
+    },
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16095199946,
+    "name": "wm01-skybox-transform-time-api-47900978315-1",
+    "size_in_bytes": 2899,
+    "digest": "sha256:590aef783ae0f85bd6bc5de854e0678d9219fce7a3f2fdf5bed792d5a3da2e52",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
