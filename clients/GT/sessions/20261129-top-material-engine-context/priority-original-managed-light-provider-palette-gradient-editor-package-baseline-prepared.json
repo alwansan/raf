@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_SOURCE_FREE_EXACT_PRIOR_UNITY_PACKAGE_BASELINE",
+  "base": "8a36c5a5064f7cd22fd7dc96740003942f472d09",
+  "prior_run": 47929251658,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json",
+  "prior_receipt_blob": "2f88426b35db3c984253358c012c4337419941e0",
+  "source": "scripts/gt_gradient_editor_package_baseline.py",
+  "source_blob": "75295b1a883525b156271b3b0a06e16e42cbe4f7",
+  "smoke": "tools/gt_gradient_original_editor/GTGradientPackageSmoke.cs",
+  "smoke_blob": "36d9a1c6ebe7d39a8012b32375938921ab43f7ef",
+  "wrapper": "tools/gt_gradient_original_editor/package-smoke-private-editor.sh",
+  "wrapper_blob": "ffe1581d1651d170ac2416f4d1f0f8313ff8ecc5",
+  "workflow": ".github/workflows/raft-gt-gradient-editor-package-baseline.yml",
+  "planned_controls": 12,
+  "scope": "No original game files or DLLs acquired. Exact prior package manifest and unchanged authored probe, same 2021.3.45f2 pinned editor image, existing licensed environment. Separate compile-only smoke, exact input pins, package-lock version checks and bounded allowlisted package error category/line/column. Distinguish package-only compilation failure from original DLL interaction; no actual import, runtime, production or device claims.",
+  "actual_observed": false,
+  "source_free": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe baseline. If CS0117 occurs without original plugins, correct only identified public package compatibility route; if baseline passes, investigate original-provider assembly reference interaction without an unchanged full export retry."
+}

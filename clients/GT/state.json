@@ -586,7 +586,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "CS0117 before editor method actual 47925699101; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-safe-diagnostic-actual-47925699101.json; isolated compile references and authored-location diagnostic clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-prepared.json",
+    "next": "Package CS0117 actual 47929251658; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json; source-free compile baseline clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-prepared.json",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,

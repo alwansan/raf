@@ -1,0 +1,167 @@
+name: GT G6 source-free exact Unity package compile baseline (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-editor-package-baseline.yml
+      - scripts/gt_gradient_editor_package_baseline.py
+      - tools/gt_gradient_original_editor/GTGradientPackageSmoke.cs
+      - tools/gt_gradient_original_editor/package-smoke-private-editor.sh
+permissions:
+  contents: read
+jobs:
+  package-baseline:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-gradient-package-smoke:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_gradient_editor_package_baseline.py
+            /scripts/gt_gradient_original_editor_import.py
+            /tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs
+            /tools/gt_gradient_original_editor/GTGradientPackageSmoke.cs
+            /tools/gt_gradient_original_editor/package-smoke-private-editor.sh
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json
+      - name: Authenticate authored sources and exact prior package failure
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_gradient_editor_package_baseline.py)" = 75295b1a883525b156271b3b0a06e16e42cbe4f7
+          test "$(git hash-object scripts/gt_gradient_original_editor_import.py)" = 277ae8051b5d40841e1ca21e3038e419a5419858
+          test "$(git hash-object tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs)" = 2ab669d6ddced2207d37eae154054486e90b405e
+          test "$(git hash-object tools/gt_gradient_original_editor/GTGradientPackageSmoke.cs)" = 36d9a1c6ebe7d39a8012b32375938921ab43f7ef
+          test "$(git hash-object tools/gt_gradient_original_editor/package-smoke-private-editor.sh)" = ffe1581d1651d170ac2416f4d1f0f8313ff8ecc5
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json)" = 2f88426b35db3c984253358c012c4337419941e0
+          python3 -B scripts/gt_gradient_editor_package_baseline.py selftest --source scripts/gt_gradient_original_editor_import.py | tee "$RUNNER_TEMP/gt-package-smoke-selftest.log"
+          grep -Fxq GT_GRADIENT_PACKAGE_BASELINE_SELFTEST_PASS=12 "$RUNNER_TEMP/gt-package-smoke-selftest.log"
+          bash -n tools/gt_gradient_original_editor/package-smoke-private-editor.sh
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json"))
+          assert p["run"]==47929251658 and p["conclusion"]=="failure" and p["diagnostic"]["editor_log"]["location_counts"]==[0,2,0] and p["diagnostic"]["editor_log"]["compiler_codes"]==["CS0117"]
+          PY
+      - name: Require existing scoped Unity activation inputs
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_GRADIENT_PACKAGE_ACTIVATION_MISSING
+            exit 2
+          fi
+          echo GT_GRADIENT_PACKAGE_ACTIVATION_PRESENT
+      - name: Prepare exact licensed editor image with private compiler log guard
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/gt-package-smoke-docker"
+          cp tools/gt_gradient_original_editor/package-smoke-private-editor.sh "$RUNNER_TEMP/gt-package-smoke-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-package-smoke-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 900s docker pull unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee > "$RUNNER_TEMP/gt-package-smoke-image.private.log" 2>&1 || { echo GT_GRADIENT_PACKAGE_IMAGE_PULL_FAILED; exit 2; }
+          timeout 360s docker build --pull=false --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-package-smoke-docker" >> "$RUNNER_TEMP/gt-package-smoke-image.private.log" 2>&1 || { echo GT_GRADIENT_PACKAGE_IMAGE_BUILD_FAILED; exit 2; }
+      - name: Stage exact prior package manifest and unchanged authored probe with no original DLLs
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B scripts/gt_gradient_editor_package_baseline.py stage --source scripts/gt_gradient_original_editor_import.py --probe tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs --smoke tools/gt_gradient_original_editor/GTGradientPackageSmoke.cs --project gt-gradient-editor-project --private gt-mip-import-private --run "$GT_MIP_RUN_ID"
+      - name: Compile source-free package baseline
+        id: package_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-gradient-package-smoke:local
+          projectPath: gt-gradient-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: GTGradientPackageSmoke.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Validate source-free compile result and bounded package categories
+        id: package_verify
+        continue-on-error: true
+        env:
+          UNITY_OUTCOME: ${{ steps.package_unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-gradient-editor-project gt-mip-import-private
+          python3 -B scripts/gt_gradient_editor_package_baseline.py verify --source scripts/gt_gradient_original_editor_import.py --project gt-gradient-editor-project --private gt-mip-import-private --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME" --report "$RUNNER_TEMP/gt-gradient-package-baseline-safe.json" > "$RUNNER_TEMP/gt-package-smoke-verify.private.log" 2>&1 || result=$?
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-gradient-package-baseline-safe.json").read_text())
+          assert set(q)=={"scope","source_free","original_game_plugins_absent","input_drift","editor_outcome","guard_verified","smoke_executed","package_names","requested_package_versions_exact","editor_log","editor_stdout","package_baseline_pass","actual_original_import_verified","production","device","XAPK"}
+          assert q["scope"]=="source_free_exact_prior_package_manifest_and_authored_probe" and q["source_free"] is True and q["original_game_plugins_absent"] is True
+          assert q["package_names"]==["com.unity.ugui","com.unity.textmeshpro","com.unity.inputsystem"] and len(q["requested_package_versions_exact"])==3 and all(type(x) is bool for x in q["requested_package_versions_exact"])
+          assert type(q["input_drift"]) is int and 0<=q["input_drift"]<=5
+          assert q["editor_outcome"] in ("success","failure","skipped","cancelled") and all(type(q[k]) is bool for k in ("guard_verified","smoke_executed","package_baseline_pass"))
+          assert all(q[k] is False for k in ("actual_original_import_verified","production","device","XAPK"))
+          for k in ("editor_log","editor_stdout"):
+              d=q[k];assert set(d)=={"present","within_bound","compiler_codes","compiler_error_lines","location_categories","location_counts","allowlisted_package_locations","compilation_failed"}
+              assert d["location_categories"]==q["package_names"]+["builtin_module","other_package","authored_probe","other"]
+              assert len(d["location_counts"])==7 and all(type(n) is int and 0<=n<=100000 for n in d["location_counts"])
+              assert type(d["compiler_error_lines"]) is int and 0<=d["compiler_error_lines"]<=100000
+              assert len(d["compiler_codes"])<=64 and all(re.fullmatch(r"CS[0-9]{4}",x) for x in d["compiler_codes"])
+              assert len(d["allowlisted_package_locations"])<=64 and all(type(r) is list and len(r)==4 and r[0] in q["package_names"] and re.fullmatch(r"CS[0-9]{4}",r[1]) and type(r[2]) is int and 1<=r[2]<=100000 and type(r[3]) is int and 1<=r[3]<=10000 for r in d["allowlisted_package_locations"])
+              assert all(type(d[x]) is bool for x in ("present","within_bound","compilation_failed"))
+          assert not q["package_baseline_pass"] or (q["editor_outcome"]=="success" and q["guard_verified"] and q["smoke_executed"] and q["input_drift"]==0 and all(q["requested_package_versions_exact"]) and q["editor_log"]["within_bound"] and not any(q[k]["compilation_failed"] for k in ("editor_log","editor_stdout")))
+          print("GT_GRADIENT_PACKAGE_BASELINE_CENSUS "+json.dumps(q,sort_keys=True))
+          PY
+          test "${result:-0}" = 0
+      - name: Clean private compiler files
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-gradient-editor-project gt-mip-import-private build
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-package-smoke-docker"
+          rm -f -- "$RUNNER_TEMP/gt-package-smoke-image.private.log" "$RUNNER_TEMP/gt-package-smoke-verify.private.log"
+          test ! -e gt-gradient-editor-project && test ! -e gt-mip-import-private
+          echo GT_GRADIENT_PACKAGE_BASELINE_PRIVATE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.package_verify.outcome != 'skipped'
+        with:
+          name: gt-gradient-package-baseline-safe
+          path: ${{ runner.temp }}/gt-gradient-package-baseline-safe.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve actual compile outcome
+        if: always() && steps.package_verify.outcome != 'skipped'
+        run: test '${{ steps.package_verify.outcome }}' = success
