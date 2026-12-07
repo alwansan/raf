@@ -187,21 +187,32 @@ static class Program {
         readonly (Guid,int) root;
         readonly HashSet<int> addressed,mutatedArguments;
         readonly Cfg? cfg;
+        readonly bool requireCfg;
         int budget;
         public bool CfgAdmitted=>cfg!=null;
         public Trace(MethodDefinition m,Dictionary<(Guid,int),int> consumers,Dictionary<(Guid,int),int> arrays,(Guid,int) root,bool crossBlock=false){
             this.m=m;this.consumers=consumers;this.arrays=arrays;this.root=root;leaders=Leaders(m);
-            cfg=crossBlock?Cfg.Build(m):null;
+            requireCfg=crossBlock;cfg=crossBlock?Cfg.Build(m):null;
             addressed=m.Body.Instructions.Where(x=>x.OpCode.Code is Code.Ldloca or Code.Ldloca_S).Select(Local).ToHashSet();
             mutatedArguments=m.Body.Instructions.Where(x=>x.OpCode.Code is Code.Starg or Code.Starg_S or Code.Ldarga or Code.Ldarga_S).Where(x=>x.Operand is ParameterDefinition).Select(x=>((ParameterDefinition)x.Operand).Index+(m.HasThis?1:0)).ToHashSet();
         }
 
-        // Never merge unknown/other or ambiguous unbound field categories.
+
+        // Multiple predecessors require a stronger contract than a single
+        // predecessor. Equal field tokens do not prove equal receiver objects;
+        // equal -1 indices do not prove equal array element indices. Only
+        // immutable argument categories, known constants and direct parameter
+        // elements with known constant index are admitted at a multi-edge join.
+        // Even these prove a static origin category, never runtime values.
         static bool Mergeable(Origin x)=>x.Kind switch {
-            2=>x.Arg>=0,3=>x.Consumer>=0,4 or 5 or 6=>x.Consumer>=0||x.Arg>=0,7=>x.Index>=0,_=>false};
+            2=>x.Arg>=0,
+            6=>x.Arg>=0&&x.Array<0&&x.Consumer<0&&!x.Root&&x.Index>=0,
+            7=>x.Index>=0,
+            _=>false};
         bool Spend(int recursion)=>recursion<=32&&--budget>=0;
         Origin Consensus(Instruction entry,Func<Instruction,Origin> read,int recursion){
             if(cfg==null||!Spend(recursion)||!cfg.Pred.TryGetValue(entry,out var preds)||preds.Count==0||preds.Count>32)return Unknown;
+            if(preds.Count==1)return read(preds[0]);
             Origin? first=null;
             foreach(var p in preds){
                 var value=read(p);
@@ -218,6 +229,7 @@ static class Program {
         public Origin Before(Instruction site,int depth,int recursion=0){
             if(recursion==0)budget=8192;
             if(depth<0||depth>128||recursion>24||!Spend(recursion))return Unknown;
+            if(requireCfg&&cfg==null)return Unknown;
             if(cfg!=null&&(!cfg.Height.TryGetValue(site,out int height)||depth>=height))return Unknown;
             if(leaders.Contains(site))return Entry(site,depth,recursion+1);
             var p=site.Previous;int scanned=0;
@@ -556,7 +568,41 @@ static class Program {
         m=Make(true);ret=Instruction.Create(OpCodes.Ret);right=Instruction.Create(OpCodes.Ldarg_0);
         Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Brtrue,right),Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Br,ret),right,Instruction.Create(OpCodes.Br,ret),ret);
         var arg=T(m).Before(ret,0);Check(T(m).CfgAdmitted&&arg.Kind==2&&arg.Arg==0);
-        Fixture(count==20);Console.WriteLine("GT_GRADIENT_CFG_SOURCE_FREE_SELFTEST_PASS="+count);
+
+        // Different immutable arguments must not collapse at a join.
+        m=Make();m.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Int32));m.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Int32));m.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Int32));
+        ret=Instruction.Create(OpCodes.Ret);right=Instruction.Create(OpCodes.Ldarg_2);
+        Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Brtrue,right),Instruction.Create(OpCodes.Ldarg_1),Instruction.Create(OpCodes.Br,ret),right,Instruction.Create(OpCodes.Br,ret),ret);
+        Check(T(m).CfgAdmitted&&T(m).Before(ret,0).Kind==0);
+        // Compare parameter-element categories only when both indices are known.
+        MethodDefinition ArrayDiamond(int variant){
+            var x=Make();x.Parameters.Add(new ParameterDefinition(new ArrayType(mod.TypeSystem.Object)));x.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Int32));x.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Int32));x.ReturnType=mod.TypeSystem.Object;
+            var end=Instruction.Create(OpCodes.Ret);var branch=Instruction.Create(OpCodes.Ldarg_0);
+            Emit(x,Instruction.Create(OpCodes.Ldarg_1),Instruction.Create(OpCodes.Brtrue,branch),Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(variant==2?OpCodes.Ldarg_1:OpCodes.Ldc_I4_1),Instruction.Create(OpCodes.Ldelem_Ref),Instruction.Create(OpCodes.Br,end),branch,Instruction.Create(variant==2?OpCodes.Ldarg_2:variant==1?OpCodes.Ldc_I4_2:OpCodes.Ldc_I4_1),Instruction.Create(OpCodes.Ldelem_Ref),Instruction.Create(OpCodes.Br,end),end);
+            return x;
+        }
+        m=ArrayDiamond(0);elem=T(m).Before(m.Body.Instructions.Last(),0);Check(T(m).CfgAdmitted&&elem.Kind==6&&elem.Arg==0&&elem.Index==1);
+        m=ArrayDiamond(1);Check(T(m).CfgAdmitted&&T(m).Before(m.Body.Instructions.Last(),0).Kind==0);
+        m=ArrayDiamond(2);Check(T(m).CfgAdmitted&&T(m).Before(m.Body.Instructions.Last(),0).Kind==0);
+        // No fallback to a same-block answer after whole-CFG rejection.
+        m=Make();loop=Instruction.Create(OpCodes.Nop);ret=Instruction.Create(OpCodes.Ret);
+        Emit(m,loop,Instruction.Create(OpCodes.Br,loop),Instruction.Create(OpCodes.Ldc_I4_1),ret);
+        Check(!T(m).CfgAdmitted&&T(m).Before(ret,0).Kind==0&&Is(T(m,false).Before(ret,0),1));
+        // Same persisted FieldDef accessed through two different receiver
+        // parameters is not exact receiver identity at a multi-edge join.
+        using var fa=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("FieldJoin",new Version(1,0)),"FieldJoin",ModuleKind.Dll);
+        var fm=fa.MainModule;var fo=new TypeDefinition("N","FieldOwner",TypeAttributes.Public|TypeAttributes.Class,fm.TypeSystem.Object);fm.Types.Add(fo);
+        var ff=new FieldDefinition("C",FieldAttributes.Public,fm.TypeSystem.Object);fo.Fields.Add(ff);
+        var fmethod=new MethodDefinition("Join",MethodAttributes.Public|MethodAttributes.Static,fm.TypeSystem.Object);fo.Methods.Add(fmethod);
+        fmethod.Parameters.Add(new ParameterDefinition(fo));fmethod.Parameters.Add(new ParameterDefinition(fo));fmethod.Parameters.Add(new ParameterDefinition(fm.TypeSystem.Int32));
+        var fr=Instruction.Create(OpCodes.Ret);var fb=Instruction.Create(OpCodes.Ldarg_1);
+        Emit(fmethod,Instruction.Create(OpCodes.Ldarg_2),Instruction.Create(OpCodes.Brtrue,fb),Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldfld,ff),Instruction.Create(OpCodes.Br,fr),fb,Instruction.Create(OpCodes.Ldfld,ff),Instruction.Create(OpCodes.Br,fr),fr);
+        using var fbytes=new MemoryStream();fa.Write(fbytes);fbytes.Position=0;
+        using var fparsed=AssemblyDefinition.ReadAssembly(fbytes);
+        var fp=fparsed.MainModule.Types.Single(t=>t.Name=="FieldOwner");var fd=fp.Fields.Single();var fmd=fp.Methods.Single();
+        var ft=new Trace(fmd,new(){{Id(fd),0}},new(),(Guid.Empty,0),true);
+        Check(fd.MetadataToken.RID!=0&&ft.CfgAdmitted&&ft.Before(fmd.Body.Instructions.Last(),0).Kind==0);
+        Fixture(count==26);Console.WriteLine("GT_GRADIENT_CFG_SOURCE_FREE_SELFTEST_PASS="+count);
     }
     static int Main(string[] args){
         try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();return 0;}

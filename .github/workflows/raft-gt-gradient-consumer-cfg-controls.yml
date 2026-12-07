@@ -31,7 +31,7 @@ jobs:
           dotnet "$RUNNER_TEMP/gt-gradient-cfg/GradientConsumerCfg.dll" --selftest | tee "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
           grep -Fxq GT_GRADIENT_CONSUMER_IL_SELFTEST_PASS=8 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
           grep -Fxq GT_GRADIENT_CONSUMER_OPERAND_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
-          grep -Fxq GT_GRADIENT_CFG_SOURCE_FREE_SELFTEST_PASS=20 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
+          grep -Fxq GT_GRADIENT_CFG_SOURCE_FREE_SELFTEST_PASS=26 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
           if dotnet "$RUNNER_TEMP/gt-gradient-cfg/GradientConsumerCfg.dll"; then exit 1; fi
           test ! -e Raft/Raft_Data/Managed
           echo GT_GRADIENT_CFG_PRIVATE_SOURCE_ABSENT=true

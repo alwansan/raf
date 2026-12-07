@@ -1,0 +1,100 @@
+{
+  "status": "PREPARED_CONSERVATIVE_MULTI_PREDECESSOR_ORIGIN_CONSENSUS",
+  "base": "ba4682d76d5ef134b170a4a5352728613a3eefbe",
+  "prior_prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-controls-prepared.json",
+  "prior_prepared_receipt_blob": "db9ec170559c45bdc102e884de7497a6edfda647",
+  "prior_scanner_blob": "6f0199390c2595a10ac55a12ea8a4a3febb81587",
+  "prior_workflow_blob": "9cfdc80e7afbf880448282ed7791d37eba2f7522",
+  "prior_actual_run": 47885726682,
+  "observed_remote_runs": [
+    {
+      "run": 47900971755,
+      "name": "GT restoration plan source/device evidence consistency",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "local_dotnet_available": false,
+  "local_network_sdk_resolution_available": false,
+  "scanner": "tools/gt_gradient_consumer_cfg/Program.cs",
+  "workflow": ".github/workflows/raft-gt-gradient-consumer-cfg-controls.yml",
+  "independent_specification_model": "tools/gt_gradient_consumer_cfg/origin_consensus_model.mjs",
+  "model_controls_passed": 12,
+  "model_observed": [
+    {
+      "name": "single_dynamic_index",
+      "expected_kind": 6,
+      "actual_kind": 6
+    },
+    {
+      "name": "multi_dynamic_index",
+      "expected_kind": 0,
+      "actual_kind": 0
+    },
+    {
+      "name": "different_args",
+      "expected_kind": 0,
+      "actual_kind": 0
+    },
+    {
+      "name": "same_arg",
+      "expected_kind": 2,
+      "actual_kind": 2
+    },
+    {
+      "name": "equal_field_token",
+      "expected_kind": 0,
+      "actual_kind": 0
+    },
+    {
+      "name": "equal_root_category",
+      "expected_kind": 0,
+      "actual_kind": 0
+    },
+    {
+      "name": "same_known_element",
+      "expected_kind": 6,
+      "actual_kind": 6
+    },
+    {
+      "name": "different_known_element",
+      "expected_kind": 0,
+      "actual_kind": 0
+    },
+    {
+      "name": "same_constant",
+      "expected_kind": 7,
+      "actual_kind": 7
+    },
+    {
+      "name": "unknown_path",
+      "expected_kind": 0,
+      "actual_kind": 0
+    },
+    {
+      "name": "no_predecessor",
+      "expected_kind": 0,
+      "actual_kind": 0
+    },
+    {
+      "name": "too_many_predecessors",
+      "expected_kind": 0,
+      "actual_kind": 0
+    }
+  ],
+  "planned_prior_fixture_replay": 24,
+  "planned_cfg_fixtures": 26,
+  "planned_csharp_total": 50,
+  "actual_csharp_observed": false,
+  "original_census_enabled": false,
+  "scope": "Reject multi-edge agreement based solely on matching field identity categories or unknown element indices. Permit only exact immutable argument categories, known constant indices of direct parameter arrays and integer constants. Single predecessor preserves bounded category only. Reject all cross-block-mode answers when CFG admission fails. Preserve old proof and scanner; model execution is not C# compile or original evidence.",
+  "operand_dataflow_verified": false,
+  "runtime_reachability_verified": false,
+  "active_gradient_import_verified": false,
+  "actual_sh_values_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Require actual C# build and 8+16+26 fixtures, exact source-free marker and rejection of original inputs. If GitHub Actions remains unavailable, do not repeatedly submit identical work; select an independent resource workstream. Preserve nine unresolved Evaluate receivers and 14 unresolved call operands."
+}
