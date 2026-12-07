@@ -1,0 +1,162 @@
+{
+  "run_id": 47931191799,
+  "run_attempt": 1,
+  "job_id": 147019747761,
+  "head_sha": "c94948885974cdee0f9203e08aa5bb453b9e3f3b",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_global_value_verified": false,
+    "game_runtime": false,
+    "level_context_provenance": {
+      "actual_loaded_render_settings_verified": false,
+      "all_level_bodies_exact": true,
+      "exact_distinct_targets": {
+        "custom_reflection": 1,
+        "generated_reflection": 27,
+        "shader": 2,
+        "skybox": 2
+      },
+      "level_owner_count": 40,
+      "pointer_resolution_counts": {
+        "custom_reflection": {
+          "null_pointer": 39,
+          "typed_Cubemap": 1
+        },
+        "generated_reflection": {
+          "null_pointer": 13,
+          "typed_Cubemap": 27
+        },
+        "shader": {
+          "skybox_material_unproved": 12,
+          "typed_Shader": 28
+        },
+        "skybox": {
+          "null_pointer": 12,
+          "typed_Material": 28
+        }
+      },
+      "render_settings_coverage": {
+        "exact_render_settings_body": 40
+      },
+      "root_to_root_comparison": {
+        "pointer_identity_equal": {
+          "custom_reflection": null,
+          "generated_reflection": null,
+          "shader": true,
+          "skybox": true
+        },
+        "settings_exact_equal": {
+          "m_AmbientEquatorColor": false,
+          "m_AmbientGroundColor": false,
+          "m_AmbientIntensity": true,
+          "m_AmbientMode": true,
+          "m_AmbientSkyColor": false,
+          "m_DefaultReflectionMode": false,
+          "m_FogMode": true,
+          "m_IndirectSpecularColor": false,
+          "m_ReflectionIntensity": true
+        }
+      },
+      "roots": [
+        {
+          "body_bytes": 6552,
+          "comparison_to_selected": {
+            "pointer_identity_equal": {
+              "custom_reflection": null,
+              "generated_reflection": false,
+              "shader": true,
+              "skybox": true
+            },
+            "settings_exact_equal": {
+              "m_AmbientEquatorColor": false,
+              "m_AmbientGroundColor": false,
+              "m_AmbientIntensity": true,
+              "m_AmbientMode": true,
+              "m_AmbientSkyColor": false,
+              "m_DefaultReflectionMode": true,
+              "m_FogMode": false,
+              "m_IndirectSpecularColor": false,
+              "m_ReflectionIntensity": false
+            }
+          },
+          "pointer_states": {
+            "custom_reflection": "null_pointer",
+            "generated_reflection": "typed_Cubemap",
+            "shader": "typed_Shader",
+            "skybox": "typed_Material"
+          }
+        },
+        {
+          "body_bytes": 6604,
+          "comparison_to_selected": {
+            "pointer_identity_equal": {
+              "custom_reflection": null,
+              "generated_reflection": null,
+              "shader": true,
+              "skybox": true
+            },
+            "settings_exact_equal": {
+              "m_AmbientEquatorColor": true,
+              "m_AmbientGroundColor": true,
+              "m_AmbientIntensity": true,
+              "m_AmbientMode": true,
+              "m_AmbientSkyColor": true,
+              "m_DefaultReflectionMode": false,
+              "m_FogMode": false,
+              "m_IndirectSpecularColor": false,
+              "m_ReflectionIntensity": false
+            }
+          },
+          "pointer_states": {
+            "custom_reflection": "typed_Cubemap",
+            "generated_reflection": "null_pointer",
+            "shader": "typed_Shader",
+            "skybox": "typed_Material"
+          }
+        }
+      ],
+      "selected_exact_settings_members": 9,
+      "selected_pointer_states": {
+        "custom_reflection": "null_pointer",
+        "generated_reflection": "typed_Cubemap",
+        "shader": "typed_Shader",
+        "skybox": "typed_Material"
+      },
+      "selected_target_sharing_counts": {
+        "custom_reflection": null,
+        "generated_reflection": 1,
+        "shader": 27,
+        "skybox": 27
+      }
+    },
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_owner_receipt_reproduced": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "selected_scene_route_receipt_checked": true,
+    "status": "OBSERVED_LEVEL_SKYBOX_CONTEXTS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16110920477,
+    "name": "wm01-level-skybox-contexts-47931191799-1",
+    "size_in_bytes": 3117,
+    "digest": "sha256:92b4cfe15b9232097b009f969f0493134929b555f26294d504cbfcdfe711e462",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
