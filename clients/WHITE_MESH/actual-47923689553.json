@@ -1,0 +1,87 @@
+{
+  "run_id": 47923689553,
+  "run_attempt": 1,
+  "job_id": 146993235997,
+  "head_sha": "233464d1fe7004b94c3bef41083d8b66c1b6edc2",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_android_vulkan_player": true,
+    "actual_collection_empty_verified": false,
+    "actual_original_exception_verified": false,
+    "android": {
+      "empty_index_argument_out_of_range": 64,
+      "empty_index_other_exception": 0,
+      "empty_index_success": 0,
+      "empty_zero": 64,
+      "nonempty_distinct_indices": 3,
+      "nonempty_in_bounds": 64,
+      "nonempty_index_success": 64,
+      "random_state_restored": true,
+      "repeat_exact": true,
+      "singleton_index_success": 64,
+      "singleton_zero": 64,
+      "trials": 64
+    },
+    "authored_control_only": true,
+    "clean_exit": true,
+    "editor": {
+      "empty_index_argument_out_of_range": 64,
+      "empty_index_other_exception": 0,
+      "empty_index_success": 0,
+      "empty_zero": 64,
+      "nonempty_distinct_indices": 3,
+      "nonempty_in_bounds": 64,
+      "nonempty_index_success": 64,
+      "random_state_restored": true,
+      "repeat_exact": true,
+      "singleton_index_success": 64,
+      "singleton_zero": 64,
+      "trials": 64
+    },
+    "empty_case_equal": true,
+    "game_runtime": false,
+    "guest_diagnostics": {
+      "android_player": true,
+      "api30": true,
+      "boot_identity_checked": true,
+      "boot_resource_loaded": true,
+      "curve_samples": 0,
+      "exact_unity_version": true,
+      "gradient_samples": 0,
+      "graphics_multi_threaded": false,
+      "guest_error": "none",
+      "guest_phase": "complete",
+      "guest_status": "OBSERVED",
+      "independent_construction": true,
+      "lavapipe_device": true,
+      "linear": true,
+      "run_identity_matches": true,
+      "vulkan_backend": true
+    },
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_AUTHORED_EMPTY_LIST_RANGE_ANDROID",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16108480044,
+    "name": "wm01-authored-empty-list-range-android-47923689553-1",
+    "size_in_bytes": 1317,
+    "digest": "sha256:a7480cee1e5487f7b7d47550f78078e46019cd1186a4b64e1bcd9ff7a21b160a",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 3
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
