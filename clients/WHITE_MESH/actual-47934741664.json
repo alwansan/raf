@@ -1,0 +1,53 @@
+{
+  "run_id": 47934741664,
+  "run_attempt": 1,
+  "job_id": 147032291336,
+  "head_sha": "8c12147783d55336e5e624004c9d2a6e8bde9e34",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_scene_load_verified": false,
+    "actual_scene_selection_verified": false,
+    "external_streams_acquired": 0,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_files_acquired": 1,
+    "original_global_settings_receipt_reproduced": true,
+    "original_payload_exported": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "scene_index_owner_mapping_verified": false,
+    "scene_table": {
+      "build_settings_headers": 1,
+      "duplicate_nonempty_scene_entries": 0,
+      "explicit_index_owner_mapping_verified": false,
+      "scene_array_field_state": "exact_string_array",
+      "scene_count": 40,
+      "scene_path_shape_counts": {
+        "unity_scene_path": 40
+      },
+      "strict_body_exact": true,
+      "unique_nonempty_scene_count": 40
+    },
+    "separate_global_owner_authenticated": true,
+    "separate_global_owner_rehashed": true,
+    "status": "OBSERVED_ORIGINAL_BUILD_SCENE_TABLE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16111916077,
+    "name": "wm01-original-build-scene-table-47934741664-1",
+    "size_in_bytes": 552,
+    "digest": "sha256:a7ebda813c2fc3b5db00890453ceacaebc38e26b30db40e8b91679b94c1757a7",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 4
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
