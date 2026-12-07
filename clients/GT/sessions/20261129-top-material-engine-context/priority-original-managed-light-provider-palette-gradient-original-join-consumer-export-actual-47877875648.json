@@ -1,0 +1,247 @@
+{
+  "status": "ACTUAL_ORIGINAL_AMBIENT_GRADIENT_FIVE_EXPORT_CONSUMERS_TWELVE_EXACT_POINTERS_PASS",
+  "base": "934f16dc80261a4b174dd6e338ce352a6a71e7fa",
+  "source": "scripts/gt_gradient_original_asset_consumer_capture.py",
+  "source_blob": "56f6138434d49a135d04e119cb60958155bed536",
+  "join_tool": "scripts/gt_gradient_consumer_export_join.py",
+  "join_tool_blob": "689c731674e541ea4a9fdda9a2c5d7bd23b51273",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-palette-gradient-consumer-export.yml",
+  "workflow_blob": "e84d8e2c794f5ed4fbe9c96f8a23080ca37a8dd3",
+  "prior_prefix_run": 47875000879,
+  "prior_prefix_receipt_blob": "c549718ad9f80596537e6c3d648ecc92b0ac13c6",
+  "prior_export_run": 47683728172,
+  "prior_export_receipt_blob": "0db010ecbeaeca23271a0c2f687a30524511757b",
+  "plan_guard_run": 47877875603,
+  "plan_guard_conclusion": "success",
+  "expected_prior_controls": 533,
+  "planned_new_controls": 13,
+  "planned_total_controls": 546,
+  "original_owners": 82,
+  "original_scene_owners": 40,
+  "original_bytes": 819595355,
+  "scope": "Exact source replay captures five private consumer tuples and 12 named typed pointer paths (9 prefix and 3 full). Instrument pinned full AssetRipper export with bounded target/consumer class114 lineage; exact script and exported document join, compare individual field pointers, preserve partial source proof. No Unity import or runtime claim.",
+  "actual_observed": true,
+  "actual_asset_occurrence_verified": true,
+  "gradient_values_verified": true,
+  "gradient_values_scope": "Prior exact exported key payload equality",
+  "scene_association_verified": false,
+  "actual_sh_values_verified": false,
+  "runtime_reachability_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-consumer-export-actual-47877875648.json",
+  "next": "Isolate actual exported Gradient resource and original SHA-authenticated managed provider closure in Unity Editor. Query real MonoScript identity and actual local ID; only if needed remap script on temporary diagnostic copy, never on original. Check active key counts, color bits, quantized times, mode.",
+  "head": "e022f937ac8be7d45e5d3b6a0659a1bcac659cdc",
+  "run": 47877875648,
+  "job": 146834356674,
+  "artifact": 16085143771,
+  "conclusion": "success",
+  "runner_guard_run": 47877875569,
+  "runner_guard_conclusion": "success",
+  "exact_consumer_documents_and_scripts": 5,
+  "exact_exported_pointer_paths": 12,
+  "exact_scene_prefix_pointer_paths": 9,
+  "exact_full_source_pointer_paths": 3,
+  "scene_export_pointer_association_verified": true,
+  "scene_export_scope": "Two original byte-equal partial prefixes, nine exact named pointers in two matching scene documents, not full scene or runtime admission.",
+  "controls_passed": [
+    13,
+    8,
+    8,
+    12,
+    13,
+    12,
+    12,
+    12,
+    13,
+    16,
+    14,
+    16,
+    16,
+    16,
+    21,
+    20,
+    16,
+    16,
+    16,
+    16,
+    14,
+    13,
+    7,
+    12,
+    11,
+    10,
+    9,
+    10,
+    7,
+    10,
+    28,
+    129
+  ],
+  "controls_total": 546,
+  "exact_prior_aggregate_replayed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-consumer-export-prepared.json",
+  "prepared_receipt_blob": "682f9f70f9363730e2aede5ed9693d7fc2da01f8",
+  "observed": {
+    "XAPK": false,
+    "asset_replay": {
+      "XAPK": false,
+      "asset_trace_exportable": true,
+      "asset_trace_matches": 1,
+      "asset_tuple_valid": true,
+      "device": false,
+      "exact_document": true,
+      "exact_script_tuple": true,
+      "key_categories": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "matching_meta": 1,
+      "production": false,
+      "runtime_reachability_verified": false,
+      "scene_association_verified": false,
+      "script_trace_exportable": false,
+      "script_trace_matches": 1,
+      "script_tuple_valid": true,
+      "source_values_published": false,
+      "unity_import_verified": false
+    },
+    "device": false,
+    "field_categories": [
+      "path_absent",
+      "pointer_shape",
+      "different_target",
+      "exact_target"
+    ],
+    "object_categories": [
+      "trace_absent",
+      "trace_ambiguous",
+      "trace_not_exportable",
+      "tuple_invalid",
+      "meta_absent_or_ambiguous",
+      "document_unreadable",
+      "script_trace_unresolved",
+      "script_tuple_mismatch",
+      "exact_document_and_script"
+    ],
+    "prefix_proof_not_full": true,
+    "production": false,
+    "rows": [
+      {
+        "destination_kind": 1,
+        "direct_field_categories": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "field_categories": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "object_category": 8,
+        "source_direct_paths": 3,
+        "source_mode": "prefix",
+        "source_paths": 4
+      },
+      {
+        "destination_kind": 1,
+        "direct_field_categories": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "field_categories": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "object_category": 8,
+        "source_direct_paths": 3,
+        "source_mode": "prefix",
+        "source_paths": 5
+      },
+      {
+        "destination_kind": 3,
+        "direct_field_categories": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "field_categories": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "object_category": 8,
+        "source_direct_paths": 1,
+        "source_mode": "full",
+        "source_paths": 1
+      },
+      {
+        "destination_kind": 3,
+        "direct_field_categories": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "field_categories": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "object_category": 8,
+        "source_direct_paths": 1,
+        "source_mode": "full",
+        "source_paths": 1
+      },
+      {
+        "destination_kind": 3,
+        "direct_field_categories": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "field_categories": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "object_category": 8,
+        "source_direct_paths": 1,
+        "source_mode": "full",
+        "source_paths": 1
+      }
+    ],
+    "runtime_reachability_verified": false,
+    "source_and_export_unchanged": true,
+    "unity_import_verified": false
+  }
+}
