@@ -38,22 +38,26 @@ jobs:
             /tools/gt_gradient_original_editor/GTGradientPackageSmoke.cs
             /tools/gt_gradient_original_editor/package-smoke-private-editor.sh
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-actual-47933240121.json
       - name: Authenticate authored sources and exact prior package failure
         run: |
           set -euo pipefail
-          test "$(git hash-object scripts/gt_gradient_editor_package_baseline.py)" = 75295b1a883525b156271b3b0a06e16e42cbe4f7
+          test "$(git hash-object scripts/gt_gradient_editor_package_baseline.py)" = 7c3abb891c28f47a1ddc5e72ebe3bdde4e3197ae
           test "$(git hash-object scripts/gt_gradient_original_editor_import.py)" = 277ae8051b5d40841e1ca21e3038e419a5419858
           test "$(git hash-object tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs)" = 2ab669d6ddced2207d37eae154054486e90b405e
           test "$(git hash-object tools/gt_gradient_original_editor/GTGradientPackageSmoke.cs)" = 36d9a1c6ebe7d39a8012b32375938921ab43f7ef
           test "$(git hash-object tools/gt_gradient_original_editor/package-smoke-private-editor.sh)" = ffe1581d1651d170ac2416f4d1f0f8313ff8ecc5
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json)" = 2f88426b35db3c984253358c012c4337419941e0
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-actual-47933240121.json)" = 9912f932587b4faec52c32de79d7d0189d7d0739
           python3 -B scripts/gt_gradient_editor_package_baseline.py selftest --source scripts/gt_gradient_original_editor_import.py | tee "$RUNNER_TEMP/gt-package-smoke-selftest.log"
-          grep -Fxq GT_GRADIENT_PACKAGE_BASELINE_SELFTEST_PASS=12 "$RUNNER_TEMP/gt-package-smoke-selftest.log"
+          grep -Fxq GT_GRADIENT_PACKAGE_BASELINE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-package-smoke-selftest.log"
           bash -n tools/gt_gradient_original_editor/package-smoke-private-editor.sh
           python3 - <<'PY'
           import json
           p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json"))
           assert p["run"]==47929251658 and p["conclusion"]=="failure" and p["diagnostic"]["editor_log"]["location_counts"]==[0,2,0] and p["diagnostic"]["editor_log"]["compiler_codes"]==["CS0117"]
+          q=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-actual-47933240121.json"))
+          assert q["run"]==47933240121 and q["conclusion"]=="failure" and q["observed"]["editor_outcome"]=="success" and q["observed"]["input_drift"]==2 and q["observed"]["package_baseline_pass"] is False
           PY
       - name: Require existing scoped Unity activation inputs
         env:
@@ -127,10 +131,13 @@ jobs:
           import json,os,re
           from pathlib import Path
           q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-gradient-package-baseline-safe.json").read_text())
-          assert set(q)=={"scope","source_free","original_game_plugins_absent","input_drift","editor_outcome","guard_verified","smoke_executed","package_names","requested_package_versions_exact","editor_log","editor_stdout","package_baseline_pass","actual_original_import_verified","production","device","XAPK"}
+          assert set(q)=={"scope","source_free","original_game_plugins_absent","input_drift","input_pin_names","input_pin_states","input_semantic_checks","editor_outcome","guard_verified","smoke_executed","package_names","requested_package_versions_exact","editor_log","editor_stdout","package_baseline_pass","actual_original_import_verified","production","device","XAPK"}
           assert q["scope"]=="source_free_exact_prior_package_manifest_and_authored_probe" and q["source_free"] is True and q["original_game_plugins_absent"] is True
           assert q["package_names"]==["com.unity.ugui","com.unity.textmeshpro","com.unity.inputsystem"] and len(q["requested_package_versions_exact"])==3 and all(type(x) is bool for x in q["requested_package_versions_exact"])
           assert type(q["input_drift"]) is int and 0<=q["input_drift"]<=5
+          assert q["input_pin_names"]==["manifest","editor_asmdef","project_version","authored_probe","authored_smoke"]
+          assert len(q["input_pin_states"])==5 and all(type(x) is int and x in (0,1,2) for x in q["input_pin_states"]) and q["input_drift"]==sum(x!=0 for x in q["input_pin_states"])
+          assert len(q["input_semantic_checks"])==5 and all(type(x) is bool for x in q["input_semantic_checks"]) and q["input_semantic_checks"][3:]==[x==0 for x in q["input_pin_states"][3:]]
           assert q["editor_outcome"] in ("success","failure","skipped","cancelled") and all(type(q[k]) is bool for k in ("guard_verified","smoke_executed","package_baseline_pass"))
           assert all(q[k] is False for k in ("actual_original_import_verified","production","device","XAPK"))
           for k in ("editor_log","editor_stdout"):

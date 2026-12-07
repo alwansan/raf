@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_SOURCE_FREE_PACKAGE_BASELINE_PIN_DRIFT_DIAGNOSTIC",
+  "base": "019e0a3e6a0bec71e3d88ef2d1314887fba5e2ad",
+  "prior_run": 47933240121,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-actual-47933240121.json",
+  "prior_receipt_blob": "9912f932587b4faec52c32de79d7d0189d7d0739",
+  "source": "scripts/gt_gradient_editor_package_baseline.py",
+  "source_blob": "7c3abb891c28f47a1ddc5e72ebe3bdde4e3197ae",
+  "workflow": ".github/workflows/raft-gt-gradient-editor-package-baseline.yml",
+  "workflow_blob": "a7185fee721f42bca701817b04ff8eb4d7a8f6c3",
+  "planned_controls": 16,
+  "planned_new_controls": 4,
+  "scope": "Same licensed source-free compilation. Fixed five input paths; exact bytes vs changed vs missing, bounded JSON equality and exact editor version line, never use semantic checks to waive the strict byte gate. Original plugins absent. No raw file contents, original import or runtime claims.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect new per-input states and semantic checks; identify exact drift before any change to admission or original assembly isolation."
+}
