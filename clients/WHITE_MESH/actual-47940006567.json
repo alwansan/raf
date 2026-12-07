@@ -1,0 +1,86 @@
+{
+  "run_id": 47940006567,
+  "run_attempt": 1,
+  "job_id": 147050737979,
+  "head_sha": "e8729dd63c24538231f1f8ede447275466a421e9",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_receiver_identity_verified": false,
+    "actual_scene_argument_verified": false,
+    "actual_scene_load_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "provider_candidates": {
+      "instance_field": {
+        "associated_store_or_return_sites_with_leaf_multiplicity": 8,
+        "candidate_shape_counts": {
+          "unproved": 8
+        },
+        "declaration_states": {
+          "exact_declared_field": 8
+        },
+        "leaf_occurrences": 8,
+        "leaves_with_address_sites": 0,
+        "read_receiver_shapes": {
+          "direct_this_read": 6,
+          "other_or_unproved_read": 2
+        }
+      },
+      "method_result": {
+        "associated_store_or_return_sites_with_leaf_multiplicity": 0,
+        "candidate_shape_counts": {},
+        "declaration_states": {
+          "unresolved": 2
+        },
+        "leaf_occurrences": 2,
+        "leaves_with_address_sites": 0,
+        "read_receiver_shapes": {
+          "not_applicable": 2
+        }
+      },
+      "static_field": {
+        "associated_store_or_return_sites_with_leaf_multiplicity": 8,
+        "candidate_shape_counts": {
+          "unique_short_scene_name_candidate": 4,
+          "unproved": 4
+        },
+        "declaration_states": {
+          "exact_declared_field": 4
+        },
+        "leaf_occurrences": 4,
+        "leaves_with_address_sites": 0,
+        "read_receiver_shapes": {
+          "not_applicable": 4
+        }
+      }
+    },
+    "provider_leaf_occurrences": 14,
+    "reaching_definition_verified": false,
+    "scene_argument_receipt_reproduced": true,
+    "status": "OBSERVED_SCENE_PROVIDER_CANDIDATES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16113208892,
+    "name": "wm01-scene-provider-candidates-47940006567-1",
+    "size_in_bytes": 2845,
+    "digest": "sha256:e203e8d202cb49af102df6fe23d2c84991821f29f008de53c2aa493cc94567b2",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_reported": 26,
+    "python_tests_passed": 25,
+    "python_tests_skipped": 1,
+    "indexed_il": "pass"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
