@@ -1,4 +1,4 @@
-name: GT G6 original Gradient residual receiver shapes (CPU ONLY)
+name: GT G6 original Gradient exact residual endpoints (CPU ONLY)
 on:
   push:
     branches: [feature/android-native-port]
@@ -32,6 +32,7 @@ jobs:
             /scripts/gt_gradient_consumer_il_query.py
             /tools/gt_gradient_consumer_operands/Program.cs
             /tools/gt_gradient_consumer_cfg_actual/Program.cs
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-actual-47906316133.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-delta-actual-47904631570.json
             /tools/gt_gradient_consumer_cfg_actual/GradientConsumerCfgActual.csproj
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json
@@ -415,10 +416,11 @@ jobs:
           set -euo pipefail
           dotnet build tools/gt_gradient_consumer_operands/GradientConsumerOperands.csproj -c Release -o "$RUNNER_TEMP/gt-gradient-il-bin" > "$RUNNER_TEMP/gt-gradient-il-build.log" 2>&1 || { tail -30 "$RUNNER_TEMP/gt-gradient-il-build.log"; exit 2; }
           dotnet "$RUNNER_TEMP/gt-gradient-il-bin/GradientConsumerOperands.dll" --selftest
-      - name: Compile CFG scanner and gate original acquisition on 62 source-free controls
+      - name: Compile CFG scanner and gate original acquisition on 78 source-free controls
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_gradient_consumer_cfg_actual/Program.cs)" = f7a942df1341fadb3a97a4e0c8fc1191f538d0fe
+          test "$(git hash-object tools/gt_gradient_consumer_cfg_actual/Program.cs)" = b2241939bf5bac93e1d73be0c0246cecf67f6e10
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-actual-47906316133.json)" = 21e1ac6e89b399ac7b74ef7ad769e8c47a0b0dce
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-delta-actual-47904631570.json)" = 0d45b596fcfcc5632cf6f5bb755c1b10727d3097
           test "$(git hash-object tools/gt_gradient_consumer_cfg_actual/GradientConsumerCfgActual.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json)" = 2f1ffd0057a119bbca04bf0a8d9eb609cf3abb7c
@@ -428,9 +430,10 @@ jobs:
           grep -Fxq GT_GRADIENT_CONSUMER_OPERAND_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
           grep -Fxq GT_GRADIENT_CFG_SOURCE_FREE_SELFTEST_PASS=26 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
           grep -Fxq GT_GRADIENT_RESIDUAL_SELFTEST_PASS=12 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
+          grep -Fxq GT_GRADIENT_ENDPOINT_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
           if dotnet "$RUNNER_TEMP/gt-gradient-cfg-bin/GradientConsumerCfgActual.dll"; then exit 1; fi
           test ! -e Raft && test ! -e gt-light-reference-managed && test ! -e gt-light-reference-manifest
-          echo GT_GRADIENT_CFG_PREACQUISITION_CONTROLS_PASS=62
+          echo GT_GRADIENT_CFG_PREACQUISITION_CONTROLS_PASS=78
       - name: Obtain pinned original source manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -2007,6 +2010,7 @@ jobs:
           b=new.pop("operand_diagnostic")
           assert old==new and new["providers_rehashed"]==151
           assert all(new[k] is False for k in ("operand_dataflow_verified","runtime_reachability_verified","unity_import_verified","production","device","XAPK"))
+          endpoint=b.pop("endpoint_diagnostic")
           residual=b.pop("residual_diagnostic")
           d=b.pop("cfg_delta")
           assert set(a)==set(b) and a["bounded_basic_block_proof_only"] is True and b["bounded_basic_block_proof_only"] is False
@@ -2060,6 +2064,39 @@ jobs:
               assert sum(map(sum,m[1:]))==rejected
           counts(residual["evaluate_residual_origin_kinds"],8,9)
           assert sum(residual["evaluate_residual_origin_kinds"])==9
+          prior_residual=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-actual-47906316133.json"))
+          assert prior_residual["run"]==47906316133 and prior_residual["conclusion"]=="success" and prior_residual["observed"]==residual
+          print("GT_GRADIENT_RESIDUAL_EXACT_REPLAY_PASS")
+          assert set(endpoint)=={"scope","evaluate_endpoint_categories","evaluate_endpoint_counts","origin_categories","fields","direct_scalar_getters","unresolved_matching_field_operands","complete_write_coverage","runtime_identity_verified","new_dataflow_proof"}
+          assert endpoint["scope"]=="exact_scalar_vector_metadata_endpoints_selected_methods_only"
+          assert all(endpoint[k] is False for k in ("complete_write_coverage","runtime_identity_verified","new_dataflow_proof"))
+          assert endpoint["evaluate_endpoint_categories"]==["no_immediate_producer","scalar_exact_field","scalar_exact_direct_call","scalar_exact_nondirect_call","element_exact_vector_field","element_exact_vector_parameter","element_exact_vector_direct_call","element_exact_vector_local","element_unresolved_or_other","local","other"]
+          assert endpoint["origin_categories"]==["unresolved_or_other","parameter","exact_consumer_field","root_category","exact_array_category","element_other","exact_consumer_array_element_known_index","exact_consumer_array_element_unknown_index","integer_constant"]
+          ec=endpoint["evaluate_endpoint_counts"];counts(ec,11,9);assert sum(ec)==9
+          assert ec[1]<=4 and ec[2]+ec[3]<=1 and sum(ec[4:9])==3 and ec[9]==1
+          bound=new["instructions_scanned"];fr=endpoint["fields"];gr=endpoint["direct_scalar_getters"]
+          assert len(fr)<=ec[1]+ec[4] and len(gr)<=ec[2]
+          assert sum(r["evaluate_sites"] for r in fr if r["vector"])==ec[4]
+          assert sum(r["evaluate_sites"] for r in fr if not r["vector"])==ec[1]
+          for row in fr:
+              assert set(row)=={"vector","declared_static","evaluate_sites","reads","writes","addresses","cfg_rejected_write_sites","write_origin_counts"}
+              assert type(row["vector"]) is bool and type(row["declared_static"]) is bool
+              assert type(row["evaluate_sites"]) is int and 1<=row["evaluate_sites"]<=9
+              counts([row["reads"],row["writes"],row["addresses"],row["cfg_rejected_write_sites"]],4,bound)
+              assert row["reads"]>=row["evaluate_sites"] and row["cfg_rejected_write_sites"]<=row["writes"]
+              counts(row["write_origin_counts"],9,bound);assert sum(row["write_origin_counts"])==row["writes"] and row["write_origin_counts"][0]>=row["cfg_rejected_write_sites"]
+          assert sum(r["evaluate_sites"] for r in gr)==ec[2]
+          for row in gr:
+              assert set(row)=={"evaluate_sites","body_in_selected_methods","cfg_admitted","return_sites","return_origin_counts"}
+              assert type(row["body_in_selected_methods"]) is bool and type(row["cfg_admitted"]) is bool
+              assert type(row["evaluate_sites"]) is int and 1<=row["evaluate_sites"]<=9
+              counts([row["return_sites"]],1,bound);counts(row["return_origin_counts"],9,bound)
+              assert sum(row["return_origin_counts"])==row["return_sites"]
+              if not row["body_in_selected_methods"]: assert not row["cfg_admitted"] and row["return_sites"]==0
+              if not row["cfg_admitted"]: assert row["return_origin_counts"][0]==row["return_sites"]
+          counts([endpoint["unresolved_matching_field_operands"]],1,bound)
+          (root/"gt-light-reference-safe/gradient-endpoints.json").write_text(json.dumps(endpoint,sort_keys=True))
+          print("GT_GRADIENT_ENDPOINT_CENSUS "+json.dumps(endpoint,sort_keys=True))
           (root/"gt-light-reference-safe/gradient-residual.json").write_text(json.dumps(residual,sort_keys=True))
           print("GT_GRADIENT_RESIDUAL_CENSUS "+json.dumps(residual,sort_keys=True))
           (root/"gt-light-reference-safe/gradient-cfg-delta.json").write_text(json.dumps(out,sort_keys=True))
@@ -2100,5 +2137,6 @@ jobs:
             ${{ runner.temp }}/gt-light-reference-safe/gradient-consumer-il.json
             ${{ runner.temp }}/gt-light-reference-safe/gradient-cfg-delta.json
             ${{ runner.temp }}/gt-light-reference-safe/gradient-residual.json
+            ${{ runner.temp }}/gt-light-reference-safe/gradient-endpoints.json
           if-no-files-found: error
           retention-days: 7

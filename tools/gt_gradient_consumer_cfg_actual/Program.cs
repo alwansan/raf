@@ -345,6 +345,113 @@ static class Program {
         if(m.Body.Instructions.Any(i=>i.Operand is Instruction t&&positions.TryGetValue(t,out int n)&&n<=positions[i]||i.Operand is Instruction[] ts&&ts.Any(t=>positions.TryGetValue(t,out int z)&&z<=positions[i])))return 4;
         return 5;
     }
+
+    // Strict scalar and vector signatures. Cecil Resolve() can erase a
+    // TypeSpecification, so metadata identity alone is insufficient.
+    static bool ScalarGradient(TypeReference t,TypeDefinition g)=>t is not TypeSpecification&&ExactType(t,g);
+    static bool VectorGradient(TypeReference t,TypeDefinition g)=>t is ArrayType a&&a.IsVector&&ScalarGradient(a.ElementType,g);
+    static Instruction? ImmediateProducer(MethodDefinition m,Instruction site,int depth){
+        var leaders=Leaders(m);
+        if(depth<0||depth>128||leaders.Contains(site))return null;
+        int steps=0;
+        for(var ins=site.Previous;ins!=null&&++steps<=512;ins=ins.Previous){
+            var (pop,push)=Effect(m,ins);if(pop<0||push<0)return null;
+            if(depth<push)return ins;
+            depth=depth-push+pop;if(depth>128||leaders.Contains(ins))return null;
+        }
+        return null;
+    }
+    static int OriginCategory(Origin x)=>x.Kind switch {
+        2=>1,3=>2,4=>3,5=>4,6=>x.Consumer>=0&&x.Array>=0&&x.Root?(x.Index>=0?6:7):5,7=>8,_=>0};
+    sealed class EndpointField {
+        public readonly FieldDefinition Field;
+        public readonly bool Vector;
+        public int Sites,Reads,Writes,Addresses,RejectedWriteMethods;
+        public readonly int[] WriteOrigins=new int[9];
+        public EndpointField(FieldDefinition field,bool vector){Field=field;Vector=vector;}
+    }
+    sealed class EndpointMethod {
+        public readonly MethodDefinition Method;
+        public int Sites;
+        public EndpointMethod(MethodDefinition method){Method=method;}
+    }
+    sealed class Endpoints {
+        readonly Dictionary<(Guid,int),EndpointField> fields=new();
+        readonly Dictionary<(Guid,int),EndpointMethod> getters=new();
+        readonly int[] siteCategories=new int[11];
+        void AddField(FieldDefinition f,bool vector){
+            if(!fields.TryGetValue(Id(f),out var row)){row=new(f,vector);fields.Add(Id(f),row);}
+            Need(row.Vector==vector);row.Sites++;
+        }
+        void AddGetter(MethodDefinition d){
+            if(!getters.TryGetValue(IdM(d),out var row)){row=new(d);getters.Add(IdM(d),row);}row.Sites++;
+        }
+        static FieldDefinition? TypedField(Instruction? p,TypeDefinition g,bool vector){
+            if(p==null||!Read(p.OpCode.Code)||p.Operand is not FieldReference fr)return null;
+            var f=ResolveField(fr);return f!=null&&(vector?VectorGradient(f.FieldType,g):ScalarGradient(f.FieldType,g))?f:null;
+        }
+        static MethodDefinition? TypedCall(Instruction? p,TypeDefinition g,bool vector){
+            if(p==null||!Call(p.OpCode.Code)||p.Operand is not MethodReference mr)return null;
+            var d=ResolveMethod(mr);return d!=null&&(vector?VectorGradient(d.ReturnType,g):ScalarGradient(d.ReturnType,g))?d:null;
+        }
+        public int Classify(MethodDefinition m,Instruction site,TypeDefinition g){
+            var p=ImmediateProducer(m,site,1);if(p==null)return 0;
+            var f=TypedField(p,g,false);if(f!=null){AddField(f,false);return 1;}
+            var d=TypedCall(p,g,false);
+            if(d!=null){if(!DirectCall(p,d))return 3;AddGetter(d);return 2;}
+            if(p.OpCode.Code==Code.Ldelem_Ref){
+                var a=ImmediateProducer(m,p,1);if(a==null)return 8;
+                var af=TypedField(a,g,true);if(af!=null){AddField(af,true);return 4;}
+                int arg=ArgIndex(m,a)-(m.HasThis?1:0);
+                if(ArgIndex(m,a)>=0&&arg>=0&&arg<m.Parameters.Count&&VectorGradient(m.Parameters[arg].ParameterType,g))return 5;
+                var ad=TypedCall(a,g,true);if(ad!=null&&DirectCall(a,ad))return 6;
+                int n=Local(a);
+                if(LoadLocal(a.OpCode.Code)&&n>=0&&n<m.Body.Variables.Count&&VectorGradient(m.Body.Variables[n].VariableType,g))return 7;
+                return 8;
+            }
+            return LoadLocal(p.OpCode.Code)?9:10;
+        }
+        public void Observe(MethodDefinition m,Instruction site,TypeDefinition g)=>siteCategories[Classify(m,site,g)]++;
+        public object Report(MethodDefinition[] methods,Dictionary<(Guid,int),int> ci,Dictionary<(Guid,int),int> ai,(Guid,int) root){
+            var names=fields.Values.Select(x=>(x.Field.DeclaringType.FullName,x.Field.Name)).ToHashSet();
+            var selected=methods.Select(IdM).ToHashSet();
+            int unresolved=0;
+            foreach(var m in methods){
+                Trace? t=null;
+                foreach(var i in m.Body.Instructions){
+                    var c=i.OpCode.Code;
+                    if(i.Operand is not FieldReference fr||!(Read(c)||Write(c)||Address(c))||!names.Contains((fr.DeclaringType.FullName,fr.Name)))continue;
+                    var f=ResolveField(fr);if(f==null){unresolved++;continue;}
+                    if(!fields.TryGetValue(Id(f),out var row))continue;
+                    if(Read(c))row.Reads++;
+                    else if(Address(c))row.Addresses++;
+                    else if(Write(c)){
+                        row.Writes++;t??=new Trace(m,ci,ai,root,true);
+                        if(!t.CfgAdmitted)row.RejectedWriteMethods++;
+                        row.WriteOrigins[OriginCategory(t.Before(i,0))]++;
+                    }
+                }
+            }
+            var returns=new List<object>();
+            foreach(var row in getters.Values){
+                var m=row.Method;bool body=selected.Contains(IdM(m))&&m.HasBody;int n=0;bool admitted=false;var cats=new int[9];
+                if(body){
+                    var t=new Trace(m,ci,ai,root,true);admitted=t.CfgAdmitted;
+                    foreach(var ins in m.Body.Instructions.Where(i=>i.OpCode.Code==Code.Ret)){
+                        n++;cats[OriginCategory(t.Before(ins,0))]++;
+                    }
+                }
+                returns.Add(new {evaluate_sites=row.Sites,body_in_selected_methods=body,cfg_admitted=admitted,return_sites=n,return_origin_counts=cats});
+            }
+            return new {scope="exact_scalar_vector_metadata_endpoints_selected_methods_only",
+                evaluate_endpoint_categories=new[]{"no_immediate_producer","scalar_exact_field","scalar_exact_direct_call","scalar_exact_nondirect_call","element_exact_vector_field","element_exact_vector_parameter","element_exact_vector_direct_call","element_exact_vector_local","element_unresolved_or_other","local","other"},
+                evaluate_endpoint_counts=siteCategories,
+                origin_categories=new[]{"unresolved_or_other","parameter","exact_consumer_field","root_category","exact_array_category","element_other","exact_consumer_array_element_known_index","exact_consumer_array_element_unknown_index","integer_constant"},
+                fields=fields.Values.Select(x=>new {vector=x.Vector,declared_static=x.Field.IsStatic,evaluate_sites=x.Sites,reads=x.Reads,writes=x.Writes,addresses=x.Addresses,cfg_rejected_write_sites=x.RejectedWriteMethods,write_origin_counts=x.WriteOrigins}).ToArray(),
+                direct_scalar_getters=returns,unresolved_matching_field_operands=unresolved,
+                complete_write_coverage=false,runtime_identity_verified=false,new_dataflow_proof=false};
+        }
+    }
     static int ArrayCategory(Origin x)=>x.Kind==4?(x.Consumer>=0?2:x.Arg>=0?1:3):x.Kind==2?4:0;
     static int EvalCategory(Origin x){
         int c=x.Kind==6?(x.Consumer>=0&&x.Root&&x.Array>=0?3:x.Array>=0?2:x.Arg>=0?1:0):0;
@@ -371,6 +478,7 @@ static class Program {
         var arrayAdmission=new int[2];var evalAdmission=new int[2];
         var residualArrayShape=new int[6,13];var residualEvalShape=new int[6,13];
         var residualEvalOrigins=new int[8];
+        var endpoints=new Endpoints();
         foreach(var m in methods){
             if(!interesting.Contains(IdM(m)))continue;
             var old=new Trace(m,ci,ai,Id(root));
@@ -396,6 +504,7 @@ static class Program {
                         if(EvalCategory(receiver)==0){
                             residualEvalShape[RejectionShape(m,tr.CfgAdmitted),ShapeBefore(m,i,1,d.DeclaringType)]++;
                             Need(receiver.Kind>=0&&receiver.Kind<residualEvalOrigins.Length);residualEvalOrigins[receiver.Kind]++;
+                            endpoints.Observe(m,i,d.DeclaringType);
                         }
                         evals.Add((m,receiver));evalSites++;
                     }
@@ -450,7 +559,8 @@ static class Program {
                 array_residual_shape=Enumerable.Range(0,6).Select(i=>Enumerable.Range(0,13).Select(j=>residualArrayShape[i,j]).ToArray()).ToArray(),
                 evaluate_residual_shape=Enumerable.Range(0,6).Select(i=>Enumerable.Range(0,13).Select(j=>residualEvalShape[i,j]).ToArray()).ToArray(),
                 evaluate_residual_origin_kinds=residualEvalOrigins,
-                runtime_identity_verified=false,new_dataflow_proof=false}};
+                runtime_identity_verified=false,new_dataflow_proof=false},
+            endpoint_diagnostic=endpoints.Report(methods,ci,ai,Id(root))};
     }
     static object Run(string dir,string query) {
         using var doc=JsonDocument.Parse(File.ReadAllBytes(query));var q=doc.RootElement;
@@ -722,8 +832,40 @@ static class Program {
         var eh=Make("Eh",mod.TypeSystem.Void);nop=Instruction.Create(OpCodes.Nop);ret=Instruction.Create(OpCodes.Ret);Emit(eh,nop,ret);eh.Body.ExceptionHandlers.Add(new ExceptionHandler(ExceptionHandlerType.Finally){TryStart=nop,TryEnd=ret,HandlerStart=ret});Fixture(RejectionShape(eh,false)==2);
         Console.WriteLine("GT_GRADIENT_RESIDUAL_SELFTEST_PASS=12");
     }
+
+    static void EndpointSelftest(){
+        using var a=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("EndpointFixture",new Version(1,0)),"EndpointFixture",ModuleKind.Dll);
+        var mod=a.MainModule;var g=new TypeDefinition("UnityEngine","Gradient",TypeAttributes.Public|TypeAttributes.Class,mod.TypeSystem.Object);mod.Types.Add(g);
+        var o=new TypeDefinition("N","Owner",TypeAttributes.Public|TypeAttributes.Class,mod.TypeSystem.Object);mod.Types.Add(o);
+        var f=new FieldDefinition("F",FieldAttributes.Public|FieldAttributes.Static,g);o.Fields.Add(f);
+        var af=new FieldDefinition("A",FieldAttributes.Public|FieldAttributes.Static,new ArrayType(g));o.Fields.Add(af);
+        MethodDefinition Make(string name,TypeReference rt){var m=new MethodDefinition(name,MethodAttributes.Public|MethodAttributes.Static,rt);o.Methods.Add(m);return m;}
+        void Emit(MethodDefinition m,params Instruction[] ins){var il=m.Body.GetILProcessor();foreach(var i in ins)il.Append(i);}
+        var eval=new MethodDefinition("Evaluate",MethodAttributes.Public,mod.TypeSystem.Object);g.Methods.Add(eval);eval.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Single));Emit(eval,Instruction.Create(OpCodes.Ldnull),Instruction.Create(OpCodes.Ret));
+        var getter=Make("Get",g);Emit(getter,Instruction.Create(OpCodes.Ldsfld,f),Instruction.Create(OpCodes.Ret));
+        var writer=Make("Write",mod.TypeSystem.Void);Emit(writer,Instruction.Create(OpCodes.Ldnull),Instruction.Create(OpCodes.Stsfld,f),Instruction.Create(OpCodes.Ret));
+        var scalar=Make("Scalar",mod.TypeSystem.Object);Emit(scalar,Instruction.Create(OpCodes.Ldsfld,f),Instruction.Create(OpCodes.Ldc_R4,0f),Instruction.Create(OpCodes.Callvirt,eval),Instruction.Create(OpCodes.Ret));
+        var call=Make("Call",mod.TypeSystem.Object);Emit(call,Instruction.Create(OpCodes.Call,getter),Instruction.Create(OpCodes.Ldc_R4,0f),Instruction.Create(OpCodes.Callvirt,eval),Instruction.Create(OpCodes.Ret));
+        var vector=Make("Vector",mod.TypeSystem.Object);Emit(vector,Instruction.Create(OpCodes.Ldsfld,af),Instruction.Create(OpCodes.Ldc_I4_0),Instruction.Create(OpCodes.Ldelem_Ref),Instruction.Create(OpCodes.Ldc_R4,0f),Instruction.Create(OpCodes.Callvirt,eval),Instruction.Create(OpCodes.Ret));
+        var param=Make("Param",mod.TypeSystem.Object);param.Parameters.Add(new ParameterDefinition(new ArrayType(g)));Emit(param,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldc_I4_1),Instruction.Create(OpCodes.Ldelem_Ref),Instruction.Create(OpCodes.Ldc_R4,0f),Instruction.Create(OpCodes.Callvirt,eval),Instruction.Create(OpCodes.Ret));
+        var local=Make("Local",mod.TypeSystem.Object);local.Body.InitLocals=true;local.Body.Variables.Add(new VariableDefinition(new ArrayType(g)));Emit(local,Instruction.Create(OpCodes.Ldloc_0),Instruction.Create(OpCodes.Ldc_I4_2),Instruction.Create(OpCodes.Ldelem_Ref),Instruction.Create(OpCodes.Ldc_R4,0f),Instruction.Create(OpCodes.Callvirt,eval),Instruction.Create(OpCodes.Ret));
+        using var bytes=new MemoryStream();a.Write(bytes);bytes.Position=0;using var parsed=AssemblyDefinition.ReadAssembly(bytes);
+        var gt=parsed.MainModule.Types.Single(t=>t.Name=="Gradient");var ot=parsed.MainModule.Types.Single(t=>t.Name=="Owner");
+        Fixture(ScalarGradient(gt,gt));Fixture(!ScalarGradient(new ArrayType(gt),gt));Fixture(!ScalarGradient(new ByReferenceType(gt),gt));Fixture(VectorGradient(new ArrayType(gt),gt));Fixture(!VectorGradient(new ArrayType(gt,2),gt));
+        var ep=new Endpoints();
+        int Check(string name){var m=ot.Methods.Single(x=>x.Name==name);var ins=m.Body.Instructions.Single(i=>i.OpCode.Code==Code.Callvirt);int c=ep.Classify(m,ins,gt);return c;}
+        Fixture(Check("Scalar")==1);Fixture(Check("Call")==2);Fixture(Check("Vector")==4);Fixture(Check("Param")==5);Fixture(Check("Local")==7);
+        Fixture(OriginCategory(new Origin(6,Consumer:0,Array:0,Index:2,Root:true))==6);
+        Fixture(OriginCategory(new Origin(6,Consumer:0,Array:0,Root:true))==7);
+        var report=JsonSerializer.SerializeToElement(ep.Report(ot.Methods.ToArray(),new(),new(),(Guid.Empty,0)));
+        var rows=report.GetProperty("fields").EnumerateArray().ToArray();Fixture(rows.Length==2&&rows.Count(x=>x.GetProperty("vector").GetBoolean())==1);
+        Fixture(rows.Single(x=>!x.GetProperty("vector").GetBoolean()).GetProperty("writes").GetInt32()==1);
+        Fixture(report.GetProperty("direct_scalar_getters")[0].GetProperty("return_sites").GetInt32()==1);
+        Fixture(report.GetProperty("runtime_identity_verified").GetBoolean()==false);
+        Console.WriteLine("GT_GRADIENT_ENDPOINT_SELFTEST_PASS=16");
+    }
     static int Main(string[] args){
-        try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();ResidualSelftest();return 0;}
+        try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();ResidualSelftest();EndpointSelftest();return 0;}
             Need(args.Length==3&&new FileInfo(args[1]).Length<=1048576);
             var result=Run(args[0],args[1]);string json=JsonSerializer.Serialize(result);
             File.WriteAllText(args[2],json);Console.WriteLine("GT_GRADIENT_CFG_CENSUS "+json);return 0;

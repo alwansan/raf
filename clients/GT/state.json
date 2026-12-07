@@ -26,7 +26,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json",
-    "next": "CFG delta 47904631570 actual: six exact transfers, nine residual Evaluate; see clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-delta-actual-47904631570.json; new residual diagnostic clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-prepared.json",
+    "next": "Residual 47906316133 actual (4 fields, 3 elements, 1 return, 1 local); receipt clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-actual-47906316133.json; strict endpoint lineage prepared clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-endpoints-prepared.json",
     "failed_run": 47883901414,
     "failed_receipt_blob": "4273c1ca8c7dad2de5713c5d2c5e8522a0903dab",
     "fixture_changes": "Persist and parse fixture DLL before token identity; explicit source-free failure line; reject PopAll, mutable/byref arguments and argument-address loads; require exact array parameter shape for direct transfer joins. Run new controls before original checkout.",
@@ -460,7 +460,7 @@
       "unresolved_watched_field_operands": 0
     },
     "documentation_guard": {
-      "run": 47904631326,
+      "run": 47906316161,
       "conclusion": "success"
     }
   },
