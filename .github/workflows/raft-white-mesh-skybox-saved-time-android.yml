@@ -230,8 +230,11 @@ jobs:
           python3 -B -m tools.white_mesh_batch.wm01_skybox_saved_time_android stage --project wm01-runtime-project --editor-receipt "$RUNNER_TEMP/wm01-skybox-safe/saved-time-editor.json" --packet wm01-runtime-private/active-key-input-private.json --transport wm01-runtime-private/reflection-transport.sh --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-skybox-safe/saved-time-stage.json"
           bash -n wm01-runtime-private/reflection-transport.sh
           sudo rm -rf zip2-original wm01-skybox-private wm01-skybox-project wm01-sky-texture-private "$RUNNER_TEMP/wm01-texture-tools" "$RUNNER_TEMP/wm01-sample-smolv"
-          sudo rm -rf wm01-runtime-private wm01-runtime-project "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-base-pull.log" "$RUNNER_TEMP/wm01-runtime-docker-build.log"
-          docker image rm raft-wm01-skybox-native:local raft-wm01-android-runtime:local >/dev/null 2>&1 || true
+          docker image rm raft-wm01-skybox-native:local >/dev/null 2>&1 || true
+          test -f wm01-runtime-project/Assets/Resources/Wm01ActiveKeys.json
+          test -f wm01-runtime-project/Assets/Resources/Wm01SavedTimes.json
+          test -f wm01-runtime-private/active-key-input-private.json
+          test -d wm01-runtime-project/Packages && test -d wm01-runtime-project/ProjectSettings
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
           printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
@@ -308,4 +311,5 @@ jobs:
         if: always()
         run: |
           sudo rm -rf zip2-original "$RUNNER_TEMP/wm01-scalar-provider-tools" "$RUNNER_TEMP/wm01-sample-smolv" wm01-skybox-private wm01-skybox-project "$RUNNER_TEMP/wm01-skybox-safe" "$RUNNER_TEMP/wm01-skybox-docker" "$RUNNER_TEMP/wm01-skybox-pull.log" "$RUNNER_TEMP/wm01-skybox-docker.log"
-          docker image rm raft-wm01-skybox-native:local >/dev/null 2>&1 || true
+          sudo rm -rf wm01-runtime-private wm01-runtime-project "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-base-pull.log" "$RUNNER_TEMP/wm01-runtime-docker-build.log"
+          docker image rm raft-wm01-skybox-native:local raft-wm01-android-runtime:local >/dev/null 2>&1 || true
