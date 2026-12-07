@@ -42,3 +42,5 @@ Plan Guard 46595241147 on 8a2335a0 completed successfully after the seven-row mi
 
 
 2026-12-06: Proactively archive 15 superseded shared G6 checkpoint values to `ledger/20261206-common-03.json` blob `0fc722a816b6fd3661663bbc73443cdfdd2b4a3b`; exact logical per-key value replay against 7552bc631986c70fb63888a041f59af9cf7952a2 before recording actual 47614310866. Existing 31 manifests unchanged, new total 32, 256 KiB bound and guard code unchanged. Guard revalidation pending.
+
+2026-12-07: Plan Guard 47875000596/job146824196458 failed at unchanged 256 KiB JSON bound (plan 262504 bytes). Consolidated 6 small authenticated common parts and 9 superseded shared live checkpoints into `ledger/20261207-common-01.json` (blob `c6103648af16eb4d3cf51896d0855a5f9d8f641e`). Exact raw value-token and logical per-key replay before recording actual 47875000879. Old files retained; manifests 32 -> 27, plan/state 262504/253178 -> 236222/226896 bytes. Guard and acceptance rules unchanged; revalidation pending. Receipt `../sessions/20261129-top-material-engine-context/ledger-consolidation-repair-47875000596.json`.
