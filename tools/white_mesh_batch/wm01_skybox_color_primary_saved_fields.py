@@ -7,7 +7,6 @@ the runner. A nonserialized field's absence is not a runtime zero proof.
 import argparse,contextlib,json,math,struct,tempfile,unittest
 from pathlib import Path
 from tools.white_mesh_batch import wm01_skybox_saved_return_time_dependency as dep
-from tools.white_mesh_batch import wm01_skybox_color_saved_time_editor as editor
 
 targets=dep.targets
 source=targets.source
