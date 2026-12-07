@@ -1,0 +1,62 @@
+{
+  "run_id": 47919523328,
+  "run_attempt": 2,
+  "job_id": 146985476476,
+  "head_sha": "412a5766ab00586e4991ba2a08134e91e843f315",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_android_player": false,
+    "actual_branch_selection_verified": false,
+    "actual_curve_writer_value_verified": false,
+    "actual_time_inputs_verified": false,
+    "curve_comparison": {
+      "bit_equal_count": 0,
+      "candidate_rows": [
+        {
+          "candidate_ordinal": 0,
+          "saved_scalar_bit_equal": false,
+          "saved_scalar_numeric_equal": false
+        },
+        {
+          "candidate_ordinal": 1,
+          "saved_scalar_bit_equal": false,
+          "saved_scalar_numeric_equal": false
+        }
+      ],
+      "numeric_equal_count": 0,
+      "selected_curve_candidates_bit_equal": true
+    },
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_android_saved_time_receipt_checked": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_primary_saved_field_receipt_reproduced": true,
+    "original_runtime_numeric_value_verified": false,
+    "original_saved_time_editor_receipt_reproduced": true,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "saved_scalar_exact_both_roots": true,
+    "status": "OBSERVED_SAVED_SCALAR_CURVE_COMPARISON",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16105846608,
+    "name": "wm01-skybox-saved-scalar-curve-comparison-47919523328-2",
+    "size_in_bytes": 2768,
+    "digest": "sha256:f2ab58f3278ffee7c57f52f6c9bb3782c17b056a7f1f1449e4a2e52cf6f19f0b",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
