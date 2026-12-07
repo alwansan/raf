@@ -1,0 +1,90 @@
+{
+  "run_id": 47879412313,
+  "run_attempt": 1,
+  "job_id": 146839794255,
+  "head_sha": "55c6bdb86527645124c6accb6c7f27df9bae125b",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_branch_selection_verified": false,
+    "actual_time_inputs_verified": false,
+    "exact_saved_selectors": 4,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_pointer_receipt_reproduced": true,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_source_owners_rehashed": true,
+    "original_time_receipt_reproduced": true,
+    "phase": "complete",
+    "physical_phone": false,
+    "same_saved_selectors_across_roots": true,
+    "same_saved_selectors_between_providers": true,
+    "selector_rows": [
+      {
+        "body_bytes": 6552,
+        "path": "B_curve_array",
+        "saved_array_index_in_bounds": true,
+        "saved_selector_in_switch_range": true,
+        "saved_selector_value_exact": true,
+        "selected_return_kind": "array",
+        "state": "exact_saved_int32",
+        "target_ordinal": 0
+      },
+      {
+        "body_bytes": 6552,
+        "path": "C_gradient_array",
+        "saved_array_index_in_bounds": true,
+        "saved_selector_in_switch_range": true,
+        "saved_selector_value_exact": true,
+        "selected_return_kind": "array",
+        "state": "exact_saved_int32",
+        "target_ordinal": 0
+      },
+      {
+        "body_bytes": 6604,
+        "path": "B_curve_array",
+        "saved_array_index_in_bounds": true,
+        "saved_selector_in_switch_range": true,
+        "saved_selector_value_exact": true,
+        "selected_return_kind": "array",
+        "state": "exact_saved_int32",
+        "target_ordinal": 0
+      },
+      {
+        "body_bytes": 6604,
+        "path": "C_gradient_array",
+        "saved_array_index_in_bounds": true,
+        "saved_selector_in_switch_range": true,
+        "saved_selector_value_exact": true,
+        "selected_return_kind": "array",
+        "state": "exact_saved_int32",
+        "target_ordinal": 0
+      }
+    ],
+    "source_saved_array_returns": 4,
+    "source_saved_fallback_returns": 0,
+    "status": "OBSERVED_COLOR_SAVED_SELECTORS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16088510031,
+    "name": "wm01-skybox-color-saved-selectors-47879412313-1",
+    "size_in_bytes": 2815,
+    "digest": "sha256:1199f799608a4f81993e6e1d0350595afa48aa6920d0c6249861db2fe75ff0aa",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
