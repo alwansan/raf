@@ -1,0 +1,26 @@
+// Independent aggregate audit of official safe argument provenance; no original assets or private ZIP.
+import {readFileSync} from 'node:fs';
+function marker(log,name){const p=" "+name+" ";const rows=log.split(/\r?\n/).filter(l=>l.includes(p+"{")&&!l.includes("\u001b"));if(rows.length!==1)throw Error("marker "+name);return JSON.parse(rows[0].slice(rows[0].indexOf(p)+p.length));}
+export function audit(log,jobs,arts,boot,table,bootLog,tableLog,controlsLog){
+ const need=(x,m)=>{if(!x)throw Error(m)},norm=v=>Array.isArray(v)?v.map(norm):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,norm(v[k])])):v,eq=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b)),sum=o=>Object.values(o).reduce((s,v)=>s+v,0);
+ const j=jobs[0],a=arts[0],sha="9858379bf7ebddf5d6888e2917691db5bc9af7fe99bf1348f5917962bb79bfd1";
+ need(jobs.length===1&&j.id===147038231727&&j.status==="completed"&&j.conclusion==="success"&&j.steps.length===17&&j.steps.every(s=>s.status==="completed"&&s.conclusion==="success"),"job identity");
+ need(j.steps.some(s=>s.name==="Trace scene-load argument alternatives against exact BuildSettings")&&j.steps.some(s=>s.name==="Clean all private original shader, material, decoder and logs"),"measurement and cleanup");
+ need(arts.length===1&&a.id===16111713850&&a.name==="wm01-scene-load-argument-candidates-47936439132-1"&&a.size_in_bytes===2931&&a.digest==="sha256:"+sha&&a.workflow_run.id===47936439132&&a.workflow_run.head_sha==="cbfecde076a56c08821f40d7655608a426aa43ed"&&a.workflow_run.head_branch==="experiment/white-mesh-batch"&&!a.expired,"artifact identity");
+ need(log.includes("SHA256 digest of uploaded artifact zip is "+sha)&&log.includes("Artifact ID 16111713850"),"upload identity");
+ need(/Ran 26 tests in /.test(log)&&log.includes("OK (skipped=1)")&&log.includes("WM01_INDEXED_RETURN_AUTHORED_IL=PASS")&&/Ran 8 tests in /.test(controlsLog)&&/Z OK\r?\n/.test(controlsLog),"controls");
+ for(const [p,run,id,head,l,m] of [[boot,47932980298,147026050698,"b1f6d087102890801ba702a8f2178e1bc52ee6f5",bootLog,"WM01_SCENE_LOAD_BOOTSTRAP_ROUTES"],[table,47934741664,147032291336,"8c12147783d55336e5e624004c9d2a6e8bde9e34",tableLog,"WM01_ORIGINAL_BUILD_SCENE_TABLE"]])need(p.run_id===run&&p.job_id===id&&p.head_sha===head&&p.conclusion==="success"&&eq(p.observation,marker(l,m)),"exact prior "+run);
+ const w=marker(log,"WM01_SCENE_LOAD_ARGUMENT_CANDIDATES");need(w.status==="OBSERVED_SCENE_LOAD_ARGUMENT_CANDIDATES"&&w.phase==="complete"&&["measurement_complete","original_build_scene_table_receipt_reproduced","original_scene_load_receipt_reproduced"].every(k=>w[k]===true)&&["XAPK","actual_additive_scene_verified","game_runtime","original_managed_execution_verified","original_payload_exported","original_runtime_numeric_value_verified","original_scene_repair_verified","original_scene_selected","physical_phone","white_mesh_repair_verified"].every(k=>w[k]===false),"scope");
+ const q=w.argument_provenance,old=boot.observation.scene_load_provenance.public_scene_load_site_counts,tab=table.observation.scene_table;
+ need(q.scene_table_count===40&&q.scene_table_count===tab.scene_count&&tab.strict_body_exact===true&&tab.unique_nonempty_scene_count===40&&["actual_scene_argument_verified","complete_dynamic_caller_coverage_verified","scene_index_owner_mapping_verified"].every(k=>q[k]===false),"argument scope");
+ const expected=[
+ ["scene_load_explicit_additive",10,{instance_field:3,local:1,parameter:4,unproved_local:1,unproved_stack:1},{instance_field:3,method_result:1,parameter_no_declared_caller:4,unproved_local:1,unproved_stack:1}],
+ ["scene_load_single_or_default",6,{instance_field:1,parameter:5},{instance_field:1,parameter_no_declared_caller:4,static_field:2,unproved_stack:1}],
+ ["scene_load_mode_unproved",9,{parameter:9},{instance_field:4,method_result:1,parameter_no_declared_caller:14,static_field:2,unproved_local:1,unproved_stack:2}]];
+ need(q.mode_rows.length===3&&new Set(q.mode_rows.map(r=>r.mode)).size===3,"mode population");
+ let roots={},leaves={},sites=0;
+ for(const [mode,n,root,leaf] of expected){const r=q.mode_rows.find(r=>r.mode===mode);need(r&&r.sites===n&&n===sum(old[mode])&&eq(r.root_expression_counts,root)&&sum(root)===n&&eq(r.leaf_state_counts,leaf)&&sum(leaf)>=n,"mode partition "+mode);need(["sites_with_literal_candidate","sites_with_literal_and_unresolved_leaf","sites_with_one_declared_literal_and_no_unresolved_leaf"].every(k=>r[k]===0),"literal boundary "+mode);sites+=n;for(const [k,v] of Object.entries(root))roots[k]=(roots[k]||0)+v;for(const [k,v] of Object.entries(leaf))leaves[k]=(leaves[k]||0)+v;}
+ need(sites===25&&sum(roots)===25&&sum(leaves)===42&&eq(roots,{instance_field:4,local:1,parameter:18,unproved_local:1,unproved_stack:1})&&eq(leaves,{instance_field:8,method_result:2,parameter_no_declared_caller:22,unproved_local:2,unproved_stack:4,static_field:4}),"aggregate partition");
+ return {sites,roots,leaves,total_leaf_alternatives:sum(leaves),literal_sites:0,actual_scene_argument_verified:false};
+}
+if(process.argv.length===10){const [l,j,a,p,s,pl,sl,c]=process.argv.slice(2),read=x=>readFileSync(x,'utf8'),json=x=>JSON.parse(read(x));console.log(JSON.stringify(audit(read(l),json(j).jobs,json(a).artifacts,json(p),json(s),read(pl),read(sl),read(c)),null,2));}
