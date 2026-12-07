@@ -1,0 +1,119 @@
+{
+  "status": "ACTUAL_BOUNDED_LEDGER_CONSOLIDATION_PASS",
+  "base": "da614577b73c8a19bee0cb8d236f3957fba42480",
+  "failed_guard_run": 47875000596,
+  "failed_guard_job": 146824196458,
+  "reason": "unsafe_or_oversized_plan_document",
+  "original_max_json_bytes": 262144,
+  "original_max_manifest_parts": 32,
+  "before_plan_bytes": 262504,
+  "before_state_bytes": 253178,
+  "old_manifest_parts": 32,
+  "new_manifest_parts": 27,
+  "merged_old_parts": [
+    {
+      "path": "ledger/20261129-common-03.json",
+      "blob_sha": "66fd743b79fe73a974284871e7af3f4594046b27",
+      "keys": 4
+    },
+    {
+      "path": "ledger/20261129-common-04.json",
+      "blob_sha": "e31584c0ebfcd521ae5879bcfb47669bab3fea24",
+      "keys": 3
+    },
+    {
+      "path": "ledger/20261129-common-05.json",
+      "blob_sha": "c41687f4e413201cf63c173ac8ed57e77b9e7614",
+      "keys": 3
+    },
+    {
+      "path": "ledger/20261129-common-06.json",
+      "blob_sha": "2083702f4bc85218703d2d6eaf719a81f725b1bc",
+      "keys": 3
+    },
+    {
+      "path": "ledger/20261129-common-07.json",
+      "blob_sha": "6bde95421b03053bc5c509720064cc9056b6bae2",
+      "keys": 2
+    },
+    {
+      "path": "ledger/20261129-common-08.json",
+      "blob_sha": "ce177abead6ae1818bdb84f6af96208a699b9988",
+      "keys": 2
+    }
+  ],
+  "moved_live_keys": [
+    "latest_g6_original_managed_light_palette_gradient_original_join_keys_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_original_join_generated_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_original_join_header_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_original_join_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_owners_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_arrays_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_inputs_checkpoint",
+    "latest_g6_original_managed_light_palette_color_endpoints_checkpoint",
+    "latest_g6_original_managed_light_palette_color_writes_checkpoint"
+  ],
+  "new_part": {
+    "path": "ledger/20261207-common-01.json",
+    "blob_sha": "c6103648af16eb4d3cf51896d0855a5f9d8f641e",
+    "keys": [
+      "latest_g6_original_managed_light_palette_color_endpoints_checkpoint",
+      "latest_g6_original_managed_light_palette_color_writes_checkpoint",
+      "latest_g6_original_managed_light_palette_gradient_arrays_checkpoint",
+      "latest_g6_original_managed_light_palette_gradient_inputs_checkpoint",
+      "latest_g6_original_managed_light_palette_gradient_original_join_checkpoint",
+      "latest_g6_original_managed_light_palette_gradient_original_join_generated_checkpoint",
+      "latest_g6_original_managed_light_palette_gradient_original_join_header_checkpoint",
+      "latest_g6_original_managed_light_palette_gradient_original_join_keys_checkpoint",
+      "latest_g6_original_managed_light_palette_gradient_owners_checkpoint",
+      "latest_spectrum_allocation_cfg",
+      "latest_spectrum_allocation_finite",
+      "latest_spectrum_allocation_signature",
+      "latest_spectrum_blit_definition_join",
+      "latest_spectrum_blit_float_formats",
+      "latest_spectrum_blit_isolation",
+      "latest_spectrum_blit_pass_operand",
+      "latest_spectrum_blit_resource_identity",
+      "latest_spectrum_blit_target_probe",
+      "latest_spectrum_blit_texture_flow",
+      "latest_spectrum_field_store",
+      "latest_spectrum_producer_return",
+      "latest_spectrum_raster_isolation",
+      "latest_spectrum_source_blit_draw",
+      "latest_spectrum_vertex_builtin_raster",
+      "latest_spectrum_vertex_clip_probe",
+      "latest_spectrum_vertex_matrix_raster"
+    ]
+  },
+  "new_part_bytes": 46569,
+  "raw_value_roundtrip": true,
+  "logical_per_key_replay_before_new_actual": true,
+  "old_archive_files_retained": true,
+  "guard_code_unchanged": true,
+  "acceptance_rules_unchanged": true,
+  "actual_result_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-typed-prefix-actual-47875000879.json",
+  "actual_result_receipt_blob": "c549718ad9f80596537e6c3d648ecc92b0ac13c6",
+  "actual_observed": true,
+  "next": "Require unchanged plan guard to pass all 11 tests and source-backed check; verify no device or XAPK claims.",
+  "after_plan_bytes": 236222,
+  "after_state_bytes": 226896,
+  "head": "934f16dc80261a4b174dd6e338ce352a6a71e7fa",
+  "run": 47875825651,
+  "job": 146827086092,
+  "conclusion": "success",
+  "controls_passed": 11,
+  "entrypoint_links_valid": true,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/ledger-consolidation-repair-47875000596.json",
+  "prepared_receipt_blob": "55382fc78a3727c805b5ad58c29e67e1fe3d7c92",
+  "observed": {
+    "device_proof_workstreams": 0,
+    "milestones": 6,
+    "native_build_latest_result_unverified": true,
+    "original_source_sha_pinned": true,
+    "owner_device_water_error_count": 42229,
+    "remaining_postvendor_dummy_material_docs": 770,
+    "source_owner_count": 82,
+    "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+    "workstreams": 12
+  }
+}
