@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_palette_gradient_consumer_operands_checkpoint": {
-    "status": "PREPARED_CORRECTED_PERSISTED_FIXTURE_AND_OPERAND_PROVENANCE",
+    "status": "ACTUAL_ORIGINAL_AMBIENT_GRADIENT_BOUNDED_CONSUMER_OPERAND_PROVENANCE_PASS",
     "base": "eb17b53459e5d129cc896a7f87c932c7cfe9a4d1",
     "scanner": "tools/gt_gradient_consumer_operands/Program.cs",
     "scanner_blob": "123192cbb87c3709bd6cd2a0843e158ea597bf7c",
@@ -14,7 +14,7 @@
     "planned_new_controls": 16,
     "planned_total_controls": 570,
     "scope": "Replay exact IL census. Bounded backward stack origins in a single basic block, exact field identities, local stores only within same block without address alias, consumer root/array loads, exact Gradient[] direct nonvirtual argument transfer and Evaluate receiver element/index. Unresolved paths retained; no runtime or whole-CFG claim.",
-    "actual_observed": false,
+    "actual_observed": true,
     "gradient_values_verified": true,
     "scene_export_pointer_association_verified": true,
     "active_gradient_import_verified": false,
@@ -25,11 +25,440 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-retry-prepared.json",
-    "next": "Require 16 synthetic operand controls before private acquisition and exact prior source/IL replay; observe actual operand partition. Do not claim failed control cause confirmed until successful rerun.",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json",
+    "next": "Inspect the nine unresolved Evaluate receivers and three unresolved/other array receiver sites without changing prior proven joins. First add source-free bounded predecessor-origin controls (unique predecessor, equal/differing joins, loop, exception boundary, stack mismatch, local redefinition/address escape, byref/virtual and unknown index). Admit only identical exact origins across all reachable admitted predecessors; keep ambiguous paths and 14 unresolved call operands unresolved. Do not retry Unity activation until the documented blocker changes. Preserve G4 independent work and all G0–G6 open; no production/device/XAPK.",
     "failed_run": 47883901414,
     "failed_receipt_blob": "4273c1ca8c7dad2de5713c5d2c5e8522a0903dab",
-    "fixture_changes": "Persist and parse fixture DLL before token identity; explicit source-free failure line; reject PopAll, mutable/byref arguments and argument-address loads; require exact array parameter shape for direct transfer joins. Run new controls before original checkout."
+    "fixture_changes": "Persist and parse fixture DLL before token identity; explicit source-free failure line; reject PopAll, mutable/byref arguments and argument-address loads; require exact array parameter shape for direct transfer joins. Run new controls before original checkout.",
+    "head": "8559ed1ddd86bd41ff3fd1dcbc0c155bacfb2d89",
+    "run": 47885726682,
+    "job": 146862149859,
+    "artifact": 16090080696,
+    "artifact_sha256": "de5596a7e9eaf9df5fe44435a6fa746dc30b82d68f6142025d66d1ae6ee1709b",
+    "conclusion": "success",
+    "runner_guard_run": 47885726454,
+    "runner_guard_conclusion": "success",
+    "plan_guard_run": 47885726677,
+    "plan_guard_conclusion": "success",
+    "controls_total": 570,
+    "controls_passed": [
+      13,
+      8,
+      8,
+      12,
+      13,
+      12,
+      12,
+      12,
+      13,
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7,
+      12,
+      11,
+      10,
+      9,
+      10,
+      7,
+      10,
+      28,
+      129,
+      8,
+      16
+    ],
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-retry-prepared.json",
+    "prepared_receipt_blob": "427c8fe62df69e369040a1607276db33397e4ca7",
+    "exact_prior_aggregate_replayed": true,
+    "independent_aggregate_pass": true,
+    "cleanup_pass": true,
+    "providers_rehashed": 151,
+    "operand_dataflow_verified": false,
+    "observed": {
+      "XAPK": false,
+      "consumer_rows": [
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "bounded_call_evaluate": true,
+          "bounded_call_root_read": true,
+          "exact_declared_target_type": true,
+          "read_methods": 4,
+          "read_sites": 5,
+          "same_method_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": false,
+          "source_mode": "prefix",
+          "write_sites": 4
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "bounded_call_evaluate": true,
+          "bounded_call_root_read": true,
+          "exact_declared_target_type": true,
+          "read_methods": 6,
+          "read_sites": 128,
+          "same_method_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": true,
+          "source_mode": "prefix",
+          "write_sites": 3
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "bounded_call_evaluate": true,
+          "bounded_call_root_read": true,
+          "exact_declared_target_type": true,
+          "read_methods": 4,
+          "read_sites": 5,
+          "same_method_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": true,
+          "source_mode": "prefix",
+          "write_sites": 1
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "bounded_call_evaluate": true,
+          "bounded_call_root_read": true,
+          "exact_declared_target_type": true,
+          "read_methods": 4,
+          "read_sites": 5,
+          "same_method_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": false,
+          "source_mode": "prefix",
+          "write_sites": 4
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "bounded_call_evaluate": true,
+          "bounded_call_root_read": true,
+          "exact_declared_target_type": true,
+          "read_methods": 6,
+          "read_sites": 128,
+          "same_method_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": true,
+          "source_mode": "prefix",
+          "write_sites": 3
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "bounded_call_evaluate": true,
+          "bounded_call_root_read": true,
+          "exact_declared_target_type": true,
+          "read_methods": 4,
+          "read_sites": 5,
+          "same_method_array_reads": [
+            true,
+            true,
+            true
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": true,
+          "source_mode": "prefix",
+          "write_sites": 1
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "bounded_call_evaluate": false,
+          "bounded_call_root_read": false,
+          "exact_declared_target_type": true,
+          "read_methods": 3,
+          "read_sites": 3,
+          "same_method_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": false,
+          "source_mode": "full",
+          "write_sites": 0
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "bounded_call_evaluate": false,
+          "bounded_call_root_read": false,
+          "exact_declared_target_type": true,
+          "read_methods": 3,
+          "read_sites": 3,
+          "same_method_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": false,
+          "source_mode": "full",
+          "write_sites": 0
+        },
+        {
+          "address_sites": 0,
+          "bounded_call_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "bounded_call_evaluate": false,
+          "bounded_call_root_read": false,
+          "exact_declared_target_type": true,
+          "read_methods": 3,
+          "read_sites": 3,
+          "same_method_array_reads": [
+            false,
+            false,
+            false
+          ],
+          "same_method_evaluate": false,
+          "same_method_root_read": false,
+          "source_mode": "full",
+          "write_sites": 0
+        }
+      ],
+      "device": false,
+      "instructions_scanned": 491490,
+      "max_call_depth": 8,
+      "method_graph_only": true,
+      "methods_scanned": 19118,
+      "operand_dataflow_verified": false,
+      "operand_diagnostic": {
+        "array_receiver_categories": [
+          "unresolved_or_other",
+          "root_from_parameter",
+          "root_from_exact_consumer_field",
+          "root_other_receiver",
+          "nested_parameter_only"
+        ],
+        "array_receiver_rows": [
+          [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        "array_sites": 9,
+        "bounded_basic_block_proof_only": true,
+        "consumer_occurrence_transfer_rows": [
+          {
+            "exact_call_parameter_to_evaluate": [
+              0,
+              0,
+              0
+            ],
+            "source_mode": "prefix"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              3,
+              3,
+              3
+            ],
+            "source_mode": "prefix"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              0,
+              0,
+              0
+            ],
+            "source_mode": "prefix"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              0,
+              0,
+              0
+            ],
+            "source_mode": "prefix"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              3,
+              3,
+              3
+            ],
+            "source_mode": "prefix"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              0,
+              0,
+              0
+            ],
+            "source_mode": "prefix"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              0,
+              0,
+              0
+            ],
+            "source_mode": "full"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              0,
+              0,
+              0
+            ],
+            "source_mode": "full"
+          },
+          {
+            "exact_call_parameter_to_evaluate": [
+              0,
+              0,
+              0
+            ],
+            "source_mode": "full"
+          }
+        ],
+        "direct_array_argument_sites": 3,
+        "direct_evaluate_by_array": [
+          0,
+          0,
+          0
+        ],
+        "evaluate_receiver_categories": [
+          "unresolved_or_other",
+          "parameter_array_element",
+          "exact_array_other_receiver",
+          "exact_consumer_array_constant_index",
+          "exact_consumer_array_unknown_index"
+        ],
+        "evaluate_receiver_counts": [
+          9,
+          3,
+          0,
+          0,
+          0
+        ],
+        "evaluate_sites": 12,
+        "joined_index_rows": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "runtime_reachability_verified": false
+      },
+      "production": false,
+      "providers_rehashed": 151,
+      "resolved_evaluate_sites": 12,
+      "runtime_reachability_verified": false,
+      "selected_assemblies": 1,
+      "target_array_read_sites": [
+        3,
+        3,
+        3
+      ],
+      "target_root_read_sites": 29,
+      "unique_consumer_fields": 4,
+      "unity_import_verified": false,
+      "unresolved_evaluate_sites": 0,
+      "unresolved_selected_call_operands": 14,
+      "unresolved_watched_field_operands": 0
+    }
   },
   "latest_g6_original_managed_light_palette_gradient_consumer_il_checkpoint": {
     "status": "ACTUAL_ORIGINAL_AMBIENT_GRADIENT_SIX_SCENE_FIELD_OCCURRENCES_STATIC_CALL_GRAPH_PASS",
