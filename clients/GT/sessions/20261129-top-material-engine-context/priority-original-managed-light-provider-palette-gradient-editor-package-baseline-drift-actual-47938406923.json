@@ -1,0 +1,133 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_PACKAGE_PIN_DRIFT_LOCALIZED_STRICT_GATE_REJECTED",
+  "base": "019e0a3e6a0bec71e3d88ef2d1314887fba5e2ad",
+  "prior_run": 47933240121,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-actual-47933240121.json",
+  "prior_receipt_blob": "9912f932587b4faec52c32de79d7d0189d7d0739",
+  "source": "scripts/gt_gradient_editor_package_baseline.py",
+  "source_blob": "7c3abb891c28f47a1ddc5e72ebe3bdde4e3197ae",
+  "workflow": ".github/workflows/raft-gt-gradient-editor-package-baseline.yml",
+  "workflow_blob": "a7185fee721f42bca701817b04ff8eb4d7a8f6c3",
+  "planned_controls": 16,
+  "planned_new_controls": 4,
+  "scope": "Same licensed source-free compilation. Fixed five input paths; exact bytes vs changed vs missing, bounded JSON equality and exact editor version line, never use semantic checks to waive the strict byte gate. Original plugins absent. No raw file contents, original import or runtime claims.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Capture bounded manifest and version immediately before targeted Unity invocation and compare staged/pre-invocation/final phases. Classify exact requested dependency changes, extra keys, built-in and other added packages; keep strict final gate, no original plugin or runtime inference.",
+  "head": "bb592c05fbc83808d281520759b767d7334f8383",
+  "run": 47938406923,
+  "job": 147045109778,
+  "artifact": 16111519115,
+  "artifact_sha256": "0e27764693bb07b68b1a718908eb37a3ab12645b1df315a8b7c600a1bae2d4e7",
+  "conclusion": "failure",
+  "runner_guard_run": 47938406752,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47938406742,
+  "plan_guard_conclusion": "success",
+  "controls_passed": 16,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-drift-prepared.json",
+  "prepared_receipt_blob": "1b9a65ce4550ff800bac695ce47b75cc78306e95",
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-drift-actual-47938406923.json",
+  "observed": {
+    "XAPK": false,
+    "actual_original_import_verified": false,
+    "device": false,
+    "editor_log": {
+      "allowlisted_package_locations": [],
+      "compilation_failed": false,
+      "compiler_codes": [],
+      "compiler_error_lines": 0,
+      "location_categories": [
+        "com.unity.ugui",
+        "com.unity.textmeshpro",
+        "com.unity.inputsystem",
+        "builtin_module",
+        "other_package",
+        "authored_probe",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "present": true,
+      "within_bound": true
+    },
+    "editor_outcome": "success",
+    "editor_stdout": {
+      "allowlisted_package_locations": [],
+      "compilation_failed": false,
+      "compiler_codes": [],
+      "compiler_error_lines": 0,
+      "location_categories": [
+        "com.unity.ugui",
+        "com.unity.textmeshpro",
+        "com.unity.inputsystem",
+        "builtin_module",
+        "other_package",
+        "authored_probe",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "present": true,
+      "within_bound": true
+    },
+    "guard_verified": true,
+    "input_drift": 2,
+    "input_pin_names": [
+      "manifest",
+      "editor_asmdef",
+      "project_version",
+      "authored_probe",
+      "authored_smoke"
+    ],
+    "input_pin_states": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "input_semantic_checks": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "original_game_plugins_absent": true,
+    "package_baseline_pass": false,
+    "package_names": [
+      "com.unity.ugui",
+      "com.unity.textmeshpro",
+      "com.unity.inputsystem"
+    ],
+    "production": false,
+    "requested_package_versions_exact": [
+      true,
+      true,
+      true
+    ],
+    "scope": "source_free_exact_prior_package_manifest_and_authored_probe",
+    "smoke_executed": true,
+    "source_free": true
+  }
+}

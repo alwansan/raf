@@ -67,6 +67,39 @@ def version_matches(path):
 def semantic_checks(project,manifest,asmdef,states):
     # Diagnostic only: the original exact-byte admission gate remains unchanged.
     return [json_matches(project/INPUTS[0],manifest),json_matches(project/INPUTS[1],asmdef),version_matches(project/INPUTS[2]),states[3]==0,states[4]==0]
+def unique_object(pairs):
+    out={}
+    for k,v in pairs:
+        need(k not in out,"duplicate_json_key")
+        out[k]=v
+    return out
+def bounded_manifest(path):
+    try:
+        if not path.is_file() or not 0<path.stat().st_size<=1024*1024:return None
+        m=json.loads(path.read_text(encoding="utf8"),object_pairs_hook=unique_object)
+        if type(m) is not dict or len(m)>64:return None
+        d=m.get("dependencies")
+        if type(d) is not dict or len(d)>256:return None
+        if not all(re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,127}",k) and type(v) is str and 0<len(v)<=1024 for k,v in d.items()):return None
+        return m
+    except (OSError,UnicodeError,ValueError):return None
+def manifest_delta(expected,actual):
+    # Only count and allowlisted state output: never publish arbitrary package names or values.
+    if actual is None:return {"valid":False,"requested_package_states":[3]*3,"requested_module_counts":[0]*3,"added_dependency_counts":[0]*2,"extra_top_level_keys":0}
+    a=expected["dependencies"];b=actual["dependencies"]
+    state=lambda k:2 if k not in b else int(a[k]!=b[k])
+    modules=[k for k in a if k.startswith("com.unity.modules.")]
+    extras=set(b)-set(a)
+    return {"valid":True,"requested_package_states":[state(k) for k in PACKAGES],"requested_module_counts":[sum(state(k)==i for k in modules) for i in range(3)],"added_dependency_counts":[sum(k.startswith("com.unity.modules.") for k in extras),sum(not k.startswith("com.unity.modules.") for k in extras)],"extra_top_level_keys":len(set(actual)-set(expected))}
+def phase_files(a,manifest,pins):
+    pre=a.private/"pre-editor"
+    paths=[(pre/"manifest.json",pre/"ProjectVersion.txt"),(a.project/INPUTS[0],a.project/INPUTS[2])]
+    # Compare both observations against the original staged inputs and report only safe aggregates.
+    def state(p,f):
+        if not p.is_file():return 2
+        if not 0<p.stat().st_size<=1024*1024:return 3
+        return int(pin(p)!=pins[f])
+    return {"phase_names":["before_target_editor","after_target_editor"],"byte_states":[[state(m,INPUTS[0]),state(v,INPUTS[2])] for m,v in paths],"manifest_deltas":[manifest_delta(manifest,bounded_manifest(m)) for m,v in paths],"version_line_exact":[version_matches(v) for m,v in paths]}
 def stage(a):
     manifest,asmdef=literals(a.source)
     need(not a.project.exists() and not a.private.exists(),"fresh")
@@ -88,6 +121,7 @@ def verify(a):
     states=input_states(a.project,q["pins"])
     drift=sum(x!=0 for x in states)
     semantics=semantic_checks(a.project,manifest,asmdef,states)
+    phases=phase_files(a,manifest,q["pins"])
     guard=a.private/"editor-output-private";result=a.private/"package-smoke-result.txt"
     guarded=guard.is_file() and guard.read_text().strip()==a.run
     ran=result.is_file() and result.read_text().splitlines()==[a.run,"2021.3.45f2"]
@@ -97,7 +131,7 @@ def verify(a):
     if lock.is_file() and lock.stat().st_size<=1024*1024:deps=json.loads(lock.read_text()).get("dependencies",{})
     package_versions=[type(deps.get(k)) is dict and deps[k].get("version")==manifest["dependencies"][k] for k in PACKAGES]
     exact=bool(a.outcome=="success" and guarded and ran and no_game_plugins and drift==0 and all(package_versions) and logs[0]["within_bound"] and all(not x["compilation_failed"] for x in logs))
-    report={"scope":"source_free_exact_prior_package_manifest_and_authored_probe","source_free":True,"original_game_plugins_absent":no_game_plugins,"input_drift":drift,"input_pin_names":list(PIN_NAMES),"input_pin_states":states,"input_semantic_checks":semantics,"editor_outcome":a.outcome,"guard_verified":guarded,"smoke_executed":ran,"package_names":list(PACKAGES),"requested_package_versions_exact":package_versions,"editor_log":logs[0],"editor_stdout":logs[1],"package_baseline_pass":exact,"actual_original_import_verified":False,"production":False,"device":False,"XAPK":False}
+    report={"scope":"source_free_exact_prior_package_manifest_and_authored_probe","source_free":True,"original_game_plugins_absent":no_game_plugins,"input_drift":drift,"input_pin_names":list(PIN_NAMES),"input_pin_states":states,"input_semantic_checks":semantics,"phase_diagnostics":phases,"editor_outcome":a.outcome,"guard_verified":guarded,"smoke_executed":ran,"package_names":list(PACKAGES),"requested_package_versions_exact":package_versions,"editor_log":logs[0],"editor_stdout":logs[1],"package_baseline_pass":exact,"actual_original_import_verified":False,"production":False,"device":False,"XAPK":False}
     write(a.report,report);print("GT_GRADIENT_PACKAGE_BASELINE_CENSUS "+json.dumps(report,sort_keys=True))
     return 0 if exact else 2
 def selftest(a):
@@ -128,7 +162,19 @@ def selftest(a):
         try:input_states(p,{**pins,"unexpected":"0"*64})
         except ValueError as e:need(str(e)=="pin_schema","pin_rejection_fixture")
         else:raise ValueError("pin_rejection_fixture")
-    print("GT_GRADIENT_PACKAGE_BASELINE_SELFTEST_PASS=16")
+    q=manifest_delta(m,m)
+    need(q["valid"] and q["requested_package_states"]==[0,0,0] and sum(q["requested_module_counts"])==len(m["dependencies"])-3 and q["added_dependency_counts"]==[0,0],"phase_exact_fixture")
+    altered=json.loads(json.dumps(m));altered["dependencies"][PACKAGES[0]]="9.9.9";del altered["dependencies"][PACKAGES[1]]
+    module=next(k for k in m["dependencies"] if k.startswith("com.unity.modules."));del altered["dependencies"][module]
+    altered["dependencies"]["com.unity.modules.gtcontrol"]="1.0.0";altered["dependencies"]["com.example.gtcontrol"]="private-value";altered["other"]=True
+    q=manifest_delta(m,altered)
+    need(q["requested_package_states"]==[1,2,0] and q["requested_module_counts"][2]==1 and q["added_dependency_counts"]==[1,1] and q["extra_top_level_keys"]==1 and "private-value" not in json.dumps(q) and "gtcontrol" not in json.dumps(q),"phase_delta_fixture")
+    with tempfile.TemporaryDirectory() as t:
+        p=Path(t)/"m.json";p.write_text('{"dependencies":{"a":"1","a":"2"}}',encoding="utf8");need(bounded_manifest(p) is None,"duplicate_key_fixture")
+        p.write_text('{"dependencies":{"a":42}}',encoding="utf8");need(bounded_manifest(p) is None,"invalid_dependency_fixture")
+        p.write_text(json.dumps(m),encoding="utf8");need(bounded_manifest(p)==m,"bounded_manifest_fixture")
+    need(manifest_delta(m,None)["requested_package_states"]==[3]*3 and not manifest_delta(m,None)["valid"],"missing_phase_fixture")
+    print("GT_GRADIENT_PACKAGE_BASELINE_SELFTEST_PASS=22")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("selftest","stage","verify"))
     for k in ("source","probe","smoke","project","private","report"):p.add_argument("--"+k,type=Path)
