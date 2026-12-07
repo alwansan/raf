@@ -26,7 +26,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json",
-    "next": "ACTUAL 57 direct typed references / 17 assets, 47934841126; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-reference-census-actual-47934841126.json; next join exact declared consumer fields and same-instance export without repeating census.",
+    "next": "57 direct source refs actual 47934841126; same-instance exact declared scene field and export target join prepared clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-scene-export-join-prepared.json",
     "failed_run": 47883901414,
     "failed_receipt_blob": "4273c1ca8c7dad2de5713c5d2c5e8522a0903dab",
     "fixture_changes": "Persist and parse fixture DLL before token identity; explicit source-free failure line; reject PopAll, mutable/byref arguments and argument-address loads; require exact array parameter shape for direct transfer joins. Run new controls before original checkout.",
