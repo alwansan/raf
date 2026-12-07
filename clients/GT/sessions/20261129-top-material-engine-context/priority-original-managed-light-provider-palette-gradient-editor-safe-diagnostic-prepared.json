@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_ORIGINAL_GRADIENT_EDITOR_SAFE_FAILURE_DIAGNOSTIC_RETRY",
+  "base": "10b278fd8a4d9881c563c73c44a62cceb74794e5",
+  "prior_failed_run": 47921861163,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-scoped-activation-failed-47921861163.json",
+  "prior_receipt_blob": "ab8f3bd33e039da25d6ff39be46a3961ba70bb14",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-palette-gradient-editor-import.yml",
+  "source": "scripts/gt_gradient_original_editor_import.py",
+  "source_blob": "e5924151917b621944fea313696ab9908ee747d9",
+  "editor_probe": "tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs",
+  "editor_probe_blob": "254cdb99390214e29b2ce77da4f5cef834c8f651",
+  "planned_new_controls": 5,
+  "scope": "Existing licensed Unity environment and source/asset import checks unchanged. Restore runner ownership for container-created outputs using the already-proven SH workflow chown pattern; bounded compiler CS code and fixed failure categories only; explicit editor stage ID; preserve safe diagnostic artifacts on failure while restoring failure status; no private logs uploaded and no weakened active import acceptance.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe safe failure categories and active import result. Do not repeat unchanged if blocked."
+}

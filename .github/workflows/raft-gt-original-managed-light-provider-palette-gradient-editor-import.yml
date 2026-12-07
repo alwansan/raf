@@ -1,4 +1,4 @@
-name: GT G6 original ambient Gradient isolated Unity import (NO PLAYER)
+name: GT G6 original ambient Gradient isolated Unity failure diagnostic (NO PLAYER)
 on:
   push:
     branches: [feature/android-native-port]
@@ -166,8 +166,8 @@ jobs:
           test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-owners-actual-47677596639.json)" = b03aa114b1a9adbba64acb4e40985577086dfe80
           python3 -m scripts.gt_gradient_original_script_join_export_capture --selftest
-          test "$(git hash-object scripts/gt_gradient_original_editor_import.py)" = 719b1ccc03044ce1f3d6351aa77ff923db3e0cfa
-          test "$(git hash-object tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs)" = 6478f868c42acc53b6700afe40c85b053ed55e31
+          test "$(git hash-object scripts/gt_gradient_original_editor_import.py)" = e5924151917b621944fea313696ab9908ee747d9
+          test "$(git hash-object tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs)" = 254cdb99390214e29b2ce77da4f5cef834c8f651
           test "$(git hash-object tools/gt_gradient_original_editor/private-editor.sh)" = 4b2917977205e82f392b09d58ea9e32adc176f50
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-consumer-export-actual-47877875648.json)" = 051119a53bdd839c9cb4b09c542c6af533b98f3e
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-export-join-actual-47683728172.json)" = 0db010ecbeaeca23271a0c2f687a30524511757b
@@ -1959,17 +1959,42 @@ jobs:
             -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
             -gtMipPrivate /github/workspace/gt-mip-import-private
       - name: Verify actual editor result and rehash private source and export
+        id: gradient_verify
+        continue-on-error: true
         env:
           UNITY_OUTCOME: ${{ steps.gradient_unity.outcome }}
         run: |
           set -euo pipefail
           umask 077
-          python3 -m scripts.gt_gradient_original_editor_import --verify --managed "$RUNNER_TEMP/gt-light-reference-staged" --stage gt-gradient-editor-project --private gt-mip-import-private --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME" --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-editor-import.json" > "$RUNNER_TEMP/gt-gradient-editor-verify.private.log" 2>&1 || { echo GT_GRADIENT_EDITOR_VERIFICATION_INCONCLUSIVE; exit 2; }
+          sudo chown -hR "$(id -u):$(id -g)" gt-gradient-editor-project gt-mip-import-private
+          python3 -m scripts.gt_gradient_original_editor_import --verify --managed "$RUNNER_TEMP/gt-light-reference-staged" --stage gt-gradient-editor-project --private gt-mip-import-private --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME" --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-editor-import.json" --diagnostic "$RUNNER_TEMP/gt-light-reference-safe/gradient-editor-failure-diagnostic.json" > "$RUNNER_TEMP/gt-gradient-editor-verify.private.log" 2>&1 || result=$?
+          result="${result:-0}"
+          test -s "$RUNNER_TEMP/gt-light-reference-safe/gradient-editor-failure-diagnostic.json"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-light-reference-safe/gradient-editor-failure-diagnostic.json").read_text())
+          assert set(d)=={"scope","verification_failure","editor_outcome","editor_log","editor_stdout","private_stage_marker_present","editor_result_file_present","verification_report_present","production","device","XAPK"}
+          assert d["scope"]=="bounded_editor_failure_diagnostic_no_private_payload" and d["verification_failure"] in ("none","permission","missing_input","invalid_json","run","export_drift","managed_drift","private_drift","result_bound","result_schema","result_partition","other")
+          assert d["editor_outcome"] in ("success","failure","cancelled","skipped","unknown")
+          for k in ("editor_log","editor_stdout"):
+              r=d[k];assert set(r)=={"present","within_bound","compiler_codes","compiler_error_lines","method_missing","compilation_failed","assembly_load_failure"}
+              assert all(type(r[t]) is bool for t in ("present","within_bound","method_missing","compilation_failed","assembly_load_failure"))
+              assert len(r["compiler_codes"])<=64 and all(type(v) is str and re.fullmatch(r"CS[0-9]{4}",v) for v in r["compiler_codes"])
+              assert type(r["compiler_error_lines"]) is int and 0<=r["compiler_error_lines"]<=100000
+          assert all(type(d[k]) is bool for k in ("private_stage_marker_present","editor_result_file_present","verification_report_present")) and all(d[k] is False for k in ("production","device","XAPK"))
+          print("GT_GRADIENT_EDITOR_FAILURE_DIAGNOSTIC "+json.dumps(d,sort_keys=True))
+          PY
+          if [ "$result" != 0 ]; then
+            echo GT_GRADIENT_EDITOR_VERIFICATION_INCONCLUSIVE
+          fi
+          if [ ! -s "$RUNNER_TEMP/gt-light-reference-safe/gradient-editor-import.json" ]; then exit 2; fi
           python3 - <<'PY'
           import json,os
           from pathlib import Path
           q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-light-reference-safe/gradient-editor-import.json").read_text())
-          assert set(q)=={"editor_outcome","editor_guard","editor_result_present","flags","counts","destination_kind","original_plugin_meta_exact","managed_dlls_rehashed","external_dependencies","input_drift","original_export_unchanged","original_private_unchanged","active_gradient_import_verified","unchanged_export_script_binding_verified","diagnostic_remap_only","full_scene_import_verified","runtime_reachability_verified","production","device","XAPK"}
+          assert set(q)=={"editor_failure_stage","editor_outcome","editor_guard","editor_result_present","flags","counts","destination_kind","original_plugin_meta_exact","managed_dlls_rehashed","external_dependencies","input_drift","original_export_unchanged","original_private_unchanged","active_gradient_import_verified","unchanged_export_script_binding_verified","diagnostic_remap_only","full_scene_import_verified","runtime_reachability_verified","production","device","XAPK"}
+          assert q["editor_failure_stage"] in ("none","argument_or_guard","plugin_digest","script_lookup","script_tuple","source_digest","projection_pointer","asset_import","asset_identity","root_field","gradient_array","source_recheck","other")
           assert q["original_export_unchanged"] and q["original_private_unchanged"]
           assert all(q[k] is False for k in ("full_scene_import_verified","runtime_reachability_verified","production","device","XAPK"))
           f=q["flags"];c=q["counts"]
@@ -1984,6 +2009,7 @@ jobs:
           assert not q["active_gradient_import_verified"] or (q["editor_outcome"]=="success" and q["editor_guard"] and q["editor_result_present"] and q["input_drift"]==0 and c["arrays"]==3 and all(c[k]==9 for k in c if k!="arrays"))
           print("GT_GRADIENT_EDITOR_IMPORT_CENSUS "+json.dumps(q,sort_keys=True))
           PY
+          test "$result" = 0
       - name: Remove all private source and temporary managed tools
         if: always()
         run: |
@@ -2003,7 +2029,7 @@ jobs:
           test ! -e gt-light-reference-managed && test ! -e gt-light-reference-manifest && test ! -e "$RUNNER_TEMP/gt-light-reference-staged"
           echo GT_MANAGED_LIGHT_PROVIDER_PRIVATE_CLEANUP_PASS
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always() && steps.gradient_verify.outcome != 'skipped'
         with:
           name: gt-managed-light-palette-gradient-editor-import-safe
           path: |
@@ -2011,5 +2037,9 @@ jobs:
             ${{ runner.temp }}/gt-light-reference-safe/gradient-join.json
             ${{ runner.temp }}/gt-light-reference-safe/gradient-export-join.json
             ${{ runner.temp }}/gt-light-reference-safe/gradient-editor-import.json
+            ${{ runner.temp }}/gt-light-reference-safe/gradient-editor-failure-diagnostic.json
           if-no-files-found: error
           retention-days: 7
+      - name: Preserve failure status after safe diagnostic upload
+        if: always() && steps.gradient_verify.outcome != 'skipped'
+        run: test '${{ steps.gradient_verify.outcome }}' = success

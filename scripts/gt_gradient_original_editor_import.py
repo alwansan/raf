@@ -107,6 +107,33 @@ def prepare(a):
     state=dict(run=a.run,inputs=inputs,managed_pins={k:list(v) for k,v in pins.items()},export_pins={str(p):list(fingerprint(p)) for p in (asset,am,script,sm)},private_pins={k:list(fingerprint(a.private/k)) for k in ("query.json","source.asset","source.asset.meta")},destination=dest,plugin_meta_exact=plugin_meta_exact,external=len(external))
     write(a.private/"stage-state.json",state)
     print("GT_GRADIENT_EDITOR_PREPARED "+json.dumps({"destination_kind":dest,"original_plugin_meta_exact":plugin_meta_exact,"managed_dlls":len(pins),"external_dependencies":len(external),"private_asset_verified":True},sort_keys=True))
+# Only fixed categories and compiler diagnostic codes leave the private runner.
+# Never print paths, source text, assembly/class names or exception messages.
+VERIFY_FAILURES=("none","permission","missing_input","invalid_json","run","export_drift","managed_drift","private_drift","result_bound","result_schema","result_partition","other")
+EDITOR_FAILURES=("none","argument_or_guard","plugin_digest","script_lookup","script_tuple","source_digest","projection_pointer","asset_import","asset_identity","root_field","gradient_array","source_recheck","other")
+def diagnostic_log(path):
+    safe(path)
+    if not path.is_file():return {"present":False,"within_bound":False,"compiler_codes":[],"compiler_error_lines":0,"method_missing":False,"compilation_failed":False,"assembly_load_failure":False}
+    if not 0<path.stat().st_size<=32*1024*1024:return {"present":True,"within_bound":False,"compiler_codes":[],"compiler_error_lines":0,"method_missing":False,"compilation_failed":False,"assembly_load_failure":False}
+    text=path.read_text(encoding="utf-8",errors="replace")
+    codes=re.findall(r"\berror\s+(CS[0-9]{4})\b",text)
+    return {"present":True,"within_bound":True,"compiler_codes":sorted(set(codes))[:64],"compiler_error_lines":min(len(codes),100000),"method_missing":bool(re.search(r"(?:executeMethod.*(?:not found|could not be found)|(?:class|method).*could not be found)",text,re.I)),"compilation_failed":bool(codes or "Scripts have compiler errors" in text or "Compilation failed" in text),"assembly_load_failure":bool(re.search(r"(?:could not load file or assembly|assembly.*(?:failed to load|could not be loaded)|will not be loaded due to errors)",text,re.I))}
+def failure_category(e):
+    if isinstance(e,PermissionError):return "permission"
+    if isinstance(e,FileNotFoundError):return "missing_input"
+    if isinstance(e,json.JSONDecodeError):return "invalid_json"
+    if type(e) is ValueError and len(e.args)==1 and e.args[0] in VERIFY_FAILURES:return e.args[0]
+    return "other"
+def diagnostic(a):
+    failure="none";result=None
+    try:
+        result=verify(a)
+    except Exception as e:
+        failure=failure_category(e)
+    info={"scope":"bounded_editor_failure_diagnostic_no_private_payload","verification_failure":failure,"editor_outcome":a.outcome if a.outcome in ("success","failure","cancelled","skipped") else "unknown","editor_log":diagnostic_log(a.private/"editor.log"),"editor_stdout":diagnostic_log(a.private/"editor-stdout.log"),"private_stage_marker_present":(a.private/"editor-output-private").is_file(),"editor_result_file_present":(a.private/"gradient-editor-result.json").is_file(),"verification_report_present":result is not None,"production":False,"device":False,"XAPK":False}
+    write(a.diagnostic,info)
+    print("GT_GRADIENT_EDITOR_FAILURE_DIAGNOSTIC "+json.dumps(info,sort_keys=True))
+    return 0 if failure=="none" and result and result["active_gradient_import_verified"] else 2
 FLAGS=("guardVerified","originalPluginBytes","scriptClassExact","scriptTupleKnown","originalPointerUnchanged","projectionPointerChanged","assetMetaExact","assetGuidExact","assetLocalIdExact","assetClassExact","assetScriptExact","sourcePrivateUnchanged","completed")
 COUNTS=("arrays","gradients","colorCountExact","alphaCountExact","modeExact","colorValuesExact","alphaValuesExact","colorTimesQuantizedExact","alphaTimesQuantizedExact")
 def verify(a):
@@ -119,26 +146,39 @@ def verify(a):
     p=a.private/"gradient-editor-result.json";r=None
     if p.is_file():
         need(p.stat().st_size<=16384,"result_bound");r=json.loads(p.read_text())
-        need(set(r)=={"runId","unityVersion",*FLAGS,*COUNTS} and r["runId"]==a.run and r["unityVersion"]=="2021.3.45f2","result_schema")
+        need(set(r)=={"runId","unityVersion","failureStage",*FLAGS,*COUNTS} and r["runId"]==a.run and r["unityVersion"]=="2021.3.45f2" and type(r["failureStage"]) is int and 0<=r["failureStage"]<len(EDITOR_FAILURES),"result_schema")
         need(all(type(r[k]) is bool for k in FLAGS) and all(type(r[k]) is int and 0<=r[k]<=9 for k in COUNTS),"result_schema")
         need(not (r["originalPointerUnchanged"] and r["projectionPointerChanged"]) and r["arrays"]<=3 and all(r[k]<=r["gradients"] for k in COUNTS[2:]),"result_partition")
     flags={k:r[k] if r else False for k in FLAGS};counts={k:r[k] if r else 0 for k in COUNTS}
     required=[k for k in FLAGS if k not in ("originalPointerUnchanged","projectionPointerChanged")]
-    exact=bool(a.outcome=="success" and guard_ok and drift==0 and all(flags[k] for k in required) and (flags["originalPointerUnchanged"] or flags["projectionPointerChanged"]) and counts["arrays"]==3 and all(counts[k]==9 for k in COUNTS[1:]))
-    q={"editor_outcome":a.outcome,"editor_guard":guard_ok,"editor_result_present":r is not None,"flags":flags,"counts":counts,"destination_kind":s["destination"],"original_plugin_meta_exact":s["plugin_meta_exact"],"managed_dlls_rehashed":len(s["managed_pins"]),"external_dependencies":s["external"],"input_drift":drift,"original_export_unchanged":True,"original_private_unchanged":True,"active_gradient_import_verified":exact,"unchanged_export_script_binding_verified":exact and flags["originalPointerUnchanged"],"diagnostic_remap_only":exact and flags["projectionPointerChanged"],"full_scene_import_verified":False,"runtime_reachability_verified":False,"production":False,"device":False,"XAPK":False}
-    write(a.report,q);print("GT_GRADIENT_EDITOR_IMPORT_CENSUS "+json.dumps(q,sort_keys=True))
+    exact=bool(r is not None and r["failureStage"]==0 and a.outcome=="success" and guard_ok and drift==0 and all(flags[k] for k in required) and (flags["originalPointerUnchanged"] or flags["projectionPointerChanged"]) and counts["arrays"]==3 and all(counts[k]==9 for k in COUNTS[1:]))
+    q={"editor_failure_stage":EDITOR_FAILURES[r["failureStage"]] if r else "other","editor_outcome":a.outcome,"editor_guard":guard_ok,"editor_result_present":r is not None,"flags":flags,"counts":counts,"destination_kind":s["destination"],"original_plugin_meta_exact":s["plugin_meta_exact"],"managed_dlls_rehashed":len(s["managed_pins"]),"external_dependencies":s["external"],"input_drift":drift,"original_export_unchanged":True,"original_private_unchanged":True,"active_gradient_import_verified":exact,"unchanged_export_script_binding_verified":exact and flags["originalPointerUnchanged"],"diagnostic_remap_only":exact and flags["projectionPointerChanged"],"full_scene_import_verified":False,"runtime_reachability_verified":False,"production":False,"device":False,"XAPK":False}
+    write(a.report,q);print("GT_GRADIENT_EDITOR_IMPORT_CENSUS "+json.dumps(q,sort_keys=True));return q
 def selftest():
     k={"m_NumColorKeys":1,"m_NumAlphaKeys":1,"m_Mode":0,"key0":{"r":.1,"g":.2,"b":.3,"a":.4},"ctime0":0,"atime0":65535}
     need(entry(k)=={"mode":0,"rgb":[.1,.2,.3],"alpha":[.4],"ct":[0],"at":[65535]},"fixture")
     need(provided("UnityEngine.CoreModule") and provided("Unity.TextMeshPro") and not provided("Assembly-CSharp"),"fixture")
     need(NAME.fullmatch("Assembly-CSharp") is not None and NAME.fullmatch("../bad") is None,"fixture")
-    print("GT_GRADIENT_EDITOR_SELFTEST_PASS=3")
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        f=Path(tmp)/"editor.log"
+        need(not diagnostic_log(f)["present"],"fixture")
+        f.write_text("PrivateName.cs(1,2): error CS0246: PrivateSecret\nerror CS0246: another\nerror CS0103: other\n")
+        d=diagnostic_log(f);need(d["compiler_codes"]==["CS0103","CS0246"] and d["compiler_error_lines"]==3 and d["compilation_failed"] and "PrivateSecret" not in json.dumps(d),"fixture")
+        need(failure_category(PermissionError("private"))=="permission" and failure_category(ValueError("export_drift"))=="export_drift" and failure_category(ValueError("private text"))=="other","fixture")
+        f.write_text("Could not load file or assembly PrivateName")
+        need(diagnostic_log(f)["assembly_load_failure"] and not diagnostic_log(f)["compiler_codes"],"fixture")
+        f.write_text("executeMethod class could not be found")
+        need(diagnostic_log(f)["method_missing"],"fixture")
+    print("GT_GRADIENT_EDITOR_SELFTEST_PASS=8")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--verify",action="store_true")
-    for k in ("capture","trace","project","zip2","managed","stage","private","probe","report"):p.add_argument("--"+k,type=Path)
+    for k in ("capture","trace","project","zip2","managed","stage","private","probe","report","diagnostic"):p.add_argument("--"+k,type=Path)
     p.add_argument("--run");p.add_argument("--outcome")
     a=p.parse_args()
     if a.selftest:selftest();return
-    if a.verify:verify(a)
+    if a.verify:
+        if a.diagnostic is not None:raise SystemExit(diagnostic(a))
+        verify(a)
     else:prepare(a)
 if __name__=="__main__":main()
