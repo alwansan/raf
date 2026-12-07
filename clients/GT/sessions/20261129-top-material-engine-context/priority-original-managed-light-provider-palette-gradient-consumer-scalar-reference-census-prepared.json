@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_17_ORIGINAL_SCALAR_GRADIENT_INBOUND_TYPED_REFERENCE_CENSUS",
+  "base": "c1bf18d625b8b7bc94eba11a6e1924dae42c2d8b",
+  "source": "scripts/gt_gradient_scalar_reference_census.py",
+  "source_blob": "7c719664e826d30b9de41535500d6f6b96320fb3",
+  "workflow": ".github/workflows/raft-gt-original-gradient-scalar-reference-census.yml",
+  "prior_export_run": 47916165255,
+  "prior_export_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-export-actual-47916165255.json",
+  "prior_export_receipt_blob": "4438909dfe1a5e37023b07d32f913eeafbd3bb8c",
+  "prior_source_run": 47914295726,
+  "planned_new_controls": 12,
+  "scope": "Reproduce exact 17 scalar Gradient asset identities/51 original payloads and 82 authenticated owners. Scan bounded MonoBehaviour object-target pairs for exact owner-relative raw PPtr candidates, then generated typed PPtr path plus exact script header and full object byte roundtrip only. Separate scene-owner and non-scene-owner categories, no raw or prefix promotion. No full graphics export, Unity, complete inbound coverage, scene association or runtime proof.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe actual bounded reference partitions; if admitted references exist, join exact source consumer to same-instance export and declared field identity. If opaque, classify only bounded residual; do not infer no references from excluded/opaque pairs."
+}
