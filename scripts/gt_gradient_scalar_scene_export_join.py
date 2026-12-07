@@ -72,10 +72,10 @@ def run(a):
     need(not a.private_refs.exists(),"private_capture_exists")
     need(0<a.capture.stat().st_size<=2097152,"capture_bound")
     targets=target_rows(json.loads(a.capture.read_text()));n=len(targets);records=manifest(a.zip2)
-    paths={x:a.scratch/"Raft"/"Raft_Data"/x for x in OWNERS}
+    owner_paths={x:a.scratch/"Raft"/"Raft_Data"/x for x in OWNERS}
     providers={p.name for p in a.managed.glob("*.dll")};need(len(providers)==151,"provider_population")
     def checked(x):
-        p=paths[x];safe(p);need(fingerprint(p)==records["Raft_Data/"+x][1:],"owner_hash");return p
+        p=owner_paths[x];safe(p);need(fingerprint(p)==records["Raft_Data/"+x][1:],"owner_hash");return p
     scripts={};script_total=script_unreadable=0;verified=set()
     for owner in OWNERS:
         p=checked(owner);env=UnityPy.load(str(p));o=env.file
@@ -137,13 +137,13 @@ def run(a):
                     if scene:scene_referenced.add(i)
                     if direct:direct_referenced.add(i)
                     # Only the full-roundtrip admitted, direct typed field is captured.
-                    paths=typed_node_matches(node,tree,ids,pid)
-                    need(scene and len(paths)==refs==direct==1 and len(paths[0])==1,"historical_direct_population")
+                    field_paths=typed_node_matches(node,tree,ids,pid)
+                    need(scene and len(field_paths)==refs==direct==1 and len(field_paths[0])==1,"historical_direct_population")
                     b=script_tuple(ob.parse_monobehaviour_head());sk=(route(owner,ext,b[0]),b[1]);rec=scripts.get(sk)
                     need(rec is not None,"consumer_script")
-                    counts=direct_declarations(rec,paths,target_identity,a.managed,records,declarations)
+                    counts=direct_declarations(rec,field_paths,target_identity,a.managed,records,declarations)
                     need(len(counts)==4 and sum(counts)==1,"declaration_partition")
-                    private.append({"source":{"owner":owner,"path_id":ob.path_id},"script":{"owner":sk[0],"path_id":sk[1]},"target":i,"field":paths[0][0],"declaration":counts.index(1)})
+                    private.append({"source":{"owner":owner,"path_id":ob.path_id},"script":{"owner":sk[0],"path_id":sk[1]},"target":i,"field":field_paths[0][0],"declaration":counts.index(1)})
                     need(len(private)<=57,"reference_bound")
             r["unique_admitted_components"]+=int(admitted)
             del raw,node,tree
@@ -251,6 +251,11 @@ def export_join(a):
     with a.report.open("x",encoding="utf8") as f:json.dump(out,f,sort_keys=True)
     print("GT_GRADIENT_SCALAR_SCENE_EXPORT_CENSUS "+json.dumps(out,sort_keys=True))
 
+FAILURE_CODES=frozenset(["owner_hash","historical_direct_population","consumer_script","declaration_partition","reference_bound","reference_population","target_population","duplicate_consumer","reference_schema","reference_scene_target","reference_field","reference_declaration","private_capture_exists","provider_rehash","target_identity","historical_population","target_route","target_alias","target_meta","consumer_destination_alias","private_changed","join_partition","private_bound","trace_schema","trace_bound","meta_bound","generator_version","capture_bound","owner_bound","provider_pins","script_bound","target_object","target_script","generator_bound","unity_version","provider_population","pair_partition","reference_partition","raw_shape","candidate_bound"])
+def failure_category(e):
+    if type(e) is ValueError and len(e.args)==1 and type(e.args[0]) is str and e.args[0] in FAILURE_CODES:return e.args[0]
+    if type(e) in (TypeError,KeyError,IndexError,AttributeError,FileNotFoundError,PermissionError,RuntimeError,ValueError):return type(e).__name__
+    return "other"
 def join_selftest():
     owner=next(x for x in OWNERS if x.startswith("level"));script={"owner":OWNERS[0],"path_id":101}
     rows=[{"source":{"owner":owner,"path_id":i+1},"script":script,"target":i%17,"field":"F","declaration":2} for i in range(57)]
@@ -270,13 +275,24 @@ def join_selftest():
     need(field_category({"F":{"fileID":7}},rows[0],p)==2,"fixture")
     need(field_category({"F":dict(v,fileID=7)},rows[0],p)==3,"fixture")
     need(field_category({"F":v},rows[0],p)==4,"fixture")
-    print("GT_GRADIENT_SCALAR_SCENE_EXPORT_SELFTEST_PASS=11")
+    import ast
+    fun=next(n for n in ast.parse(Path(__file__).read_text()).body if isinstance(n,ast.FunctionDef) and n.name=="run")
+    need(sum(isinstance(n,ast.Name) and n.id=="owner_paths" and isinstance(n.ctx,ast.Store) for n in ast.walk(fun))==1,"fixture")
+    need(not any(isinstance(n,ast.Name) and n.id=="paths" and isinstance(n.ctx,ast.Store) for n in ast.walk(fun)),"fixture")
+    need(failure_category(ValueError("owner_hash"))=="owner_hash" and failure_category(ValueError("private path or identifier"))=="ValueError","fixture")
+    need(failure_category(KeyError("private"))=="KeyError","fixture")
+    print("GT_GRADIENT_SCALAR_SCENE_EXPORT_SELFTEST_PASS=15")
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--export-join",action="store_true")
     for k in ("capture","zip2","scratch","managed","report","private-refs","trace","project"):p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     if a.selftest:selftest();join_selftest()
-    elif a.export_join:export_join(a)
-    else:run(a)
+    else:
+        try:
+            if a.export_join:export_join(a)
+            else:run(a)
+        except Exception as e:
+            print("GT_GRADIENT_SCALAR_SCENE_JOIN_FAILURE="+failure_category(e),flush=True)
+            raise SystemExit(2) from None
 if __name__=="__main__":main()

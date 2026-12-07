@@ -456,10 +456,10 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-export-actual-47916165255.json)" = 4438909dfe1a5e37023b07d32f913eeafbd3bb8c
           python3 -m scripts.gt_gradient_scalar_reference_census --selftest | tee "$RUNNER_TEMP/gt-gradient-scalar-reference-selftest.log"
           grep -Fxq GT_GRADIENT_SCALAR_REFERENCE_SELFTEST_PASS=12 "$RUNNER_TEMP/gt-gradient-scalar-reference-selftest.log"
-          test "$(git hash-object scripts/gt_gradient_scalar_scene_export_join.py)" = 1635e1a1d01854d74ffe20c9a6a6c544774fa4a2
+          test "$(git hash-object scripts/gt_gradient_scalar_scene_export_join.py)" = 1128188ccdacedf6c8a45d3bc5a5c5e6d71d3395
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-reference-census-actual-47934841126.json)" = c534eebb1148a2a8fc2f8eafe635c30aaf1c4e04
           python3 -m scripts.gt_gradient_scalar_scene_export_join --selftest | tee "$RUNNER_TEMP/gt-gradient-scene-join-selftest.log"
-          grep -Fxq GT_GRADIENT_SCALAR_SCENE_EXPORT_SELFTEST_PASS=11 "$RUNNER_TEMP/gt-gradient-scene-join-selftest.log"
+          grep -Fxq GT_GRADIENT_SCALAR_SCENE_EXPORT_SELFTEST_PASS=15 "$RUNNER_TEMP/gt-gradient-scene-join-selftest.log"
       - name: Obtain pinned original source manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -2192,7 +2192,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          timeout 1200s python3 -m scripts.gt_gradient_scalar_scene_export_join --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --zip2 .gt-gradient-reference-zip2 --scratch "$RUNNER_TEMP/gt-gradient-reference-stage" --managed "$RUNNER_TEMP/gt-light-reference-staged" --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-reference.json" > "$RUNNER_TEMP/gt-gradient-scalar-reference.private.log" 2>&1 || { echo GT_GRADIENT_SCALAR_REFERENCE_INCONCLUSIVE; exit 2; }
+          timeout 1200s python3 -m scripts.gt_gradient_scalar_scene_export_join --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --zip2 .gt-gradient-reference-zip2 --scratch "$RUNNER_TEMP/gt-gradient-reference-stage" --managed "$RUNNER_TEMP/gt-light-reference-staged" --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-reference.json" > "$RUNNER_TEMP/gt-gradient-scalar-reference.private.log" 2>&1 || { grep -E '^GT_GRADIENT_SCALAR_SCENE_JOIN_FAILURE=(owner_hash|historical_direct_population|consumer_script|declaration_partition|reference_bound|reference_population|target_population|duplicate_consumer|reference_schema|reference_scene_target|reference_field|reference_declaration|private_capture_exists|provider_rehash|target_identity|historical_population|target_route|target_alias|target_meta|consumer_destination_alias|private_changed|join_partition|private_bound|trace_schema|trace_bound|meta_bound|generator_version|capture_bound|owner_bound|provider_pins|script_bound|target_object|target_script|generator_bound|unity_version|provider_population|pair_partition|reference_partition|raw_shape|candidate_bound|TypeError|KeyError|IndexError|AttributeError|FileNotFoundError|PermissionError|RuntimeError|ValueError|other) "$RUNNER_TEMP/gt-gradient-scalar-reference.private.log" || true; echo GT_GRADIENT_SCALAR_REFERENCE_INCONCLUSIVE; exit 2; }
           python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
           python3 - <<'PY'
           import json,os
@@ -2416,7 +2416,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          timeout 900s python3 -m scripts.gt_gradient_scalar_scene_export_join --export-join --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --trace "$RUNNER_TEMP/gt-private-export-lineage.json" --project "$RUNNER_TEMP/gt-project/ExportedProject" --zip2 .gt-zip2 --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-scene-export.json" > "$RUNNER_TEMP/gt-gradient-scalar-scene-export.private.log" 2>&1 || { echo GT_GRADIENT_SCALAR_SCENE_EXPORT_INCONCLUSIVE; exit 2; }
+          timeout 900s python3 -m scripts.gt_gradient_scalar_scene_export_join --export-join --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --trace "$RUNNER_TEMP/gt-private-export-lineage.json" --project "$RUNNER_TEMP/gt-project/ExportedProject" --zip2 .gt-zip2 --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-scene-export.json" > "$RUNNER_TEMP/gt-gradient-scalar-scene-export.private.log" 2>&1 || { grep -E '^GT_GRADIENT_SCALAR_SCENE_JOIN_FAILURE=(owner_hash|historical_direct_population|consumer_script|declaration_partition|reference_bound|reference_population|target_population|duplicate_consumer|reference_schema|reference_scene_target|reference_field|reference_declaration|private_capture_exists|provider_rehash|target_identity|historical_population|target_route|target_alias|target_meta|consumer_destination_alias|private_changed|join_partition|private_bound|trace_schema|trace_bound|meta_bound|generator_version|capture_bound|owner_bound|provider_pins|script_bound|target_object|target_script|generator_bound|unity_version|provider_population|pair_partition|reference_partition|raw_shape|candidate_bound|TypeError|KeyError|IndexError|AttributeError|FileNotFoundError|PermissionError|RuntimeError|ValueError|other) "$RUNNER_TEMP/gt-gradient-scalar-scene-export.private.log" || true; echo GT_GRADIENT_SCALAR_SCENE_EXPORT_INCONCLUSIVE; exit 2; }
           python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
           python3 - <<'PY'
           import json,os

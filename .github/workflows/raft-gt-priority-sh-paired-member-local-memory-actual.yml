@@ -86,6 +86,7 @@ jobs:
             clients/GT/sessions/20261207-sh-paired-member-insert-actual-47927514553.json
             clients/GT/sessions/20261207-sh-paired-member-flow-actual-47931413737.json
             clients/GT/sessions/20261208-sh-function-local-store-controls-actual-47941877402.json
+            clients/GT/sessions/20261208-sh-paired-member-local-memory-failure-47943399969.json
             tools/gt_top_original_renderer
             tools/gt_top_resource_closure
             tools/gt_original_light_hierarchy
@@ -266,11 +267,12 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261207-sh-paired-member-flow-actual-47931413737.json)" = 24f17df2daa70352ba770c8c5098cc103691d5b4
           test "$(git hash-object clients/GT/sessions/20261208-sh-function-local-store-controls-actual-47941877402.json)" = 5618b5a9a4fd669851a9f72f403a567760e4d740
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py)" = a94d031523383317f75ecc47a98f278404d8c1ba
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_paired_member_local_memory.py)" = e61e718b0bdbda40821d02919b66b9ab1b0b9bd6
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_paired_member_local_memory.py)" = a2705234d152039823670b15cede088dd9244a88
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-local-memory-failure-47943399969.json)" = 4307bfac946c35aee23189a94ba38bdb97669d0d
           PYTHONPATH=. python3 -B tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py | tee "$RUNNER_TEMP/gt-sh-local-store-controls.log"
           grep -Fxq GT_SH_FUNCTION_LOCAL_STORE_FIXTURE_PASS=18 "$RUNNER_TEMP/gt-sh-local-store-controls.log"
           PYTHONPATH=. python3 -B tools/gt_full_b46_native_arrays/priority_sh_paired_member_local_memory.py selftest | tee "$RUNNER_TEMP/gt-sh-local-memory-controls.log"
-          grep -Fxq GT_SH_PAIRED_MEMBER_LOCAL_MEMORY_FIXTURE_PASS=8 "$RUNNER_TEMP/gt-sh-local-memory-controls.log"
+          grep -Fxq GT_SH_PAIRED_MEMBER_LOCAL_MEMORY_FIXTURE_PASS=10 "$RUNNER_TEMP/gt-sh-local-memory-controls.log"
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47514825783.json)" = 9c5a28d8b0d75aa63dcf097f0c10c19ad7417c54
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-combined-api-correction-prepared.json)" = d85bc3d218a3f336498731a18ce62745e93b2e6b
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/unity-variant-api-actual-47380685020.json)" = b2a8bd6a4700342b42f9f4df19c6b20c1fc8f451

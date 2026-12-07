@@ -110,6 +110,13 @@ def prior():
     need(q["paired_member_flow_stage_pairs"]==8 and q["admitted_layout_stages"]==0 and t["cpu_traced_loads"]==t["unity_traced_loads"]==54 and t["cpu_terminal_presence"][2]==t["unity_terminal_presence"][1]==54,"memory_prior_population")
     return q
 
+def replay_prior(out,rows,previous):
+    derived=("status","prior_layout_multiset_reproduced","full_layout_gate_unchanged","diagnostic_only","paired_member_load_stage_pairs","paired_member_load_totals","descriptor_identity_compared","runtime_binding_verified","prior_member_load_exact_replay","paired_member_use_stage_pairs","paired_member_use_totals","output_causality_verified","prior_member_use_exact_replay","paired_member_boundary_stage_pairs","paired_member_boundary_totals","prior_member_boundary_exact_replay","paired_member_insert_stage_pairs","paired_member_insert_totals","component_survival_verified","prior_member_insert_exact_replay","paired_member_flow_stage_pairs","paired_member_flow_totals","control_feasibility_verified")
+    replay=dict(out,stage_reports=[{k:v for k,v in r.items() if k!=FIELD} for r in rows])
+    replay.update({k:previous[k] for k in derived})
+    need(replay==previous,"memory_full_prior_replay")
+    return replay
+
 def actual(a,out):
     previous=prior();old_rows={base.key(r):r for r in previous["stage_reports"]}
     with patch.object(legacy,"compare_pair",compare):base.rejection.original_actual(a,out)
@@ -117,11 +124,7 @@ def actual(a,out):
     for r in rows:
         need({k:v for k,v in r.items() if k!=FIELD}==old_rows[base.key(r)],"memory_prior_stage")
         validate(r[FIELD],r[old.FIELD])
-    # All unmodified base keys must equal the historical same-run receipt.
-    derived=("status","prior_layout_multiset_reproduced","full_layout_gate_unchanged","diagnostic_only","paired_member_load_stage_pairs","paired_member_load_totals","descriptor_identity_compared","runtime_binding_verified","prior_member_load_exact_replay","paired_member_use_stage_pairs","paired_member_use_totals","output_causality_verified","prior_member_use_exact_replay","paired_member_boundary_stage_pairs","paired_member_boundary_totals","prior_member_boundary_exact_replay","paired_member_insert_stage_pairs","paired_member_insert_totals","component_survival_verified","paired_member_flow_stage_pairs","paired_member_flow_totals","control_feasibility_verified")
-    replay=dict(out,stage_reports=[{k:v for k,v in r.items() if k!=FIELD} for r in rows])
-    replay.update({k:previous[k] for k in derived})
-    need(replay==previous,"memory_full_prior_replay")
+    replay=replay_prior(out,rows,previous)
     totals={k:sum(r[FIELD][k] for r in rows) for k in COUNTS}
     totals.update(terminal_categories=list(CATS),memory_categories=list(memory.CATEGORIES),**{k:False for k in FLAGS})
     for x in ("cpu","unity"):
@@ -150,6 +153,14 @@ class Controls(unittest.TestCase):
         t,m=self.fixture("OpStore %9 %4\n%11 = OpCopyObject %2 %9\n%10 = OpLoad %1 %9\nOpStore %5 %10\n")
         self.assertEqual((t[1],m[3]),(0,1))
     def test_prior(self):self.assertEqual(len(prior()["stage_reports"]),8)
+    def test_rejected_aggregate_regression(self):
+        p=prior();f=legacy.read(base.ROOT/"20261208-sh-paired-member-local-memory-failure-47943399969.json")
+        need(f["run"]==47943399969 and f["conclusion"]=="failure","rejected_receipt")
+        q=dict(f["rejected_observation"]);need(q.pop("rejection")=="private_contract_unproved","rejected_marker")
+        self.assertEqual(replay_prior(q,q["stage_reports"],p),p)
+    def test_unexpected_prior_key_rejected(self):
+        p=prior();q=dict(legacy.read(base.ROOT/"20261208-sh-paired-member-local-memory-failure-47943399969.json")["rejected_observation"]);q.pop("rejection");q["unexpected"]=True
+        with self.assertRaises(ValueError):replay_prior(q,q["stage_reports"],p)
     def test_pair(self):
         s=load.FIX+load.WHOLE;r=compare(s,load.layout.stripped(s))
         self.assertTrue(all(r[FIELD][k] is False for k in FLAGS))
