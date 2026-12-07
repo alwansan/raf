@@ -439,6 +439,12 @@ static class Program {
         readonly Dictionary<(Guid,int),EndpointMethod> getters=new();
         readonly int[] siteCategories=new int[11];
         public object? SourceDiagnostic {get;private set;}
+        public void WritePrivateScalarCandidates(string path){
+            var candidates=fields.Values.Where(x=>!x.Vector&&DeclarationShape(x.Field)==1&&OwnerShape(x.Field.DeclaringType)==2).ToArray();
+            Need(candidates.Length==3&&candidates.All(x=>!x.Field.DeclaringType.IsNested));
+            var rows=candidates.Select((x,i)=>new {ordinal=i,assembly=x.Field.Module.Assembly.Name.Name+".dll",@namespace=x.Field.DeclaringType.Namespace,@class=x.Field.DeclaringType.Name,field=x.Field.Name}).ToArray();
+            using var f=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);JsonSerializer.Serialize(f,rows);
+        }
         void AddField(FieldDefinition f,bool vector){
             if(!fields.TryGetValue(Id(f),out var row)){row=new(f,vector);fields.Add(Id(f),row);}
             Need(row.Vector==vector);row.Sites++;
@@ -527,7 +533,7 @@ static class Program {
         int c=x.Kind==6?(x.Consumer>=0&&x.Root&&x.Array>=0?3:x.Array>=0?2:x.Arg>=0?1:0):0;
         return c==3&&x.Index<0?4:c;
     }
-    static object OperandReport(MethodDefinition[] methods,List<FieldDefinition> fields,List<string> modes,FieldDefinition root,FieldDefinition[] arrays){
+    static object OperandReport(MethodDefinition[] methods,List<FieldDefinition> fields,List<string> modes,FieldDefinition root,FieldDefinition[] arrays,string? privateCandidates){
         var unique=fields.GroupBy(Id).Select(x=>x.First()).ToArray();
         var ci=unique.Select((x,i)=>(Key:Id(x),Index:i)).ToDictionary(x=>x.Key,x=>x.Index);
         var ai=arrays.Select((x,i)=>(Key:Id(x),Index:i)).ToDictionary(x=>x.Key,x=>x.Index);
@@ -611,6 +617,7 @@ static class Program {
             }
         }
         var endpointReport=endpoints.Report(methods,ci,ai,Id(root));
+        if(privateCandidates!=null)endpoints.WritePrivateScalarCandidates(privateCandidates);
         return new {array_sites=arraySites,array_receiver_categories=new[]{"unresolved_or_other","root_from_parameter","root_from_exact_consumer_field","root_other_receiver","nested_parameter_only"},
             array_receiver_rows=Enumerable.Range(0,3).Select(i=>Enumerable.Range(0,5).Select(j=>loads[i,j]).ToArray()).ToArray(),
             evaluate_sites=evalSites,evaluate_receiver_categories=new[]{"unresolved_or_other","parameter_array_element","exact_array_other_receiver","exact_consumer_array_constant_index","exact_consumer_array_unknown_index"},
@@ -633,7 +640,7 @@ static class Program {
                 runtime_identity_verified=false,new_dataflow_proof=false},
             endpoint_diagnostic=endpointReport,source_diagnostic=endpoints.SourceDiagnostic};
     }
-    static object Run(string dir,string query) {
+    static object Run(string dir,string query,string? privateCandidates) {
         using var doc=JsonDocument.Parse(File.ReadAllBytes(query));var q=doc.RootElement;
         using var resolver=new PinnedResolver(dir,q.GetProperty("providers"));
         var target=q.GetProperty("target");var targetAsm=resolver.Open(S(target,"assembly"));
@@ -693,7 +700,7 @@ static class Program {
                 same_method_root_read=st.ReadMethods.Overlaps(rootReads),same_method_array_reads=arrayReads.Select(x=>st.ReadMethods.Overlaps(x)).ToArray(),
                 same_method_evaluate=st.ReadMethods.Overlaps(evalMethods),bounded_call_root_read=reach.Overlaps(rootReads),bounded_call_array_reads=arrayReads.Select(x=>reach.Overlaps(x)).ToArray(),bounded_call_evaluate=reach.Overlaps(evalMethods)});
         }
-        var operand=OperandReport(methods,fields,modes,root,arrays);
+        var operand=OperandReport(methods,fields,modes,root,arrays,privateCandidates);
         resolver.Verify();
         return new {operand_diagnostic=operand,providers_rehashed=151,selected_assemblies=selected.Count,methods_scanned=methods.Length,instructions_scanned=instructions,unique_consumer_fields=fields.Select(Id).Distinct().Count(),consumer_rows=outRows,
             target_root_read_sites=stats[Id(root)].Reads,target_array_read_sites=arrays.Select(x=>stats[Id(x)].Reads).ToArray(),resolved_evaluate_sites=evalSites,unresolved_evaluate_sites=unresolvedEval,unresolved_watched_field_operands=unresolvedField,unresolved_selected_call_operands=unresolvedCall,
@@ -966,8 +973,8 @@ static class Program {
     }
     static int Main(string[] args){
         try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();ResidualSelftest();EndpointSelftest();SourceCandidateSelftest();return 0;}
-            Need(args.Length==3&&new FileInfo(args[1]).Length<=1048576);
-            var result=Run(args[0],args[1]);string json=JsonSerializer.Serialize(result);
+            Need((args.Length==3||args.Length==4)&&new FileInfo(args[1]).Length<=1048576);
+            var result=Run(args[0],args[1],args.Length==4?args[3]:null);string json=JsonSerializer.Serialize(result);
             File.WriteAllText(args[2],json);Console.WriteLine("GT_GRADIENT_CFG_CENSUS "+json);return 0;
         }catch(Exception){Console.Error.WriteLine("GT_GRADIENT_CONSUMER_IL_INCONCLUSIVE");return 2;}
     }

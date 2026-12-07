@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_ORIGINAL_DIRECT_SCALAR_GRADIENT_SERIALIZED_PAYLOAD_JOIN",
+  "base": "1e815a70989430b6104626851231c727d251b7b6",
+  "prior_run": 47912423473,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-source-candidates-actual-47912423473.json",
+  "prior_receipt_blob": "82d253b4a55e3d4ab1dcd30db8a78d7bdf78b0dd",
+  "scanner": "tools/gt_gradient_consumer_cfg_actual/Program.cs",
+  "scanner_blob": "14bfcf38d20efc94ef186aec4935d8274828c8df",
+  "source": "scripts/gt_gradient_residual_serialized_join.py",
+  "source_blob": "3d5335c253f4830772faedc43a09e0d97c28a72b",
+  "workflow": ".github/workflows/raft-gt-original-gradient-consumer-cfg-delta.yml",
+  "planned_source_free_controls": 104,
+  "planned_new_python_controls": 12,
+  "scope": "Three public non-nested scalar ScriptableObject field candidates emitted only into private runner query. Exact MonoScript tuple across 82 hash-pinned original owners, exact local/external script PPtr route, generated typetree with authenticated managed providers, whole-object byte roundtrip and exact Gradient key schema. Source values and identities not published; aggregate only. Bound 256 matching objects, 8 MiB per object, eight generator versions. No complete occurrence coverage, Unity import or runtime identity.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe 92 C# and 12 Python controls plus original join aggregate. If exact payload exists, pursue same-export field identity and original key parity; if none, classify exact script coverage and layout failure without weakening gates."
+}

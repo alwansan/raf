@@ -1,4 +1,4 @@
-name: GT G6 original Gradient serialized declaration and value candidates (CPU ONLY)
+name: GT G6 original scalar Gradient serialized payload join (CPU ONLY)
 on:
   push:
     branches: [feature/android-native-port]
@@ -6,6 +6,7 @@ on:
       - .github/workflows/raft-gt-original-gradient-consumer-cfg-delta.yml
       - tools/gt_gradient_consumer_cfg_actual/Program.cs
       - tools/gt_gradient_consumer_cfg_actual/GradientConsumerCfgActual.csproj
+      - scripts/gt_gradient_residual_serialized_join.py
 permissions:
   contents: read
 jobs:
@@ -32,6 +33,8 @@ jobs:
             /scripts/gt_gradient_consumer_il_query.py
             /tools/gt_gradient_consumer_operands/Program.cs
             /tools/gt_gradient_consumer_cfg_actual/Program.cs
+            /scripts/gt_gradient_residual_serialized_join.py
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-source-candidates-actual-47912423473.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-endpoints-actual-47908379235.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-actual-47906316133.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-delta-actual-47904631570.json
@@ -420,7 +423,9 @@ jobs:
       - name: Compile CFG scanner and gate original acquisition on 92 source-free controls
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_gradient_consumer_cfg_actual/Program.cs)" = 3115e1d47795524113684bcead038996aafad48a
+          test "$(git hash-object tools/gt_gradient_consumer_cfg_actual/Program.cs)" = 14bfcf38d20efc94ef186aec4935d8274828c8df
+          test "$(git hash-object scripts/gt_gradient_residual_serialized_join.py)" = 3d5335c253f4830772faedc43a09e0d97c28a72b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-source-candidates-actual-47912423473.json)" = 82d253b4a55e3d4ab1dcd30db8a78d7bdf78b0dd
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-endpoints-actual-47908379235.json)" = 3134efa0076b354d5e76cf200ab849096a27278b
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-actual-47906316133.json)" = 21e1ac6e89b399ac7b74ef7ad769e8c47a0b0dce
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-delta-actual-47904631570.json)" = 0d45b596fcfcc5632cf6f5bb755c1b10727d3097
@@ -437,6 +442,8 @@ jobs:
           if dotnet "$RUNNER_TEMP/gt-gradient-cfg-bin/GradientConsumerCfgActual.dll"; then exit 1; fi
           test ! -e Raft && test ! -e gt-light-reference-managed && test ! -e gt-light-reference-manifest
           echo GT_GRADIENT_CFG_PREACQUISITION_CONTROLS_PASS=92
+          python3 -m scripts.gt_gradient_residual_serialized_join --selftest | tee "$RUNNER_TEMP/gt-gradient-serialized-selftest.log"
+          grep -Fxq GT_GRADIENT_SERIALIZED_JOIN_SELFTEST_PASS=12 "$RUNNER_TEMP/gt-gradient-serialized-selftest.log"
       - name: Obtain pinned original source manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -1998,7 +2005,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          timeout 600s dotnet "$RUNNER_TEMP/gt-gradient-cfg-bin/GradientConsumerCfgActual.dll" "$RUNNER_TEMP/gt-light-reference-staged" "$RUNNER_TEMP/gt-gradient-il-query.json" "$RUNNER_TEMP/gt-gradient-cfg.private.json" > "$RUNNER_TEMP/gt-gradient-cfg.private.log" 2>&1 || { echo GT_GRADIENT_CFG_CENSUS_INCONCLUSIVE; exit 2; }
+          timeout 600s dotnet "$RUNNER_TEMP/gt-gradient-cfg-bin/GradientConsumerCfgActual.dll" "$RUNNER_TEMP/gt-light-reference-staged" "$RUNNER_TEMP/gt-gradient-il-query.json" "$RUNNER_TEMP/gt-gradient-cfg.private.json" "$RUNNER_TEMP/gt-gradient-serialized-candidates.private.json" > "$RUNNER_TEMP/gt-gradient-cfg.private.log" 2>&1 || { echo GT_GRADIENT_CFG_CENSUS_INCONCLUSIVE; exit 2; }
           python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
           python3 - <<'PY'
           import json,os
@@ -2120,6 +2127,9 @@ jobs:
           for row,oldrow in zip(source["direct_scalar_getters"],gr):
               assert set(row)=={"return_sites","value_shape_counts"} and row["return_sites"]==oldrow["return_sites"]
               counts(row["value_shape_counts"],16,row["return_sites"]);assert sum(row["value_shape_counts"])==row["return_sites"]
+          prior_source=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-source-candidates-actual-47912423473.json"))
+          assert prior_source["run"]==47912423473 and prior_source["conclusion"]=="success" and prior_source["observed"]==source
+          print("GT_GRADIENT_SOURCE_CANDIDATE_EXACT_REPLAY_PASS")
           (root/"gt-light-reference-safe/gradient-source-candidates.json").write_text(json.dumps(source,sort_keys=True))
           print("GT_GRADIENT_SOURCE_CANDIDATE_CENSUS "+json.dumps(source,sort_keys=True))
           (root/"gt-light-reference-safe/gradient-endpoints.json").write_text(json.dumps(endpoint,sort_keys=True))
@@ -2128,6 +2138,36 @@ jobs:
           print("GT_GRADIENT_RESIDUAL_CENSUS "+json.dumps(residual,sort_keys=True))
           (root/"gt-light-reference-safe/gradient-cfg-delta.json").write_text(json.dumps(out,sort_keys=True))
           print("GT_GRADIENT_CFG_DELTA_CENSUS "+json.dumps(out,sort_keys=True))
+          PY
+      - name: Join three exact original scalar declarations to typed serialized payloads
+        run: |
+          set -euo pipefail
+          umask 077
+          timeout 900s python3 -m scripts.gt_gradient_residual_serialized_join --query "$RUNNER_TEMP/gt-gradient-serialized-candidates.private.json" --zip2 .gt-gradient-reference-zip2 --scratch "$RUNNER_TEMP/gt-gradient-reference-stage" --managed "$RUNNER_TEMP/gt-light-reference-staged" --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-serialized-join.json" > "$RUNNER_TEMP/gt-gradient-serialized-join.private.log" 2>&1 || { echo GT_GRADIENT_SERIALIZED_JOIN_INCONCLUSIVE; exit 2; }
+          python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-light-reference-safe/gradient-serialized-join.json").read_text())
+          assert set(q)=={"scope","owners_examined","original_bytes_verified","script_total","script_unreadable","component_total","header_unreadable","unrouted_or_null_script","unique_matching_scripts","unique_matching_objects","generator_provider_rehash_count","candidate_categories","candidate_rows","source_unchanged","complete_occurrence_coverage","unity_import_verified","runtime_identity_verified","production","device","XAPK"}
+          assert q["scope"]=="three_direct_scalar_scriptableobject_fields_exact_source_payload_only" and q["owners_examined"]==82 and q["original_bytes_verified"]==819595355
+          assert q["source_unchanged"] is True and all(q[k] is False for k in ("complete_occurrence_coverage","unity_import_verified","runtime_identity_verified","production","device","XAPK"))
+          assert all(type(q[k]) is int and 0<=q[k]<=41000000 for k in ("script_total","script_unreadable","component_total","header_unreadable","unrouted_or_null_script","unique_matching_scripts","unique_matching_objects"))
+          assert q["script_unreadable"]<=q["script_total"] and q["header_unreadable"]+q["unrouted_or_null_script"]+q["unique_matching_objects"]<=q["component_total"]
+          assert q["unique_matching_scripts"]<=256 and q["unique_matching_objects"]<=256
+          assert q["generator_provider_rehash_count"] in (0,151)
+          assert q["candidate_categories"]==["size_excluded","generated_layout_unavailable","read_failed","script_pointer_mismatch","roundtrip_failed","scalar_gradient_layout_missing","key_schema_or_value_unadmitted","exact_scalar_gradient_payload"]
+          assert len(q["candidate_rows"])==3
+          for r in q["candidate_rows"]:
+              assert set(r)=={"matching_scripts","matching_objects","categories"}
+              assert type(r["matching_scripts"]) is int and 0<=r["matching_scripts"]<=q["unique_matching_scripts"]
+              assert type(r["matching_objects"]) is int and 0<=r["matching_objects"]<=q["unique_matching_objects"]
+              assert len(r["categories"])==8 and all(type(n) is int and 0<=n<=256 for n in r["categories"]) and sum(r["categories"])==r["matching_objects"]
+              if r["matching_objects"]:assert r["matching_scripts"]>0
+              if r["categories"][-1]:assert q["generator_provider_rehash_count"]==151
+          assert q["unique_matching_scripts"]<=sum(r["matching_scripts"] for r in q["candidate_rows"])
+          assert q["unique_matching_objects"]<=sum(r["matching_objects"] for r in q["candidate_rows"])
+          print("GT_GRADIENT_SERIALIZED_JOIN_CENSUS "+json.dumps(q,sort_keys=True))
           PY
       - name: Remove all private source and temporary managed tools
         if: always()
@@ -2151,6 +2191,8 @@ jobs:
           test ! -e gt-light-reference-managed && test ! -e gt-light-reference-manifest && test ! -e "$RUNNER_TEMP/gt-light-reference-staged"
           rm -rf -- "$RUNNER_TEMP/gt-gradient-cfg-bin" "tools/gt_gradient_consumer_cfg_actual/bin" "tools/gt_gradient_consumer_cfg_actual/obj"
           rm -f -- "$RUNNER_TEMP/gt-gradient-cfg.private.json" "$RUNNER_TEMP/gt-gradient-cfg.private.log" "$RUNNER_TEMP/gt-gradient-cfg-build.log" "$RUNNER_TEMP/gt-gradient-cfg-selftest.log"
+          rm -f -- "$RUNNER_TEMP/gt-gradient-serialized-candidates.private.json" "$RUNNER_TEMP/gt-gradient-serialized-join.private.log" "$RUNNER_TEMP/gt-gradient-serialized-selftest.log"
+          test ! -e "$RUNNER_TEMP/gt-gradient-serialized-candidates.private.json" && test ! -e "$RUNNER_TEMP/gt-gradient-serialized-join.private.log"
           test ! -e "$RUNNER_TEMP/gt-gradient-cfg.private.json" && test ! -e "$RUNNER_TEMP/gt-gradient-cfg.private.log"
           echo GT_MANAGED_LIGHT_PROVIDER_PRIVATE_CLEANUP_PASS
       - uses: actions/upload-artifact@v4
@@ -2166,5 +2208,6 @@ jobs:
             ${{ runner.temp }}/gt-light-reference-safe/gradient-residual.json
             ${{ runner.temp }}/gt-light-reference-safe/gradient-endpoints.json
             ${{ runner.temp }}/gt-light-reference-safe/gradient-source-candidates.json
+            ${{ runner.temp }}/gt-light-reference-safe/gradient-serialized-join.json
           if-no-files-found: error
           retention-days: 7

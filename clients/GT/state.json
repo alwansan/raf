@@ -26,7 +26,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json",
-    "next": "Endpoint 47908379235 actual: five fields, two writes, one return; receipt clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-endpoints-actual-47908379235.json; source declaration candidates prepared clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-source-candidates-prepared.json",
+    "next": "Source candidates 47912423473 actual: three public ScriptableObject scalar fields; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-source-candidates-actual-47912423473.json; private source payload join clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-serialized-payload-prepared.json",
     "failed_run": 47883901414,
     "failed_receipt_blob": "4273c1ca8c7dad2de5713c5d2c5e8522a0903dab",
     "fixture_changes": "Persist and parse fixture DLL before token identity; explicit source-free failure line; reject PopAll, mutable/byref arguments and argument-address loads; require exact array parameter shape for direct transfer joins. Run new controls before original checkout.",
@@ -460,7 +460,7 @@
       "unresolved_watched_field_operands": 0
     },
     "documentation_guard": {
-      "run": 47908379207,
+      "run": 47912423474,
       "conclusion": "success"
     }
   },
