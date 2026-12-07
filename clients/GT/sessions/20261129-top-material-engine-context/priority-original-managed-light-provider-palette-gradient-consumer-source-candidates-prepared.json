@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_ORIGINAL_SERIALIZATION_DECLARATION_AND_VALUE_CANDIDATES",
+  "base": "f706a5a050ca7913ed1d834cee27f61b9ec5b134",
+  "prior_run": 47908379235,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-endpoints-actual-47908379235.json",
+  "prior_receipt_blob": "3134efa0076b354d5e76cf200ab849096a27278b",
+  "scanner": "tools/gt_gradient_consumer_cfg_actual/Program.cs",
+  "scanner_blob": "3115e1d47795524113684bcead038996aafad48a",
+  "workflow": ".github/workflows/raft-gt-original-gradient-consumer-cfg-delta.yml",
+  "planned_source_free_controls": 92,
+  "planned_new_controls": 14,
+  "scope": "Replay five exact endpoint fields, then classify Unity serialization declaration eligibility, bounded owner ancestry, and immediate typed producer of two field writes and one direct scalar return. No serialized occurrence or runtime values inferred from declarations. Require source-free 92 controls, exact endpoint replay, independent partition and private cleanup.",
+  "actual_observed": false,
+  "serialized_occurrence_verified": false,
+  "runtime_identity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Use observed declaration/owner and producer categories to select direct original MonoScript + typed serialized payload join or bounded constructor/return path. Do not infer restoration from candidate status."
+}

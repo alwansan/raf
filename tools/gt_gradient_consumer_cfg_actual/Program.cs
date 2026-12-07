@@ -363,11 +363,70 @@ static class Program {
     }
     static int OriginCategory(Origin x)=>x.Kind switch {
         2=>1,3=>2,4=>3,5=>4,6=>x.Consumer>=0&&x.Array>=0&&x.Root?(x.Index>=0?6:7):5,7=>8,_=>0};
+
+    static TypeDefinition? ResolveType(TypeReference t){
+        try{return t.Resolve();}catch(AssemblyResolutionException){return null;}catch(ResolutionException){return null;}
+    }
+    static bool UnityType(TypeDefinition? t,string name)=>t!=null&&t.FullName==name&&t.Module.Assembly.Name.Name is "UnityEngine" or "UnityEngine.CoreModule";
+    static bool UnityAttribute(FieldDefinition f,string name)=>f.CustomAttributes.Any(a=>a.AttributeType.FullName==name&&UnityType(ResolveType(a.AttributeType),name));
+    // These are only declaration candidates. Nested serializable classes
+    // still require a serialized root and an actual typed source occurrence.
+    static int OwnerShape(TypeDefinition t){
+        bool serializable=t.IsSerializable;
+        var visited=new HashSet<(Guid,int)>();
+        for(int n=0;n<32;n++){
+            if(UnityType(t,"UnityEngine.MonoBehaviour"))return 1;
+            if(UnityType(t,"UnityEngine.ScriptableObject"))return 2;
+            if(!visited.Add((t.Module.Mvid,t.MetadataToken.ToInt32())))return 4;
+            if(t.BaseType==null||t.BaseType.FullName=="System.Object")return serializable?3:0;
+            var parent=ResolveType(t.BaseType);if(parent==null)return 4;t=parent;
+        }
+        return 4;
+    }
+    static int DeclarationShape(FieldDefinition f){
+        if(f.IsStatic||f.IsLiteral||f.IsInitOnly||f.IsNotSerialized)return 0;
+        if(UnityAttribute(f,"UnityEngine.SerializeReference"))return 3;
+        if(f.IsPublic)return 1;
+        if(UnityAttribute(f,"UnityEngine.SerializeField"))return 2;
+        return 4;
+    }
+    static bool SameGradientShape(TypeReference t,TypeReference expected){
+        bool vector=expected is ArrayType a&&a.IsVector;
+        if(!vector&&expected is TypeSpecification)return false;
+        var g=ResolveType(vector?((ArrayType)expected).ElementType:expected);
+        return g!=null&&(vector?VectorGradient(t,g):ScalarGradient(t,g));
+    }
+    // Immediate producer only; never infer assignment values, constructor
+    // execution, array contents, or return dataflow from a matching type.
+    static int ValueShape(MethodDefinition m,Instruction site,TypeReference expected){
+        var p=ImmediateProducer(m,site,0);if(p==null)return 0;var c=p.OpCode.Code;
+        if(c==Code.Ldnull)return 1;
+        if(c==Code.Newobj&&p.Operand is MethodReference mr){
+            var d=ResolveMethod(mr);
+            return d!=null&&d.IsConstructor&&!d.IsStatic&&SameGradientShape(d.DeclaringType,expected)?2:3;
+        }
+        if(c==Code.Newarr&&p.Operand is TypeReference element)return SameGradientShape(new ArrayType(element),expected)?4:5;
+        if(Read(c)&&p.Operand is FieldReference f){
+            var d=ResolveField(f);return d!=null&&SameGradientShape(d.FieldType,expected)?6:7;
+        }
+        if(Call(c)&&p.Operand is MethodReference call){
+            var d=ResolveMethod(call);
+            return d!=null&&DirectCall(p,d)&&SameGradientShape(d.ReturnType,expected)?8:9;
+        }
+        int a=ArgIndex(m,p),j=a-(m.HasThis?1:0);
+        if(a>=0)return j>=0&&j<m.Parameters.Count&&SameGradientShape(m.Parameters[j].ParameterType,expected)?10:11;
+        int i=Local(p);
+        if(LoadLocal(c))return i>=0&&i<m.Body.Variables.Count&&SameGradientShape(m.Body.Variables[i].VariableType,expected)?12:13;
+        if(c==Code.Ldelem_Ref)return 14;
+        return 15;
+    }
     sealed class EndpointField {
         public readonly FieldDefinition Field;
         public readonly bool Vector;
         public int Sites,Reads,Writes,Addresses,RejectedWriteMethods;
         public readonly int[] WriteOrigins=new int[9];
+        public readonly int[] ValueShapes=new int[16];
+        public int ConstructorWrites,DeclaringTypeWrites;
         public EndpointField(FieldDefinition field,bool vector){Field=field;Vector=vector;}
     }
     sealed class EndpointMethod {
@@ -379,6 +438,7 @@ static class Program {
         readonly Dictionary<(Guid,int),EndpointField> fields=new();
         readonly Dictionary<(Guid,int),EndpointMethod> getters=new();
         readonly int[] siteCategories=new int[11];
+        public object? SourceDiagnostic {get;private set;}
         void AddField(FieldDefinition f,bool vector){
             if(!fields.TryGetValue(Id(f),out var row)){row=new(f,vector);fields.Add(Id(f),row);}
             Need(row.Vector==vector);row.Sites++;
@@ -429,20 +489,30 @@ static class Program {
                         row.Writes++;t??=new Trace(m,ci,ai,root,true);
                         if(!t.CfgAdmitted)row.RejectedWriteMethods++;
                         row.WriteOrigins[OriginCategory(t.Before(i,0))]++;
+                        row.ValueShapes[ValueShape(m,i,row.Field.FieldType)]++;
+                        if(m.IsConstructor)row.ConstructorWrites++;
+                        if(m.DeclaringType.Module.Mvid==row.Field.DeclaringType.Module.Mvid&&m.DeclaringType.MetadataToken==row.Field.DeclaringType.MetadataToken)row.DeclaringTypeWrites++;
                     }
                 }
             }
-            var returns=new List<object>();
+            var returns=new List<object>();var returnShapes=new List<object>();
             foreach(var row in getters.Values){
-                var m=row.Method;bool body=selected.Contains(IdM(m))&&m.HasBody;int n=0;bool admitted=false;var cats=new int[9];
+                var m=row.Method;bool body=selected.Contains(IdM(m))&&m.HasBody;int n=0;bool admitted=false;var cats=new int[9];var shapes=new int[16];
                 if(body){
                     var t=new Trace(m,ci,ai,root,true);admitted=t.CfgAdmitted;
                     foreach(var ins in m.Body.Instructions.Where(i=>i.OpCode.Code==Code.Ret)){
-                        n++;cats[OriginCategory(t.Before(ins,0))]++;
+                        n++;cats[OriginCategory(t.Before(ins,0))]++;shapes[ValueShape(m,ins,m.ReturnType)]++;
                     }
                 }
                 returns.Add(new {evaluate_sites=row.Sites,body_in_selected_methods=body,cfg_admitted=admitted,return_sites=n,return_origin_counts=cats});
+                returnShapes.Add(new {return_sites=n,value_shape_counts=shapes});
             }
+            SourceDiagnostic=new {scope="declaration_candidates_and_immediate_value_shape_only",
+                declaration_categories=new[]{"excluded_static_literal_readonly_nonserialized","public_instance","exact_serialize_field_attribute","exact_serialize_reference_attribute","other_nonpublic"},
+                owner_categories=new[]{"other","monobehaviour_ancestry","scriptableobject_ancestry","serializable_class_candidate","unresolved_or_bound"},
+                value_categories=new[]{"no_immediate_producer","null","exact_scalar_constructor","other_constructor","exact_vector_allocation","other_array_allocation","exact_typed_field","other_field","exact_typed_direct_call","other_call","exact_typed_argument","other_argument","exact_typed_local","other_local","array_element","other"},
+                fields=fields.Values.Select(x=>new {vector=x.Vector,evaluate_sites=x.Sites,declaration_category=DeclarationShape(x.Field),owner_category=OwnerShape(x.Field.DeclaringType),writes=x.Writes,constructor_writes=x.ConstructorWrites,declaring_type_writes=x.DeclaringTypeWrites,value_shape_counts=x.ValueShapes}).ToArray(),
+                direct_scalar_getters=returnShapes,serialized_occurrence_verified=false,runtime_identity_verified=false,new_dataflow_proof=false};
             return new {scope="exact_scalar_vector_metadata_endpoints_selected_methods_only",
                 evaluate_endpoint_categories=new[]{"no_immediate_producer","scalar_exact_field","scalar_exact_direct_call","scalar_exact_nondirect_call","element_exact_vector_field","element_exact_vector_parameter","element_exact_vector_direct_call","element_exact_vector_local","element_unresolved_or_other","local","other"},
                 evaluate_endpoint_counts=siteCategories,
@@ -540,6 +610,7 @@ static class Program {
                 indexJoin[t.Value.Array,x.Index>=0?x.Index:3]++;
             }
         }
+        var endpointReport=endpoints.Report(methods,ci,ai,Id(root));
         return new {array_sites=arraySites,array_receiver_categories=new[]{"unresolved_or_other","root_from_parameter","root_from_exact_consumer_field","root_other_receiver","nested_parameter_only"},
             array_receiver_rows=Enumerable.Range(0,3).Select(i=>Enumerable.Range(0,5).Select(j=>loads[i,j]).ToArray()).ToArray(),
             evaluate_sites=evalSites,evaluate_receiver_categories=new[]{"unresolved_or_other","parameter_array_element","exact_array_other_receiver","exact_consumer_array_constant_index","exact_consumer_array_unknown_index"},
@@ -560,7 +631,7 @@ static class Program {
                 evaluate_residual_shape=Enumerable.Range(0,6).Select(i=>Enumerable.Range(0,13).Select(j=>residualEvalShape[i,j]).ToArray()).ToArray(),
                 evaluate_residual_origin_kinds=residualEvalOrigins,
                 runtime_identity_verified=false,new_dataflow_proof=false},
-            endpoint_diagnostic=endpoints.Report(methods,ci,ai,Id(root))};
+            endpoint_diagnostic=endpointReport,source_diagnostic=endpoints.SourceDiagnostic};
     }
     static object Run(string dir,string query) {
         using var doc=JsonDocument.Parse(File.ReadAllBytes(query));var q=doc.RootElement;
@@ -864,8 +935,37 @@ static class Program {
         Fixture(report.GetProperty("runtime_identity_verified").GetBoolean()==false);
         Console.WriteLine("GT_GRADIENT_ENDPOINT_SELFTEST_PASS=16");
     }
+
+    static void SourceCandidateSelftest(){
+        using var a=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("SourceFixture",new Version(1,0)),"SourceFixture",ModuleKind.Dll);
+        var mod=a.MainModule;var g=new TypeDefinition("N","G",TypeAttributes.Public|TypeAttributes.Class,mod.TypeSystem.Object);mod.Types.Add(g);
+        var o=new TypeDefinition("N","Owner",TypeAttributes.Public|TypeAttributes.Class|TypeAttributes.Serializable,mod.TypeSystem.Object);mod.Types.Add(o);
+        var f=new FieldDefinition("Public",FieldAttributes.Public,g);o.Fields.Add(f);
+        var hidden=new FieldDefinition("Hidden",FieldAttributes.Private,g);o.Fields.Add(hidden);
+        var ro=new FieldDefinition("ReadOnly",FieldAttributes.Public|FieldAttributes.InitOnly,g);o.Fields.Add(ro);
+        var ns=new FieldDefinition("NoSerial",FieldAttributes.Public|FieldAttributes.NotSerialized,g);o.Fields.Add(ns);
+        var sf=new FieldDefinition("Static",FieldAttributes.Public|FieldAttributes.Static,g);o.Fields.Add(sf);
+        var ctor=new MethodDefinition(".ctor",MethodAttributes.Public|MethodAttributes.SpecialName|MethodAttributes.RTSpecialName,mod.TypeSystem.Void);g.Methods.Add(ctor);
+        var ci=ctor.Body.GetILProcessor();ci.Append(Instruction.Create(OpCodes.Ret));
+        MethodDefinition Make(string name,TypeReference rt){var m=new MethodDefinition(name,MethodAttributes.Public|MethodAttributes.Static,rt);o.Methods.Add(m);return m;}
+        void Emit(MethodDefinition m,params Instruction[] ins){var il=m.Body.GetILProcessor();foreach(var i in ins)il.Append(i);}
+        var m=Make("New",g);Emit(m,Instruction.Create(OpCodes.Newobj,ctor),Instruction.Create(OpCodes.Ret));
+        m=Make("Array",new ArrayType(g));Emit(m,Instruction.Create(OpCodes.Ldc_I4_1),Instruction.Create(OpCodes.Newarr,g),Instruction.Create(OpCodes.Ret));
+        m=Make("Null",g);Emit(m,Instruction.Create(OpCodes.Ldnull),Instruction.Create(OpCodes.Ret));
+        m=Make("GetField",g);Emit(m,Instruction.Create(OpCodes.Ldsfld,sf),Instruction.Create(OpCodes.Ret));
+        m=Make("GetArg",g);m.Parameters.Add(new ParameterDefinition(g));Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ret));
+        using var bytes=new MemoryStream();a.Write(bytes);bytes.Position=0;using var parsed=AssemblyDefinition.ReadAssembly(bytes);
+        var gt=parsed.MainModule.Types.Single(t=>t.Name=="G");var ot=parsed.MainModule.Types.Single(t=>t.Name=="Owner");
+        int D(string name)=>DeclarationShape(ot.Fields.Single(x=>x.Name==name));
+        int V(string name){var x=ot.Methods.Single(t=>t.Name==name);return ValueShape(x,x.Body.Instructions.Last(),x.ReturnType);}
+        Fixture(D("Public")==1);Fixture(D("Hidden")==4);Fixture(D("ReadOnly")==0);Fixture(D("NoSerial")==0);Fixture(D("Static")==0);
+        Fixture(OwnerShape(ot)==3);Fixture(OwnerShape(gt)==0);
+        Fixture(V("New")==2);Fixture(V("Array")==4);Fixture(V("Null")==1);Fixture(V("GetField")==6);Fixture(V("GetArg")==10);
+        Fixture(!SameGradientShape(new ByReferenceType(gt),gt));Fixture(!SameGradientShape(new ArrayType(gt),gt));
+        Console.WriteLine("GT_GRADIENT_SOURCE_CANDIDATE_SELFTEST_PASS=14");
+    }
     static int Main(string[] args){
-        try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();ResidualSelftest();EndpointSelftest();return 0;}
+        try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();ResidualSelftest();EndpointSelftest();SourceCandidateSelftest();return 0;}
             Need(args.Length==3&&new FileInfo(args[1]).Length<=1048576);
             var result=Run(args[0],args[1]);string json=JsonSerializer.Serialize(result);
             File.WriteAllText(args[2],json);Console.WriteLine("GT_GRADIENT_CFG_CENSUS "+json);return 0;

@@ -1,0 +1,203 @@
+{
+  "status": "ACTUAL_ORIGINAL_STRICT_RESIDUAL_ENDPOINT_LINEAGE_PASS",
+  "base": "fe2d7da8eed7a56430fb82c77254cd59ab770543",
+  "prior_run": 47906316133,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-residual-actual-47906316133.json",
+  "prior_receipt_blob": "21e1ac6e89b399ac7b74ef7ad769e8c47a0b0dce",
+  "scanner": "tools/gt_gradient_consumer_cfg_actual/Program.cs",
+  "scanner_blob": "b2241939bf5bac93e1d73be0c0246cecf67f6e10",
+  "workflow": ".github/workflows/raft-gt-original-gradient-consumer-cfg-delta.yml",
+  "planned_source_free_controls": 78,
+  "planned_new_controls": 16,
+  "scope": "Exact residual shape replay plus strict scalar vs vector identity (reject TypeSpecification for scalar). Resolve immediate exact scalar field or direct call; classify typed vector field/parameter/call/local feeding residual element. Inventory field read/write/address and direct scalar return origin category only within selected original methods. Aggregate only; no complete write coverage, runtime object/value identity, or new global dataflow proof. Require 78 controls, prior exact replay, independent endpoint partition, all provider rehashes and private cleanup.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Select source candidate route by exact field declaration serialization eligibility and immediate value producer shape at two writes and one return. No claim serialized occurrences until original owner/MonoScript and typed payload join.",
+  "head": "f706a5a050ca7913ed1d834cee27f61b9ec5b134",
+  "run": 47908379235,
+  "job": 146938894880,
+  "artifact": 16099932478,
+  "artifact_sha256": "3d4122d3d10fb37b5f47727af897d4cb584798c37cc7b178c0e65475b84c22f4",
+  "conclusion": "success",
+  "runner_guard_run": 47908379670,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47908379207,
+  "plan_guard_conclusion": "success",
+  "controls_passed": 78,
+  "new_controls_passed": 16,
+  "exact_prior_residual_replayed": true,
+  "independent_aggregate_pass": true,
+  "providers_rehashed": 151,
+  "cleanup_pass": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-endpoints-actual-47908379235.json",
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-endpoints-prepared.json",
+  "prepared_receipt_blob": "0981f77b427cf3c45f5d7d58779821f43c81f846",
+  "observed": {
+    "complete_write_coverage": false,
+    "direct_scalar_getters": [
+      {
+        "body_in_selected_methods": true,
+        "cfg_admitted": true,
+        "evaluate_sites": 1,
+        "return_origin_counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "return_sites": 1
+      }
+    ],
+    "evaluate_endpoint_categories": [
+      "no_immediate_producer",
+      "scalar_exact_field",
+      "scalar_exact_direct_call",
+      "scalar_exact_nondirect_call",
+      "element_exact_vector_field",
+      "element_exact_vector_parameter",
+      "element_exact_vector_direct_call",
+      "element_exact_vector_local",
+      "element_unresolved_or_other",
+      "local",
+      "other"
+    ],
+    "evaluate_endpoint_counts": [
+      0,
+      4,
+      1,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "fields": [
+      {
+        "addresses": 0,
+        "cfg_rejected_write_sites": 0,
+        "declared_static": false,
+        "evaluate_sites": 1,
+        "reads": 1,
+        "vector": false,
+        "write_origin_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "writes": 0
+      },
+      {
+        "addresses": 0,
+        "cfg_rejected_write_sites": 0,
+        "declared_static": false,
+        "evaluate_sites": 1,
+        "reads": 1,
+        "vector": false,
+        "write_origin_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "writes": 0
+      },
+      {
+        "addresses": 0,
+        "cfg_rejected_write_sites": 0,
+        "declared_static": false,
+        "evaluate_sites": 1,
+        "reads": 1,
+        "vector": false,
+        "write_origin_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "writes": 0
+      },
+      {
+        "addresses": 0,
+        "cfg_rejected_write_sites": 0,
+        "declared_static": false,
+        "evaluate_sites": 1,
+        "reads": 2,
+        "vector": false,
+        "write_origin_counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "writes": 1
+      },
+      {
+        "addresses": 0,
+        "cfg_rejected_write_sites": 0,
+        "declared_static": false,
+        "evaluate_sites": 3,
+        "reads": 3,
+        "vector": true,
+        "write_origin_counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "writes": 1
+      }
+    ],
+    "new_dataflow_proof": false,
+    "origin_categories": [
+      "unresolved_or_other",
+      "parameter",
+      "exact_consumer_field",
+      "root_category",
+      "exact_array_category",
+      "element_other",
+      "exact_consumer_array_element_known_index",
+      "exact_consumer_array_element_unknown_index",
+      "integer_constant"
+    ],
+    "runtime_identity_verified": false,
+    "scope": "exact_scalar_vector_metadata_endpoints_selected_methods_only",
+    "unresolved_matching_field_operands": 0
+  }
+}
