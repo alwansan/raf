@@ -1,0 +1,93 @@
+{
+  "run_id": 47929074273,
+  "run_attempt": 1,
+  "job_id": 147012296453,
+  "head_sha": "859b8ab88063b908b57108a198f52d1375abc033",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_global_value_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_owner_route_receipt_reproduced": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "selected_scene_route_provenance": {
+      "actual_scene_execution_verified": false,
+      "distinct_saved_script_types": 107,
+      "exact_unique_managed_type_instance_matches": 5189,
+      "exact_unique_managed_type_matches": 107,
+      "graph": {
+        "distinct_admitted_reverse_edges": 281994,
+        "managed_call_sites": 606914,
+        "unique_body_declarations": 177014,
+        "unresolved_virtual_dispatch_sites": 36244
+      },
+      "reflection_delegate_dynamic_dispatch_unproved": true,
+      "route_rows": [
+        {
+          "candidate_saved_enabled_instances": 0,
+          "candidate_types_with_direct_api_or_exact_setter": 0,
+          "candidate_types_with_named_lifecycle_path": 0,
+          "category": "exact_numeric_target_setter",
+          "global_reachable_methods": 4,
+          "global_seed_methods": 3,
+          "selected_scene_candidate_instances": 0,
+          "selected_scene_candidate_script_types": 0,
+          "selected_scene_table_candidate_instances": 0,
+          "shortest_declared_hops": null
+        },
+        {
+          "candidate_saved_enabled_instances": 0,
+          "candidate_types_with_direct_api_or_exact_setter": 0,
+          "candidate_types_with_named_lifecycle_path": 0,
+          "category": "render_settings_skybox_assignment",
+          "global_reachable_methods": 2,
+          "global_seed_methods": 1,
+          "selected_scene_candidate_instances": 0,
+          "selected_scene_candidate_script_types": 0,
+          "selected_scene_table_candidate_instances": 0,
+          "shortest_declared_hops": null
+        },
+        {
+          "candidate_saved_enabled_instances": 0,
+          "candidate_types_with_direct_api_or_exact_setter": 0,
+          "candidate_types_with_named_lifecycle_path": 0,
+          "category": "generic_global_setter",
+          "global_reachable_methods": 76,
+          "global_seed_methods": 36,
+          "selected_scene_candidate_instances": 0,
+          "selected_scene_candidate_script_types": 0,
+          "selected_scene_table_candidate_instances": 0,
+          "shortest_declared_hops": null
+        }
+      ],
+      "script_identity_unproved_headers": 0,
+      "selected_scene_behaviour_headers": 5189,
+      "selected_scene_table_behaviour_headers": 5189
+    },
+    "status": "OBSERVED_SELECTED_SCENE_SKYBOX_ROUTES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16109527860,
+    "name": "wm01-selected-scene-skybox-routes-47929074273-1",
+    "size_in_bytes": 3018,
+    "digest": "sha256:c81465be943830188c40addcd5be4d5cde983ebd8676082a0777c07e907fdd1f",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 27,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
