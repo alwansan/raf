@@ -1,0 +1,113 @@
+{
+  "run_id": 47913934564,
+  "run_attempt": 1,
+  "job_id": 146958558208,
+  "head_sha": "497fe52237f80ba21cfc00f7f68658866f2f9968",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "cross_root_comparison": [
+      {
+        "both_exact": false,
+        "exact_bits_equal": null,
+        "field": "C_color"
+      },
+      {
+        "both_exact": false,
+        "exact_bits_equal": null,
+        "field": "A_curve_multiplier"
+      },
+      {
+        "both_exact": true,
+        "exact_bits_equal": true,
+        "field": "B_scalar"
+      }
+    ],
+    "exact_saved_primary_field_candidates": 2,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_saved_return_receipt_reproduced": true,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "primary_field_rows": [
+      {
+        "body_bytes": 6552,
+        "fields": [
+          {
+            "field": "C_color",
+            "metadata_serialization_candidate": true,
+            "observed_direct_stores": 4,
+            "present_in_generated_schema": true,
+            "state": "outside_exact_prefix"
+          },
+          {
+            "field": "A_curve_multiplier",
+            "metadata_serialization_candidate": false,
+            "observed_direct_stores": 1,
+            "present_in_generated_schema": false,
+            "state": "not_in_generated_schema"
+          },
+          {
+            "field": "B_scalar",
+            "finite_float_lanes": 1,
+            "metadata_serialization_candidate": true,
+            "observed_direct_stores": 4,
+            "present_in_generated_schema": true,
+            "state": "exact_saved_finite_candidate"
+          }
+        ]
+      },
+      {
+        "body_bytes": 6604,
+        "fields": [
+          {
+            "field": "C_color",
+            "metadata_serialization_candidate": true,
+            "observed_direct_stores": 4,
+            "present_in_generated_schema": true,
+            "state": "outside_exact_prefix"
+          },
+          {
+            "field": "A_curve_multiplier",
+            "metadata_serialization_candidate": false,
+            "observed_direct_stores": 1,
+            "present_in_generated_schema": false,
+            "state": "not_in_generated_schema"
+          },
+          {
+            "field": "B_scalar",
+            "finite_float_lanes": 1,
+            "metadata_serialization_candidate": true,
+            "observed_direct_stores": 4,
+            "present_in_generated_schema": true,
+            "state": "exact_saved_finite_candidate"
+          }
+        ]
+      }
+    ],
+    "runtime_initial_value_verified": false,
+    "status": "OBSERVED_COLOR_PRIMARY_SAVED_FIELDS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16101534250,
+    "name": "wm01-skybox-color-primary-saved-fields-47913934564-1",
+    "size_in_bytes": 2865,
+    "digest": "sha256:4caeb6870bae3a8cd6ecf2a5fef450d41dd92690aeb57af890cf95d96df4f971",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
