@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_AUTHENTICATED_PAIRED_SH_FUNCTION_LOCAL_MEMORY_DIAGNOSTIC",
+  "base": "7d535afa0528d42aaa63026c0f12ee7a150c5e93",
+  "prior_run": 47931413737,
+  "prior_receipt": "clients/GT/sessions/20261207-sh-paired-member-flow-actual-47931413737.json",
+  "prior_receipt_blob": "24f17df2daa70352ba770c8c5098cc103691d5b4",
+  "control_run": 47941877402,
+  "control_receipt": "clients/GT/sessions/20261208-sh-function-local-store-controls-actual-47941877402.json",
+  "control_receipt_blob": "5618b5a9a4fd669851a9f72f403a567760e4d740",
+  "source": "tools/gt_full_b46_native_arrays/priority_sh_paired_member_local_memory.py",
+  "source_blob": "e61e718b0bdbda40821d02919b66b9ab1b0b9bd6",
+  "workflow": ".github/workflows/raft-gt-priority-sh-paired-member-local-memory-actual.yml",
+  "workflow_blob": "5535d615128b72d97361a03aaa5738779ded4ccd",
+  "planned_new_controls": 8,
+  "replayed_memory_controls": 18,
+  "scope": "Exact eight historical paired-stage reports and 54+54 load replay; extend traversal only over nonescaping direct same-function same-block store/reload edges. Preserve original local terminal and classify bounded residuals, no lane survival, branch feasibility, binding, causality, strict gate relaxation or player.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe all controls, exact prior stage replay, independent aggregate and cleanup; classify CPU direct local memory and new output-reach paths without claiming causal equivalence."
+}
