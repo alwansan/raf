@@ -1,0 +1,49 @@
+{
+  "run_id": 47903799923,
+  "run_attempt": 1,
+  "job_id": 146923251816,
+  "head_sha": "609a1cf0ba997b68e4ed4b7d469c8e52df9a1111",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "active_source_keys_exact": true,
+    "actual_android_player": false,
+    "actual_branch_selection_verified": false,
+    "actual_time_inputs_verified": false,
+    "curve_results_equal": true,
+    "curve_samples": 2,
+    "exact_candidate_input_readback": true,
+    "finite_float_lanes": 10,
+    "game_runtime": false,
+    "gradient_results_equal": true,
+    "gradient_samples": 2,
+    "independent_repeat_exact": true,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_candidate_rows": 2,
+    "status": "OBSERVED_SAVED_TIME_EDITOR_EVALUATION",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16096689341,
+    "name": "wm01-skybox-saved-time-editor-47903799923-1",
+    "size_in_bytes": 2683,
+    "digest": "sha256:a5b1c9a4ceb149074d2d1c7cef0651703cc5b918d3242a50517e48cc518766ec",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
