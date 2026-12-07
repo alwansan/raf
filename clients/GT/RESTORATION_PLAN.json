@@ -1435,7 +1435,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "SH boundary actual 47923808909: 48 insert / 6 GLSL per side; clients/GT/sessions/20261207-sh-paired-member-boundary-actual-47923808909.json; typed insertion prepared clients/GT/sessions/20261207-sh-paired-member-insert-prepared.json",
+    "next": "SH insertion actual 47927514553, 48 typed inserts, 30 GLSL/24 Phi residual; clients/GT/sessions/20261207-sh-paired-member-insert-actual-47927514553.json; flow prepared clients/GT/sessions/20261207-sh-paired-member-flow-prepared.json",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
