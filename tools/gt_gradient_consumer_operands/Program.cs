@@ -86,7 +86,7 @@ static class Program {
     static int Fixed(StackBehaviour b,string prefix) {
         string n=b.ToString();
         if(n==prefix+"0")return 0;
-        if(!n.StartsWith(prefix,StringComparison.Ordinal))return -1;
+        if(n=="PopAll"||!n.StartsWith(prefix,StringComparison.Ordinal))return -1;
         return n.Split('_').Length;
     }
     static (int Pop,int Push) Effect(MethodDefinition m,Instruction i) {
@@ -112,7 +112,7 @@ static class Program {
     }
     static int ArgIndex(MethodDefinition m,Instruction i) => i.OpCode.Code switch {
         Code.Ldarg_0=>0,Code.Ldarg_1=>1,Code.Ldarg_2=>2,Code.Ldarg_3=>3,
-        Code.Ldarg or Code.Ldarg_S or Code.Ldarga or Code.Ldarga_S when i.Operand is ParameterDefinition p=>p.Index+(m.HasThis?1:0),_=>-1};
+        Code.Ldarg or Code.Ldarg_S when i.Operand is ParameterDefinition p=>p.Index+(m.HasThis?1:0),_=>-1};
     static int Local(Instruction i) => i.OpCode.Code switch {
         Code.Ldloc_0 or Code.Stloc_0=>0,Code.Ldloc_1 or Code.Stloc_1=>1,Code.Ldloc_2 or Code.Stloc_2=>2,Code.Ldloc_3 or Code.Stloc_3=>3,
         Code.Ldloc or Code.Ldloc_S or Code.Stloc or Code.Stloc_S or Code.Ldloca or Code.Ldloca_S when i.Operand is VariableDefinition v=>v.Index,_=>-1};
@@ -127,10 +127,11 @@ static class Program {
         readonly HashSet<Instruction> leaders;
         readonly Dictionary<(Guid,int),int> consumers,arrays;
         readonly (Guid,int) root;
-        readonly HashSet<int> addressed;
+        readonly HashSet<int> addressed,mutatedArguments;
         public Trace(MethodDefinition m,Dictionary<(Guid,int),int> consumers,Dictionary<(Guid,int),int> arrays,(Guid,int) root){
             this.m=m;this.consumers=consumers;this.arrays=arrays;this.root=root;leaders=Leaders(m);
             addressed=m.Body.Instructions.Where(x=>x.OpCode.Code is Code.Ldloca or Code.Ldloca_S).Select(Local).ToHashSet();
+            mutatedArguments=m.Body.Instructions.Where(x=>x.OpCode.Code is Code.Starg or Code.Starg_S or Code.Ldarga or Code.Ldarga_S).Where(x=>x.Operand is ParameterDefinition).Select(x=>((ParameterDefinition)x.Operand).Index+(m.HasThis?1:0)).ToHashSet();
         }
         public Origin Before(Instruction site,int depth,int recursion=0){
             if(depth<0||depth>128||recursion>24||leaders.Contains(site))return Unknown;
@@ -150,7 +151,11 @@ static class Program {
             var c=p.OpCode.Code;
             if(c==Code.Dup)return Before(p,0,recursion+1);
             int arg=ArgIndex(m,p);
-            if(arg>=0)return new(2,Arg:arg);
+            if(arg>=0){
+                int j=arg-(m.HasThis?1:0);
+                if(mutatedArguments.Contains(arg)||j>=m.Parameters.Count||j>=0&&m.Parameters[j].ParameterType.IsByReference)return Unknown;
+                return new(2,Arg:arg);
+            }
             int k=Constant(p);if(k>=0)return new(7,Index:k);
             if(LoadLocal(c)){
                 int n=Local(p);if(n<0||addressed.Contains(n)||leaders.Contains(p))return Unknown;
@@ -240,6 +245,8 @@ static class Program {
             // One direct argument transfer to the exact parameter feeding
             // ldelem.ref. Never infer a runtime call or index from this edge.
             if(x.Kind!=6||x.Array>=0||x.Arg<0)continue;
+            int parameter=x.Arg-(m.HasThis?1:0);
+            if(parameter<0||parameter>=m.Parameters.Count||m.Parameters[parameter].ParameterType is not ArrayType pa||!pa.IsVector||pa.ElementType.FullName!="UnityEngine.Gradient")continue;
             foreach(var t in transfers.Where(t=>IdM(t.Dest)==IdM(m)&&t.Arg==x.Arg)){
                 transferJoin[t.Value.Consumer,t.Value.Array]++;
                 indexJoin[t.Value.Array,x.Index>=0?x.Index:3]++;
@@ -319,6 +326,7 @@ static class Program {
             target_root_read_sites=stats[Id(root)].Reads,target_array_read_sites=arrays.Select(x=>stats[Id(x)].Reads).ToArray(),resolved_evaluate_sites=evalSites,unresolved_evaluate_sites=unresolvedEval,unresolved_watched_field_operands=unresolvedField,unresolved_selected_call_operands=unresolvedCall,
             max_call_depth=8,method_graph_only=true,operand_dataflow_verified=false,runtime_reachability_verified=false,unity_import_verified=false,production=false,device=false,XAPK=false};
     }
+    static void Fixture(bool ok,[System.Runtime.CompilerServices.CallerLineNumber]int line=0){if(!ok){Console.Error.WriteLine("GT_GRADIENT_OPERAND_FIXTURE_FAILED_LINE="+line);throw new InvalidDataException("GT_FIXTURE");}}
     static void Selftest(){
         Need(Read(Code.Ldfld)&&Read(Code.Ldsfld)&&!Read(Code.Ldflda));
         Need(Write(Code.Stfld)&&Write(Code.Stsfld)&&!Write(Code.Ldfld));
@@ -330,8 +338,8 @@ static class Program {
         Need(Reach(new[]{0},e,8).SetEquals(new[]{0,1,2,3}));
         Need(Reach(new[]{4},e,8).SetEquals(new[]{4}));
         Console.WriteLine("GT_GRADIENT_CONSUMER_IL_SELFTEST_PASS=8");
-        Need(Fixed(StackBehaviour.Pop0,"Pop")==0&&Fixed(StackBehaviour.Popref_popi,"Pop")==2);
-        Need(Fixed(StackBehaviour.Push1_push1,"Push")==2&&Fixed(StackBehaviour.Varpop,"Pop")==-1);
+        Fixture(Fixed(StackBehaviour.Pop0,"Pop")==0&&Fixed(StackBehaviour.Popref_popi,"Pop")==2);
+        Fixture(Fixed(StackBehaviour.Push1_push1,"Push")==2&&Fixed(StackBehaviour.Varpop,"Pop")==-1);
         using var a=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("Fixture",new Version(1,0)),"Fixture",ModuleKind.Dll);
         var mod=a.MainModule;
         var owner=new TypeDefinition("N","Owner",TypeAttributes.Public|TypeAttributes.Class,mod.TypeSystem.Object);mod.Types.Add(owner);
@@ -347,18 +355,35 @@ static class Program {
         var idx=Instruction.Create(OpCodes.Ldc_I4_2);var elem=Instruction.Create(OpCodes.Ldelem_Ref);
         var pop=Instruction.Create(OpCodes.Pop);var ret=Instruction.Create(OpCodes.Ret);
         foreach(var i in new[]{first,c,r,ar,idx,elem,pop,ret})il.Append(i);
+        // Cecil-created definitions have no unique persisted FieldDef token until
+        // written. Parse the actual emitted fixture, as with the original DLLs.
+        using var bytes=new MemoryStream();a.Write(bytes);bytes.Position=0;
+        using var parsed=AssemblyDefinition.ReadAssembly(bytes);
+        var o=parsed.MainModule.Types.Single(t=>t.Name=="Owner");
+        var t=parsed.MainModule.Types.Single(t=>t.Name=="Target");
+        var d=parsed.MainModule.Types.Single(t=>t.Name=="Data");
+        consumer=o.Fields.Single();root=t.Fields.Single();arr=d.Fields.Single();m=o.Methods.Single();
+        Fixture(new[]{Id(consumer),Id(root),Id(arr)}.Distinct().Count()==3&&new[]{consumer,root,arr}.All(f=>f.MetadataToken.RID!=0));
+        var ins=m.Body.Instructions;first=ins[0];c=ins[1];r=ins[2];ar=ins[3];idx=ins[4];elem=ins[5];pop=ins[6];ret=ins[7];
         var tr=new Trace(m,new(){{Id(consumer),0}},new(){{Id(arr),0}},Id(root));
-        Need(tr.Before(c,0).Kind==2);
-        Need(tr.Before(r,0).Kind==3&&tr.Before(r,0).Consumer==0);
-        Need(tr.Before(ar,0).Kind==4&&tr.Before(ar,0).Consumer==0);
-        Need(tr.Before(elem,0).Kind==7&&tr.Before(elem,0).Index==2);
-        Need(tr.Before(elem,1).Kind==5&&tr.Before(elem,1).Root);
-        Need(tr.Before(pop,0).Kind==6&&tr.Before(pop,0).Consumer==0&&tr.Before(pop,0).Array==0&&tr.Before(pop,0).Index==2);
-        Need(tr.Before(first,0).Kind==0);
-        Need(tr.Before(c,1).Kind==0);
-        Need(DirectCall(Instruction.Create(OpCodes.Call,m),m));
-        Need(DirectCall(Instruction.Create(OpCodes.Callvirt,m),m));
-        Console.WriteLine("GT_GRADIENT_CONSUMER_OPERAND_SELFTEST_PASS=12");
+        Fixture(tr.Before(c,0).Kind==2);
+        Fixture(tr.Before(r,0).Kind==3&&tr.Before(r,0).Consumer==0);
+        Fixture(tr.Before(ar,0).Kind==4&&tr.Before(ar,0).Consumer==0);
+        Fixture(tr.Before(elem,0).Kind==7&&tr.Before(elem,0).Index==2);
+        Fixture(tr.Before(elem,1).Kind==5&&tr.Before(elem,1).Root);
+        Fixture(tr.Before(pop,0).Kind==6&&tr.Before(pop,0).Consumer==0&&tr.Before(pop,0).Array==0&&tr.Before(pop,0).Index==2);
+        Fixture(tr.Before(first,0).Kind==0);
+        Fixture(tr.Before(c,1).Kind==0);
+        Fixture(DirectCall(Instruction.Create(OpCodes.Call,m),m));
+        Fixture(DirectCall(Instruction.Create(OpCodes.Callvirt,m),m));
+        Fixture(Fixed(StackBehaviour.PopAll,"Pop")==-1);
+        var mm=new MethodDefinition("Mutate",MethodAttributes.Public|MethodAttributes.Static,mod.TypeSystem.Void);
+        mm.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Object));owner.Methods.Add(mm);
+        var il2=mm.Body.GetILProcessor();var load=Instruction.Create(OpCodes.Ldarg_0);var sink=Instruction.Create(OpCodes.Pop);
+        foreach(var v in new[]{Instruction.Create(OpCodes.Ldnull),Instruction.Create(OpCodes.Starg,mm.Parameters[0]),load,sink,Instruction.Create(OpCodes.Ret)})il2.Append(v);
+        var mt=new Trace(mm,new(),new(),Id(root));Fixture(mt.Before(sink,0).Kind==0);
+        Fixture(ArgIndex(mm,Instruction.Create(OpCodes.Ldarga,mm.Parameters[0]))==-1);
+        Console.WriteLine("GT_GRADIENT_CONSUMER_OPERAND_SELFTEST_PASS=16");
     }
     static int Main(string[] args){
         try{if(args.Length==1&&args[0]=="--selftest"){Selftest();return 0;}

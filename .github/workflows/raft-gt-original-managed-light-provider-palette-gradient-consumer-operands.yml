@@ -31,6 +31,7 @@ jobs:
             /scripts/gt_gradient_original_asset_consumer_capture.py
             /scripts/gt_gradient_consumer_il_query.py
             /tools/gt_gradient_consumer_operands/Program.cs
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-selftest-failure-47883901414.json
             /tools/gt_gradient_consumer_operands/GradientConsumerOperands.csproj
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-il-actual-47881993869.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json
@@ -174,7 +175,8 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-export-join-actual-47683728172.json)" = 0db010ecbeaeca23271a0c2f687a30524511757b
           python3 -m scripts.gt_gradient_export_join --selftest
           test "$(git hash-object scripts/gt_gradient_consumer_il_query.py)" = 084517f571fa96501500fe6bc151b20b2a162429
-          test "$(git hash-object tools/gt_gradient_consumer_operands/Program.cs)" = 07455c853d7f96a19cb5e6230fe37f006b378c10
+          test "$(git hash-object tools/gt_gradient_consumer_operands/Program.cs)" = 123192cbb87c3709bd6cd2a0843e158ea597bf7c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-selftest-failure-47883901414.json)" = 4273c1ca8c7dad2de5713c5d2c5e8522a0903dab
           test "$(git hash-object tools/gt_gradient_consumer_operands/GradientConsumerOperands.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-il-actual-47881993869.json)" = 948ff562432fd6b40715805064ccc13f541cc237
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json)" = d76f345ca25ae1c2e0754b7503a99953df258147
@@ -404,6 +406,11 @@ jobs:
           grep -Fxq GT_MANAGED_LIGHT_SCALAR_PARTITION_SELFTEST_PASS=28 "$RUNNER_TEMP/gt-light-reference-selftest.log"
           grep -Fxq GT_MANAGED_LIGHT_SINK_ASSOCIATION_SELFTEST_PASS=129 "$RUNNER_TEMP/gt-light-reference-selftest.log"
           test ! -e Raft && test ! -e gt-light-reference-managed && test ! -e gt-light-reference-manifest
+      - name: Compile bounded consumer operand scanner and run synthetic controls before original acquisition
+        run: |
+          set -euo pipefail
+          dotnet build tools/gt_gradient_consumer_operands/GradientConsumerOperands.csproj -c Release -o "$RUNNER_TEMP/gt-gradient-il-bin" > "$RUNNER_TEMP/gt-gradient-il-build.log" 2>&1 || { tail -30 "$RUNNER_TEMP/gt-gradient-il-build.log"; exit 2; }
+          dotnet "$RUNNER_TEMP/gt-gradient-il-bin/GradientConsumerOperands.dll" --selftest
       - name: Obtain pinned original source manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -1909,11 +1916,6 @@ jobs:
           print("GT_GRADIENT_CONSUMER_PREFIX_REPLAY_PASS")
           print("GT_GRADIENT_PREFIX_CENSUS "+json.dumps(q,sort_keys=True))
           PY
-      - name: Compile bounded consumer IL graph scanner and run eight synthetic controls
-        run: |
-          set -euo pipefail
-          dotnet build tools/gt_gradient_consumer_operands/GradientConsumerOperands.csproj -c Release -o "$RUNNER_TEMP/gt-gradient-il-bin" > "$RUNNER_TEMP/gt-gradient-il-build.log" 2>&1 || { tail -30 "$RUNNER_TEMP/gt-gradient-il-build.log"; exit 2; }
-          dotnet "$RUNNER_TEMP/gt-gradient-il-bin/GradientConsumerOperands.dll" --selftest
       - name: Join exact source consumer fields to original managed IL graph
         run: |
           set -euo pipefail
