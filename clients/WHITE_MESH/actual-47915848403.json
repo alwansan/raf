@@ -1,0 +1,69 @@
+{
+  "run_id": 47915848403,
+  "run_attempt": 1,
+  "job_id": 146965383173,
+  "head_sha": "5526095ed576b4f1f42f1eccf3e226973d8520e5",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_curve_value_verified": false,
+    "consumer_provenance": {
+      "actual_collection_mutation_verified": false,
+      "count_result_consumers": {
+        "consumer_counts": {
+          "call_argument": 1
+        },
+        "distinct_methods": 1,
+        "named_lifecycle_sites": 0,
+        "sites": 1
+      },
+      "count_sites_unresolved": 0,
+      "declared_alias_caller_consumers": {
+        "consumer_counts": {},
+        "distinct_methods": 0,
+        "exact_dispatch_sites": 0,
+        "named_lifecycle_sites": 0,
+        "sites": 0,
+        "unproved_dispatch_sites": 0
+      },
+      "direct_list_return_alias_methods": 0,
+      "exact_field_loads": {
+        "consumer_counts": {
+          "list_count_read": 1,
+          "list_index_read": 12
+        },
+        "distinct_methods": 4,
+        "named_lifecycle_sites": 1,
+        "sites": 13
+      },
+      "full_alias_analysis_verified": false
+    },
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_collection_guard_receipt_reproduced": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_COLLECTION_CONSUMERS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16104500477,
+    "name": "wm01-skybox-color-collection-consumers-47915848403-1",
+    "size_in_bytes": 2796,
+    "digest": "sha256:19e5f6d1c5308ad80e4295b85e37f77e84064e75cf5825c90d59000fd23cbaaf",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
