@@ -1,0 +1,78 @@
+{
+  "run_id": 47900158406,
+  "run_attempt": 1,
+  "job_id": 146912643007,
+  "head_sha": "7e4ea2ec507e0fd8919e1f103bc904cd5fffaaf5",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_branch_selection_verified": false,
+    "actual_time_inputs_verified": false,
+    "exact_saved_return_time_dependencies": 4,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_android_active_key_grid_receipt_checked": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_saved_time_receipt_reproduced": true,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "rows_with_nested_candidates": 2,
+    "selected_return_time_rows": [
+      {
+        "actual_time_input_verified": false,
+        "body_bytes": 6552,
+        "dependency": "raw_nested_saved_candidate",
+        "provider": "B_curve_array",
+        "requires_scene_transform_inputs": false,
+        "saved_nested_candidates_available": 0
+      },
+      {
+        "actual_time_input_verified": false,
+        "body_bytes": 6604,
+        "dependency": "raw_nested_saved_candidate",
+        "provider": "B_curve_array",
+        "requires_scene_transform_inputs": false,
+        "saved_nested_candidates_available": 2
+      },
+      {
+        "actual_time_input_verified": false,
+        "body_bytes": 6552,
+        "dependency": "normalized_nested_saved_candidate",
+        "provider": "C_gradient_array",
+        "requires_scene_transform_inputs": false,
+        "saved_nested_candidates_available": 0
+      },
+      {
+        "actual_time_input_verified": false,
+        "body_bytes": 6604,
+        "dependency": "normalized_nested_saved_candidate",
+        "provider": "C_gradient_array",
+        "requires_scene_transform_inputs": false,
+        "saved_nested_candidates_available": 2
+      }
+    ],
+    "status": "OBSERVED_SAVED_RETURN_TIME_DEPENDENCY",
+    "transform_dependent_rows": 0,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16095313070,
+    "name": "wm01-skybox-saved-return-time-dependency-47900158406-1",
+    "size_in_bytes": 2826,
+    "digest": "sha256:b4dd98b74383f56f90d395bb975da5dcb302b6483c156db644962ef61ade1f6e",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 25,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
