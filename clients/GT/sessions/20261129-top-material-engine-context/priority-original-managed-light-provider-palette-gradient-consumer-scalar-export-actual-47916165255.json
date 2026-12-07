@@ -1,0 +1,122 @@
+{
+  "status": "ACTUAL_ORIGINAL_51_SCALAR_GRADIENT_SAME_EXPORT_PARITY_PASS",
+  "base": "69aa67f62793a00d7431a4c469370612a607efb0",
+  "prior_run": 47914295726,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-serialized-payload-actual-47914295726.json",
+  "prior_receipt_blob": "8569ee03590ea14b8aac742b7b7e5db4f4f654b9",
+  "source": "scripts/gt_gradient_residual_serialized_join.py",
+  "source_blob": "929564f5f4ef2f15ef86b01d1476c3b2dd3f67c0",
+  "comparison": "scripts/gt_gradient_residual_export_join.py",
+  "comparison_blob": "dbc065be3e1cef37e15801fd6b4820a3b32c7aa2",
+  "workflow": ".github/workflows/raft-gt-original-gradient-consumer-cfg-delta.yml",
+  "planned_source_free_controls": 118,
+  "planned_new_controls": 14,
+  "expected_objects": 17,
+  "expected_fields": 51,
+  "scope": "Capture admitted 17 objects / 51 original scalar Gradient payloads runner-private only after exact source replay; reuse pinned full 134-resource exporter and historical consumer lineage, join exact document and script tuple, compare all keys and IEEE float bits, report explicit failure partitions. No original payload or exported GUID published; no production installation, Unity import, runtime or device proof. Require all source-free controls and exact prior source and consumer export replay.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Actual source and same-export key parity established. Unity activation blocker 47880195965 remains without changed authorized inputs; do not retry. Continue independent paired SH member use diagnostic; no active Gradient, SH values, production or device proof.",
+  "head": "e9b7aa2bd047b8766d06cba9192e711abb6695d1",
+  "run": 47916165255,
+  "job": 146966518458,
+  "artifact": 16101299887,
+  "artifact_sha256": "f5b6efc7140732d538c2e98943deecb3e7572c930ca3bb46768276a3ad68860e",
+  "conclusion": "success",
+  "runner_guard_run": 47916165226,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47916165214,
+  "plan_guard_conclusion": "success",
+  "controls_passed": 118,
+  "new_controls_passed": 14,
+  "exact_prior_source_and_consumer_export_replayed": true,
+  "original_resources_verified": 134,
+  "original_bytes_verified": 7532909297,
+  "providers_rehashed": 151,
+  "exact_export_objects": 17,
+  "exact_export_fields": 51,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-export-actual-47916165255.json",
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-export-prepared.json",
+  "prepared_receipt_blob": "afd3ebb803493bcb25c87cc2a1c81b0b0fee3ef7",
+  "observed": {
+    "XAPK": false,
+    "complete_occurrence_coverage": false,
+    "destination_kind_categories": [
+      "unresolved",
+      "asset",
+      "prefab",
+      "scene"
+    ],
+    "destination_kind_counts": [
+      0,
+      17,
+      0,
+      0
+    ],
+    "device": false,
+    "field_categories": [
+      "not_compared_object_unadmitted",
+      "field_absent",
+      "key_schema_mismatch",
+      "key_value_mismatch",
+      "exact_keys"
+    ],
+    "field_occurrences": 51,
+    "field_rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        17
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        17
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        17
+      ]
+    ],
+    "object_categories": [
+      "trace_absent",
+      "trace_ambiguous",
+      "trace_not_exportable",
+      "tuple_invalid",
+      "meta_absent_or_ambiguous",
+      "document_unreadable",
+      "script_trace_unresolved",
+      "script_tuple_mismatch",
+      "exact_document_and_script"
+    ],
+    "object_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17
+    ],
+    "objects": 17,
+    "production": false,
+    "runtime_identity_verified": false,
+    "scope": "exact_same_instance_scalar_gradient_export_key_parity",
+    "source_and_export_unchanged": true,
+    "unity_import_verified": false
+  }
+}

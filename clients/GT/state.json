@@ -26,7 +26,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json",
-    "next": "Original 51 scalar payloads actual 47914295726: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-serialized-payload-actual-47914295726.json; same-export parity prepared clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-export-prepared.json",
+    "next": "51/51 source and same-export parity PASS 47916165255; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-export-actual-47916165255.json; Unity activation still blocked, no unchanged retry.",
     "failed_run": 47883901414,
     "failed_receipt_blob": "4273c1ca8c7dad2de5713c5d2c5e8522a0903dab",
     "fixture_changes": "Persist and parse fixture DLL before token identity; explicit source-free failure line; reject PopAll, mutable/byref arguments and argument-address loads; require exact array parameter shape for direct transfer joins. Run new controls before original checkout.",
@@ -460,7 +460,7 @@
       "unresolved_watched_field_operands": 0
     },
     "documentation_guard": {
-      "run": 47914295630,
+      "run": 47916165214,
       "conclusion": "success"
     }
   },
@@ -1435,7 +1435,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Bounded use-chain or independently calibrated binding diagnostic; no runtime claim.",
+    "next": "Bounded paired SH use-chain source-free controls staged: clients/GT/sessions/20261207-sh-paired-member-use-controls-prepared.json",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [

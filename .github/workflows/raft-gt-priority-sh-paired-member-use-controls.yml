@@ -1,0 +1,43 @@
+name: GT priority SH paired member use authored controls (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-priority-sh-paired-member-use-controls.yml
+      - tools/gt_full_b46_native_arrays/priority_sh_paired_member_use_controls.py
+permissions:
+  contents: read
+jobs:
+  source-free:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONPATH: .
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /scripts/
+      - name: Verify exact source-free dependencies and execute old and new fixtures
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_paired_member_load_controls.py)" = ca794f8ac4207d7e34be8ddffdaffe5dc1ba5334
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_paired_member_use_controls.py)" = 775d69cc3359d475b82f3f4208b6b92fea0a9430
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_layout_multiset.py)" = 79c14ee480369beb1c6efd09ef0cb8abb799ab39
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py)" = aa1f2dd469790d23c5a18bd24522aaff5e08710c
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
+          python3 -B tools/gt_full_b46_native_arrays/priority_sh_paired_member_load_controls.py | tee "$RUNNER_TEMP/gt-sh-old-load-controls.log"
+          grep -Fxq GT_SH_PAIRED_MEMBER_LOAD_FIXTURE_PASS=15 "$RUNNER_TEMP/gt-sh-old-load-controls.log"
+          python3 -B tools/gt_full_b46_native_arrays/priority_sh_paired_member_use_controls.py | tee "$RUNNER_TEMP/gt-sh-use-controls.log"
+          grep -Fxq GT_SH_PAIRED_MEMBER_USE_FIXTURE_PASS=16 "$RUNNER_TEMP/gt-sh-use-controls.log"
+          test ! -e Raft
+          echo GT_SH_PAIRED_MEMBER_USE_PRIVATE_SOURCE_ABSENT=true
