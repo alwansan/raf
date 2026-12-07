@@ -1,0 +1,114 @@
+{
+  "run_id": 47932980298,
+  "run_attempt": 1,
+  "job_id": 147026050698,
+  "head_sha": "b1f6d087102890801ba702a8f2178e1bc52ee6f5",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_global_value_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_level_context_receipt_reproduced": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_selected_scene_route_receipt_reproduced": true,
+    "phase": "complete",
+    "physical_phone": false,
+    "scene_load_provenance": {
+      "actual_additive_scene_verified": false,
+      "actual_scene_load_verified": false,
+      "build_settings": {
+        "build_settings_headers": 0,
+        "exact_body": false,
+        "explicit_index_owner_mapping_verified": false,
+        "scene_count": null,
+        "scene_list_shape": "unproved",
+        "unique_nonempty_scene_names": null
+      },
+      "initializer_route_counts": {
+        "exact_numeric_target_setter": 0,
+        "generic_global_setter": 0,
+        "render_settings_skybox_assignment": 0,
+        "scene_load_explicit_additive": 0,
+        "scene_load_mode_unproved": 0,
+        "scene_load_single_or_default": 0
+      },
+      "public_scene_load_site_counts": {
+        "scene_load_explicit_additive": {
+          "unproved_index": 2,
+          "unproved_name": 8
+        },
+        "scene_load_mode_unproved": {
+          "unproved_index": 4,
+          "unproved_name": 5
+        },
+        "scene_load_single_or_default": {
+          "unproved_index": 2,
+          "unproved_name": 4
+        }
+      },
+      "runtime_initializer_method_count": 31,
+      "scene_load_target_identity_verified": false,
+      "selected_scene_load_routes": [
+        {
+          "candidate_saved_enabled_instances": 0,
+          "candidate_types_with_direct_api_or_exact_setter": 0,
+          "candidate_types_with_named_lifecycle_path": 0,
+          "category": "scene_load_explicit_additive",
+          "global_reachable_methods": 14,
+          "global_seed_methods": 10,
+          "selected_scene_candidate_instances": 0,
+          "selected_scene_candidate_script_types": 0,
+          "selected_scene_table_candidate_instances": 0,
+          "shortest_declared_hops": null
+        },
+        {
+          "candidate_saved_enabled_instances": 0,
+          "candidate_types_with_direct_api_or_exact_setter": 0,
+          "candidate_types_with_named_lifecycle_path": 0,
+          "category": "scene_load_single_or_default",
+          "global_reachable_methods": 18,
+          "global_seed_methods": 6,
+          "selected_scene_candidate_instances": 0,
+          "selected_scene_candidate_script_types": 0,
+          "selected_scene_table_candidate_instances": 0,
+          "shortest_declared_hops": null
+        },
+        {
+          "candidate_saved_enabled_instances": 0,
+          "candidate_types_with_direct_api_or_exact_setter": 0,
+          "candidate_types_with_named_lifecycle_path": 0,
+          "category": "scene_load_mode_unproved",
+          "global_reachable_methods": 40,
+          "global_seed_methods": 9,
+          "selected_scene_candidate_instances": 0,
+          "selected_scene_candidate_script_types": 0,
+          "selected_scene_table_candidate_instances": 0,
+          "shortest_declared_hops": null
+        }
+      ]
+    },
+    "status": "OBSERVED_SCENE_LOAD_BOOTSTRAP_ROUTES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16110507326,
+    "name": "wm01-scene-load-bootstrap-routes-47932980298-1",
+    "size_in_bytes": 3064,
+    "digest": "sha256:94c52740773ac8ef5494e68b718e8c6ab08b53c5d3569ae6e61f3eeca25237fd",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 25,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
