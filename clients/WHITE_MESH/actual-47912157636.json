@@ -1,0 +1,126 @@
+{
+  "run_id": 47912157636,
+  "run_attempt": 1,
+  "job_id": 146952268940,
+  "head_sha": "64cb724444047de346d998a915811cdeda05a9a3",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_control_flow_verified": false,
+    "actual_curve_value_verified": false,
+    "anonymous_method_rows": [
+      {
+        "constructor": false,
+        "direct_count_reads": 0,
+        "direct_index_reads": 0,
+        "empty_count_assumed_pruned_index_reads": 0,
+        "empty_count_assumed_reachable_index_reads": 0,
+        "exact_count_conditionals": 0,
+        "exception_handler_count": 0,
+        "named_lifecycle": false,
+        "normal_reachable_index_reads": 0,
+        "reached_exact_empty_count_conditions": 0,
+        "reference_opcode_counts": {
+          "Ldfld": 1
+        },
+        "state": "bounded_normal_cfg"
+      },
+      {
+        "constructor": false,
+        "direct_count_reads": 0,
+        "direct_index_reads": 1,
+        "empty_count_assumed_pruned_index_reads": 0,
+        "empty_count_assumed_reachable_index_reads": 1,
+        "exact_count_conditionals": 0,
+        "exception_handler_count": 0,
+        "named_lifecycle": true,
+        "normal_reachable_index_reads": 1,
+        "reached_exact_empty_count_conditions": 0,
+        "reference_opcode_counts": {
+          "Ldfld": 1
+        },
+        "state": "bounded_normal_cfg"
+      },
+      {
+        "constructor": false,
+        "direct_count_reads": 0,
+        "direct_index_reads": 5,
+        "empty_count_assumed_pruned_index_reads": 0,
+        "empty_count_assumed_reachable_index_reads": 5,
+        "exact_count_conditionals": 0,
+        "exception_handler_count": 0,
+        "named_lifecycle": false,
+        "normal_reachable_index_reads": 5,
+        "reached_exact_empty_count_conditions": 0,
+        "reference_opcode_counts": {
+          "Ldfld": 5
+        },
+        "state": "bounded_normal_cfg"
+      },
+      {
+        "constructor": false,
+        "direct_count_reads": 1,
+        "direct_index_reads": 5,
+        "empty_count_assumed_pruned_index_reads": 0,
+        "empty_count_assumed_reachable_index_reads": 5,
+        "exact_count_conditionals": 0,
+        "exception_handler_count": 0,
+        "named_lifecycle": false,
+        "normal_reachable_index_reads": 5,
+        "reached_exact_empty_count_conditions": 0,
+        "reference_opcode_counts": {
+          "Ldfld": 6
+        },
+        "state": "bounded_normal_cfg"
+      },
+      {
+        "constructor": true,
+        "direct_count_reads": 0,
+        "direct_index_reads": 0,
+        "empty_count_assumed_pruned_index_reads": 0,
+        "empty_count_assumed_reachable_index_reads": 0,
+        "exact_count_conditionals": 0,
+        "exception_handler_count": 0,
+        "named_lifecycle": false,
+        "normal_reachable_index_reads": 0,
+        "reached_exact_empty_count_conditions": 0,
+        "reference_opcode_counts": {
+          "Stfld": 1
+        },
+        "state": "bounded_normal_cfg"
+      }
+    ],
+    "empty_count_assumed_pruned_index_reads": 0,
+    "empty_count_assumed_reachable_index_reads": 11,
+    "exact_count_conditionals": 0,
+    "game_runtime": false,
+    "live_collection_empty_verified": false,
+    "measurement_complete": true,
+    "normal_cfg_admitted_methods": 5,
+    "original_collection_receipt_reproduced": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_COLLECTION_GUARDS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16101776773,
+    "name": "wm01-skybox-color-collection-guards-47912157636-1",
+    "size_in_bytes": 2842,
+    "digest": "sha256:1d640a11be03e6fe00772c3242044989d715eb0250767669b724fee97bbe6570",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
