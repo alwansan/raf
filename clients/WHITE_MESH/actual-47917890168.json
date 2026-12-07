@@ -1,0 +1,68 @@
+{
+  "run_id": 47917890168,
+  "run_attempt": 1,
+  "job_id": 146972697413,
+  "head_sha": "8548d98d7f605756898ede071eb92ecae37824a0",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_curve_value_verified": false,
+    "count_consumer_provenance": {
+      "actual_count_value_verified": false,
+      "actual_index_value_verified": false,
+      "count_consumer": {
+        "call_mode": "direct",
+        "count_argument_slot_exact": true,
+        "count_argument_type_is_int32": true,
+        "declared_parameter_count": 2,
+        "dispatch_exact": true,
+        "exact_call_expression_at_store": false,
+        "exact_declaration": true,
+        "first_result_consumer": "local_store",
+        "has_managed_body": true,
+        "internal_call": false,
+        "public_api": "UnityEngine.Random::Range(int,int)",
+        "result_stored_to_exact_primary_index_field": false,
+        "return_type_category": "int32"
+      },
+      "exact_forward_index_sites": 12,
+      "index_expression_counts": {
+        "argument": 5,
+        "call_result": 1,
+        "exact_primary_index_field": 1,
+        "other_field": 1,
+        "unproved": 4
+      },
+      "named_lifecycle_index_expression_counts": {
+        "exact_primary_index_field": 1
+      }
+    },
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_collection_consumer_receipt_reproduced": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_COUNT_CONSUMER_DETAIL",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16105052258,
+    "name": "wm01-skybox-color-count-consumer-detail-47917890168-1",
+    "size_in_bytes": 2899,
+    "digest": "sha256:864d2bb23d426e2c78278dcd2f1b9012e62d962f0ccf01189e6ad69761bea289",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
