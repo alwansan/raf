@@ -1,4 +1,4 @@
-name: GT G6 original ambient Gradient isolated Unity failure diagnostic (NO PLAYER)
+name: GT G6 original ambient Gradient isolated Unity compile isolation (NO PLAYER)
 on:
   push:
     branches: [feature/android-native-port]
@@ -166,8 +166,8 @@ jobs:
           test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-owners-actual-47677596639.json)" = b03aa114b1a9adbba64acb4e40985577086dfe80
           python3 -m scripts.gt_gradient_original_script_join_export_capture --selftest
-          test "$(git hash-object scripts/gt_gradient_original_editor_import.py)" = e5924151917b621944fea313696ab9908ee747d9
-          test "$(git hash-object tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs)" = 254cdb99390214e29b2ce77da4f5cef834c8f651
+          test "$(git hash-object scripts/gt_gradient_original_editor_import.py)" = 277ae8051b5d40841e1ca21e3038e419a5419858
+          test "$(git hash-object tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs)" = 2ab669d6ddced2207d37eae154054486e90b405e
           test "$(git hash-object tools/gt_gradient_original_editor/private-editor.sh)" = 4b2917977205e82f392b09d58ea9e32adc176f50
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-consumer-export-actual-47877875648.json)" = 051119a53bdd839c9cb4b09c542c6af533b98f3e
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-export-join-actual-47683728172.json)" = 0db010ecbeaeca23271a0c2f687a30524511757b
@@ -1978,10 +1978,12 @@ jobs:
           assert d["scope"]=="bounded_editor_failure_diagnostic_no_private_payload" and d["verification_failure"] in ("none","permission","missing_input","invalid_json","run","export_drift","managed_drift","private_drift","result_bound","result_schema","result_partition","other")
           assert d["editor_outcome"] in ("success","failure","cancelled","skipped","unknown")
           for k in ("editor_log","editor_stdout"):
-              r=d[k];assert set(r)=={"present","within_bound","compiler_codes","compiler_error_lines","method_missing","compilation_failed","assembly_load_failure"}
+              r=d[k];assert set(r)=={"present","within_bound","compiler_codes","compiler_error_lines","method_missing","compilation_failed","assembly_load_failure","authored_locations","location_categories","location_counts"}
               assert all(type(r[t]) is bool for t in ("present","within_bound","method_missing","compilation_failed","assembly_load_failure"))
               assert len(r["compiler_codes"])<=64 and all(type(v) is str and re.fullmatch(r"CS[0-9]{4}",v) for v in r["compiler_codes"])
               assert type(r["compiler_error_lines"]) is int and 0<=r["compiler_error_lines"]<=100000
+              assert r["location_categories"]==["authored_probe","package","other"] and len(r["location_counts"])==3 and all(type(n) is int and 0<=n<=100000 for n in r["location_counts"])
+              assert len(r["authored_locations"])<=64 and all(type(a) is list and len(a)==3 and re.fullmatch(r"CS[0-9]{4}",a[0]) and all(type(v) is int and 1<=v<=1024 for v in a[1:]) for a in r["authored_locations"])
           assert all(type(d[k]) is bool for k in ("private_stage_marker_present","editor_result_file_present","verification_report_present")) and all(d[k] is False for k in ("production","device","XAPK"))
           print("GT_GRADIENT_EDITOR_FAILURE_DIAGNOSTIC "+json.dumps(d,sort_keys=True))
           PY

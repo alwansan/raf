@@ -50,6 +50,11 @@ def entry(k):
     need(type(c) is int and type(a) is int and 0<=c<=8 and 0<=a<=8,"key_counts")
     return dict(mode=k["m_Mode"],rgb=[k["key"+str(i)][v] for i in range(c) for v in ("r","g","b")],alpha=[k["key"+str(i)]["a"] for i in range(a)],ct=[k["ctime"+str(i)] for i in range(c)],at=[k["atime"+str(i)] for i in range(a)])
 
+def editor_asmdef():
+    # Reflection-only diagnostic: no compile-time dependency on original plugins.
+    # They remain intact in Assets/Plugins for actual Unity import and reflection.
+    return {"name":"GTGradientDiagnostic","includePlatforms":["Editor"],"autoReferenced":False,"overrideReferences":True,"precompiledReferences":[],"noEngineReferences":False}
+
 def prepare(a):
     for p in (a.capture,a.trace,a.project,a.zip2,a.managed,a.stage,a.private,a.probe):safe(p)
     need(not a.stage.exists() and not a.private.exists(),"stage_exists")
@@ -100,7 +105,7 @@ def prepare(a):
     write(a.stage/"Packages/manifest.json",{"dependencies":{**{("com.unity.modules."+n):"1.0.0" for n in MODULES},**VERSIONS}})
     (a.stage/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
     # Named editor assembly avoids a generated gameplay Assembly-CSharp DLL.
-    write(a.stage/"Assets/Editor/GTGradientDiagnostic.asmdef",{"name":"GTGradientDiagnostic","includePlatforms":["Editor"],"autoReferenced":False})
+    write(a.stage/"Assets/Editor/GTGradientDiagnostic.asmdef",editor_asmdef())
     inputs["Assets/Editor/GTGradientDiagnostic.asmdef"]=list(fingerprint(a.stage/"Assets/Editor/GTGradientDiagnostic.asmdef"))
     q=dict(runId=a.run,plugin=dllrel,pluginSha=pins[target][1],assembly=target,fullName=(h["namespace"]+"." if h["namespace"] else "")+h["root_class"],root=h["root_field"],fields=h["gradient_fields"],entries=[entry(k) for row in c["keys"] for k in row],assetGuid=ap[0],assetId=ap[1],scriptGuid=sp[0],scriptId=sp[1],scriptType=sp[2],assetSha=fingerprint(asset)[1],metaSha=fingerprint(am)[1])
     write(a.private/"query.json",q)
@@ -111,13 +116,29 @@ def prepare(a):
 # Never print paths, source text, assembly/class names or exception messages.
 VERIFY_FAILURES=("none","permission","missing_input","invalid_json","run","export_drift","managed_drift","private_drift","result_bound","result_schema","result_partition","other")
 EDITOR_FAILURES=("none","argument_or_guard","plugin_digest","script_lookup","script_tuple","source_digest","projection_pointer","asset_import","asset_identity","root_field","gradient_array","source_recheck","other")
+def compiler_locations(text):
+    # Only exact authored path, fixed public package category, or other.
+    # Never publish arbitrary file names, source, type names or diagnostic text.
+    rows=set();counts=[0,0,0]
+    rx=re.compile(r"^\s*(?P<path>[^\r\n(]{1,512})\((?P<line>[0-9]{1,6}),(?P<col>[0-9]{1,5})\):\s*error\s+(?P<code>CS[0-9]{4})\b",re.M)
+    for m in rx.finditer(text):
+        path=m["path"].replace("\\","/").strip()
+        if path in ("Assets/Editor/GradientOriginalImportValidation.cs","/github/workspace/gt-gradient-editor-project/Assets/Editor/GradientOriginalImportValidation.cs"):
+            counts[0]+=1
+            if 1<=int(m["line"])<=1024 and 1<=int(m["col"])<=1024:
+                rows.add((m["code"],int(m["line"]),int(m["col"])))
+        elif path.startswith(("Packages/","Library/PackageCache/","/github/workspace/gt-gradient-editor-project/Library/PackageCache/","/github/workspace/gt-gradient-editor-project/Packages/")):
+            counts[1]+=1
+        else:counts[2]+=1
+    return {"authored_locations":[list(x) for x in sorted(rows)[:64]],"location_categories":["authored_probe","package","other"],"location_counts":[min(n,100000) for n in counts]}
+
 def diagnostic_log(path):
     safe(path)
-    if not path.is_file():return {"present":False,"within_bound":False,"compiler_codes":[],"compiler_error_lines":0,"method_missing":False,"compilation_failed":False,"assembly_load_failure":False}
-    if not 0<path.stat().st_size<=32*1024*1024:return {"present":True,"within_bound":False,"compiler_codes":[],"compiler_error_lines":0,"method_missing":False,"compilation_failed":False,"assembly_load_failure":False}
+    if not path.is_file():return {"present":False,"within_bound":False,"compiler_codes":[],"compiler_error_lines":0,"method_missing":False,"compilation_failed":False,"assembly_load_failure":False,**compiler_locations("")}
+    if not 0<path.stat().st_size<=32*1024*1024:return {"present":True,"within_bound":False,"compiler_codes":[],"compiler_error_lines":0,"method_missing":False,"compilation_failed":False,"assembly_load_failure":False,**compiler_locations("")}
     text=path.read_text(encoding="utf-8",errors="replace")
     codes=re.findall(r"\berror\s+(CS[0-9]{4})\b",text)
-    return {"present":True,"within_bound":True,"compiler_codes":sorted(set(codes))[:64],"compiler_error_lines":min(len(codes),100000),"method_missing":bool(re.search(r"(?:executeMethod.*(?:not found|could not be found)|(?:class|method).*could not be found)",text,re.I)),"compilation_failed":bool(codes or "Scripts have compiler errors" in text or "Compilation failed" in text),"assembly_load_failure":bool(re.search(r"(?:could not load file or assembly|assembly.*(?:failed to load|could not be loaded)|will not be loaded due to errors)",text,re.I))}
+    return {**compiler_locations(text),"present":True,"within_bound":True,"compiler_codes":sorted(set(codes))[:64],"compiler_error_lines":min(len(codes),100000),"method_missing":bool(re.search(r"(?:executeMethod.*(?:not found|could not be found)|(?:class|method).*could not be found)",text,re.I)),"compilation_failed":bool(codes or "Scripts have compiler errors" in text or "Compilation failed" in text),"assembly_load_failure":bool(re.search(r"(?:could not load file or assembly|assembly.*(?:failed to load|could not be loaded)|will not be loaded due to errors)",text,re.I))}
 def failure_category(e):
     if isinstance(e,PermissionError):return "permission"
     if isinstance(e,FileNotFoundError):return "missing_input"
@@ -170,7 +191,12 @@ def selftest():
         need(diagnostic_log(f)["assembly_load_failure"] and not diagnostic_log(f)["compiler_codes"],"fixture")
         f.write_text("executeMethod class could not be found")
         need(diagnostic_log(f)["method_missing"],"fixture")
-    print("GT_GRADIENT_EDITOR_SELFTEST_PASS=8")
+        a=compiler_locations("Assets/Editor/GradientOriginalImportValidation.cs(35,9): error CS0117: private\nLibrary/PackageCache/hidden/Hidden.cs(9,1): error CS0117: private\nAssets/Other.cs(2,1): error CS0117: private\n")
+        need(a["authored_locations"]==[["CS0117",35,9]] and a["location_counts"]==[1,1,1] and "Hidden" not in json.dumps(a),"fixture")
+        need(compiler_locations("Assets/Secret/GradientOriginalImportValidation.cs(35,9): error CS0117: private")["authored_locations"]==[],"fixture")
+        need(compiler_locations("Assets/Editor/GradientOriginalImportValidation.cs(100000,9): error CS0117: private")["authored_locations"]==[],"fixture")
+        need(editor_asmdef()["overrideReferences"] is True and editor_asmdef()["precompiledReferences"]==[] and editor_asmdef()["noEngineReferences"] is False,"fixture")
+    print("GT_GRADIENT_EDITOR_SELFTEST_PASS=12")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--verify",action="store_true")
     for k in ("capture","trace","project","zip2","managed","stage","private","probe","report","diagnostic"):p.add_argument("--"+k,type=Path)

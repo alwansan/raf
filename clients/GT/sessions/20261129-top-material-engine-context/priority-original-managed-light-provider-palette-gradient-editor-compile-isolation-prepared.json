@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_ORIGINAL_GRADIENT_EDITOR_COMPILE_REFERENCE_ISOLATION",
+  "base": "715886efe3c8bc330a2490b0f371e1daa20a350e",
+  "prior_run": 47925699101,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-safe-diagnostic-actual-47925699101.json",
+  "prior_receipt_blob": "3222073fac31205ae67fc41206b77a07abdc9436",
+  "source": "scripts/gt_gradient_original_editor_import.py",
+  "source_blob": "277ae8051b5d40841e1ca21e3038e419a5419858",
+  "editor_probe": "tools/gt_gradient_original_editor/GradientOriginalImportValidation.cs",
+  "editor_probe_blob": "2ab669d6ddced2207d37eae154054486e90b405e",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-palette-gradient-editor-import.yml",
+  "planned_new_controls": 4,
+  "scope": "Only authored diagnostic assembly changes: explicit overrideReferences with empty precompiledReferences and engine references retained, globally qualified Unity APIs. Original provider closure, asset and metadata hashes, pointer handling, activation and active import checks unchanged. Compiler diagnosis now exposes only code/line/column for exact authored probe path, public package/other counts, never private file names. CS0117 root member remains unknown; isolation is an evidence-driven candidate, not claimed fix.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe actual compile/import; if compiler still fails, use exact authored location or package partition rather than guessing."
+}
