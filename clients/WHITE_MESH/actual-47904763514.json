@@ -1,0 +1,75 @@
+{
+  "run_id": 47904763514,
+  "run_attempt": 1,
+  "job_id": 146926383769,
+  "head_sha": "f158ccbb6cf4d9da2589d563f16dfb763fbcf094",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_branch_selection_verified": false,
+    "actual_script_execution_verified": false,
+    "actual_time_inputs_verified": false,
+    "exact_saved_hierarchies": 2,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_saved_return_dependency_receipt_reproduced": true,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "root_rows": [
+      {
+        "body_bytes": 6552,
+        "exact_script_component_backreference": true,
+        "game_object_in_selected_scene_table": false,
+        "game_object_saved_active": true,
+        "owner_crossing_parent_edges": 0,
+        "phase": "complete",
+        "saved_active_in_hierarchy": true,
+        "saved_enabled_and_active": true,
+        "script_in_selected_scene_table": false,
+        "script_saved_enabled": true,
+        "state": "exact_saved_hierarchy",
+        "top_transform_in_selected_scene_table": false,
+        "transform_depth": 1
+      },
+      {
+        "body_bytes": 6604,
+        "exact_script_component_backreference": true,
+        "game_object_in_selected_scene_table": false,
+        "game_object_saved_active": true,
+        "owner_crossing_parent_edges": 0,
+        "phase": "complete",
+        "saved_active_in_hierarchy": true,
+        "saved_enabled_and_active": true,
+        "script_in_selected_scene_table": false,
+        "script_saved_enabled": true,
+        "state": "exact_saved_hierarchy",
+        "top_transform_in_selected_scene_table": false,
+        "transform_depth": 2
+      }
+    ],
+    "same_hierarchy_root": false,
+    "script_instances_in_selected_scene_table": 0,
+    "status": "OBSERVED_SAVED_ROOT_HIERARCHY",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16099456042,
+    "name": "wm01-skybox-saved-root-hierarchy-47904763514-1",
+    "size_in_bytes": 2799,
+    "digest": "sha256:5227605400b4181c02b19d048b46aff0a7074f1862a0a03dab985295d343df0c",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
