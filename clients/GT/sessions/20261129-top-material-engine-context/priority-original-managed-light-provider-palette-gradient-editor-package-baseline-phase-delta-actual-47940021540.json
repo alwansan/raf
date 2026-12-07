@@ -1,0 +1,203 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_EDITOR_PHASE_DELTA_STRICT_GATE_REJECTED",
+  "base": "bb592c05fbc83808d281520759b767d7334f8383",
+  "prior_run": 47938406923,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-drift-actual-47938406923.json",
+  "prior_receipt_blob": "b8ffbdb382cfd88e836fd942c4315f6f0870f6f0",
+  "source": "scripts/gt_gradient_editor_package_baseline.py",
+  "source_blob": "64dd7f3d7f360adb6a8cc86d3a4d3a023fc05ff0",
+  "wrapper": "tools/gt_gradient_original_editor/package-smoke-private-editor.sh",
+  "wrapper_blob": "9aeb65f43e2059fabd08362d97116d2818fb4710",
+  "workflow": ".github/workflows/raft-gt-gradient-editor-package-baseline.yml",
+  "workflow_blob": "c16b980c0fc8e27bdb8f4bc10712bb5457ac32fd",
+  "planned_controls": 22,
+  "planned_new_controls": 6,
+  "scope": "Capture two fixed source-free files before target Unity launch (after setup/activation) and compare against original staged and final copies. Classify changed/missing requested dependencies, added builtin or other dependencies and extra manifest keys; bounded duplicate-rejecting parser, only safe aggregates. Strict byte acceptance unchanged; no original acquisition or player.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Stop repeating source-free package baseline. All 34 requested dependencies unchanged and one extra nonmodule dependency added after targeted editor launch; exact final byte gate remains rejected. Separately classify exact original 21-provider closure interactions with package APIs before original asset retry; no causal inference yet.",
+  "expected_requested_module_count": 31,
+  "preflight_correction": "Independent workflow verifier corrected from 29 to 31, counted from the pinned source MODULES tuple; no original package, diagnostic source, gate, or fixture changes.",
+  "supersedes_prepared_commit": "a101f48551fb30dba65cf14246ddec075b27137a",
+  "head": "45e8fd5b7ad493187c77e9d88750b1c1d7639230",
+  "run": 47940021540,
+  "job": 147050791248,
+  "artifact": 16114121857,
+  "artifact_sha256": "f3cc0cd7a262077592984a456626829f67a3d280e5971da35a3e52f5bae6344c",
+  "conclusion": "failure",
+  "runner_guard_run": 47940021666,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run_for_prior_commit": 47939957821,
+  "plan_guard_conclusion_for_prior_commit": "success",
+  "controls_passed": 22,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-phase-delta-prepared.json",
+  "prepared_receipt_blob": "56494ee8576fd6ee0c7c46ab282ea9c2cafe4331",
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-phase-delta-actual-47940021540.json",
+  "observed": {
+    "XAPK": false,
+    "actual_original_import_verified": false,
+    "device": false,
+    "editor_log": {
+      "allowlisted_package_locations": [],
+      "compilation_failed": false,
+      "compiler_codes": [],
+      "compiler_error_lines": 0,
+      "location_categories": [
+        "com.unity.ugui",
+        "com.unity.textmeshpro",
+        "com.unity.inputsystem",
+        "builtin_module",
+        "other_package",
+        "authored_probe",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "present": true,
+      "within_bound": true
+    },
+    "editor_outcome": "success",
+    "editor_stdout": {
+      "allowlisted_package_locations": [],
+      "compilation_failed": false,
+      "compiler_codes": [],
+      "compiler_error_lines": 0,
+      "location_categories": [
+        "com.unity.ugui",
+        "com.unity.textmeshpro",
+        "com.unity.inputsystem",
+        "builtin_module",
+        "other_package",
+        "authored_probe",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "present": true,
+      "within_bound": true
+    },
+    "guard_verified": true,
+    "input_drift": 2,
+    "input_pin_names": [
+      "manifest",
+      "editor_asmdef",
+      "project_version",
+      "authored_probe",
+      "authored_smoke"
+    ],
+    "input_pin_states": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "input_semantic_checks": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "original_game_plugins_absent": true,
+    "package_baseline_pass": false,
+    "package_names": [
+      "com.unity.ugui",
+      "com.unity.textmeshpro",
+      "com.unity.inputsystem"
+    ],
+    "phase_diagnostics": {
+      "byte_states": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "manifest_deltas": [
+        {
+          "added_dependency_counts": [
+            0,
+            0
+          ],
+          "extra_top_level_keys": 0,
+          "requested_module_counts": [
+            31,
+            0,
+            0
+          ],
+          "requested_package_states": [
+            0,
+            0,
+            0
+          ],
+          "valid": true
+        },
+        {
+          "added_dependency_counts": [
+            0,
+            1
+          ],
+          "extra_top_level_keys": 0,
+          "requested_module_counts": [
+            31,
+            0,
+            0
+          ],
+          "requested_package_states": [
+            0,
+            0,
+            0
+          ],
+          "valid": true
+        }
+      ],
+      "phase_names": [
+        "before_target_editor",
+        "after_target_editor"
+      ],
+      "version_line_exact": [
+        true,
+        true
+      ]
+    },
+    "production": false,
+    "requested_package_versions_exact": [
+      true,
+      true,
+      true
+    ],
+    "scope": "source_free_exact_prior_package_manifest_and_authored_probe",
+    "smoke_executed": true,
+    "source_free": true
+  },
+  "superseded_verifier_failure": {
+    "run": 47939957862,
+    "job": 147050574847,
+    "artifact": 16112019203,
+    "conclusion": "failure",
+    "reason": "Independent verifier module population 29 instead of 31; no aggregate accepted."
+  }
+}

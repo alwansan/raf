@@ -586,7 +586,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "Actual pin drift localized 47938406923; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-drift-actual-47938406923.json; pre/post targeted editor manifest dependency delta clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-phase-delta-prepared.json",
+    "next": "Actual source-free targeted editor phase 47940021540; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-phase-delta-actual-47940021540.json; 34 requested deps unchanged, 1 extra nonmodule, strict byte gate false; avoid repeat, independent original 21-provider closure diagnosis next.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,
@@ -1435,7 +1435,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "SH insertion actual 47927514553, 48 typed inserts, 30 GLSL/24 Phi residual; clients/GT/sessions/20261207-sh-paired-member-insert-actual-47927514553.json; flow prepared clients/GT/sessions/20261207-sh-paired-member-flow-prepared.json",
+    "next": "Actual 47931413737: 54 CPU direct local-store and 54 Unity direct output-store traces; clients/GT/sessions/20261207-sh-paired-member-flow-actual-47931413737.json; source-free Function local direct reaching-store controls clients/GT/sessions/20261208-sh-function-local-store-controls-prepared.json",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [

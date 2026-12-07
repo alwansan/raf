@@ -1,0 +1,46 @@
+name: GT SH Function local store reaching-edge controls (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-priority-sh-function-local-store-controls.yml
+      - tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py
+            /clients/GT/sessions/20261207-sh-paired-member-flow-actual-47931413737.json
+      - name: Authenticate actual prior and run source-free controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test ! -e android-port
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py)" = a94d031523383317f75ecc47a98f278404d8c1ba
+          test "$(git hash-object clients/GT/sessions/20261207-sh-paired-member-flow-actual-47931413737.json)" = 24f17df2daa70352ba770c8c5098cc103691d5b4
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261207-sh-paired-member-flow-actual-47931413737.json"))
+          assert p["run"]==47931413737 and p["conclusion"]=="success" and p["cleanup_pass"]
+          q=p["observed"];t=q["paired_member_flow_totals"]
+          assert q["admitted_layout_stages"]==0 and q["prior_member_insert_exact_replay"] is True
+          assert t["cpu_traced_loads"]==t["unity_traced_loads"]==54
+          assert t["cpu_terminal_presence"][2]==t["unity_terminal_presence"][1]==54
+          assert not q["output_causality_verified"] and not q["runtime_binding_verified"]
+          PY
+          python3 -B tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py | tee "$RUNNER_TEMP/gt-sh-function-local-store-controls.log"
+          grep -Fxq GT_SH_FUNCTION_LOCAL_STORE_FIXTURE_PASS=18 "$RUNNER_TEMP/gt-sh-function-local-store-controls.log"
+          test ! -e Raft
+          test ! -e android-port
+          echo GT_SH_FUNCTION_LOCAL_STORE_SOURCE_FREE_PASS
