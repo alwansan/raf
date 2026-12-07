@@ -1,0 +1,98 @@
+{
+  "run_id": 47908376688,
+  "run_attempt": 1,
+  "job_id": 146938883029,
+  "head_sha": "2a0ee501c3aabf3c220a791b916639bccb07f50b",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_collection_index_verified": false,
+    "actual_curve_value_verified": false,
+    "game_runtime": false,
+    "list_use_provenance": {
+      "actual_collection_mutation_verified": false,
+      "alias_complete": false,
+      "call_operand_rows": [
+        {
+          "category": "known_read",
+          "constructor_sites": 0,
+          "distinct_methods": 3,
+          "named_lifecycle_sites": 1,
+          "public_list_apis": {
+            "get_Count": 1,
+            "get_Item": 11
+          },
+          "sites": 12
+        },
+        {
+          "category": "known_mutation_or_reorder",
+          "constructor_sites": 0,
+          "distinct_methods": 0,
+          "named_lifecycle_sites": 0,
+          "public_list_apis": {},
+          "sites": 0
+        },
+        {
+          "category": "direct_argument_escape",
+          "constructor_sites": 0,
+          "distinct_methods": 0,
+          "named_lifecycle_sites": 0,
+          "public_list_apis": {},
+          "sites": 0
+        },
+        {
+          "category": "nested_expression",
+          "constructor_sites": 0,
+          "distinct_methods": 3,
+          "named_lifecycle_sites": 1,
+          "public_list_apis": {},
+          "sites": 6
+        },
+        {
+          "category": "unresolved_receiver_api",
+          "constructor_sites": 0,
+          "distinct_methods": 0,
+          "named_lifecycle_sites": 0,
+          "public_list_apis": {},
+          "sites": 0
+        }
+      ],
+      "direct_reference_methods_without_admitted_call": 2,
+      "distinct_referencing_methods": 5,
+      "exact_direct_list_receiver_sites": 12,
+      "exact_field_reference_sites": 14,
+      "reference_opcode_counts": {
+        "Ldfld": 13,
+        "Stfld": 1
+      }
+    },
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_saved_dependency_receipt_reproduced": true,
+    "original_saved_empty_list_roots": 2,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_COLLECTION_USES",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16098634309,
+    "name": "wm01-skybox-color-collection-uses-47908376688-1",
+    "size_in_bytes": 2912,
+    "digest": "sha256:2634459bd46568a1dc03c50e5aacfb258d6a06711c161c2ad612fd586e938c53",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 26,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
