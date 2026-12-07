@@ -295,6 +295,56 @@ static class Program {
     }
     static bool DirectCall(Instruction i,MethodDefinition dest) => i.OpCode.Code==Code.Call ||
         i.OpCode.Code==Code.Callvirt&&(!dest.IsVirtual||dest.IsFinal||dest.DeclaringType.IsSealed);
+
+    // Immediate producer shape only, not a new dataflow proof. Keep exact
+    // resolved type identity separate from a matching type name.
+    static bool ExactGradient(TypeReference t,TypeDefinition expected)=>ExactType(t,expected);
+    static int ShapeBefore(MethodDefinition m,Instruction site,int depth,TypeDefinition? gradient){
+        var leaders=Leaders(m);
+        if(depth<0||depth>128||leaders.Contains(site))return 0;
+        int steps=0;
+        for(var ins=site.Previous;ins!=null&&++steps<=512;ins=ins.Previous){
+            var (pop,push)=Effect(m,ins);
+            if(pop<0||push<0)return 1;
+            if(depth<push){
+                var c=ins.OpCode.Code;int arg=ArgIndex(m,ins);
+                if(arg>=0){
+                    int j=arg-(m.HasThis?1:0);
+                    if(j>=0&&j<m.Parameters.Count&&gradient!=null&&ExactGradient(m.Parameters[j].ParameterType,gradient))return 3;
+                    return 2;
+                }
+                if(LoadLocal(c))return 4;
+                if(c is Code.Ldfld or Code.Ldsfld){
+                    if(ins.Operand is not FieldReference f)return 5;
+                    var field=ResolveField(f);
+                    return field!=null&&gradient!=null&&ExactGradient(field.FieldType,gradient)?6:5;
+                }
+                if(Call(c)){
+                    if(ins.Operand is not MethodReference mr)return 7;
+                    var method=ResolveMethod(mr);
+                    return method!=null&&gradient!=null&&ExactGradient(method.ReturnType,gradient)?8:7;
+                }
+                if(c==Code.Ldelem_Ref)return 9;
+                if(c==Code.Newobj)return 10;
+                if(c==Code.Dup)return 11;
+                return 12;
+            }
+            depth=depth-push+pop;
+            if(depth>128)return 1;
+            if(leaders.Contains(ins))return 0;
+        }
+        return steps>512?1:0;
+    }
+    static int RejectionShape(MethodDefinition m,bool admitted){
+        if(admitted)return 0;
+        if(m.Body.Instructions.Count==0||m.Body.Instructions.Count>4096)return 1;
+        if(m.Body.ExceptionHandlers.Count!=0)return 2;
+        if(m.Body.Instructions.Any(i=>i.OpCode.Code is Code.Leave or Code.Leave_S or Code.Jmp or Code.Endfinally or Code.Endfilter or Code.Calli))return 3;
+        // A backward branch is a candidate, not proof of a reachable cycle.
+        var positions=m.Body.Instructions.Select((i,n)=>(i,n)).ToDictionary(x=>x.i,x=>x.n);
+        if(m.Body.Instructions.Any(i=>i.Operand is Instruction t&&positions.TryGetValue(t,out int n)&&n<=positions[i]||i.Operand is Instruction[] ts&&ts.Any(t=>positions.TryGetValue(t,out int z)&&z<=positions[i])))return 4;
+        return 5;
+    }
     static int ArrayCategory(Origin x)=>x.Kind==4?(x.Consumer>=0?2:x.Arg>=0?1:3):x.Kind==2?4:0;
     static int EvalCategory(Origin x){
         int c=x.Kind==6?(x.Consumer>=0&&x.Root&&x.Array>=0?3:x.Array>=0?2:x.Arg>=0?1:0):0;
@@ -319,6 +369,8 @@ static class Program {
         int cfgMethods=0,cfgRejectedMethods=0;
         var arrayDelta=new int[5,5];var evalDelta=new int[5,5];
         var arrayAdmission=new int[2];var evalAdmission=new int[2];
+        var residualArrayShape=new int[6,13];var residualEvalShape=new int[6,13];
+        var residualEvalOrigins=new int[8];
         foreach(var m in methods){
             if(!interesting.Contains(IdM(m)))continue;
             var old=new Trace(m,ci,ai,Id(root));
@@ -331,6 +383,7 @@ static class Program {
                     int cat=ArrayCategory(x);
                     arrayDelta[ArrayCategory(old.Before(i,0)),cat]++;
                     arrayAdmission[tr.CfgAdmitted?1:0]++;
+                    if(cat==0)residualArrayShape[RejectionShape(m,tr.CfgAdmitted),ShapeBefore(m,i,0,null)]++;
                     loads[a,cat]++;arraySites++;
                 }
                 if(!Call(i.OpCode.Code)||i.Operand is not MethodReference mr)continue;
@@ -340,6 +393,10 @@ static class Program {
                         var receiver=tr.Before(i,1);
                         evalDelta[EvalCategory(old.Before(i,1)),EvalCategory(receiver)]++;
                         evalAdmission[tr.CfgAdmitted?1:0]++;
+                        if(EvalCategory(receiver)==0){
+                            residualEvalShape[RejectionShape(m,tr.CfgAdmitted),ShapeBefore(m,i,1,d.DeclaringType)]++;
+                            Need(receiver.Kind>=0&&receiver.Kind<residualEvalOrigins.Length);residualEvalOrigins[receiver.Kind]++;
+                        }
                         evals.Add((m,receiver));evalSites++;
                     }
                     continue;
@@ -386,7 +443,14 @@ static class Program {
                 array_site_admission=arrayAdmission,evaluate_site_admission=evalAdmission,
                 array_category_transition=Enumerable.Range(0,5).Select(i=>Enumerable.Range(0,5).Select(j=>arrayDelta[i,j]).ToArray()).ToArray(),
                 evaluate_category_transition=Enumerable.Range(0,5).Select(i=>Enumerable.Range(0,5).Select(j=>evalDelta[i,j]).ToArray()).ToArray(),
-                runtime_object_identity_verified=false,whole_cfg_value_dataflow_verified=false}};
+                runtime_object_identity_verified=false,whole_cfg_value_dataflow_verified=false},
+            residual_diagnostic=new {scope="immediate_basic_block_producer_shape_not_dataflow",
+                rejection_categories=new[]{"cfg_admitted","instruction_bound","exception_handlers_present","unsupported_transfer_present","backward_branch_present_candidate_only","other_rejection"},
+                producer_categories=new[]{"block_boundary_or_no_producer","unsupported_or_bound","argument_other","exact_gradient_argument","local_load","field_other","exact_gradient_field","call_other","exact_gradient_return","array_element","new_object","dup","other"},
+                array_residual_shape=Enumerable.Range(0,6).Select(i=>Enumerable.Range(0,13).Select(j=>residualArrayShape[i,j]).ToArray()).ToArray(),
+                evaluate_residual_shape=Enumerable.Range(0,6).Select(i=>Enumerable.Range(0,13).Select(j=>residualEvalShape[i,j]).ToArray()).ToArray(),
+                evaluate_residual_origin_kinds=residualEvalOrigins,
+                runtime_identity_verified=false,new_dataflow_proof=false}};
     }
     static object Run(string dir,string query) {
         using var doc=JsonDocument.Parse(File.ReadAllBytes(query));var q=doc.RootElement;
@@ -625,8 +689,41 @@ static class Program {
         Check(fd.MetadataToken.RID!=0&&ft.CfgAdmitted&&ft.Before(fmd.Body.Instructions.Last(),0).Kind==0);
         Fixture(count==26);Console.WriteLine("GT_GRADIENT_CFG_SOURCE_FREE_SELFTEST_PASS="+count);
     }
+
+    static void ResidualSelftest(){
+        using var a=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("ResidualFixture",new Version(1,0)),"ResidualFixture",ModuleKind.Dll);
+        var mod=a.MainModule;
+        var g=new TypeDefinition("UnityEngine","Gradient",TypeAttributes.Public|TypeAttributes.Class,mod.TypeSystem.Object);mod.Types.Add(g);
+        var owner=new TypeDefinition("N","Owner",TypeAttributes.Public|TypeAttributes.Class,mod.TypeSystem.Object);mod.Types.Add(owner);
+        var f=new FieldDefinition("F",FieldAttributes.Public|FieldAttributes.Static,g);owner.Fields.Add(f);
+        var other=new FieldDefinition("O",FieldAttributes.Public|FieldAttributes.Static,mod.TypeSystem.Object);owner.Fields.Add(other);
+        var callee=new MethodDefinition("Get",MethodAttributes.Public|MethodAttributes.Static,g);owner.Methods.Add(callee);
+        var cil=callee.Body.GetILProcessor();cil.Append(Instruction.Create(OpCodes.Ldnull));cil.Append(Instruction.Create(OpCodes.Ret));
+        MethodDefinition Make(string name,TypeReference ret,TypeReference? parameter=null){
+            var m=new MethodDefinition(name,MethodAttributes.Public|MethodAttributes.Static,ret);owner.Methods.Add(m);
+            if(parameter!=null)m.Parameters.Add(new ParameterDefinition(parameter));return m;
+        }
+        void Emit(MethodDefinition m,params Instruction[] ins){var il=m.Body.GetILProcessor();foreach(var i in ins)il.Append(i);}
+        var m=Make("Arg",g,g);Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ret));
+        m=Make("OtherArg",mod.TypeSystem.Object,mod.TypeSystem.Object);Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ret));
+        m=Make("Field",g);Emit(m,Instruction.Create(OpCodes.Ldsfld,f),Instruction.Create(OpCodes.Ret));
+        m=Make("OtherField",mod.TypeSystem.Object);Emit(m,Instruction.Create(OpCodes.Ldsfld,other),Instruction.Create(OpCodes.Ret));
+        m=Make("Call",g);Emit(m,Instruction.Create(OpCodes.Call,callee),Instruction.Create(OpCodes.Ret));
+        m=Make("Local",g);m.Body.InitLocals=true;m.Body.Variables.Add(new VariableDefinition(g));Emit(m,Instruction.Create(OpCodes.Ldloc_0),Instruction.Create(OpCodes.Ret));
+        m=Make("Boundary",g,g);var ret=Instruction.Create(OpCodes.Ret);Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Br,ret),ret);
+        m=Make("Element",g,new ArrayType(g));Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldc_I4_0),Instruction.Create(OpCodes.Ldelem_Ref),Instruction.Create(OpCodes.Ret));
+        m=Make("Dup",g,g);Emit(m,Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Dup),Instruction.Create(OpCodes.Pop),Instruction.Create(OpCodes.Ret));
+        using var bytes=new MemoryStream();a.Write(bytes);bytes.Position=0;using var parsed=AssemblyDefinition.ReadAssembly(bytes);
+        var gt=parsed.MainModule.Types.Single(t=>t.Name=="Gradient");var ot=parsed.MainModule.Types.Single(t=>t.Name=="Owner");
+        int Shape(string name){var md=ot.Methods.Single(x=>x.Name==name);return ShapeBefore(md,md.Body.Instructions.Last(),0,gt);}
+        Fixture(Shape("Arg")==3);Fixture(Shape("OtherArg")==2);Fixture(Shape("Field")==6);Fixture(Shape("OtherField")==5);Fixture(Shape("Call")==8);Fixture(Shape("Local")==4);Fixture(Shape("Boundary")==0);Fixture(Shape("Element")==9);Fixture(Shape("Dup")==11);
+        Fixture(RejectionShape(ot.Methods.Single(x=>x.Name=="Arg"),true)==0);
+        var loop=Make("Loop",mod.TypeSystem.Void);var nop=Instruction.Create(OpCodes.Nop);Emit(loop,nop,Instruction.Create(OpCodes.Br,nop));Fixture(RejectionShape(loop,false)==4);
+        var eh=Make("Eh",mod.TypeSystem.Void);nop=Instruction.Create(OpCodes.Nop);ret=Instruction.Create(OpCodes.Ret);Emit(eh,nop,ret);eh.Body.ExceptionHandlers.Add(new ExceptionHandler(ExceptionHandlerType.Finally){TryStart=nop,TryEnd=ret,HandlerStart=ret});Fixture(RejectionShape(eh,false)==2);
+        Console.WriteLine("GT_GRADIENT_RESIDUAL_SELFTEST_PASS=12");
+    }
     static int Main(string[] args){
-        try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();return 0;}
+        try{if(args.Length==1&&args[0]=="--selftest"){Selftest();CfgSelftest();ResidualSelftest();return 0;}
             Need(args.Length==3&&new FileInfo(args[1]).Length<=1048576);
             var result=Run(args[0],args[1]);string json=JsonSerializer.Serialize(result);
             File.WriteAllText(args[2],json);Console.WriteLine("GT_GRADIENT_CFG_CENSUS "+json);return 0;

@@ -1,0 +1,448 @@
+{
+  "status": "ACTUAL_ORIGINAL_BOUNDED_CFG_DELTA_SIX_EXACT_ARRAY_TRANSFERS_PASS",
+  "base": "933bb17355f2b2cd3990eb6ee6e8afa1391a8067",
+  "prior_original_run": 47885726682,
+  "prior_original_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-managed-consumer-operands-actual-47885726682.json",
+  "prior_original_receipt_blob": "2f1ffd0057a119bbca04bf0a8d9eb609cf3abb7c",
+  "source_free_run": 47902722360,
+  "source_free_controls_passed": 44,
+  "strict_control_status": "50/50 actual before source acquisition",
+  "strict_prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-consensus-prepared.json",
+  "strict_prepared_receipt_blob": "d5510cdcf5c279f73a712c6ec1a4bbbbf2432342",
+  "strict_controls_required_before_original_acquisition": 50,
+  "scanner": "tools/gt_gradient_consumer_cfg_actual/Program.cs",
+  "scanner_blob": "d555c972b94aa2ceb65e98c849ebf2eed94619fb",
+  "project": "tools/gt_gradient_consumer_cfg_actual/GradientConsumerCfgActual.csproj",
+  "project_blob": "c001c6c40f090f7c81a247241b0ba7a740050c3d",
+  "workflow": ".github/workflows/raft-gt-original-gradient-consumer-cfg-delta.yml",
+  "scope": "Exact original 570-control operand aggregate replay using unchanged prior scanner; independently gated new scanner 50 source-free controls before original acquisition. New scanner tracks static category transitions at all nine original array loads and twelve Evaluate receivers, counts CFG rejection explicitly, compares margins against exact prior aggregate; old and new reports separate, no inferred runtime reachability or object/value identity. Private query, payload and logs deleted, safe aggregates only.",
+  "actual_observed": true,
+  "original_acquisition_observed": true,
+  "operand_dataflow_verified": false,
+  "active_gradient_import_verified": false,
+  "actual_sh_values_verified": false,
+  "runtime_reachability_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Classify residual nine Evaluate receivers and three array receiver sites, distinguish rejected CFG from immediate producer shape and typed direct Gradient parameter/field/call; do not relax exact transfer rules.",
+  "head": "2bbfd1cc13768e24eef82233509f573ac991d585",
+  "run": 47904631570,
+  "job": 146925956063,
+  "artifact": 16098111392,
+  "artifact_sha256": "1024ffde65857fa6d6d6685a80205be59f2765b2d3dffbc669fcf150fb5ef86b",
+  "conclusion": "success",
+  "runner_guard_run": 47904631229,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47904631326,
+  "plan_guard_conclusion": "success",
+  "strict_controls_run": 47903975270,
+  "strict_controls_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-consensus-actual-47903975270.json",
+  "prior_original_controls": 570,
+  "strict_source_free_controls_passed": 50,
+  "exact_prior_aggregate_replayed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "providers_rehashed": 151,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-delta-actual-47904631570.json",
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-cfg-delta-prepared.json",
+  "prepared_receipt_blob": "1437ffc9574f4b916b155f05bc08e6415a5c9dc1",
+  "observed": {
+    "XAPK": false,
+    "baseline_operand": {
+      "array_receiver_categories": [
+        "unresolved_or_other",
+        "root_from_parameter",
+        "root_from_exact_consumer_field",
+        "root_other_receiver",
+        "nested_parameter_only"
+      ],
+      "array_receiver_rows": [
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "array_sites": 9,
+      "bounded_basic_block_proof_only": true,
+      "consumer_occurrence_transfer_rows": [
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            3,
+            3,
+            3
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            3,
+            3,
+            3
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "full"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "full"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "full"
+        }
+      ],
+      "direct_array_argument_sites": 3,
+      "direct_evaluate_by_array": [
+        0,
+        0,
+        0
+      ],
+      "evaluate_receiver_categories": [
+        "unresolved_or_other",
+        "parameter_array_element",
+        "exact_array_other_receiver",
+        "exact_consumer_array_constant_index",
+        "exact_consumer_array_unknown_index"
+      ],
+      "evaluate_receiver_counts": [
+        9,
+        3,
+        0,
+        0,
+        0
+      ],
+      "evaluate_sites": 12,
+      "joined_index_rows": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "runtime_reachability_verified": false
+    },
+    "cfg_delta": {
+      "admitted_methods": 9,
+      "array_category_transition": [
+        [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "array_site_admission": [
+        3,
+        6
+      ],
+      "evaluate_category_transition": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "evaluate_site_admission": [
+        1,
+        11
+      ],
+      "rejected_methods": 2,
+      "runtime_object_identity_verified": false,
+      "scope": "bounded_acyclic_reachable_predecessor_origin_categories",
+      "whole_cfg_value_dataflow_verified": false
+    },
+    "cfg_operand": {
+      "array_receiver_categories": [
+        "unresolved_or_other",
+        "root_from_parameter",
+        "root_from_exact_consumer_field",
+        "root_other_receiver",
+        "nested_parameter_only"
+      ],
+      "array_receiver_rows": [
+        [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0
+        ]
+      ],
+      "array_sites": 9,
+      "bounded_basic_block_proof_only": false,
+      "consumer_occurrence_transfer_rows": [
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            6,
+            6,
+            6
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            6,
+            6,
+            6
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "prefix"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "full"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "full"
+        },
+        {
+          "exact_call_parameter_to_evaluate": [
+            0,
+            0,
+            0
+          ],
+          "source_mode": "full"
+        }
+      ],
+      "direct_array_argument_sites": 6,
+      "direct_evaluate_by_array": [
+        0,
+        0,
+        0
+      ],
+      "evaluate_receiver_categories": [
+        "unresolved_or_other",
+        "parameter_array_element",
+        "exact_array_other_receiver",
+        "exact_consumer_array_constant_index",
+        "exact_consumer_array_unknown_index"
+      ],
+      "evaluate_receiver_counts": [
+        9,
+        3,
+        0,
+        0,
+        0
+      ],
+      "evaluate_sites": 12,
+      "joined_index_rows": [
+        [
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "runtime_reachability_verified": false
+    },
+    "device": false,
+    "exact_prior_aggregate_replayed": true,
+    "production": false,
+    "providers_rehashed": 151,
+    "runtime_reachability_verified": false
+  }
+}
