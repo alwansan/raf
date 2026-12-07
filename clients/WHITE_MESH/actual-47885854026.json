@@ -1,0 +1,116 @@
+{
+  "run_id": 47885854026,
+  "run_attempt": 1,
+  "job_id": 146862606233,
+  "head_sha": "3e5336fd3b76bb7985e2bec41a32e2ab1e47429c",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "active_key_readback": {
+      "curves": {
+        "all_source_members_exact": true,
+        "first": {
+          "float_members": 60,
+          "float_mismatches": 0,
+          "integer_members": 16,
+          "integer_mismatches": 0
+        },
+        "independent": {
+          "float_members": 60,
+          "float_mismatches": 0,
+          "integer_members": 16,
+          "integer_mismatches": 0
+        },
+        "same_mismatch_census": true,
+        "second": {
+          "float_members": 60,
+          "float_mismatches": 0,
+          "integer_members": 16,
+          "integer_mismatches": 0
+        }
+      },
+      "gradients": {
+        "all_source_members_exact": true,
+        "first": {
+          "float_members": 39,
+          "float_mismatches": 0,
+          "integer_members": 20,
+          "integer_mismatches": 0
+        },
+        "independent": {
+          "float_members": 39,
+          "float_mismatches": 0,
+          "integer_members": 20,
+          "integer_mismatches": 0
+        },
+        "same_mismatch_census": true,
+        "second": {
+          "float_members": 39,
+          "float_mismatches": 0,
+          "integer_members": 20,
+          "integer_mismatches": 0
+        }
+      }
+    },
+    "actual_android_vulkan_player": true,
+    "clean_exit": true,
+    "editor_android_active_evaluation_exact": true,
+    "editor_android_grid": {
+      "all_sample_bits_exact": true,
+      "curve_bit_exact": 51,
+      "curve_numeric_equal": 51,
+      "curve_samples": 51,
+      "gradient_bit_exact": 51,
+      "gradient_numeric_equal": 51,
+      "gradient_samples": 51
+    },
+    "full_native_state_verified": false,
+    "game_runtime": false,
+    "guest_diagnostics": {
+      "android_player": true,
+      "api30": true,
+      "boot_identity_checked": true,
+      "boot_resource_loaded": true,
+      "curve_samples": 51,
+      "exact_unity_version": true,
+      "gradient_samples": 51,
+      "graphics_multi_threaded": false,
+      "guest_error": "none",
+      "guest_phase": "complete",
+      "guest_status": "OBSERVED",
+      "independent_construction": true,
+      "lavapipe_device": true,
+      "linear": true,
+      "run_identity_matches": true,
+      "vulkan_backend": true
+    },
+    "independent_android_evaluation_repeat_exact": true,
+    "measurement_complete": true,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_active_keys_exact": true,
+    "source_shader_raster_verified": false,
+    "status": "OBSERVED_ACTIVE_KEYS_ANDROID",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16090546859,
+    "name": "wm01-skybox-active-keys-android-47885854026-1",
+    "size_in_bytes": 5129,
+    "digest": "sha256:7405c757de7e8ace59362c1d072736254ea11be36b4c990d6fbf0b3906ce84c6",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 38,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps and artifact metadata; ZIP unopened"
+}
