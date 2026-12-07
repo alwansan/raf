@@ -74,6 +74,62 @@ def adapt_packet(packet,template,c):
     need(set(packet)=={"gradients","curves"} and set(packet)<=set(template))
     return {k:adapt_native(packet[k],template[k],c) for k in packet}
 
+def native_values(node,name,depth=0):
+    need(depth<=40)
+    if isinstance(node,dict):
+        if name in node:yield node[name]
+        for k,v in node.items():
+            if k!=name:yield from native_values(v,name,depth+1)
+    elif isinstance(node,list):
+        for v in node:yield from native_values(v,name,depth+1)
+
+def mode_map(rows,name):
+    # Derive public enum values only from the pinned editor's authored native
+    # serialization and getter. No assumed WrapMode/native enum correspondence.
+    m={};ambiguous=set()
+    for row in rows:
+        p=row["public_mode"];need(type(p) is int and -1<=p<=255)
+        d=json.loads(row["native_json"]);v=list(native_values(d,name))
+        if len(v)!=1 or type(v[0]) is not int:continue
+        n=v[0]
+        if n in m and m[n]!=p:ambiguous.add(n)
+        m[n]=p
+    for n in ambiguous:m.pop(n,None)
+    return m
+
+def project_active(original,calibration,c):
+    gm=mode_map(calibration["gradient"],"m_Mode")
+    pre=mode_map(calibration["curve_pre"],"m_PreInfinity")
+    post=mode_map(calibration["curve_post"],"m_PostInfinity")
+    c.update(gradient_mode_mappings=len(gm),pre_wrap_mappings=len(pre),post_wrap_mappings=len(post))
+    gradients=[];curves=[]
+    for d in original["gradients"]:
+        keys.semantic_gradient(d)
+        need(d["m_Mode"] in gm)
+        colors=[dict(time=d["ctime"+str(i)],**{k:d["key"+str(i)][k] for k in "rgb"}) for i in range(d["m_NumColorKeys"])]
+        alphas=[dict(time=d["atime"+str(i)],alpha=d["key"+str(i)]["a"]) for i in range(d["m_NumAlphaKeys"])]
+        gradients.append(dict(mode=gm[d["m_Mode"]],colors=colors,alphas=alphas))
+        c["gradient_color_keys"]+=len(colors);c["gradient_alpha_keys"]+=len(alphas)
+    for d in original["curves"]:
+        keys.semantic_curve(d)
+        need(d["m_PreInfinity"] in pre and d["m_PostInfinity"] in post)
+        required=("time","value","inSlope","outSlope","inWeight","outWeight","weightedMode")
+        vals=[{k:x[k] for k in required} for x in d["m_Curve"]]
+        need(all(type(x["weightedMode"]) is int and 0<=x["weightedMode"]<=3 for x in vals))
+        curves.append(dict(pre=pre[d["m_PreInfinity"]],post=post[d["m_PostInfinity"]],keys=vals))
+        c["curve_keys"]+=len(vals)
+    need((c["gradient_color_keys"],c["gradient_alpha_keys"],c["curve_keys"])==(11,6,10))
+    return dict(gradients=gradients,curves=curves)
+
+def authored_shape(template):
+    # Fixed authored holder field names only, never arbitrary JSON keys.
+    q={}
+    for k in ("gradients","curves"):
+        x=template.get(k) if isinstance(template,dict) else None
+        q[k]={"kind":"array" if isinstance(x,list) else "object" if isinstance(x,dict) else "absent_or_scalar",
+              "length":len(x) if isinstance(x,(list,dict)) else 0}
+    return q
+
 def stage(a,o):
     expected=history();box={};old=source.terminal
     def terminal(node,values,list_path):
@@ -97,9 +153,18 @@ def stage(a,o):
     template_path=ROOT/"native-keys-authored-template.json"
     need(0<template_path.stat().st_size<=1024**2)
     template=json.loads(template_path.read_text());c=Counter()
-    try:adapted=adapt_packet(packet,template,c)
+    o["authored_template_shape"]=authored_shape(template)
+    try:adapt_packet(packet,template,c);o["strict_native_transport_projected"]=True
+    except (ValueError,KeyError,TypeError,AssertionError):o["strict_native_transport_projected"]=False
     finally:o["transport_census"]=dict(c)
-    private_write(ROOT/"native-keys-adapted.json",json.dumps(adapted,allow_nan=False,separators=(",",":")))
+    # Independent public API route: exact active keys only, no admission of
+    # inactive slots, internal rotation-order state or full raw roundtrip.
+    o["phase"]="project_active_keys_with_calibrated_modes"
+    cal=json.loads((ROOT/"native-keys-authored-modes.json").read_text());need(cal["run_id"]==a.run_id)
+    c=Counter()
+    try:projected=project_active(packet,cal,c)
+    finally:o["active_projection_census"]=dict(c)
+    private_write(ROOT/"native-keys-adapted.json",json.dumps(projected,allow_nan=False,separators=(",",":")))
     private_write(ROOT/"native-keys-adapted.sha256",hashlib.sha256((ROOT/"native-keys-adapted.json").read_bytes()).hexdigest()+"\n")
     box.clear()
     o.update(status="PREPARED_COLOR_NATIVE_REPLAY",phase="prepared",source_semantics_verified=True,
@@ -204,24 +269,27 @@ def verify(a,o):
     need(hashlib.sha256(adapted_raw).hexdigest()==(ROOT/"native-keys-adapted.sha256").read_text().strip()==r["input_sha256"])
     need((ROOT/"native-keys-template-run-id").read_text().strip()==a.run_id)
     c=Counter();original=json.loads(raw)
-    template=json.loads((ROOT/"native-keys-authored-template.json").read_text())
-    adapted=adapt_packet(original,template,c)
-    need(adapted==json.loads(adapted_raw) and dict(c)==prepared["transport_census"])
-    o["input_integrity_verified"]=True;o["transport_census"]=dict(c)
+    cal=json.loads((ROOT/"native-keys-authored-modes.json").read_text());need(cal["run_id"]==a.run_id)
+    adapted=project_active(original,cal,c)
+    need(adapted==json.loads(adapted_raw) and dict(c)==prepared["active_projection_census"])
+    o["input_integrity_verified"]=True;o["active_projection_census"]=dict(c)
+    o["strict_native_transport_projected"]=prepared["strict_native_transport_projected"]
+    o["authored_template_shape"]=prepared["authored_template_shape"]
     o["phase"]="parse_private_roundtrips"
     a1=json.loads((ROOT/"native-keys-roundtrip-a.json").read_text());b1=json.loads((ROOT/"native-keys-roundtrip-b.json").read_text())
     o["phase"]="compare_independent_source_members"
     rows=compare_objects(adapted,a1,b1)
-    o["source_native_roundtrip"]=rows
+    o["source_active_key_roundtrip"]=rows
     exact=all(x["all_source_members_exact"] for x in rows.values())
     o.update(status="OBSERVED_COLOR_NATIVE_REPLAY",phase="complete",measurement_complete=True,
         engine_authored_control_passed=True,engine_version="2021.3.45f2",android_target_editor=True,
         original_source_owners_rehashed=True,original_managed_files_rehashed=True,
-        engine_native_roundtrip_exact=exact,
+        engine_native_roundtrip_exact=False,active_public_api_values_exact=exact,
+        active_public_api_grid_verified=exact,full_native_state_not_admitted=True,
         finite_gradient_samples=r["finite_gradient_samples"],finite_curve_samples=r["finite_curve_samples"],
         identical_gradient_samples=r["identical_gradient_samples"],identical_curve_samples=r["identical_curve_samples"],
         changed_gradient_intervals=r["changed_gradient_intervals"],changed_curve_intervals=r["changed_curve_intervals"],
-        original_engine_evaluation_verified=exact,actual_branch_selection_verified=False,
+        original_engine_evaluation_verified=False,actual_branch_selection_verified=False,
         original_scene_selected=False,original_runtime_numeric_value_verified=False,
         original_managed_execution_verified=False,original_scene_repair_verified=False)
 
@@ -283,6 +351,11 @@ class Controls(unittest.TestCase):
         for template in ({"x":0.,"new_native_field":1},{"y":0.},{"x":False}):
             with self.assertRaises(Exception):adapt_native({"x":.5},template,Counter())
         with self.assertRaises(Exception):adapt_native([1,2],[0],Counter())
+    def test_calibrated_native_modes(self):
+        def row(p,n):return dict(public_mode=p,native_json=json.dumps({"x":[{"m_PreInfinity":n}]}))
+        self.assertEqual(mode_map([row(1,9),row(2,10)],"m_PreInfinity"),{9:1,10:2})
+        self.assertEqual(mode_map([row(1,9),row(2,9)],"m_PreInfinity"),{})
+        self.assertEqual(mode_map([row(1,9)],"m_PostInfinity"),{})
     def test_float32_roundtrip(self):
         c=Counter();same_members(0.10000000149011612,.1,c);self.assertTrue(matched(c))
 

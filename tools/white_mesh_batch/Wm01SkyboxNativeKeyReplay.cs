@@ -58,6 +58,69 @@ public static class Wm01SkyboxNativeKeyReplay {
         r.authored_evaluation=true;
         UnityEngine.Object.DestroyImmediate(a);UnityEngine.Object.DestroyImmediate(b);
     }
+    [Serializable] sealed class ModeRow {public int public_mode;public string native_json;}
+    [Serializable] sealed class ModePacket {public string run_id;public ModeRow[] gradient,curve_pre,curve_post;}
+    static void SaveModes(string root,string run){
+        var holder=ScriptableObject.CreateInstance<Wm01NativeKeyHolder>();
+        var p=new ModePacket{run_id=run};
+        holder.curves=new AnimationCurve[0];
+        p.gradient=Enum.GetValues(typeof(GradientMode)).Cast<GradientMode>().Distinct().Select(v=>{
+            var g=new Gradient();g.mode=v;holder.gradients=new[]{g};
+            return new ModeRow{public_mode=(int)g.mode,native_json=EditorJsonUtility.ToJson(holder)};
+        }).ToArray();
+        holder.gradients=new Gradient[0];
+        var modes=Enum.GetValues(typeof(WrapMode)).Cast<WrapMode>().Distinct().ToArray();
+        p.curve_pre=modes.Select(v=>{
+            var c=new AnimationCurve(new Keyframe(0f,0f),new Keyframe(1f,1f));c.preWrapMode=v;holder.curves=new[]{c};
+            return new ModeRow{public_mode=(int)c.preWrapMode,native_json=EditorJsonUtility.ToJson(holder)};
+        }).ToArray();
+        p.curve_post=modes.Select(v=>{
+            var c=new AnimationCurve(new Keyframe(0f,0f),new Keyframe(1f,1f));c.postWrapMode=v;holder.curves=new[]{c};
+            return new ModeRow{public_mode=(int)c.postWrapMode,native_json=EditorJsonUtility.ToJson(holder)};
+        }).ToArray();
+        File.WriteAllText(Path.Combine(root,"native-keys-authored-modes.json"),JsonUtility.ToJson(p));
+        UnityEngine.Object.DestroyImmediate(holder);
+    }
+    [Serializable] sealed class ColorKeyRow {public int time;public float r,g,b;}
+    [Serializable] sealed class AlphaKeyRow {public int time;public float alpha;}
+    [Serializable] sealed class GradientRow {public int mode;public ColorKeyRow[] colors;public AlphaKeyRow[] alphas;}
+    [Serializable] sealed class CurveKeyRow {public float time,value,inSlope,outSlope,inWeight,outWeight;public int weightedMode;}
+    [Serializable] sealed class CurveRow {public int pre,post;public CurveKeyRow[] keys;}
+    [Serializable] sealed class ActivePacket {public GradientRow[] gradients;public CurveRow[] curves;}
+    static float Normalized(int t){Need(t>=0&&t<=65535);return t/65535f;}
+    static int Quantized(float t){Need(Finite(t)&&t>=0f&&t<=1f);return Mathf.RoundToInt(t*65535f);}
+    static Wm01NativeKeyHolder Construct(string raw){
+        var p=JsonUtility.FromJson<ActivePacket>(raw);Need(p!=null&&p.gradients!=null&&p.curves!=null&&p.gradients.Length==3&&p.curves.Length==3);
+        var h=ScriptableObject.CreateInstance<Wm01NativeKeyHolder>();
+        h.gradients=p.gradients.Select(row=>{
+            Need(row.colors!=null&&row.alphas!=null&&row.colors.Length>=2&&row.colors.Length<=8&&row.alphas.Length>=2&&row.alphas.Length<=8);
+            Need(Enum.IsDefined(typeof(GradientMode),row.mode));
+            var g=new Gradient();g.mode=(GradientMode)row.mode;
+            g.SetKeys(row.colors.Select(k=>new GradientColorKey(new Color(k.r,k.g,k.b,1f),Normalized(k.time))).ToArray(),
+                row.alphas.Select(k=>new GradientAlphaKey(k.alpha,Normalized(k.time))).ToArray());
+            return g;
+        }).ToArray();
+        h.curves=p.curves.Select(row=>{
+            Need(row.keys!=null&&row.keys.Length>=2&&row.keys.Length<=8192&&Enum.IsDefined(typeof(WrapMode),row.pre)&&Enum.IsDefined(typeof(WrapMode),row.post));
+            var c=new AnimationCurve(row.keys.Select(k=>{
+                Need(k.weightedMode>=0&&k.weightedMode<=3);
+                var v=new Keyframe(k.time,k.value,k.inSlope,k.outSlope,k.inWeight,k.outWeight);v.weightedMode=(WeightedMode)k.weightedMode;return v;
+            }).ToArray());
+            c.preWrapMode=(WrapMode)row.pre;c.postWrapMode=(WrapMode)row.post;return c;
+        }).ToArray();
+        return h;
+    }
+    static string ActiveReadback(Wm01NativeKeyHolder h){
+        var p=new ActivePacket{
+            gradients=h.gradients.Select(g=>new GradientRow{mode=(int)g.mode,
+                colors=g.colorKeys.Select(k=>new ColorKeyRow{time=Quantized(k.time),r=k.color.r,g=k.color.g,b=k.color.b}).ToArray(),
+                alphas=g.alphaKeys.Select(k=>new AlphaKeyRow{time=Quantized(k.time),alpha=k.alpha}).ToArray()}).ToArray(),
+            curves=h.curves.Select(c=>new CurveRow{pre=(int)c.preWrapMode,post=(int)c.postWrapMode,
+                keys=c.keys.Select(k=>new CurveKeyRow{time=k.time,value=k.value,inSlope=k.inTangent,outSlope=k.outTangent,
+                    inWeight=k.inWeight,outWeight=k.outWeight,weightedMode=(int)k.weightedMode}).ToArray()}).ToArray()
+        };
+        return JsonUtility.ToJson(p);
+    }
     // Calibrate the exact native JSON transport in the first, already
     // guarded Unity invocation. All values here are authored; only array
     // extents follow the admitted semantic census, never source key values.
@@ -86,6 +149,7 @@ public static class Wm01SkyboxNativeKeyReplay {
             Need(b.gradients.Select(g=>g.colorKeys.Length).SequenceEqual(gn)&&b.gradients.All(g=>g.alphaKeys.Length==2)&&b.curves.Select(c=>c.length).SequenceEqual(cn));
             File.WriteAllText(Path.Combine(root,"native-keys-authored-template.json"),json);
             File.WriteAllText(Path.Combine(root,"native-keys-template-run-id"),run+"\n");
+            SaveModes(root,run);
             UnityEngine.Object.DestroyImmediate(h);UnityEngine.Object.DestroyImmediate(b);
         }catch(Exception){EditorApplication.Exit(2);return;}
         Wm01SkyboxBindingDrift.Run();
@@ -106,14 +170,14 @@ public static class Wm01SkyboxNativeKeyReplay {
             Need(r.input_sha256==File.ReadAllText(Path.Combine(root,"native-keys-adapted.sha256")).Trim()&&
                 File.ReadAllText(Path.Combine(root,"native-keys-template-run-id")).Trim()==run);
             string raw=Encoding.UTF8.GetString(bytes);
-            r.phase="native_first_load";var a=Read(raw);
-            r.phase="native_second_load";var b=Read(raw);
+            r.phase="native_first_load";var a=Construct(raw);
+            r.phase="native_second_load";var b=Construct(raw);
             r.phase="native_array_counts";
             Need(a.gradients.Length==3&&a.curves.Length==3&&b.gradients.Length==3&&b.curves.Length==3);
             r.gradients=3;r.curves=3;r.original_objects_loaded=true;
             r.phase="native_reserialize";
-            File.WriteAllText(Path.Combine(root,"native-keys-roundtrip-a.json"),EditorJsonUtility.ToJson(a));
-            File.WriteAllText(Path.Combine(root,"native-keys-roundtrip-b.json"),EditorJsonUtility.ToJson(b));
+            File.WriteAllText(Path.Combine(root,"native-keys-roundtrip-a.json"),ActiveReadback(a));
+            File.WriteAllText(Path.Combine(root,"native-keys-roundtrip-b.json"),ActiveReadback(b));
             r.phase="evaluate_grid";
             for(int j=0;j<3;j++){
                 Color prev=default(Color);float prevF=0f;
