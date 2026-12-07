@@ -17,6 +17,7 @@ jobs:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
     runs-on: ubuntu-24.04
     timeout-minutes: 125
+    environment: UNITY_LICENSE
     concurrency:
       group: raft-native-engine-${{ github.ref }}
       cancel-in-progress: false
