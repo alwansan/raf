@@ -74,6 +74,14 @@ def run(a,out):
     private_headers={}
     locator={}
     active_source=None
+    candidate_observation={}
+    full=None
+    if a.private_candidate_dir is not None:
+        import os
+        from tools.white_mesh_batch import wm01_preserved_consumer_full_unity as full
+        candidate_dir=a.private_candidate_dir.absolute();temp=Path(os.environ["RUNNER_TEMP"]).resolve()
+        need(a.private_plan is not None and candidate_dir.parent.resolve().is_relative_to(temp) and not candidate_dir.exists() and not candidate_dir.is_symlink(),"unsafe_candidate_destination")
+        full.history()
     def hierarchy(G,go,d,export_go,owner,guid,t,orig,h,c):
         k=(guid,export_go)
         need(k not in private_headers)
@@ -126,6 +134,24 @@ def run(a,out):
         need(len(rows)==3 and sorted(x["source_mesh_vertices"] for x in rows)==[12,160,280])
         need([x["local_vector_count"] for x in rows]==[24,24,21] and
              [x["signed_zero_only_vectors"] for x in rows]==[3,3,5],"historical_order_signature")
+        if full is not None:
+            # Reuse the same authenticated bounded export. Do not re-fetch
+            # source or replay reduced-scene builds/raster evidence.
+            from hashlib import sha256
+            old_measure=full.routes.route_measure;old_p=full.P
+            def measure(source,material_rows,**kwargs):
+                need(len(material_rows)==5 and all(list(z[1])==locator["shader"] for z in material_rows) and list(material_rows[4][0])==locator["material"],"candidate_source_identity")
+                key=tuple(locator["shader"])
+                need(sha256(source.obj(key,"Shader").get_raw_data()).hexdigest()==locator["shader_sha"],"candidate_source_sha")
+                need("program_hook" not in kwargs,"unexpected_candidate_hook")
+                def capture(*args):full.prepare(*args,candidate_observation)
+                return old_measure(source,material_rows,program_hook=capture,**kwargs)
+            out["phase"]="same_export_candidate_recovery"
+            try:
+                full.P=candidate_dir;full.routes.route_measure=measure
+                q=full.gap.observe(src,chosen)
+                need(q["renderer"]["matching_mesh_renderer_export_exact"]==3 and q["inventory_unchanged"] and candidate_observation.get("full_candidate_keys")==564,"candidate_recovery_gate")
+            finally:full.P=old_p;full.routes.route_measure=old_measure
         return base
     try:
         tx.identity_plan=hook
@@ -139,6 +165,13 @@ def run(a,out):
         need(dst.parent.resolve().is_relative_to(root) and not dst.exists() and not dst.is_symlink() and locator.get("vertices")==rows[0]["source_mesh_vertices"],"unsafe_private_locator")
         with dst.open("x",encoding="utf8") as f:json.dump(locator,f,sort_keys=True)
         dst.chmod(0o600)
+    if full is not None:
+        from hashlib import sha256
+        packet=candidate_dir/"input.json";payload=json.loads(packet.read_text());shader=(candidate_dir/"candidate.shader").read_bytes()
+        need(payload["name"]=="Hidden/WM01/FifthFullDiagnostic" and sha256(shader).hexdigest()==payload["sha256"] and candidate_observation.get("full_candidate_keys")==564,"candidate_recovery_integrity")
+        payload.update(run_id=a.run_id,source_shader_sha=locator["shader_sha"],source_rehash_gate_passed=True)
+        packet.write_text(json.dumps(payload,sort_keys=True)+"\n");packet.chmod(0o600)
+        out.update(candidate_source_identity_exact=True,private_candidate_keys=564,private_candidate_recovered=True,candidate_android_compiled=False)
     out.update(status="OBSERVED_FULL_EXPORT_CASE0_CONTEXT_ONLY",phase="complete",
                source_rehash_gate_passed=True,matched_context_rows=3,
                historical_order_signature_replayed=True,case0=rows[0],
@@ -149,7 +182,7 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True)
-    p.add_argument("--private-plan",type=Path);a=p.parse_args()
+    p.add_argument("--private-plan",type=Path);p.add_argument("--private-candidate-dir",type=Path);a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,
              production_modified=False,original_payload_exported=False,APK=False,XAPK=False)
     try:run(a,out)
