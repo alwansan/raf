@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "ACTUAL 48035578379 head 11453704 PASS full finite Pass0 wrapper population 32/32 static candidates,12 exact pair equivalence groups,6/6 windows and9/9 draw matches uniquely mask3 or19 (Linux/Android pairs byte-identical); prior 737280 exact vectors replay. Scoped diagnostic mask class established, no original runtime identity or descriptor values inferred. Receipt clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-actual-48035578379.json. Next reflect actual captured SPIR-V ABI and join exact source SH member semantics and offsets; then independently authenticate live descriptor writes/bound data. G0–G6 open.",
+    "next": "ACTUAL 48035578379 head 11453704 PASS full finite Pass0 wrapper population 32/32 static candidates,12 exact pair equivalence groups,6/6 windows and9/9 draw matches uniquely mask3 or19 (Linux/Android pairs byte-identical); prior 737280 exact vectors replay. Scoped diagnostic mask class established, no original runtime identity or descriptor values inferred. Receipt clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-actual-48035578379.json. PREPARED captured SPIR-V Uniform ABI and exact named source structural member candidate join: clients/GT/sessions/20261208-sh-original-derived-pass0-live-abi-prepared.json; 9 new controls, 4 distinct arm-stage rows, 18 captured stage occurrences; replay full route evidence, preserve descriptor collisions and strict gate, no semantic/runtime claims. Observe actual CI; next bound descriptor data evidence. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
