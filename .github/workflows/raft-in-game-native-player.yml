@@ -126,6 +126,7 @@ jobs:
           print('RAFT_INDEPENDENT_BUILTIN_OWNER_INPUT_FIX sourceFree=true shaderOwners=14 missingResources=2 verifiedUnion=16')
           PY
           python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
           # Check the original-managed, owner native and independent native copy contracts
           # before spending time acquiring or exporting private game inputs.
           python3 -m scripts.t5_validate_runtime_staging_parity
@@ -401,6 +402,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-native-project
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/wm01-scope-safe/editor-diagnostics-safe.json"
           python3 - <<'PY'
           import collections,json,os,re
           from pathlib import Path
@@ -434,6 +436,7 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/recovered-candidate.json
             ${{ runner.temp }}/wm01-scope-safe/candidate-install.json
             ${{ runner.temp }}/wm01-scope-safe/native-player-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/editor-diagnostics-safe.json
             ${{ runner.temp }}/wm01-scope-safe/package-safe.json
             ${{ runner.temp }}/wm01-scope-safe/runtime-safe.json
           if-no-files-found: ignore
