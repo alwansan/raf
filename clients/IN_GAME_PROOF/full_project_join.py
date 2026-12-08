@@ -88,33 +88,52 @@ def run(a,o):
     need(len(slots)==9 and len(textures)==4 and None not in textures,"source_texture_identity")
     for k in textures:obj(k,"Texture2D")
     o.update(source_target_identity_exact=True,source_material_shader_raw_exact=True)
-    o["phase"]="complete_export_trace"
+    o["phase"]="read_complete_export_traces"
     w=tx.load(a.w1);b=tx.load(a.b02);t=tx.load(a.renderer)
-    tx.traces.trace_indexes(w,b)
-    need(w["schema_version"]==t["schema_version"]==1 and w["export_instance"]==b["export_instance"]==t["export_instance"],"same_export_instance")
+    from clients.IN_GAME_PROOF import selected_trace as narrow
     rk=(23,owner,plan["renderer"]);fk=(33,owner,plan["mesh_filter"]);gk=(43,*mk)
-    rt,stats=tx.prior.trace_targets(t,{rk,fk,gk})
+    o["phase"]="global_trace_observation"
+    try:
+        tx.traces.trace_indexes(w,b)
+        o["global_trace_census_pass"]=True
+    except (ValueError,KeyError,TypeError) as e:
+        o.update(global_trace_census_pass=False,global_trace_failure_type=type(e).__name__)
+        allowed={"trace_population","trace_row_shape","trace_source_shape","trace_pointer_shape","b02_exportable_28_drift","Malformed private source/export trace","Different exporter instances cannot be compared","Missing native Material21 same-instance lineage","W1 trace contains unexpected asset classes","Texture trace lacks real Texture2D28 lineage"}
+        o["global_trace_failure_code"]=str(e) if str(e) in allowed else "unclassified"
+    o["phase"]="selected_same_instance_trace"
+    wr,br,tr,summary=narrow.join(w,b,t,{rk,fk,gk},{(21,*mat),(48,*sh)},{(28,*k) for k in textures})
+    o.update(summary)
+    o["phase"]="selected_renderer_trace"
+    rt,stats=tx.prior.trace_targets(dict(t,objects=list(tr.values())),{rk,fk,gk})
     need(set(rt)=={rk,fk,gk},"unique_export_renderer_filter_mesh")
     rr,ff,mm=(rt[k] for k in (rk,fk,gk))
     need(rr[0]==ff[0],"renderer_filter_scene")
-    mats=tx.join.inspect_targets(w,{(21,*mat),(48,*sh)})
+    o["phase"]="selected_material_shader_trace"
+    selected_w=dict(w,objects=list(wr.values()))
+    mats=tx.join.inspect_targets(selected_w,{(21,*mat),(48,*sh)})
     mp=mats[(21,*mat)][1];sp=mats[(48,*sh)][1]
     need(mats[(21,*mat)][0]["classification"]=="exportable_physical_candidate" and mp is not None and mp[0]==2100000,"material_export")
     need(sp is not None and mats[(48,*sh)][0]["classification"] in ("exportable_physical_candidate","engine_redirect"),"shader_export")
-    tex=tx.join.physical_texture_trace(w,{(28,*k) for k in textures})
+    o["phase"]="selected_texture_trace"
+    tex=tx.join.physical_texture_trace(selected_w,{(28,*k) for k in textures})
     need(set(tex)=={(28,*k) for k in textures},"full_export_textures")
+    o["phase"]="target_physical_file_index"
     ix=tx.resources.file_index(a.project,{rr[0],mm[0],mp[1]}|{v[1] for v in tex.values()})
     need({rr[0],mm[0],mp[1]}|{v[1] for v in tex.values()}<=set(ix),"physical_export_targets")
     path=ix[rr[0]][0]
     need(path.suffix==".unity" and path.resolve().is_relative_to(a.project.resolve()),"not_original_scene_file")
+    o["phase"]="full_scene_document_read"
     reader,_=tx.join.safe_scene_reader(path)
     d=scope.hier.SceneDocs(reader(path,tx.join.LIMIT))
+    o["phase"]="target_renderer_document_edges"
     er=scope.scene.scene_edge_doc(d,rr[1],23);ef=scope.scene.scene_edge_doc(d,ff[1],33)
     ego=scope.graph.actual_key(er["m_GameObject"],rr[0])
     need(ego[0]==rr[0] and ego==scope.graph.actual_key(ef["m_GameObject"],ff[0]) and scope.graph.actual_key(ef["m_Mesh"],ff[0])==mm,"exported_scene_renderer_graph")
     need(len(er["m_Materials"])==1 and tx.join.compare_pointer(er["m_Materials"][0],rr[0],mp)=="exact_physical_reference","exported_target_material_slot")
+    o["phase"]="target_ancestry"
     h=d.ancestry(ego[1],rr[1],ff[1])
     need(len(h["chain"])*3==plan["local_vector_count"] and all(x[0] for x in h["chain"]),"target_hierarchy_active")
+    o["phase"]="target_geometry"
     need(geometry_digest(geo.export_geometry(ix[mm[0]][0],mm[1]))==plan["geometry_digest"],"full_export_geometry_mismatch")
     o.update(full_export_renderer_graph_exact=True,full_export_geometry_exact=True)
     o["phase"]="material_and_scene_build_membership"
@@ -127,6 +146,7 @@ def run(a,o):
     src=dict(tree=source_mat,externals=[x.path for x in file(mat[0]).externals],slots=slots)
     good,metrics=tx.prior.material_gate(src,doc,typed,mat[0],mp[1],tex,ix)
     need(good,"full_export_material_values_or_textures")
+    o["phase"]="original_build_scene_membership"
     rel=path.relative_to(a.project).as_posix()
     enabled=build_membership(input_file(a.project/"ProjectSettings/EditorBuildSettings.asset",4*1024**2).read_text(encoding="utf-8-sig"),rel)
     c=Counter(r[0] for r in d.rows.values())
@@ -145,7 +165,11 @@ def main():
     p.add_argument("--run-id",required=True);a=p.parse_args()
     o=dict(status="INCONCLUSIVE",phase="input",run_id=a.run_id,APK=False,XAPK=False,production_modified=False,original_payload_exported=False,game_runtime=False)
     try:run(a,o)
-    except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="private_failure")
+    except Exception as e:
+        # Static authored reason strings only. Never expose exception details,
+        # private source identity, paths, or original bytes.
+        allowed={"trace_header","mixed_export_instances","empty_requested_keys","requested_trace_missing_or_ambiguous","target_trace_row_shape","target_trace_nonexportable","selected_w1_b02_mismatch","target_renderer_not_physical","target_renderer_alias","target_texture_alias","trace_pointer_shape","trace_source_shape","unique_export_renderer_filter_mesh","renderer_filter_scene","material_export","shader_export","full_export_textures","physical_export_targets","not_original_scene_file","exported_scene_renderer_graph","exported_target_material_slot","target_hierarchy_active","full_export_geometry_mismatch","material_document","material_export_shader_pointer","full_export_material_values_or_textures","build_settings_document","build_settings_shape","build_settings_rows","build_settings_row","duplicate_build_scene","target_not_unique_enabled_original_scene","full_scene_context","unsafe_or_excessive_export","invalid_or_duplicate_export_meta","input_path_or_bound","private_locator_history","source_scene_owner","source_renderer_binding","source_payload_identity","source_shader_binding","source_texture_identity","full_input_authentication"}
+        o.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in allowed else "private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n")
     print("IN_GAME_FULL_PROJECT_JOIN "+json.dumps(o,sort_keys=True))
     return 0 if o["status"].startswith("OBSERVED_") else 2
