@@ -117,12 +117,35 @@ def capture(cfg,source,chosen,project,w,t,key,matches,hits,stats,details,progres
         (root/"candidate-binding-private.json").write_text(json.dumps(b,sort_keys=True)+"\n")
     return dict(result,breadth_packets=2,breadth_sample_indices=list(SAMPLES),breadth_source_materials_distinct=True,breadth_shared_shader_identity_exact=True,breadth_candidate_reconstructions=1,breadth_rows=[dict(sample_index=i,scenes=1,textures=len(packets[i]["textures"]),private_files=len(packets[i]["files"]),bump_nonnull=next(x["file_id"] for x in packets[i]["material"]["slots"] if x["name"]=="_BumpMap")!=0) for i in SAMPLES])
 
+def split_breadth_metadata(result):
+    # The inherited census intentionally merges only scalar counts/metadata.
+    # Keep these two bounded lists separate until source observation succeeds.
+    need(type(result) is dict and result.get("breadth_packets")==2)
+    indices=result["breadth_sample_indices"];rows=result["breadth_rows"]
+    need(type(indices) is list and all(type(i) is int for i in indices) and indices==list(SAMPLES))
+    need(type(rows) is list and len(rows)==2)
+    for i,row in zip(SAMPLES,rows,strict=True):
+        need(type(row) is dict and set(row)=={"sample_index","scenes","textures","private_files","bump_nonnull"})
+        need(type(row["sample_index"]) is int and row["sample_index"]==i and type(row["scenes"]) is int and row["scenes"]==1)
+        n=row["textures"];need(type(n) is int and 1<=n<=8 and type(row["private_files"]) is int and row["private_files"]==6+2*n)
+        need(type(row["bump_nonnull"]) is bool)
+    private=dict(breadth_sample_indices=list(indices),breadth_rows=[dict(row) for row in rows])
+    scalars={k:v for k,v in result.items() if k not in private}
+    need(all(type(k) is str and type(v) in (int,bool,str) for k,v in scalars.items()))
+    return scalars,private
+
 def stage(a,o):
-    history();old=tx.identity_plan;captured={};full_stage={}
+    history();old=tx.identity_plan;captured={};full_stage={};metadata={}
     def hook(cfg,source,chosen):
         base=old(cfg,source,chosen)
-        def inspect(*args):return capture(cfg,source,chosen,*args,full_stage)
-        captured.update(ready.census.observe(source,chosen,o,inspect));o["phase"]="inherited_source_rehash";return base
+        def inspect(*args):
+            need(not metadata)
+            scalars,side=split_breadth_metadata(capture(cfg,source,chosen,*args,full_stage))
+            metadata.update(side)
+            return scalars
+        observed=ready.census.observe(source,chosen,o,inspect)
+        need(set(metadata)=={"breadth_sample_indices","breadth_rows"} and not set(observed)&set(metadata))
+        captured.update(observed,**metadata);o["phase"]="inherited_source_rehash";return base
     try:
         tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
@@ -290,6 +313,15 @@ class Controls(unittest.TestCase):
         p=dict(run_id="fixture",export_instance="same",breadth_sample_index=i,material=dict(guid=str(i)*32,path=f"Assets/{i}.mat",source_shader=["same",1],source_shader_sha256="a"*64,slots=slots),textures=t,files=[dict(path=str(j)) for j in range(8+2*int(prepared))],scenes=[dict(case_index=0,scene_guid=str(i+4)*32,chain=[{}]*3)])
         if prepared:p["candidate"]={}
         return p
+    def test_breadth_metadata_preserves_scalar_census_contract(self):
+        r=dict(breadth_packets=2,breadth_sample_indices=[0,2],breadth_rows=[dict(sample_index=i,scenes=1,textures=3,private_files=12,bump_nonnull=(i==0)) for i in SAMPLES],breadth_candidate_reconstructions=1)
+        with self.assertRaises(ValueError):ready.census.merge_inspection({"materials_scanned":1173},r)
+        scalar,side=split_breadth_metadata(r)
+        merged=ready.census.merge_inspection({"materials_scanned":1173},scalar)
+        self.assertEqual(dict(merged,**side),dict(r,materials_scanned=1173))
+        with self.assertRaises(ValueError):ready.census.merge_inspection({"breadth_packets":2},scalar)
+        for bad in (dict(r,breadth_sample_indices=[2,0]),dict(r,breadth_rows=r["breadth_rows"][:1]),dict(r,breadth_rows=[dict(r["breadth_rows"][0],private_files=11),r["breadth_rows"][1]]),dict(r,unexpected_list=[])):
+            with self.assertRaises(ValueError):split_breadth_metadata(bad)
     def test_distinct_material_pair(self):
         a,b=[self.fixture(i) for i in SAMPLES];pair_packets({0:a,2:b})
         for bad in (dict(b,export_instance="other"),dict(b,material=dict(b["material"],guid=a["material"]["guid"])),dict(b,material=dict(b["material"],source_shader=["other",1])),dict(b,breadth_sample_index=3)):
