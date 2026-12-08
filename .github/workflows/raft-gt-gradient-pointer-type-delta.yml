@@ -1,0 +1,72 @@
+name: GT G6 source-free one-byte PPtr transition contract (NO UNITY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-pointer-type-delta.yml
+      - scripts/gt_gradient_pointer_type_delta.py
+permissions:
+  contents: read
+jobs:
+  contract:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_gradient_pointer_type_delta.py
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-texture-pointer-matrix-pinned-toolchain-actual-48057187189.json
+            /.github/workflows/raft-gt-gradient-pointer-type-delta.yml
+      - name: Authenticate prior original BC1 evidence and authored byte delta
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2
+          test "$(git hash-object scripts/gt_gradient_pointer_type_delta.py)" = 2a5441a5fbb2e2bf0231d28cff169da1650b7445
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-texture-pointer-matrix-pinned-toolchain-actual-48057187189.json)" = 5d306eb242be7892a0869b60488a4ed8f22a8628
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-texture-pointer-matrix-pinned-toolchain-actual-48057187189.json"));q=p["observed"]
+          assert p["run"]==48057187189 and p["conclusion"]=="success" and p["independent_aggregate_pass"] and p["cleanup_pass"]
+          assert q["independent_native_saved_complete"] and q["native_type2_resolved"] and q["original_type3_png_resolved"] and not q["original_type3_native_resolved"] and not q["original_pointer_remapped"]
+          PY
+      - name: Exercise strict authored fixture controls without game files
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/gt-pointer-delta-venv"
+          "$RUNNER_TEMP/gt-pointer-delta-venv/bin/pip" -q install PyYAML==6.0.2
+          "$RUNNER_TEMP/gt-pointer-delta-venv/bin/python" -B scripts/gt_gradient_pointer_type_delta.py | tee "$RUNNER_TEMP/gt-pointer-delta.log"
+          grep -Fxq GT_POINTER_TYPE_DELTA_CONTROLS_PASS=14 "$RUNNER_TEMP/gt-pointer-delta.log"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          lines=(Path(os.environ["RUNNER_TEMP"])/"gt-pointer-delta.log").read_text().splitlines()
+          m="GT_POINTER_TYPE_DELTA_CENSUS "
+          rows=[json.loads(x[len(m):]) for x in lines if x.startswith(m)]
+          assert len(rows)==1
+          q=rows[0]
+          assert q==dict(scope="authored_source_free_byte_local_pointer_type_transition",controls=14,one_byte_change=True,reverse_exact=True,original_inputs_acquired=False,original_pointer_remapped=False,unity_executed=False,production=False,device=False,XAPK=False)
+          (Path(os.environ["RUNNER_TEMP"])/"gt-pointer-delta-safe.json").write_text(json.dumps(q,sort_keys=True))
+          print("GT_POINTER_TYPE_DELTA_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Clean disposable environment
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-pointer-delta-venv" "$RUNNER_TEMP/gt-pointer-delta.log"
+          test ! -e Raft && test ! -e .gt-zip2
+          echo GT_POINTER_TYPE_DELTA_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-pointer-type-delta-safe
+          path: ${{ runner.temp }}/gt-pointer-delta-safe.json
+          if-no-files-found: error
+          retention-days: 7
