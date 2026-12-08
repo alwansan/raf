@@ -242,6 +242,46 @@ def verify(a,o):
     try:gate(o,a.run_id,p)
     except Exception:o.update(status="INCONCLUSIVE",phase="final_gate");raise
 
+def summarize(cases):
+    need(type(cases) is list and len(cases)<=2 and len({x["sample_index"] for x in cases})==len(cases) and all(x["sample_index"] in SAMPLES and len(x["views"])==2 for x in cases))
+    views=[v for x in cases for v in x["views"]]
+    good=[v for v in views if v["classification"]=="WHITE_TO_CHROMATIC_WITH_STABLE_COLOR_CONTRIBUTION"]
+    c=[v["coverage"] for v in views]
+    return dict(verified_distinct_materials=len(cases),view_count=len(views),private_frames=48*len(cases),actual_scene_loads=3*len(cases),actual_exposed_slots_exact=27*len(cases),android_layout_observations=6*len(cases),strict_original_geometry_materials=sum(x["strict_original_geometry_admitted"] for x in cases),stable_contribution_mask_views=sum(z["dual_background_union_mask_equal"] for z in c),baseline_visible_views=sum(z["baseline_union"]>0 for z in c),candidate_visible_views=sum(z["candidate_union"]>0 for z in c),white_to_chromatic_positions=sum(z["baseline_white_to_candidate_chromatic_same_pixel"] for z in c),conservative_color_evidence_views=len(good),conservative_white_to_chromatic_positions=sum(v["coverage"]["baseline_white_to_candidate_chromatic_same_pixel"] for v in good),white_to_black_positions=sum(z["baseline_white_to_candidate_black_same_pixel"] for z in c),white_to_unobserved_positions=sum(z["baseline_white_to_candidate_unobserved"] for z in c),candidate_magenta_like_positions=sum(v["candidate"]["magenta_like"] for v in views),actual_engine_selected_module_pairs_verified=False,white_mesh_repair_verified=False)
+
+def aggregate(a,o):
+    from tools.white_mesh_batch import wm01_new_material_shader_raster as raster
+    history();s=load(a.safe/"breadth-source.json");f=load(a.safe/"full-verify.json")
+    need(s["run_id"]==a.run_id and s["status"]=="PREPARED_WM01_TWO_DISTINCT_MATERIALS" and s["source_rehash_gate_passed"] and s["breadth_packets"]==2 and s["breadth_sample_indices"]==list(SAMPLES) and s["breadth_source_materials_distinct"] and s["breadth_shared_shader_identity_exact"] and s["breadth_candidate_reconstructions"]==1)
+    need(f["status"]=="OBSERVED_FIFTH_FULL_UNITY_IMPORT" and f["candidate_bundle_verified"] and f["decoded_pairs"]==f["source_compatible_pairs"]==f["source_named_graph_exact_pairs"]==564)
+    build=raster.runtime.build_gate(a.private/"build-diagnostic-safe.json",a.private/"threading-build-safe.json",a.run_id,Path("wm01-runtime-project/ProbeResults/diagnostic.apk"))
+    cases=[];checks=[]
+    for i in SAMPLES:
+        row=dict(sample_index=i,complete=False,phase="bundle_receipt");checks.append(row)
+        try:
+            b=load(a.safe/f"sample{i}-verify.json");q=load(a.safe/f"sample{i}-raster.json")
+            need(b["run_id"]==a.run_id and b["sample_index"]==q["sample_index"]==i and b["status"]==STATUS and b["phase"]=="complete" and b["all_editor_meshdata_exact"] and b["private_payload_unchanged"])
+            need(q["status"]=="OBSERVED_NEW_MATERIAL_SHADER_ANDROID_RASTER_ABA" and q["phase"]=="complete" and q["case_index"]==0 and q["strict_original_geometry_admitted"] is b["strict_original_geometry_admitted"])
+            need(q["backend"]=="Vulkan" and q["guest_api"]==30 and q["device_family"]=="lavapipe" and q["actual_scene_loads"]==3 and q["actual_exposed_slots_exact"]==27 and q["private_frames"]==48 and q["android_layout_observations"]==6 and q["android_mesh_api_layout_exact"] and q["android_raw_vertex_buffer_observed"] is False)
+            need(all(q[k] is True for k in ("exact_repeat_rollback","all_bindings_stable","transport_clean_exit","transport_four_input_byte_comparisons","transport_raster_pulled")))
+            need(all(q[k] is False for k in ("actual_engine_selected_module_pairs_verified","game_runtime","physical_phone","production_modified","original_payload_exported","white_mesh_repair_verified","XAPK")))
+            row["phase"]="guest_receipt"
+            root=a.private/f"breadth-sample{i}";p=load(root/"input.json");r=load(root/"receipt.json");g=load(root/"guest-safe.json");d=load(root/"boot-diagnostic-safe.json")
+            need(p["breadth_sample_index"]==i and p["scene"]==f"Assets/Wm01BreadthSample{i}.unity" and p["run_id"]==r["run_id"]==g["run_id"]==a.run_id and r["case_index"]==p["case_index"]==0 and r["input_sha256"]==sha((root/"input.json").read_bytes()) and r["status"]=="OBSERVED" and r["phase"]=="complete")
+            need(g["apk_sha256"]==d["apk_sha256"]==build["apk_sha256"] and d["exit"]==0 and g["clean_exit"] is g["process_exit_observed"] is g["four_input_byte_comparisons"] is g["layer_disabled_exact"] is g["raster_pulled"] is True)
+            need(r["backend"]=="Vulkan" and r["guest_api"]==30 and r["device_family"]=="lavapipe" and r["android_player"] is r["linear"] is r["all_bundles_unloaded"] is True and r["graphics_multi_threaded"] is False)
+            need([x["name"] for x in p["arms"]]==list(aba.NAMES) and [x["file"] for x in p["arms"]]==list(raster.FILES) and len(r["arms"])==3)
+            for x,z in zip(r["arms"],p["arms"],strict=True):
+                need(sha((root/z["file"]).read_bytes())==z["sha256"]);guest_arm(x,z,p["depth"]);normal.check_guest(z["vertex_layout"],x["layout_before"]);normal.check_guest(z["vertex_layout"],x["layout_after"])
+            need(p["arms"][0]["vertex_layout"]==p["arms"][1]["vertex_layout"]==p["arms"][2]["vertex_layout"])
+            row["phase"]="private_raster"
+            views=raster.measure(r["arms"],(root/"traced-raster.rgba").read_bytes());need(views==q["views"] and len(views)==2)
+            need(q["android_runtime_draw_verified"]==all(v["coverage"]["candidate_union"]>0 for v in views) and q["candidate_no_magenta"]==all(v["candidate"]["magenta_like"]==0 for v in views))
+            cases.append(dict(sample_index=i,strict_original_geometry_admitted=b["strict_original_geometry_admitted"],views=views,bump_null_arms=q["bump_null_arms"]))
+            row.update(complete=True,phase="complete")
+        except Exception as e:row["failure_type"]=type(e).__name__
+    o.update(summarize(cases),cases=cases,checks=checks,shared_candidate_reconstructions=1,source_acquisitions=1,phase="complete",status="OBSERVED_WM01_TWO_DISTINCT_MATERIALS_VULKAN_RASTER" if len(cases)==2 else "INCONCLUSIVE")
+
 class Controls(unittest.TestCase):
     def test_history(self):history()
     def fixture(self,i,prepared=False):
@@ -290,6 +330,15 @@ class Controls(unittest.TestCase):
         x.update({k:True for k in factor.runtime.ARM_FLAGS});guest_arm(x,p,3)
         for bad in (dict(x,bump_null_exact=False),dict(x,bump_texture_shape_exact=True),dict(x,null_exact=6),dict(x,bindings_stable=False),dict(x,scene_active_exact=False)):
             with self.assertRaises(ValueError):guest_arm(bad,p,3)
+    def test_partial_summary_and_no_false_color_admission(self):
+        from tools.white_mesh_batch import wm01_new_material_shader_raster as raster
+        arms,raw=raster.Controls().fixture();views=raster.measure(arms,raw)
+        q=summarize([dict(sample_index=0,strict_original_geometry_admitted=False,views=views)])
+        self.assertEqual(q["verified_distinct_materials"],1);self.assertEqual(q["private_frames"],48);self.assertEqual(q["conservative_white_to_chromatic_positions"],2);self.assertFalse(q["white_mesh_repair_verified"])
+        arms,raw=raster.Controls().fixture(black=True);views=raster.measure(arms,raw)
+        q=summarize([dict(sample_index=2,strict_original_geometry_admitted=True,views=views)])
+        self.assertEqual(q["conservative_white_to_chromatic_positions"],0);self.assertEqual(q["white_to_black_positions"],2)
+        with self.assertRaises(ValueError):summarize([dict(sample_index=0,strict_original_geometry_admitted=True,views=views)]*2)
     def test_packet_scope_rejects_third_sample_and_wrong_cardinality(self):
         p=self.fixture(2);packet_shape(p,2)
         with self.assertRaises(ValueError):packet_shape(p,3)
@@ -297,13 +346,14 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):packet_shape(dict(p,files=p["files"][:-1]),2)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","prepare","verify"))
-    for k in ("manifest","tool","out","source","prepare","candidate-verify","decoder"):p.add_argument("--"+k,type=Path)
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","prepare","verify","aggregate"))
+    for k in ("manifest","tool","out","source","prepare","candidate-verify","decoder","safe","private"):p.add_argument("--"+k,type=Path)
     p.add_argument("--run-id",required=True);p.add_argument("--sample-index",type=int);a=p.parse_args()
     o=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,sample_index=a.sample_index,game_runtime=False,physical_phone=False,production_modified=False,original_payload_exported=False,XAPK=False,preserved_consumer_admitted_for_repair=False)
     try:
         if a.mode=="stage":stage(a,o)
         elif a.mode=="prepare":prepare(a,o)
+        elif a.mode=="aggregate":aggregate(a,o)
         else:verify(a,o)
     except Exception as e:o.update(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason="private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_TWO_MATERIAL_"+a.mode.upper()+" "+json.dumps(o,sort_keys=True))
