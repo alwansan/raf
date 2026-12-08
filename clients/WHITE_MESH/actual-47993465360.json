@@ -1,0 +1,1136 @@
+{
+  "run_id": 47993465360,
+  "job_id": 147231025531,
+  "head_sha": "21ae90141c08d50d2baa1f010cb0a901a9b455e4",
+  "conclusion": "success",
+  "successful_steps": 16,
+  "authored_controls": 45,
+  "artifact": {
+    "id": 16138850267,
+    "size_bytes": 3411,
+    "digest": "sha256:316a5b82c71abb141af4b61ce2a2555ed9a91c7b449093661f89a280be2822be",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_route_verified": false,
+    "case0_fifth_saved_common": 2,
+    "case0_only_saved": 0,
+    "fifth_only_saved": 1,
+    "full_game_fanout_verified": false,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "orphan_pairs_synthesized": false,
+    "passes": [
+      {
+        "all_five_raw_flag_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 24,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 24,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 24,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 24,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 16,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "case0_fifth_saved_difference_axes_in_pass": 1,
+        "light_mode": "ForwardBase",
+        "original_paired_keys": 80,
+        "orphan_fragment": 72,
+        "orphan_vertex": 112,
+        "pass_ordinal": 0,
+        "pass_used_saved_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 24,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 24,
+          "case0_pairs": 24,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 16,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        },
+        "saved_union_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 24,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 24,
+          "case0_pairs": 24,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 16,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        }
+      },
+      {
+        "all_five_raw_flag_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 39
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 39
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 39
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 39
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "case0_fifth_saved_difference_axes_in_pass": 0,
+        "light_mode": "ForwardAdd",
+        "original_paired_keys": 156,
+        "orphan_fragment": 13,
+        "orphan_vertex": 0,
+        "pass_ordinal": 1,
+        "pass_used_saved_projection": {
+          "both_stages_and_parameters_identical": 39,
+          "case0_only_contexts": 0,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 39,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 39,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 39,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        },
+        "saved_union_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 39,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 39,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        }
+      },
+      {
+        "all_five_raw_flag_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "case0_fifth_saved_difference_axes_in_pass": 0,
+        "light_mode": "ShadowCaster",
+        "original_paired_keys": 32,
+        "orphan_fragment": 0,
+        "orphan_vertex": 0,
+        "pass_ordinal": 2,
+        "pass_used_saved_projection": {
+          "both_stages_and_parameters_identical": 16,
+          "case0_only_contexts": 0,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 16,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 16,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 16,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        },
+        "saved_union_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 0,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 0,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        }
+      },
+      {
+        "all_five_raw_flag_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 1,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 16,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "case0_fifth_saved_difference_axes_in_pass": 1,
+        "light_mode": "Deferred",
+        "original_paired_keys": 80,
+        "orphan_fragment": 72,
+        "orphan_vertex": 16,
+        "pass_ordinal": 3,
+        "pass_used_saved_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 24,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 24,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 16,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        },
+        "saved_union_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 24,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 24,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 16,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        }
+      },
+      {
+        "all_five_raw_flag_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 12,
+              "paired": 12
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 12,
+              "paired": 12
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 12,
+              "paired": 12
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 12,
+              "paired": 12
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "case0_fifth_saved_difference_axes_in_pass": 1,
+        "light_mode": "ForwardBase",
+        "original_paired_keys": 40,
+        "orphan_fragment": 36,
+        "orphan_vertex": 56,
+        "pass_ordinal": 4,
+        "pass_used_saved_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 12,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 12,
+          "case0_pairs": 12,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 8,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        },
+        "saved_union_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 12,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 12,
+          "case0_pairs": 12,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 8,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        }
+      },
+      {
+        "all_five_raw_flag_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 30
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 30
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 30
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 30
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "case0_fifth_saved_difference_axes_in_pass": 0,
+        "light_mode": "ForwardAdd",
+        "original_paired_keys": 120,
+        "orphan_fragment": 10,
+        "orphan_vertex": 0,
+        "pass_ordinal": 5,
+        "pass_used_saved_projection": {
+          "both_stages_and_parameters_identical": 30,
+          "case0_only_contexts": 0,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 30,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 30,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 30,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        },
+        "saved_union_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 30,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 30,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        }
+      },
+      {
+        "all_five_raw_flag_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "case0_fifth_saved_difference_axes_in_pass": 0,
+        "light_mode": "ShadowCaster",
+        "original_paired_keys": 16,
+        "orphan_fragment": 0,
+        "orphan_vertex": 0,
+        "pass_ordinal": 6,
+        "pass_used_saved_projection": {
+          "both_stages_and_parameters_identical": 8,
+          "case0_only_contexts": 0,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 8,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 8,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 8,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        },
+        "saved_union_projection": {
+          "both_stages_and_parameters_identical": 0,
+          "case0_only_contexts": 0,
+          "case0_orphan_fragment": 0,
+          "case0_orphan_vertex": 0,
+          "case0_pairs": 0,
+          "fifth_only_contexts": 0,
+          "fifth_orphan_fragment": 0,
+          "fifth_orphan_vertex": 0,
+          "fifth_pairs": 0,
+          "fragment_code_changed": 0,
+          "fragment_parameter_changed": 0,
+          "shared_external_contexts": 0,
+          "vertex_code_changed": 0,
+          "vertex_parameter_changed": 0
+        }
+      }
+    ],
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "production_modified": false,
+    "raw_flag_scope_semantics_verified": false,
+    "renderer_export_exact": 0,
+    "renderer_export_unproved": 3,
+    "renderer_schema_unresolved": 1687,
+    "renderer_trace_classification": {
+      "classes": {
+        "alias_rejected": 0,
+        "unique_physical": 3
+      },
+      "requested": 3,
+      "unique_physical_after_alias_rejection": 3
+    },
+    "run_id": "47993465360-1",
+    "same_export_inventory_unchanged": true,
+    "source_export_saved_keyword_equality": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "source_orphan_fragment_count": 203,
+    "source_orphan_vertex_count": 184,
+    "source_pair_count": 524,
+    "source_rehash_gate_passed": true,
+    "source_saved_keyword_counts": [
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "source_saved_undeclared_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "OBSERVED_PRESERVED_CONSUMER_SOURCE_ROUTE_PROJECTION"
+  }
+}
