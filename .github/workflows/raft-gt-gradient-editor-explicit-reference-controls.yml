@@ -1,0 +1,56 @@
+name: GT isolated Editor explicit precompiled reference controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-editor-explicit-reference-controls.yml
+      - scripts/gt_gradient_editor_explicit_reference_controls.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-gradient-editor-explicit-reference-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only authored fixture controls and safe historical receipt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_gradient_editor_explicit_reference_controls.py
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-script-editor-compatibility-actual-47961857511.json
+      - name: Authenticate exact historical blocked MonoScript observation
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_gradient_editor_explicit_reference_controls.py)" = f7dbab225542b97e714ff238701d46e00e17c5fe
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-script-editor-compatibility-actual-47961857511.json)" = cb7d12900d51b21965858d2b1b98c147c1984472
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-script-editor-compatibility-actual-47961857511.json").read_text())
+          assert p["run"]==47961857511 and p["job"]==147125983980 and p["conclusion"]=="success" and p["cleanup_pass"] is True
+          assert p["reported_selftest_marker"]==11 and p["reviewed_selftest_cases"]==10
+          q=p["observed"];t=q["target"];r=t["allAssets"]
+          assert q["clean_compile"] and q["candidate_reference_absence_observed"] and q["auto_reference_disabled_unchanged"]
+          assert q["original_21_dlls_exact"] and q["other_20_metadata_exact"] and q["editor_flag_delta"]==[1,0]
+          assert t["pluginEditorCompatible"] and t["targetLoadedBytesExact"]==1 and t["reflectionScriptableMatches"]==1
+          assert r["monoScripts"]==r["nullClasses"]==1230 and r["validTupleMatches"]==0
+          assert all(q[k] is False for k in ("exact_target_monoscript_lookup_observed","actual_original_import_verified","production","device","XAPK"))
+          print("GT_GRADIENT_EXPLICIT_REFERENCE_PRIOR_PIN_PASS")
+          PY
+      - name: Exercise isolated asmdef, exact path matching and response isolation controls
+        run: |
+          set -euo pipefail
+          python3 -B scripts/gt_gradient_editor_explicit_reference_controls.py 2>&1 | tee "$RUNNER_TEMP/gt-explicit-reference-controls.log"
+          test "$(grep -xc 'GT_GRADIENT_EXPLICIT_REFERENCE_FIXTURE_PASS=32' "$RUNNER_TEMP/gt-explicit-reference-controls.log")" = 1
+          test ! -e gt-gradient-editor-project && test ! -e gt-mip-import-private && test ! -e gt-light-reference-managed && test ! -e zip2-original
+          echo GT_GRADIENT_EXPLICIT_REFERENCE_SOURCE_FREE_PASS
