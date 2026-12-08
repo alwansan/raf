@@ -84,10 +84,10 @@ def slot_class(doc,slots,owner,export_ptr):
     if "physical_reference_mismatch" in results:return "physical_pointer_mismatch"
     return "pointer_unproved"
 
-def inspect(project,matches,rt,export_ptr):
+def inspect(project,matches,rt,export_ptr,*,expected_count=3):
     # Use the earlier scene-specific, complete-file SHA-pinned reader, with
     # no changes to the global 128 MiB file limit or source/export inventory.
-    need(len(matches)==3 and len(rt)==3 and len({x[0] for x in matches})==3)
+    need(1<=expected_count<=3 and len(matches)==len(rt)==len({x[0] for x in matches})==expected_count)
     ix=tx.resources.file_index(project,{v[0] for v in rt.values()})
     want=defaultdict(set);stats=Counter();docs={};blocked={};scene_bytes=0
     for k,slots in matches:
@@ -123,8 +123,8 @@ def inspect(project,matches,rt,export_ptr):
         else:cls=slot_class(docs.get(target),slots,target[0],export_ptr)
         counts[cls]+=1
         if cls=="exact":stats["exact_slots"]+=len(slots)
-    need(sum(counts.values())==3)
-    return dict(matching_mesh_renderer_export_exact=counts["exact"],matching_mesh_renderer_export_slots_exact=stats["exact_slots"],matching_mesh_renderer_export_unproved=3-counts["exact"],renderer_document_classifications=dict(counts),same_export_documents_read=len(docs),complete_scene_bytes_read=scene_bytes,scene_files_requested=stats["scene_files_requested"],scene_files_read_complete=stats["scene_files_read_complete"],scene_files_over_legacy_128mib_limit=stats["scene_files_over_legacy_128mib_limit"],non_scene_files_requested=stats["non_scene_files_requested"],non_scene_files_read_complete=stats["non_scene_files_read_complete"])
+    need(sum(counts.values())==expected_count)
+    return dict(matching_mesh_renderer_export_exact=counts["exact"],matching_mesh_renderer_export_slots_exact=stats["exact_slots"],matching_mesh_renderer_export_unproved=expected_count-counts["exact"],renderer_document_classifications=dict(counts),same_export_documents_read=len(docs),complete_scene_bytes_read=scene_bytes,scene_files_requested=stats["scene_files_requested"],scene_files_read_complete=stats["scene_files_read_complete"],scene_files_over_legacy_128mib_limit=stats["scene_files_over_legacy_128mib_limit"],non_scene_files_requested=stats["non_scene_files_requested"],non_scene_files_read_complete=stats["non_scene_files_read_complete"])
 
 def observe(source,chosen):
     old_renderer=bridge.renderer_census;old_route=prior.route_measure
