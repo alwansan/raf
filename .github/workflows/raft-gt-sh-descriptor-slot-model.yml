@@ -1,0 +1,30 @@
+name: GT authored descriptor type and dynamic slot model (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-descriptor-slot-model.yml
+      - 'tools/gt_full_b46_native_arrays/sh_descriptor_slot_model/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-descriptor-slot-model-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout only authored model
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_full_b46_native_arrays/sh_descriptor_slot_model
+      - name: Verify authored-only metadata classification and dynamic-slot ordering
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/gt_full_b46_native_arrays/sh_descriptor_slot_model/controls.js --selftest
