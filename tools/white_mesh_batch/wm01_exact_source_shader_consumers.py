@@ -165,6 +165,14 @@ def export_audit(project,w,t,source_shader,matches,hits,stats,progress=None,deta
         details.update(targets=targets,physical=physical,unique=unique,exact=exact,mesh_traces=rt)
     return stats
 
+def merge_inspection(stats,inspection):
+    # Counter.update performs arithmetic even for strings and booleans.
+    # Keep counts separate from metadata; do not coerce booleans or add
+    # inspection counters to existing counts with a different meaning.
+    need(type(inspection) is dict and not set(stats)&set(inspection))
+    need(all(type(k) is str and type(v) in (int,bool,str) for k,v in inspection.items()))
+    return dict(stats)|inspection
+
 def observe(source,chosen,progress=None,inspection_hook=None):
     if progress is None:progress={}
     progress["phase"]="exact_five_material_source_bridge"
@@ -189,7 +197,9 @@ def observe(source,chosen,progress=None,inspection_hook=None):
         details={} if inspection_hook is not None else None
         export_audit(project,w,t,key,matches,hits,stats,progress,details)
         if inspection_hook is not None:
-            stats.update(inspection_hook(project,w,t,key,matches,hits,stats,details,progress))
+            inspection=inspection_hook(project,w,t,key,matches,hits,stats,details,progress)
+            progress["phase"]="inspection_metadata_merge"
+            stats=merge_inspection(stats,inspection)
         progress["phase"]="asset_inventory_rehash"
         need(tx.transfer.inventory(project)==snap)
         result.update(dict(stats),staged_serialized_owner_candidates=len(staged),source_shader_exact_identity=True,known_five_materials_recovered=True,fifth_three_source_slots_recovered=True,inventory_unchanged=True)
@@ -224,6 +234,15 @@ def main():
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
+    def test_inspection_metadata_merge(self):
+        base=Counter(matching_renderer_slots=3)
+        evidence=dict(exact_slots=2,unproved_material_classification="engine_redirect",cohort_projection_only=True,all_renderer_order_verified=False)
+        with self.assertRaises(TypeError):Counter(base).update(evidence)
+        result=merge_inspection(base,evidence)
+        self.assertEqual(result,dict(base)|evidence)
+        self.assertIs(result["cohort_projection_only"],True);self.assertIs(result["all_renderer_order_verified"],False)
+        self.assertEqual(base,Counter(matching_renderer_slots=3))
+        with self.assertRaises(ValueError):merge_inspection(base,{"matching_renderer_slots":2})
     def test_pointer_identity_and_outside(self):
         s=SimpleNamespace(resolve=lambda owner,p: (owner if p["m_FileID"]==0 else "external",p["m_PathID"]))
         p=lambda f,k:dict(m_FileID=f,m_PathID=k)
