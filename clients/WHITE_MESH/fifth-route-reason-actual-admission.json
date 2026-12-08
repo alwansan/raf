@@ -1,0 +1,9 @@
+{
+  "selected_route_run_id": 48025310191,
+  "spot_run_id": 48064133100,
+  "native_admission_run_id": 48069219706,
+  "target_case": 0,
+  "observer_scope": "REASON_ONLY",
+  "expected_frames": 48,
+  "expected_marker_windows": 24
+}
