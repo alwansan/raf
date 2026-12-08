@@ -1,0 +1,165 @@
+"""Authored 2x2 sealed/Unity-attribute registration diagnostic, one exact DLL.
+
+Same assembly, four direct public concrete ScriptableObject types, three fresh
+projects. The attribute is an authored category canary, not an assertion of
+the original attribute's exact identity. No original inputs or asset activation.
+"""
+import argparse
+import copy
+import json
+import unittest
+from pathlib import Path
+from scripts import gt_gradient_editor_registration_canary as old
+from scripts import gt_gradient_editor_registration_metadata_canary as meta
+need=old.need
+NAMES=("GTRegistrationCanary","GTRegistrationOpen","GTRegistrationSealedAttribute","GTRegistrationOpenAttribute")
+FACTORS=((True,False),(False,False),(True,True),(False,True))
+ORIGINAL=Path("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-registration-metadata-actual-47983727905.json")
+def source(index):
+    sealed,attr=FACTORS[index]
+    return ("namespace GTRegistrationFixtures { "+("[UnityEngine.CreateAssetMenu] " if attr else "")+
+            "public "+("sealed " if sealed else "")+"class "+NAMES[index]+
+            " : UnityEngine.ScriptableObject { public int Marker; } }\n").encode("ascii")
+def history(a):
+    old.history(a)
+    p=old.read(a.registration_prior)
+    need(p["run"]==47980742795 and p["conclusion"]=="success" and p["cleanup_pass"] is True and
+         p["independent_aggregate_pass"] is True and p["observed"]["same_compiled_assembly_metadata_exact"] is True,"factor_prior")
+    meta.validate(p["observed"]["metadata"],positive=True)
+    q=old.read(ORIGINAL)
+    need(q["run"]==47983727905 and q["conclusion"]=="success" and q["independent_aggregate_pass"] is True and
+         q["cleanup_pass"] is True and q["observed"]["metadata"]["sealedType"] is False and
+         q["observed"]["metadata"]["typeAttributes"]["categories"][6]==1 and
+         q["actual_original_import_verified"] is False,"factor_original_prior")
+def stage(a):
+    history(a)
+    old.stage(a)
+    p=a.project.resolve();priv=a.private.resolve()
+    old.put(p/meta.HELPER,a.helper.read_bytes())
+    if a.phase=="source":
+        need((p/"Assets/Canary"/(NAMES[0]+".cs")).read_bytes()==source(0),"factor_baseline_source")
+        for i in range(1,4):old.put(p/"Assets/Canary"/(NAMES[i]+".cs"),source(i))
+    q=old.read(priv/"query.json")
+    q["pins"]={x.relative_to(p).as_posix():old.sha(x) for x in (p/"Assets").rglob("*")
+               if x.is_file() and x.suffix in (".cs",".asmdef",".dll")}
+    tmp=priv/"query-factorial.json";old.write(tmp,q);tmp.replace(priv/"query.json")
+def metadata_rows(rows):
+    need(type(rows) is list and len(rows)==4,"factor_count")
+    base=rows[0]
+    for i,q in enumerate(rows):
+        meta.validate(q)
+        sealed,attr=FACTORS[i]
+        need(q["state"]==1 and q["manifestModuleExact"] and q["modules"]==1 and
+             q["publicType"] and q["visibleType"] and q["classType"] and q["scriptableType"] and
+             not any(q[k] for k in ("nestedType","abstractType","genericType","openGenericType","importType")) and
+             q["sealedType"] is sealed and q["typeFlags"]==(base["typeFlags"] if sealed else base["typeFlags"]&~256) and
+             bool(q["typeFlags"]&256)==sealed,"factor_flags")
+        need(q["baseDepth"]==3 and q["scriptableBaseDepth"]==1 and q["unityObjectBaseDepth"]==2 and
+             q["systemObjectBaseDepth"]==3 and q["sameAssemblyBases"]==0 and q["otherAssemblyBases"]==3 and
+             q["referenceState"]==1 and q["coreReferenceIdentityMatches"]==1 and
+             q["assemblyAttributes"]["state"]==q["typeAttributes"]["state"]==1,"factor_identity")
+        pop=q["population"]
+        need(pop["state"]==1 and pop["classificationErrors"]==0 and
+             all(pop[k]==4 for k in ("total","loaded","scriptable","concreteScriptable","visibleConcreteScriptable")),"factor_population")
+        expected=[0]*9;expected[6]=int(attr)
+        need(q["typeAttributes"]=={"state":1,"total":int(attr),"categories":expected},"factor_attribute")
+        norm=lambda x:{k:v for k,v in x.items() if k not in ("sealedType","typeFlags","typeAttributes")}
+        need(norm(q)==norm(base),"factor_shared_assembly")
+    return rows
+def observations(q,run,phase):
+    need(set(q)=={"run","phase","rows"} and q["run"]==run and q["phase"]==phase and
+         type(q["rows"]) is list and len(q["rows"])==4,"factor_query")
+    fingerprints=[]
+    for i,r in enumerate(q["rows"]):
+        need(set(r)=={"index","all","second","tupleReplay","fingerprint","metadata"} and type(r["index"]) is int and
+             r["index"]==i and type(r["tupleReplay"]) is bool,"factor_schema")
+        for k in ("all","second"):
+            old.counts(r[k])
+            need(r[k]["getClassErrors"]==0 and r[k]["exactTypes"]<=1,"factor_lookup")
+        f=r["fingerprint"]
+        need((isinstance(f,str) and old.SHA.fullmatch(f) is not None) if r["tupleReplay"] else f in ("",None),"factor_fingerprint")
+        need(not r["tupleReplay"] or old.exact(r["all"]) and old.exact(r["second"]),"factor_tuple")
+        if r["tupleReplay"]:fingerprints.append(f)
+    need(len(fingerprints)==len(set(fingerprints)),"factor_duplicate_tuple")
+    metadata_rows([r["metadata"] for r in q["rows"]])
+    return q["rows"]
+def observe(a):
+    history(a)
+    q=old.read(a.private/"registration-factorial.json")
+    rows=observations(q,a.run,a.phase)
+    baseline_meta=old.read(a.private/"registration-metadata.json")
+    need(rows[0]["metadata"]==baseline_meta,"factor_baseline_metadata")
+    old.observe(a)
+    baseline=old.read(a.state/(a.phase+".json"))
+    need(rows[0]["tupleReplay"]==baseline["canaryTupleReplay"] and rows[0]["all"]==baseline["canaryAll"] and
+         rows[0]["fingerprint"]==baseline["tuple_fingerprint"],"factor_baseline_lookup")
+    old.write(a.state/(a.phase+"-factorial.json"),q)
+def finish(a):
+    history(a)
+    report=a.report;a.report=a.state/"primary-registration.json";old.finish(a)
+    primary=old.read(a.report)
+    rows=[observations(old.read(a.state/(ph+"-factorial.json")),a.run,ph) for ph in old.PHASES]
+    need(primary["compiled_canary_bytes_identical"] and primary["both_dll_arm_flags_and_source_controls_verified"],"factor_primary")
+    need([r["metadata"] for r in rows[0]]==[r["metadata"] for r in rows[1]]==[r["metadata"] for r in rows[2]],"factor_metadata_replay")
+    replay=[rows[1][i]["tupleReplay"] and rows[2][i]["tupleReplay"] and
+            rows[1][i]["fingerprint"]==rows[2][i]["fingerprint"] for i in range(4)]
+    q={"scope":"authored_sealed_attribute_factorial_registration","source_free":True,"original_source_acquired":False,
+       "actual_original_import_verified":False,"causal_original_registration_verified":False,"production":False,"device":False,"XAPK":False,
+       "compiled_canary_bytes_identical":True,"metadata_replay_exact":True,"primary_registration":primary,
+       "factor_order":[list(x) for x in FACTORS],"phases":list(old.PHASES),
+       "tuple_replay_across_plugin_arms":replay,
+       "registration_matrix":[[r["tupleReplay"] for r in group] for group in rows],
+       "rows":[[{k:v for k,v in r.items() if k!="fingerprint"} for r in group] for group in rows]}
+    old.write(report,q)
+    print("GT_REGISTRATION_FACTORIAL_CENSUS "+json.dumps(q,sort_keys=True))
+class Controls(unittest.TestCase):
+    def fixture(self):
+        rows=[]
+        for i,(sealed,attr) in enumerate(FACTORS):
+            m=meta.Controls().fixture()
+            m.update(sealedType=sealed,typeFlags=256 if sealed else 0)
+            m["population"].update(total=4,loaded=4,scriptable=4,concreteScriptable=4,visibleConcreteScriptable=4)
+            m["typeAttributes"]={"state":1,"total":int(attr),"categories":[0]*6+[int(attr),0,0]}
+            c={k:1 for k in old.FIELDS};c["nullClasses"]=c["getClassErrors"]=0
+            rows.append(dict(index=i,all=c.copy(),second=c.copy(),tupleReplay=True,fingerprint=str(i)*64,metadata=m))
+        return {"run":"test","phase":"source","rows":rows}
+    def test_source(self):
+        self.assertEqual(source(0),old.source(old.CANARY))
+        self.assertEqual(len(set(source(i) for i in range(4))),4)
+        for i,(sealed,attr) in enumerate(FACTORS):
+            self.assertEqual(b"sealed class" in source(i),sealed)
+            self.assertEqual(b"CreateAssetMenu" in source(i),attr)
+    def test_complete(self):observations(self.fixture(),"test","source")
+    def test_wrong_factor(self):
+        q=self.fixture();q["rows"][1]["metadata"]["sealedType"]=True
+        with self.assertRaises(ValueError):observations(q,"test","source")
+    def test_attribute(self):
+        q=self.fixture();q["rows"][2]["metadata"]["typeAttributes"]={"state":1,"total":0,"categories":[0]*9}
+        with self.assertRaises(ValueError):observations(q,"test","source")
+    def test_duplicate_tuple(self):
+        q=self.fixture();q["rows"][1]["fingerprint"]=q["rows"][0]["fingerprint"]
+        with self.assertRaises(ValueError):observations(q,"test","source")
+    def test_incomplete_lookup(self):
+        q=self.fixture();q["rows"][1]["all"]["exactBytes"]=0
+        with self.assertRaises(ValueError):observations(q,"test","source")
+    def test_observed_absence(self):
+        q=self.fixture();r=q["rows"][1];r["tupleReplay"]=False;r["fingerprint"]=""
+        for k in ("all","second"):r[k].update(exactTypes=0,scriptableTypes=0,exactBytes=0,pathMatches=0,validTuples=0,nullClasses=1)
+        observations(q,"test","source")
+    def test_shared_assembly(self):
+        q=self.fixture();q["rows"][1]["metadata"]["referenceCount"]+=1;q["rows"][1]["metadata"]["referenceCategories"][0]+=1
+        with self.assertRaises(ValueError):observations(q,"test","source")
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("selftest","stage","observe","finish"));p.add_argument("--phase",choices=old.PHASES)
+    for k in ("project","private","state","prior","source","smoke","report","registration-prior","helper"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--run");p.add_argument("--outcome");a=p.parse_args()
+    if a.mode=="selftest":
+        r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
+        if r.wasSuccessful():print("GT_REGISTRATION_FACTORIAL_CONTROLS_PASS="+str(r.testsRun))
+        raise SystemExit(0 if r.wasSuccessful() else 2)
+    try:{"stage":stage,"observe":observe,"finish":finish}[a.mode](a)
+    except Exception as e:
+        reason=str(e)
+        print("GT_REGISTRATION_FACTORIAL_INCONCLUSIVE="+a.mode+":"+(reason if reason.isidentifier() else "other"),flush=True)
+        raise SystemExit(2) from None
+if __name__=="__main__":main()

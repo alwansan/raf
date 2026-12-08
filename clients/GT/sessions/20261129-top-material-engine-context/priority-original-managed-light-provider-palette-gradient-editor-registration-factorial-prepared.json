@@ -1,0 +1,51 @@
+{
+  "status": "PREPARED_AUTHORED_SEALED_ATTRIBUTE_REGISTRATION_FACTORIAL",
+  "base": "8df11672bbe33d8407d51c01e8e50e6124775142",
+  "prior_run": 47983727905,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-registration-metadata-actual-47983727905.json",
+  "prior_receipt_blob": "2d58fa977d2f1410e70cd35273572d7ebdefb1d7",
+  "positive_control_run": 47980742795,
+  "positive_control_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json",
+  "positive_control_receipt_blob": "fa93da69205d0c169090c161e5c74af8cd6d2aec",
+  "source": "scripts/gt_gradient_editor_registration_factorial.py",
+  "smoke": "tools/gt_gradient_original_editor/registration-factorial/GTGradientPackageSmoke.cs",
+  "workflow": ".github/workflows/raft-gt-gradient-editor-registration-factorial.yml",
+  "planned_factorial_controls": 8,
+  "planned_prior_controls": [
+    8,
+    32,
+    10
+  ],
+  "factor_order": [
+    [
+      true,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      false,
+      true
+    ]
+  ],
+  "phases": [
+    "source",
+    "explicit",
+    "automatic"
+  ],
+  "scope": "One compiled authored assembly with four direct public ScriptableObject types, independent sealed flag and authored CreateAssetMenu category canary. Same DLL bytes in fresh explicit/automatic arms; exact reflection and MonoScript path/GUID/local tuple comparisons, metadata/payload partitions, positive source control. Attribute is category proxy, not exact original identity; type names necessarily differ and population/reference confounders remain. No original source, asset instantiation or causal original claim.",
+  "actual_observed": false,
+  "source_free": true,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe all controls, three fresh editor arms, registration matrix, distinct tuple fingerprints and cross-plugin replay, independent aggregate and cleanup. No original DLL changes."
+}
