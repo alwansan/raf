@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_SOURCE_FREE_PNG_NATIVE_PNG_DELETED_GUID_TRANSITION",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48045622254,
+  "runner_guard_run": 48045622167,
+  "head": "6429f658aee9f8cbdb2d6906887ef312b86ab288",
+  "prior_canary_run": 48043982458,
+  "editor_blob": "9076fad15e9de321f4d40e8f7dac56d41fe6fd19",
+  "scope": "Repeat prior authored PNG canonical type3/type2 observations, then distinguish physical asset/meta deletion, cached reverse GUID lookup and OnlyExistingAssets lookup before/after synchronous refresh. Require physical and actual importer absence before same GUID native transition. Record partial phases and complete PNG/native/PNG comparison if admitted. No original asset or pointer remap.",
+  "actual_observed": false,
+  "source_free": true,
+  "original_pointer_remapped": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe transitions and canonical native serializer type; preserve phase failures rather than infer cause."
+}
