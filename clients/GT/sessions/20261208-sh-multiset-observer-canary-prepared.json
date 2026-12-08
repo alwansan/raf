@@ -28,5 +28,62 @@
   "device": false,
   "XAPK": false,
   "all_gates_open": true,
-  "next": "Observe actual independent event and pixel aggregates, cleanup, and guard; do not promote scope."
+  "next": "Observe actual independent event and pixel aggregates and cleanup before accepting. No duplicate active run.",
+  "run": 48135390407,
+  "job": 147722369107,
+  "head": "e4670dca084265ef91a4062e4ea1c18cc6976224",
+  "ci_status_at_observation": "in_progress",
+  "ci_conclusion_at_observation": null,
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate authored inputs and exact prior route evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install signed public compiler and CPU Vulkan",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Compile authored multiset secondary diagnostic",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Draw joint split rebind secondary and pool reset cases",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Independently replay bounded multiset and secondary generations",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Remove authored temporary resources",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "pending",
+      "conclusion": null
+    }
+  ]
 }
