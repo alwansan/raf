@@ -112,6 +112,7 @@ def check_guest(spec,actual):
     need(actual==spec)
 
 def extend_player(s):
+    need(all(x not in s for x in ('class LayoutObs','class LayoutChannel','ObserveLayout(mesh)','LayoutObs ObserveLayout')))
     for a,b in (
         (' [Serializable] class Arm {',' [Serializable] class LayoutChannel {public int semantic,stream,offset,format,dimension;}\n [Serializable] class LayoutObs {public int vertex_count;public int[] strides;public LayoutChannel[] channels;}\n [Serializable] class Arm {public LayoutObs layout_before,layout_after;'),
         ('   var mesh=mf.sharedMesh;var mats=mr.sharedMaterials;','   var mesh=mf.sharedMesh;var mats=mr.sharedMaterials;arm.layout_before=ObserveLayout(mesh);'),
