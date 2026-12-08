@@ -1,0 +1,31 @@
+{
+  "run_id": 47975297354,
+  "run_attempt": 1,
+  "job_id": 147171106393,
+  "head_sha": "bc68b4a311f66f66b364ec21f7a3ae7a358ba635",
+  "conclusion": "success",
+  "authored_controls": 7,
+  "observation": {
+    "status": "AUTHORED_FACTORIAL_GUEST_PACKET_CONTROLS",
+    "controls": [
+      "test_bundle_gate",
+      "test_guest_arm_native_observed",
+      "test_history",
+      "test_slots_per_arm",
+      "test_isolated_factors_and_interaction",
+      "test_refuse_hash_and_rollback",
+      "test_stage_source_free"
+    ],
+    "prior_scene_gate_fail_closed": true,
+    "per_arm_texture_slot_schema_verified": true,
+    "native_payload_oracle_rejection_verified": true,
+    "guest_scene_and_native_receipt_gate_verified": true,
+    "guest_generation_and_raster_controls_replayed": true,
+    "actual_player_build": false,
+    "actual_android_guest": false,
+    "game_runtime": false,
+    "physical_phone": false,
+    "XAPK": false
+  },
+  "source": "Official GitHub Actions source-free control logs and job status"
+}
