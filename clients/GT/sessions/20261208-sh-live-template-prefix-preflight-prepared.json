@@ -32,5 +32,62 @@
   "production": false,
   "XAPK": false,
   "all_gates_open": true,
-  "next": "Observe source-free preflight then integrate strict separate prefix admission in isolated original-derived workflow; no original memory reads."
+  "next": "Observe actual integrated preflight and exact previous authored aggregate before original-derived ninth-capture gate integration; do not duplicate active run.",
+  "run": 48137462399,
+  "job": 147729715411,
+  "head": "363fb2b59f6c2ce02994d99795c0f1193e495d2f",
+  "ci_status_at_observation": "in_progress",
+  "ci_conclusion_at_observation": null,
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate prior prefix and run source-free verifier controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install signed public CPU Vulkan toolchain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compile authored native fixture and exact composed layer",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Run native baseline and observed calls, lookup-only, and extension-disabled cases",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Independently verify exact alias counts and zero invocation controls",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Remove all authored temporary resources",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "pending",
+      "conclusion": null
+    }
+  ]
 }
