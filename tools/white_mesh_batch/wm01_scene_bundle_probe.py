@@ -164,11 +164,13 @@ def read_arm(path,q,build,ordinal,report):
     need(len(textures)==10 and len(target_by_source)==len(source_by_target)==10 and all(z["slot_population_exact"] for z in material_stats))
     report["binary_slot_gate"]=report["uv_exact"]==27 and report["null_exact"]==17 and report["nonnull_exact"]==10 and report["shader_identity_rows"]==report["saved_keywords_rows"]==report["numeric_rows"]==3
     return dict(mesh=g,chain=chain,textures=textures,numeric=numeric,shader_keys=shader_keys),None if shader_object is None else shader_object.read_typetree()
-def catalog(tree,packet,decoder):
+def catalog(tree,packet,decoder,*,expected_counts=None):
     from scripts.w1_recover_graphics_programs import decoded_platforms,records
     from scripts.w1_recover_depth_passes import stage_variants
     from scripts.gt_verify_921_shader_bundle import unity_vulkan_modules,spirv_execution_models
     from tools.white_mesh_batch.wm01_android_layer_canary import validate
+    if expected_counts is None:expected_counts=ir.cover.COUNTS
+    need(len(packet["lanes"])==len(expected_counts)==7 and all(type(n) is int and 0<n<=1024 for n in expected_counts))
     need(list(tree["platforms"])==[18]);z=tree["m_ParsedForm"]
     need(z["m_Name"]==packet["name"] and ir.layout.packed(z["m_PropInfo"]["m_Props"])==ir.layout.packed(packet["properties"]))
     need([len(x["m_Passes"]) for x in z["m_SubShaders"]]==[x["count"] for x in packet["subshaders"]])
@@ -198,7 +200,7 @@ def catalog(tree,packet,decoder):
         want={frozenset(k["keywords"]) for k in x["variants"]}
         for k in set(v)|set(f):
             result[(i,tuple(sorted(k)))]=pair(v[k]|f[k]) if k in v and k in f else None
-        need(len(want)==ir.cover.COUNTS[i])
+        need(len(want)==expected_counts[i])
     return result
 def verify(a):
     o=dict(status="INCONCLUSIVE",phase="history",game_runtime=False,physical_phone=False,original_payload_exported=False,full_original_scene_import_verified=False,white_mesh_repair_verified=False,XAPK=False)
