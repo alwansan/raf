@@ -34,6 +34,9 @@ def packet_cardinality(p):
 def bundle_gate(q,run,p=None):
     if p is None:p=load(ROOT/"input.json")
     n,vectors=packet_cardinality(p)
+    from tools.white_mesh_batch import wm01_new_material_normal_layout_gate as normal
+    if q["status"]==normal.STATUS:
+        need(p["run_id"]==run and n==3);normal.history();normal.gate(q,run);return
     need(q["run_id"]==p["run_id"]==run and q["status"]=="OBSERVED_NEW_MATERIAL_SHADER_TRANSACTION_ABA" and q["phase"]=="complete")
     for k,n0 in (("actual_unity_scene_imports",9),("android_scene_bundles",9),("material_control_bundles",3),("candidate_scene_bundles",3),("candidate_scene_module_pairs_exact",1692),("candidate_control_module_pairs_exact",564),("local_vectors_numeric_exact",vectors),("mesh_geometry_fields_exact",90),("material_slots_exact",81),("texture_payload_matches",9*n)):
         need(q[k]==n0)
@@ -99,7 +102,9 @@ def texture_slots(m,signatures):
     return [factor.texture_spec(signatures[k]) for k in keys],rows
 
 def expected_packet(a):
-    history();bundle_gate(load(a.bundle_verify),a.run_id)
+    history();verification=load(a.bundle_verify);bundle_gate(verification,a.run_id)
+    from tools.white_mesh_batch import wm01_new_material_normal_layout_gate as normal
+    semantic=verification["status"]==normal.STATUS
     runtime.build_gate(a.build,a.thread,a.run_id,a.apk)
     p=load(ROOT/"input.json");r=load(ROOT/"receipt.json")
     need(p["run_id"]==r["run_id"]==a.run_id and r["input_sha256"]==sha((ROOT/"input.json").read_bytes()) and r["status"]=="OBSERVED" and r["phase"]=="complete" and r["rollback_bytes_exact"] and r["tracked_exact"])
@@ -120,9 +125,13 @@ def expected_packet(a):
         else:need(arm["shader_name"]!=CANDIDATE)
         tex,slots=texture_slots(m,sig)
         arms.append(dict(name=name,file=f,sha256=z["bundle_sha256"],shaders=[arm["shader_name"]],materials=[dict(ordinal=0,keywords=m["keywords"],slots=slots)],textures=tex,normal_native=False,shader_candidate=name=="B"))
+        if semantic:
+            projection,_=normal.private_scene(p,q,z,arm)
+            arms[-1]["vertex_layout"]=normal.guest_spec(projection)
         signatures.append(sig);sources.append(path)
     need(signatures[0]==signatures[1]==signatures[2] and arms[0]["textures"]==arms[1]["textures"]==arms[2]["textures"] and arms[0]["materials"]==arms[1]["materials"]==arms[2]["materials"])
     need(arms[0]["shaders"]==arms[2]["shaders"]!=arms[1]["shaders"])
+    if semantic:need(arms[0]["vertex_layout"]==arms[1]["vertex_layout"]==arms[2]["vertex_layout"])
     return dict(run_id=a.run_id,case_index=i,scene=q["scene"],layer=q["layer"],world=q["world"],depth=len(q["chain"]),vertex_count=q["vertex_count"],index_count=q["index_count"],arms=arms),sources
 
 def prepare(a):
@@ -167,6 +176,11 @@ def verify(a,o):
     need(r["input_sha256"]==sha((a.guest/"input.json").read_bytes()) and r["case_index"]==p["case_index"]==a.case_index and r["status"]=="OBSERVED" and r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["guest_api"]==30 and r["backend"]=="Vulkan" and r["device_family"]=="lavapipe" and r["graphics_multi_threaded"] is False and r["android_player"] is r["linear"] is r["all_bundles_unloaded"] is True)
     need(r["width"]==r["height"]==coverage.SIZE and len(r["arms"])==3)
     for x,z in zip(r["arms"],p["arms"],strict=True):factor.guest_arm(x,z,p["depth"])
+    from tools.white_mesh_batch import wm01_new_material_normal_layout_gate as normal
+    if load(a.bundle_verify)["status"]==normal.STATUS:
+        for x,z in zip(r["arms"],p["arms"],strict=True):
+            normal.check_guest(z["vertex_layout"],x["layout_before"]);normal.check_guest(z["vertex_layout"],x["layout_after"])
+        o.update(android_mesh_api_layout_exact=True,android_layout_observations=6,strict_original_geometry_admitted=False,android_raw_vertex_buffer_observed=False)
     o["phase"]="private_raster"
     rows=measure(r["arms"],(a.guest/"traced-raster.rgba").read_bytes())
     o.update(status="OBSERVED_NEW_MATERIAL_SHADER_ANDROID_RASTER_ABA",phase="complete",backend="Vulkan",guest_api=30,device_family="lavapipe",actual_scene_loads=3,actual_exposed_slots_exact=27,private_frames=48,exact_repeat_rollback=True,all_bindings_stable=True,transport_clean_exit=True,transport_four_input_byte_comparisons=True,transport_raster_pulled=True,baseline_visible_views=sum(x["coverage"]["baseline_union"]>0 for x in rows),candidate_visible_views=sum(x["coverage"]["candidate_union"]>0 for x in rows),candidate_no_magenta=all(x["candidate"]["magenta_like"]==0 for x in rows),android_runtime_draw_verified=all(x["coverage"]["candidate_union"]>0 for x in rows),views=rows)
