@@ -1,0 +1,102 @@
+name: GT source-free Vulkan descriptor template and push pixel parity (CPU Vulkan)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-template-pixel-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_template_pixel_canary/**'
+permissions:
+  contents: read
+jobs:
+  canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_template_pixel_canary/
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert
+            /clients/GT/sessions/20261208-sh-live-template-prefix-preflight-actual-48137462399.json
+            /.github/workflows/raft-gt-sh-template-pixel-canary.yml
+      - name: Authenticate authored inputs and exact prior route evidence
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp)" = 05b1244f554764feea1f4b74e7462ddcc3c83aa5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert)" = cf9439247be3b6d572baab94cbd010b66806c3f3
+          test "$(git hash-object clients/GT/sessions/20261208-sh-live-template-prefix-preflight-actual-48137462399.json)" = 1ef0a50d515ef8b27f504611853eac9efaaa12a2
+          for p in tools/gt_full_b46_native_arrays/sh_template_pixel_canary/compose.py tools/gt_full_b46_native_arrays/sh_template_pixel_canary/uniforms.frag tools/gt_full_b46_native_arrays/sh_template_pixel_canary/verify.py; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "HEAD:$p")"
+          done
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261208-sh-live-template-prefix-preflight-actual-48137462399.json"));q=r["observed"]
+          assert r["run"]==48137462399 and r["conclusion"]=="success" and r["cleanup_pass"] and r["independent_aggregate_pass"]
+          assert q["exact_invocations"]==10 and r["prior_aggregate_exact"] and not r["ninth_capture_boundary_exercised"] and not q["original_binding_verified"]
+          PY
+          python3 -B tools/gt_full_b46_native_arrays/sh_template_pixel_canary/verify.py --selftest
+      - name: Install signed public compiler and CPU Vulkan
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools spirv-cross
+      - name: Compile authored template pixel diagnostic
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/gt-sh-template-pixel"
+          mkdir -p "$d/raw"
+          python3 -B tools/gt_full_b46_native_arrays/sh_template_pixel_canary/compose.py tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp "$d/main.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$d/main.cpp" -lvulkan -o "$d/probe"
+          glslangValidator -V --target-env vulkan1.1 -S vert tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert -o "$d/vert.spv"
+          glslangValidator -V --target-env vulkan1.1 -S frag tools/gt_full_b46_native_arrays/sh_template_pixel_canary/uniforms.frag -o "$d/frag.spv"
+          spirv-val --target-env vulkan1.1 "$d/vert.spv"
+          spirv-val --target-env vulkan1.1 "$d/frag.spv"
+          spirv-cross "$d/frag.spv" --reflect > "$d/reflect.json"
+      - name: Draw ordinary core KHR push and template push cases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-template-pixel"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          timeout 90s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/raw" | tee "$d/execute.log"
+          grep -Fxq GT_SH_TEMPLATE_PIXEL_CPU_VULKAN=true "$d/execute.log"
+          grep -Fxq GT_SH_TEMPLATE_PIXEL_CASES_COMPLETED=12 "$d/execute.log"
+          python3 -B tools/gt_full_b46_native_arrays/sh_template_pixel_canary/verify.py --raw "$d/raw" --reflection "$d/reflect.json" --report "$RUNNER_TEMP/gt-sh-template-pixel-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-template-pixel-safe.json").read_text())
+          assert q["cases"]==12 and q["draw_cases"]==10 and q["clear_cases"]==2 and q["exact_pixel_vectors"]==1536 and q["exact_float_lanes"]==6144
+          assert all(q[k] is True for k in ("regular_core_khr_direct_push_template_push_equivalent","nonzero_template_offset_and_padded_array_stride_verified","reversed_template_entry_order_verified","authored_payload_replacement_after_update_or_record_verified","array_element_isolation_verified","push_response_verified","restoration_verified","authored_spirv_abi_verified"))
+          assert all(q[k] is False for k in ("original_source_acquired","original_runtime_descriptor_values_verified","original_binding_verified","complete_api_coverage_verified","production","device","XAPK"))
+          print("GT_SH_TEMPLATE_PIXEL_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove authored temporary resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-template-pixel"
+          test ! -e "$RUNNER_TEMP/gt-sh-template-pixel" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_TEMPLATE_PIXEL_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-sh-template-pixel-safe
+          path: ${{ runner.temp }}/gt-sh-template-pixel-safe.json
+          if-no-files-found: error
+          retention-days: 7
