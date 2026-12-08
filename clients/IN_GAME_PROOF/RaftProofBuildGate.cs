@@ -46,7 +46,7 @@ namespace RaftIndependentProof
         static string[] keywords;
         static int marked;
         static bool filtering;
-        public int callbackOrder { get { return -20000; } }
+        public int callbackOrder { get { return Int32.MaxValue - 1; } }
 
         static void Require(bool ok, string phase)
         {
@@ -111,12 +111,13 @@ namespace RaftIndependentProof
                 clone.shader == shader && mesh.vertexCount == plan.vertices;
         }
 
-        public void OnPreprocessBuild(BuildReport report)
+        // Open the original scene before entering BuildPipeline, never
+        // open or close scenes inside a build callback.
+        public static void Prepare()
         {
             string path = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PLAN");
-            if (String.IsNullOrEmpty(path)) return; // inert for other builds
-            Require(Application.isBatchMode && Application.unityVersion == "2021.3.45f2" &&
-                report.summary.platform == BuildTarget.Android, "environment");
+            Require(!String.IsNullOrEmpty(path) && Application.isBatchMode && Application.unityVersion == "2021.3.45f2" &&
+                EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android, "environment");
             Require(plan == null && !filtering, "not_reentrant");
             var run = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_RUN");
             var packetPath = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PACKET");
@@ -180,6 +181,18 @@ namespace RaftIndependentProof
             Debug.Log("RAFT_PROOF_GATE_PREBUILD run="+run+" originalScenes=40 targetUnique=true importedTextureSlots=9");
         }
 
+        public void OnPreprocessBuild(BuildReport report)
+        {
+            if (String.IsNullOrEmpty(Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PLAN"))) return;
+            Require(plan != null && filtering && report.summary.platform == BuildTarget.Android &&
+                Hash(plan.scene_path) == plan.scene_sha && Hash(plan.clone_path) == plan.clone_sha &&
+                PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{GraphicsDeviceType.Vulkan}), "prepared_build_entry");
+        }
+        public static void Abort()
+        {
+            if (filtering) Wm01IntegratedOriginalFilter.End();
+            filtering=false;plan=null;clone=null;mesh=null;shader=null;hierarchy=null;slots=null;keywords=null;
+        }
         public void OnProcessScene(Scene scene, BuildReport report)
         {
             if (plan == null || report == null || report.summary.platform != BuildTarget.Android) return;
@@ -218,6 +231,33 @@ namespace RaftIndependentProof
                     rows.Count(x=>x.kept)+" candidateOnlyFilter=true gpuProof=false");
             }
             finally {plan=null;clone=null;mesh=null;shader=null;hierarchy=null;slots=null;keywords=null;}
+        }
+    }
+
+    // Invoke only in the authorized, fully staged disposable diagnostic project.
+    // The existing builder still enforces its complete SDK, audio, scene, water
+    // and packaging gates. No replacement or short-circuit of that builder.
+    public static class RaftProofBuildEntry
+    {
+        public static void Build()
+        {
+            if (String.IsNullOrEmpty(Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PLAN")))
+                throw new BuildFailedException("RAFT_PROOF_GATE missing_private_plan");
+            var apis = PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
+            var defaults = PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.Android);
+            try
+            {
+                PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
+                PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
+                RaftProofBuildGate.Prepare();
+                RaftAndroid.Editor.AndroidNativeBuild.Build();
+            }
+            finally
+            {
+                RaftProofBuildGate.Abort();
+                PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,apis);
+                PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,defaults);
+            }
         }
     }
 }
