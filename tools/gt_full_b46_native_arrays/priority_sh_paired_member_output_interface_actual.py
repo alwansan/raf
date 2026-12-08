@@ -7,6 +7,7 @@ are declared SPIR-V slots only, not actual framebuffer attachment identity.
 import re
 import sys
 import unittest
+import weakref
 from unittest.mock import patch
 import priority_sh_paired_member_store_boundary_actual as old
 import priority_sh_fragment_output_interface as interface
@@ -23,7 +24,8 @@ REASONS=tuple(dict.fromkeys(old.REASONS+(
     "interface_builtin_not_vec4_color","interface_location_missing","interface_component_vec4",
     "interface_entry_population","interface_fragment_entry","interface_entry_name",
     "interface_entry_function","interface_entry_ids","interface_output_not_listed",
-    "interface_variable","interface_prior_boundary","interface_float32_vec4","interface_scope_bound")))
+    "interface_variable","interface_prior_boundary","interface_float32_vec4","interface_scope_bound",
+    "interface_annotated_load_use")))
 SLOTS=tuple((loc,i) for loc in range(interface.MAX_LOCATION+1) for i in (0,1))
 COUNTS=("historical_direct_output_occurrences","classified_interface_occurrences",
         "declared_lane_occurrences","historical_owned_lane_occurrences",
@@ -115,7 +117,55 @@ def prior():
          all(t[k] is False for k in old.FLAGS),"output_interface_prior_population")
     return q
 
-def capture_read(q,idx,root,store,load_id,expected,original,new_q,callback,extra):
+RETAIN={"OpEntryPoint","OpDecorate","OpMemberDecorate"}
+MEM=old.old.chain.mem
+
+def annotated_index(text,idx):
+    # Restore only the deliberately filtered interface annotations into a
+    # separate index; every remaining record and scope must replay exactly.
+    need(type(text) is str and 0<len(text)<=64*1024*1024,"output_interface_text_bound")
+    ignore=MEM.use.IGNORE
+    need(RETAIN<=ignore,"output_interface_parser_contract")
+    records=[];projection=[];positions=[]
+    for raw in text.splitlines():
+        line=raw.strip()
+        if not line or line.startswith(";"):continue
+        a=line.split();dst=None
+        if len(a)>=3 and a[1]=="=":
+            dst=a[0];need(MEM.use.ID.fullmatch(dst) is not None,"output_interface_result_id");a=a[2:]
+        op,*v=a
+        if op in ignore and op not in RETAIN:continue
+        if op in RETAIN:
+            need(dst is None,"output_interface_annotation_result")
+        else:
+            projection.append((dst,op,v));positions.append(len(records))
+        records.append((dst,op,v))
+        need(len(records)<=interface.MAX_SCAN,"output_interface_record_bound")
+    need(projection==idx.records,"output_interface_parser_replay")
+    annotated=interface.Index(records,idx.value_types)
+    need([annotated.scope[j] for j in positions]==idx.scope,"output_interface_scope_replay")
+    need(all(annotated.defs[k]==positions[v] for k,v in idx.defs.items()),"output_interface_definitions_replay")
+    need(all(annotated.scope[j]==(None,None) for j,(_,op,_) in enumerate(records) if op in RETAIN),
+         "output_interface_annotation_scope")
+    return annotated,positions
+
+def classify_annotated(idx,annotated,positions,load_id,mask,expected):
+    # The historical classifier is authenticated on its unchanged index.
+    # The sidecar is for annotations only; do not feed those annotations
+    # into the prior SSA trace or change its acceptance policy.
+    need(old.boundary.classify(idx,load_id,mask)==expected,"output_interface_boundary_replay")
+    vi=idx.defs[load_id];j=idx.uses[load_id][0]
+    need(annotated.defs[load_id]==positions[vi] and annotated.records[positions[j]]==idx.records[j]
+         and annotated.uses[load_id].count(positions[j])==1,"output_interface_store_replay")
+    if annotated.uses[load_id]!=[positions[j]]:
+        return {"status":"interface_annotated_load_use","prior":expected}
+    def prior(index,value,m):
+        need(index is annotated and value==load_id and m==mask,"output_interface_sidecar_identity")
+        return expected
+    with patch.object(old.boundary,"classify",prior):
+        return interface.classify(annotated,load_id,mask)
+
+def capture_read(q,idx,root,store,load_id,expected,original,new_q,callback,extra,sidecar):
     records=[];classify=old.boundary.classify
     def record(index,value,mask):
         r=classify(index,value,mask);records.append((index,value,mask,r));return r
@@ -124,7 +174,8 @@ def capture_read(q,idx,root,store,load_id,expected,original,new_q,callback,extra
     need(len(records)==1,"output_interface_capture")
     i,v,m,r=records[0]
     need(i is idx and v==load_id and m==7,"output_interface_identity")
-    add_store(extra,interface.classify(i,v,m),r)
+    annotated,positions=sidecar
+    add_store(extra,classify_annotated(i,annotated,positions,v,m,r),r)
 
 def attach(rows,captures):
     pending=list(captures);out=[]
@@ -144,11 +195,19 @@ def attach(rows,captures):
 def actual(a,out):
     previous=prior();by_identity={};captured=[]
     original_capture=old.capture_read;original_attach=old.attach
+    original_parse=MEM.parsed;sidecars=weakref.WeakKeyDictionary()
+    def parse(text):
+        context=original_parse(text);sidecars[context[3]]=text
+        return context
     def capture(q,idx,root,store,load_id,expected,original,new_q):
         k=id(new_q)
         if k not in by_identity:by_identity[k]=(new_q,empty())
         owner,extra=by_identity[k];need(owner is new_q,"output_interface_stage_identity")
-        return capture_read(q,idx,root,store,load_id,expected,original,new_q,original_capture,extra)
+        need(idx in sidecars,"output_interface_source_capture")
+        text=sidecars[idx]
+        if isinstance(text,str):
+            text=annotated_index(text,idx);sidecars[idx]=text
+        return capture_read(q,idx,root,store,load_id,expected,original,new_q,original_capture,extra,text)
     def join(rows,items):
         for sig,p,d,q,new in items:
             pair=by_identity.pop(id(new),None)
@@ -158,7 +217,7 @@ def actual(a,out):
             captured.append((sig,p,d,q,new,validate(extra,new)))
         need(not by_identity,"output_interface_unjoined_stage")
         return original_attach(rows,items)
-    with patch.object(old,"capture_read",capture),patch.object(old,"attach",join):
+    with patch.object(MEM,"parsed",parse),patch.object(old,"capture_read",capture),patch.object(old,"attach",join):
         old.actual(a,out)
     need(out==previous,"output_interface_full_prior_replay")
     rows=attach(out["stage_reports"],captured)
@@ -221,12 +280,23 @@ class Controls(unittest.TestCase):
             k=m.group()
             if k not in ids:ids[k]="%"+str(len(ids)+1)
             return ids[k]
-        idx=old.old.chain.mem.parsed(re.sub(r"%[A-Za-z][A-Za-z0-9]*",number,src))[3]
+        text=re.sub(r"%[A-Za-z][A-Za-z0-9]*",number,src)
+        idx=MEM.parsed(text)[3]
+        sidecar=annotated_index(text,idx)
         j=next(j for j,(_,op,_) in enumerate(idx.records) if op=="OpStore")
         expected=old.old.old.provenance.classify(idx,ids["%root"],j,ids["%l"])
         q=old.old.empty();new=old.empty();extra=empty()
-        capture_read(q,idx,ids["%root"],j,ids["%l"],expected,old.old.add_read,new,old.capture_read,extra)
+        capture_read(q,idx,ids["%root"],j,ids["%l"],expected,old.old.add_read,new,old.capture_read,extra,sidecar)
         self.assertEqual(validate(extra,new)["slot_occurrence_counts"][0],1)
+    def test_sidecar_projection_drift(self):
+        text="%1 = OpTypeFloat 32\n"
+        idx=MEM.parsed(text)[3]
+        with self.assertRaises(ValueError):annotated_index(text.replace("32","64"),idx)
+    def test_sidecar_restores_ignored_annotations(self):
+        text='OpEntryPoint Fragment %3 "main" %2\nOpDecorate %2 Location 0\n%1 = OpTypeFloat 32\n'
+        idx=MEM.parsed(text)[3];annotated,positions=annotated_index(text,idx)
+        self.assertEqual([r[1] for r in annotated.records],["OpEntryPoint","OpDecorate","OpTypeFloat"])
+        self.assertEqual(positions,[2]);self.assertEqual([r[1] for r in idx.records],["OpTypeFloat"])
 
 if __name__=="__main__":
     if len(sys.argv)==2 and sys.argv[1]=="selftest":
