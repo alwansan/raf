@@ -1,0 +1,1199 @@
+{
+  "run_id": 48154557066,
+  "job_id": 147790302496,
+  "head_sha": "bff7244d797f0b0748328eba07ce3caf22dcd94c",
+  "conclusion": "failure",
+  "failed_step": "Discriminate vertex descriptor metadata and verify remaining binary gates without admitting mismatched geometry",
+  "authored_controls": 73,
+  "artifact": {
+    "id": 16213757253,
+    "size_in_bytes": 7376,
+    "digest": "sha256:fd81781ee8d36487910604112f5aee957c249c506377c490a752db37b3db1707",
+    "metadata_verified": true,
+    "zip_opened_independently": false
+  },
+  "stage": {
+    "XAPK": false,
+    "additional_source_materials": 445,
+    "candidate_keys": 564,
+    "game_runtime": false,
+    "matching_renderer_slots": 34585,
+    "matching_renderers": 31837,
+    "matching_source_materials": 450,
+    "material_export_body_exact": 449,
+    "material_export_body_unproved": 0,
+    "material_export_trace_unproved": 1,
+    "material_scan_completed": true,
+    "material_unique_export_trace": 449,
+    "materials_scanned": 1173,
+    "namespace_screened": true,
+    "new_scene_materials_completed": 3,
+    "new_scene_ready_candidates": 2,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "private_files": 20,
+    "production_modified": false,
+    "renderer_scan_completed": true,
+    "renderer_slots_scanned": 55667,
+    "renderers_scanned": 48953,
+    "run_id": "48154557066-1",
+    "same_instance_source_shader_bound": true,
+    "sample_index": 3,
+    "scenes": 3,
+    "screen_distinct_texture_targets": 1027,
+    "screen_material_source_readable": 356,
+    "screen_pixel_materials_completed": 3,
+    "screen_texture_trace_rows_absent": 0,
+    "screen_texture_trace_rows_present": 1027,
+    "source_rehash_gate_passed": true,
+    "status": "PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_SOURCE",
+    "textures": 3
+  },
+  "prepare": {
+    "XAPK": false,
+    "byte_exact_inverse": true,
+    "candidate_keys": 564,
+    "game_runtime": false,
+    "material_nonshader_bytes_exact": true,
+    "ordered_arms": 3,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "private_files": 22,
+    "production_modified": false,
+    "run_id": "48154557066-1",
+    "scene_cases": 3,
+    "source_shader_identity_exact": true,
+    "status": "PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA"
+  },
+  "full_verify": {
+    "XAPK": false,
+    "authored_shader_bodies": false,
+    "bundle_built": true,
+    "candidate_bundle_verified": true,
+    "compiler_errors": 0,
+    "container_entries": 2,
+    "container_exact_address_matches": 2,
+    "container_expected_addresses": 2,
+    "container_external_or_null": 0,
+    "container_local_classes": {
+      "Material": 1,
+      "Shader": 1
+    },
+    "control_builds": [
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 0
+      },
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 1
+      },
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 2
+      },
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 3
+      }
+    ],
+    "decoded_pairs": 564,
+    "diagnostic_decoded_pairs": 40,
+    "diagnostic_exact_io_pairs": 40,
+    "diagnostic_named_graph_exact_pairs": 40,
+    "editor_failure_category": null,
+    "editor_phase": "complete",
+    "engine_routes_verified": false,
+    "exact_fragment_keys": 564,
+    "exact_vertex_keys": 564,
+    "full_seven_pass_candidate_verified": true,
+    "game_runtime": false,
+    "original_decoded_pairs": 524,
+    "original_exact_io_pairs": 484,
+    "original_named_graph_exact_pairs": 524,
+    "original_payload_exported": false,
+    "original_per_pass_io_nonregression": true,
+    "original_per_pass_state_difference_nonregression": true,
+    "original_shader_programs_installed": false,
+    "original_shadow_io_exact_pairs": 8,
+    "original_shadow_io_nonexact_pairs": 40,
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "properties_exact": true,
+    "registered": 0,
+    "rejected": 0,
+    "requested": 564,
+    "rows": [
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 96,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 768,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 256,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 96,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 160,
+            "removed_distinct": 160,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 96,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 96,
+        "diagnostic_decoded_pairs": 16,
+        "diagnostic_exact_io_pairs": 16,
+        "diagnostic_named_graph_exact_pairs": 16,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 96,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 9,
+          "exact_matches": 96,
+          "expected": 96,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 96,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardBase",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardBase",
+        "named_graph_exact_pairs": 96,
+        "non_name_state_exact": false,
+        "ordinal": 0,
+        "original_decoded_pairs": 80,
+        "original_exact_io_pairs": 80,
+        "original_named_graph_exact_pairs": 80,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 9,
+          "exact_matches": 96,
+          "expected": 96,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 96,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 156,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 1920,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 640,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 156,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 484,
+            "removed_distinct": 484,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 156,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 156,
+        "diagnostic_decoded_pairs": 0,
+        "diagnostic_exact_io_pairs": 0,
+        "diagnostic_named_graph_exact_pairs": 0,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 156,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 14,
+          "exact_matches": 156,
+          "expected": 156,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 156,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardAdd",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardAdd",
+        "named_graph_exact_pairs": 156,
+        "non_name_state_exact": false,
+        "ordinal": 1,
+        "original_decoded_pairs": 156,
+        "original_exact_io_pairs": 156,
+        "original_named_graph_exact_pairs": 156,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "fogColor",
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 14,
+          "exact_matches": 156,
+          "expected": 156,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 156,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 32,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 96,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 32,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 32,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 32,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 32,
+        "diagnostic_decoded_pairs": 0,
+        "diagnostic_exact_io_pairs": 0,
+        "diagnostic_named_graph_exact_pairs": 0,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 4,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 7,
+          "exact_matches": 32,
+          "expected": 32,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 32,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ShadowCaster",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ShadowCaster",
+        "named_graph_exact_pairs": 32,
+        "non_name_state_exact": false,
+        "ordinal": 2,
+        "original_decoded_pairs": 32,
+        "original_exact_io_pairs": 4,
+        "original_named_graph_exact_pairs": 32,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 7,
+          "exact_matches": 32,
+          "expected": 32,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 32,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 96,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 768,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 256,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 96,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 160,
+            "removed_distinct": 160,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 96,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 96,
+        "diagnostic_decoded_pairs": 16,
+        "diagnostic_exact_io_pairs": 16,
+        "diagnostic_named_graph_exact_pairs": 16,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 96,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 9,
+          "exact_matches": 96,
+          "expected": 96,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 96,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "Deferred",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "Deferred",
+        "named_graph_exact_pairs": 96,
+        "non_name_state_exact": false,
+        "ordinal": 3,
+        "original_decoded_pairs": 80,
+        "original_exact_io_pairs": 80,
+        "original_named_graph_exact_pairs": 80,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 9,
+          "exact_matches": 96,
+          "expected": 96,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 96,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 48,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 384,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 128,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 48,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 80,
+            "removed_distinct": 80,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 48,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 48,
+        "diagnostic_decoded_pairs": 8,
+        "diagnostic_exact_io_pairs": 8,
+        "diagnostic_named_graph_exact_pairs": 8,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 48,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 8,
+          "exact_matches": 48,
+          "expected": 48,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 48,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardBase",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardBase",
+        "named_graph_exact_pairs": 48,
+        "non_name_state_exact": false,
+        "ordinal": 4,
+        "original_decoded_pairs": 40,
+        "original_exact_io_pairs": 40,
+        "original_named_graph_exact_pairs": 40,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 8,
+          "exact_matches": 48,
+          "expected": 48,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 48,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 120,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 960,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 320,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 120,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 200,
+            "removed_distinct": 200,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 120,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 120,
+        "diagnostic_decoded_pairs": 0,
+        "diagnostic_exact_io_pairs": 0,
+        "diagnostic_named_graph_exact_pairs": 0,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 120,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 13,
+          "exact_matches": 120,
+          "expected": 120,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 120,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardAdd",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardAdd",
+        "named_graph_exact_pairs": 120,
+        "non_name_state_exact": false,
+        "ordinal": 5,
+        "original_decoded_pairs": 120,
+        "original_exact_io_pairs": 120,
+        "original_named_graph_exact_pairs": 120,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "fogColor",
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 13,
+          "exact_matches": 120,
+          "expected": 120,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 120,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 16,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 48,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 16,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 16,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 16,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 16,
+        "diagnostic_decoded_pairs": 0,
+        "diagnostic_exact_io_pairs": 0,
+        "diagnostic_named_graph_exact_pairs": 0,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 4,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 6,
+          "exact_matches": 16,
+          "expected": 16,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 16,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ShadowCaster",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ShadowCaster",
+        "named_graph_exact_pairs": 16,
+        "non_name_state_exact": false,
+        "ordinal": 6,
+        "original_decoded_pairs": 16,
+        "original_exact_io_pairs": 4,
+        "original_named_graph_exact_pairs": 16,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 6,
+          "exact_matches": 16,
+          "expected": 16,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 16,
+          "unexpected": 0
+        }
+      }
+    ],
+    "same_run_controls": {
+      "default_calibration": {
+        "actual_sampled_edges_complete": true,
+        "calibration_observations": 9,
+        "image_candidates": [
+          "tag08_set0_low8"
+        ],
+        "known_dimension_oracle_exact": true,
+        "sampler_candidates": [
+          "tag08_set0_low8"
+        ]
+      },
+      "default_shared": {
+        "authored_explicit_shared_index_rows": 0,
+        "authored_missing_shared_index_rows": 3,
+        "authored_shared_sampler_graph_exact": true,
+        "authored_variant_comparisons": 3,
+        "measurement_complete": true,
+        "shared_sentinel": -1,
+        "shared_sentinel_calibrated": true
+      },
+      "dxc_calibration": {
+        "actual_sampled_edges_complete": true,
+        "calibration_observations": 9,
+        "image_candidates": [
+          "tag08_set0_low8"
+        ],
+        "known_dimension_oracle_exact": true,
+        "sampler_candidates": [
+          "tag08_set0_low8"
+        ]
+      },
+      "dxc_shared": {
+        "authored_explicit_shared_index_rows": 0,
+        "authored_missing_shared_index_rows": 3,
+        "authored_shared_sampler_graph_exact": true,
+        "authored_variant_comparisons": 3,
+        "measurement_complete": true,
+        "shared_sentinel": -1,
+        "shared_sentinel_calibrated": true
+      }
+    },
+    "source_compatible_pairs": 564,
+    "source_exact_io_pairs": 524,
+    "source_named_graph_exact_pairs": 564,
+    "status": "OBSERVED_FIFTH_FULL_UNITY_IMPORT",
+    "subshader_topology_exact": true,
+    "svc_used": false,
+    "unassigned_declaration_keys": 1084
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_draw_capture_observed": false,
+    "actual_engine_selected_route_verified": false,
+    "admitted_case_indices": [],
+    "all_material_control_bundles_invariant": true,
+    "case_checks": [
+      {
+        "binary_mesh_identical_across_arms": true,
+        "case_index": 0,
+        "complete_arms": 0,
+        "diagnostic_arms": 3,
+        "diagnostic_shader_only_invariance": true,
+        "exact_aba": false
+      },
+      {
+        "binary_mesh_identical_across_arms": true,
+        "case_index": 1,
+        "complete_arms": 0,
+        "diagnostic_arms": 3,
+        "diagnostic_shader_only_invariance": true,
+        "exact_aba": false
+      },
+      {
+        "binary_mesh_identical_across_arms": true,
+        "case_index": 2,
+        "complete_arms": 0,
+        "diagnostic_arms": 3,
+        "diagnostic_shader_only_invariance": true,
+        "exact_aba": false
+      }
+    ],
+    "case_index": 2,
+    "complete_aba_suite_verified": false,
+    "control_checks": [
+      {
+        "arm": "A",
+        "complete": true,
+        "texture_count": 3
+      },
+      {
+        "arm": "B",
+        "complete": true,
+        "texture_count": 3
+      },
+      {
+        "arm": "A_rollback",
+        "complete": true,
+        "texture_count": 3
+      }
+    ],
+    "diagnostically_read_scene_bundles": 9,
+    "editor_arms": [
+      {
+        "last_scene_phase": "complete",
+        "name": "A",
+        "scene_count": 3,
+        "tracked_exact": true
+      },
+      {
+        "last_scene_phase": "complete",
+        "name": "B",
+        "scene_count": 3,
+        "tracked_exact": true
+      },
+      {
+        "last_scene_phase": "complete",
+        "name": "A_rollback",
+        "scene_count": 3,
+        "tracked_exact": true
+      }
+    ],
+    "editor_failure_category": "",
+    "editor_phase": "complete",
+    "editor_status": "OBSERVED",
+    "game_runtime": false,
+    "independently_exact_aba_cases": 0,
+    "independently_verified_scene_bundles": 0,
+    "original_payload_exported": false,
+    "phase": "casewise_aba_admission",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "private_payload_unchanged": true,
+    "production_modified": false,
+    "run_id": "48154557066-1",
+    "scene_checks": [
+      {
+        "arm": "A",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 0,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "A",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 1,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "A",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 2,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "B",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 0,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "B",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 1,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "B",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 2,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "A_rollback",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 0,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "A_rollback",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 1,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      },
+      {
+        "arm": "A_rollback",
+        "bind_pose_signed_zero_components": 0,
+        "case_index": 2,
+        "channel_descriptor_gap": {
+          "active_differing_rows": 1,
+          "actual_active_rows": 4,
+          "actual_rows": 14,
+          "changed_fields": {
+            "dimension": 1,
+            "format": 0,
+            "offset": 0,
+            "stream": 0
+          },
+          "classification": "ACTIVE_DESCRIPTOR_DIFFERENCE",
+          "expected_active_rows": 4,
+          "expected_rows": 14,
+          "inactive_differing_rows": 0,
+          "length_match": true,
+          "same_rows": 13
+        },
+        "check": "geometry_channel_difference_unresolved",
+        "complete": false,
+        "filter_objects": 1,
+        "geometry_differing_fields": [
+          "vertex_channels"
+        ],
+        "geometry_fields_exact": 9,
+        "local_vectors_exact": 21,
+        "local_vectors_expected": 21,
+        "other_binary_checks_complete": true,
+        "renderer_objects": 1,
+        "shader_control_exact": true,
+        "texture_payload_signatures_exact": 3,
+        "texture_payload_signatures_expected": 3
+      }
+    ],
+    "status": "INCONCLUSIVE",
+    "verified_arms": [
+      {
+        "candidate_catalog_exact_pairs": 0,
+        "diagnostic_scenes": 3,
+        "name": "A",
+        "scenes": 0,
+        "slots": 0
+      },
+      {
+        "candidate_catalog_exact_pairs": 0,
+        "diagnostic_scenes": 3,
+        "name": "B",
+        "scenes": 0,
+        "slots": 0
+      },
+      {
+        "candidate_catalog_exact_pairs": 0,
+        "diagnostic_scenes": 3,
+        "name": "A_rollback",
+        "scenes": 0,
+        "slots": 0
+      }
+    ]
+  }
+}
