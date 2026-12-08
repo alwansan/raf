@@ -1,0 +1,517 @@
+name: WHITE MESH actual original shader route rejection reason case0
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - clients/WHITE_MESH/fifth-route-reason-actual-admission.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-fifth-route-reason-actual-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 350
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Verify original scene evidence and nonexportable target discriminator controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
+          python3 -B -m unittest tools.white_mesh_batch.wm01_fifth_route_transport tools.white_mesh_batch.wm01_fifth_route_capture_contract tools.white_mesh_batch.wm01_fifth_shader_raster tools.white_mesh_batch.wm01_fifth_shader_scene_transaction tools.white_mesh_batch.wm01_fifth_route_evidence tools.white_mesh_batch.wm01_preserved_consumer_scene_import tools.white_mesh_batch.wm01_preserved_consumer_full_unity tools.white_mesh_batch.wm01_preserved_consumer_unity tools.white_mesh_batch.wm01_preserved_consumer_compose tools.white_mesh_batch.wm01_preserved_consumer_interface tools.white_mesh_batch.wm01_preserved_consumer_stage_gap tools.white_mesh_batch.wm01_preserved_consumer_keyword_routes tools.white_mesh_batch.wm01_preserved_consumer_source_bridge tools.white_mesh_batch.wm01_preserved_normal_consumer tools.white_mesh_batch.wm01_astc_normal_export_transaction tools.white_mesh_batch.wm01_astc_selective_binding tools.white_mesh_batch.wm01_astc_normal_bundle tools.white_mesh_batch.wm01_astc_normal_mip tools.white_mesh_batch.wm01_native_normal_chain tools.white_mesh_batch.wm01_first_cohort_native_normal_stage tools.white_mesh_batch.wm01_scene_export_join -v
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 15 * 1024**3"
+      - name: Require recorded actual original Vulkan census and corrected scope controls before source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-47981811057.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"]) == (47981811057,147192656268,"12c4a47e58d80412f07a7a169e060bdf7055ddf0","success",39)
+          q=p["observation"]
+          assert q["status"] == "OBSERVED_FOUR_CASE_FACTORIAL_COLOR_CONTRIBUTION_CENSUS"
+          assert (q["case_count"],q["private_frames"],q["actual_scene_loads"],q["actual_exposed_slots_exact"]) == (4,448,28,252)
+          assert q["exact_repeat_rollback"] and q["game_runtime"] is False and q["white_mesh_repair_verified"] is False
+          c=p["related_controls"]["preserved_consumer"]
+          assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
+          PY
+      - name: Require scoped activation inputs before source acquisition
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then exit 2; fi
+      - name: Admit exact historical raster, zero Spot and Android reason observer receipts before source
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -c 'from tools.white_mesh_batch.wm01_fifth_shader_raster import admitted_history; admitted_history()'
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-48025129510.json").read_text());q=p["observation"]
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["authored_controls"])==(48025129510,147335746418,"3d6a0e3eeef02a4cdffbfda619103ee993eb0c79","success",3)
+          assert q["status"]=="AUTHORED_FIFTH_ROUTE_TRANSPORT_CONTROLS" and q["controls"]==3 and q["errors"]==q["failures"]==0 and q["actual_guest"] is False
+          PY
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.white_mesh_batch import wm01_fifth_route_reason_actual as reason
+          a=json.loads(Path("clients/WHITE_MESH/fifth-route-reason-actual-admission.json").read_text())
+          assert a==dict(selected_route_run_id=48025310191,spot_run_id=48064133100,native_admission_run_id=48069219706,target_case=0,observer_scope="REASON_ONLY",expected_frames=48,expected_marker_windows=24)
+          assert reason.history()["case_index"]==0
+          PY
+          python3 -B -m unittest tools.white_mesh_batch.wm01_route_unresolved_reason_stage -v
+          python3 -B -m tools.white_mesh_batch.wm01_fifth_route_reason_actual controls --out "$RUNNER_TEMP/wm01-route-reason-controls.json"
+          python3 -B -m tools.white_mesh_batch.wm01_fifth_route_transport stage --out "$RUNNER_TEMP/wm01-route-stage"
+          bash -n "$RUNNER_TEMP/wm01-route-stage/wm01_integrated_raster_transport.sh"
+      - name: Build source-free player project before acquiring any original assets
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir -m 700 wm01-runtime-private
+          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
+          cp "$RUNNER_TEMP/wm01-route-stage/Wm01IntegratedRaster.cs" wm01-runtime-project/Assets/Wm01AndroidNativeRuntime.cs
+          cp "$RUNNER_TEMP/wm01-route-stage/Wm01RuntimePlayerBuild.cs" wm01-runtime-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" >"$RUNNER_TEMP/wm01-runtime-base-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/wm01-runtime-docker"
+          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
+      - name: Bound public Maven connectivity census inside the exact build image
+        run: |
+          set -euo pipefail
+          # No user-provided URLs, credentials, response content or proxy details are emitted.
+          docker run --rm --entrypoint /bin/bash raft-wm01-android-runtime:local -c '
+            set -u
+            if ! command -v curl >/dev/null;then echo WM01_MAVEN_PROBE=UNAVAILABLE;exit 0;fi
+            probe(){
+              local label="$1" url="$2" code rc
+              code=$(curl -s -L --max-redirs 3 --proto "=https" --proto-redir "=https" --connect-timeout 8 --max-time 20 -o /dev/null -w "%{http_code}" "$url" 2>/dev/null)
+              rc=$?
+              [[ "$code" =~ ^[0-9]{3}$ ]] || code=000
+              printf "WM01_MAVEN_PROBE repository=%s curl_exit=%s http_status=%s\n" "$label" "$rc" "$code"
+            }
+            probe google_maven https://dl.google.com/dl/android/maven2/master-index.xml
+            probe maven_central https://repo.maven.apache.org/maven2/
+            probe gradle_plugin_portal https://plugins.gradle.org/m2/
+          '
+      - name: Build source-free Vulkan-only player for actual bundle
+        id: runtime_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-android-runtime:local
+          projectPath: wm01-runtime-project
+          targetPlatform: Android
+          buildMethod: Wm01RuntimePlayerBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }} -wm01GraphicsApi Vulkan -wm01ProbeMode bundle
+      - name: Verify private player build and explicit bundle mode
+        if: always() && (steps.runtime_unity.outcome == 'success' || steps.runtime_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 -B -m tools.white_mesh_batch.wm01_gradle_network_census --private wm01-runtime-private --run-id "$WM01_LAYOUT_RUN_ID"
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$WM01_LAYOUT_RUN_ID" --graphics-api Vulkan --probe-mode bundle
+          test '${{ steps.runtime_unity.outcome }}' = success
+          python3 - "$WM01_LAYOUT_RUN_ID" <<'PY'
+          import json,sys
+          from pathlib import Path
+          r=json.loads(Path("wm01-runtime-project/ProbeResults/threading-build.json").read_text())
+          assert set(r)=={"run_id","requested","before","after","graphics_jobs"}
+          assert r["run_id"]==sys.argv[1] and type(r["before"]) is bool
+          assert r["requested"] is False and r["after"] is False and r["graphics_jobs"] is False
+          Path("wm01-runtime-private/threading-build-safe.json").write_text(json.dumps(r,sort_keys=True)+"\n")
+          print("WM01_LAYER_MT_OFF_BUILD "+json.dumps(r,sort_keys=True))
+          PY
+          # Keep only the verified APK and its bounded receipt, not Gradle or Unity caches.
+          find wm01-runtime-project -mindepth 1 -maxdepth 1 ! -name ProbeResults -exec rm -rf -- {} +
+          find wm01-runtime-project/ProbeResults -mindepth 1 -maxdepth 1 ! -name diagnostic.apk ! -name build-safe.json ! -name method-entered -exec rm -rf -- {} +
+          rm -f wm01-runtime-private/editor.log wm01-runtime-private/editor-stdout.log
+          docker image rm raft-wm01-integrated-layout:local raft-wm01-android-runtime:local unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482 >/dev/null 2>&1 || true
+      - name: Checkout immutable authored lifecycle observer (read-only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 693712ff5110060261009721b8330e0bedb367a9
+          path: wm01-layer-reference
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_fire34_live_pipeline
+            tools/gt_fire34_loader_compat
+      - name: Build Android x86_64 reason-only diagnostic layer from exact lifecycle-fixed observer
+        run: |
+          set -euo pipefail
+          umask 077
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install libvulkan-dev spirv-tools
+          mkdir -m 700 wm01-runtime-private/layer
+          python3 -B wm01-layer-reference/tools/gt_fire34_loader_compat/stage-lifecycle.py --source wm01-layer-reference/tools/gt_fire34_live_pipeline/layer.cpp --out wm01-runtime-private/layer/fixed.cpp
+          python3 -B -m tools.white_mesh_batch.wm01_route_unresolved_reason_stage stage --source wm01-runtime-private/layer/fixed.cpp --out wm01-runtime-private/layer/android.cpp
+          root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          export ANDROID_HOME="$root" ANDROID_SDK_ROOT="$root"
+          export PATH="$root/cmdline-tools/latest/bin:$PATH"
+          ndk="$root/ndk/27.2.12479018"
+          if test ! -x "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android30-clang++";then
+            bash tools/white_mesh_batch/wm01_sdkmanager_retry.sh wm01-runtime-private/layer/ndk 'ndk;27.2.12479018' >wm01-runtime-private/layer/ndk.log 2>&1
+          fi
+          grep -F 'Pkg.Revision = 27.2.12479018' "$ndk/source.properties"
+          mkdir wm01-runtime-private/layer/headers
+          cp -a /usr/include/vulkan wm01-runtime-private/layer/headers/
+          "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android30-clang++" -std=c++17 -O2 -shared -fPIC -fvisibility=hidden -Wl,-Bsymbolic -Wl,--no-undefined -static-libstdc++ -Iwm01-runtime-private/layer/headers wm01-runtime-private/layer/android.cpp -o wm01-runtime-private/layer/libVkLayer_GT_fire34_draw.so
+          readelf -h wm01-runtime-private/layer/libVkLayer_GT_fire34_draw.so | grep -E 'Machine:.*Advanced Micro Devices X86-64'
+          readelf -Ws wm01-runtime-private/layer/libVkLayer_GT_fire34_draw.so >wm01-runtime-private/layer/symbols
+          for name in vkGetInstanceProcAddr vkGetDeviceProcAddr vkEnumerateInstanceLayerProperties vkEnumerateInstanceExtensionProperties;do grep -Eq "GLOBAL +DEFAULT +[0-9]+ +$name$" wm01-runtime-private/layer/symbols;done
+          echo WM01_ROUTE_REASON_ANDROID_COMPILE=PASS
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_rank2_b46_provenance.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Prepare separate integrated shader private editor wrapper
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/wm01-integrated-layout-image-pull.log" 2>&1
+          pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
+          test "$pinned" = "$base"
+          echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
+          mkdir "$RUNNER_TEMP/wm01-integrated-layout-docker"
+          sed 's/Wm01MultiSampleDiagnostics.Build/Wm01IntegratedOriginalBuild.Build/g' tools/white_mesh_batch/wm01_multi_sample_private_editor.sh > "$RUNNER_TEMP/wm01-integrated-layout-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/wm01-integrated-layout-docker/Dockerfile" <<EOF
+          FROM $pinned
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "\$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:\$PATH
+          EOF
+          timeout 180s docker build --pull=false --tag raft-wm01-integrated-layout:local "$RUNNER_TEMP/wm01-integrated-layout-docker" > "$RUNNER_TEMP/wm01-integrated-layout-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-wm01-integrated-layout:local -c '
+            set -euo pipefail
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+          '
+          echo GT_ANDROID_EDITOR_PRIVATE_WRAPPER_READY=true
+      - name: Install bounded reflection tools and pinned SMOL-V decoder
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross
+          mkdir "$RUNNER_TEMP/wm01-sample-smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$RUNNER_TEMP/wm01-sample-smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$RUNNER_TEMP/wm01-sample-smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$RUNNER_TEMP/wm01-sample-smolv" scripts/gt_decode_smolv.cpp "$RUNNER_TEMP/wm01-sample-smolv/smolv.cpp" -o "$RUNNER_TEMP/wm01-sample-smolv/decode"
+      - name: Recover all seven original passes and forty qualified witness additions
+        id: integrated_stage
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-multi-safe"
+          timeout 7200s python3 -B -m tools.white_mesh_batch.wm01_fifth_shader_scene_transaction stage --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --out "$RUNNER_TEMP/wm01-multi-safe/aba-source.json" --run-id "$WM01_LAYOUT_RUN_ID"
+          mkdir -p wm01-multi-layout-project/Assets/Editor wm01-multi-layout-project/{Packages,ProjectSettings}
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs").read_text()
+          a,b="new[]{80,156,32,80,40,120,16}","new[]{96,156,32,96,48,120,16}"
+          assert s.count(a)==1
+          s=s.replace(a,b)
+          Path("wm01-multi-layout-project/Assets/Editor/Wm01IntegratedOriginalBuild.cs").write_text(s)
+          PY
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' > wm01-multi-layout-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-multi-layout-project/ProjectSettings/ProjectVersion.txt
+      - name: Build private complete seven-pass additive candidate and four calibration controls
+        id: integrated_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-integrated-layout:local
+          projectPath: wm01-multi-layout-project
+          targetPlatform: Android
+          buildMethod: Wm01IntegratedOriginalBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+      - name: Verify 524 original and 40 diagnostic keys with per-pass nonregression gates
+        if: always() && steps.integrated_stage.outcome == 'success' && (steps.integrated_unity.outcome == 'success' || steps.integrated_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-multi-layout-project wm01-multi-layout-private
+          python3 -B -m tools.white_mesh_batch.wm01_preserved_consumer_full_unity verify --decoder "$RUNNER_TEMP/wm01-sample-smolv/decode" --stage "$RUNNER_TEMP/wm01-multi-safe/full-stage.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-multi-safe/full-verify.json"
+          test '${{ steps.integrated_unity.outcome }}' = success
+          rm -rf wm01-multi-layout-project
+          docker image rm raft-wm01-integrated-layout:local >/dev/null 2>&1 || true
+      - name: Prepare guarded fifth scene editor wrapper
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/wm01-fifth-scene-image-pull.log" 2>&1
+          pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
+          test "$pinned" = "$base"
+          echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
+          mkdir "$RUNNER_TEMP/wm01-fifth-scene-docker"
+          sed -e 's/Wm01MultiSampleDiagnostics.Build/Wm01FifthShaderTransaction.Run/g' -e 's/wm01-multi-layout-private/wm01-fifth-scene-import-private/g' tools/white_mesh_batch/wm01_multi_sample_private_editor.sh > "$RUNNER_TEMP/wm01-fifth-scene-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/wm01-fifth-scene-docker/Dockerfile" <<EOF
+          FROM $pinned
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "\$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:\$PATH
+          EOF
+          timeout 180s docker build --pull=false --tag raft-wm01-fifth-scene:local "$RUNNER_TEMP/wm01-fifth-scene-docker" > "$RUNNER_TEMP/wm01-fifth-scene-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-wm01-fifth-scene:local -c '
+            set -euo pipefail
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+          '
+          echo GT_ANDROID_EDITOR_PRIVATE_WRAPPER_READY=true
+      - name: Prepare byte-exact shader pointer only A-B-A and private editor
+        id: aba_stage
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m tools.white_mesh_batch.wm01_fifth_shader_scene_transaction prepare --source "$RUNNER_TEMP/wm01-multi-safe/aba-source.json" --candidate-verify "$RUNNER_TEMP/wm01-multi-safe/full-verify.json" --out "$RUNNER_TEMP/wm01-multi-safe/aba-prepare.json" --run-id "$WM01_LAYOUT_RUN_ID"
+          mkdir -p wm01-fifth-scene-project/Assets/Editor wm01-fifth-scene-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/{Wm01FifthShaderTransaction,Wm01IntegratedOriginalBuild}.cs wm01-fifth-scene-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' > wm01-fifth-scene-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-fifth-scene-project/ProjectSettings/ProjectVersion.txt
+      - name: Build three original reduced scenes under A B and exact rollback
+        id: aba_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-fifth-scene:local
+          projectPath: wm01-fifth-scene-project
+          targetPlatform: Android
+          buildMethod: Wm01FifthShaderTransaction.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+      - name: Independently verify nine scene bundles and all 564 candidate module hashes
+        if: always() && steps.aba_stage.outcome == 'success' && (steps.aba_unity.outcome == 'success' || steps.aba_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-fifth-scene-project wm01-fifth-scene-import-private
+          python3 -B -m tools.white_mesh_batch.wm01_fifth_shader_scene_transaction verify --prepare "$RUNNER_TEMP/wm01-multi-safe/aba-prepare.json" --decoder "$RUNNER_TEMP/wm01-sample-smolv/decode" --out "$RUNNER_TEMP/wm01-multi-safe/aba-verify.json" --run-id "$WM01_LAYOUT_RUN_ID"
+          test '${{ steps.aba_unity.outcome }}' = success
+      - name: Authenticate exact case0 layer-off/on raster pair and classify observed rejection reasons
+        run: |
+          set -euo pipefail
+          umask 077
+          safe="$RUNNER_TEMP/wm01-multi-safe"
+          apk="wm01-runtime-project/ProbeResults/diagnostic.apk"
+          build="wm01-runtime-private/build-diagnostic-safe.json"
+          thread="wm01-runtime-private/threading-build-safe.json"
+          layer="wm01-runtime-private/layer/libVkLayer_GT_fire34_draw.so"
+          transport="$RUNNER_TEMP/wm01-route-stage/wm01_integrated_raster_transport.sh"
+          failed=0
+          for case in 0; do
+            base="wm01-runtime-private/fifth-off-$case"
+            observed="wm01-runtime-private/fifth-on-$case"
+            common=(--bundle-verify "$safe/aba-verify.json" --build "$build" --thread "$thread" --apk "$apk" --run-id "$WM01_LAYOUT_RUN_ID" --case-index "$case")
+            if ! python3 -B -m tools.white_mesh_batch.wm01_fifth_shader_raster prepare "${common[@]}" --guest "$base";then
+              echo "WM01_FIFTH_ROUTE_PREPARE_FAILED case=$case";failed=1;continue
+            fi
+            mkdir -m 700 "$observed"
+            for f in bundle integrated-bundle mesh-bundle input.json;do
+              cp "$base/$f" "$observed/$f";cmp -s "$base/$f" "$observed/$f"
+            done
+            if ! bash "$transport" "$apk" "$base" "$WM01_LAYOUT_RUN_ID" "$build" actual baseline "$layer";then
+              echo "WM01_FIFTH_ROUTE_BASELINE_TRANSPORT_FAILED case=$case";failed=1;continue
+            fi
+            if ! python3 -B -m tools.white_mesh_batch.wm01_fifth_shader_raster verify "${common[@]}" --guest "$base" --out "$safe/fifth-vulkan-$case.json";then
+              echo "WM01_FIFTH_ROUTE_BASELINE_VERIFY_FAILED case=$case";failed=1;continue
+            fi
+            if ! bash "$transport" "$apk" "$observed" "$WM01_LAYOUT_RUN_ID" "$build" actual observed "$layer";then
+              echo "WM01_FIFTH_ROUTE_OBSERVED_TRANSPORT_FAILED case=$case";failed=1;continue
+            fi
+            python3 -B -m tools.white_mesh_batch.wm01_fifth_route_reason_actual verify "${common[@]}" --baseline "$base" --observed "$observed" --layer "$layer" --decoder "$RUNNER_TEMP/wm01-sample-smolv/decode" --out "$safe/fifth-route-reason-actual-$case.json" || failed=1
+          done
+          test "$failed" = 0
+      - name: Admit only bounded observed original-route rejection reasons
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - "$RUNNER_TEMP/wm01-multi-safe" "$WM01_LAYOUT_RUN_ID" <<'PY'
+          import json,sys,collections
+          from pathlib import Path
+          root=Path(sys.argv[1]);run=sys.argv[2]
+          q=json.loads((root/"fifth-route-reason-actual-0.json").read_text())
+          assert q["status"]=="OBSERVED_FIFTH_ORIGINAL_ROUTE_REJECTION_REASONS" and q["phase"]=="complete" and q["run_id"]==run and q["case_index"]==0
+          assert (q["layer_off_on_frames_exact"],q["physical_frames"],q["marker_windows"],q["catalog_keys"],q["draw_records"],q["incomplete_records"])==(48,96,24,564,12,8)
+          assert q["actual_guest"] is q["actual_unresolved_reason_observed"] is q["historical_raster_metrics_exact"] is q["historical_route_views_exact"] is q["both_clean_exit"] is q["original_isolation_gate_unchanged"] is True
+          assert q["module_identity_from_reasons"] is q["original_module_identity_verified"] is q["full_aba_module_identity_verified"] is q["actual_engine_selected_module_pairs_verified"] is q["game_runtime"] is q["original_payload_exported"] is q["production_modified"] is q["XAPK"] is False
+          counts=collections.Counter()
+          assert [(x["view"],x["arm"]) for x in q["arm_views"]]==[(v,a) for v in (0,1) for a in ("baseline","candidate","rollback")]
+          for x in q["arm_views"]:
+              assert x["draw_records"]==2 and x["empty_draws"]==0 and x["draw_repeat_reason_exact"] is True
+              if x["arm"]=="candidate":
+                  assert x["complete_draw_records"]==2 and x["rejection_reasons"]==[] and x["route_status"]=="ISOLATED_INDEXED_DRAW_PAIR"
+              else:
+                  assert x["complete_draw_records"]==0 and len(x["rejection_reasons"])>0 and x["route_status"]=="WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+              for n in x["rejection_reasons"]:counts[n]+=2
+          assert dict(counts)==q["reason_counts"]
+          print("WM01_FIFTH_ROUTE_REASON_ADMISSION=PASS case=0 paired_frames=48 observed_rejection_only=true")
+          PY
+      - name: Publish only bounded aggregate receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-fifth-route-reason-actual-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wm01-multi-safe/scope.json
+            ${{ runner.temp }}/wm01-multi-safe/full-stage.json
+            ${{ runner.temp }}/wm01-multi-safe/full-verify.json
+            ${{ runner.temp }}/wm01-multi-safe/aba-source.json
+            ${{ runner.temp }}/wm01-multi-safe/aba-prepare.json
+            ${{ runner.temp }}/wm01-multi-safe/aba-verify.json
+            ${{ runner.temp }}/wm01-multi-safe/fifth-vulkan-0.json
+            ${{ runner.temp }}/wm01-multi-safe/fifth-route-reason-actual-0.json
+            ${{ runner.temp }}/wm01-route-reason-controls.json
+            wm01-runtime-private/build-diagnostic-safe.json
+            wm01-runtime-private/threading-build-safe.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove private source and editor staging
+        if: always()
+        run: |
+          sudo rm -rf "$RUNNER_TEMP/wm01-route-reason-controls.json" wm01-layer-reference wm01-runtime-private wm01-runtime-project "$RUNNER_TEMP/wm01-route-stage" "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-base-pull.log" "$RUNNER_TEMP/wm01-runtime-docker-build.log" wm01-fifth-scene-project wm01-fifth-scene-import-private "$RUNNER_TEMP/wm01-fifth-scene-docker" "$RUNNER_TEMP/wm01-fifth-scene-image-pull.log" "$RUNNER_TEMP/wm01-fifth-scene-image-build.log" wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original ar-host wm01-multi-layout-private wm01-multi-layout-project "$RUNNER_TEMP/wm01-multi-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/wm01-integrated-layout-docker" "$RUNNER_TEMP/wm01-integrated-layout-image-pull.log" "$RUNNER_TEMP/wm01-integrated-layout-image-build.log" "$RUNNER_TEMP/wm01-sample-smolv"
+          docker image rm raft-wm01-android-runtime:local raft-wm01-integrated-layout:local raft-wm01-fifth-scene:local >/dev/null 2>&1 || true
