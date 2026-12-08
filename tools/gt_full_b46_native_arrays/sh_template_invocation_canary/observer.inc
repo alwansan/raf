@@ -21,7 +21,7 @@ bool tpl_allowed(const VkDeviceCreateInfo* c,size_t j){
 }
 void tpl_finish(){
     const char* raw=std::getenv("GT_SH_TEMPLATE_REPORT");if(!raw)return;
-    std::string path(raw),suffix="/gt-sh-template-canary/calls.tsv";
+    std::string path(raw),suffix="/gt-sh-template-canary/trace.tsv";
     if(path.size()<=suffix.size()||path.size()>4096||path.compare(path.size()-suffix.size(),suffix.size(),suffix)!=0)return;
     std::lock_guard<std::mutex> l(tpl_mu);
     std::string s="GT_SH_TEMPLATE_INVOCATION_V1\n";

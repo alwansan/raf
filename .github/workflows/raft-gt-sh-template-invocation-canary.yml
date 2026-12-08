@@ -76,9 +76,9 @@ jobs:
           unset GT_SH_CAPTURE_DIR VK_INSTANCE_LAYERS VK_LAYER_PATH GT_SH_TEMPLATE_REPORT
           for mode in calls lookup disabled; do
             timeout 45s "$d/probe" "$mode" > "$d/$mode-baseline.log"
-            VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_template GT_SH_TEMPLATE_REPORT="$d/calls.tsv" timeout 45s "$d/probe" "$mode" > "$d/$mode-observed.log"
-            test -s "$d/calls.tsv"
-            mv "$d/calls.tsv" "$d/$mode.tsv"
+            VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_template GT_SH_TEMPLATE_REPORT="$d/trace.tsv" timeout 45s "$d/probe" "$mode" > "$d/$mode-observed.log"
+            test -s "$d/trace.tsv"
+            mv "$d/trace.tsv" "$d/$mode.tsv"
           done
       - name: Independently verify exact alias counts and zero invocation controls
         run: |
