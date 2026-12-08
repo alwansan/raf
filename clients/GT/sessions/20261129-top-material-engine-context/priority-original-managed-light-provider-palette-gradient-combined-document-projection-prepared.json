@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_COMBINED_ORIGINAL_EXPORTED_DOCUMENT_AUTHORED_SCHEMA_PROJECTION",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "5fb7c596f42f84ebd6af4f8a961d2f4ed7ee8ee7",
+  "run": 48075027848,
+  "observed_status": "in_progress",
+  "script": "scripts/gt_gradient_combined_document_projection.py",
+  "script_blob": "3a3db47573becbf2e4ba91dc3d6477bd6e987bcc",
+  "workflow": ".github/workflows/raft-gt-gradient-combined-document-projection.yml",
+  "workflow_blob": "9afd8a582bf2ad7df6f30893cbc62828794b7527",
+  "prior_nested_run": 48071395192,
+  "prior_nested_receipt_blob": "fe8579f4904656170588e5c39fba06452442405c",
+  "prior_keys_run": 48072976075,
+  "prior_keys_receipt_blob": "d6a3cc52da6ddbc667cd417fca0ac37cb27148f0",
+  "planned_controls": 7,
+  "scope": "Reacquire authenticated source and same-export original serialized document. Create private disposable full document diagnostic clones by exact reversible script GUID scalar redirect to authored partial schema (not original managed code), then exact reversible one-byte texture type3 to type2 delta, independent nine key arrays and nested pointer checks in Unity type3/type2/type3 arms. All 9 active gradient values and 153 evaluation points compared across each arm; no claim full original schema, callback safety, production asset identity or original code execution. No source edits; safe aggregate only.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe seven controls, exact source/export staging, diagnostic clone load and independent native saved payload/tuple/key parity; original managed class safety remains unproved."
+}
