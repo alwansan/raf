@@ -15,6 +15,7 @@ import tempfile
 import unittest
 
 from clients.IN_GAME_PROOF import candidate_isolation as iso
+from clients.IN_GAME_PROOF import full_scene_reader as scene_reader
 
 def need(ok,code):
     if not ok:raise ValueError(code)
@@ -42,6 +43,41 @@ def atomic(p,raw):
         os.replace(name,p)
     finally:
         if os.path.exists(name):os.unlink(name)
+
+def file_sha(p):
+    with scene_reader.open_scene(p) as f:
+        return hashlib.file_digest(f,"sha256").hexdigest()
+
+def prepare_scene_patch(scene,text,target,original,clone_guid):
+    need(target in text.rows and text.rows[target][:2]==[23,False],"target_document_not_unique_exact")
+    _,_,start,end=text.rows[target]
+    body=text.raw_slice(slice(start,end))
+    prefix=("%YAML 1.1\n--- !u!23 &%d\n"%target).encode()
+    patched=iso.patch_renderer_slot(prefix+body,target,original,clone_guid)[len(prefix):]
+    source_hash=hashlib.sha256();output_hash=hashlib.sha256()
+    fd,name=tempfile.mkstemp(prefix=".raft-proof-scene-",dir=scene.parent)
+    staged=Path(name)
+    try:
+        with os.fdopen(fd,"wb") as out,scene_reader.open_scene(scene) as inp:
+            need(scene_reader.pin(os.fstat(inp.fileno()))==text.pin,"full_scene_changed")
+            def emit(b):
+                out.write(b);output_hash.update(b)
+            def copy(n):
+                while n:
+                    b=inp.read(min(n,1024**2));need(bool(b),"full_scene_changed")
+                    source_hash.update(b);emit(b);n-=len(b)
+            copy(start)
+            old=inp.read(end-start);need(old==body,"full_scene_changed")
+            source_hash.update(old);emit(patched)
+            copy(text.size-end)
+            need(not inp.read(1) and scene_reader.pin(os.fstat(inp.fileno()))==text.pin and
+                 source_hash.hexdigest()==text.sha256,"full_scene_changed")
+            out.flush();os.fsync(out.fileno())
+        digest=output_hash.hexdigest()
+        need(file_sha(staged)==digest,"install_readback_mismatch")
+        return staged,digest
+    except Exception:
+        staged.unlink(missing_ok=True);raise
 
 def namespace(root,guids,relative):
     need(root.is_dir() and not root.is_symlink(),"project_assets_root")
@@ -90,10 +126,10 @@ def run(a,o):
     validated_payload(plan,packet,shader,a.run_id)
     o["phase"]="pinned_scene_material"
     scene=pinned_path(root,plan["scene_path"],".unity");mat=pinned_path(root,plan["material_path"],".mat")
-    scene_raw=read_bounded(scene,iso.MAX_SCENE);mat_raw=read_bounded(mat,4*1024**2)
-    need(sha(scene_raw)==plan["scene_sha"] and sha(mat_raw)==plan["material_sha"],"full_export_preimage_drift")
+    scene_text=scene_reader.SceneText(scene);mat_raw=read_bounded(mat,4*1024**2)
+    need(scene_text.sha256==plan["scene_sha"] and sha(mat_raw)==plan["material_sha"],"full_export_preimage_drift")
     target=plan["renderer_id"];original=ptr(plan["material_pointer"]);old_shader=ptr(plan["shader_pointer"])
-    gs,gm=iso.new_guids(sha(mat_raw),sha(shader),sha(scene_raw),target,[])
+    gs,gm=iso.new_guids(sha(mat_raw),sha(shader),scene_text.sha256,target,[])
     gd=sha(("raft-independent-proof-folder:"+gs).encode())[:32]
     gr=sha(("raft-independent-proof-resources:"+gs).encode())[:32]
     guids={gs,gm,gd,gr}
@@ -105,21 +141,24 @@ def run(a,o):
          shader_path:shader,shader_path.with_suffix(".shader.meta"):shader_meta(gs),
          clone_path:iso.clone_material(mat_raw,original[0],old_shader,gs),
          clone_path.with_suffix(".mat.meta"):iso.clone_meta(gm)}
-    patched=iso.patch_renderer_slot(scene_raw,target,original,gm)
     o["phase"]="namespace"
     occupied=namespace(root/"Assets",guids,{rel.casefold(),(rel+".meta").casefold()})
     need(not folder.exists() and not any(p.exists() for p in new) and not a.installed_plan.exists(),"candidate_preexists")
     o["phase"]="apply_private_isolated_candidate"
-    created=[]
+    created=[];staged=None;backup=None
     modified=False
     try:
+        staged,patched_sha=prepare_scene_patch(scene,scene_text,target,original,gm)
         folder.mkdir(mode=0o700);resources.mkdir(mode=0o700)
         for p,raw in new.items():
             with p.open("xb") as f:
                 created.append(p);f.write(raw)
             p.chmod(0o600)
-        atomic(scene,patched);modified=True
-        need(sha(mat.read_bytes())==plan["material_sha"] and scene.read_bytes()==patched and
+        need(scene_reader.pin(scene.stat())==scene_text.pin,"full_scene_changed")
+        fd,name=tempfile.mkstemp(prefix=".raft-proof-original-",dir=scene.parent);os.close(fd)
+        backup=Path(name);backup.unlink();os.link(scene,backup,follow_symlinks=False)
+        os.replace(staged,scene);modified=True
+        need(sha(mat.read_bytes())==plan["material_sha"] and file_sha(scene)==patched_sha and
              all(p.read_bytes()==raw for p,raw in new.items()),"install_readback_mismatch")
         # Kept only in the same private runner for Editor/runtime admission.
         private=dict(run_id=a.run_id,scene_path=plan["scene_path"],scene_build_index=plan["scene_build_index"],
@@ -127,17 +166,20 @@ def run(a,o):
                      mesh_id=plan["mesh_id"],source_material_path=plan["material_path"],
                      shader_path=shader_path.relative_to(root).as_posix(),candidate_shader_sha=sha(shader),
                      clone_path=clone_path.relative_to(root).as_posix(),clone_sha=sha(new[clone_path]),
-                     clone_guid=gm,scene_sha=sha(patched),vertices=12,
+                     clone_guid=gm,scene_sha=patched_sha,vertices=12,
                      candidate_name=packet["name"])
         with a.installed_plan.open("x",encoding="utf8") as f:json.dump(private,f,sort_keys=True)
         a.installed_plan.chmod(0o600)
     except Exception:
-        if modified:atomic(scene,scene_raw)
+        if modified:os.replace(backup,scene)
         for p in reversed(created):p.unlink(missing_ok=True)
         if resources.is_dir():resources.rmdir()
         if folder.is_dir():folder.rmdir()
         a.installed_plan.unlink(missing_ok=True)
         raise
+    finally:
+        if staged is not None:staged.unlink(missing_ok=True)
+        if backup is not None:backup.unlink(missing_ok=True)
     o.update(status="INSTALLED_PRIVATE_CASE0_CANDIDATE",phase="complete",source_material_unchanged=True,
              exactly_one_renderer_slot_changed=True,original_scene_other_bytes_unchanged=True,
              candidate_keys=564,original_scene_count=40,namespace_meta_count=occupied,
@@ -151,7 +193,7 @@ def main():
     o=dict(status="INCONCLUSIVE",phase="admission",run_id=a.run_id,production_modified=False,original_payload_exported=False,APK=False,XAPK=False)
     try:run(a,o)
     except Exception as e:
-        allowed={"asset_relative_path","asset_path","private_file_bound","pointer_schema","project_assets_root","asset_namespace_budget","linked_asset","meta_bound","meta_guid_shape","candidate_guid_collision","candidate_path_collision","full_join_required","candidate_source_binding","candidate_variant_domain","candidate_shader_header","not_private_full_export","private_runner_only","full_export_preimage_drift","guid_collision","candidate_preexists","install_readback_mismatch","wrong_preimage","target_document_not_unique_exact","material_array_not_unique","single_slot_not_observed","multi_slot_renderer_rejected"}
+        allowed={"asset_relative_path","asset_path","private_file_bound","pointer_schema","project_assets_root","asset_namespace_budget","linked_asset","meta_bound","meta_guid_shape","candidate_guid_collision","candidate_path_collision","full_join_required","candidate_source_binding","candidate_variant_domain","candidate_shader_header","not_private_full_export","private_runner_only","full_export_preimage_drift","guid_collision","candidate_preexists","install_readback_mismatch","wrong_preimage","target_document_not_unique_exact","material_array_not_unique","single_slot_not_observed","multi_slot_renderer_rejected","full_scene_changed","full_scene_file_bound","full_scene_body_bound","full_scene_duplicate_anchor"}
         o.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in allowed else "private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("IN_GAME_CANDIDATE_INSTALL "+json.dumps(o,sort_keys=True))
     return 0 if o["status"]=="INSTALLED_PRIVATE_CASE0_CANDIDATE" else 2
