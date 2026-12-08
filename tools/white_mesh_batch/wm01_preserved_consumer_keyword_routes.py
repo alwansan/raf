@@ -52,7 +52,7 @@ def project(v,f,saved,scope):
         case0_orphan_fragment=sum(k&scope==saved[0] for k in set(f)-paired),fifth_orphan_fragment=sum(k&scope==saved[1] for k in set(f)-paired),
         **{k:stats[k] for k in ("vertex_code_changed","fragment_code_changed","vertex_parameter_changed","fragment_parameter_changed","both_stages_and_parameters_identical")})
 
-def route_measure(source,rows,*,orphan_hook=None):
+def route_measure(source,rows,*,orphan_hook=None,program_hook=None):
     from scripts.w1_recover_graphics_programs import decoded_platforms,records
     from scripts.w1_recover_depth_passes import stage_variants,variant_key,linked_program
     need(len(rows)==5 and len({r[0] for r in rows})==5 and len({r[1] for r in rows})==1)
@@ -66,6 +66,7 @@ def route_measure(source,rows,*,orphan_hook=None):
     tables=[records(parts) for platform,parts in decoded_platforms(shader) if platform==4];need(len(tables)==1);table=tables[0]
     private={};distinct,routes=domain.programs.gather(parsed,table,private,variants=stage_variants,permutation=variant_key,linker=linked_program)
     need(len(routes)==7 and private["multi_program_pairs"]==524)
+    if program_hook is not None:program_hook(parsed,table,distinct,routes,pair)
     reports=[]
     for i,(v,f,p,ov,of) in enumerate(routes):
         def mapping(items):
