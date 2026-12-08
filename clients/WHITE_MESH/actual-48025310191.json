@@ -1,0 +1,478 @@
+{
+  "run_id": 48025310191,
+  "job_id": 147336353833,
+  "head_sha": "7b00393f687ef968a4a7299ec78863edd6735677",
+  "conclusion": "success",
+  "successful_steps": 35,
+  "artifact": {
+    "id": 16153318186,
+    "size_bytes": 16239,
+    "digest": "sha256:bee7dfc898abc43f4a7f27ce70cc36dae0f6dc08c6dfa83cffd975484c28c64a",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "case_count": 3,
+    "cases": [
+      {
+        "XAPK": false,
+        "actual_engine_selected_module_pairs_verified": false,
+        "ambiguous_module_pairs": 76,
+        "both_clean_exit": true,
+        "case_index": 0,
+        "catalog_keys": 564,
+        "catalog_matched_candidate_views": 2,
+        "distinct_module_pairs": 472,
+        "four_inputs_exact": true,
+        "full_aba_pair_evidence_views": 0,
+        "game_runtime": false,
+        "historical_raster_metrics_exact": true,
+        "isolated_candidate_views": 2,
+        "layer_off_on_frames_exact": 48,
+        "marker_windows": 24,
+        "observed_draw_records": 12,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "production_modified": false,
+        "receipt_pair_exact": true,
+        "status": "OBSERVED_FIFTH_ISOLATED_VULKAN_ROUTE_CENSUS",
+        "unique_candidate_key_views": 2,
+        "views": [
+          {
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate": {
+              "added_draws": 1,
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "ISOLATED_INDEXED_DRAW_PAIR"
+            },
+            "candidate_pair_observed": true,
+            "candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "full_aba_pair_evidence": false,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 0
+          },
+          {
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate": {
+              "added_draws": 1,
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "ISOLATED_INDEXED_DRAW_PAIR"
+            },
+            "candidate_pair_observed": true,
+            "candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "full_aba_pair_evidence": false,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 1
+          }
+        ],
+        "white_mesh_repair_verified": false
+      },
+      {
+        "XAPK": false,
+        "actual_engine_selected_module_pairs_verified": false,
+        "ambiguous_module_pairs": 76,
+        "both_clean_exit": true,
+        "case_index": 1,
+        "catalog_keys": 564,
+        "catalog_matched_candidate_views": 2,
+        "distinct_module_pairs": 472,
+        "four_inputs_exact": true,
+        "full_aba_pair_evidence_views": 0,
+        "game_runtime": false,
+        "historical_raster_metrics_exact": true,
+        "isolated_candidate_views": 2,
+        "layer_off_on_frames_exact": 48,
+        "marker_windows": 24,
+        "observed_draw_records": 12,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "production_modified": false,
+        "receipt_pair_exact": true,
+        "status": "OBSERVED_FIFTH_ISOLATED_VULKAN_ROUTE_CENSUS",
+        "unique_candidate_key_views": 2,
+        "views": [
+          {
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate": {
+              "added_draws": 1,
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "ISOLATED_INDEXED_DRAW_PAIR"
+            },
+            "candidate_pair_observed": true,
+            "candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "full_aba_pair_evidence": false,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 0
+          },
+          {
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate": {
+              "added_draws": 1,
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "ISOLATED_INDEXED_DRAW_PAIR"
+            },
+            "candidate_pair_observed": true,
+            "candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "full_aba_pair_evidence": false,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 1
+          }
+        ],
+        "white_mesh_repair_verified": false
+      },
+      {
+        "XAPK": false,
+        "actual_engine_selected_module_pairs_verified": false,
+        "ambiguous_module_pairs": 76,
+        "both_clean_exit": true,
+        "case_index": 2,
+        "catalog_keys": 564,
+        "catalog_matched_candidate_views": 2,
+        "distinct_module_pairs": 472,
+        "four_inputs_exact": true,
+        "full_aba_pair_evidence_views": 0,
+        "game_runtime": false,
+        "historical_raster_metrics_exact": true,
+        "isolated_candidate_views": 2,
+        "layer_off_on_frames_exact": 48,
+        "marker_windows": 24,
+        "observed_draw_records": 12,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "production_modified": false,
+        "receipt_pair_exact": true,
+        "status": "OBSERVED_FIFTH_ISOLATED_VULKAN_ROUTE_CENSUS",
+        "unique_candidate_key_views": 2,
+        "views": [
+          {
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate": {
+              "added_draws": 1,
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "ISOLATED_INDEXED_DRAW_PAIR"
+            },
+            "candidate_pair_observed": true,
+            "candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "full_aba_pair_evidence": false,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 0
+          },
+          {
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate": {
+              "added_draws": 1,
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "ISOLATED_INDEXED_DRAW_PAIR"
+            },
+            "candidate_pair_observed": true,
+            "candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "full_aba_pair_evidence": false,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 1
+          }
+        ],
+        "white_mesh_repair_verified": false
+      }
+    ],
+    "catalog_matched_candidate_views": 6,
+    "full_aba_pair_evidence_views": 0,
+    "game_runtime": false,
+    "isolated_candidate_views": 6,
+    "layer_off_on_frames_exact": 144,
+    "marker_windows": 72,
+    "original_payload_exported": false,
+    "physical_frames": 288,
+    "physical_phone": false,
+    "production_modified": false,
+    "status": "OBSERVED_THREE_FIFTH_CASE_SELECTED_ROUTE_CENSUS",
+    "unique_candidate_key_views": 6,
+    "view_count": 6,
+    "white_mesh_repair_verified": false
+  },
+  "bundle_verify": {
+    "XAPK": false,
+    "actual_draw_capture_observed": false,
+    "actual_engine_selected_route_verified": false,
+    "actual_unity_scene_imports": 9,
+    "all_texture_signatures_invariant": true,
+    "android_scene_bundles": 9,
+    "candidate_control_module_pairs_exact": 564,
+    "candidate_scene_bundles": 3,
+    "candidate_scene_module_pairs_exact": 1692,
+    "candidate_source_identity_exact": true,
+    "case_index": 2,
+    "catalog_ambiguous_module_pairs": 76,
+    "catalog_distinct_module_pairs": 472,
+    "editor_arms": [
+      {
+        "last_scene_phase": "complete",
+        "name": "A",
+        "scene_count": 3,
+        "tracked_exact": true
+      },
+      {
+        "last_scene_phase": "complete",
+        "name": "B",
+        "scene_count": 3,
+        "tracked_exact": true
+      },
+      {
+        "last_scene_phase": "complete",
+        "name": "A_rollback",
+        "scene_count": 3,
+        "tracked_exact": true
+      }
+    ],
+    "editor_failure_category": "",
+    "editor_phase": "complete",
+    "editor_status": "OBSERVED",
+    "exact_rollback": true,
+    "game_runtime": false,
+    "local_vectors_numeric_exact": 207,
+    "material_control_bundles": 3,
+    "material_slots_exact": 81,
+    "mesh_geometry_fields_exact": 90,
+    "mesh_hierarchy_invariant": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "private_payload_unchanged": true,
+    "production_modified": false,
+    "run_id": "48025310191-1",
+    "status": "OBSERVED_FIFTH_SHADER_TRANSACTION_ABA",
+    "texture_payload_matches": 36,
+    "verified_arms": [
+      {
+        "candidate_catalog_exact_pairs": 0,
+        "name": "A",
+        "scenes": 3,
+        "slots": 27
+      },
+      {
+        "candidate_catalog_exact_pairs": 1692,
+        "name": "B",
+        "scenes": 3,
+        "slots": 27
+      },
+      {
+        "candidate_catalog_exact_pairs": 0,
+        "name": "A_rollback",
+        "scenes": 3,
+        "slots": 27
+      }
+    ]
+  },
+  "raster_views_historical_exact": true,
+  "candidate_pair_observed_and_unique_all_views": true,
+  "baseline_rollback_module_identity_verified": false
+}
