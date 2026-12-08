@@ -58,6 +58,7 @@ public static class MipImportValidation {
                 tex.SetPixels(Basis);tex.Apply(false,false);
                 var upload=tex.GetPixels();Need(upload.Length==4&&upload.Select((p,i)=>Channels(p).SequenceEqual(Channels(Basis[i]))).All(x=>x));
                 Need(tex.mipmapCount==1&&tex.width==2&&tex.height==2);
+                Need(tex.graphicsFormat==(fmt==0?UnityEngine.Experimental.Rendering.GraphicsFormat.R32G32B32A32_SFloat:UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm));
                 int initial=tex.anisoLevel;r.initialAniso[fmt]=initial;r.textureFormats[fmt]=(int)tex.graphicsFormat;
                 mat.SetTexture("_GTBasis",tex);
                 for(int arm=0;arm<8;arm++){
@@ -104,6 +105,7 @@ public static class MipImportValidation {
             Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==r.runId);r.guardVerified=true;
             r.phase="environment";r.projectColorSpace=(int)PlayerSettings.colorSpace;r.activeColorSpace=(int)QualitySettings.activeColorSpace;
             r.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;Need(r.vulkan&&r.projectColorSpace==1&&r.activeColorSpace==1);
+            Need(SystemInfo.graphicsDeviceName.IndexOf("llvmpipe",StringComparison.OrdinalIgnoreCase)>=0&&Environment.GetEnvironmentVariable("VK_ICD_FILENAMES")=="/usr/share/vulkan/icd.d/lvp_icd.x86_64.json");
             before=Snapshot();
             r.phase="legacy";LegacySamplerGrid.Run();
             r.legacyCompleted=File.Exists(Path.Combine(Priv,"legacy-result.json"));Need(r.legacyCompleted);
