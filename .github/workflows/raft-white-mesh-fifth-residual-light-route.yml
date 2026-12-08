@@ -114,7 +114,7 @@ jobs:
           from pathlib import Path
           root=Path("clients/WHITE_MESH")
           a=json.loads((root/"fifth-residual-light-route-admission.json").read_text())
-          assert a==dict(run_id=48025310191,head_sha="7b00393f687ef968a4a7299ec78863edd6735677",controls_run_id=48028362098,scope_controls_run_id=48030401167,target_cases=[0,2],intervention_scope="WITHIN_B_ONLY")
+          assert a==dict(run_id=48025310191,head_sha="7b00393f687ef968a4a7299ec78863edd6735677",controls_run_id=48028362098,scope_controls_run_id=48030401167,target_cases=[0,2],intervention_scope="WITHIN_B_ONLY",failed_run_id=48030566593,handoff_controls_run_id=48035174269)
           p=json.loads((root/"actual-48025310191.json").read_text());q=p["observation"]
           assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"])==(48025310191,147336353833,a["head_sha"],"success")
           assert q["status"]=="OBSERVED_THREE_FIFTH_CASE_SELECTED_ROUTE_CENSUS" and q["case_count"]==3 and q["layer_off_on_frames_exact"]==144 and q["game_runtime"] is False
@@ -128,6 +128,14 @@ jobs:
           assert q["status"]=="AUTHORED_FIFTH_RESIDUAL_LIGHT_ROUTE_CONTROLS" and q["errors"]==q["failures"]==0 and q["actual_guest"] is False
           p=json.loads((root/"actual-48030401167.json").read_text());q=p["observation"]
           assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["authored_controls"],p["route_regression_controls"])==(48030401167,147353635143,"031c3f8d8b715ac497be2445ec254c1435487922","success",4,13)
+          assert q["status"]=="AUTHORED_FIFTH_SOURCE_LIGHT_CONTEXT_CONTROLS" and q["errors"]==q["failures"]==0 and q["actual_source_census"] is False
+          p=json.loads((root/"actual-48030566593.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"])==(48030566593,147354196457,"28c41f10e95b73ba02b291ec487d4f05e5e6617b","failure")
+          assert p["cleanup_passed"] and p["observation"]["failure_type"]=="FileNotFoundError" and p["residual_light_rendered"] is False
+          assert p["full_stage_summary"]["full_candidate_keys"]==564 and p["full_stage_summary"]["source_rehash_gate_passed"] is True
+          p=json.loads((root/"actual-48035174269.json").read_text());q=p["observation"]
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["authored_controls"],p["route_regression_controls"])==(48035174269,147370002580,"9fed382442d30264a395aad7dc58e02eafd8e2e4","success",6,13)
+          assert p["full_stage_receipt_handoff_control_passed"] and p["bounded_failure_diagnostic_control_passed"]
           assert q["status"]=="AUTHORED_FIFTH_SOURCE_LIGHT_CONTEXT_CONTROLS" and q["errors"]==q["failures"]==0 and q["actual_source_census"] is False
           PY
           python3 -B -m tools.white_mesh_batch.wm01_fifth_residual_light_route stage --out "$RUNNER_TEMP/wm01-route-stage"
@@ -337,6 +345,17 @@ jobs:
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-multi-safe"
           timeout 7200s python3 -B -m tools.white_mesh_batch.wm01_fifth_source_light_context stage --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --out "$RUNNER_TEMP/wm01-multi-safe/aba-source.json" --run-id "$WM01_LAYOUT_RUN_ID"
+          test -s "$RUNNER_TEMP/wm01-multi-safe/full-stage.json"
+          python3 -B - "$RUNNER_TEMP/wm01-multi-safe" "$WM01_LAYOUT_RUN_ID" <<'PY'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          a=json.loads((d/"aba-source.json").read_text());f=json.loads((d/"full-stage.json").read_text())
+          assert a["run_id"]==f["run_id"]==sys.argv[2]
+          assert a["status"]=="PREPARED_FIFTH_SHADER_TRANSACTION_SOURCE" and a["full_stage_handoff_verified"] is True
+          assert f["status"]=="PREPARED_FIFTH_FULL_UNITY_IMPORT" and f["full_candidate_keys"]==564 and f["source_rehash_gate_passed"] is True
+          print("WM01_FIFTH_FULL_STAGE_HANDOFF=PASS distinct_receipts=true")
+          PY
           mkdir -p wm01-multi-layout-project/Assets/Editor wm01-multi-layout-project/{Packages,ProjectSettings}
           python3 - <<'PY'
           from pathlib import Path
