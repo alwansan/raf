@@ -1,0 +1,430 @@
+{
+  "run_id": 48012645721,
+  "job_id": 147294052144,
+  "head_sha": "b30cae5892cdf1f5f4343ccda825a134fb42902c",
+  "conclusion": "success",
+  "successful_steps": 16,
+  "authored_controls": 55,
+  "artifact": {
+    "id": 16146302041,
+    "size_bytes": 3021,
+    "digest": "sha256:8f6354a60987789f8d513be552ca4757b84feb7f0a9226e5b1d44eee1ad2b161",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "all_local_matrices_within_existing_tolerance": 3,
+    "game_runtime": false,
+    "hierarchy_gate_weakened": false,
+    "inventory_unchanged": true,
+    "local_vector_classes": {
+      "bit_exact": 58,
+      "signed_zero_only": 11
+    },
+    "material_and_texture_exact": true,
+    "material_graph_exact": 3,
+    "mesh_geometry_exact": 3,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "production_modified": false,
+    "reduced_scene_closure_exact": 3,
+    "renderer_count": 3,
+    "rows": [
+      {
+        "active_hierarchy_exact": true,
+        "actual_unity_world_verified": false,
+        "all_local_matrices_within_prior_tolerance": true,
+        "ancestor_lineage": {
+          "all_independent_ancestor_identities_exact": false,
+          "ancestor_documents_requested": 16,
+          "different_trace": 0,
+          "exact_trace": 0,
+          "trace_classes": {
+            "alias_rejected": 0,
+            "missing": 16
+          },
+          "unique_physical_trace": 0,
+          "unproved_trace": 16
+        },
+        "depth_exact": true,
+        "layer_exact": true,
+        "levels": [
+          {
+            "active": true,
+            "depth_from_renderer": 0,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 1,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 2,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 3,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 4,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 5,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 6,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 7,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          }
+        ],
+        "local_trs_vectors_exact": 21,
+        "local_trs_vectors_expected": 24,
+        "strict_hierarchy_exact": false,
+        "vector_classes": {
+          "position": {
+            "bit_exact": 8
+          },
+          "rotation": {
+            "bit_exact": 5,
+            "signed_zero_only": 3
+          },
+          "scale": {
+            "bit_exact": 8
+          }
+        },
+        "world_matrix": {
+          "exact_components": 16,
+          "max_absolute_error": 0,
+          "max_linear_error": 0,
+          "max_translation_error": 0,
+          "outside_prior_tolerance": 0,
+          "within_prior_tolerance": true
+        }
+      },
+      {
+        "active_hierarchy_exact": true,
+        "actual_unity_world_verified": false,
+        "all_local_matrices_within_prior_tolerance": true,
+        "ancestor_lineage": {
+          "all_independent_ancestor_identities_exact": false,
+          "ancestor_documents_requested": 16,
+          "different_trace": 0,
+          "exact_trace": 0,
+          "trace_classes": {
+            "alias_rejected": 0,
+            "missing": 16
+          },
+          "unique_physical_trace": 0,
+          "unproved_trace": 16
+        },
+        "depth_exact": true,
+        "layer_exact": true,
+        "levels": [
+          {
+            "active": true,
+            "depth_from_renderer": 0,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 1,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 2,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 3,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 4,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 5,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 6,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 7,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          }
+        ],
+        "local_trs_vectors_exact": 21,
+        "local_trs_vectors_expected": 24,
+        "strict_hierarchy_exact": false,
+        "vector_classes": {
+          "position": {
+            "bit_exact": 8
+          },
+          "rotation": {
+            "bit_exact": 5,
+            "signed_zero_only": 3
+          },
+          "scale": {
+            "bit_exact": 8
+          }
+        },
+        "world_matrix": {
+          "exact_components": 16,
+          "max_absolute_error": 0,
+          "max_linear_error": 0,
+          "max_translation_error": 0,
+          "outside_prior_tolerance": 0,
+          "within_prior_tolerance": true
+        }
+      },
+      {
+        "active_hierarchy_exact": true,
+        "actual_unity_world_verified": false,
+        "all_local_matrices_within_prior_tolerance": true,
+        "ancestor_lineage": {
+          "all_independent_ancestor_identities_exact": false,
+          "ancestor_documents_requested": 14,
+          "different_trace": 0,
+          "exact_trace": 0,
+          "trace_classes": {
+            "alias_rejected": 0,
+            "missing": 14
+          },
+          "unique_physical_trace": 0,
+          "unproved_trace": 14
+        },
+        "depth_exact": true,
+        "layer_exact": true,
+        "levels": [
+          {
+            "active": true,
+            "depth_from_renderer": 0,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "signed_zero_only",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 1,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 2,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 3,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 4,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "signed_zero_only",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 5,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          },
+          {
+            "active": true,
+            "depth_from_renderer": 6,
+            "local_matrix_max_absolute_error": 0,
+            "local_matrix_within_prior_tolerance": true,
+            "vector_classes": {
+              "position": "bit_exact",
+              "rotation": "bit_exact",
+              "scale": "bit_exact"
+            }
+          }
+        ],
+        "local_trs_vectors_exact": 16,
+        "local_trs_vectors_expected": 21,
+        "strict_hierarchy_exact": false,
+        "vector_classes": {
+          "position": {
+            "bit_exact": 6,
+            "signed_zero_only": 1
+          },
+          "rotation": {
+            "bit_exact": 3,
+            "signed_zero_only": 4
+          },
+          "scale": {
+            "bit_exact": 7
+          }
+        },
+        "world_matrix": {
+          "exact_components": 16,
+          "max_absolute_error": 0,
+          "max_linear_error": 0,
+          "max_translation_error": 0,
+          "outside_prior_tolerance": 0,
+          "within_prior_tolerance": true
+        }
+      }
+    ],
+    "run_id": "48012645721-1",
+    "scene_packet_admitted": false,
+    "source_rehash_gate_passed": true,
+    "status": "OBSERVED_PRESERVED_CONSUMER_HIERARCHY_GAP",
+    "strict_hierarchy_exact": 0,
+    "world_matrices_within_existing_tolerance": 3
+  }
+}
