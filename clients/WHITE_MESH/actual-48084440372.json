@@ -1,0 +1,96 @@
+{
+  "run_id": 48084440372,
+  "job_id": 147540999946,
+  "head_sha": "6ceee9f2511e842afac0cbae743c2e4d01b6c0e8",
+  "conclusion": "success",
+  "successful_steps": 13,
+  "inherited_controls": 9,
+  "specialization_controls": 5,
+  "canary_controls": 2,
+  "source_free": true,
+  "both_clean_exit": true,
+  "toolchain": {
+    "absolute_icd_library_private": true,
+    "actual_guest": false,
+    "global_install": false,
+    "icd_manifest": "lvp_icd.json",
+    "original_payload_exported": false,
+    "packages": [
+      {
+        "bytes": 1238904,
+        "name": "libvulkan-dev",
+        "package_identity_verified": true,
+        "sha256_verified": true,
+        "version": "1.3.275.0-1build1"
+      },
+      {
+        "bytes": 142010,
+        "name": "libvulkan1",
+        "package_identity_verified": true,
+        "sha256_verified": true,
+        "version": "1.3.275.0-1build1"
+      },
+      {
+        "bytes": 17498308,
+        "name": "mesa-vulkan-drivers",
+        "package_identity_verified": true,
+        "sha256_verified": true,
+        "version": "25.2.8-0ubuntu0.24.04.5"
+      },
+      {
+        "bytes": 2394874,
+        "name": "glslang-tools",
+        "package_identity_verified": true,
+        "sha256_verified": true,
+        "version": "15.1.0-2~ubuntu0.24.04.2"
+      },
+      {
+        "bytes": 4410456,
+        "name": "spirv-tools",
+        "package_identity_verified": true,
+        "sha256_verified": true,
+        "version": "2025.1~rc1-1~ubuntu0.24.04.2"
+      }
+    ],
+    "real_vulkan_render_verified": false,
+    "shared_dependencies_resolved": true,
+    "status": "PREPARED_AUTHORED_VULKAN_PRIVATE_PACKAGE_SYSROOT",
+    "unique_lavapipe_manifest": true
+  },
+  "artifact": {
+    "id": 16177962236,
+    "size_bytes": 1817,
+    "digest": "sha256:e43d9b6880f14c537358dfd0ad154b557b382e8fc1d7deea43b2f0557188d34c",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_original_specialization_observed": false,
+    "authored_only": true,
+    "cpu_vulkan": true,
+    "distinct_specialized_colors": true,
+    "draw_records": 6,
+    "exact_expected_rgba_pixels": 3072,
+    "game_runtime": false,
+    "isolated_arms": 3,
+    "mapped_values_and_offsets_exact": true,
+    "marker_windows": 12,
+    "old_schema_gate_not_reused_as_identity": true,
+    "original_module_identity_verified": false,
+    "original_payload_exported": false,
+    "paired_frames": 12,
+    "phase": "complete",
+    "physical_frames": 24,
+    "production_modified": false,
+    "raw_module_pair_exact_all_arms": true,
+    "real_vulkan": true,
+    "rollback_pixels_exact": true,
+    "run_id": "48084440372-1",
+    "specialized_pair_a_rollback_exact": true,
+    "specialized_pair_b_distinct": true,
+    "status": "OBSERVED_AUTHORED_SPECIALIZATION_CPU_VULKAN_CANARY",
+    "unmapped_padding_not_exported": true
+  }
+}
