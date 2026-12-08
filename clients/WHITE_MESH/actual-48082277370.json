@@ -1,0 +1,43 @@
+{
+  "run_id": 48082277370,
+  "job_id": 147533251039,
+  "head_sha": "6295c80abfc2fbe5a2de48e0cddc11e609f39ef2",
+  "conclusion": "failure",
+  "successful_steps": 9,
+  "failed_steps": 1,
+  "skipped_steps": 3,
+  "inherited_controls": 9,
+  "specialization_controls": 5,
+  "canary_controls": 2,
+  "failed_step": "Admit required host Vulkan packages with bounded Ubuntu-only setup",
+  "observed_missing_packages": 4,
+  "apt_cached_install_exit": 124,
+  "apt_update_exit": 0,
+  "apt_refreshed_install_exit": 124,
+  "package_download_vs_dpkg_failure_not_distinguished": true,
+  "host_canary_and_shaders_compiled": false,
+  "driver_manifest_selection_verified": false,
+  "real_vulkan_render_verified": false,
+  "artifact": {
+    "id": 16178865813,
+    "size_bytes": 692,
+    "digest": "sha256:90db4524c2e8e4dad1fb948f29d0c7194063579cca735248ef0ed9f1cde88daa",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_original_specialization_observed": false,
+    "controls": 2,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_module_identity_verified": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_SPECIALIZATION_VULKAN_CANARY_CONTROLS"
+  }
+}
