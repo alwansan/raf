@@ -3,6 +3,7 @@ The engine redirect is not an original shader key. No provider expansion, raw
 payload publication, Unity build, raster replay or production admission.
 """
 import argparse,gc,json,tempfile,unittest
+import yaml
 from unittest.mock import patch
 from collections import Counter,defaultdict
 from pathlib import Path
@@ -126,15 +127,30 @@ def export_audit(project,w,t,source_shader,matches,hits,stats,progress=None):
     progress.update(phase="same_export_material_body",material_unique_export_trace=stats["material_unique_export_trace"],material_export_trace_unproved=stats["material_export_trace_unproved"])
     ix=tx.resources.file_index(project,{p[1] for p in unique.values()}) if unique else {}
     exact={}
+    body_failures=Counter()
     for k,p in unique.items():
+        phase="material_file_or_source_keywords_unavailable"
         try:
             need(p[1] in ix and matches[k] is not None)
             asset=ix[p[1]][0];need(asset.is_file() and not asset.is_symlink() and 0<asset.stat().st_size<=8*1024*1024)
+            phase="typed_material_parse"
             raw=asset.read_bytes();need(len(raw)<=8*1024*1024);fid,typed=tx.selective.material_body(raw)
+            phase="saved_keywords_or_file_id_mismatch"
             need(fid==p[0] and tuple(sorted(bridge.graph.keywords(typed)))==matches[k])
-            need(tx.join.compare_pointer(typed["m_Shader"],p[1],st[1]) in ("exact_engine_reference","exact_physical_reference"))
+            # Pointer comparison requires lexical YAML strings, not typed ints.
+            # As in bridge.observe, read the exact class21 document via the
+            # existing strict document and duplicate-key gates.
+            phase="lexical_material_parse"
+            body=yaml.load(tx.resources.document(asset,fid,21),Loader=tx.fanout.UniqueLoader)
+            need(set(body)=={"Material"} and type(body["Material"]) is dict)
+            phase="source_shader_pointer_mismatch"
+            need(tx.join.compare_pointer(body["Material"]["m_Shader"],p[1],st[1]) in ("exact_engine_reference","exact_physical_reference"))
+            phase="material_read_drift"
+            need(asset.read_bytes()==raw)
             exact[k]=p
-        except Exception:stats["material_export_body_unproved"]+=1
+        except Exception:
+            stats["material_export_body_unproved"]+=1;body_failures[phase]+=1
+    for reason,count in body_failures.items():stats["material_body_unproved_"+reason]=count
     stats["material_export_body_exact"]=len(exact)
     need(stats["material_export_body_exact"]+stats["material_export_body_unproved"]==len(unique))
     # Only trace presence for MeshRenderer; never call it ordered export proof.
@@ -242,6 +258,15 @@ class Controls(unittest.TestCase):
                 export_audit(project,w,dict(objects=[]),sk,{k:("FIXTURE",)},hits,stats,progress)
             self.assertEqual((stats["material_unique_export_trace"],stats["material_export_body_exact"],stats["renderer_slots_with_exact_material_export"],stats["mesh_renderer_trace_unproved"]),(1,1,1,1))
             self.assertEqual(progress["phase"],"same_export_renderer_trace")
+            # A typed PPtr is not lexical evidence; a wrong actual shader
+            # must be counted, not promoted to a successful body.
+            self.assertEqual(tx.join.compare_pointer(tx.selective.material_body(raw)[1]["m_Shader"],mg,(48,g,"0")),"invalid_actual_reference")
+            mat.write_bytes(raw.replace(b"fileID: 48,",b"fileID: 49,"))
+            stats=Counter(matching_renderer_slots=1)
+            with patch.object(tx.resources,"file_index",return_value={mg:(mat,None)}):
+                export_audit(project,w,dict(objects=[]),sk,{k:("FIXTURE",)},hits,stats)
+            self.assertEqual((stats["material_export_body_exact"],stats["material_body_unproved_source_shader_pointer_mismatch"]),(0,1))
+            mat.write_bytes(raw)
             w["objects"].append(row(21,outside,2100000,mg,2,True))
             stats=Counter(matching_renderer_slots=1)
             with patch.object(tx.resources,"file_index",side_effect=AssertionError("aliased file must not be read")):
