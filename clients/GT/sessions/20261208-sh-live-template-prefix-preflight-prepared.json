@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_SOURCE_FREE_INTEGRATED_TEMPLATE_PREFIX_PREFLIGHT",
+  "as_of": "2026-12-08 Baghdad",
+  "base": "221481967f2be59ebb26ffa4d0bcc4face505168",
+  "prior_runs": [
+    48131459334,
+    48135390407
+  ],
+  "pinned_inputs": {
+    "tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp": "c6979888efcfea9d4e9808c9345b7f879b7a79d1",
+    "tools/gt_full_b46_native_arrays/sh_live_api_census/compose.py": "eb78ec15b223e7507477d3fdda7fcb9435279931",
+    "tools/gt_full_b46_native_arrays/sh_live_api_census/counts.inc": "3cdcdb1a5ffe3ecfbf6696283124518dec8f941a",
+    "tools/gt_full_b46_native_arrays/sh_live_api_census/wrappers.inc": "052a041ecde7e6a41e3de40be5102ae94c16b32f",
+    "tools/gt_full_b46_native_arrays/sh_live_api_census/verify.py": "501dca7e19aa3c0b2fc2e2300ff328d85462d23e",
+    "tools/gt_full_b46_native_arrays/sh_live_api_lifecycle/lifecycle.py": "af491be963aa9268aec71b5e9abc74ee455a64d7",
+    "tools/gt_full_b46_native_arrays/sh_template_invocation_canary/observer.inc": "eaf83201a175ec3885e3d98bb377a2ab5b722915",
+    "tools/gt_full_b46_native_arrays/sh_template_invocation_canary/main.cpp": "7e5f57ea4dd6eb00bb15131b1593aed3f6bacee4",
+    "tools/gt_full_b46_native_arrays/sh_template_invocation_canary/verify.py": "a1023d142e9164868692653ffe26c178dad5b6c5",
+    "clients/GT/sessions/20261208-sh-multiset-observer-canary-actual-48135390407.json": "449a283f78ce35600925ac80b8895362df46cd3b",
+    "clients/GT/sessions/20261208-sh-template-invocation-canary-actual-48131459334.json": "c183295f39042024e0b95ac072aeef5ca43211f4"
+  },
+  "workflow": ".github/workflows/raft-gt-sh-live-template-prefix-preflight.yml",
+  "source_root": "tools/gt_full_b46_native_arrays/sh_live_template_prefix",
+  "planned_parser_controls": 12,
+  "planned_prior_template_controls": 14,
+  "planned_native_arms": 6,
+  "scope": "Existing core lifecycle composition plus eight optional template/push wrappers; separate locked count snapshot after successful ninth core-prefix write. Authored six arms with original capture disabled; exact prior aggregate required. Actual original boundary not exercised.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "device": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe source-free preflight then integrate strict separate prefix admission in isolated original-derived workflow; no original memory reads."
+}
