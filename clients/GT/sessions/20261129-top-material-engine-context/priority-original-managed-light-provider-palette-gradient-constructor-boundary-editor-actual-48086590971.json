@@ -1,0 +1,108 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_UNITY_PUBLIC_CONSTRUCTOR_BOUNDARY_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48086590971,
+  "job": 147548641009,
+  "head": "98366246370ed5e4ed34a08dfe42c8149a13bb1a",
+  "artifact": 16177704586,
+  "artifact_sha256": "dbfcba1b27395154ee5684394aca02df5b2a7da564c9727963af560c1e087978",
+  "conclusion": "success",
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-constructor-boundary-editor-prepared.json",
+  "prepared_receipt_blob": "d3adaef12d7dd57c0b237a77cf17ca9823563ac9d",
+  "prior_run": 48078712495,
+  "verifier_controls_passed": 9,
+  "editor_predicates_passed": 13,
+  "plan_guard_run": 48086590960,
+  "plan_guard_conclusion": "success",
+  "runner_guard_run": 48086590851,
+  "runner_guard_conclusion": "success",
+  "cleanup_pass": true,
+  "independent_aggregate_pass": true,
+  "actual_observed": true,
+  "observed": {
+    "XAPK": false,
+    "aggregate_candidate_combinations": 1,
+    "all_public_controls_pass": true,
+    "callback_safety_verified": false,
+    "controls": 13,
+    "device": false,
+    "direct_constructor_candidate_combinations": 1,
+    "original_binding_verified": false,
+    "original_code_executed": false,
+    "original_native_execution_verified": false,
+    "production": false,
+    "rows": [
+      {
+        "candidates": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "direct": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matchingFamily": 1,
+        "members": 1,
+        "owner": 0,
+        "unresolvedCalls": 0
+      },
+      {
+        "candidates": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "direct": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "matchingFamily": 2,
+        "members": 2,
+        "owner": 1,
+        "unresolvedCalls": 0
+      },
+      {
+        "candidates": [
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "direct": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "matchingFamily": 3,
+        "members": 4,
+        "owner": 2,
+        "unresolvedCalls": 0
+      }
+    ],
+    "scope": "authored_editor_public_constructor_and_installed_metadata_shape_diagnostic",
+    "source_free": true
+  },
+  "original_binding_verified": false,
+  "original_code_executed": false,
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "evidence_source": "Completed job aggregate logs and artifact metadata; archive not independently downloaded.",
+  "next": "Capture exact per-owner original terminal signature and direct-call identity privately from the pinned graph, and compare with the installed editor candidate per owner, including method name, return/parameter type identity, staticness, internalcall and provider assembly version. Keep version-mismatched original call sites unbound; no remap, fallback or original execution. The unique aggregate shape combination is not exact identity. Do not repeat completed constructor/persistence controls. Then choose a productive independent restoration track if original binding remains blocked."
+}
