@@ -1,0 +1,29 @@
+{
+  "run_id": 48036991247,
+  "job_id": 147376175381,
+  "head_sha": "d84f015d7d82a0963941c4fd5031bb558861b7c6",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 7,
+  "source_free": true,
+  "artifact": {
+    "id": 16156347555,
+    "size_bytes": 361,
+    "digest": "sha256:3fcd84298c54484c6f496d2e291cd84f57f667512f3bc56977a8167b7f4ef96e",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_unity_bundle_decode": false,
+    "authored_spirv_validated_by_positive_control": true,
+    "controls": 7,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_assets_loaded": false,
+    "original_history_pixels_mocked": true,
+    "status": "AUTHORED_RESIDUAL_VERIFIER_ORCHESTRATION_CONTROLS"
+  }
+}
