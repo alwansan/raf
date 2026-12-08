@@ -1,0 +1,164 @@
+{
+  "status": "ACTUAL_ORIGINAL_DIRECT_REFERENCE_IDENTITY_SNAPSHOT_PASS",
+  "actual_observed": true,
+  "conclusion": "success",
+  "head": "7e165dfc9e0183aab031f2b26801f4c20887d029",
+  "run": 47997759562,
+  "job": 147245190669,
+  "artifact": 16140221189,
+  "artifact_sha256": "eefaaed466e238bd5b8b2935defb549a3a960d6b79f1dcfeeaf3482599fc8956",
+  "runner_guard_run": 47997759310,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47997759395,
+  "plan_guard_conclusion": "success",
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-reference-identity-census-prepared.json",
+  "prepared_receipt_blob": "f3a22712722f599b4345965b2abe8a62159d5005",
+  "prior_run": 47983727905,
+  "controls_total": 8,
+  "controls_passed": 8,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "original_source_acquired": true,
+  "actual_reference_resolution_verified": false,
+  "actual_original_import_verified": false,
+  "causal_original_registration_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "evidence_source": "Completed Actions aggregate log and artifact metadata; archive not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "actual_original_import_verified": false,
+    "actual_reference_resolution_verified": false,
+    "attribute_instantiated": false,
+    "category_by_identity_matrix": [
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "causal_original_registration_verified": false,
+    "device": false,
+    "explicit_assembly_load_performed": false,
+    "historical_metadata_and_lookup_exact_replay": true,
+    "loaded_assembly_snapshot_population": 130,
+    "loaded_full_identity_snapshot": true,
+    "loaded_identity_counts": [
+      35,
+      0,
+      1,
+      0
+    ],
+    "loaded_identity_states": [
+      "unique_exact",
+      "multiple_exact",
+      "name_only",
+      "not_loaded"
+    ],
+    "nonconcrete_flag_mask_counts": [
+      85,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nonconcrete_flags_meaning": [
+      "abstract",
+      "contains_generic_parameters",
+      "not_class"
+    ],
+    "original_151_provider_catalog_authenticated": true,
+    "original_21_dlls_exact": true,
+    "original_method_invoked": false,
+    "production": false,
+    "provider_scope_counts": [
+      11,
+      25,
+      0
+    ],
+    "provider_scopes": [
+      "staged_21_filename",
+      "catalog_only_filename",
+      "not_in_catalog_filename"
+    ],
+    "reference_category_counts": [
+      2,
+      0,
+      1,
+      20,
+      0,
+      6,
+      7
+    ],
+    "reference_count": 36,
+    "same_name_candidate_collision_rows": 0,
+    "scope": "original_target_direct_reference_identity_snapshot",
+    "scope_by_identity_matrix": [
+      [
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        24,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "static_reference_name_version_replay": true,
+    "unique_exact_original_catalog_sha_rows": 11,
+    "unique_exact_readable_file_rows": 35,
+    "unique_exact_staged_sha_rows": 11
+  },
+  "next": "Exact original plugin lookup remains null after identity snapshot despite 35/36 exact loaded identities, one core system same-name difference, zero missing. Test actual bounded synchronous target DLL reimport after loaded reflection and reference census, with before/repeat/after/repeat, exact DLL/meta/GUID, same importer settings, no deliberate original method or asset instance invocation, lock reload during observation. If no response, classify the importer name/type mapping and precise identity difference, do not replace core runtime DLL or infer cause."
+}
