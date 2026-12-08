@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Same-run first real Player observation, never an APK delivery. No fabricated
+# camera, scene force-load, synthetic game or guessed menu interactions.
+set -euo pipefail
+umask 077
+test "$GITHUB_REPOSITORY" = alwansan/raf
+test "$GITHUB_REF" = refs/heads/experiment/raft-in-game-proof
+d="$GITHUB_WORKSPACE/proof-native-private"
+safe="$RUNNER_TEMP/wm01-scope-safe"
+apk="$(find "$d/builds" -type f -name '*.apk' -print -quit)"
+test -n "$apk" && test -s "$apk"
+test "$(find "$d/builds" -type f -name '*.apk' | wc -l)" -eq 1
+obb="$(find "$d/builds" -type f -name '*.obb' -print -quit)"
+test -n "$obb" && test -s "$obb"
+test "$(find "$d/builds" -type f -name '*.obb' | wc -l)" -eq 1
+phase=package_audit
+trap 'rc=$?; printf "RAFT_INDEPENDENT_GUEST_END phase=%s exit=%s\n" "$phase" "$rc"; if [ -n "$emu_pid" ]; then kill "$emu_pid" 2>/dev/null || true; fi' EXIT
+emu_pid=
+sdk="$ANDROID_HOME"
+export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$sdk/build-tools/35.0.0:$PATH"
+phase=guest_dependencies
+test -c /dev/kvm
+sudo chmod a+rw /dev/kvm
+# Reuse the official API35 x86_64 Google APIs image (historical translated
+# ARM64 guest); do not claim native ARM64 or Vulkan until observed.
+image='system-images;android-35;google_apis;x86_64'
+timeout 600s sdkmanager "$image" platform-tools emulator 'build-tools;35.0.0' > "$d/sdk-private.log" 2>&1
+phase=package_audit
+apksigner verify "$apk" > "$d/signature-private.log" 2>&1
+python3 - "$apk" "$obb" "$safe/package-safe.json" <<'PY'
+import hashlib,json,sys,zipfile
+from pathlib import Path
+a,b,o=map(Path,sys.argv[1:])
+with zipfile.ZipFile(a) as z:
+    names=set(z.namelist())
+    assert "lib/arm64-v8a/libunity.so" in names and "lib/arm64-v8a/libil2cpp.so" in names
+with zipfile.ZipFile(b) as z:
+    assert len(z.namelist())>0
+def digest(p):
+    with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+q=dict(apk_bytes=a.stat().st_size,obb_bytes=b.stat().st_size,apk_sha256=digest(a),obb_sha256=digest(b),signature_verified=True,arm64_unity_il2cpp_present=True,private_package=True,delivery_authorized=False,runtime_verified=False)
+o.write_text(json.dumps(q,sort_keys=True)+"\n")
+print("RAFT_INDEPENDENT_PRIVATE_PACKAGE "+json.dumps(q,sort_keys=True))
+PY
+phase=emulator_boot
+export ANDROID_AVD_HOME="$d/avd"
+mkdir "$ANDROID_AVD_HOME"
+printf 'no\n' | avdmanager create avd -n raft-proof -k "$image" -p "$ANDROID_AVD_HOME/raft-proof.avd" --force > "$d/avd-private.log" 2>&1
+emulator -avd raft-proof -partition-size 12288 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -accel on > "$d/guest-private.log" 2>&1 &
+emu_pid=$!
+export ANDROID_SERIAL=emulator-5554
+booted=0
+for i in $(seq 1 100); do
+  if [ "$(timeout 8s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then booted=1;break;fi
+  kill -0 "$emu_pid" 2>/dev/null || exit 2
+  sleep 5
+done
+test "$booted" = 1
+abis="$(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"
+case "$abis" in *arm64-v8a*) ;; *) echo 'RAFT_INDEPENDENT_GUEST arm64TranslationAdvertised=false';exit 2;; esac
+phase=install
+pkg="$(aapt dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n1)"
+version="$(aapt dump badging "$apk" 2>/dev/null | sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" | head -n1)"
+test "$pkg" = com.alwansan.raft.androidtest
+test -n "$version"
+timeout 300s adb install "$apk" > "$d/install-private.log" 2>&1
+adb shell mkdir -p "/sdcard/Android/obb/$pkg"
+timeout 300s adb push "$obb" "/sdcard/Android/obb/$pkg/main.$version.$pkg.obb" > "$d/obb-private.log" 2>&1
+phase=start
+adb logcat -c
+timeout 30s adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > "$d/start-private.log" 2>&1
+# Observe actual normal startup. No assertion that startup means world entry.
+phase=observe
+for i in $(seq 1 30); do
+  sleep 10
+  timeout 20s adb logcat -d -v brief > "$d/runtime-private.log" 2>&1 || true
+  if grep -q 'RAFT_PROOF_TARGET_STABLE_CALLBACKS' "$d/runtime-private.log"; then break;fi
+done
+python3 - "$d/runtime-private.log" "$safe/runtime-safe.json" <<'PY'
+import json,re,sys
+from pathlib import Path
+s=Path(sys.argv[1]).read_text(errors="replace")
+q=dict(android_guest=True,arm64_translated_guest=True,original_game_started=True,
+ unity_vulkan_log=bool(re.search(r"(?i)(?:GfxDevice.*Vulkan|Vulkan.*device|Vulkan API)",s)),
+ target_observer_ready="RAFT_PROOF_TARGET_OBSERVER_READY" in s,
+ target_camera_submission="RAFT_PROOF_TARGET_CAMERA_SUBMISSION" in s,
+ target_stable_callbacks="RAFT_PROOF_TARGET_STABLE_CALLBACKS" in s,
+ target_binding_rejected="RAFT_PROOF_TARGET_BINDING_REJECTED" in s,
+ actual_gpu_draw_verified=False,pixel_proof=False,white_mesh_repair_verified=False,
+ fatal_exception_count=len(re.findall(r"FATAL EXCEPTION|Fatal signal [0-9]+",s)))
+Path(sys.argv[2]).write_text(json.dumps(q,sort_keys=True)+"\n")
+print("RAFT_INDEPENDENT_RUNTIME_STARTUP "+json.dumps(q,sort_keys=True))
+PY
+phase=complete
+# This job is not a successful repair proof, even if callbacks were observed.
