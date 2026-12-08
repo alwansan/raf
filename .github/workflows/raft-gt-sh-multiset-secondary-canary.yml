@@ -1,0 +1,102 @@
+name: GT source-free Vulkan ordered multiset and secondary command pixel calibration (CPU Vulkan)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-multiset-secondary-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/**'
+permissions:
+  contents: read
+jobs:
+  canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert
+            /clients/GT/sessions/20261208-sh-template-invocation-canary-actual-48131459334.json
+            /.github/workflows/raft-gt-sh-multiset-secondary-canary.yml
+      - name: Authenticate authored inputs and exact prior route evidence
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp)" = 05b1244f554764feea1f4b74e7462ddcc3c83aa5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert)" = cf9439247be3b6d572baab94cbd010b66806c3f3
+          test "$(git hash-object clients/GT/sessions/20261208-sh-template-invocation-canary-actual-48131459334.json)" = c183295f39042024e0b95ac072aeef5ca43211f4
+          for p in tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/compose.py tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/uniforms.frag tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/verify.py; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "HEAD:$p")"
+          done
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261208-sh-template-invocation-canary-actual-48131459334.json"));q=r["observed"]
+          assert r["run"]==48131459334 and r["conclusion"]=="success" and r["cleanup_pass"] and r["independent_aggregate_pass"]
+          assert q["exact_invocations"]==10 and q["lookup_only_zero_calls"] and not q["original_binding_verified"]
+          PY
+          python3 -B tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/verify.py --selftest
+      - name: Install signed public compiler and CPU Vulkan
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools spirv-cross
+      - name: Compile authored multiset secondary diagnostic
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/gt-sh-multiset-secondary"
+          mkdir -p "$d/raw"
+          python3 -B tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/compose.py tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp "$d/main.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$d/main.cpp" -lvulkan -o "$d/probe"
+          glslangValidator -V --target-env vulkan1.1 -S vert tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert -o "$d/vert.spv"
+          glslangValidator -V --target-env vulkan1.1 -S frag tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/uniforms.frag -o "$d/frag.spv"
+          spirv-val --target-env vulkan1.1 "$d/vert.spv"
+          spirv-val --target-env vulkan1.1 "$d/frag.spv"
+          spirv-cross "$d/frag.spv" --reflect > "$d/reflect.json"
+      - name: Draw joint split rebind secondary and pool reset cases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-multiset-secondary"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          timeout 90s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/raw" | tee "$d/execute.log"
+          grep -Fxq GT_SH_MULTISET_CPU_VULKAN=true "$d/execute.log"
+          grep -Fxq GT_SH_MULTISET_CASES_COMPLETED=10 "$d/execute.log"
+          python3 -B tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/verify.py --raw "$d/raw" --reflection "$d/reflect.json" --report "$RUNNER_TEMP/gt-sh-multiset-secondary-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-multiset-secondary-safe.json").read_text())
+          assert q["cases"]==10 and q["draw_cases"]==8 and q["clear_cases"]==2 and q["exact_pixel_vectors"]==1280 and q["exact_float_lanes"]==5120
+          assert all(q[k] is True for k in ("ordered_dynamic_array_verified","split_vs_joint_bind_verified","nonzero_firstset_rebind_verified","secondary_draw_equivalence_verified","secondary_pool_reset_rerecord_pixels_verified","restoration_verified","authored_spirv_abi_verified"))
+          assert all(q[k] is False for k in ("original_source_acquired","original_runtime_descriptor_values_verified","original_binding_verified","general_command_lifetime_verified","complete_api_coverage_verified","production","device","XAPK"))
+          print("GT_SH_MULTISET_SECONDARY_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove authored temporary resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-multiset-secondary"
+          test ! -e "$RUNNER_TEMP/gt-sh-multiset-secondary" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_MULTISET_SECONDARY_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-sh-multiset-secondary-safe
+          path: ${{ runner.temp }}/gt-sh-multiset-secondary-safe.json
+          if-no-files-found: error
+          retention-days: 7
