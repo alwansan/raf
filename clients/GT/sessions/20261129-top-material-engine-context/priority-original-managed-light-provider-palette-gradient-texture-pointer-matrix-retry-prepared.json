@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_ORIGINAL_NATIVE_PNG_NATIVE_POINTER_MATRIX_CALIBRATED_RETRY",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48047102722,
+  "runner_guard_run": 48047102708,
+  "head": "368f10e7ddaa9ed9f1f98a1df8a8305b98cbbf96",
+  "prior_original_matrix_failure": 48040809537,
+  "prior_source_free_transition_pass": 48045622254,
+  "editor_blob": "a9b2c51bf0ea5f28aa42983bf3700ddf5e18a28e",
+  "scope": "Repeat exact original BC1 and exported PNG/meta authenticated source replay. Preserve exact original GUID/local ID and type3 pointer; use unique witness files and calibrated canonical serializer parsing, actual physical deletion and OnlyExistingAssets checks after synchronous refresh rather than requiring historical GUID lookup empty. Publish allowlisted partial phase/rows even on failure, independently verify full matrix if completed. Type2 is a diagnostic witness only, no original pointer remap or original Gradient load.",
+  "actual_observed": false,
+  "original_pointer_remapped": false,
+  "original_gradient_asset_loaded": false,
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe exact native/PNG/native matrix. If type3 fails only native and type2 succeeds while canonical original PNG type3 resolves, design explicit reviewed relocation plan or source-preserving importer path; no silent pointer rewrite. Continue three unresolved direct call owners and two implicit initializer owners from 48045858608 separately."
+}
