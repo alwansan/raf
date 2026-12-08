@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_EXACT_OWNER_AND_ECMA335_SIGNATURE_ELEMENT_CENSUS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48044263919,
+  "runner_guard_run": 48044263863,
+  "head": "28576ebd21146d26199cbc519c80865bcd01d0d4",
+  "prior_identity_run": 48042311811,
+  "tool_blob": "a93a602c91b9eb0fdada38d419ca1c49cf5e1d97",
+  "compose_blob": "71e5230ae0c75fba87bf3414c953a0e266d141a0",
+  "planned_new_controls": 9,
+  "checked_checkout_refs": 135,
+  "scope": "Exact original managed 151-provider replay. Distinguish ECMA-335 encoded primitive signature elements from named-type identities, with strict owner identity and explicit type forwarders retained. Record caller/definition unresolved signature leaves, exact endpoint matches and body categories; no name-only fallback, transitive/callback-safety inference or original asset loading.",
+  "actual_observed": false,
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Verify controls and actual partition; if resolved, inspect direct callee bodies and bounded transitive calls, preserving native boundaries."
+}
