@@ -1,0 +1,78 @@
+{
+  "status": "ACTUAL_ORIGINAL_CONSTRUCTOR_NATIVE_SURFACE_METADATA_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48078712495,
+  "job": 147520587811,
+  "head": "506d38bf876c8da06071bb252547fb1784b61a01",
+  "artifact": 16176765291,
+  "artifact_sha256": "555693498a3f5d8be4f79ff58c195134a7921b4f7f147e9bb9ca842561e12d00",
+  "conclusion": "success",
+  "controls_passed": 2,
+  "cleanup_pass": true,
+  "independent_aggregate_pass": true,
+  "prior_graph_replayed": true,
+  "actual_observed": true,
+  "observed": {
+    "XAPK": false,
+    "callback_safety_verified": false,
+    "candidate_binding_admitted": false,
+    "census": {
+      "byref_parameter_sites": 0,
+      "constructor_sites": 0,
+      "distinct_methods": 3,
+      "distinct_types": 3,
+      "instance_sites": 0,
+      "known_api_families": {
+        "curve_cleanup": 0,
+        "curve_init": 0,
+        "gradient_cleanup": 0,
+        "gradient_init": 1,
+        "other": 1,
+        "scriptable_create": 1
+      },
+      "nonpublic_sites": 3,
+      "other_member_sites": 3,
+      "owners": {
+        "animation_curve": 1,
+        "gradient": 1,
+        "material": 0,
+        "object": 0,
+        "other": 0,
+        "other_unity": 0,
+        "scriptable_object": 1,
+        "texture2d": 0
+      },
+      "parameter_counts": {
+        "one": 2,
+        "three_or_more": 0,
+        "two": 0,
+        "zero": 1
+      },
+      "public_sites": 0,
+      "returns": {
+        "bool": 0,
+        "intptr": 2,
+        "other": 0,
+        "primitive": 0,
+        "reference": 0,
+        "void": 1
+      },
+      "sites": 3,
+      "static_sites": 3
+    },
+    "device": false,
+    "native_execution_verified": false,
+    "original_graph_resolution_changed": false,
+    "production": false,
+    "providers": 151,
+    "scope": "bounded_original_native_internalcall_metadata_surface",
+    "unbound_candidate_ret_only": true
+  },
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "evidence_source": "Completed job aggregate logs and artifact metadata; archive not independently downloaded.",
+  "next": "Use a source-free Unity 2021.3.45f2 authored constructor-boundary probe: compare installed engine managed API metadata against the exact three terminal shape categories and test public Gradient, AnimationCurve and ScriptableObject construction/persistence with independent positive and negative controls; do not invoke nonpublic internalcalls directly or claim same original binding. AnimationCurve other API family remains unclassified. Reuse prior Gradient payload evidence, avoid repeating the combined projection; original class/provider version binding, full serialized schema and callback safety remain blocked."
+}
