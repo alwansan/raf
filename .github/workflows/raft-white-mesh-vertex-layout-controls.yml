@@ -25,4 +25,4 @@ jobs:
       - name: Verify authored vertex descriptor and stream contracts without source or Unity
         run: |
           set -euo pipefail
-          python3 -B -m unittest tools.white_mesh_batch.wm01_vertex_layout_contract -v
+          python3 -B -m unittest tools.white_mesh_batch.wm01_vertex_layout_contract tools.white_mesh_batch.wm01_vertex_layout_observation -v
