@@ -1,0 +1,204 @@
+{
+  "run_id": 48048606990,
+  "job_id": 147416177481,
+  "head_sha": "a202ea63a1aa6bcc14870d2829d1e52cbd1296c3",
+  "conclusion": "success",
+  "successful_steps": 17,
+  "artifact": {
+    "id": 16162936643,
+    "size_bytes": 3592,
+    "digest": "sha256:66ed4aade163bcabca785de3d7cb9eab1583dc306fadbc26318cf4a72fd23909",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_unity_build": false,
+    "actual_vertex_bounds_verified": false,
+    "additional_source_owners_acquired": false,
+    "additional_stream_providers_acquired": false,
+    "cases": [
+      {
+        "all_active_lights_outside_serialized_range": true,
+        "case_index": 0,
+        "counts": {
+          "active_lights": 106,
+          "mask_not_admitted": 0,
+          "transform_unproved": 0,
+          "world_transform_admitted": 106
+        },
+        "geometrically_excluded_count": 106,
+        "not_geometrically_excluded_count": 0,
+        "outside_range_count": 106,
+        "point_range_classes": {
+          "outside_serialized_range": 105
+        },
+        "source_mesh_edge_exact": true,
+        "source_world_bounds_serialized_affine_enclosure": true,
+        "spot_cone_classes": {},
+        "spot_range_classes": {
+          "outside_serialized_range": 1
+        }
+      },
+      {
+        "all_active_lights_outside_serialized_range": true,
+        "case_index": 1,
+        "counts": {
+          "active_lights": 106,
+          "mask_not_admitted": 0,
+          "transform_unproved": 0,
+          "world_transform_admitted": 106
+        },
+        "geometrically_excluded_count": 106,
+        "not_geometrically_excluded_count": 0,
+        "outside_range_count": 106,
+        "point_range_classes": {
+          "outside_serialized_range": 105
+        },
+        "source_mesh_edge_exact": true,
+        "source_world_bounds_serialized_affine_enclosure": true,
+        "spot_cone_classes": {},
+        "spot_range_classes": {
+          "outside_serialized_range": 1
+        }
+      },
+      {
+        "all_active_lights_outside_serialized_range": false,
+        "case_index": 2,
+        "counts": {
+          "active_lights": 106,
+          "mask_not_admitted": 0,
+          "transform_unproved": 0,
+          "world_transform_admitted": 106
+        },
+        "geometrically_excluded_count": 105,
+        "not_geometrically_excluded_count": 1,
+        "outside_range_count": 105,
+        "point_range_classes": {
+          "outside_serialized_range": 105
+        },
+        "source_mesh_edge_exact": true,
+        "source_world_bounds_serialized_affine_enclosure": true,
+        "spot_cone_classes": {
+          "cone_possible_or_origin_in_enclosure": 1
+        },
+        "spot_range_classes": {
+          "box_inside_serialized_range": 1
+        }
+      }
+    ],
+    "exact_renderer_graphs": 3,
+    "game_runtime": false,
+    "lighting_dependencies": {
+      "baked_lightmap_sampling_verified": false,
+      "cases": [
+        {
+          "case_index": 0,
+          "cast_shadows": "1",
+          "dynamic_lightmap_index_state": "none",
+          "dynamic_lightmap_offset_finite": true,
+          "light_probe_usage": "1",
+          "probe_anchor": "null",
+          "probe_volume_override": "null",
+          "receive_shadows": true,
+          "reflection_probe_usage": "1",
+          "static_lightmap_index_state": "none",
+          "static_lightmap_offset_finite": true
+        },
+        {
+          "case_index": 1,
+          "cast_shadows": "1",
+          "dynamic_lightmap_index_state": "none",
+          "dynamic_lightmap_offset_finite": true,
+          "light_probe_usage": "1",
+          "probe_anchor": "null",
+          "probe_volume_override": "null",
+          "receive_shadows": true,
+          "reflection_probe_usage": "1",
+          "static_lightmap_index_state": "none",
+          "static_lightmap_offset_finite": true
+        },
+        {
+          "case_index": 2,
+          "cast_shadows": "1",
+          "dynamic_lightmap_index_state": "none",
+          "dynamic_lightmap_offset_finite": true,
+          "light_probe_usage": "1",
+          "probe_anchor": "null",
+          "probe_volume_override": "null",
+          "receive_shadows": true,
+          "reflection_probe_usage": "1",
+          "static_lightmap_index_state": "none",
+          "static_lightmap_offset_finite": true
+        }
+      ],
+      "light_probe_sampling_verified": false,
+      "lightmap_settings": {
+        "lightmap_pointer_role_counts": {},
+        "lightmaps_mode": "1",
+        "pointer_roles": {
+          "known_roles": {
+            "m_LightProbes": "null",
+            "m_LightingSettings": "typed_expected"
+          },
+          "other_direct_pointer_status_counts": {}
+        },
+        "serialized_lightmap_count": 0
+      },
+      "original_runtime_lighting_verified": false,
+      "reflection_payload_verified": false,
+      "render_settings": {
+        "all_three_trilight_colors_finite": true,
+        "ambient_intensity_positive": true,
+        "color_fields": {
+          "m_AmbientEquatorColor": "finite",
+          "m_AmbientGroundColor": "finite",
+          "m_AmbientSkyColor": "finite",
+          "m_FogColor": "finite",
+          "m_IndirectSpecularColor": "finite"
+        },
+        "enum_fields": {
+          "m_AmbientMode": "1",
+          "m_DefaultReflectionMode": "0",
+          "m_FogMode": "3"
+        },
+        "fog_enabled": false,
+        "pointer_roles": {
+          "known_roles": {
+            "m_CustomReflection": "null",
+            "m_SkyboxMaterial": "typed_expected",
+            "m_SpotCookie": "builtin_owner_unavailable",
+            "m_Sun": "null"
+          },
+          "other_direct_pointer_status_counts": {
+            "null": 1,
+            "typed_other": 1
+          }
+        },
+        "reflection_intensity_positive": true,
+        "scalar_fields": {
+          "m_AmbientIntensity": "finite",
+          "m_FlareFadeSpeed": "finite",
+          "m_FlareStrength": "finite",
+          "m_FogDensity": "finite",
+          "m_HaloStrength": "finite",
+          "m_LinearFogEnd": "finite",
+          "m_LinearFogStart": "finite",
+          "m_ReflectionIntensity": "finite"
+        },
+        "trilight_colors_all_equal": false
+      },
+      "serialized_ambient_contract_observed": true
+    },
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production_modified": false,
+    "run_id": "48048606990-1",
+    "runtime_contribution_verified": false,
+    "source_light_context_historical_exact": true,
+    "source_rehash_gate_passed": true,
+    "status": "OBSERVED_FIFTH_SOURCE_SPATIAL_AND_DEPENDENCIES"
+  }
+}
