@@ -253,7 +253,7 @@ def exact_case(arms):
     need(len(arms)==3)
     return all(x is not None and x.get("geometry_exact") is True for x in arms) and invariant_case(arms)
 
-def verify(a,o):
+def verify(a,o,*,scene_hook=None):
     history();s=load(a.prepare);need(s["status"]=="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA" and s["byte_exact_inverse"])
     p=load(ROOT/"input.json");r=load(ROOT/"receipt.json")
     o.update(editor_status=r["status"],editor_phase=r["phase"],editor_failure_category=r.get("failure_category"),editor_arms=[dict(name=x.get("name"),tracked_exact=x.get("tracked_exact"),scene_count=len(x.get("scenes",[])),last_scene_phase=x["scenes"][-1]["phase"] if x.get("scenes") else None) for x in r.get("arms",[])])
@@ -278,7 +278,7 @@ def verify(a,o):
             progress=dict(arm=name,case_index=q["case_index"],check="entry",complete=False)
             o["scene_checks"].append(progress)
             try:
-                row=scene(p,q,z,arm,packet,ref,a.decoder,oracle,progress=progress)
+                row=(scene if scene_hook is None else scene_hook)(p,q,z,arm,packet,ref,a.decoder,oracle,progress=progress)
                 progress["complete"]=row["geometry_exact"]
             except Exception as e:
                 progress["failure_type"]=type(e).__name__;row=None
