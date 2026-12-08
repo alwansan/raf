@@ -1,0 +1,60 @@
+name: GT SH Private last-write leaf provenance controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-priority-sh-private-overwrite-provenance-controls.yml
+      - tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-private-overwrite-provenance-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout authored tools and count-only receipt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py
+            /tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py
+            /tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py
+            /clients/GT/sessions/20261208-sh-paired-member-access-chain-actual-47966052539.json
+      - name: Authenticate historical overlapping writes and no new edges
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py)" = 46dd6074d640d885b30cf3e25215bd4cc3303439
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py)" = 28b38d1819b18a1579dcc1e8a4d8a51959a1792e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py)" = a94d031523383317f75ecc47a98f278404d8c1ba
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-access-chain-actual-47966052539.json)" = 64cfc3611b5e968cf74acfca1a8bf544309664f1
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261208-sh-paired-member-access-chain-actual-47966052539.json"))
+          assert p["run"]==47966052539 and p["job"]==147140046585 and p["conclusion"]=="success"
+          assert p["cleanup_pass"] and p["independent_aggregate_pass"] and p["exact_prior_aggregate_replayed"]
+          q=p["observed"];t=q["paired_member_access_chain_totals"]
+          assert len(q["stage_reports"])==8 and q["admitted_layout_stages"]==0
+          assert t["historical_rejected_store_occurrences"]==t["historical_rejected_load_occurrences"]==24
+          assert t["store_partition"]==[0,0,0,24,0] and t["rejected_reads"]==[0,0,0,24,0]
+          assert t["exact_reload_candidates"]==t["component_reload_candidates"]==0
+          assert all(r["paired_member_access_chain_diagnostic"]["rejected_read_occurrences"]==(12 if r["mask"]==3 and r["stage"]=="fragment" else 0) for r in q["stage_reports"])
+          assert all(t[k] is False for k in ("new_memory_edges_followed","runtime_binding_verified","semantic_identity_verified","output_causality_verified"))
+          print("GT_SH_PRIVATE_OVERWRITE_PROVENANCE_PRIOR_PIN_PASS")
+          PY
+      - name: Verify exact typed leaf ownership and fail-closed boundaries
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py 2>&1 | tee "$RUNNER_TEMP/gt-sh-overwrite-provenance-controls.log"
+          test "$(grep -xc GT_SH_PRIVATE_OVERWRITE_PROVENANCE_FIXTURE_PASS=24 "$RUNNER_TEMP/gt-sh-overwrite-provenance-controls.log")" = 1
+          test ! -e zip2-original && test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private && test ! -e Raft
+          echo GT_SH_PRIVATE_OVERWRITE_PROVENANCE_SOURCE_FREE_PASS
