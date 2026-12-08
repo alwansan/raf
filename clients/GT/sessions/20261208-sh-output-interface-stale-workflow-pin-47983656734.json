@@ -1,0 +1,18 @@
+{
+  "status": "FAILED_CLOSED_STALE_WORKFLOW_PIN_AFTER_ADAPTER_UPDATE",
+  "run": 47983656734,
+  "job": 147198723211,
+  "head": "2c7c9494da88d3115d8516824c98b75c935b35dc",
+  "conclusion": "failure",
+  "failure_stage": "authored_input_authentication_before_original_acquisition",
+  "expected_stale_adapter_blob": "8c9f6fea442fd3b296e76f5dbf667e815491758f",
+  "actual_corrected_adapter_blob": "f28cd8ea4cd81f7a7cd15558fa5160aa3a8b4f1a",
+  "original_acquisition_skipped": true,
+  "cleanup_pass": true,
+  "actual_observed": false,
+  "corrected_workflow_head": "42a3929a613d6881524fa0263af16fd423596a20",
+  "corrected_run": 47983676286,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
