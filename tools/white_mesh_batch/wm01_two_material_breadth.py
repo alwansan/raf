@@ -142,6 +142,35 @@ def editor_source(s):
         need(s.count(a)==1);s=s.replace(a,b)
     return s
 
+def extend_player(s):
+    # Null normal slot is a legitimate source state. Preserve every other
+    # material/texture check; never bind a fabricated default normal texture.
+    s=normal.extend_player(s)
+    start='   var bump=input.materials[0].slots.Single(s=>s.name=="_BumpMap");'
+    end='   Need(arm.shader_names_exact==1&&arm.shader_supported_rows==1);'
+    need(s.count(start)==s.count(end)==1 and "bump_null_exact" not in s)
+    a=s.index(start);b=s.index(end,a)
+    old=s[a:b]
+    need('Need(bump.texture>=0&&bump.texture<input.textures.Length);' in old and 'arm.bump_exposed=m0.HasProperty("_BumpMap");Need(arm.bump_exposed);' in old)
+    # Keep the entire proven nonnull branch byte-for-byte except indentation.
+    new='   var bumpSlot=input.materials[0].slots.Single(s=>s.name=="_BumpMap");\n   if(bumpSlot.texture<0){\n     Need(bumpSlot.texture==-1&&!input.normal_native);arm.bump_exposed=mats[0].HasProperty("_BumpMap");Need(arm.bump_exposed);arm.bump_null_exact=mats[0].GetTexture("_BumpMap")==null;Need(arm.bump_null_exact);\n   }else{\n'+old+'   }\n'
+    s=s[:a]+new+s[b:]
+    a='public LayoutObs layout_before,layout_after;'
+    need(s.count(a)==1);return s.replace(a,a+'public bool bump_null_exact;')
+
+def guest_arm(x,p,depth):
+    from tools.white_mesh_batch import wm01_astc_shader_factorial_runtime as factor
+    bump=next(s for s in p["materials"][0]["slots"] if s["name"]=="_BumpMap")
+    need(p["normal_native"] is False)
+    if bump["texture"]>=0:
+        need(x["bump_null_exact"] is False);factor.guest_arm(x,p,depth);return
+    need(bump["texture"]==-1 and x["bump_null_exact"] is True and x["bump_texture_shape_exact"] is False and x["bump_exposed"] is True)
+    need(x["name"]==p["name"] and factor.prior_scene.admit_scene_state(x) and all(x[k] is True for k in factor.runtime.ARM_FLAGS))
+    need(x["hierarchy_depth"]==depth and x["shader_names_exact"]==x["shader_supported_rows"]==x["keyword_rows_exact"]==1)
+    slots=p["materials"][0]["slots"];nonnull=sum(s["texture"]>=0 for s in slots)
+    need(len(slots)==x["exposed_slot_rows"]==x["uv_exact"]==9 and x["nonnull_exact"]==x["texture_partition"]==x["texture_shapes_exact"]==nonnull==len(p["textures"]) and x["null_exact"]==9-nonnull)
+    need(x["bump_native_expected"] is x["native_bump_exact"] is x["bump_sampler_exact"] is False)
+
 def prepare(a,o):
     history();p=load(aba.ROOT/"input.json");packet_shape(p,a.sample_index)
     s=load(a.source);need(s["run_id"]==p["run_id"]==a.run_id and s["sample_index"]==a.sample_index)
@@ -241,6 +270,13 @@ class Controls(unittest.TestCase):
             q["control_checks"]=[dict(arm=n,complete=True,texture_count=1) for n in aba.NAMES];gate(q,"fixture",p)
             for bad in (dict(q,strict_original_geometry_admitted=not strict),dict(q,sample_index=2),dict(q,game_runtime=True),dict(q,scene_checks=q["scene_checks"][:-1])):
                 with self.assertRaises(ValueError):gate(bad,"fixture",p)
+    def test_player_preserves_nonnull_normal_and_exact_null_branch(self):
+        from tools.white_mesh_batch import wm01_new_material_shader_raster as raster
+        src=raster.player_source();out=extend_player(src)
+        a=src.index('   var bump=input.materials[0].slots.Single(s=>s.name=="_BumpMap");');b=src.index('   Need(arm.shader_names_exact==1&&arm.shader_supported_rows==1);',a)
+        self.assertIn(src[a:b],out);self.assertIn('arm.bump_null_exact=mats[0].GetTexture("_BumpMap")==null',out)
+        self.assertIn("ObserveLayout(mesh)",out);self.assertIn("48L*Size*Size*4",out)
+        with self.assertRaises(ValueError):extend_player(out)
     def test_packet_scope_rejects_third_sample_and_wrong_cardinality(self):
         p=self.fixture(2);packet_shape(p,2)
         with self.assertRaises(ValueError):packet_shape(p,3)
