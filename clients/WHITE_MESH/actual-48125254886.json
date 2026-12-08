@@ -1,0 +1,39 @@
+{
+  "run_id": 48125254886,
+  "job_id": 147686380750,
+  "head_sha": "33ecc1840911936870563f5cdb77cba6585a4d01",
+  "conclusion": "failure",
+  "authored_controls": 48,
+  "source_free_controls_passed": true,
+  "source_acquisition_and_export_stage_entered": true,
+  "cleanup_passed": true,
+  "artifact": {
+    "id": 16196952540,
+    "size_in_bytes": 2383,
+    "digest": "sha256:bdecbbf9c8141781702f9adac90b0fd649f31f68bc092ca21991f95d24992cda",
+    "metadata_verified": true,
+    "zip_opened_independently": false
+  },
+  "observation": {
+    "status": "INCONCLUSIVE",
+    "phase": "cohort_renderer_trace_join",
+    "failure_type": "ValueError",
+    "failure_reason": "private_failure",
+    "matching_source_materials": 450,
+    "additional_source_materials": 445,
+    "material_export_body_exact": 449,
+    "material_export_trace_unproved": 1,
+    "matching_renderers": 31837,
+    "matching_renderer_slots": 34585,
+    "unproved_material_classification": "engine_redirect",
+    "source_rehash_gate_passed": false,
+    "ordered_renderer_export_slots_verified": false,
+    "full_game_fanout_verified": false,
+    "production_admitted": false,
+    "production_modified": false,
+    "game_runtime": false,
+    "physical_phone": false,
+    "XAPK": false
+  },
+  "notes": "Preliminary repeat counts and unproved Material classification emitted before inherited source rehash. Previously completed census remains valid. No new verified ordered slot count. Exact failing line unknown. The prior 256-group hard bound was not derived from measured group population."
+}
