@@ -1435,7 +1435,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47957435834 PASS: clients/GT/sessions/20261208-sh-paired-member-private-store-actual-47957435834.json; all 54 CPU direct Private storage, 30 conservative reload candidates, 24 rejected pointer uses. Prepared exact prior replay and extension only across those 30 historical reload candidates clients/GT/sessions/20261208-sh-paired-member-private-reload-prepared.json; classify residual pointer use; strict layout gate and all runtime/causal claims unchanged.",
+    "next": "Actual 47960324347 PASS: clients/GT/sessions/20261208-sh-paired-member-private-reload-actual-47960324347.json; 30/30 historical Private reloads followed to syntactic Output stores across two mask-3 vertex pairs; remaining 24 rejected occurrences are access-chain family only across two mask-3 fragment pairs. Ten new controls, exact prior replay, independent aggregate, cleanup PASS. Next source-free exact typed constant-index access-chain path and alias/disjointness controls; no new edge admission or runtime/semantic/output-causality claim. Strict layout gate unchanged, G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
