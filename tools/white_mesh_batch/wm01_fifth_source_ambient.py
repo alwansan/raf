@@ -200,7 +200,7 @@ def verify(a,o):
     specs,reverse=route.routes.compare_catalogs(packet,ref,actual);need(len(specs)==564)
     o["phase"]="attribution"
     views=classify(windows,p["index_count"],specs,reverse,set(p["arms"][1]["materials"][0]["keywords"]),measured["views"])
-    o.update(status="OBSERVED_FIFTH_SOURCE_AMBIENT_CONTRAST",phase="complete",catalog_keys=len(specs),route_views=views,
+    o.update(status="OBSERVED_FIFTH_SOURCE_AMBIENT_CONTRAST",phase="complete",case_index=a.case_index,catalog_keys=len(specs),route_views=views,
              source_ambient_settings_readback_exact=True,source_linear_color_space_matched=True,local_lights_reflection_probes_fog_shadows_not_restored=True,
              no_sun_flat_same_diagnostic_modules=all(v["no_sun_flat_same_diagnostic_pair"] for v in views),
              source_trilight_same_diagnostic_modules=all(v["source_trilight_same_diagnostic_pair"] for v in views),
@@ -249,6 +249,39 @@ class Controls(unittest.TestCase):
         for k in ("b3v0d","b3v0r"):w[k]=[("draw_indexed",12,1,("v","g"),False,"[]")]
         q=classify(w,12,specs,rev,set(),rows);self.assertFalse(q[0]["diagnostic_rollback_pair_exact"]);self.assertEqual(q[0]["no_sun_flat_conservative_white_to_chromatic"],0)
 
+    def test_cli_status_and_case_binding(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import sys
+        cases=[
+            ("OBSERVED_FIFTH_SOURCE_AMBIENT_CONTRAST", "complete", 0, 0),
+            ("OBSERVED_FIFTH_SOURCE_AMBIENT_CONTRAST", "complete", 2, 2),
+            ("OBSERVED_FIFTH_SOURCE_AMBIENT_CONTRAST", "complete", None, 2),
+            ("OBSERVED_FIFTH_SOURCE_AMBIENT_CONTRAST", "trace", 0, 2),
+            ("INCONCLUSIVE", "complete", 0, 2),
+            ("PREPARED_FIFTH_SHADER_TRANSACTION_SOURCE", "complete", 0, 2),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"result.json"
+            for status,phase,index,rc in cases:
+                with self.subTest(status=status,phase=phase,index=index):
+                    def synthetic_verify(a,o):
+                        self.assertEqual(a.case_index,0)
+                        o.update(status=status,phase=phase)
+                        if index is not None:o["case_index"]=index
+                    with patch.object(sys,"argv",["ambient","verify","--case-index","0","--out",str(out)]),patch(__name__+".verify",side_effect=synthetic_verify):
+                        self.assertEqual(main(),rc)
+                    row=load(out);self.assertEqual(row["status"],status)
+                    self.assertEqual(row.get("case_index"),index)
+
+def exit_code(a,o):
+    status=o["status"]
+    if a.mode=="controls":return 0 if status=="AUTHORED_FIFTH_SOURCE_AMBIENT_CONTROLS" else 2
+    if a.mode=="source":return 0 if status=="PREPARED_FIFTH_SHADER_TRANSACTION_SOURCE" and o.get("phase")=="complete" else 2
+    if a.mode=="verify":
+        return 0 if (status=="OBSERVED_FIFTH_SOURCE_AMBIENT_CONTRAST" and o.get("phase")=="complete" and type(o.get("case_index")) is int and o["case_index"]==a.case_index and a.case_index in light.TARGETS) else 2
+    return 2
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("controls","stage","source","prepare","verify"));p.add_argument("--out",type=Path);p.add_argument("--manifest",type=Path);p.add_argument("--tool",type=Path);p.add_argument("--run-id");p.add_argument("--case-index",type=int)
     for k in ("guest","baseline","observed","build","thread","apk","layer","decoder","bundle-verify"):p.add_argument("--"+k,type=Path)
@@ -263,5 +296,5 @@ def main():
         try:source_stage(a,o) if a.mode=="source" else verify(a,o)
         except Exception as e:o.update(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason="private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_FIFTH_SOURCE_AMBIENT "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"].startswith(("AUTHORED_","PREPARED_")) else 2
+    return exit_code(a,o)
 if __name__=="__main__":raise SystemExit(main())
