@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "ACTUAL 48025097681 head 88f5430c authored mixed direct/indexed Vulkan capture PASS 3+6 draws, 18 valid modules, same exact VS/FS pair, 5120/5120 bit-exact float lanes, no original assets. Receipt clients/GT/sessions/20261208-sh-unity-indexed-graphics-module-canary-actual-48025097681.json. Prior comparator 48020490588 controls PASS. Next bounded original-derived Pass0 scoped draw capture, authenticate exact same-run static candidate provenance and spirv-val; original identity and descriptor not admitted. G0–G6 open.",
+    "next": "ACTUAL 48025097681 indexed calibration PASS 3 direct+6 indexed, 18 valid stages, 5120 exact float lanes and same pair. PREPARED 48030728519 head 83b4423e original-derived Pass0 scoped Vulkan capture six native + six clear windows, CPU mask3/19 exact body pairs, four same-run Unity API static candidates (Linux/Android), prior 737280 exact vectors replay; receipt clients/GT/sessions/20261208-sh-original-derived-pass0-live-capture-prepared.json. Observe 13 new+12 pair controls, capture admission and exact pair partition/cleanup. No original binary/descriptor/device claim. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
