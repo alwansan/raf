@@ -1,0 +1,28 @@
+name: WHITE MESH bounded vertex layout authored controls
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-vertex-layout-controls.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-vertex-layout-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch
+      - name: Verify authored vertex descriptor and stream contracts without source or Unity
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tools.white_mesh_batch.wm01_vertex_layout_contract -v
