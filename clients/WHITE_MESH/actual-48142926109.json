@@ -1,0 +1,39 @@
+{
+  "run_id": 48142926109,
+  "job_id": 147749152442,
+  "head_sha": "1eb0d6e75f6dce37987b0dab3b26622f72d7cd4d",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 9,
+  "source_free": true,
+  "artifact": {
+    "id": 16207926005,
+    "size_in_bytes": 627,
+    "digest": "sha256:10878ea6419733b6b699a9211f43f4e7afca8f16b6ebffe6eba7e0d68f960d7a",
+    "metadata_verified": true,
+    "zip_opened_independently": false
+  },
+  "raster": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_guest": false,
+    "actual_player_build": false,
+    "controls": 6,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "AUTHORED_NEW_MATERIAL_RASTER_CONTROLS"
+  },
+  "route": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_guest": false,
+    "actual_layer_capture": false,
+    "actual_player_build": false,
+    "controls": 3,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "AUTHORED_NEW_MATERIAL_ROUTE_TRANSPORT_CONTROLS"
+  }
+}
