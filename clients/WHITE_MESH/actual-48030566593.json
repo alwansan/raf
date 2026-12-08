@@ -1,0 +1,101 @@
+{
+  "run_id": 48030566593,
+  "job_id": 147354196457,
+  "head_sha": "28c41f10e95b73ba02b291ec487d4f05e5e6617b",
+  "conclusion": "failure",
+  "successful_steps": 27,
+  "failed_step": "Verify 524 original and 40 diagnostic keys with per-pass nonregression gates",
+  "cleanup_passed": true,
+  "source_stage": {
+    "XAPK": false,
+    "candidate_keys": 564,
+    "export_inventory_unchanged": true,
+    "game_runtime": false,
+    "independent_ancestor_identities_verified": false,
+    "materials": 1,
+    "mesh_geometry_fields_exact": 30,
+    "namespace_screened": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "private_files": 22,
+    "production_modified": false,
+    "run_id": "48030566593-1",
+    "same_instance_source_shader_bound": true,
+    "scenes": 3,
+    "signed_zero_only_vectors": 11,
+    "source_calculated_world_matrices_exact": 3,
+    "source_light_context": {
+      "additional_source_owners_acquired": false,
+      "exact_renderer_graphs": 3,
+      "original_lighting_reproduced": false,
+      "original_payload_exported": false,
+      "runtime_contribution_verified": false,
+      "scene_owner_count": 1,
+      "scenes": [
+        {
+          "case_indices": [
+            0,
+            1,
+            2
+          ],
+          "failure_type": "ValueError",
+          "scene_ordinal": 0,
+          "status": "INCONCLUSIVE"
+        }
+      ],
+      "source_rehash_gate_passed": true,
+      "status": "INCONCLUSIVE_FIFTH_SOURCE_LIGHT_CONTEXT"
+    },
+    "source_rehash_gate_passed": true,
+    "source_scene_documents": 52,
+    "status": "PREPARED_FIFTH_SHADER_TRANSACTION_SOURCE",
+    "textures": 4
+  },
+  "full_stage_summary": {
+    "status": "PREPARED_FIFTH_FULL_UNITY_IMPORT",
+    "full_candidate_keys": 564,
+    "integrated_pairs_bound_exact": 564,
+    "integrated_offline_pair_census": {
+      "counts": {
+        "accepted": 564,
+        "combined_hlsl": 564,
+        "combined_pair_varying_locations_compatible": 564,
+        "fragment_compiled": 564,
+        "fragment_io_locations_exact": 564,
+        "fragment_resource_names_types_exact": 564,
+        "fragment_valid": 564,
+        "merged_layouts": 564,
+        "observed": 564,
+        "vertex_compiled": 564,
+        "vertex_io_locations_exact": 564,
+        "vertex_resource_names_types_exact": 564,
+        "vertex_valid": 564
+      },
+      "failures": {}
+    },
+    "source_rehash_gate_passed": true
+  },
+  "observation": {
+    "XAPK": false,
+    "authored_shader_bodies": false,
+    "engine_routes_verified": false,
+    "failure_reason": "private_failure",
+    "failure_type": "FileNotFoundError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "original_shader_programs_installed": false,
+    "phase": "verify",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE"
+  },
+  "artifact": {
+    "id": 16155736441,
+    "size_bytes": 4037,
+    "digest": "sha256:410005f9933bbdb61bca70461b34a7a0a9065d73e27dad7354273ba37ba034b5",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "residual_light_rendered": false,
+  "source_context_verified": false
+}
