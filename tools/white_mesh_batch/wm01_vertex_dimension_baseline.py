@@ -25,6 +25,9 @@ def history():
     p=load(Path("clients/WHITE_MESH/actual-48158574398.json"))
     need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["authored_controls"])==(48158574398,147804580681,"53982a12ee995ce543c66abe09fbe0a8b3b86137","success",13))
     need(p["source_free"] is True and p["actual_unity_compile"] is False)
+    p=load(Path("clients/WHITE_MESH/actual-48160414854.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["authored_controls"])==(48160414854,147811086449,"d507e67368f9c00461bf9454aa1790e39e78feaf","failure",87))
+    need(p["stage"]["source_rehash_gate_passed"] and p["stage"]["source_bound_scenes"]==3 and q["editor_status"]=="INCONCLUSIVE" and q["editor_phase"]=="material_control")
 
 def stage(a,o):
     from tools.white_mesh_batch import wm01_exact_source_shader_consumers as census
@@ -50,6 +53,14 @@ def editor_source(text):
         ("assets.Length==5&&assets.Select","assets.Length==1+p.textures.Length&&assets.Select"),
         ('public string phase="entry";public bool scene_loaded','public Wm01VertexLayoutReadOnly.Observation vertex_layout;public string vertex_layout_failure;public string phase="entry";public bool scene_loaded'),
         ("Need(z.geometry_counts_exact);","Need(z.geometry_counts_exact);try{z.vertex_layout=Wm01VertexLayoutReadOnly.Read(mesh);}catch(Exception e){z.vertex_layout_failure=e.GetType().Name;}"),
+        ("public bool private_guard,vulkan_only,tracked_exact;","public bool private_guard,vulkan_only,tracked_exact;public string control_phase=\"entry\",control_failure_category;public int texture_identities_exact,material_control_slots_exact;public bool material_control_identity_exact,material_control_shader_exact,material_control_keywords_exact,material_control_pointer_exact,material_control_complete;"),
+        ("public string vertex_layout_failure;","public string vertex_layout_failure,scene_failure_category;"),
+        ("z.phase=\"material\";var mats=mr.sharedMaterials;Need(mats.Length==1);z.material_exact=MaterialExact(mats[0],p.material);Need(z.material_exact);","z.phase=\"material\";var mats=mr.sharedMaterials;z.material_exact=mats.Length==1&&MaterialExact(mats[0],p.material);"),
+        ("z.slots_exact=Slots(mats[0],p.material.slots);Need(z.slots_exact==9);","z.slots_exact=mats.Length==1&&mats[0]!=null?Slots(mats[0],p.material.slots):0;"),
+        ("r.phase=\"material_control\";foreach(var x in p.textures)Need(Identity(AssetDatabase.LoadAssetAtPath<Texture2D>(x.path),x.guid,x.file_id));","r.phase=\"material_reimport\";AssetDatabase.ImportAsset(p.material.path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);Need(Tracked(p,project));\n     r.phase=\"scene_imports\";foreach(var q in p.scenes){int n=r.scenes.Count;try{Observe(p,q,root,project,r);}catch(Exception e){Need(r.scenes.Count==n+1);r.scenes[n].scene_failure_category=e.GetType().Name;}}\n     r.phase=\"material_control\";try{r.control_phase=\"texture_identity\";foreach(var x in p.textures)if(Identity(AssetDatabase.LoadAssetAtPath<Texture2D>(x.path),x.guid,x.file_id))r.texture_identities_exact++;Need(r.texture_identities_exact==p.textures.Length);"),
+        ("var m=AssetDatabase.LoadAssetAtPath<Material>(p.material.path);Need(MaterialExact(m,p.material)&&Slots(m,p.material.slots)==9);r.shader_name=m.shader.name;","r.control_phase=\"material_identity\";var m=AssetDatabase.LoadAssetAtPath<Material>(p.material.path);r.material_control_identity_exact=m!=null&&Identity(m,p.material.guid,p.material.file_id);Need(r.material_control_identity_exact);r.control_phase=\"shader_identity\";r.material_control_shader_exact=m.shader!=null&&Identity(m.shader,p.material.shader_guid,p.material.shader_file_id);Need(r.material_control_shader_exact);r.shader_name=m.shader.name;var so=new SerializedObject(m);var ptr=so.FindProperty(\"m_Shader\");r.control_phase=\"shader_pointer\";r.material_control_pointer_exact=ptr!=null&&ptr.objectReferenceValue==m.shader;Need(r.material_control_pointer_exact);var kws=Keywords(so);r.control_phase=\"keywords\";r.material_control_keywords_exact=kws!=null&&kws.SequenceEqual(p.material.keywords);Need(r.material_control_keywords_exact);r.control_phase=\"slots\";r.material_control_slots_exact=Slots(m,p.material.slots);Need(r.material_control_slots_exact==9);r.control_phase=\"asset_addresses\";"),
+        ("r.control=new BundleRow();string name=\"wm01-fifth-control\";Bundle(","r.control_phase=\"bundle\";r.control=new BundleRow();string name=\"wm01-fifth-control\";Bundle("),
+        ("r.phase=\"scene_imports\";foreach(var q in p.scenes)Observe(p,q,root,project,r);","r.material_control_complete=true;r.control_phase=\"complete\";}catch(Exception e){r.control_failure_category=e.GetType().Name;}"),
     ):
         need(text.count(a)==1);text=text.replace(a,b)
     return text
@@ -103,26 +114,47 @@ def verify(a,o):
     history();s=load(a.stage)
     need(s["status"]=="PREPARED_WM01_VERTEX_DIMENSION_BASELINE" and s["source_rehash_gate_passed"] and s["source_export_geometry_exact"])
     p=load(ROOT/"input.json");r=load(ROOT/"receipt.json")
-    o.update(editor_status=r["status"],editor_phase=r["phase"],editor_failure_category=r.get("failure_category"))
+    o.update(editor_status=r["status"],editor_phase=r["phase"],editor_failure_category=r.get("failure_category"),editor_control_phase=r.get("control_phase"),editor_control_failure_category=r.get("control_failure_category"),editor_control_checks={k:r.get(k) for k in ("texture_identities_exact","material_control_slots_exact","material_control_identity_exact","material_control_shader_exact","material_control_keywords_exact","material_control_pointer_exact","material_control_complete")})
     need(p["run_id"]==r["run_id"]==a.run_id and r["input_sha256"]==sha((ROOT/"input.json").read_bytes()) and r["unity_version"]=="2021.3.45f2" and r["vulkan_only"] and r["private_guard"] and r["tracked_exact"] and r["status"]=="OBSERVED" and r["phase"]=="complete" and int((ROOT/"editor-exit-code").read_text())==0)
     need(len(p["files"])==20 and len(p["textures"])==len(p["scenes"])==len(r["scenes"])==3 and not transaction.P.exists())
     for f in p["files"]:need(sha((ROOT/"payload"/f["path"]).read_bytes())==f["sha256"])
-    o["phase"]="material_control"
-    objects,res=baseline.open_bundle(ROOT/"control"/"wm01-fifth-control",r["control"])
-    owners=[x for x in objects if x.type.name=="AssetBundle"];need(len(owners)==1)
-    want={x["address"]:(x,"Texture2D") for x in p["textures"]};want[p["material"]["address"]]=(p["material"],"Material");targets={}
-    for e in owners[0].read_typetree()["m_Container"]:
-        k,v=e if isinstance(e,(list,tuple)) else (e["first"],e["second"]);need(k in want and k not in targets)
-        targets[k]=res.ptr(owners[0],v["asset"],want[k][1])
-    need(set(targets)==set(want) and len(set(map(binary.objkey,targets.values())))==4)
-    sig,sk,seen=baseline.material_check(res,targets[p["material"]["address"]],p,shader_name=r["shader_name"],expected_texture_count=3)
-    for x in p["textures"]:need(seen[binary.objkey(targets[x["address"]])]==x["guid"] and sig[x["guid"]]==binary.texture_sig(targets[x["address"]]))
-    o["control_verified"]=True;o["cases"]=[]
+    o["phase"]="material_control";o["control_verified"]=False;sig=sk=None
+    try:
+        need(r["material_control_complete"])
+        objects,res=baseline.open_bundle(ROOT/"control"/"wm01-fifth-control",r["control"])
+        owners=[x for x in objects if x.type.name=="AssetBundle"];need(len(owners)==1)
+        want={x["address"]:(x,"Texture2D") for x in p["textures"]};want[p["material"]["address"]]=(p["material"],"Material");targets={}
+        for e in owners[0].read_typetree()["m_Container"]:
+            k,v=e if isinstance(e,(list,tuple)) else (e["first"],e["second"]);need(k in want and k not in targets)
+            targets[k]=res.ptr(owners[0],v["asset"],want[k][1])
+        need(set(targets)==set(want) and len(set(map(binary.objkey,targets.values())))==4)
+        sig,sk,seen=baseline.material_check(res,targets[p["material"]["address"]],p,shader_name=r["shader_name"],expected_texture_count=3)
+        for x in p["textures"]:need(seen[binary.objkey(targets[x["address"]])]==x["guid"] and sig[x["guid"]]==binary.texture_sig(targets[x["address"]]))
+        o["control_verified"]=True
+    except Exception as e:o["control_failure_type"]=type(e).__name__
+    o["cases"]=[]
     for i,(q,z) in enumerate(zip(p["scenes"],r["scenes"],strict=True)):
-        row=dict(case_index=i,complete=False);o["cases"].append(row)
+        row=dict(case_index=i,complete=False,geometry_diagnostic_complete=False,editor_source_projection_match=False,editor_bundle_built=z.get("built") is True,editor_scene_phase=z.get("phase"),editor_scene_failure=z.get("scene_failure_category"),editor_material_exact=z.get("material_exact") is True,editor_slots_exact=z.get("slots_exact"));o["cases"].append(row)
         try:
-            row["phase"]="editor_binding";need(q["case_index"]==z["case_index"]==i and z["phase"]=="complete" and z["world_exact"] and z["local_vectors_numeric_exact"]==len(q["chain"])*3 and z["slots_exact"]==9 and z["unexpected_dependencies"]==0)
-            need(all(z[k] is True for k in ("scene_loaded","anchors_exact","mesh_exact","geometry_counts_exact","active_layer_exact","material_exact","built")))
+            row["phase"]="editor_binding";need(q["case_index"]==z["case_index"]==i and z["world_exact"] and z["local_vectors_numeric_exact"]==len(q["chain"])*3)
+            need(all(z[k] is True for k in ("scene_loaded","anchors_exact","mesh_exact","geometry_counts_exact","active_layer_exact")))
+            path=ROOT/"payload"/q["mesh"]["path"];fid=q["mesh"]["file_id"];expected=geo.export_geometry(path,fid)
+            row["editor_mesh_binding_verified"]=True
+            row["editor_observer_failed"]=bool(z.get("vertex_layout_failure"))
+            row["phase"]="editor_source_layout"
+            tree=load_mesh_yaml(geo.full_mesh_document_body(path.read_text(encoding="utf-8-sig"),fid),document_body=True)
+            raw=geo.hex_payload(tree["m_VertexData"]["_typelessdata"]);geo.require_inline_export_storage(tree,raw)
+            need(geo.digest(raw)==expected["vertex_buffer"])
+            dims=expected["vertex_channels"]
+            projected=tuple(x[:3]+(x[3]&15,) for x in dims)
+            row["source_upper_nibble_rows"]=sum(x[3]>>4!=0 for x in dims)
+            row["source_projection_supported"]=False
+            try:
+                pp=layout.projection(expected["vertex_count"],projected,raw);row["source_projection_supported"]=True
+                if type(z.get("vertex_layout")) is dict and z["vertex_layout"].get("acquisition")=="editor_mesh_utility":
+                    row["editor_source_projection_match"]=observer.compare_private_report(pp,z["vertex_layout"])["reported_mesh_layout_exact"]
+            except ValueError:pass
+            need(z["built"] and z["unexpected_dependencies"]==0)
             row["phase"]="binary_scene_binding";objects,res=baseline.open_bundle(ROOT/"scenes"/f"case{i}"/"wm01-fifth-scene",z)
             containers=[e[0] if isinstance(e,(list,tuple)) else e.get("first",e.get("m_First")) for x in objects if x.type.name=="AssetBundle" for e in x.read_typetree().get("m_Container",[])]
             need(any(isinstance(x,str) and x.casefold()==q["scene"].casefold() for x in containers))
@@ -137,14 +169,15 @@ def verify(a,o):
             raw,other=vertex_buffers(path,fid,mesh,expected,actual)
             row.update(layout_probe(expected["vertex_count"],expected["vertex_channels"],actual["vertex_channels"],raw,other,z.get("vertex_layout")))
             row["editor_observer_failed"]=bool(z.get("vertex_layout_failure"))
-            row["editor_mesh_binding_verified"]=True
-            row["phase"]="material";need(len(rd["m_Materials"])==1)
+            row["geometry_diagnostic_complete"]=True
+            row["phase"]="material";need(o["control_verified"] and z["material_exact"] and z["slots_exact"]==9 and len(rd["m_Materials"])==1)
             m=res.ptr(mr,rd["m_Materials"][0],"Material");t,k,_=baseline.material_check(res,m,p,control=sig,shader_name=r["shader_name"],expected_texture_count=3)
             need(t==sig and k==sk);row.update(phase="complete",complete=True,material_slots_exact=9,texture_signatures_exact=3,local_vectors_exact=n)
         except Exception as e:row.update(failure_type=type(e).__name__)
     need(all(sha((ROOT/"payload"/f["path"]).read_bytes())==f["sha256"] for f in p["files"]))
-    o.update(private_payload_unchanged=True,source_rehash_gate_passed=True,binary_cases_complete=sum(x["complete"] for x in o["cases"]),editor_reports_corroborating_both=sum(x.get("editor_corroborates_both") is True for x in o["cases"]),phase="complete")
+    o.update(private_payload_unchanged=True,source_rehash_gate_passed=True,binary_cases_complete=sum(x["complete"] for x in o["cases"]),geometry_diagnostics_complete=sum(x["geometry_diagnostic_complete"] for x in o["cases"]),editor_source_layout_matches=sum(x["editor_source_projection_match"] for x in o["cases"]),editor_reports_corroborating_both=sum(x.get("editor_corroborates_both") is True for x in o["cases"]),phase="complete")
     if o["binary_cases_complete"]==3:o["status"]="OBSERVED_WM01_VERTEX_DIMENSION_BASELINE"
+    elif o["geometry_diagnostics_complete"]==3:o["status"]="OBSERVED_WM01_DIMENSION_ONLY_MATERIAL_CONTROL_UNPROVED"
 
 class Controls(unittest.TestCase):
     def fixture(self):
@@ -173,6 +206,9 @@ class Controls(unittest.TestCase):
     def test_editor_wrapper_single_exact_insertion(self):
         original=Path("tools/white_mesh_batch/Wm01FifthBaselineScene.cs").read_text();new=editor_source(original)
         self.assertIn("Wm01VertexLayoutReadOnly.Read(mesh)",new);self.assertIn("p.textures.Length==3",new);self.assertIn("p.files.Length==20",new)
+        self.assertLess(new.index('r.phase="scene_imports"'),new.index('r.phase="material_control"'))
+        self.assertIn("ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate",new)
+        self.assertIn("r.material_control_complete=true",new)
         with self.assertRaises(ValueError):editor_source(new)
 
 def main():
