@@ -1,0 +1,97 @@
+{
+  "status": "PREPARED_AUTHORED_EXACT_ORIGINAL_CAPABLE_STAGE_LAYOUT_PREFIX",
+  "date": "2026-12-09",
+  "run": 48170328847,
+  "job": 147846258482,
+  "head": "86a47e0c07b81eb92f5350a2ec936eeaf1caf0a5",
+  "guard_run": 48170328767,
+  "prior_authored_run": 48168349244,
+  "prior_original_aggregate_run": 48162523107,
+  "source": "tools/gt_full_b46_native_arrays/sh_live_stage_layout_prefix",
+  "workflow": ".github/workflows/raft-gt-sh-live-stage-layout-prefix-preflight.yml",
+  "code_commits": [
+    "39cba6aae1ab9bfd7eab13775cd82488f440f537",
+    "3b0f0c7cb35be81d88aeca36370a4e5d9130279a",
+    "5e98170a0046b1fdf13ed9d5c347e17ec631a37e",
+    "79395753a98281dc3f69e882881345eedbcef9d2",
+    "325db7d5be0289b1b607ed551ce3ec44024a33df"
+  ],
+  "planned": {
+    "native_parser_controls": 16,
+    "schema_controls": 13,
+    "prior_slot_schema_controls": 13,
+    "prior_stage_controls": 14,
+    "metrics": 25,
+    "recorded_draws": 9,
+    "recorded_secondary_draws": 4,
+    "stages": 18,
+    "declared_ubo_roots": 36,
+    "matched_stage_slots": 45,
+    "vertex_slots": 9,
+    "fragment_slots": 36,
+    "exact_float_lanes": 15360,
+    "three_arm_stage_and_prior_aggregate_files_identical": true
+  },
+  "scope": "Extend exact original-capable layer after authenticated original capture patch/core lifecycle/template prefix/generation/slot aggregation. Conservative direct SPIR-V Uniform Block declarations only, explicit unknown/unsupported/collision partitions. Track exact layout and pipeline token generation, allocated set generations, graphics recording state, reset/free/destroy/invalidate; match stage visibility, type and count, with no payload or offset reads. Count-only, no exported handles or coordinates. Three authored A/B/A arms all run through extended layer; check prior stage/slot metrics and exact independent pixels. Original ninth-capture hook prepared but original acquisition deliberately absent in this workflow. No shader static-use, semantic identity or submitted draw attribution proof from this layer.",
+  "observed_job_status": "in_progress",
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate exact composer chain and prior stage proof",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install signed CPU Vulkan and compiler",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compile exact original-capable layer and authored declaration parser",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Replay all three authored arms through exact extended layer",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Verify all recorded stage roots and independent three-arm pixel proof",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Remove all temporary authored resources",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "pending",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect compile and complete all three arms, independent parser/metric/pixel comparison and cleanup. Only if actual PASS, add original-derived isolated ninth-capture workflow with exact preflight and no repeated aggregate-only run."
+}
