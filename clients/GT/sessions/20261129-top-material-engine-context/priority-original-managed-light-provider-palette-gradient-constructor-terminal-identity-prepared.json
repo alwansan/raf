@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_EXACT_ORIGINAL_EDITOR_TERMINAL_IDENTITY_CENSUS",
+  "as_of": "2026-12-08 Baghdad",
+  "base": "e6103c131b7c715c9096801afd3b1052296a364b",
+  "prior_native_run": 48078712495,
+  "prior_native_receipt_blob": "2e8ba0b7243fc8d946efc72865b1d6a2a5a3c9fd",
+  "prior_editor_run": 48086590971,
+  "prior_editor_receipt_blob": "44f3332b24223c664c5b863971b9b4a5e35126cc",
+  "plan_guard_run": 48088199813,
+  "plan_guard_conclusion": "success",
+  "workflow": ".github/workflows/raft-gt-gradient-constructor-terminal-identity.yml",
+  "source": "tools/gt_gradient_constructor_terminal_identity/TerminalIdentity.cs",
+  "compose": "tools/gt_gradient_constructor_terminal_identity/compose.py",
+  "planned_new_controls": 8,
+  "expected_original_terminals": 3,
+  "scope": "Replay exact original strict graph privately, compare same three terminal definitions with pinned installed Unity CoreModule metadata, per-owner exact name/signature shape and scope identity, provider name/version/token/culture and direct constructor references. Replay editor candidate and direct shape partitions independently. No execution, no source-derived signatures disclosed, no change to graph resolver, no fallback or original binding.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe the new exact metadata join and preserve scope/version mismatch separately from shape match. Then choose a nonredundant productive restoration track."
+}
