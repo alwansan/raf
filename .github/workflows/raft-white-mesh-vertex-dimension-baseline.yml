@@ -204,7 +204,7 @@ jobs:
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
-      - name: Compare raw dimension bytes and private editor MeshData against independently verified baseline bundles
+      - name: Compare independent geometry observations and separately report material-control checkpoints
         if: always() && steps.scene_stage.outcome == 'success' && (steps.scene_unity.outcome == 'success' || steps.scene_unity.outcome == 'failure')
         run: |
           set -euo pipefail
