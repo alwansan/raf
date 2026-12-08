@@ -1,0 +1,116 @@
+name: GT direct CPU Vulkan explicit sampler and non-affine basis diagnostic (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-sampler-basis-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_sampler_basis_canary/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-sampler-basis-canary
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_sampler_basis_canary/
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp
+            /clients/GT/sessions/20261129-top-material-engine-context/texture-sample-grid-actual-47400349564.json
+      - name: Authenticate actual historical negative numeric result and authored inputs
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          p=tools/gt_full_b46_native_arrays
+          test "$(git hash-object "$p/sh_framebuffer_canary/main.cpp")" = 05b1244f554764feea1f4b74e7462ddcc3c83aa5
+          test "$(git hash-object "$p/sh_sampler_basis_canary/basis.vert")" = cbc3d3013ec057375866bd07b49f5d33457cbf0e
+          test "$(git hash-object "$p/sh_sampler_basis_canary/basis.frag")" = 5eec87489929dc1fb9d5e9c631dc2a2ad0817c7d
+          test "$(git hash-object "$p/sh_sampler_basis_canary/compose.py")" = 580224963ad6033bf5c1916e8cd23c040d8b7aa7
+          test "$(git hash-object "$p/sh_sampler_basis_canary/verify.py")" = fe27549dd66e0e4e2d48770bdfdac5b0cd4d247b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/texture-sample-grid-actual-47400349564.json)" = effb6577cd64a3d75d459cbbd372a9c8125088d6
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_sampler_basis_canary.verify --selftest
+          python3 - <<'PY'
+          import json
+          from tools.gt_full_b46_native_arrays.sh_sampler_basis_canary.verify import historical
+          p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/texture-sample-grid-actual-47400349564.json"))
+          assert len(historical(p))==72
+          assert p["observed"]["observation_counts"]["load"]["matches"]==32 and p["observed"]["observation_counts"]["point"]["matches"]==64
+          PY
+      - name: Install signed public CPU Vulkan toolchain
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools
+          dpkg-query -W mesa-vulkan-drivers libvulkan1
+      - name: Compile direct graphics sampler basis fixture
+        run: |
+          set -euo pipefail
+          umask 077
+          p=tools/gt_full_b46_native_arrays
+          d="$RUNNER_TEMP/gt-sh-sampler-basis"
+          mkdir -p "$d/raw"
+          python3 -B "$p/sh_sampler_basis_canary/compose.py" "$p/sh_framebuffer_canary/main.cpp" "$d/main.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$d/main.cpp" -lvulkan -o "$d/probe"
+          glslangValidator -V --target-env vulkan1.1 -S vert "$p/sh_sampler_basis_canary/basis.vert" -o "$d/vert.spv"
+          glslangValidator -V --target-env vulkan1.1 -S frag "$p/sh_sampler_basis_canary/basis.frag" -o "$d/frag.spv"
+          spirv-val --target-env vulkan1.1 "$d/vert.spv"
+          spirv-val --target-env vulkan1.1 "$d/frag.spv"
+      - name: Draw four independent texel weights with explicit sampler modes
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-sampler-basis"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS GT_SH_CAPTURE_DIR
+          timeout 180s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/raw" | tee "$d/execute.log"
+          grep -Fxq GT_SH_SAMPLER_BASIS_CPU_VULKAN=true "$d/execute.log"
+          grep -Fxq GT_SH_SAMPLER_BASIS_CASES_COMPLETED=208 "$d/execute.log"
+      - name: Compare independent basis oracle and exact historical affine observations
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-sampler-basis"
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_sampler_basis_canary.verify --raw "$d/raw" --prior clients/GT/sessions/20261129-top-material-engine-context/texture-sample-grid-actual-47400349564.json --out "$RUNNER_TEMP/gt-sh-sampler-basis-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-sampler-basis-safe.json").read_text())
+          assert q["cases"]==208 and q["unique_basis_vectors"]==416 and q["float_lanes"]==106496
+          assert q["point_control_pass"] and q["manual_bilinear_control_pass"] and q["historical_affine_rows"]==72
+          assert len(q["formats"])==2 and all(len(v)==8 for v in q["formats"].values())
+          for f in q["formats"].values():
+              for m in f.values():
+                  assert m["historical_affine_lanes"]==72 and 0<=m["historical_affine_matched_lanes"]<=72
+                  assert all(v["analytic_lanes"]==52 and 0<=v["analytic_matched_lanes"]<=52 for v in m["stages"].values())
+          assert all(q[k] is False for k in ("original_source_acquired","unity_sampler_state_observed","same_driver_as_prior_unity_verified","original_resource_binding_verified","game_render_verified","production","device","XAPK"))
+          print("GT_SH_SAMPLER_BASIS_INDEPENDENT_PASS")
+          PY
+      - name: Remove authored temporary resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-sampler-basis"
+          test ! -e "$RUNNER_TEMP/gt-sh-sampler-basis" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_SAMPLER_BASIS_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-sh-sampler-basis-safe
+          path: ${{ runner.temp }}/gt-sh-sampler-basis-safe.json
+          if-no-files-found: error
+          retention-days: 7
