@@ -1,0 +1,265 @@
+{
+  "run_id": 47997268621,
+  "job_id": 147243579711,
+  "head_sha": "467fe15c54a2547976eb713baefe4254088479b9",
+  "conclusion": "success",
+  "successful_steps": 17,
+  "authored_controls": 54,
+  "artifact": {
+    "id": 16140355220,
+    "size_bytes": 3132,
+    "digest": "sha256:fc844aa72befd7eb27a73ab861e98c6033c57c3a8e273cd4e1a4c0edc308c500",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_route_verified": false,
+    "all_combined_interfaces_and_resources_exact": true,
+    "by_pass": [
+      {
+        "compiled_census": {
+          "counts": {
+            "accepted": 16,
+            "combined_hlsl": 16,
+            "combined_pair_varying_locations_compatible": 16,
+            "fragment_compiled": 16,
+            "fragment_io_locations_exact": 16,
+            "fragment_resource_names_types_exact": 16,
+            "fragment_valid": 16,
+            "merged_layouts": 16,
+            "observed": 16,
+            "vertex_compiled": 16,
+            "vertex_io_locations_exact": 16,
+            "vertex_resource_names_types_exact": 16,
+            "vertex_valid": 16
+          },
+          "failures": {}
+        },
+        "fully_exact_combined": 16,
+        "pass_ordinal": 0
+      },
+      {
+        "compiled_census": {
+          "counts": {},
+          "failures": {}
+        },
+        "fully_exact_combined": 0,
+        "pass_ordinal": 1
+      },
+      {
+        "compiled_census": {
+          "counts": {},
+          "failures": {}
+        },
+        "fully_exact_combined": 0,
+        "pass_ordinal": 2
+      },
+      {
+        "compiled_census": {
+          "counts": {
+            "accepted": 16,
+            "combined_hlsl": 16,
+            "combined_pair_varying_locations_compatible": 16,
+            "fragment_compiled": 16,
+            "fragment_io_locations_exact": 16,
+            "fragment_resource_names_types_exact": 16,
+            "fragment_valid": 16,
+            "merged_layouts": 16,
+            "observed": 16,
+            "vertex_compiled": 16,
+            "vertex_io_locations_exact": 16,
+            "vertex_resource_names_types_exact": 16,
+            "vertex_valid": 16
+          },
+          "failures": {}
+        },
+        "fully_exact_combined": 16,
+        "pass_ordinal": 3
+      },
+      {
+        "compiled_census": {
+          "counts": {
+            "accepted": 8,
+            "combined_hlsl": 8,
+            "combined_pair_varying_locations_compatible": 8,
+            "fragment_compiled": 8,
+            "fragment_io_locations_exact": 8,
+            "fragment_resource_names_types_exact": 8,
+            "fragment_valid": 8,
+            "merged_layouts": 8,
+            "observed": 8,
+            "vertex_compiled": 8,
+            "vertex_io_locations_exact": 8,
+            "vertex_resource_names_types_exact": 8,
+            "vertex_valid": 8
+          },
+          "failures": {}
+        },
+        "fully_exact_combined": 8,
+        "pass_ordinal": 4
+      },
+      {
+        "compiled_census": {
+          "counts": {},
+          "failures": {}
+        },
+        "fully_exact_combined": 0,
+        "pass_ordinal": 5
+      },
+      {
+        "compiled_census": {
+          "counts": {},
+          "failures": {}
+        },
+        "fully_exact_combined": 0,
+        "pass_ordinal": 6
+      }
+    ],
+    "combined_catalog_keys": 564,
+    "combined_compile_census": {
+      "counts": {
+        "accepted": 40,
+        "combined_hlsl": 40,
+        "combined_pair_varying_locations_compatible": 40,
+        "fragment_compiled": 40,
+        "fragment_io_locations_exact": 40,
+        "fragment_resource_names_types_exact": 40,
+        "fragment_valid": 40,
+        "merged_layouts": 40,
+        "observed": 40,
+        "vertex_compiled": 40,
+        "vertex_io_locations_exact": 40,
+        "vertex_resource_names_types_exact": 40,
+        "vertex_valid": 40
+      },
+      "failures": {}
+    },
+    "diagnostic_candidate_keys": 40,
+    "full_game_fanout_verified": false,
+    "fully_exact_combined": 40,
+    "game_runtime": false,
+    "independent_interfaces_reproduced": true,
+    "inventory_unchanged": true,
+    "original_exact_pair_keys": 524,
+    "original_pairs_rebuilt_or_modified": false,
+    "original_payload_exported": false,
+    "orphan_pairs_installed": false,
+    "pass_catalogs": [
+      {
+        "added_diagnostic_keys": 16,
+        "combined_catalog_keys": 96,
+        "fixed_axes": 1,
+        "key_collisions": 0,
+        "minimum_declaration_cover": 256,
+        "original_keys_preserved": true,
+        "original_pairs": 80,
+        "pass_ordinal": 0,
+        "unassigned_cover_keys": 160,
+        "unassigned_fragment_only": 48,
+        "unassigned_neither_stage": 96,
+        "unassigned_vertex_only": 16,
+        "variable_axes": 9
+      },
+      {
+        "added_diagnostic_keys": 0,
+        "combined_catalog_keys": 156,
+        "fixed_axes": 0,
+        "key_collisions": 0,
+        "minimum_declaration_cover": 640,
+        "original_keys_preserved": true,
+        "original_pairs": 156,
+        "pass_ordinal": 1,
+        "unassigned_cover_keys": 484,
+        "unassigned_fragment_only": 0,
+        "unassigned_neither_stage": 484,
+        "unassigned_vertex_only": 0,
+        "variable_axes": 14
+      },
+      {
+        "added_diagnostic_keys": 0,
+        "combined_catalog_keys": 32,
+        "fixed_axes": 0,
+        "key_collisions": 0,
+        "minimum_declaration_cover": 32,
+        "original_keys_preserved": true,
+        "original_pairs": 32,
+        "pass_ordinal": 2,
+        "unassigned_cover_keys": 0,
+        "unassigned_fragment_only": 0,
+        "unassigned_neither_stage": 0,
+        "unassigned_vertex_only": 0,
+        "variable_axes": 7
+      },
+      {
+        "added_diagnostic_keys": 16,
+        "combined_catalog_keys": 96,
+        "fixed_axes": 0,
+        "key_collisions": 0,
+        "minimum_declaration_cover": 256,
+        "original_keys_preserved": true,
+        "original_pairs": 80,
+        "pass_ordinal": 3,
+        "unassigned_cover_keys": 160,
+        "unassigned_fragment_only": 48,
+        "unassigned_neither_stage": 96,
+        "unassigned_vertex_only": 16,
+        "variable_axes": 9
+      },
+      {
+        "added_diagnostic_keys": 8,
+        "combined_catalog_keys": 48,
+        "fixed_axes": 1,
+        "key_collisions": 0,
+        "minimum_declaration_cover": 128,
+        "original_keys_preserved": true,
+        "original_pairs": 40,
+        "pass_ordinal": 4,
+        "unassigned_cover_keys": 80,
+        "unassigned_fragment_only": 24,
+        "unassigned_neither_stage": 48,
+        "unassigned_vertex_only": 8,
+        "variable_axes": 8
+      },
+      {
+        "added_diagnostic_keys": 0,
+        "combined_catalog_keys": 120,
+        "fixed_axes": 0,
+        "key_collisions": 0,
+        "minimum_declaration_cover": 320,
+        "original_keys_preserved": true,
+        "original_pairs": 120,
+        "pass_ordinal": 5,
+        "unassigned_cover_keys": 200,
+        "unassigned_fragment_only": 0,
+        "unassigned_neither_stage": 200,
+        "unassigned_vertex_only": 0,
+        "variable_axes": 13
+      },
+      {
+        "added_diagnostic_keys": 0,
+        "combined_catalog_keys": 16,
+        "fixed_axes": 0,
+        "key_collisions": 0,
+        "minimum_declaration_cover": 16,
+        "original_keys_preserved": true,
+        "original_pairs": 16,
+        "pass_ordinal": 6,
+        "unassigned_cover_keys": 0,
+        "unassigned_fragment_only": 0,
+        "unassigned_neither_stage": 0,
+        "unassigned_vertex_only": 0,
+        "variable_axes": 6
+      }
+    ],
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "production_modified": false,
+    "renderer_edges_exact": 3,
+    "run_id": "47997268621-1",
+    "source_rehash_gate_passed": true,
+    "status": "OBSERVED_PRESERVED_CONSUMER_OFFLINE_COMPOSITION",
+    "unity_shader_built": false
+  }
+}
