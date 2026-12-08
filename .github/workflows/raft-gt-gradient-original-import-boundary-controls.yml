@@ -1,0 +1,51 @@
+name: GT G6 original Gradient import boundary controls (NO SOURCE)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-original-import-boundary-controls.yml
+      - scripts/gt_gradient_original_import_boundary.py
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_gradient_original_import_boundary.py
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-source-initializer-repair-actual-48018867506.json
+      - name: Authenticate actual registration receipt and exact authored tool
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-source-initializer-repair-actual-48018867506.json)" = 0d4a3b622b0fcc37d6363e0750d41fec37147578
+          test "$(git hash-object scripts/gt_gradient_original_import_boundary.py)" = "$(git rev-parse HEAD:scripts/gt_gradient_original_import_boundary.py)"
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-source-initializer-repair-actual-48018867506.json").read_text())
+          assert p["run"]==48018867506 and p["conclusion"]=="success" and p["independent_aggregate_pass"] and p["cleanup_pass"]
+          q=p["observed"]
+          assert q["source_script_registration_verified"] and q["rebuilt_constructor_prefix_parity_verified"] and q["exact_gradient_array_fields"]==3
+          assert q["compiler_error_lines"]==0 and q["edited_files"]==1 and q["edited_spans"]==2
+          assert not any(q[k] for k in ("original_serialized_asset_import_verified","runtime_reachability_verified","production","device","XAPK"))
+          PY
+      - name: Run bounded source-free serialized input rejection controls
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/gt-gradient-boundary-venv"
+          "$RUNNER_TEMP/gt-gradient-boundary-venv/bin/python" -m pip install --disable-pip-version-check PyYAML==6.0.2
+          "$RUNNER_TEMP/gt-gradient-boundary-venv/bin/python" -B scripts/gt_gradient_original_import_boundary.py --selftest 2>&1 | tee "$RUNNER_TEMP/gt-gradient-boundary-controls.log"
+          grep -Fxq GT_GRADIENT_IMPORT_BOUNDARY_CONTROLS_PASS=14 "$RUNNER_TEMP/gt-gradient-boundary-controls.log"
+          test ! -e Raft
+      - name: Remove disposable authored environment
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/gt-gradient-boundary-venv" "$RUNNER_TEMP/gt-gradient-boundary-controls.log"
