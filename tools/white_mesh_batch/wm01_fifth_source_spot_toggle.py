@@ -149,7 +149,7 @@ def player_source():
      checkSpot(false);
      var keys=''')
     r('bool source=arm.name=="B"&&k==2;','bool source=arm.name=="B"&&(k==1||k==2);bool spotOn=arm.name=="B"&&k==2;')
-    r("checkAmbient(enabled,source);\n         Need(cam.transform.position","if(spotLight!=null)spotLight.enabled=spotOn;checkSpot(spotOn);checkAmbient(enabled,source);\n         Need(cam.transform.position")
+    r("RenderSettings.ambientIntensity=source?q.source_ambient_intensity:baseIntensity;\n         checkAmbient(enabled,source);","RenderSettings.ambientIntensity=source?q.source_ambient_intensity:baseIntensity;\n         if(spotLight!=null)spotLight.enabled=spotOn;checkSpot(spotOn);checkAmbient(enabled,source);")
     r("checkAmbient(enabled,source);Need(Same(sun.intensity,levels[k])","checkSpot(spotOn);checkAmbient(enabled,source);Need(Same(sun.intensity,levels[k])")
     r("checkAmbient(true,false);Need(Same(sun.intensity,2f));","checkSpot(false);checkAmbient(true,false);Need(Same(sun.intensity,2f));")
     r("arm.source_ambient_schedule_exact=true;","arm.source_ambient_schedule_exact=true;arm.spot_schedule_exact=true;")
