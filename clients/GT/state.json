@@ -495,7 +495,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "Actual 48011673223 original cohort source compilation blocked: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-source-projection-actual-48011673223.json. 2394 C# files/1605 metas exact, 21 original provider pins/20 staged dependencies, 4 CS0246 lines; no class registration. Prepared strict current-site original IL two-span initializer repair: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-source-initializer-repair-prepared.json. Prior G4 47563844589/47589069017; exact current source/owner/forwarding replay, deterministic candidate, fresh stage and compiled-prefix comparison. No guessed edits or serialized import. G0–G6 open.",
+    "next": "ACTUAL 48018867506 PASS (receipt: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-source-initializer-repair-actual-48018867506.json): 2394 C# /1605 metas, zero compiler errors, exact source MonoScript and 3 Gradient[] fields, two-span IL prefix parity; no serialized import. 48022136814 source-free import boundary controls PASS 14/14 (priority-original-managed-light-provider-palette-gradient-editor-import-boundary-controls-actual-48022136814.json in same directory). Next actual same-export asset boundary and compiled callback census, then guarded unchanged asset import. G0–G6 open.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,
@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 48012968206 authored Unity live graphics module capture PASS: clients/GT/sessions/20261208-sh-unity-live-graphics-module-canary-actual-48012968206.json. 9/9 direct draws/18 valid stages, 1 vertex and 1 fragment module, prior 5120 lanes exact, clear no draw, MRT/single same modules, cleanup. Next bounded original-derived Pass0 live draw capture with exact stage identity comparison; no original module or descriptor admission yet. G0–G6 open.",
+    "next": "Actual 48012968206 authored Unity live graphics module capture PASS, 9 draws/18 stages. Actual 48020490588 exact stage-pair comparison controls PASS 12 new +8 prior, receipt clients/GT/sessions/20261208-sh-live-stage-pair-identity-controls-actual-48020490588.json. Next bounded original-derived Pass0 live capture with same-run static candidate provenance and spirv-val. No original module identity or descriptor admission. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
