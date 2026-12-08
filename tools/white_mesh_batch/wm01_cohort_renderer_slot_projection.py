@@ -11,6 +11,7 @@ from tools.white_mesh_batch import wm01_exact_source_shader_consumers as census
 tx=census.tx;need=tx.need;load=tx.load;fanout=tx.fanout
 CLASSES={v:int(k) for k,v in fanout.RENDERERS.items()}
 MAX_TOTAL=2*1024**3
+MAX_TARGET_FILES=4096
 SAFE_CLASSES={"absent","ambiguous","invalid_exportable_flag","invalid_trace_pointer","engine_redirect","exportable_engine_pointer","nonexportable_nonengine","exportable_physical_candidate","unsupported_export_pointer"}
 
 def history():
@@ -26,17 +27,21 @@ def project_slots(actual,expected,exact,owner):
     need(type(actual) is list and len(actual)<=fanout.MAX_SLOTS)
     reverse={(p[1],p[0]):k for k,p in exact.items()}
     need(len(reverse)==len(exact) and len({i for i,_ in expected})==len(expected))
-    seen={};invalid=0
+    seen={};wrong_type=0;invalid=0
     for i,p in enumerate(actual):
         try:kind,key=fanout.pointer(p,owner)
         except Exception:invalid+=1;continue
-        if kind in ("local","native","importer") and key in reverse:seen[i]=reverse[key]
+        if kind in ("local","native","importer") and key in reverse:
+            k=reverse[key];expected_type=exact[k][2]
+            # A matching GUID/anchor with the wrong pointer kind is not exact.
+            if (kind=="native" and expected_type=="2") or (kind=="importer" and expected_type=="3") or (kind=="local" and expected_type=="2" and key[0]==owner):seen[i]=k
+            else:wrong_type+=1
         elif kind=="unsupported":invalid+=1
     expected_known={i:k for i,k in expected if k in exact}
     unknown={i:k for i,k in expected if k not in exact}
     matched=sum(seen.get(i)==k for i,k in expected_known.items())
     extras=sum(i not in expected_known or expected_known[i]!=k for i,k in seen.items())
-    return dict(exact_slots=matched,mismatched_slots=len(expected_known)-matched,unproved_material_slots=len(unknown),unexpected_known_cohort_slots=extras,invalid_actual_slots=invalid,projection_exact=matched==len(expected) and not extras and not invalid)
+    return dict(exact_slots=matched,mismatched_slots=len(expected_known)-matched,unproved_material_slots=len(unknown),unexpected_known_cohort_slots=extras,invalid_actual_slots=invalid,wrong_cohort_pointer_type_slots=wrong_type,projection_exact=matched==len(expected) and not extras and not invalid and not wrong_type)
 
 def read_projection(raw,owner,requested,exact):
     need(raw.lstrip(b"\xef\xbb\xbf").startswith(b"%YAML"))
@@ -57,6 +62,15 @@ def read_projection(raw,owner,requested,exact):
         except Exception:continue
     return result
 
+def prioritized_groups(groups,limit=MAX_TARGET_FILES):
+    # Highest source slot coverage first, deterministic tie break, no identities published.
+    need(0<limit<=MAX_TARGET_FILES)
+    ordered=sorted(groups,key=lambda g:(-sum(len(v[1]) for v in groups[g].values()),g))
+    return ordered[:limit],ordered[limit:]
+
+def count_gap(out,reason,rows):
+    out[reason+"_objects"]+=len(rows);out[reason+"_slots"]+=sum(len(v[1]) for v in rows.values())
+
 def inspect(project,w,t,source_shader,matches,hits,stats,details,progress):
     history()
     need((len(matches),len(hits),stats["matching_renderer_slots"],len(details["exact"]))==(450,31837,34585,449))
@@ -72,7 +86,9 @@ def inspect(project,w,t,source_shader,matches,hits,stats,details,progress):
     known={(CLASSES[cls],*k):slots for k,(cls,slots) in hits.items() if cls in CLASSES}
     out["unsupported_renderer_class_objects"]=len(hits)-len(known)
     out["unsupported_renderer_class_slots"]=sum(len(slots) for cls,slots in hits.values() if cls not in CLASSES)
+    progress.update(phase="cohort_renderer_trace_lookup",supported_renderer_objects=len(known),unsupported_renderer_objects=len(hits)-len(known))
     rt,_=tx.prior.trace_targets(t,set(known))
+    progress.update(phase="cohort_renderer_reverse_alias_index",candidate_renderer_trace_count=len(rt))
     # Also reject aliasing to *noncohort* source objects in renderer lineage.
     rev=defaultdict(set)
     for r in t["objects"]:
@@ -81,41 +97,56 @@ def inspect(project,w,t,source_shader,matches,hits,stats,details,progress):
             p=tx.prior.census.export_key(tx.prior.graph.pointer(r["export"]))
             rev[p].add(key)
         except Exception:continue
+    progress.update(phase="cohort_renderer_group_index")
     for k,slots in known.items():
         target=rt.get(k)
         if target is None or rev[target]!={k}:
             out["renderer_trace_unproved_objects"]+=1;out["renderer_trace_unproved_slots"]+=len(slots);continue
         owner,fid=target;need(fid not in groups[owner]);groups[owner][fid]=(k[0],slots)
-    need(len(groups)<=256)
-    progress.update(phase="cohort_export_yaml_projection",renderer_target_files=len(groups))
-    ix=tx.resources.file_index(project,set(groups));total=0
-    for g,rows in sorted(groups.items()):
+    progress.update(phase="cohort_renderer_budget_plan",renderer_target_files=len(groups),renderer_trace_unproved_objects=out["renderer_trace_unproved_objects"])
+    need(len(groups)<=len(known))
+    selected,deferred=prioritized_groups(groups)
+    for g in deferred:count_gap(out,"renderer_budget_deferred",groups[g])
+    progress.update(phase="cohort_export_file_index",renderer_selected_files=len(selected),renderer_deferred_file_count=len(deferred))
+    ix=tx.resources.file_index(project,set(selected));total=0
+    progress.update(phase="cohort_export_yaml_projection")
+    for g in selected:
+        rows=groups[g]
         try:
             p=ix[g][0];need(p.suffix.lower() in (".unity",".prefab",".asset"))
-            if p.suffix.lower()==".unity" and p.stat().st_size>fanout.MAX_FILE:
-                reader,_=tx.join.safe_scene_reader(p);raw=reader(p,fanout.MAX_FILE)
-            else:raw=fanout.snapshot(p,fanout.MAX_FILE)
-            total+=len(raw);need(total<=MAX_TOTAL)
+            size=p.stat().st_size
+            limit=tx.join.LIMIT if p.suffix.lower()==".unity" else fanout.MAX_FILE
+            need(0<size<=limit)
+            if size>MAX_TOTAL-total:
+                count_gap(out,"renderer_budget_deferred",rows);continue
+            # Limit the actual read to remaining budget even if the file grows.
+            if size>fanout.MAX_FILE:
+                reader,pinned_size=tx.join.safe_scene_reader(p);need(pinned_size==size and pinned_size<=MAX_TOTAL-total)
+                raw=reader(p,min(fanout.MAX_FILE,MAX_TOTAL-total))
+            else:raw=fanout.snapshot(p,min(fanout.MAX_FILE,MAX_TOTAL-total))
+            need(len(raw)==size and len(raw)<=MAX_TOTAL-total)
+            total+=len(raw)
         except Exception:
-            out["renderer_file_unproved_objects"]+=len(rows);out["renderer_file_unproved_slots"]+=sum(len(v[1]) for v in rows.values());continue
+            count_gap(out,"renderer_file_unproved",rows);continue
         try:
             observed=read_projection(raw,g,rows,exact)
         except Exception:
-            out["renderer_file_unproved_objects"]+=len(rows);out["renderer_file_unproved_slots"]+=sum(len(v[1]) for v in rows.values());continue
+            count_gap(out,"renderer_file_unproved",rows);continue
         out["renderer_files_read"]+=1
         for fid,(cls,slots) in rows.items():
             if fid not in observed:
                 out["renderer_document_unproved_objects"]+=1;out["renderer_document_unproved_slots"]+=len(slots);continue
             q=observed[fid];out["renderer_documents_read"]+=1
             out["renderer_projection_exact_objects"]+=q["projection_exact"]
-            for k in ("exact_slots","mismatched_slots","unproved_material_slots","unexpected_known_cohort_slots","invalid_actual_slots"):out[k]+=q[k]
+            for k in ("exact_slots","mismatched_slots","unproved_material_slots","unexpected_known_cohort_slots","invalid_actual_slots","wrong_cohort_pointer_type_slots"):out[k]+=q[k]
     need(total<=MAX_TOTAL)
-    fields=("unsupported_renderer_class","renderer_trace_unproved","renderer_file_unproved","renderer_document_unproved")
+    fields=("unsupported_renderer_class","renderer_trace_unproved","renderer_file_unproved","renderer_document_unproved","renderer_budget_deferred")
+    progress.update(phase="cohort_projection_accounting",renderer_documents_read=out["renderer_documents_read"],exact_slots=out["exact_slots"],mismatched_slots=out["mismatched_slots"],renderer_budget_deferred_objects=out["renderer_budget_deferred_objects"])
     need(sum(out[k+"_objects"] for k in fields)+out["renderer_documents_read"]==len(hits))
     need(sum(out[k+"_slots"] for k in fields)+out["exact_slots"]+out["mismatched_slots"]+out["unproved_material_slots"]==stats["matching_renderer_slots"])
     need(out["renderer_projection_exact_objects"]<=out["renderer_documents_read"])
-    keys=("renderer_files_read","renderer_documents_read","renderer_projection_exact_objects","exact_slots","mismatched_slots","unproved_material_slots","unexpected_known_cohort_slots","invalid_actual_slots")
-    return dict({k:out[k] for k in keys},**{k+"_"+v:out[k+"_"+v] for k in fields for v in ("objects","slots")},renderer_target_files=len(groups),renderer_yaml_bytes_read=total,unproved_material_classification=reason,unproved_material_source_slot_count=13,cohort_projection_only=True,all_renderer_order_verified=False)
+    keys=("renderer_files_read","renderer_documents_read","renderer_projection_exact_objects","exact_slots","mismatched_slots","unproved_material_slots","unexpected_known_cohort_slots","invalid_actual_slots","wrong_cohort_pointer_type_slots")
+    return dict({k:out[k] for k in keys},**{k+"_"+v:out[k+"_"+v] for k in fields for v in ("objects","slots")},renderer_target_files=len(groups),renderer_selected_files=len(selected),renderer_deferred_file_count=len(deferred),renderer_yaml_bytes_read=total,unproved_material_classification=reason,unproved_material_source_slot_count=13,cohort_projection_only=True,all_renderer_order_verified=False)
 
 def main():
     p=argparse.ArgumentParser()
@@ -148,6 +179,16 @@ class Controls(unittest.TestCase):
         self.assertEqual((q["exact_slots"],q["mismatched_slots"],q["unexpected_known_cohort_slots"]),(0,2,2))
         q=project_slots([p(g),n,p(h)],[(0,a),(2,c)],exact,"owner")
         self.assertFalse(q["projection_exact"]);self.assertEqual((q["exact_slots"],q["unproved_material_slots"],q["unexpected_known_cohort_slots"]),(1,1,1))
+    def test_wrong_pointer_kind(self):
+        k=("a",1);g="1"*32;exact={k:(2100000,g,"2")}
+        q=project_slots([dict(fileID="2100000",guid=g,type="3")],[(0,k)],exact,"owner")
+        self.assertEqual((q["exact_slots"],q["mismatched_slots"],q["wrong_cohort_pointer_type_slots"]),(0,1,1));self.assertFalse(q["projection_exact"])
+        q=project_slots([dict(fileID="2100000")],[(0,k)],exact,g)
+        self.assertTrue(q["projection_exact"])
+    def test_deterministic_budget_and_deferred_accounting(self):
+        groups={"b":{1:(23,[(0,("a",1))])},"c":{2:(23,[(0,("a",1)),(1,("b",2))])},"a":{3:(23,[(0,("b",2))])}}
+        selected,deferred=prioritized_groups(groups,2);self.assertEqual((selected,deferred),(["c","a"],["b"]))
+        out=Counter();count_gap(out,"renderer_budget_deferred",groups["b"]);self.assertEqual((out["renderer_budget_deferred_objects"],out["renderer_budget_deferred_slots"]),(1,1))
     def test_strict_documents(self):
         g="1"*32;k=("a",1);exact={k:(2100000,g,"2")};rows={7:(23,[(0,k)])}
         raw=("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!23 &7\nMeshRenderer:\n  m_Materials:\n  - {fileID: 2100000, guid: "+g+", type: 2}\n").encode()
