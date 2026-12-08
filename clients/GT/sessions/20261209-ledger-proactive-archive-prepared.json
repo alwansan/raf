@@ -1,0 +1,55 @@
+{
+  "status": "PREPARED_BOUNDED_LEDGER_ARCHIVE_RAW_ROUNDTRIP",
+  "base": "534f5c68a0ab9c822789b4588695673c258e69b3",
+  "archive": "ledger/20261209-common-01.json",
+  "archive_blob": "656a02102152b6aee2ef1c0411d10fa75cedc27d",
+  "archived_shared_rows": 22,
+  "keys": [
+    "latest_g2_g3_g6_sh_descriptor_collision_actual_checkpoint",
+    "latest_g2_g3_g6_sh_descriptor_collision_checkpoint",
+    "latest_g2_g3_g6_sh_layout_rejection_diagnostic_actual_checkpoint",
+    "latest_g2_g3_g6_sh_layout_rejection_diagnostic_checkpoint",
+    "latest_g2_g3_g6_sh_structural_layout_actual_checkpoint",
+    "latest_g2_g3_g6_sh_structural_layout_actual_observed_checkpoint",
+    "latest_g2_g3_g6_sh_structural_layout_compiler_canary_actual_checkpoint",
+    "latest_g2_g3_g6_sh_structural_layout_controls_actual_checkpoint",
+    "latest_g4_compiled_forwarding_comparison_actual_checkpoint",
+    "latest_g4_compiled_forwarding_controls_actual_checkpoint",
+    "latest_g4_compiled_prefix_diagnostic_actual_checkpoint",
+    "latest_g4_compiled_prefix_diagnostic_actual_observed_checkpoint",
+    "latest_g4_compiled_prefix_diagnostic_controls_actual_checkpoint",
+    "latest_g4_compiled_prefix_operand_slot_controls_actual_checkpoint",
+    "latest_g4_compiled_prefix_operand_slot_controls_checkpoint",
+    "latest_g4_original_script_compute_import_remap_join_controls_checkpoint",
+    "latest_g4_original_script_constructor_suffix_checkpoint",
+    "latest_g4_original_script_full_initializer_forwarding_checkpoint",
+    "latest_g4_original_script_initializer_promotion_checkpoint",
+    "latest_g4_original_script_scene_destination_join_diagnostic_checkpoint",
+    "latest_g4_private_forwarding_surgical_controls_actual_checkpoint",
+    "latest_g4_private_forwarding_surgical_trial_actual_checkpoint"
+  ],
+  "archive_bytes": 24942,
+  "manifest_parts_before": 27,
+  "manifest_parts_after": 28,
+  "original_max_document_bytes": 262144,
+  "original_max_parts": 32,
+  "raw_value_tokens_roundtrip_before_new_checkpoint": true,
+  "existing_manifests_unchanged": true,
+  "previous_guard_unchanged": true,
+  "stats": [
+    {
+      "path": "RESTORATION_PLAN.json",
+      "before": 260165,
+      "after": 237627,
+      "commit": "c70a3e779d6ef6237bd2796be44a23b53b338712"
+    },
+    {
+      "path": "state.json",
+      "before": 250839,
+      "after": 228301,
+      "commit": "e643aa95eeeafa7f9695a2e40563b10bb04a6a73"
+    }
+  ],
+  "new_actual_run": 48162523107,
+  "guard_revalidation_pending": true
+}
