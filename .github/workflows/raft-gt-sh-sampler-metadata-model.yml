@@ -1,0 +1,41 @@
+name: GT authored sampler association model (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-sampler-metadata-model.yml
+      - 'tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-sampler-metadata-model-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  model:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/
+            /clients/GT/sessions/20261209-sh-original-quality-aba-actual-48177523006.json
+      - name: Verify original-derived diagnostic predecessor and run source-free model controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object clients/GT/sessions/20261209-sh-original-quality-aba-actual-48177523006.json)" = 2858468f4d78655bea515e22fe20573469ea82ca
+          node tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/model.js --selftest
+          echo GT_SH_SAMPLER_MODEL_SOURCE_FREE_PASS
+      - name: Verify authored-only scope
+        if: always()
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_SAMPLER_MODEL_SOURCE_FREE_CLEANUP_PASS

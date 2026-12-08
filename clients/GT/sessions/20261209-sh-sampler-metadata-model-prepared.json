@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_AUTHORED_SAMPLER_ASSOCIATION_MODEL",
+  "date": "2026-12-09",
+  "base": "d3a54f2d100cd05512058dfd78f907b6225055c2",
+  "prior_run": 48177523006,
+  "prior_plan_guard": 48182561270,
+  "source": "tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/model.js",
+  "workflow": ".github/workflows/raft-gt-sh-sampler-metadata-model.yml",
+  "planned_controls": 34,
+  "scope": "Bounded single-device authored event model; sampler, layout, set, pool, template generations; separate and combined image samplers, immutable initialization, partial direct writes, conservative same-type copies, stale handle reuse, reset/free; template updates invalidate affected mutable sampler slots without reading pData. Exact layouts only, unsupported cases fail closed. No native API calls, original resources, output causality, or game render proof.",
+  "actual_observed": false,
+  "native_vulkan": false,
+  "original_source_acquired": false,
+  "template_payload_read": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Verify same-function CI controls. Then compose a source-free native Vulkan observer with explicit direct and immutable sampler association and a conservative template-unknown state; do not run original acquisition until native calibration passes."
+}
