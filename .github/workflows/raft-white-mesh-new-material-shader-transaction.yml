@@ -86,6 +86,11 @@ jobs:
           assert q["exact_repeat_rollback"] and q["game_runtime"] is False and q["white_mesh_repair_verified"] is False
           c=p["related_controls"]["preserved_consumer"]
           assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
+          p=json.loads(Path("clients/WHITE_MESH/actual-48146754640.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["authored_controls"]) == (48146754640,147762706011,"86c6291a6c23807efc1b45cb2b79399bb5a67764","failure",71)
+          q=p["observation"]
+          assert q["all_material_control_bundles_invariant"] and q["independently_exact_aba_cases"] == 0
+          assert len(q["scene_checks"]) == 9 and all(x["geometry_fields_exact"] == 9 and x["geometry_differing_fields"] == ["vertex_channels"] and not x["complete"] for x in q["scene_checks"])
           PY
       - name: Require scoped activation inputs before source acquisition
         env:
@@ -289,7 +294,7 @@ jobs:
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
-      - name: Independently classify each of nine scene bundles and require exact per-case shader-only rollback
+      - name: Discriminate vertex descriptor metadata and verify remaining binary gates without admitting mismatched geometry
         if: always() && steps.aba_stage.outcome == 'success' && (steps.aba_unity.outcome == 'success' || steps.aba_unity.outcome == 'failure')
         run: |
           set -euo pipefail
