@@ -73,11 +73,19 @@ jobs:
           mkdir -m 700 "$RUNNER_TEMP/wm01-fifth-route-window-safe"
           python3 -B -m unittest tools.white_mesh_batch.wm01_fifth_residual_light_route tools.white_mesh_batch.wm01_fifth_route_capture_contract -v
           python3 -B -m tools.white_mesh_batch.wm01_fifth_source_ambient controls --out "$RUNNER_TEMP/wm01-fifth-route-window-safe/controls.json"
+      - name: Validate immutable failed-run log recovery without replay
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m unittest tools.white_mesh_batch.wm01_fifth_ambient_log_recovery -v
+          python3 -B -m tools.white_mesh_batch.wm01_fifth_ambient_log_recovery --out "$RUNNER_TEMP/wm01-fifth-route-window-safe/log-recovery.json"
       - name: Publish authored aggregate controls only
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: wm01-fifth-source-ambient-controls-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/wm01-fifth-route-window-safe/controls.json
+          path: |
+            ${{ runner.temp }}/wm01-fifth-route-window-safe/controls.json
+            ${{ runner.temp }}/wm01-fifth-route-window-safe/log-recovery.json
           if-no-files-found: ignore
           retention-days: 7
