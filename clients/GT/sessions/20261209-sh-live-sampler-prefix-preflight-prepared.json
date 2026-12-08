@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_EXACT_STAGE_PREFIX_SAMPLER_AGGREGATE",
+  "date": "2026-12-09",
+  "base": "fcd6ddee0013fcd500ae369b9abd7287750ea233",
+  "prior_sampler_run": 48186147793,
+  "prior_stage_run": 48170328847,
+  "source": "tools/gt_full_b46_native_arrays/sh_live_sampler_prefix/",
+  "workflow": ".github/workflows/raft-gt-sh-live-sampler-prefix-preflight.yml",
+  "planned": {
+    "metrics": 32,
+    "authored_sampler_observations_per_mode": 40,
+    "sampler_modes": 2,
+    "prior_stage_float_lanes": 15360,
+    "prior_controls": [
+      16,
+      13,
+      27,
+      34
+    ]
+  },
+  "scope": "Extend existing stage/layout/template/slot layer with bounded same-mutex sampler generation and ordinary set binding aggregate. Original/privacy mode reads immutable layout metadata but never direct pImageInfo or template pData, invalidates template mutable slots, tracks unknown/unsupported. Authored mode reads only authored sampler handle arguments. No raw handles or coordinates exported. Distinguish requested anisotropy state from actual sampler use. Exact 3-arm stage and 2-mode native fixture CI required. No original acquisition or device/production proof.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Check both aggregate modes, previous 15360 lanes and stage/generation/slot results, cleanup. If PASS use bounded isolated original-derived quality A/B/A with exact new layer; do not infer runtime binding from aggregate or repeat prior uninstrumented quality test."
+}

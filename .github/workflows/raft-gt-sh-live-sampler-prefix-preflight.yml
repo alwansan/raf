@@ -1,0 +1,222 @@
+name: GT exact sampler and stage prefix authored preflight (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-live-sampler-prefix-preflight.yml
+      - 'tools/gt_full_b46_native_arrays/sh_live_sampler_prefix/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-live-sampler-prefix-preflight
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_live_sampler_prefix/
+            /tools/gt_full_b46_native_arrays/sh_sampler_metadata_native/
+            /tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/
+            /clients/GT/sessions/20261209-sh-sampler-metadata-native-actual-48186147793.json
+            /tools/gt_full_b46_native_arrays/sh_live_stage_layout_prefix/
+            /tools/gt_full_b46_native_arrays/sh_stage_layout_link_canary/
+            /tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/
+            /tools/gt_full_b46_native_arrays/sh_multiset_observer_canary/verify.py
+            /tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp
+            /tools/gt_full_b46_native_arrays/sh_live_api_lifecycle/
+            /tools/gt_full_b46_native_arrays/sh_live_api_census/
+            /tools/gt_full_b46_native_arrays/sh_live_template_prefix/
+            /tools/gt_full_b46_native_arrays/sh_live_template_generation/
+            /tools/gt_full_b46_native_arrays/sh_live_descriptor_slot_prefix/
+            /tools/gt_full_b46_native_arrays/priority_native_sh_live_capture.py
+            /clients/GT/sessions/20261209-sh-stage-layout-link-canary-actual-48168349244.json
+            /clients/GT/sessions/20261208-sh-live-descriptor-slot-prefix-actual-48162523107.json
+      - name: Authenticate exact composer chain and prior stage proof
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          p=tools/gt_full_b46_native_arrays
+          test "$(git hash-object "$p/sh_unity_live_graphics_canary/layer.cpp")" = c6979888efcfea9d4e9808c9345b7f879b7a79d1
+          test "$(git hash-object "$p/priority_native_sh_live_capture.py")" = 8b33ea5d7afbbfca429904c86830b180ed7f687e
+          test "$(git hash-object "$p/sh_live_api_lifecycle/lifecycle.py")" = af491be963aa9268aec71b5e9abc74ee455a64d7
+          test "$(git hash-object "$p/sh_live_api_census/compose.py")" = eb78ec15b223e7507477d3fdda7fcb9435279931
+          test "$(git hash-object "$p/sh_live_api_census/counts.inc")" = 3cdcdb1a5ffe3ecfbf6696283124518dec8f941a
+          test "$(git hash-object "$p/sh_live_api_census/wrappers.inc")" = 052a041ecde7e6a41e3de40be5102ae94c16b32f
+          test "$(git hash-object "$p/sh_live_template_prefix/compose.py")" = 14868c996bf6ff6eb6317034c1b299bf31c685ce
+          test "$(git hash-object "$p/sh_live_template_prefix/observer.inc")" = a5d8871644d84d45969b8ef2adf994cd5555b6d4
+          test "$(git hash-object "$p/sh_live_template_generation/compose.py")" = 2850972c8dbbc75a07c7314e98b24400214f23eb
+          test "$(git hash-object "$p/sh_live_template_generation/metadata.inc")" = 82c430ac78c1ece637b6dbc36c55ac1365831500
+          test "$(git hash-object "$p/sh_live_template_generation/verify.py")" = 3242740295add0832d749bd9ee2917ed6d1f02c2
+          test "$(git hash-object "$p/sh_live_descriptor_slot_prefix/compose.py")" = 03bd7402958340e4732ebb3ccfaf6c22a5c575ea
+          test "$(git hash-object "$p/sh_live_descriptor_slot_prefix/aggregate.inc")" = cdef58660eceabb238b9552dbf8bacdfe1e33dae
+          test "$(git hash-object "$p/sh_live_descriptor_slot_prefix/verify.py")" = 5ac1281cf426f58a383847e7a57531beec2897f9
+          test "$(git hash-object "$p/sh_framebuffer_canary/main.cpp")" = 05b1244f554764feea1f4b74e7462ddcc3c83aa5
+          test "$(git hash-object "$p/sh_multiset_secondary_canary/compose.py")" = 1ae709f6c34d753ae0e87b1a59afda383bd64411
+          test "$(git hash-object "$p/sh_multiset_secondary_canary/uniforms.frag")" = 75e43460c566f8eb6f59cab20c698b19c25379c8
+          test "$(git hash-object "$p/sh_multiset_secondary_canary/verify.py")" = 86f9620b4c2fdb0f9c739612cdfe2164841abadd
+          test "$(git hash-object "$p/sh_multiset_observer_canary/verify.py")" = c918363096cf80aab9735cd6c2dec786c0b9cb34
+          test "$(git hash-object "$p/sh_stage_layout_link_canary/compose.py")" = 7b32196cdd2c117e9a078b1ba8aeeb7b298951d0
+          test "$(git hash-object "$p/sh_stage_layout_link_canary/verify.py")" = caa7277c79fd553d4dac499e28d66125c5fd3b7c
+          test "$(git hash-object "$p/sh_stage_layout_link_canary/stage.vert")" = 62d6cf8233118f8bc05892c8b0f07448907623d9
+          test "$(git hash-object "$p/sh_live_stage_layout_prefix/parser.inc")" = 87e80ab3cabad382aa66fe2f2f55f8610bb75848
+          test "$(git hash-object "$p/sh_live_stage_layout_prefix/observer.inc")" = d03c4499bb80985824e6dbebdf92679239f5dfa6
+          test "$(git hash-object "$p/sh_live_stage_layout_prefix/compose.py")" = 8496a3eb01571295238a7a0e3a8528cc9f756fd1
+          test "$(git hash-object "$p/sh_live_stage_layout_prefix/parser_controls.cpp")" = 625fa3069bf2c610f4313f5a46bc78c15b718ea1
+          test "$(git hash-object "$p/sh_live_stage_layout_prefix/verify.py")" = 711d48a3b88bb98d5ded5ba1c92d690af5cb83c3
+          test "$(git hash-object clients/GT/sessions/20261209-sh-stage-layout-link-canary-actual-48168349244.json)" = 38e16e5a62a070f4ed9e81b096d522c61718ae53
+          test "$(git hash-object clients/GT/sessions/20261208-sh-live-descriptor-slot-prefix-actual-48162523107.json)" = c8d0e75320aa80558734d66b5d985bc7789e391f
+          test "$(git hash-object "$p/sh_sampler_metadata_native/main.cpp")" = c14d5fe807a3964ee09553683d6c55060e11d5b1
+          test "$(git hash-object "$p/sh_sampler_metadata_model/model.js")" = 1473a77deee1f9b03b2f42f51836572be9a84043
+          node "$p/sh_sampler_metadata_model/model.js" --selftest
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_stage_layout_prefix.verify --selftest
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_descriptor_slot_prefix.verify --selftest
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_stage_layout_link_canary.verify --selftest
+          python3 - <<'PY'
+          import json
+          q=json.load(open("clients/GT/sessions/20261209-sh-stage-layout-link-canary-actual-48168349244.json"))
+          assert q["run"]==48168349244 and q["actual_observed"] and q["independent_aggregate_pass"] and q["cleanup_pass"]
+          assert q["observed"]["recorded_vertex_slot_joins"]==9 and q["observed"]["recorded_fragment_slot_joins"]==36
+          r=json.load(open("clients/GT/sessions/20261208-sh-live-descriptor-slot-prefix-actual-48162523107.json"))
+          assert r["run"]==48162523107 and r["independent_aggregate_pass"] and r["private_cleanup_pass"] and not r["original_binding_verified"]
+          PY
+      - name: Install signed CPU Vulkan and compiler
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools spirv-cross
+      - name: Compile exact original-capable layer and authored declaration parser
+        run: |
+          set -euo pipefail
+          umask 077
+          p=tools/gt_full_b46_native_arrays
+          d="$RUNNER_TEMP/gt-sh-live-stage-prefix"
+          mkdir -p "$d"
+          g++ -std=c++17 -O2 -Wall -Wextra "$p/sh_live_stage_layout_prefix/parser_controls.cpp" -o "$d/parser-controls"
+          "$d/parser-controls" | tee "$d/parser.log"
+          grep -Fxq GT_SH_STAGE_PREFIX_NATIVE_PARSER_CONTROLS_PASS=16 "$d/parser.log"
+          # Execute only the exact pinned original capture's two pure patch functions.
+          python3 - "$p/priority_native_sh_live_capture.py" "$p/sh_unity_live_graphics_canary/layer.cpp" "$d/patched.cpp" <<'PY'
+          import ast,sys
+          from pathlib import Path
+          t=ast.parse(Path(sys.argv[1]).read_text())
+          nodes=[n for n in t.body if isinstance(n,ast.FunctionDef) and n.name in ("once","patch_layer")]
+          assert {n.name for n in nodes}=={"once","patch_layer"}
+          def need(v,code):
+              if not v: raise ValueError(code)
+          ns={"need":need}
+          exec(compile(ast.Module(body=nodes,type_ignores=[]),"<pinned-patch>","exec"),ns)
+          Path(sys.argv[3]).write_text(ns["patch_layer"](Path(sys.argv[2]).read_text()))
+          PY
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_api_lifecycle.lifecycle prepare --layer "$d/patched.cpp" --counts "$p/sh_live_api_census/counts.inc" --wrappers "$p/sh_live_api_census/wrappers.inc" --compose "$p/sh_live_api_census/compose.py" --out "$d/core.cpp"
+          python3 -B "$p/sh_live_template_prefix/compose.py" "$d/core.cpp" "$p/sh_live_template_prefix/observer.inc" "$d/template.cpp"
+          python3 -B "$p/sh_live_template_generation/compose.py" "$d/template.cpp" "$p/sh_live_template_generation/metadata.inc" "$d/generation.cpp"
+          python3 -B "$p/sh_live_descriptor_slot_prefix/compose.py" "$d/generation.cpp" "$p/sh_live_descriptor_slot_prefix/aggregate.inc" "$d/slot.cpp"
+          python3 -B "$p/sh_live_stage_layout_prefix/compose.py" "$d/slot.cpp" "$p/sh_live_stage_layout_prefix/parser.inc" "$p/sh_live_stage_layout_prefix/observer.inc" "$d/stage.cpp"
+          python3 -B "$p/sh_live_sampler_prefix/compose.py" "$d/stage.cpp" "$p/sh_live_sampler_prefix/observer.inc" "$d/layer.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-missing-field-initializers "$p/sh_sampler_metadata_native/main.cpp" -lvulkan -o "$d/sampler-probe"
+          g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread "$d/layer.cpp" -o "$d/libGTshGraphicsCapture.so"
+          python3 -B "$p/sh_multiset_secondary_canary/compose.py" "$p/sh_framebuffer_canary/main.cpp" "$d/base.cpp"
+          python3 -B "$p/sh_stage_layout_link_canary/compose.py" fixture "$d/base.cpp" "$d/main.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$d/main.cpp" -lvulkan -o "$d/probe"
+          glslangValidator -V --target-env vulkan1.1 -S vert "$p/sh_stage_layout_link_canary/stage.vert" -o "$d/vert.spv"
+          glslangValidator -V --target-env vulkan1.1 -S frag "$p/sh_multiset_secondary_canary/uniforms.frag" -o "$d/frag.spv"
+          spirv-val --target-env vulkan1.1 "$d/vert.spv"
+          spirv-val --target-env vulkan1.1 "$d/frag.spv"
+          spirv-cross "$d/vert.spv" --reflect > "$d/vert.json"
+          spirv-cross "$d/frag.spv" --reflect > "$d/frag.json"
+          python3 - "$d/libGTshGraphicsCapture.so" "$d/VkLayer_GT_sh_prefix.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          Path(sys.argv[2]).write_text(json.dumps({"file_format_version":"1.2.0","layer":{"name":"VK_LAYER_GT_sh_prefix","type":"GLOBAL","library_path":sys.argv[1],"api_version":"1.1.0","implementation_version":"1","description":"Exact stage layout prefix authored preflight"}}))
+          PY
+      - name: Replay all three authored arms through exact extended layer
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/gt-sh-live-stage-prefix"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset GT_SH_CAPTURE_DIR GT_SH_TEMPLATE_REPORT GT_SH_STAGE_FORCE_NEGATIVE GT_SH_TEMPLATE_GENERATION_REPORT GT_SH_SLOT_AGGREGATE_REPORT GT_SH_STAGE_LAYOUT_REPORT
+          for arm in positive negative restored; do
+            m="$d/$arm/gt-sh-template-generation-preflight"
+            mkdir -p "$m" "$d/$arm/pixels"
+            unset GT_SH_STAGE_FORCE_NEGATIVE
+            if test "$arm" = negative; then export GT_SH_STAGE_FORCE_NEGATIVE=1; fi
+            VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_prefix GT_SH_TEMPLATE_GENERATION_REPORT="$m/meta.tsv" GT_SH_SLOT_AGGREGATE_REPORT="$m/aggregate.tsv" GT_SH_STAGE_LAYOUT_REPORT="$m/stage.tsv" timeout 90s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/$arm/pixels" | tee "$d/$arm/execute.log"
+            grep -Fxq GT_SH_MULTISET_CPU_VULKAN=true "$d/$arm/execute.log"
+            grep -Fxq GT_SH_MULTISET_CASES_COMPLETED=10 "$d/$arm/execute.log"
+            test -s "$m/stage.tsv" && test -s "$m/meta.tsv" && test -s "$m/aggregate.tsv"
+          done
+          for f in stage.tsv meta.tsv aggregate.tsv; do
+            cmp "$d/positive/gt-sh-template-generation-preflight/$f" "$d/negative/gt-sh-template-generation-preflight/$f"
+            cmp "$d/positive/gt-sh-template-generation-preflight/$f" "$d/restored/gt-sh-template-generation-preflight/$f"
+          done
+      - name: Verify all recorded stage roots and independent three-arm pixel proof
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-live-stage-prefix"
+          m="$d/positive/gt-sh-template-generation-preflight"
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_stage_layout_prefix.verify --authored --raw "$m/stage.tsv" --vert "$d/vert.json" --frag "$d/frag.json" --positive "$d/positive/pixels" --negative "$d/negative/pixels" --restored "$d/restored/pixels" --prior clients/GT/sessions/20261209-sh-stage-layout-link-canary-actual-48168349244.json --out "$RUNNER_TEMP/gt-sh-live-stage-prefix-safe.json"
+          python3 - "$m/meta.tsv" "$m/aggregate.tsv" <<'PY'
+          import sys,json
+          from pathlib import Path
+          from tools.gt_full_b46_native_arrays.sh_live_template_generation.verify import parse as generation
+          from tools.gt_full_b46_native_arrays.sh_live_descriptor_slot_prefix.verify import parse,join
+          g=generation(Path(sys.argv[1]).read_text());q=parse(Path(sys.argv[2]).read_text());join(q,g)
+          assert not any(g.values())
+          expected=dict(BIND_CALLS=12,BIND_SET_COUNT=20,BIND_OFFSET_COUNT=38,BIND_FIRST_NONZERO=3,BIND_MULTI_SET=8,BIND_MATCH=12,MATCH_OFFSET_COUNT=38,MATCH_UBO=38)
+          assert q=={k:expected.get(k,0) for k in q}
+          print("GT_SH_STAGE_PREFIX_PRIOR_AGGREGATES "+json.dumps({"generation":g,"slot":q},sort_keys=True))
+          PY
+          echo GT_SH_STAGE_PREFIX_INDEPENDENT_PASS
+      - name: Replay sampler fixture on exact integrated layer in authored and privacy modes
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/gt-sh-live-stage-prefix"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset GT_SH_CAPTURE_DIR GT_SH_TEMPLATE_REPORT GT_SH_STAGE_FORCE_NEGATIVE GT_SH_STAGE_LAYOUT_REPORT GT_SH_SLOT_AGGREGATE_REPORT GT_SH_TEMPLATE_GENERATION_REPORT GT_SH_SAMPLER_MODE GT_SH_SAMPLER_AGG_REPORT VK_LAYER_PATH VK_INSTANCE_LAYERS
+          timeout 90s "$d/sampler-probe" | tee "$d/sampler-baseline.log"
+          grep -Fxq GT_SH_SAMPLER_NATIVE_FIXTURE_COMPLETE=1 "$d/sampler-baseline.log"
+          for mode in authored privacy; do
+            m="$d/sampler-$mode/gt-sh-template-generation-preflight"
+            mkdir -p "$m"
+            VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_prefix GT_SH_TEMPLATE_GENERATION_REPORT="$m/meta.tsv" GT_SH_SAMPLER_AGG_REPORT="$m/sampler.tsv" GT_SH_SAMPLER_MODE="$mode" timeout 90s "$d/sampler-probe" | tee "$m/execute.log"
+            cmp "$d/sampler-baseline.log" "$m/execute.log"
+            test -s "$m/sampler.tsv" && test -s "$m/meta.tsv"
+          done
+          python3 -B tools/gt_full_b46_native_arrays/sh_live_sampler_prefix/verify.py "$d/sampler-authored/gt-sh-template-generation-preflight/sampler.tsv" "$d/sampler-privacy/gt-sh-template-generation-preflight/sampler.tsv"
+          echo GT_SH_LIVE_SAMPLER_PREFLIGHT_INDEPENDENT_PASS
+      - name: Remove all temporary authored resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-live-stage-prefix"
+          test ! -e "$RUNNER_TEMP/gt-sh-live-stage-prefix" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_STAGE_PREFIX_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-sh-live-sampler-prefix-safe
+          path: ${{ runner.temp }}/gt-sh-live-stage-prefix-safe.json
+          if-no-files-found: error
+          retention-days: 7
