@@ -1,0 +1,313 @@
+{
+  "run_id": 48040405238,
+  "job_id": 147387941970,
+  "head_sha": "ca14499218d450eff99e67f285bb7c4136ef1ce8",
+  "conclusion": "success",
+  "successful_steps": 17,
+  "authored_controls": 61,
+  "artifact": {
+    "id": 16158112972,
+    "size_bytes": 3653,
+    "digest": "sha256:c7a435e6ae180d2c9f309042c9c04cc2a28530eda814d248977c25695f616d39",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "controls": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_source_census": false,
+    "actual_unity_build": false,
+    "controls": 3,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_EXACT_FIFTH_SOURCE_LIGHT_CONTROLS"
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_unity_build": false,
+    "game_runtime": false,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production_modified": false,
+    "run_id": "48040405238-1",
+    "source_light_context": {
+      "additional_source_owners_acquired": false,
+      "exact_renderer_graphs": 3,
+      "original_lighting_reproduced": false,
+      "original_payload_exported": false,
+      "runtime_contribution_verified": false,
+      "scene_owner_count": 1,
+      "scenes": [
+        {
+          "active_light_field_presence": {
+            "m_BounceIntensity": 106,
+            "m_Color": 106,
+            "m_ColorTemperature": 106,
+            "m_Cookie": 106,
+            "m_CullingMask": 106,
+            "m_InnerSpotAngle": 106,
+            "m_Intensity": 106,
+            "m_LightShadowCasterMode": 106,
+            "m_Lightmapping": 106,
+            "m_Range": 106,
+            "m_RenderMode": 106,
+            "m_RenderingLayerMask": 106,
+            "m_Shadows": 106,
+            "m_SpotAngle": 106,
+            "m_Type": 106,
+            "m_UseColorTemperature": 106
+          },
+          "active_light_type_enum_counts": {
+            "0": 1,
+            "2": 105
+          },
+          "active_lightmapping_enum_counts": {
+            "4": 106
+          },
+          "active_render_mode_enum_counts": {
+            "0": 105,
+            "2": 1
+          },
+          "active_shadow_type_enum_counts": {
+            "0": 105,
+            "2": 1
+          },
+          "all_light_type_enum_counts": {
+            "0": 1,
+            "2": 106
+          },
+          "case_indices": [
+            0,
+            1,
+            2
+          ],
+          "cases": [
+            {
+              "active_directional_mask_counts": {},
+              "active_light_mask_counts": {
+                "included": 106
+              },
+              "case_index": 0,
+              "renderer_field_presence": {
+                "m_CastShadows": true,
+                "m_Enabled": true,
+                "m_LightProbeUsage": true,
+                "m_LightmapIndex": true,
+                "m_LightmapIndexDynamic": true,
+                "m_LightmapTilingOffset": true,
+                "m_LightmapTilingOffsetDynamic": true,
+                "m_ProbeAnchor": true,
+                "m_ReceiveShadows": true,
+                "m_ReflectionProbeUsage": true,
+                "m_RenderingLayerMask": true
+              },
+              "renderer_pointer_census": {
+                "counts": {
+                  "external": 1,
+                  "invalid_pointer": 0,
+                  "local": 1,
+                  "nonnull": 2,
+                  "null": 5,
+                  "object_unavailable": 0,
+                  "owner_unavailable": 0,
+                  "total": 7,
+                  "typed": 2,
+                  "unproved": 0
+                },
+                "distinct_nonnull_targets": 2,
+                "typed_target_classes": {
+                  "GameObject": 1,
+                  "Material": 1
+                }
+              },
+              "source_hierarchy_depth": 8
+            },
+            {
+              "active_directional_mask_counts": {},
+              "active_light_mask_counts": {
+                "included": 106
+              },
+              "case_index": 1,
+              "renderer_field_presence": {
+                "m_CastShadows": true,
+                "m_Enabled": true,
+                "m_LightProbeUsage": true,
+                "m_LightmapIndex": true,
+                "m_LightmapIndexDynamic": true,
+                "m_LightmapTilingOffset": true,
+                "m_LightmapTilingOffsetDynamic": true,
+                "m_ProbeAnchor": true,
+                "m_ReceiveShadows": true,
+                "m_ReflectionProbeUsage": true,
+                "m_RenderingLayerMask": true
+              },
+              "renderer_pointer_census": {
+                "counts": {
+                  "external": 1,
+                  "invalid_pointer": 0,
+                  "local": 1,
+                  "nonnull": 2,
+                  "null": 5,
+                  "object_unavailable": 0,
+                  "owner_unavailable": 0,
+                  "total": 7,
+                  "typed": 2,
+                  "unproved": 0
+                },
+                "distinct_nonnull_targets": 2,
+                "typed_target_classes": {
+                  "GameObject": 1,
+                  "Material": 1
+                }
+              },
+              "source_hierarchy_depth": 8
+            },
+            {
+              "active_directional_mask_counts": {},
+              "active_light_mask_counts": {
+                "included": 106
+              },
+              "case_index": 2,
+              "renderer_field_presence": {
+                "m_CastShadows": true,
+                "m_Enabled": true,
+                "m_LightProbeUsage": true,
+                "m_LightmapIndex": true,
+                "m_LightmapIndexDynamic": true,
+                "m_LightmapTilingOffset": true,
+                "m_LightmapTilingOffsetDynamic": true,
+                "m_ProbeAnchor": true,
+                "m_ReceiveShadows": true,
+                "m_ReflectionProbeUsage": true,
+                "m_RenderingLayerMask": true
+              },
+              "renderer_pointer_census": {
+                "counts": {
+                  "external": 1,
+                  "invalid_pointer": 0,
+                  "local": 1,
+                  "nonnull": 2,
+                  "null": 5,
+                  "object_unavailable": 0,
+                  "owner_unavailable": 0,
+                  "total": 7,
+                  "typed": 2,
+                  "unproved": 0
+                },
+                "distinct_nonnull_targets": 2,
+                "typed_target_classes": {
+                  "GameObject": 1,
+                  "Material": 1
+                }
+              },
+              "source_hierarchy_depth": 7
+            }
+          ],
+          "original_lighting_reproduced": false,
+          "runtime_contribution_verified": false,
+          "scene_object_count": 253566,
+          "scene_ordinal": 0,
+          "scene_settings": [
+            {
+              "ambient_intensity_finite": true,
+              "ambient_mode": "1",
+              "decoded": true,
+              "field_presence": {
+                "m_AmbientEquatorColor": true,
+                "m_AmbientGroundColor": true,
+                "m_AmbientIntensity": true,
+                "m_AmbientMode": true,
+                "m_AmbientSkyColor": true,
+                "m_CustomReflection": true,
+                "m_DefaultReflectionMode": true,
+                "m_DefaultReflectionResolution": true,
+                "m_Fog": true,
+                "m_FogColor": true,
+                "m_FogDensity": true,
+                "m_FogMode": true,
+                "m_HaloStrength": true,
+                "m_IndirectSpecularColor": true,
+                "m_ReflectionBounces": true,
+                "m_ReflectionIntensity": true,
+                "m_SkyboxMaterial": true,
+                "m_Sun": true
+              },
+              "pointers": {
+                "counts": {
+                  "external": 2,
+                  "invalid_pointer": 0,
+                  "local": 1,
+                  "nonnull": 3,
+                  "null": 3,
+                  "object_unavailable": 0,
+                  "owner_unavailable": 1,
+                  "total": 6,
+                  "typed": 2,
+                  "unproved": 0
+                },
+                "distinct_nonnull_targets": 3,
+                "typed_target_classes": {
+                  "Cubemap": 1,
+                  "Material": 1
+                }
+              },
+              "reflection_intensity_finite": true,
+              "type": "RenderSettings"
+            },
+            {
+              "decoded": true,
+              "pointers": {
+                "counts": {
+                  "external": 1,
+                  "invalid_pointer": 0,
+                  "local": 0,
+                  "nonnull": 1,
+                  "null": 1,
+                  "object_unavailable": 0,
+                  "owner_unavailable": 0,
+                  "total": 2,
+                  "typed": 1,
+                  "unproved": 0
+                },
+                "distinct_nonnull_targets": 1,
+                "typed_target_classes": {
+                  "LightingSettings": 1
+                }
+              },
+              "type": "LightmapSettings"
+            }
+          ],
+          "source_light_counts": {
+            "active_color_finite": 106,
+            "active_finite_trs_and_forward": 106,
+            "active_intensity_finite": 106,
+            "active_intensity_positive": 106,
+            "active_range_finite": 106,
+            "active_trs_unproved": 0,
+            "activity_unproved": 0,
+            "all_activity_proved": true,
+            "complete_hierarchy": 107,
+            "light_decoded": 107,
+            "light_headers": 107,
+            "reflection_probe_headers": 0,
+            "serialized_active": 106,
+            "serialized_inactive": 1
+          },
+          "status": "OBSERVED"
+        }
+      ],
+      "source_rehash_gate_passed": true,
+      "status": "OBSERVED_FIFTH_SOURCE_LIGHT_CONTEXT"
+    },
+    "source_rehash_gate_passed": true,
+    "status": "OBSERVED_EXACT_FIFTH_SOURCE_LIGHT_CONTEXT"
+  }
+}
