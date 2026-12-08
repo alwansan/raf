@@ -51,6 +51,10 @@ def verify(a,o):
     # expected packet, bundle hashes, geometry/material/slot observations.
     q={};raster.verify(SimpleNamespace(**dict(vars(a),guest=a.baseline)),q)
     need(q["status"]=="OBSERVED_NEW_MATERIAL_SHADER_ANDROID_RASTER_ABA" and len(q["views"])==2)
+    from tools.white_mesh_batch import wm01_new_material_normal_layout_gate as normal
+    if load(a.bundle_verify)["status"]==normal.STATUS:
+        need(q["android_mesh_api_layout_exact"] is True and q["android_layout_observations"]==6)
+        o.update(android_mesh_api_layout_exact=True,android_layout_observations_per_guest=6,strict_original_geometry_admitted=False,android_raw_vertex_buffer_observed=False)
     r=load(a.baseline/"receipt.json");p=load(a.baseline/"input.json")
     raw=(a.baseline/"traced-raster.rgba").read_bytes()
     rows=contract.parity(r,load(a.observed/"receipt.json"),raw,(a.observed/"traced-raster.rgba").read_bytes())
