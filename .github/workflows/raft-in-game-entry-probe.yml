@@ -1,0 +1,139 @@
+name: RAFT independent source-free Android editor entry probe
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-entry-probe.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-entry-probe-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Run source-free diagnostic tests
+        run: |
+          set -euo pipefail
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
+          bash -n clients/IN_GAME_PROOF/private_native_editor.sh
+      - name: Create only a synthetic editor entry fixture
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p proof-entry-probe/Assets/Editor proof-entry-probe/Packages proof-entry-probe/ProjectSettings proof-native-private
+          printf 'm_EditorVersion: 2021.3.45f2\n' > proof-entry-probe/ProjectSettings/ProjectVersion.txt
+          printf '{"dependencies":{}}\n' > proof-entry-probe/Packages/manifest.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          printf '{"fixture_only":true}\n' > proof-native-private/installed.json
+          printf '{"fixture_only":true}\n' > proof-native-private/packet.json
+          cat > proof-entry-probe/Assets/Editor/Probe.cs <<'CS'
+          using System;
+          using System.IO;
+          using UnityEditor;
+          using UnityEngine;
+          using UnityEngine.Rendering;
+          namespace RaftIndependentProof {
+              // Synthetic method-name fixture only; never part of the real game.
+              public static class RaftProofBuildEntry {
+                  public static void Build() {
+                      string run = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_RUN");
+                      if (String.IsNullOrEmpty(run)) throw new Exception("missing run binding");
+                      Debug.Log("RAFT_PROOF_CHECKPOINT_ENTRY run="+run);
+                      if (!Application.isBatchMode || Application.unityVersion!="2021.3.45f2" ||
+                          EditorUserBuildSettings.activeBuildTarget!=BuildTarget.Android)
+                          throw new Exception("unexpected editor context");
+                      foreach (var key in new[]{"RAFT_INDEPENDENT_PROOF_PLAN","RAFT_INDEPENDENT_PROOF_PACKET"}) {
+                          string p=Environment.GetEnvironmentVariable(key);
+                          if (String.IsNullOrEmpty(p) || !File.Exists(p) || !File.ReadAllText(p).Contains("fixture_only"))
+                              throw new Exception("fixture binding missing");
+                      }
+                      var old=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
+                      bool auto=PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.Android);
+                      try {
+                          PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
+                          PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
+                          var actual=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
+                          if (actual.Length!=1 || actual[0]!=GraphicsDeviceType.Vulkan)
+                              throw new Exception("Vulkan API not selected");
+                          Debug.Log("RAFT_PROOF_CHECKPOINT_VULKAN_SET run="+run);
+                          Debug.Log("RAFT_ENTRY_FIXTURE_ONLY run="+run+" no_game_assets=true no_player=true");
+                      } finally {
+                          PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,old);
+                          PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,auto);
+                      }
+                      EditorApplication.Exit(0);
+                  }
+              }
+          }
+          CS
+      - name: Prepare identical pinned private editor wrapper
+        run: |
+          set -euo pipefail
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/entry-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/entry-probe-docker"
+          cp clients/IN_GAME_PROOF/private_native_editor.sh "$RUNNER_TEMP/entry-probe-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/entry-probe-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-entry-probe:local "$RUNNER_TEMP/entry-probe-docker" > "$RUNNER_TEMP/entry-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-independent-entry-probe:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+      - name: Invoke the fixture using the exact Android entry and private wrapper
+        id: editor_probe
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-entry-probe:local
+          projectPath: proof-entry-probe
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          androidExportType: androidPackage
+          buildName: EntryProbeOnly
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Verify only actual source-free entry and API configuration
+        if: always() && (steps.editor_probe.outcome == 'success' || steps.editor_probe.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-entry-probe
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/entry-probe-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ['RUNNER_TEMP'])/'entry-probe-safe.json').read_text())
+          p=Path('proof-native-private/editor.log')
+          log=p.read_text(errors='replace') if p.is_file() else ''
+          marker='RAFT_ENTRY_FIXTURE_ONLY run='+os.environ['WM01_LAYOUT_RUN_ID']+' no_game_assets=true no_player=true'
+          assert q['exit_code']==0 and q['run_bound_checkpoint_counts'].get('ENTRY',0)>0 and q['run_bound_checkpoint_counts'].get('VULKAN_SET',0)>0 and marker in log
+          print('RAFT_ENTRY_PROBE PASS fixture_only=true game_runtime=false APK=false')
+          PY
+          test '${{ steps.editor_probe.outcome }}' = success
+      - name: Remove fixture and all editor logs
+        if: always()
+        run: |
+          sudo rm -rf proof-entry-probe proof-native-private "$RUNNER_TEMP/entry-probe-docker" "$RUNNER_TEMP/entry-probe-safe.json" "$RUNNER_TEMP/entry-image-pull.log" "$RUNNER_TEMP/entry-image-build.log"
