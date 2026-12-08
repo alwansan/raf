@@ -1,0 +1,65 @@
+name: GT G6 referenced Texture2D payload and field controls (NO SOURCE)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-texture-payload-controls.yml
+      - scripts/gt_gradient_texture_payload_join.py
+      - tools/gt_gradient_texture_field_type/Program.cs
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tools/gt_gradient_texture_field_type/Program.cs
+            /tools/gt_gradient_import_callback_surface/GradientCallbackSurface.csproj
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-external-pointer-join-actual-48028516607.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Authenticate exact prior original pointer and exercise new authored controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-external-pointer-join-actual-48028516607.json)" = 3c653ae8812a7c7688154dc39e50343e9cb040f9
+          test "$(git hash-object scripts/gt_gradient_texture_payload_join.py)" = 033d62df659afebb89ca5380d6a8b77ad813f00d
+          test "$(git hash-object tools/gt_gradient_texture_field_type/Program.cs)" = a368406b553dea9dc4c3f61ae0896c2b17a46f2d
+          test "$(git hash-object tools/gt_gradient_import_callback_surface/GradientCallbackSurface.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object scripts/gt_gradient_external_pointer_join.py)" = 8365a2854db5f0fbb2e854e18135884dae6aa353
+          test "$(git hash-object scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          python3 - <<'PY'
+          import json
+          q=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-external-pointer-join-actual-48028516607.json"));r=q["observed"]
+          assert q["run"]==48028516607 and q["conclusion"]=="success" and q["cleanup_pass"] and q["independent_aggregate_pass"]
+          assert r["original_destination_class_id"]==28 and r["reciprocal_trace_exact"] and r["reciprocal_trace_exportable"]
+          assert not r["destination_payload_equivalence_verified"] and not r["field_type_compatibility_verified"]
+          PY
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
+          python3 -B -m scripts.gt_gradient_texture_payload_join --selftest 2>&1 | tee "$RUNNER_TEMP/gt-gradient-texture-payload-controls.log"
+          grep -Fxq GT_GRADIENT_TEXTURE_PAYLOAD_CONTROLS_PASS=17 "$RUNNER_TEMP/gt-gradient-texture-payload-controls.log"
+          d="$(mktemp -d "$RUNNER_TEMP/gt-gradient-texture-field.XXXXXX")"
+          trap 'rm -rf -- "$d"' EXIT
+          cp tools/gt_gradient_texture_field_type/Program.cs "$d/Program.cs"
+          cp tools/gt_gradient_import_callback_surface/GradientCallbackSurface.csproj "$d/GradientTextureField.csproj"
+          sdk="$(dotnet --list-sdks | awk '$1 ~ /^9\.0\.[0-9]+$/ {print $1}' | sort -V | tail -n 1)"
+          [[ "$sdk" =~ ^9\.0\.[0-9]+$ ]]
+          printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' "$sdk" > "$d/global.json"
+          (
+            cd "$d"
+            test "$(dotnet --version)" = "$sdk"
+            timeout 240s dotnet publish GradientTextureField.csproj -c Release --self-contained false -o "$d/out"
+          )
+          dotnet "$d/out/GradientTextureField.dll" --selftest | tee "$RUNNER_TEMP/gt-gradient-texture-field-controls.log"
+          grep -Fxq GT_GRADIENT_TEXTURE_FIELD_CONTROLS_PASS=10 "$RUNNER_TEMP/gt-gradient-texture-field-controls.log"
+          test ! -e Raft
