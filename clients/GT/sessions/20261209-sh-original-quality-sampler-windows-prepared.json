@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_ORIGINAL_DERIVED_QUALITY_SAMPLER_TEMPORAL_WINDOWS",
+  "date": "2026-12-09",
+  "base": "9a2fb585fe827eb36d043f71b6a9d7e29e337c5a",
+  "prior_quality_run": 48177523006,
+  "prior_integrated_run": 48189295872,
+  "source": "tools/gt_full_b46_native_arrays/sh_original_quality_sampler_windows/",
+  "workflow": ".github/workflows/raft-gt-priority-native-sh-original-quality-sampler-windows.yml",
+  "planned": {
+    "new_controls": 8,
+    "native_preflight_windows": 8,
+    "original_frame_quads": 36,
+    "original_temporal_windows": 144,
+    "counter_columns": 31,
+    "prior_readback_vectors": 884736,
+    "prior_repeat_restore_vectors": 294912
+  },
+  "scope": "Private source-authenticated Pass0 same-instance quality intervention; use exact composed preflighted stage/sampler layer in privacy mode, add bounded temporal counters at hook return (not submitted/per-draw attribution). Mark first, changed including setter, changed-repeat, restore including setter; retain prior pixel audit. Authored fixture checks 8 exact privacy recording windows before original acquisition. Aggregate only. Unknown and missed ordinary bind windows reported without guessing. No direct original pImageInfo or template pData read, raw identifiers, production quality change, player/device/XAPK.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Check native preflight and original windows, all prior quality pixel restoration, cleanup and guard. If no mutable original identity available, do not infer exact sampler; use source-derived controlled authored recreation or independent G4/G6 instead of count-only repetition."
+}
