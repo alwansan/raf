@@ -1,0 +1,87 @@
+{
+  "status": "PREPARED_AUTHORED_NAMED_RESOURCE_QUALITY_ABA",
+  "date": "2026-12-09",
+  "run": 48175619222,
+  "job": 147864726628,
+  "head": "3b414238e0bc8dcd8db21fb97a06a95e7c664379",
+  "guard_run": 48175618952,
+  "prior_named_run": 47398482657,
+  "prior_basis_run": 48174262126,
+  "prior_grid_run": 47400349564,
+  "source": "tools/gt_full_b46_native_arrays/sh_named_resource_quality_aba",
+  "workflow": ".github/workflows/raft-gt-sh-named-resource-quality-aba.yml",
+  "planned": {
+    "new_controls": 6,
+    "prior_controls": 4,
+    "arms": 3,
+    "draws_per_arm": 48,
+    "channels_per_arm": 192,
+    "total_draws": 144,
+    "total_channels": 576,
+    "changed_channels_expected_in_B": 128,
+    "restored_channels_in_B": 32,
+    "tolerance": 0.0005
+  },
+  "scope": "Exact pinned historical shader unchanged; anchored extension retains upload/swap logic, texture and CB names, expected values and tolerance. Reuse same managed material/texture/buffer objects across ForceEnable/Disable/ForceEnable, same input values, observe per-lane authored readbacks. Independent numerical oracle and comparison to prior aggregate, historical affine prediction, and same-run restoration. Same underlying native resource identity and actual VkSampler descriptor/binding not verified. No production quality setting change or original source acquisition.",
+  "observed_job_status": "in_progress",
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout only authored diagnostic and private launcher",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify source-free diagnostic and isolated project",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Require existing scoped Unity activation inputs before source or editor preparation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Prepare licensed editor software Vulkan image with private log guard",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Execute unchanged named resource swap draw fixture through quality A B A",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Independently recompute all 576 authored channels and historical prediction",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Publish safe synthetic receipt",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Remove temporary synthetic assets and editor logs",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Checkout only authored diagnostic and private launcher",
+      "status": "pending",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe exact controls, Unity editor run, independent classification and cleanup. Numerical recovery only if B matches 192/192, changed arms 128/128, restore32/32, A/A2 exact, previous96/192 reproduced. If incomplete, report observed result without promotion. No global original anisotropy change."
+}
