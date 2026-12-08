@@ -1,0 +1,124 @@
+{
+  "run_id": 48166512587,
+  "attempt": 1,
+  "job_id": 147832741141,
+  "head_sha": "6882fd019d4bbd8323ac150f536eabf8808e88df",
+  "conclusion": "failure",
+  "authored_controls": 115,
+  "passed_controls": 115,
+  "failed_controls": 0,
+  "artifact": {
+    "id": 16219954179,
+    "size_in_bytes": 629,
+    "digest": "sha256:339f35172e0b35099597e49ddfc882faba818c28e2164a2ce3ec9cdc9b7b2c05",
+    "metadata_verified": true,
+    "zip_opened_independently": false
+  },
+  "probes": [
+    {
+      "repository": "google_maven",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "repository": "maven_central",
+      "curl_exit": 0,
+      "http_status": 429
+    },
+    {
+      "repository": "gradle_plugin_portal",
+      "curl_exit": 0,
+      "http_status": 200
+    }
+  ],
+  "network": {
+    "causal_attribution": false,
+    "dependency_group_context_lines": {
+      "android_gradle_plugin": 540,
+      "android_tools": 540,
+      "androidx": 36,
+      "kotlin": 62
+    },
+    "error_context_lines": {
+      "dependency_resolution": 326,
+      "http_request_failed": 432,
+      "rate_limit": 216
+    },
+    "repository_context_lines": {
+      "gradle_plugin_portal": 540,
+      "maven_central": 754
+    },
+    "repository_error_context_lines": [
+      {
+        "error": "dependency_resolution",
+        "lines": 216,
+        "repository": "gradle_plugin_portal"
+      },
+      {
+        "error": "http_request_failed",
+        "lines": 324,
+        "repository": "gradle_plugin_portal"
+      },
+      {
+        "error": "rate_limit",
+        "lines": 108,
+        "repository": "gradle_plugin_portal"
+      },
+      {
+        "error": "dependency_resolution",
+        "lines": 322,
+        "repository": "maven_central"
+      },
+      {
+        "error": "http_request_failed",
+        "lines": 432,
+        "repository": "maven_central"
+      },
+      {
+        "error": "rate_limit",
+        "lines": 216,
+        "repository": "maven_central"
+      }
+    ],
+    "run_id": "48166512587-1"
+  },
+  "build": {
+    "XAPK": false,
+    "apk_present": false,
+    "build": {
+      "android_gles3_only": false,
+      "android_vulkan_only": true,
+      "apk_bytes": 0,
+      "apk_sha256": "",
+      "debuggable_requested": true,
+      "failure_category": "InvalidOperationException",
+      "graphics_api": "Vulkan",
+      "linear": true,
+      "phase": "build",
+      "probe_mode": "bundle",
+      "run_id": "48166512587-1",
+      "status": "INCONCLUSIVE",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [
+      "gradle_dependency_resolution",
+      "gradle_failure",
+      "gradle_network_timeout"
+    ],
+    "child_exit": 2,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "bundle",
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "48166512587-1",
+    "status": "INCONCLUSIVE",
+    "wrapper_guard_exact": true
+  },
+  "source_acquired": false,
+  "actual_android_draw": false,
+  "original_geometry_admitted": false
+}
