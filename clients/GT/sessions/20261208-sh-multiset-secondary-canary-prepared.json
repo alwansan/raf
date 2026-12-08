@@ -22,5 +22,58 @@
   "device": false,
   "XAPK": false,
   "all_gates_open": true,
-  "next": "Observe independent exact pixel and ABI aggregate plus cleanup; then metadata-only observer replay of per-set layout/range and secondary generation events."
+  "next": "Observe actual CI outcome; require exact pixel/ABI aggregate and cleanup; no duplicate active run.",
+  "run": 48133356740,
+  "job": 147715175775,
+  "head": "0741b6773490f5771001c9d2ed1bdbb3557a79e9",
+  "ci_status_at_observation": "in_progress",
+  "ci_conclusion_at_observation": null,
+  "independent_preflight_slot_arithmetic_pass": true,
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate authored inputs and exact prior route evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install signed public compiler and CPU Vulkan",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Compile authored multiset secondary diagnostic",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Draw joint split rebind secondary and pool reset cases",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Remove authored temporary resources",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "pending",
+      "conclusion": null
+    }
+  ]
 }
