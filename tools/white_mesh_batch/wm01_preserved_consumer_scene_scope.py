@@ -85,9 +85,10 @@ def material_scope(source,key,export_ptr,w,b,project):
         except Exception:texture_status[stage+"_unproved"]+=1
     return dict(texture_slots=len(slots),distinct_nonnull_textures=len(keys),same_instance_texture_traces=len(trace),material_saved_values_and_texture_edges_exact=exact,material_measurement=measure,texture_top_status=dict(texture_status),texture_top_exact=texture_status["RAW_MATCH"]+texture_status["SOURCE_DECLARED_UNPACK_MATCH"],texture_missing_provider_count=len(missing),texture_missing_pinned_provider_bytes=sum(source.records.get("Raft_Data/"+n,(None,0))[1] for n in missing))
 
-def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b,*,hierarchy_hook=None,packet_hook=None):
-    base=gap.inspect(project,matches,rt,export_ptr)
-    need(base["matching_mesh_renderer_export_exact"]==3)
+def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b,*,hierarchy_hook=None,packet_hook=None,expected_count=3):
+    need(1<=expected_count<=3)
+    base=gap.inspect(project,matches,rt,export_ptr,expected_count=expected_count)
+    need(base["matching_mesh_renderer_export_exact"]==expected_count)
     rows=[];graphs={};scenes={};providers=set()
     for rk,slots in matches:
         q=dict(phase="source_graph",renderer_material_edge_exact=True,ordered_material_edges_exact=False,mesh_geometry_exact=False,hierarchy_exact=False,reduced_scene_closed=False)
@@ -141,7 +142,7 @@ def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b,*,hierarchy_ho
             q["phase"]="complete"
         except Exception as e:q["failure_type"]=type(e).__name__
         rows.append(q)
-    need(len(rows)==3)
+    need(len(rows)==expected_count)
     m=material_scope(source,key,export_ptr,w,b,project)
     ready=sum(all(r.get(k) is True for k in ("single_material_slot","source_renderer_enabled","export_renderer_enabled","ordered_material_edges_exact","mesh_geometry_exact","hierarchy_exact","reduced_scene_closed")) for r in rows)
     return dict(renderer=base,renderer_rows=rows,original_renderer_filter_mesh_graphs_exact=sum(r.get("export_renderer_filter_mesh_edges_exact") is True for r in rows),ordered_material_graphs_exact=sum(r["ordered_material_edges_exact"] for r in rows),mesh_geometry_exact=sum(r["mesh_geometry_exact"] for r in rows),hierarchy_exact=sum(r["hierarchy_exact"] for r in rows),reduced_scene_closure_exact=sum(r["reduced_scene_closed"] for r in rows),single_material_scene_ready=ready,fifth_material=m,mesh_missing_provider_count=len(providers),mesh_missing_pinned_provider_bytes=sum(source.records.get("Raft_Data/"+n,(None,0))[1] for n in providers),scene_packet_ready=ready>0 and m["material_saved_values_and_texture_edges_exact"] and m["texture_top_exact"]==m["distinct_nonnull_textures"])
