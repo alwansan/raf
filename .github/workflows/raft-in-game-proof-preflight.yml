@@ -1,0 +1,63 @@
+name: RAFT independent in-game proof admission preflight
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - '.github/workflows/raft-in-game-proof-preflight.yml'
+      - 'clients/IN_GAME_PROOF/proof_gate.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-game-proof-preflight-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  admission:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+            clients/WHITE_MESH/actual-48088059007.json
+            android-port/Editor/AndroidNativeBuild.cs
+            config/fmod-android-runtime.json
+          sparse-checkout-cone-mode: false
+      - name: Run authored acceptance and rejection controls without original assets
+        run: python3 -B clients/IN_GAME_PROOF/proof_gate.py --self-test
+      - name: Verify pinned full-game build constraints and isolated-evidence boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          def blob(path, expected):
+              actual = subprocess.check_output(["git","hash-object",path],text=True).strip()
+              assert actual == expected, "pinned authored input changed"
+              return pathlib.Path(path).read_text()
+          builder=blob("android-port/Editor/AndroidNativeBuild.cs","978009fd9658df98de57adf612ae0efa625f1bc4")
+          assert "targetArchitectures = AndroidArchitecture.ARM64" in builder
+          assert "scenes.Length != 40" in builder
+          assert "RequireOriginalSpectrumSevenPasses()" in builder
+          assert "RequireOriginalFoamTwoPasses()" in builder
+          assert "RequireOriginalBanks()" in builder
+          manifest=json.loads(pathlib.Path("config/fmod-android-runtime.json").read_text())
+          paths=list(manifest["files"])
+          assert manifest["version"]=="2.02.15"
+          assert sum(p.endswith(".so") and "/arm64-v8a/" in p for p in paths)==3
+          assert not any("x86" in p for p in paths)
+          prior=json.loads(pathlib.Path("clients/WHITE_MESH/actual-48088059007.json").read_text())
+          assert prior["run_id"]==48088059007 and prior["head_sha"]=="6cf66af277c71b6f3c42e5dc730de67790f73514"
+          assert prior["observation"]["game_runtime"] is False
+          assert prior["observation"]["full_observed_program_aba_verified"] is True
+          print(json.dumps({"status":"PREFLIGHT_ONLY","pinned_full_builder":True,
+            "full_builder_original_scene_count":40,"full_builder_ARM64_only":True,
+            "FMOD_x86_64_available_in_pinned_manifest":False,
+            "case0_isolated_only":True,"original_source_acquired":False,
+            "actual_game_runtime":False,"apk_created":False,"XAPK":False},sort_keys=True))
+          PY
