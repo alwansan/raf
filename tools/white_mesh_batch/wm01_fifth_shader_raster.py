@@ -30,6 +30,36 @@ def bundle_gate(q,run):
     need(all(q[k] is True for k in ("all_texture_signatures_invariant","mesh_hierarchy_invariant","exact_rollback","candidate_source_identity_exact","private_payload_unchanged")))
     need(all(q[k] is False for k in ("actual_draw_capture_observed","actual_engine_selected_route_verified","game_runtime","physical_phone","production_modified","original_payload_exported","preserved_consumer_admitted_for_repair","XAPK")))
 
+def admitted_history():
+    history()
+    p=load(Path("clients/WHITE_MESH/actual-48017081378.json"))
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==(48017081378,147308642930,"1826f786e21c47e81c5bd23630dde91c7d3655e8","success",25,69))
+    bundle_gate(p["observation"],"48017081378-1")
+    need(p["stage"]["same_instance_source_shader_bound"] and p["stage"]["source_rehash_gate_passed"] and p["prepare"]["byte_exact_inverse"] and p["full_verify"]["candidate_bundle_verified"])
+    p=load(Path("clients/WHITE_MESH/actual-48018865007.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==(48018865007,147314629488,"1b102010faad27bbab98ba8ea515305df980c023","success",6,5))
+    need(p["source_free"] and q["status"]=="AUTHORED_FIFTH_RASTER_CONTROLS" and q["controls"]==5 and q["errors"]==q["failures"]==0 and q["actual_guest"] is q["actual_player_build"] is False)
+
+def aggregate(a,o):
+    admitted_history();bundle_gate(load(a.bundle_verify),a.run_id)
+    build=runtime.build_gate(a.build,a.thread,a.run_id,a.apk)
+    cases=[];views=[]
+    for i in range(3):
+        q=load(a.safe/f"fifth-vulkan-{i}.json");root=a.private/f"fifth-scene-{i}"
+        r=load(root/"receipt.json");p=load(root/"input.json");g=load(root/"guest-safe.json")
+        need(q["status"]=="OBSERVED_FIFTH_SHADER_ANDROID_RASTER_ABA" and q["phase"]=="complete" and q["case_index"]==r["case_index"]==p["case_index"]==i)
+        need(g["run_id"]==r["run_id"]==p["run_id"]==a.run_id and g["apk_sha256"]==build["apk_sha256"] and r["input_sha256"]==sha((root/"input.json").read_bytes()))
+        need(q["backend"]=="Vulkan" and q["guest_api"]==30 and q["device_family"]=="lavapipe" and q["actual_scene_loads"]==3 and q["actual_exposed_slots_exact"]==27 and q["private_frames"]==48)
+        need(all(q[k] is True for k in ("exact_repeat_rollback","all_bindings_stable","transport_clean_exit","transport_four_input_byte_comparisons","transport_raster_pulled")))
+        need(q["actual_engine_selected_module_pairs_verified"] is q["game_runtime"] is q["physical_phone"] is q["XAPK"] is False)
+        rr=measure(r["arms"],(root/"traced-raster.rgba").read_bytes());need(rr==q["views"] and len(rr)==2)
+        need(q["android_runtime_draw_verified"]==all(x["coverage"]["candidate_union"]>0 for x in rr) and q["candidate_no_magenta"]==all(x["candidate"]["magenta_like"]==0 for x in rr))
+        cases.append(dict(case_index=i,visible_candidate_views=q["candidate_visible_views"],candidate_no_magenta=q["candidate_no_magenta"],views=rr));views.extend(rr)
+    need(len(views)==6)
+    c=[v["coverage"] for v in views]
+    good=[v for v in views if v["classification"]=="WHITE_TO_CHROMATIC_WITH_STABLE_COLOR_CONTRIBUTION"]
+    o.update(status="OBSERVED_THREE_FIFTH_CASE_VULKAN_RASTER_CENSUS",phase="complete",case_count=3,view_count=6,actual_scene_loads=9,actual_exposed_slots_exact=81,private_frames=144,exact_repeat_rollback=True,all_bindings_stable=True,baseline_visible_views=sum(z["baseline_union"]>0 for z in c),candidate_visible_views=sum(z["candidate_union"]>0 for z in c),stable_contribution_mask_views=sum(z["dual_background_union_mask_equal"] for z in c),common_contribution_positions=sum(z["union_intersection"] for z in c),common_rgb_changed=sum(v["common_covered_rgb_changed"] for v in views),white_to_chromatic_positions=sum(z["baseline_white_to_candidate_chromatic_same_pixel"] for z in c),conservative_white_to_chromatic_positions=sum(v["coverage"]["baseline_white_to_candidate_chromatic_same_pixel"] for v in good),conservative_color_evidence_views=len(good),white_to_black_positions=sum(z["baseline_white_to_candidate_black_same_pixel"] for z in c),white_to_unobserved_positions=sum(z["baseline_white_to_candidate_unobserved"] for z in c),candidate_magenta_like_positions=sum(v["candidate"]["magenta_like"] for v in views),candidate_no_magenta=all(v["candidate"]["magenta_like"]==0 for v in views),android_runtime_draw_verified=all(z["candidate_union"]>0 for z in c),cases=cases)
+
 def player_source():
     s=raster.player_source()
     def r(a,b):
@@ -171,8 +201,8 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):measure(arms,raw[:-1]+b"\0")
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","controls","prepare","verify"))
-    for k in ("bundle-verify","build","thread","apk","guest","out"):p.add_argument("--"+k,type=Path)
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","controls","prepare","verify","aggregate"))
+    for k in ("bundle-verify","build","thread","apk","guest","out","safe","private"):p.add_argument("--"+k,type=Path)
     p.add_argument("--run-id");p.add_argument("--case-index",type=int);a=p.parse_args()
     if a.mode=="stage":stage(a.out);return 0
     if a.mode=="controls":
@@ -182,7 +212,8 @@ def main():
         o=dict(status="INCONCLUSIVE",phase="history",case_index=a.case_index,game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,original_lighting_verified=False,actual_engine_selected_module_pairs_verified=False,original_payload_exported=False,production_modified=False,XAPK=False)
         try:
             if a.mode=="prepare":prepare(a);return 0
-            verify(a,o)
+            if a.mode=="aggregate":aggregate(a,o)
+            else:verify(a,o)
         except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_FIFTH_RASTER "+json.dumps(o,sort_keys=True))
     return 0 if o["status"].startswith(("OBSERVED_","AUTHORED_")) else 2
