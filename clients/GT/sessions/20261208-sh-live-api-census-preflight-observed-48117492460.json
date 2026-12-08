@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_NATIVE_LAYER_COMPILE_PASS_LIVE_CENSUS_PENDING",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "067a2704e32ebc1bec4c37ee1ec71c7585cc5e89",
+  "run": 48117492460,
+  "job": 147658755219,
+  "workflow_conclusion": null,
+  "workflow_status_at_observation": "in_progress",
+  "runner_guard": {
+    "run": 48117492463,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 48117492569,
+    "conclusion": "success"
+  },
+  "observed_from_jobs": {
+    "authored_controls": "success",
+    "early_exact_composed_shared_library_compile": "success",
+    "licensed_activation_inputs": "success",
+    "bounded_original_export": "success",
+    "expanded_original_export": "in_progress",
+    "unity_execution": "pending",
+    "live_census": "pending",
+    "cleanup": "pending"
+  },
+  "independent_static_review": {
+    "old_wrapper_blob": "0b10b9f73b441a9fb33ff3a86cfc5ddce4f5ae62",
+    "new_wrapper_blob": "052a041ecde7e6a41e3de40be5102ae94c16b32f",
+    "exact_function_signatures": 36,
+    "exact_forwarded_argument_and_metric_bodies_after_local_rename_normalization": 36,
+    "exact_metric_expressions": 36,
+    "raw_payload_read": false
+  },
+  "scope": "Source-free host compilation and independent static wrapper parity only. Original-derived editor, licensed container build, and API census remain unobserved. No original binding, Android draw or complete coverage claim.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe existing run 48117492460 without duplicating; require licensed image compile, editor, exact 9 draw/18 stage ABI replay, independent count check and cleanup before any next observer admission."
+}
