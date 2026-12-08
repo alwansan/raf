@@ -224,15 +224,32 @@ jobs:
           sparse-checkout: |
             tools/gt_fire34_live_pipeline
             tools/gt_fire34_loader_compat
+      - name: Extract pinned private Vulkan headers and reflection tools without system installation
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/wm01-remaining-private-reflection"
+          mkdir -m 700 "$root"
+          test -f /etc/apt/sources.list.d/ubuntu.sources
+          mkdir -m 755 "$root/ubuntu-apt"
+          sed 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources >"$root/ubuntu-apt/ubuntu.sources"
+          chmod 644 "$root/ubuntu-apt/ubuntu.sources"
+          for attempt in 1 2; do
+            echo "WM01_PRIVATE_REFLECTION_SIGNED_INDEX_ATTEMPT=$attempt"
+            if timeout 180s sudo apt-get -o "Dir::Etc::sourcelist=/dev/null" -o "Dir::Etc::sourceparts=$root/ubuntu-apt" -o Acquire::Retries=1 -o Acquire::https::Timeout=20 -o APT::Update::Error-Mode=any update -qq; then
+              echo WM01_PRIVATE_REFLECTION_SIGNED_INDEX=PASS
+              break
+            else
+              rc=$?
+              echo "WM01_PRIVATE_REFLECTION_SIGNED_INDEX_EXIT=$rc"
+              test "$attempt" -lt 2 || exit "$rc"
+            fi
+          done
+          python3 -B -m tools.white_mesh_batch.wm01_remaining_private_reflection --root "$root" --out "$RUNNER_TEMP/wm01-remaining-private-reflection.json"
       - name: Build Android x86_64 specialization-aware schema2 diagnostic layer from exact lifecycle-fixed observer
         run: |
           set -euo pipefail
           umask 077
-          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
-            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
-          fi
-          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-          timeout 180s sudo apt-get -y -qq --no-install-recommends install libvulkan-dev spirv-tools
           mkdir -m 700 wm01-runtime-private/layer
           python3 -B wm01-layer-reference/tools/gt_fire34_loader_compat/stage-lifecycle.py --source wm01-layer-reference/tools/gt_fire34_live_pipeline/layer.cpp --out wm01-runtime-private/layer/fixed.cpp
           python3 -B -m tools.white_mesh_batch.wm01_route_specialization_observer stage --source wm01-runtime-private/layer/fixed.cpp --out wm01-runtime-private/layer/android.cpp
@@ -245,7 +262,9 @@ jobs:
           fi
           grep -F 'Pkg.Revision = 27.2.12479018' "$ndk/source.properties"
           mkdir wm01-runtime-private/layer/headers
-          cp -a /usr/include/vulkan wm01-runtime-private/layer/headers/
+          echo WM01_PRIVATE_REFLECTION_PHASE=copy_verified_headers
+          test -f "$WM01_PRIVATE_REFLECTION_HEADERS/vulkan.h"
+          cp -a "$WM01_PRIVATE_REFLECTION_HEADERS" wm01-runtime-private/layer/headers/
           "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android30-clang++" -std=c++17 -O2 -shared -fPIC -fvisibility=hidden -Wl,-Bsymbolic -Wl,--no-undefined -static-libstdc++ -Iwm01-runtime-private/layer/headers wm01-runtime-private/layer/android.cpp -o wm01-runtime-private/layer/libVkLayer_GT_fire34_draw.so
           readelf -h wm01-runtime-private/layer/libVkLayer_GT_fire34_draw.so | grep -E 'Machine:.*Advanced Micro Devices X86-64'
           readelf -Ws wm01-runtime-private/layer/libVkLayer_GT_fire34_draw.so >wm01-runtime-private/layer/symbols
@@ -318,14 +337,13 @@ jobs:
             test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
           '
           echo GT_ANDROID_EDITOR_PRIVATE_WRAPPER_READY=true
-      - name: Install bounded reflection tools and pinned SMOL-V decoder
+      - name: Verify pinned private reflection tools and build pinned SMOL-V decoder
         run: |
           set -euo pipefail
-          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
-            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
-          fi
-          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross
+          for tool in vkd3d-compiler glslangValidator spirv-val spirv-dis spirv-as spirv-opt spirv-cross; do
+            test "$(command -v "$tool")" = "$RUNNER_TEMP/wm01-remaining-private-reflection/bin/$tool"
+          done
+          echo WM01_PRIVATE_REFLECTION_PATH=PASS
           mkdir "$RUNNER_TEMP/wm01-sample-smolv"
           upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
           curl -fsSL "$upstream/smolv.cpp" -o "$RUNNER_TEMP/wm01-sample-smolv/smolv.cpp"
@@ -545,6 +563,7 @@ jobs:
             ${{ runner.temp }}/wm01-multi-safe/fifth-remaining-specialization-actual-1.json
             ${{ runner.temp }}/wm01-multi-safe/fifth-remaining-specialization-actual-2.json
             ${{ runner.temp }}/wm01-multi-safe/fifth-remaining-specialization-aggregate.json
+            ${{ runner.temp }}/wm01-remaining-private-reflection.json
             ${{ runner.temp }}/wm01-remaining-specialization-actual-controls.json
             ${{ runner.temp }}/wm01-route-specialization-actual-controls.json
             wm01-runtime-private/build-diagnostic-safe.json
@@ -554,5 +573,5 @@ jobs:
       - name: Remove private source and editor staging
         if: always()
         run: |
-          sudo rm -rf "$RUNNER_TEMP/wm01-remaining-specialization-actual-controls.json" "$RUNNER_TEMP/wm01-route-specialization-actual-controls.json" wm01-layer-reference wm01-runtime-private wm01-runtime-project "$RUNNER_TEMP/wm01-route-stage" "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-base-pull.log" "$RUNNER_TEMP/wm01-runtime-docker-build.log" wm01-fifth-scene-project wm01-fifth-scene-import-private "$RUNNER_TEMP/wm01-fifth-scene-docker" "$RUNNER_TEMP/wm01-fifth-scene-image-pull.log" "$RUNNER_TEMP/wm01-fifth-scene-image-build.log" wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original ar-host wm01-multi-layout-private wm01-multi-layout-project "$RUNNER_TEMP/wm01-multi-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/wm01-integrated-layout-docker" "$RUNNER_TEMP/wm01-integrated-layout-image-pull.log" "$RUNNER_TEMP/wm01-integrated-layout-image-build.log" "$RUNNER_TEMP/wm01-sample-smolv"
+          sudo rm -rf "$RUNNER_TEMP/wm01-remaining-private-reflection" "$RUNNER_TEMP/wm01-remaining-private-reflection.json" "$RUNNER_TEMP/wm01-remaining-specialization-actual-controls.json" "$RUNNER_TEMP/wm01-route-specialization-actual-controls.json" wm01-layer-reference wm01-runtime-private wm01-runtime-project "$RUNNER_TEMP/wm01-route-stage" "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-base-pull.log" "$RUNNER_TEMP/wm01-runtime-docker-build.log" wm01-fifth-scene-project wm01-fifth-scene-import-private "$RUNNER_TEMP/wm01-fifth-scene-docker" "$RUNNER_TEMP/wm01-fifth-scene-image-pull.log" "$RUNNER_TEMP/wm01-fifth-scene-image-build.log" wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original ar-host wm01-multi-layout-private wm01-multi-layout-project "$RUNNER_TEMP/wm01-multi-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/wm01-integrated-layout-docker" "$RUNNER_TEMP/wm01-integrated-layout-image-pull.log" "$RUNNER_TEMP/wm01-integrated-layout-image-build.log" "$RUNNER_TEMP/wm01-sample-smolv"
           docker image rm raft-wm01-android-runtime:local raft-wm01-integrated-layout:local raft-wm01-fifth-scene:local >/dev/null 2>&1 || true
