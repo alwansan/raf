@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_AUTHORED_NATIVE_SAMPLER_ASSOCIATION",
+  "date": "2026-12-09",
+  "base": "4edfc35f944174a4922208a866de57372baceb7c",
+  "prior_run": 48184274832,
+  "prior_model_blob": "1473a77deee1f9b03b2f42f51836572be9a84043",
+  "source": "tools/gt_full_b46_native_arrays/sh_sampler_metadata_native/",
+  "workflow": ".github/workflows/raft-gt-sh-sampler-metadata-native.yml",
+  "planned": {
+    "controls": 34,
+    "trace_events": 35,
+    "recording_checkpoints": 8,
+    "slot_observations": 48,
+    "expanded_events": 75,
+    "create": 3,
+    "destroy": 3,
+    "direct": 5,
+    "immutable_initializations": 8,
+    "copy": 2,
+    "template_unknown_updates": 2,
+    "pool_reset": 1
+  },
+  "scope": "CPU Vulkan 1.1 one device; 14 core intercepts on isolated pinned base; direct sampler handle metadata from authored API arguments, immutable separate and combined sampler definitions, copies and template-unknown invalidation, padded template entries, free/reallocate and pool reset. Baseline/observed completion plus actual private event replay against exact independent fixture sequence. No pData dereference, raw trace publication, draw/submit, original acquisition, or production changes. Model stale/unsupported controls remain synthetic; native handle reuse not required. Actual integrated original-capable observer is not calibrated.",
+  "actual_observed": false,
+  "native_vulkan": false,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe native CI, exact event/checkpoint counts, independent replay and cleanup. If PASS, integrate with existing original-capable generation/slot layer and calibrate exact composition before source acquisition."
+}

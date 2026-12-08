@@ -1,0 +1,89 @@
+name: GT authored native sampler association metadata (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-sampler-metadata-native.yml
+      - 'tools/gt_full_b46_native_arrays/sh_sampler_metadata_native/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-sampler-metadata-native-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_sampler_metadata_native/
+            /tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/
+            /tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp
+            /clients/GT/sessions/20261209-sh-sampler-metadata-model-actual-48184274832.json
+      - name: Authenticate pinned observer and model before native toolchain
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp)" = c6979888efcfea9d4e9808c9345b7f879b7a79d1
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/model.js)" = 1473a77deee1f9b03b2f42f51836572be9a84043
+          python3 -c 'import json; p=json.load(open("clients/GT/sessions/20261209-sh-sampler-metadata-model-actual-48184274832.json")); assert p["controls_passed"]==34 and p["run"]==48184274832 and p["actual_observed"] is True and p["native_vulkan"] is False'
+          node tools/gt_full_b46_native_arrays/sh_sampler_metadata_model/model.js --selftest
+      - name: Install signed public CPU Vulkan and C++ toolchain
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers
+      - name: Compose and compile authored-only layer and fixture
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/gt-sh-sampler-native"
+          mkdir -p "$root/private"
+          p=tools/gt_full_b46_native_arrays/sh_sampler_metadata_native/
+          python3 -B "$p/compose.py" tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp "$p/observer.inc" "$root/layer.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-missing-field-initializers "$p/main.cpp" -lvulkan -o "$root/probe"
+          g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread "$root/layer.cpp" -o "$root/libGTshGraphicsCapture.so"
+          python3 - "$root/libGTshGraphicsCapture.so" "$root/VkLayer_GT_sh_sampler.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          Path(sys.argv[2]).write_text(json.dumps({"file_format_version":"1.2.0","layer":{"name":"VK_LAYER_GT_sh_sampler","type":"GLOBAL","library_path":sys.argv[1],"api_version":"1.1.0","implementation_version":"1","description":"Authored-only sampler metadata"}}))
+          PY
+      - name: Compare baseline and observed native calls
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gt-sh-sampler-native"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset GT_SH_CAPTURE_DIR GT_SH_SAMPLER_AUTHORED_TRACE VK_INSTANCE_LAYERS VK_LAYER_PATH
+          timeout 90s "$root/probe" | tee "$root/baseline.log"
+          grep -Fxq GT_SH_SAMPLER_NATIVE_CPU_VULKAN=1 "$root/baseline.log"
+          grep -Fxq GT_SH_SAMPLER_NATIVE_FIXTURE_COMPLETE=1 "$root/baseline.log"
+          VK_LAYER_PATH="$root" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_sampler GT_SH_SAMPLER_AUTHORED_TRACE="$root/private/events.json" timeout 90s "$root/probe" | tee "$root/observed.log"
+          cmp "$root/baseline.log" "$root/observed.log"
+          test -s "$root/private/events.json"
+      - name: Replay actual event stream and independently verify all checkpoints
+        run: |
+          set -euo pipefail
+          node tools/gt_full_b46_native_arrays/sh_sampler_metadata_native/verify.js "$RUNNER_TEMP/gt-sh-sampler-native/private/events.json"
+          echo GT_SH_SAMPLER_NATIVE_INDEPENDENT_PASS
+      - name: Delete all temporary traces and binaries
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-sampler-native"
+          test ! -e "$RUNNER_TEMP/gt-sh-sampler-native" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_SAMPLER_NATIVE_SOURCE_FREE_CLEANUP_PASS
