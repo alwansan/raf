@@ -1,0 +1,102 @@
+{
+  "status": "PREPARED_AUTHORED_STAGE_MODULE_LAYOUT_LINK_AND_VERTEX_INTERVENTION",
+  "date": "2026-12-09",
+  "run": 48168349244,
+  "job": 147839242741,
+  "head": "77c006b9ca66133e64978751a64862342887c5cd",
+  "guard_run": 48168348793,
+  "prior_original_aggregate_run": 48162523107,
+  "prior_multiset_run": 48135390407,
+  "source": "tools/gt_full_b46_native_arrays/sh_stage_layout_link_canary",
+  "workflow": ".github/workflows/raft-gt-sh-stage-layout-link-canary.yml",
+  "code_commits": [
+    "b68e3b044cbf858b11a37765d571125e314b6b43",
+    "0fd096913fe5fa1d0d7b540b26482cc138ba8883",
+    "04ca2341b1bef137de870c466e168b1ffc4d7764"
+  ],
+  "planned": {
+    "new_controls": 14,
+    "prior_pixel_controls": 12,
+    "prior_generation_controls": 13,
+    "exact_module_matches": 2,
+    "pipeline_stage_rows": 20,
+    "recorded_draws": 9,
+    "submitted_draws": 8,
+    "discarded_reset_draws": 1,
+    "vertex_slot_joins": 9,
+    "fragment_slot_joins": 36,
+    "submitted_vertex_slot_joins": 8,
+    "submitted_fragment_slot_joins": 32,
+    "pixel_lanes_per_arm": 5120,
+    "arms": 3,
+    "changed_attachments": 16
+  },
+  "scope": "Authored CPU Vulkan only; exact shader bytes match locally compiled vertex and fragment modules. Join reflected UBO arrays, real layout stage flags and recorded same-generation set binding to each draw; previous independent submission/reset replay retained. Same vertex shader, fragment shader, pipeline layout and authored fixture for A/B/A; change only coefficient.x sign in two authored slots to move triangle out of clip space, then restore. No raw trace leaves runner.",
+  "observed_job_status": "completed",
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate prior scoped inputs and run fail-closed stage controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install signed CPU Vulkan compiler and reflection tools",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compile authored shared-stage fixture and exact module observer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run positive negative restored arms with identical shader and layout",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independently join exact module identities stage slots generations and pixel intervention",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Remove all temporary authored trace and pixel resources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "original_runtime_descriptor_values_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe exact native compile, both module byte matches, stage/layout joins, prior replay, negative clear and A/B/A pixel verification, and cleanup. Do not repeat active run. Fix bounded defects before original-derived work."
+}
