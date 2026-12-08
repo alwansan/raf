@@ -35,8 +35,7 @@ struct SpecSnapshot {
     std::vector<SpecValue> values;
 };
 bool copy_spec(const VkSpecializationInfo* s,SpecSnapshot& out){
-    if(!s)return true;
-    if(!s->mapEntryCount&&!s->dataSize)return true;
+    if(!s||(!s->mapEntryCount&&!s->dataSize)){out=SpecSnapshot{};return true;}
     // All copies are bounded and owned by the pipeline, not caller pointers.
     // Unmapped bytes are deliberately not retained or serialized.
     if(!s->mapEntryCount||s->mapEntryCount>64||!s->pMapEntries||
@@ -177,7 +176,7 @@ def raw_pair(program_pair):
 class Controls(unittest.TestCase):
     def test_history(self):history()
     def test_mapping(self):
-        self.assertEqual(mapped(dict(data_size=8,entries=[[1,4,"01000000"],[2,0,"0200"]]))[1],((1,4,b"\\x01\\0\\0\\0"),(2,0,b"\\x02\\0")))
+        self.assertEqual(mapped(dict(data_size=8,entries=[[1,4,"01000000"],[2,0,"0200"]]))[1],((1,4,bytes.fromhex("01000000")),(2,0,bytes.fromhex("0200"))))
         for p in (dict(data_size=4,entries=[[1,3,"0100"]]),dict(data_size=4,entries=[[1,0,"0100"],[1,2,"0200"]]),dict(data_size=4,entries=[[2,0,"01"],[1,1,"02"]]),dict(data_size=0,entries=[[1,0,"01"]]),dict(data_size=4097,entries=[[1,0,"01"]]),dict(data_size=1,entries=[[1,0,"AB"]]),dict(data_size=3,entries=[[1,0,"010203"]])):
             with self.assertRaises(ValueError):mapped(p)
     @staticmethod
