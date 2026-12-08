@@ -586,7 +586,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "Actual 47956006965: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-import-actual-47956006965.json; clean compile confirmed, candidate reference absent, 21 DLLs and 21 expected metas exact, original export exact, script_lookup fails before active import. Prepared isolated original assembly/MonoScript lookup clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-script-lookup-diagnostic-prepared.json; no full export repeat or runtime/scene admission.",
+    "next": "Actual 47959018491 PASS: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-script-lookup-diagnostic-actual-47959018491.json; all 21 assemblies loaded, exact target reflection ScriptableObject present, target equals compiler-conflict candidate, direct MonoScripts 1230/1230 null class; Editor compatibility false. Prepared isolated explicit Editor compatibility projection clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-script-editor-compatibility-prepared.json; preserve disabled auto-reference and original DLLs; no causal, asset import or runtime admission.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,
