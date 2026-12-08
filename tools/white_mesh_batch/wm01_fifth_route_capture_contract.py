@@ -72,7 +72,13 @@ def parity(off_receipt,on_receipt,off_raw,on_raw):
     rows=raster.measure(off_receipt["arms"],off_raw)
     return rows
 
-def read_tar(path):
+def checked_marker_set(markers):
+    need(type(markers) in (tuple,list) and 0<len(markers)<=96 and len(set(markers))==len(markers))
+    need(all(type(m) is str and re.fullmatch(r"[a-z][a-z0-9]{0,15}",m) is not None for m in markers))
+    return set(markers)
+
+def read_tar(path,markers=MARKERS):
+    allowed=checked_marker_set(markers)
     need(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<MAX_TAR)
     out={};total=0
     with tarfile.open(path,mode="r:") as t:
@@ -80,7 +86,7 @@ def read_tar(path):
             n=m.name.removeprefix("./")
             if m.isdir() and n in ("","."):continue
             match=FILE.fullmatch(n)
-            need(m.isfile() and not m.issym() and not m.islnk() and n not in out and (n=="capture-error" or match is not None and match[1] in MARKERS and 0<=int(match[2])<256))
+            need(m.isfile() and not m.issym() and not m.islnk() and n not in out and (n=="capture-error" or match is not None and match[1] in allowed and 0<=int(match[2])<256))
             need(0<m.size<=2*1024**2);total+=m.size;need(total<MAX_TAR and len(out)<769)
             f=t.extractfile(m);need(f is not None);b=f.read(m.size+1);need(len(b)==m.size);out[n]=b
     return out
@@ -106,11 +112,12 @@ def unique_selected_entry(module,model,name):
         i+=wc
     need(entries==[(model,name)])
 
-def trace_windows(files,validate=canary.validate):
+def trace_windows(files,validate=canary.validate,markers=MARKERS):
+    allowed=checked_marker_set(markers)
     need("capture-error" not in files and len(files)<=768)
-    windows={k:[] for k in MARKERS};serials=set();consumed=set()
+    windows={k:[] for k in markers};serials=set();consumed=set()
     for name,data in sorted(files.items()):
-        m=FILE.fullmatch(name);need(m is not None and m[1] in windows)
+        m=FILE.fullmatch(name);need(m is not None and m[1] in allowed)
         if m[3]!="json":continue
         n=int(m[2]);need(0<=n<256 and n not in serials);serials.add(n);consumed.add(name)
         r=json.loads(data)
@@ -211,6 +218,15 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):trace_windows(dict(f,**{"b0v0d-0.json":json.dumps(wrong).encode()}),lambda *_:None)
         f.pop("b0v0d-0.json")
         with self.assertRaises(ValueError):trace_windows(f,lambda *_:None)
+    def test_custom_marker_namespace(self):
+        f={}
+        for i,m in enumerate(("b2v0d","b2v0r")):
+            stem=m+"-"+str(i);f[stem+".json"]=json.dumps(dict(schema=1,marker=m,kind="draw_indexed",count=12,instances=1,complete=True,dynamic_vertex=False,vertex_entry="main",fragment_entry="main",bindings=[],attributes=[],bound=[])).encode();f[stem+".vert.spv"]=self.fake_module(0,"main");f[stem+".frag.spv"]=self.fake_module(4,"main")
+        ms=("b2v0e0","b2v0d","b2v0r","b2v0e1")
+        self.assertEqual(isolate(trace_windows(f,lambda *_:None,markers=ms),"b2v0",12)[0]["status"],"ISOLATED_INDEXED_DRAW_PAIR")
+        with self.assertRaises(ValueError):trace_windows(f,lambda *_:None)
+        for bad in (("bad/marker",),("a","a")):
+            with self.assertRaises(ValueError):trace_windows({},lambda *_:None,markers=bad)
     def test_tar_no_traversal(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"t.tar"
