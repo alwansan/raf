@@ -1,0 +1,65 @@
+name: GT SH fragment output interface slot controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-priority-sh-fragment-output-interface-controls.yml
+      - tools/gt_full_b46_native_arrays/priority_sh_fragment_output_interface.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-fragment-output-interface-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout authored controls and count-only receipt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/priority_sh_fragment_output_interface.py
+            /tools/gt_full_b46_native_arrays/priority_sh_component_store_boundary.py
+            /tools/gt_full_b46_native_arrays/priority_sh_private_component_projection.py
+            /tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py
+            /tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py
+            /tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py
+            /clients/GT/sessions/20261208-sh-paired-member-store-boundary-actual-47979299891.json
+      - name: Authenticate exact historical direct output boundary
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_fragment_output_interface.py)" = 8cc75bdf797f0529213088ca667cd28221f33201
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_component_store_boundary.py)" = 15546a306d36bcba5f83f92eb69784c7a1bd909e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_component_projection.py)" = a709fd4d77bb61b2ab60a018aff973d42dea3e64
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py)" = 46dd6074d640d885b30cf3e25215bd4cc3303439
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py)" = 28b38d1819b18a1579dcc1e8a4d8a51959a1792e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py)" = a94d031523383317f75ecc47a98f278404d8c1ba
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-store-boundary-actual-47979299891.json)" = 8a613f755033a1def7a32d1abec8b16c608b111e
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261208-sh-paired-member-store-boundary-actual-47979299891.json"))
+          assert p["run"]==47979299891 and p["job"]==147184436445 and p["conclusion"]=="success"
+          assert p["cleanup_pass"] and p["independent_aggregate_pass"] and p["exact_prior_aggregate_replayed"]
+          q=p["observed"];t=q["paired_member_store_boundary_totals"]
+          assert len(q["stage_reports"])==8 and q["admitted_layout_stages"]==0 and q["unsupported_layout_stages"]==8
+          assert t["historical_store_boundary_occurrences"]==t["classified_store_occurrences"]==24
+          assert t["classified_stored_leaf_occurrences"]==96 and t["classified_historical_owned_leaf_occurrences"]==t["output_historical_owned_leaf_occurrences"]==72
+          assert t["destination_counts"]==[24,0,0,0,0,0] and not any(t["unresolved_reasons"]) and not any(t["access_chain_depth_counts"])
+          assert all(t[k] is False for k in ("new_memory_edges_followed","value_dependency_verified","output_causality_verified","runtime_binding_verified"))
+          print("GT_SH_FRAGMENT_OUTPUT_INTERFACE_PRIOR_PIN_PASS")
+          PY
+      - name: Test bounded Fragment entry-point and exact output slot decoration
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_full_b46_native_arrays/priority_sh_fragment_output_interface.py 2>&1 | tee "$RUNNER_TEMP/gt-sh-output-interface-controls.log"
+          test "$(grep -xc GT_SH_FRAGMENT_OUTPUT_INTERFACE_FIXTURE_PASS=25 "$RUNNER_TEMP/gt-sh-output-interface-controls.log")" = 1
+          test ! -e zip2-original && test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private && test ! -e Raft
+          echo GT_SH_FRAGMENT_OUTPUT_INTERFACE_SOURCE_FREE_PASS
