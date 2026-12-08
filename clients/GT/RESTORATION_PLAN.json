@@ -495,7 +495,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "ACTUAL 48018867506 PASS (receipt: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-source-initializer-repair-actual-48018867506.json): 2394 C# /1605 metas, zero compiler errors, exact source MonoScript and 3 Gradient[] fields, two-span IL prefix parity; no serialized import. 48022136814 source-free import boundary controls PASS 14/14 (priority-original-managed-light-provider-palette-gradient-editor-import-boundary-controls-actual-48022136814.json in same directory). Next actual same-export asset boundary and compiled callback census, then guarded unchanged asset import. G0–G6 open.",
+    "next": "ACTUAL 48018867506 source registration and two-span compiled-prefix parity PASS (2394 C#, 1605 metas, 3 Gradient[] fields, zero compiler errors). 48022136814 source-free serialized input controls PASS 14/14. PREPARED actual 48023767817 head c83df59a: fresh exact same-export registration replay, actual unchanged asset/meta and 9 active key/PPtr boundary, metadata-only original/rebuilt root/data/base callback census. Receipt clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-import-boundary-actual-prepared.json. Observe 10 new+14 replay controls and exact private aggregates/cleanup. No asset load, no callback safety or complete closure claim. G0–G6 open.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,
