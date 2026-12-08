@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_AUTHORED_MULTISET_SECONDARY_GENERATION_OBSERVER",
+  "as_of": "2026-12-08 Baghdad",
+  "base": "46b92331c04a9d8e06e20362e4eb7c2f54f01986",
+  "prior_run": 48133356740,
+  "prior_receipt_blob": "b959a30a0e9b517681078c6abe507a1d41f4c51f",
+  "layer_blob": "c6979888efcfea9d4e9808c9345b7f879b7a79d1",
+  "workflow": ".github/workflows/raft-gt-sh-multiset-observer-canary.yml",
+  "source_root": "tools/gt_full_b46_native_arrays/sh_multiset_observer_canary",
+  "planned_controls": 13,
+  "planned_counts": {
+    "recorded_draws": 9,
+    "submitted_draws": 8,
+    "discarded_reset_draws": 1,
+    "submissions": 10,
+    "bind_calls": 12,
+    "multi_set_binds": 8,
+    "nonzero_firstset_binds": 3,
+    "dynamic_offsets": 38,
+    "secondary_executions": 4,
+    "command_generations_begun": 15
+  },
+  "scope": "Authored-only private metadata trace replay of exact multiset fixture; ordered binding/array slots, descriptor set generations, command pool reset, and executed secondary generation. No original data or mapped memory bytes; no general lifecycle claim.",
+  "local_checks": "14 unique pinned layer composition anchors checked in JS; native compiler, Python controls and actual event trace require CI.",
+  "actual_observed": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe actual independent event and pixel aggregates, cleanup, and guard; do not promote scope."
+}
