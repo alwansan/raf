@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_SOURCE_FREE_EXACT_GRADIENT_EXTERNAL_POINTER_COORDINATE_JOIN",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "79998329592a5de1acba6b97ed0af33c41673634",
+  "run": 48026981250,
+  "runner_guard_run": 48026981176,
+  "tool": "scripts/gt_gradient_external_pointer_join.py",
+  "tool_blob": "8365a2854db5f0fbb2e854e18135884dae6aa353",
+  "workflow": ".github/workflows/raft-gt-gradient-external-pointer-join-controls.yml",
+  "prior_actual_run": 48023767817,
+  "planned_controls": 14,
+  "scope": "Resolve the single additional serialized external PPtr using exact YAML field/list coordinate, regenerated original binary TypeTree roundtrip and authenticated source owner/fileID/pathID. Admit reciprocal same-export trace only if forward and reverse matches identify exactly the same row. No guessed alias or pointer rewrite. A missing trace row does not establish missing asset. This run exercises authored fixtures only; actual adapter awaits fresh same-export inputs.",
+  "actual_observed": false,
+  "source_free": true,
+  "original_source_acquired": false,
+  "original_serialized_asset_import_verified": false,
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe 14 controls; then run exact same-export external pointer join before removing original staged source. Classify original destination and trace coverage, then field compatibility and payload evidence. Independently continue indexed graphics capture run 48025097681."
+}
