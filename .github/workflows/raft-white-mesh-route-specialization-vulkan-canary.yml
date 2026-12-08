@@ -85,16 +85,66 @@ jobs:
           sparse-checkout: |
             tools/gt_fire34_live_pipeline
             tools/gt_fire34_loader_compat
+      - name: Admit required host Vulkan packages with bounded Ubuntu-only setup
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/wm01-reason-private"
+          pkgs=(libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools)
+          missing=()
+          for p in "${pkgs[@]}";do
+            status="$(dpkg-query -W -f='${Status}' "$p" 2>/dev/null || true)"
+            if [[ "$status" != 'install ok installed' ]];then missing+=("$p");fi
+          done
+          echo "WM01_SPECIALIZATION_PACKAGES_MISSING=${#missing[@]}"
+          if (( ${#missing[@]} > 0 ));then
+            # Use only the runner's configured Ubuntu repository and signed package indexes.
+            # Avoid unrelated third-party repository outages. Do not change trust or global apt sources.
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            mkdir -m 755 "$root/ubuntu-apt"
+            sed 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources >"$root/ubuntu-apt/ubuntu.sources"
+            chmod 644 "$root/ubuntu-apt/ubuntu.sources"
+            opts=(-o "Dir::Etc::sourcelist=/dev/null" -o "Dir::Etc::sourceparts=$root/ubuntu-apt" -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o DPkg::Lock::Timeout=45)
+            # First try existing signed indexes: no unnecessary network refresh.
+            echo WM01_SPECIALIZATION_APT_PHASE=install_cached
+            set +e
+            timeout 180s sudo apt-get "${opts[@]}" -y -qq --no-install-recommends install "${missing[@]}"
+            rc=$?
+            set -e
+            echo "WM01_SPECIALIZATION_APT_CACHED_EXIT=$rc"
+            if (( rc != 0 ));then
+              for attempt in 1 2;do
+                echo "WM01_SPECIALIZATION_APT_PHASE=update attempt=$attempt"
+                set +e
+                timeout 180s sudo apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update -qq
+                rc=$?
+                set -e
+                echo "WM01_SPECIALIZATION_APT_UPDATE_EXIT=$rc attempt=$attempt"
+                if (( rc == 0 ));then break;fi
+              done
+              test "$rc" = 0
+              echo WM01_SPECIALIZATION_APT_PHASE=install_refreshed
+              set +e
+              timeout 240s sudo apt-get "${opts[@]}" -y -qq --no-install-recommends install "${missing[@]}"
+              rc=$?
+              set -e
+              echo "WM01_SPECIALIZATION_APT_INSTALL_EXIT=$rc"
+              test "$rc" = 0
+            fi
+          fi
+          for p in "${pkgs[@]}";do
+            test "$(dpkg-query -W -f='${Status}' "$p")" = 'install ok installed'
+            dpkg-query -W -f='WM01_SPECIALIZATION_PACKAGE=${Package} version=${Version}\n' "$p"
+          done
+          command -v glslangValidator spirv-val g++
+          test -f /usr/include/vulkan/vulkan.h
+          echo WM01_SPECIALIZATION_PACKAGE_SETUP=PASS
       - name: Compile authored specialization shaders, canary and separate host observer
         run: |
           set -euo pipefail
           umask 077
-          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
-            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
-          fi
-          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-          timeout 180s sudo apt-get -y -qq --no-install-recommends install libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools
           root="$RUNNER_TEMP/wm01-reason-private"
+          echo WM01_SPECIALIZATION_BUILD_PHASE=stage_observer
           python3 -B wm01-reason-reference/tools/gt_fire34_loader_compat/stage-lifecycle.py --source wm01-reason-reference/tools/gt_fire34_live_pipeline/layer.cpp --out "$root/fixed.cpp"
           python3 -B -m tools.white_mesh_batch.wm01_route_specialization_observer stage --source "$root/fixed.cpp" --out "$root/specialization.cpp"
           python3 - "$root" <<'PY'
@@ -110,7 +160,9 @@ jobs:
           p=dict(file_format_version="1.2.0",layer=dict(name="VK_LAYER_GT_fire34_draw_observer",type="GLOBAL",library_path=str(root/"libVkLayer_WM01_spec.so"),api_version="1.1.0",implementation_version="1",description="Authored WM01 specialization canary"))
           (root/"layer.json").write_text(json.dumps(p))
           PY
+          echo WM01_SPECIALIZATION_BUILD_PHASE=compile_observer
           g++ -std=c++17 -O2 -shared -fPIC -fvisibility=hidden -Wl,-Bsymbolic -Wl,--no-undefined "$root/host.cpp" -o "$root/libVkLayer_WM01_spec.so"
+          echo WM01_SPECIALIZATION_BUILD_PHASE=compile_canary
           g++ -std=c++17 -O2 -UNDEBUG tools/white_mesh_batch/Wm01SpecializationVulkanCanary.cpp -lvulkan -o "$root/canary"
           cat >"$root/canary.vert" <<'GLSL'
           #version 450
@@ -132,6 +184,7 @@ jobs:
               else color=vec4(0,0,1,1);
           }
           GLSL
+          echo WM01_SPECIALIZATION_BUILD_PHASE=compile_shaders
           glslangValidator --target-env vulkan1.1 -V "$root/canary.vert" -o "$root/vert.spv"
           glslangValidator --target-env vulkan1.1 -V "$root/canary.frag" -o "$root/frag.spv"
           spirv-val --target-env vulkan1.1 "$root/vert.spv"
