@@ -51,7 +51,7 @@ def select_witnesses(v,f,paired,sets,name_count):
         out.append((vk,fk))
     return out
 
-def verify_interfaces(parsed,table,distinct,rows,saved):
+def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None):
     from scripts.w1_recover_graphics_programs import translate
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
     from scripts.gt_original_921_semantics import verify_varyings
@@ -115,6 +115,7 @@ def verify_interfaces(parsed,table,distinct,rows,saved):
                 q.update(failure_phase="shared_uniform_layout",failure_reason=str(e) if str(e) in safe else param.reason(e))
             return q
         with ThreadPoolExecutor(max_workers=4) as pool:checks=list(pool.map(compare,enumerate(pairs)))
+        if compose_hook is not None:compose_hook(parsed,rows,saved,tasks,pairs,stage_results,checks,dirs,bound,root)
     need(len(checks)==40 and len(stage_results)==80)
     sf=("parameter_decoded","resource_binding_exact","named_cb_offsets_exact","vertex_semantics_exact","accepted")
     pf=("original_signature_exact","bound_stages_admitted","vulkan_locations_exact","shared_uniform_layout_compatible","accepted")
