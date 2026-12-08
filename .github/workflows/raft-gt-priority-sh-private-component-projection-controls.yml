@@ -34,7 +34,7 @@ jobs:
       - name: Authenticate exact historical leaf ownership observation
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_component_projection.py)" = 86cbf0d7b3d106cb759e082324929c9122c84648
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_component_projection.py)" = a709fd4d77bb61b2ab60a018aff973d42dea3e64
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py)" = 46dd6074d640d885b30cf3e25215bd4cc3303439
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py)" = 28b38d1819b18a1579dcc1e8a4d8a51959a1792e
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py)" = a94d031523383317f75ecc47a98f278404d8c1ba
