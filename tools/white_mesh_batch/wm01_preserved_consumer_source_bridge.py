@@ -145,15 +145,20 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
-    result=dict(status="INCONCLUSIVE",run_id=a.run_id,production_modified=False,full_game_fanout_verified=False,game_runtime=False,physical_phone=False,original_payload_exported=False,XAPK=False)
+    result=dict(status="INCONCLUSIVE",phase="prior_receipts_and_source_gate",run_id=a.run_id,production_modified=False,full_game_fanout_verified=False,game_runtime=False,physical_phone=False,original_payload_exported=False,XAPK=False)
     old=tx.identity_plan;captured={}
     def hook(cfg,src,chosen):
-        base=old(cfg,src,chosen);captured.update(observe(src,chosen));return base
+        base=old(cfg,src,chosen)
+        result["phase"]="original_identity_and_renderer_bridge"
+        try:captured.update(observe(src,chosen))
+        except Exception as e:
+            result["bridge_failure_type"]=type(e).__name__;raise
+        return base
     try:
         history();tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured.get("exact_inventory_unchanged") is True)
-        result.update(captured,status="OBSERVED_PRESERVED_CONSUMER_ORIGINAL_SOURCE_BRIDGE",source_rehash_gate_passed=True)
+        result.update(captured,status="OBSERVED_PRESERVED_CONSUMER_ORIGINAL_SOURCE_BRIDGE",phase="complete",source_rehash_gate_passed=True)
     except Exception as e:result.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
     a.out.write_text(json.dumps(result,sort_keys=True)+"\n");print("WM01_PRESERVED_SOURCE_BRIDGE "+json.dumps(result,sort_keys=True))
@@ -169,7 +174,7 @@ class Controls(unittest.TestCase):
     def test_source_slot_and_uv_and_shader_identity(self):
         p=lambda fid,pid:dict(m_FileID=fid,m_PathID=pid)
         mk=("fixture",1);tk=("fixture",2);sk=("fixture",3)
-        src=dict(m_SavedProperties=dict(m_TexEnvs=[{"_BumpMap":dict(m_Texture=p(0,2),m_Scale=dict(x=2,y=3),m_Offset=dict(x=.25,y=-.5))}]),m_Shader=p(0,3),m_ShaderKeywords="")
+        src=dict(m_SavedProperties=dict(m_TexEnvs=[dict(m_First="_BumpMap",m_Second=dict(m_Texture=p(0,2),m_Scale=dict(x=2,y=3),m_Offset=dict(x=.25,y=-.5)))]),m_Shader=p(0,3),m_ShaderKeywords="")
         _,exp=tx.selective.material_body(tx.selective.fixture())
         class Fake:
             def obj(self,k,cls):
@@ -178,6 +183,6 @@ class Controls(unittest.TestCase):
             def resolve(self,owner,ptr):return owner,ptr["m_PathID"]
         self.assertEqual(source_material(Fake(),mk,tk,exp,(2800000,tx.selective.G,3))[0],sk)
         with self.assertRaises(ValueError):source_material(Fake(),mk,("fixture",9),exp,(2800000,tx.selective.G,3))
-        src["m_SavedProperties"]["m_TexEnvs"][0]["_BumpMap"]["m_Scale"]["x"]=4
+        src["m_SavedProperties"]["m_TexEnvs"][0]["m_Second"]["m_Scale"]["x"]=4
         with self.assertRaises(ValueError):source_material(Fake(),mk,tk,exp,(2800000,tx.selective.G,3))
 if __name__=="__main__":raise SystemExit(main())
