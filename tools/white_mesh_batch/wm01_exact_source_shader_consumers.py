@@ -2,7 +2,8 @@
 The engine redirect is not an original shader key. No provider expansion, raw
 payload publication, Unity build, raster replay or production admission.
 """
-import argparse,gc,json,unittest
+import argparse,gc,json,tempfile,unittest
+from unittest.mock import patch
 from collections import Counter,defaultdict
 from pathlib import Path
 from types import SimpleNamespace
@@ -36,7 +37,9 @@ def classify_pointer(source,owner,p,staged):
     need(type(k) is tuple and len(k)==2 and isinstance(k[0],str) and type(k[1]) is int and k[1]!=0)
     return ("resolved" if k[0] in staged else "outside_staged"),k
 
-def scan(source,staged,target,known):
+def scan(source,staged,target,known,progress=None):
+    if progress is None:progress={}
+    progress['phase']='staged_material_shader_scan'
     need(0<len(staged)<=256 and target[0] in staged and len(known)==5)
     stats=Counter();matches={};material_keys=set()
     for owner in sorted(staged):
@@ -62,6 +65,7 @@ def scan(source,staged,target,known):
     stats["additional_source_materials"]=len(set(matches)-known)
     stats["known_source_materials"]=len(known)
     need(stats["materials_scanned"]==sum(stats[k] for k in ("material_shader_schema_unresolved","material_shader_null","material_shader_unresolved","material_shader_outside_staged","different_source_shader_materials","matching_source_materials")))
+    progress.update(phase='staged_renderer_slot_scan',material_scan_completed=True,materials_scanned=stats['materials_scanned'],matching_source_materials=stats['matching_source_materials'],additional_source_materials=stats['additional_source_materials'])
     hits={}
     for owner in sorted(staged):
         f=source.file(owner);stats["renderer_owners_read"]+=1
@@ -94,16 +98,19 @@ def scan(source,staged,target,known):
         source.cache.pop(owner,None);del f;gc.collect()
     need(stats["renderer_slots_scanned"]==sum(stats[k] for k in ("renderer_slot_null","renderer_slot_unresolved","renderer_slot_outside_staged","matching_renderer_slots","other_renderer_slots")))
     need(stats["matching_renderers"]==stats["matching_mesh_renderers"]+stats["matching_other_renderers"])
+    progress.update(phase='staged_renderer_slot_scan_complete',renderer_scan_completed=True,renderers_scanned=stats['renderers_scanned'],renderer_slots_scanned=stats['renderer_slots_scanned'],matching_renderer_slots=stats['matching_renderer_slots'],matching_renderers=stats['matching_renderers'])
     return matches,hits,stats
 
-def export_audit(project,w,t,source_shader,matches,hits,stats):
+def export_audit(project,w,t,source_shader,matches,hits,stats,progress=None):
+    if progress is None:progress={}
+    progress['phase']='same_export_material_trace'
     targets=tx.join.inspect_targets(w,{(48,*source_shader)}|{(21,*k) for k in matches})
     st=targets[(48,*source_shader)]
     need(st[0]["classification"] in ("engine_redirect","exportable_physical_candidate") and st[1] is not None)
     # Count duplicate physical pointers before reading files; no alias acceptance.
     physical={}
     for k in matches:
-        info,p=targets[(21,*k)]
+        info,p,_=targets[(21,*k)]
         if info["classification"]=="exportable_physical_candidate" and p is not None and p[0]==2100000 and str(p[2]) in ("2","3"):
             physical[k]=(p[0],p[1],str(p[2]))
     counts=Counter((p[0],p[1]) for p in physical.values())
@@ -116,12 +123,14 @@ def export_audit(project,w,t,source_shader,matches,hits,stats):
     unique={k:p for k,p in unique.items() if reverse[p[:2]]=={k}}
     stats["material_unique_export_trace"]=len(unique)
     stats["material_export_trace_unproved"]=len(matches)-len(unique)
+    progress.update(phase="same_export_material_body",material_unique_export_trace=stats["material_unique_export_trace"],material_export_trace_unproved=stats["material_export_trace_unproved"])
     ix=tx.resources.file_index(project,{p[1] for p in unique.values()}) if unique else {}
     exact={}
     for k,p in unique.items():
         try:
             need(p[1] in ix and matches[k] is not None)
-            raw=ix[p[1]][0].read_bytes();fid,typed=tx.selective.material_body(raw)
+            asset=ix[p[1]][0];need(asset.is_file() and not asset.is_symlink() and 0<asset.stat().st_size<=8*1024*1024)
+            raw=asset.read_bytes();need(len(raw)<=8*1024*1024);fid,typed=tx.selective.material_body(raw)
             need(fid==p[0] and tuple(sorted(bridge.graph.keywords(typed)))==matches[k])
             need(tx.join.compare_pointer(typed["m_Shader"],p[1],st[1]) in ("exact_engine_reference","exact_physical_reference"))
             exact[k]=p
@@ -129,6 +138,7 @@ def export_audit(project,w,t,source_shader,matches,hits,stats):
     stats["material_export_body_exact"]=len(exact)
     need(stats["material_export_body_exact"]+stats["material_export_body_unproved"]==len(unique))
     # Only trace presence for MeshRenderer; never call it ordered export proof.
+    progress.update(phase="same_export_renderer_trace",material_export_body_exact=stats["material_export_body_exact"],material_export_body_unproved=stats["material_export_body_unproved"])
     meshkeys={(23,*k) for k,(cls,_) in hits.items() if cls=="MeshRenderer"}
     rt,_=tx.prior.trace_targets(t,meshkeys)
     stats["mesh_renderer_unique_physical_trace"]=len(rt)
@@ -137,13 +147,16 @@ def export_audit(project,w,t,source_shader,matches,hits,stats):
     stats["renderer_slots_without_exact_material_export"]=stats["matching_renderer_slots"]-stats["renderer_slots_with_exact_material_export"]
     return stats
 
-def observe(source,chosen):
+def observe(source,chosen,progress=None):
+    if progress is None:progress={}
+    progress["phase"]="exact_five_material_source_bridge"
     captured=[];result={}
     old_mat=bridge.source_material;old_census=bridge.renderer_census
     def material(src,mk,tk,typed,tp):
         shader,keywords,uv=old_mat(src,mk,tk,typed,tp)
         captured.append((mk,shader,keywords));return shader,keywords,uv
     def census(src,t,fifth,export_ptr,project,**kw):
+        progress["phase"]="source_bridge_cohort_admission"
         need(len(captured)==5 and len({r[0] for r in captured})==5 and len({r[1] for r in captured})==1 and captured[-1][0]==fifth)
         key=captured[0][1];src.obj(key,"Shader")
         folder=src.a.original/"Raft_Data"
@@ -151,10 +164,12 @@ def observe(source,chosen):
         snap=tx.transfer.inventory(project)
         w=load(tx.ROOT/"w1.json");plan=load(tx.ROOT/"plan.json")
         need(w["export_instance"]==t["export_instance"]==plan["export_instance"])
-        matches,hits,stats=scan(src,staged,key,{r[0] for r in captured})
+        matches,hits,stats=scan(src,staged,key,{r[0] for r in captured},progress)
+        progress["phase"]="known_material_and_fifth_slot_reconciliation"
         need(all(matches[r[0]]==r[2] for r in captured))
         need(sum(k==fifth for _,row in hits.values() for _,k in row)==3)
-        export_audit(project,w,t,key,matches,hits,stats)
+        export_audit(project,w,t,key,matches,hits,stats,progress)
+        progress["phase"]="asset_inventory_rehash"
         need(tx.transfer.inventory(project)==snap)
         result.update(dict(stats),staged_serialized_owner_candidates=len(staged),source_shader_exact_identity=True,known_five_materials_recovered=True,fifth_three_source_slots_recovered=True,inventory_unchanged=True)
         return {}
@@ -163,6 +178,7 @@ def observe(source,chosen):
         b=bridge.observe(source,chosen)
     finally:
         bridge.source_material=old_mat;bridge.renderer_census=old_census
+    progress["phase"]="source_bridge_final_reconciliation"
     need(b["source_shader_trace_exact"]==5 and b["selected_original_shader_count"]==1 and b["exact_inventory_unchanged"] and result["inventory_unchanged"])
     return result
 
@@ -174,7 +190,7 @@ def main():
     old=tx.identity_plan;captured={}
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen);result["phase"]="same_source_shader_consumer_census"
-        captured.update(observe(src,chosen));return base
+        captured.update(observe(src,chosen,result));result["phase"]="inherited_source_rehash";return base
     try:
         history();tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
@@ -208,5 +224,28 @@ class Controls(unittest.TestCase):
         self.assertEqual(q["material_shader_outside_staged"],1)
         self.assertEqual(hits[("a",8)][1],[(0,("a",1)),(1,("a",6))])
         self.assertNotIn(("a",7),matches)
+
+    def test_export_audit_real_three_field_trace_and_alias(self):
+        from scripts.verify_exported_material_texture_links import BUILTIN
+        g=sorted(BUILTIN)[0];mg="1"*32
+        k=("fixture",1);sk=("fixture",2);outside=("unrelated",3)
+        def row(cls,key,fid,guid,kind,exportable):
+            return dict(class_id=cls,source=dict(owner=key[0],path_id=key[1]),export=dict(file_id=fid,guid=guid,type=kind),exportable=exportable,collection_type="AssetExportCollection" if exportable else "RedirectExportCollection")
+        w=dict(objects=[row(48,sk,48,g,0,False),row(21,k,2100000,mg,2,True)])
+        hits={("fixture",8):("MeshRenderer",[(0,k)])}
+        with tempfile.TemporaryDirectory() as d:
+            project=Path(d);mat=project/"test.mat"
+            raw=tx.selective.fixture().replace(b"Material:\n",("Material:\n  m_Shader: {fileID: 48, guid: "+g+", type: 0}\n  m_ShaderKeywords: FIXTURE\n").encode(),1)
+            mat.write_bytes(raw)
+            stats=Counter(matching_renderer_slots=1);progress={}
+            with patch.object(tx.resources,"file_index",return_value={mg:(mat,None)}):
+                export_audit(project,w,dict(objects=[]),sk,{k:("FIXTURE",)},hits,stats,progress)
+            self.assertEqual((stats["material_unique_export_trace"],stats["material_export_body_exact"],stats["renderer_slots_with_exact_material_export"],stats["mesh_renderer_trace_unproved"]),(1,1,1,1))
+            self.assertEqual(progress["phase"],"same_export_renderer_trace")
+            w["objects"].append(row(21,outside,2100000,mg,2,True))
+            stats=Counter(matching_renderer_slots=1)
+            with patch.object(tx.resources,"file_index",side_effect=AssertionError("aliased file must not be read")):
+                export_audit(project,w,dict(objects=[]),sk,{k:("FIXTURE",)},hits,stats)
+            self.assertEqual((stats["material_unique_export_trace"],stats["material_export_trace_unproved"],stats["renderer_slots_without_exact_material_export"]),(0,1,1))
 
 if __name__=="__main__":raise SystemExit(main())
