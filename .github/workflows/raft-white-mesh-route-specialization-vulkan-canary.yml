@@ -142,15 +142,42 @@ jobs:
           set -euo pipefail
           umask 077
           root="$RUNNER_TEMP/wm01-reason-private"
-          export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          # Discover only a unique Mesa-package-owned lavapipe manifest, not a GPU fallback.
+          echo WM01_SPECIALIZATION_PHASE=icd_discovery
+          dpkg-query -L mesa-vulkan-drivers >"$root/mesa-package-files"
+          python3 - "$root" <<'PY'
+          import sys,json
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          owned=set((root/"mesa-package-files").read_text().splitlines())
+          candidates=[]
+          for p in sorted(Path("/usr/share/vulkan/icd.d").glob("*.json")):
+              if str(p) not in owned or not p.is_file():continue
+              d=json.loads(p.read_text())
+              lib=Path(d.get("ICD",{}).get("library_path",""))
+              if lib.name not in ("libvulkan_lvp.so","libvulkan_lvp.so.1"):continue
+              candidates.append(p)
+          print("WM01_SPECIALIZATION_ICD_CANDIDATES="+str(len(candidates)),flush=True)
+          assert len(candidates)==1,"require exactly one package-owned lavapipe manifest"
+          p=candidates[0]
+          assert str(p) in owned
+          (root/"selected-icd").write_text(str(p)+"\n")
+          print("WM01_SPECIALIZATION_ICD_SELECTED="+p.name,flush=True)
+          PY
+          export VK_ICD_FILENAMES="$(cat "$root/selected-icd")"
           test -f "$VK_ICD_FILENAMES"
+          echo WM01_SPECIALIZATION_PHASE=icd_selected
           export VK_LAYER_PATH="$root"
           export NODEVICE_SELECT=1
           unset VK_INSTANCE_LAYERS VK_LOADER_LAYERS_ENABLE VK_LOADER_LAYERS_DISABLE || true
           mkdir -m 700 "$root/off" "$root/on"
+          echo WM01_SPECIALIZATION_PHASE=off_launch
           GT_LIVE_CAPTURE_DIR="$root/off" timeout 60s "$root/canary" "$root" "$root/off.rgba" "$root/off" off
+          echo WM01_SPECIALIZATION_PHASE=on_launch
           GT_LIVE_CAPTURE_DIR="$root/on" timeout 60s "$root/canary" "$root" "$root/on.rgba" "$root/on" on
+          echo WM01_SPECIALIZATION_PHASE=paired_compare
           cmp -s "$root/off.rgba" "$root/on.rgba"
+          echo WM01_SPECIALIZATION_PHASE=paired_compare_pass
       - name: Independently verify captured specialized programs and exact pixels
         run: |
           set -euo pipefail
