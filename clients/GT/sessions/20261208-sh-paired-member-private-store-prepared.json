@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_SH_PRIVATE_STORE_ROOT_AND_RELOAD_CANDIDATES",
+  "base": "a7717cd4c15c5f08445c4922997259b2cc5442c5",
+  "prior_run": 47948265821,
+  "prior_receipt": "clients/GT/sessions/20261208-sh-paired-member-local-memory-actual-47948265821.json",
+  "prior_receipt_blob": "2566b118d987342532a8856cd8249097e3fa6a68",
+  "source": "tools/gt_full_b46_native_arrays/priority_sh_paired_member_private_store.py",
+  "source_blob": "ef6f47ac69a87b551e35a01f7f48059f724bee7a",
+  "workflow": ".github/workflows/raft-gt-priority-sh-paired-member-private-store-actual.yml",
+  "workflow_blob": "a13412a15181bb34d681463b25829464705ac629",
+  "planned_new_controls": 12,
+  "scope": "Exact eight paired historical local-memory stage reports; classify direct local store root Private versus Function (initialized/uninitialized) and only conservative nonescaping same-function same-block exact Private reload candidates. Preserve prior traces, count-only aggregate; no actual control, output causality, semantic identity or runtime claims. Strict layout gate unchanged.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Use actual storage classification and rejected/admitted reload counts to decide next independent SH value route."
+}
