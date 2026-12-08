@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_ORIGINAL_SAME_EXPORT_READONLY_POINTER_DELTA_AUDIT",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "a040d2547bdf0a7fad358030c34d51b01141c7d7",
+  "run": 48067463017,
+  "observed_status": "in_progress",
+  "runner_guard_run": 48067463021,
+  "scanner": "scripts/gt_gradient_original_pointer_delta_audit.py",
+  "scanner_blob": "14d70931512c781e6feda708241556805334470e",
+  "workflow": ".github/workflows/raft-gt-gradient-original-pointer-delta-audit.yml",
+  "workflow_blob": "5f8908396405dc4ba4766620aeb19b420f198dcf",
+  "prior_native_pass": 48057187189,
+  "prior_delta_controls_pass": 48065796003,
+  "scope": "Same-instance original export source coordinate and Texture2D metadata replay, pre/post original and staged SHA pins, one-byte in-memory candidate only, independent parser and exact reverse, no Unity execution, no original changes or candidate artifact.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_ORIGINAL_CONSTRUCTOR_GRAPH_IDENTITY_DRIFT_DIAGNOSTIC",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "7651883577392df61d7d0f159e73d48ac9286080",
+  "run": 48067637883,
+  "observed_status": "in_progress",
+  "scanner": "tools/gt_gradient_constructor_graph_drift/GraphCensus.cs",
+  "scanner_blob": "8c59691b967a02bc5f97420b1ce501cd5573ea7e",
+  "workflow": ".github/workflows/raft-gt-gradient-constructor-graph-drift.yml",
+  "workflow_blob": "67ae2cd0ea202439eca88914c29c4bf25991bbc9",
+  "prior_graph_boundary_pass": 48065559437,
+  "planned_new_controls": 2,
+  "scope": "Replay exact 151-provider graph boundary; classify three mismatched strict owner references by candidate population, version/token/culture, type definition/forwarder, shape/signature; no fallback, graph expansion or execution.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
