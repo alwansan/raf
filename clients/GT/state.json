@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47966052539 PASS: clients/GT/sessions/20261208-sh-paired-member-access-chain-actual-47966052539.json; exact full historical aggregate and all eight stages replayed. All 24 historical rejected CPU fragment Private store occurrences classify with overlapping writes before read (24/24), zero unresolved roots, zero exact/descendant reload candidates, no new memory edge followed. Resolver 24/24 and adapter 9/9; independent aggregate and cleanup PASS. Next source-free strict same-block per-load last-reaching-write and component overwrite provenance controls; distinguish complete replacement from partial writes without resurrecting killed values or claiming semantics. Do not rerun identical census. G0–G6 open; no runtime/production/device/XAPK.",
+    "next": "Actual 47970225679 PASS: clients/GT/sessions/20261208-sh-private-overwrite-provenance-controls-actual-47970225679.json; 24/24 source-free typed per-leaf last-write provenance controls, exact prior 47966052539 receipt pinned. Distinguishes partial/full replacement, effective versus superseded later stores, fails closed on barriers, escapes and cross-block paths. Next apply exact classifier only to historical 24 overlap-rejected read occurrences in mask-3 fragment pairs; preserve eight prior stage reports and full aggregate. No original overwrite partition observed yet, no new memory edges, value dependency, semantic or runtime claim. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
