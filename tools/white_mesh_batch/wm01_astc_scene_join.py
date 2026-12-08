@@ -6,6 +6,7 @@ bytes, exact exported hierarchy, original shader trace and actual mesh/meta.
 No shader restoration, Unity scene import, player draw, or full-game claim.
 """
 import argparse,json,re,traceback,unittest
+import yaml
 from pathlib import Path
 from collections import Counter
 from tools.white_mesh_batch import wm01_astc_material_import as mat
@@ -17,6 +18,7 @@ from tools.white_mesh_batch import renderer_census as census
 from tools.gt_original_light_hierarchy.audit import Graph
 from tools.gt_top_original_renderer import probe as graph
 from tools.gt_top_resource_closure import probe as resources
+from tools.gt_shader_fanout import audit as fanout
 from scripts.gt_particle108_local_texture_document import strict_mapping
 from scripts.verify_exported_material_texture_links import RESERVED_META_GUIDS
 
@@ -31,6 +33,28 @@ def history():
     need(q["status"]=="OBSERVED_ORIGINAL_ASTC_MATERIAL_IMPORT_ANDROID_BUNDLE_ABA" and q["actual_editor_slots_exact"]==q["binary_slots_exact"]==108 and q["binary_native_payloads_exact"]==12 and q["android_bundles"]==3)
     need([x["name"] for x in q["rows"]]==["A","B","A_rollback"] and all(x["runtime_bump_exact"]==x["runtime_bump_exposed"]==4 for x in q["rows"]))
     need(q["rollback_bytes_exact"] is q["all_17_texture_payloads_unchanged_across_arms"] is q["unchanged_shader_redirect"] is True and q["game_runtime"] is q["original_full_scene_import"] is q["original_shader_body_restored_here"] is False)
+
+def raw_document(body,root):
+    # The fanout PPtr parser deliberately accepts canonical scalar strings,
+    # not SafeLoader integers. Preserve the original lexical representation.
+    data=yaml.load(body,Loader=fanout.UniqueLoader)
+    need(type(data) is dict and set(data)=={root} and type(data[root]) is dict)
+    return data[root]
+
+def scene_edge_doc(d,i,cls):
+    # SceneDocs.body is intentionally limited to GameObject/Transform classes.
+    need(cls in (23,33) and i in d.rows)
+    c,stripped,a,b=d.rows[i];need(c==cls and not stripped and 0<b-a<=4*1024**2)
+    return raw_document(d.text[a:b],{23:"MeshRenderer",33:"MeshFilter"}[cls])
+
+def material_redirect(path,guid,expected):
+    raw=path.read_bytes();fid,typed=tx.selective.material_body(raw)
+    need(fid==2100000)
+    doc=raw_document(resources.document(path,fid,21),"Material")
+    p=doc["m_Shader"];t=typed["m_Shader"]
+    need(tx.join.compare_pointer(p,guid,expected)=="exact_engine_reference")
+    need(type(t["fileID"]) is int and type(t["type"]) is int and (t["fileID"],t["guid"],str(t["type"]))==expected)
+    return raw
 
 def reduced(d,go,rid,fid,depth):
     observed=d.ancestry(go,rid,fid)
@@ -50,14 +74,15 @@ def reduced(d,go,rid,fid,depth):
     for i in sorted(selected,key=lambda i:d.rows[i][2]):
         c,stripped,a,b=d.rows[i];need(not stripped);body=d.text[a:b]
         if i in updates:body=stage.replace_list(body,*updates[i])
-        todo=[strict_mapping(body)]
+        # Scan original scalar strings, using the same canonical PPtr grammar.
+        todo=[yaml.load(body,Loader=fanout.UniqueLoader)]
         while todo:
             v=todo.pop()
             if isinstance(v,dict):
                 if "fileID" in v:
                     need(set(v) in ({"fileID"},{"fileID","guid","type"}))
-                    n=v["fileID"];g=v.get("guid","0"*32);k=v.get("type",0)
-                    need(type(n) is int and type(k) is int and isinstance(g,str) and re.fullmatch("[0-9a-fA-F]{32}",g))
+                    n=fanout.integer(v["fileID"]);g=v.get("guid","0"*32);k=fanout.integer(v.get("type","0"))
+                    need(type(g) is str and re.fullmatch("[0-9a-fA-F]{32}",g))
                     if g=="0"*32:need(k==0 and (n==0 or n in selected))
                     else:need(n!=0);external.add((g.lower(),n,k))
                 else:todo.extend(v.values())
@@ -105,8 +130,8 @@ def capture(a,source,chosen,progress):
         r=c["row"];m=plan["rows"][i];mk=(21,*c["material"]);mm=(m["material_guid"],2100000)
         need(m["case_index"]==i and census.export_key(mt[mk][1])==mm)
         tr=mt[mk][2];need(tr is not None and graph.identity(tr["shader_source"])==sk and graph.pointer(tr["shader_export"])==sp)
-        _,typed=tx.selective.material_body(tx.transfer.path(tx.PROJECT,m["material"]).read_bytes())
-        need(tx.join.compare_pointer(typed["m_Shader"],mm[0],sp)=="exact_engine_reference")
+        raw_mat=material_redirect(tx.transfer.path(tx.PROJECT,m["material"]),mm[0],sp)
+        need(sha(raw_mat)==m["material_sha"])
         progress["phase"]="renderer_filter_trace"
         rr=rt[(23,r["scene"],r["renderer"])];ff=rt[(33,r["scene"],r["filter"])];me=rt[(43,*c["mesh"])]
         need(rr[0]==ff[0] and rr[0] in ix and me[0] in ix)
@@ -114,7 +139,7 @@ def capture(a,source,chosen,progress):
         if rr[0] not in scenes:
             p=ix[rr[0]][0];reader,_=tx.join.safe_scene_reader(p);scenes[rr[0]]=hier.SceneDocs(reader(p,tx.join.LIMIT))
         progress["phase"]="actual_renderer_edges"
-        d=scenes[rr[0]];rd=d.body(rr[1],{23});fd=d.body(ff[1],{33})
+        d=scenes[rr[0]];rd=scene_edge_doc(d,rr[1],23);fd=scene_edge_doc(d,ff[1],33)
         need(tx.join.cohort.scene_enabled(rd["m_Enabled"]))
         go=graph.actual_key(rd["m_GameObject"],rr[0]);need(go[0]==rr[0] and go==graph.actual_key(fd["m_GameObject"],ff[0]) and graph.actual_key(fd["m_Mesh"],ff[0])==me)
         need(len(rd["m_Materials"])==1 and tx.join.compare_pointer(rd["m_Materials"][0],rr[0],mt[mk][1])=="exact_physical_reference")
@@ -193,7 +218,7 @@ def verify(a):
         for f in material["files"]:need(sha(tx.transfer.path(mat.ROOT/"payload",f["path"]).read_bytes())==f["sha256"])
         for r,m in zip(scene["rows"],material["materials"],strict=True):
             d=hier.SceneDocs(tx.transfer.path(ROOT/"payload",r["scene"]).read_bytes())
-            rd=d.body(r["renderer_id"],{23});fd=d.body(r["filter_id"],{33})
+            rd=scene_edge_doc(d,r["renderer_id"],23);fd=scene_edge_doc(d,r["filter_id"],33)
             need(len(rd["m_Materials"])==1 and graph.actual_key(rd["m_Materials"][0],r["scene_guid"])==(m["guid"],2100000) and graph.actual_key(fd["m_Mesh"],r["scene_guid"])==(r["mesh_guid"],r["mesh_file_id"]))
             need(d.ancestry(r["go_id"],r["renderer_id"],r["filter_id"])==dict(layer=r["layer"],chain=[(a,b) for a,b in r["exported_chain"]]))
         o.update(status="PREPARED_SAME_EXPORT_ASTC_REDUCED_SCENE_ABA",phase="complete",scene_graphs_exact=4,mesh_geometry_fields_exact=40,source_texture_top_exact=13,original_shader_redirect_trace_exact=4,private_files=58,scene_documents=s["retained_scene_documents"],original_materials=4,selected_native_assets=4,private_source_rehashed=True)
@@ -221,6 +246,45 @@ class Controls(unittest.TestCase):
         a=load(Path("clients/WHITE_MESH/actual-47966072121.json"))
         self.assertEqual((a["run_id"],a["conclusion"],a["observation"]["failure_type"]),(47966072121,"failure","ValueError"))
         self.assertFalse(a["observation"]["exact_scene_subphase_observed"])
+    def test_material_redirect_scalar_representation(self):
+        import tempfile
+        from tools.white_mesh_batch.wm01_astc_selective_binding import fixture
+        builtin=sorted(fanout.registry.BUILTIN)[0];owner="a"*32
+        expected=(46,builtin,"0")
+        ptr="{fileID: 46, guid: "+builtin+", type: 0}"
+        raw=fixture().replace(b"Material:\n",("Material:\n  m_Shader: "+ptr+"\n").encode())
+        _,typed=tx.selective.material_body(raw)
+        self.assertEqual(type(typed["m_Shader"]["fileID"]),int)
+        self.assertNotEqual(tx.join.compare_pointer(typed["m_Shader"],owner,expected),"exact_engine_reference")
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"fixture.mat";p.write_bytes(raw)
+            self.assertEqual(material_redirect(p,owner,expected),raw)
+            with self.assertRaises(ValueError):material_redirect(p,owner,(47,builtin,"0"))
+            p.write_bytes(raw.replace(b"type: 0",b"type: 3"))
+            with self.assertRaises(ValueError):material_redirect(p,owner,expected)
+    def test_scene_edges_and_reduction(self):
+        g="a"*32;m="b"*32;owner="c"*32
+        raw=("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"
+             "--- !u!1 &1\nGameObject:\n  m_Component:\n  - component: {fileID: 2}\n  - component: {fileID: 3}\n  - component: {fileID: 4}\n  - component: {fileID: 5}\n  m_Layer: 0\n  m_IsActive: 1\n"
+             "--- !u!4 &2\nTransform:\n  m_GameObject: {fileID: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_Children: []\n  m_Father: {fileID: 0}\n"
+             "--- !u!23 &3\nMeshRenderer:\n  m_GameObject: {fileID: 1}\n  m_Enabled: 1\n  m_Materials:\n  - {fileID: 2100000, guid: "+m+", type: 2}\n"
+             "--- !u!33 &4\nMeshFilter:\n  m_GameObject: {fileID: 1}\n  m_Mesh: {fileID: 4300000, guid: "+g+", type: 2}\n"
+             "--- !u!114 &5\nMonoBehaviour:\n  m_GameObject: {fileID: 1}\n").encode()
+        d=hier.SceneDocs(raw)
+        rd=scene_edge_doc(d,3,23);fd=scene_edge_doc(d,4,33)
+        self.assertEqual(graph.actual_key(rd["m_GameObject"],owner),(owner,1))
+        self.assertEqual(graph.actual_key(rd["m_Materials"][0],owner),(m,2100000))
+        self.assertEqual(graph.actual_key(fd["m_Mesh"],owner),(g,4300000))
+        with self.assertRaises(ValueError):scene_edge_doc(d,3,33)
+        with self.assertRaises(ValueError):d.body(3,{23})
+        subset,h,external=reduced(d,1,3,4,1)
+        self.assertEqual(external,{(m,2100000,2),(g,4300000,2)})
+        self.assertEqual(set(hier.SceneDocs(subset).rows),{1,2,3,4})
+        self.assertEqual(h,d.ancestry(1,3,4))
+        with self.assertRaises(ValueError):reduced(d,1,3,4,2)
+    def test_diagnostic_history(self):
+        q=load(Path("clients/WHITE_MESH/actual-47967118079.json"))["observation"]["diagnostic"]
+        self.assertEqual((q["phase"],q["authored_stack_lines"][-1],q["trace_matched"],q["texture_top_passed"]),("material_trace",109,12,13))
     def test_reduced_source_guards(self):
         import inspect
         s=inspect.getsource(reduced);self.assertIn("after.ancestry",s);self.assertIn("n in selected",s);self.assertIn("2*depth+2",s)
