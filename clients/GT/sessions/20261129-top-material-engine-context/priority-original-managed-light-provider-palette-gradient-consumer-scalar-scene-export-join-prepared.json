@@ -1,6 +1,6 @@
 {
-  "status": "PREPARED_GRADIENT_SCALAR_SCENE_OWNER_SCOPE_RETRY",
-  "base": "d1b50d1d3b38ac3770c44923257f60382125ed80",
+  "status": "PREPARED_GRADIENT_SCALAR_SCENE_SHELL_SYNTAX_PREFLIGHT_RETRY",
+  "base": "42cb82c483e15d0ec75572eba42df5bc5424ceae",
   "prior_reference_run": 47934841126,
   "prior_reference_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-reference-census-actual-47934841126.json",
   "prior_reference_receipt_blob": "c534eebb1148a2a8fc2f8eafe635c30aaf1c4e04",
@@ -10,7 +10,7 @@
   "source": "scripts/gt_gradient_scalar_scene_export_join.py",
   "source_blob": "1128188ccdacedf6c8a45d3bc5a5c5e6d71d3395",
   "workflow": ".github/workflows/raft-gt-original-gradient-scalar-scene-export-join.yml",
-  "workflow_blob": "ec9d443218d65ec803691d0f1f4983ac40865daf",
+  "workflow_blob": "57a64afa7a587f5960d3ac949ed9ef40a837b05f",
   "planned_new_controls": 15,
   "replayed_reference_controls": 12,
   "scope": "Exact replay of 17 scalar asset identities, 51 source/export Gradient key payloads and prior 57 fully typed original scene-owner direct reference occurrences. Capture only authenticated private consumer/source/script/target/field and direct declaration categories, add exact path IDs to same-instance export trace, compare each source tuple and script binding, original target tuple and YAML field; cross-tab declarations versus export. No source data published, no Unity, runtime, production or complete coverage claims.",
@@ -19,8 +19,10 @@
   "device": false,
   "XAPK": false,
   "all_gates_open": true,
-  "next": "Correct owner-map shadow; exact replay unchanged; emit only allowlisted bounded failure categories.",
-  "failed_run": 47945215403,
-  "failed_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-scene-export-join-failure-47945215403.json",
-  "failed_receipt_blob": "64ac5d73f8b562455245ca141ef3c6b637f57ba6"
+  "next": "Require Bash syntax preflight for all actual run blocks, then exact source replay and scene export; no relaxed acceptance.",
+  "failed_run": 47948265876,
+  "failed_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-scene-export-join-shell-failure-47948265876.json",
+  "failed_receipt_blob": "7880a334e2395861c84a7f0161e458d3966f2895",
+  "previous_failed_run": 47945215403,
+  "planned_bash_run_blocks": 23
 }

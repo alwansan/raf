@@ -23,6 +23,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/workflows/raft-gt-original-gradient-scalar-scene-export-join.yml
             /scripts/stage_export_managed_providers.py
             /scripts/gt_zip2_payloads.py
             /scripts/gt_gradient_original_script_join_export_capture.py
@@ -149,6 +150,27 @@ jobs:
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json
+      - name: Validate all authored Bash run blocks before original acquisition
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
+          python3 - <<'PY'
+          import pathlib,subprocess,yaml
+          path=pathlib.Path(".github/workflows/raft-gt-original-gradient-scalar-scene-export-join.yml")
+          root=yaml.safe_load(path.read_text(encoding="utf8"))
+          steps=root["jobs"]["managed-light-producers"]["steps"]
+          blocks=[(i,s["run"]) for i,s in enumerate(steps) if "run" in s]
+          assert len(blocks)==23
+          assert all(type(code) is str and code for _,code in blocks)
+          for i,code in blocks:
+              result=subprocess.run(["bash","-n"],input=code,text=True,capture_output=True)
+              if result.returncode:
+                  print("GT_GRADIENT_BASH_SYNTAX_REJECTED_STEP="+str(i))
+                  raise SystemExit(2)
+          print("GT_GRADIENT_BASH_SYNTAX_PREFLIGHT_PASS="+str(len(blocks)))
+          PY
       - name: Authenticate source point-range evidence before original managed acquisition
         run: |
           set -euo pipefail
@@ -2192,7 +2214,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          timeout 1200s python3 -m scripts.gt_gradient_scalar_scene_export_join --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --zip2 .gt-gradient-reference-zip2 --scratch "$RUNNER_TEMP/gt-gradient-reference-stage" --managed "$RUNNER_TEMP/gt-light-reference-staged" --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-reference.json" > "$RUNNER_TEMP/gt-gradient-scalar-reference.private.log" 2>&1 || { grep -E '^GT_GRADIENT_SCALAR_SCENE_JOIN_FAILURE=(owner_hash|historical_direct_population|consumer_script|declaration_partition|reference_bound|reference_population|target_population|duplicate_consumer|reference_schema|reference_scene_target|reference_field|reference_declaration|private_capture_exists|provider_rehash|target_identity|historical_population|target_route|target_alias|target_meta|consumer_destination_alias|private_changed|join_partition|private_bound|trace_schema|trace_bound|meta_bound|generator_version|capture_bound|owner_bound|provider_pins|script_bound|target_object|target_script|generator_bound|unity_version|provider_population|pair_partition|reference_partition|raw_shape|candidate_bound|TypeError|KeyError|IndexError|AttributeError|FileNotFoundError|PermissionError|RuntimeError|ValueError|other) "$RUNNER_TEMP/gt-gradient-scalar-reference.private.log" || true; echo GT_GRADIENT_SCALAR_REFERENCE_INCONCLUSIVE; exit 2; }
+          timeout 1200s python3 -m scripts.gt_gradient_scalar_scene_export_join --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --zip2 .gt-gradient-reference-zip2 --scratch "$RUNNER_TEMP/gt-gradient-reference-stage" --managed "$RUNNER_TEMP/gt-light-reference-staged" --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-reference.json" > "$RUNNER_TEMP/gt-gradient-scalar-reference.private.log" 2>&1 || { grep -Ex 'GT_GRADIENT_SCALAR_SCENE_JOIN_FAILURE=(owner_hash|historical_direct_population|consumer_script|declaration_partition|reference_bound|reference_population|target_population|duplicate_consumer|reference_schema|reference_scene_target|reference_field|reference_declaration|private_capture_exists|provider_rehash|target_identity|historical_population|target_route|target_alias|target_meta|consumer_destination_alias|private_changed|join_partition|private_bound|trace_schema|trace_bound|meta_bound|generator_version|capture_bound|owner_bound|provider_pins|script_bound|target_object|target_script|generator_bound|unity_version|provider_population|pair_partition|reference_partition|raw_shape|candidate_bound|TypeError|KeyError|IndexError|AttributeError|FileNotFoundError|PermissionError|RuntimeError|ValueError|other)' "$RUNNER_TEMP/gt-gradient-scalar-reference.private.log" || true; echo GT_GRADIENT_SCALAR_REFERENCE_INCONCLUSIVE; exit 2; }
           python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
           python3 - <<'PY'
           import json,os
@@ -2416,7 +2438,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          timeout 900s python3 -m scripts.gt_gradient_scalar_scene_export_join --export-join --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --trace "$RUNNER_TEMP/gt-private-export-lineage.json" --project "$RUNNER_TEMP/gt-project/ExportedProject" --zip2 .gt-zip2 --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-scene-export.json" > "$RUNNER_TEMP/gt-gradient-scalar-scene-export.private.log" 2>&1 || { grep -E '^GT_GRADIENT_SCALAR_SCENE_JOIN_FAILURE=(owner_hash|historical_direct_population|consumer_script|declaration_partition|reference_bound|reference_population|target_population|duplicate_consumer|reference_schema|reference_scene_target|reference_field|reference_declaration|private_capture_exists|provider_rehash|target_identity|historical_population|target_route|target_alias|target_meta|consumer_destination_alias|private_changed|join_partition|private_bound|trace_schema|trace_bound|meta_bound|generator_version|capture_bound|owner_bound|provider_pins|script_bound|target_object|target_script|generator_bound|unity_version|provider_population|pair_partition|reference_partition|raw_shape|candidate_bound|TypeError|KeyError|IndexError|AttributeError|FileNotFoundError|PermissionError|RuntimeError|ValueError|other) "$RUNNER_TEMP/gt-gradient-scalar-scene-export.private.log" || true; echo GT_GRADIENT_SCALAR_SCENE_EXPORT_INCONCLUSIVE; exit 2; }
+          timeout 900s python3 -m scripts.gt_gradient_scalar_scene_export_join --export-join --capture "$RUNNER_TEMP/gt-gradient-scalar-payload.private.json" --private-refs "$RUNNER_TEMP/gt-gradient-scalar-consumers.private.json" --trace "$RUNNER_TEMP/gt-private-export-lineage.json" --project "$RUNNER_TEMP/gt-project/ExportedProject" --zip2 .gt-zip2 --report "$RUNNER_TEMP/gt-light-reference-safe/gradient-scalar-scene-export.json" > "$RUNNER_TEMP/gt-gradient-scalar-scene-export.private.log" 2>&1 || { grep -Ex 'GT_GRADIENT_SCALAR_SCENE_JOIN_FAILURE=(owner_hash|historical_direct_population|consumer_script|declaration_partition|reference_bound|reference_population|target_population|duplicate_consumer|reference_schema|reference_scene_target|reference_field|reference_declaration|private_capture_exists|provider_rehash|target_identity|historical_population|target_route|target_alias|target_meta|consumer_destination_alias|private_changed|join_partition|private_bound|trace_schema|trace_bound|meta_bound|generator_version|capture_bound|owner_bound|provider_pins|script_bound|target_object|target_script|generator_bound|unity_version|provider_population|pair_partition|reference_partition|raw_shape|candidate_bound|TypeError|KeyError|IndexError|AttributeError|FileNotFoundError|PermissionError|RuntimeError|ValueError|other)' "$RUNNER_TEMP/gt-gradient-scalar-scene-export.private.log" || true; echo GT_GRADIENT_SCALAR_SCENE_EXPORT_INCONCLUSIVE; exit 2; }
           python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
           python3 - <<'PY'
           import json,os
