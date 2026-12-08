@@ -1,0 +1,104 @@
+name: GT source-free fragment framebuffer attachment calibration (CPU Vulkan)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-framebuffer-attachment-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_framebuffer_canary/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-framebuffer-attachment-canary-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Checkout only authored canary and pinned historical receipt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/
+            /.github/workflows/raft-gt-sh-framebuffer-attachment-canary.yml
+            /clients/GT/sessions/20261208-sh-paired-member-output-interface-actual-47983676286.json
+      - name: Authenticate exact historical output census and run independent controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-output-interface-actual-47983676286.json)" = e1356fb2f24a4de94100125672382fb0bfae87b9
+          for f in tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert tools/gt_full_b46_native_arrays/sh_framebuffer_canary/outputs.frag tools/gt_full_b46_native_arrays/sh_framebuffer_canary/verify.py .github/workflows/raft-gt-sh-framebuffer-attachment-canary.yml; do
+            test "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")"
+          done
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261208-sh-paired-member-output-interface-actual-47983676286.json"))
+          assert p["run"]==47983676286 and p["conclusion"]=="success" and p["cleanup_pass"] and p["independent_aggregate_pass"]
+          t=p["observed"]["paired_member_output_interface_totals"]
+          assert t["classified_interface_occurrences"]==24 and t["declared_lane_occurrences"]==96 and t["historical_owned_lane_occurrences"]==72
+          assert t["slot_occurrence_counts"][0]==24 and not any(t["slot_occurrence_counts"][1:]) and not any(t["unresolved_reasons"])
+          assert not t["framebuffer_binding_verified"] and not t["output_causality_verified"]
+          print("GT_SH_ATTACHMENT_PRIOR_PIN_PASS")
+          PY
+          test ! -e Raft && test ! -e zip2-original
+          python3 -B tools/gt_full_b46_native_arrays/sh_framebuffer_canary/verify.py --selftest
+      - name: Install signed Ubuntu CPU Vulkan and public compiler tools
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools
+      - name: Compile authored graphics pipeline and exact SPIR-V interface
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/gt-sh-attachment" "$RUNNER_TEMP/gt-sh-attachment/raw"
+          dir="$RUNNER_TEMP/gt-sh-attachment"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp -lvulkan -o "$dir/probe"
+          glslangValidator -V --target-env vulkan1.1 -S vert tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert -o "$dir/vert.spv"
+          glslangValidator -V --target-env vulkan1.1 -S frag tools/gt_full_b46_native_arrays/sh_framebuffer_canary/outputs.frag -o "$dir/frag.spv"
+          spirv-val --target-env vulkan1.1 "$dir/vert.spv"
+          spirv-val --target-env vulkan1.1 "$dir/frag.spv"
+          spirv-dis "$dir/frag.spv" -o "$dir/frag.spvasm"
+      - name: Draw ten explicit framebuffer cases on software Vulkan and verify pixels independently
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/gt-sh-attachment"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          timeout 90s "$dir/probe" "$dir/vert.spv" "$dir/frag.spv" "$dir/raw" | tee "$dir/execute.log"
+          grep -Fxq GT_SH_ATTACHMENT_CPU_VULKAN=true "$dir/execute.log"
+          grep -Fxq GT_SH_ATTACHMENT_CASES_COMPLETED=10 "$dir/execute.log"
+          python3 -B tools/gt_full_b46_native_arrays/sh_framebuffer_canary/verify.py --raw "$dir/raw" --assembly "$dir/frag.spvasm" --report "$RUNNER_TEMP/gt-sh-attachment-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-attachment-safe.json").read_text())
+          assert q["cases"]==10 and q["exact_pixel_vectors"]==1280 and q["exact_float_lanes"]==5120
+          assert q["isolated_changed_lanes"]==4
+          assert all(q[k] for k in ("authored_spirv_interface_verified","authored_attachment_binding_verified","authored_output_value_dependency_verified","restoration_exact","wrong_attachment_rejected","unbound_slot0_unchanged","unbound_slot1_unchanged","clear_only_rejected"))
+          assert all(q[k] is False for k in ("original_source_acquired","original_framebuffer_binding_verified","original_output_causality_verified","production","device","XAPK"))
+          print("GT_SH_ATTACHMENT_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove authored raw pixels, binaries and temporary shader modules
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-attachment"
+          test ! -e "$RUNNER_TEMP/gt-sh-attachment" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_ATTACHMENT_SOURCE_FREE_CLEANUP_PASS
+      - name: Publish aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-sh-attachment-safe
+          path: ${{ runner.temp }}/gt-sh-attachment-safe.json
+          if-no-files-found: error
+          retention-days: 7
