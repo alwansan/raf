@@ -1,0 +1,78 @@
+{
+  "run_id": 47976523120,
+  "run_attempt": 1,
+  "job_id": 147175136050,
+  "head_sha": "e5cd7ddad55efcaf275890af58c6a8089d7973d3",
+  "conclusion": "success",
+  "authored_controls": 7,
+  "observation": {
+    "XAPK": false,
+    "android_guest": false,
+    "apk_bytes": 12466934,
+    "apk_sha256": "f2322c6f5901f4589d1ff5fb1edd976603d48e930facedf02d4bf5ec0a06ed6b",
+    "game_assets_acquired": false,
+    "game_runtime": false,
+    "il2cpp_metadata_present": true,
+    "linear": true,
+    "mt_off": true,
+    "native_abis": [
+      "x86_64"
+    ],
+    "physical_phone": false,
+    "required_elf_x86_64_exact": 3,
+    "run_id": "47976523120-1",
+    "status": "OBSERVED_SOURCE_FREE_FACTORIAL_ANDROID_PLAYER_BUILD",
+    "vulkan_only": true
+  },
+  "player_build": {
+    "XAPK": false,
+    "apk_present": true,
+    "build": {
+      "android_gles3_only": false,
+      "android_vulkan_only": true,
+      "apk_bytes": 12466934,
+      "apk_sha256": "f2322c6f5901f4589d1ff5fb1edd976603d48e930facedf02d4bf5ec0a06ed6b",
+      "debuggable_requested": true,
+      "failure_category": "",
+      "graphics_api": "Vulkan",
+      "linear": true,
+      "phase": "complete",
+      "probe_mode": "bundle",
+      "run_id": "47976523120-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [],
+    "child_exit": 0,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "bundle",
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47976523120-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "wrapper_guard_exact": true
+  },
+  "threading": {
+    "after": false,
+    "before": true,
+    "graphics_jobs": false,
+    "requested": false,
+    "run_id": "47976523120-1"
+  },
+  "artifact": {
+    "id": 16130507751,
+    "name": "wm01-factorial-player-build-47976523120-1",
+    "size_in_bytes": 1295,
+    "digest": "sha256:23df62834da33ad236f42197282e3b05657bbbe207e624f93382ded0961034a4",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "Official GitHub Actions bounded aggregate logs, job steps and artifact metadata; ZIP unopened."
+}
