@@ -1,0 +1,839 @@
+{
+  "run_id": 47975632553,
+  "run_attempt": 1,
+  "job_id": 147172188901,
+  "head_sha": "b0cc8dbbab3adcbd28634685d8e980c15f7c1932",
+  "conclusion": "success",
+  "authored_controls": 51,
+  "observation": {
+    "XAPK": false,
+    "actual_binary_scene_observations": 12,
+    "actual_editor_scene_observations": 12,
+    "case3_inactive_descriptor_only": false,
+    "factorial_gate_relaxed": false,
+    "game_runtime": false,
+    "observations": [
+      {
+        "active_channels_exact": true,
+        "active_channels_exported": 4,
+        "active_channels_serialized": 4,
+        "case_index": 0,
+        "changed_channels": [],
+        "channel_rows_exported": 14,
+        "channel_rows_serialized": 14,
+        "classification": "EXACT_ALL_GEOMETRY",
+        "editor_matches_exported_active": true,
+        "editor_matches_serialized_active": true,
+        "exact_across_three_arms": true,
+        "geometry_different_fields": [],
+        "index_buffer_exact": true,
+        "signed_zero_bind_pose_only_count": 0,
+        "single_stream": true,
+        "single_stream_layout_verified": true,
+        "stream_stride_bytes": 48,
+        "vertex_buffer_exact": true
+      },
+      {
+        "active_channels_exact": true,
+        "active_channels_exported": 4,
+        "active_channels_serialized": 4,
+        "case_index": 1,
+        "changed_channels": [],
+        "channel_rows_exported": 14,
+        "channel_rows_serialized": 14,
+        "classification": "EXACT_ALL_GEOMETRY",
+        "editor_matches_exported_active": true,
+        "editor_matches_serialized_active": true,
+        "exact_across_three_arms": true,
+        "geometry_different_fields": [],
+        "index_buffer_exact": true,
+        "signed_zero_bind_pose_only_count": 0,
+        "single_stream": true,
+        "single_stream_layout_verified": true,
+        "stream_stride_bytes": 48,
+        "vertex_buffer_exact": true
+      },
+      {
+        "active_channels_exact": true,
+        "active_channels_exported": 4,
+        "active_channels_serialized": 4,
+        "case_index": 2,
+        "changed_channels": [],
+        "channel_rows_exported": 14,
+        "channel_rows_serialized": 14,
+        "classification": "EXACT_ALL_GEOMETRY",
+        "editor_matches_exported_active": true,
+        "editor_matches_serialized_active": true,
+        "exact_across_three_arms": true,
+        "geometry_different_fields": [],
+        "index_buffer_exact": true,
+        "signed_zero_bind_pose_only_count": 0,
+        "single_stream": true,
+        "single_stream_layout_verified": true,
+        "stream_stride_bytes": 48,
+        "vertex_buffer_exact": true
+      },
+      {
+        "active_channels_exact": false,
+        "active_channels_exported": 4,
+        "active_channels_serialized": 4,
+        "case_index": 3,
+        "changed_channels": [
+          {
+            "attribute": "Normal",
+            "both_inactive": false,
+            "changed_fields": [
+              "dimension"
+            ],
+            "channel_index": 1,
+            "exported": [
+              0,
+              12,
+              1,
+              52
+            ],
+            "serialized": [
+              0,
+              12,
+              1,
+              4
+            ]
+          }
+        ],
+        "channel_rows_exported": 14,
+        "channel_rows_serialized": 14,
+        "classification": "UNRESOLVED_OR_ACTIVE_CHANGE",
+        "editor_matches_exported_active": false,
+        "editor_matches_serialized_active": true,
+        "exact_across_three_arms": true,
+        "geometry_different_fields": [
+          "vertex_channels"
+        ],
+        "index_buffer_exact": true,
+        "signed_zero_bind_pose_only_count": 0,
+        "single_stream": true,
+        "single_stream_layout_verified": false,
+        "stream_stride_bytes": 32,
+        "vertex_buffer_exact": true
+      }
+    ],
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "prior_scene_gate_replayed": true,
+    "production_modified": false,
+    "status": "OBSERVED_VERTEX_CHANNEL_DESCRIPTOR_DIAGNOSTIC"
+  },
+  "stage": {
+    "XAPK": false,
+    "game_runtime": false,
+    "native_assets": 4,
+    "original_materials": 4,
+    "original_payload_exported": false,
+    "original_scene_documents": 80,
+    "phase": "history",
+    "physical_phone": false,
+    "private_files": 58,
+    "production_modified": false,
+    "scenes": 4,
+    "status": "PREPARED_VERTEX_CHANNEL_DIAGNOSTIC"
+  },
+  "source_stage": {
+    "XAPK": false,
+    "achromatic_runtime_case_index": 3,
+    "authenticated_sample_providers": 2,
+    "cases": [
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 0,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 7,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 1048576,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 1048576,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 1048576,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "emission_hint",
+            "texture": {
+              "alpha_opaque": 1048576,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 78176,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 78176,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 913280,
+              "rgb_exact_neutral": 931252,
+              "rgb_exact_white": 16045,
+              "rgb_spread_ge12": 78176,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 1048576,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 649523,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 649523,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 1724,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 649523,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 1048473,
+              "alpha_zero": 103,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 1048576,
+              "rgb_exact_neutral": 1048576,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      },
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 1,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": false,
+            "rgb_all_zero": true,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 9,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 65536,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 65536,
+              "nonzero_alpha_rgb_spread_ge12": 65536,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 65536,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "emission_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 65536,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 65536,
+              "nonzero_alpha_rgb_spread_ge12": 65536,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 65536,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 65536,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 40046,
+              "alpha_zero": 25490,
+              "decoded_top_pixels": 65536,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 65536,
+              "rgb_exact_neutral": 65536,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      },
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 2,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": false,
+            "rgb_all_zero": true,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 10,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 1042,
+              "alpha_partial": 1047271,
+              "alpha_zero": 263,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 1047101,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 1042,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 471,
+              "rgb_exact_white": 471,
+              "rgb_spread_ge12": 1047364,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "emission_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 4194304,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 4194304,
+              "nonzero_alpha_rgb_spread_ge12": 2910738,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 2910738,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 4,
+              "rgb_exact_neutral": 515066,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 2910738,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 1035082,
+              "alpha_zero": 13494,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 1048576,
+              "rgb_exact_neutral": 1048576,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      },
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 3,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": false,
+            "rgb_all_zero": true,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 10,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 262144,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 262144,
+              "nonzero_alpha_rgb_spread_ge12": 262144,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 262144,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "emission_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 262144,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 262144,
+              "nonzero_alpha_rgb_spread_ge12": 58,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 58,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 76622,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 58,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 262144,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 262144,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 262144,
+              "rgb_exact_neutral": 262144,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      }
+    ],
+    "decoded_source_pixel_coordinates": 11468800,
+    "full_game_export_closed": false,
+    "full_mip_runtime_parity": false,
+    "game_runtime": false,
+    "historical_first_cohort_selection_reproduced": true,
+    "local_vectors_exact": [
+      16,
+      23,
+      25,
+      26
+    ],
+    "local_vectors_expected": [
+      21,
+      27,
+      30,
+      30
+    ],
+    "material_saved_values_exact": 4,
+    "mesh_geometry_exact": 40,
+    "native_control_bytes": 25864864,
+    "native_control_mips": 82,
+    "native_controls": 8,
+    "new_sample_input_rehashed": true,
+    "new_sample_input_verified": true,
+    "normal_source_textures": 4,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "private_bounded_export_created": true,
+    "production_modified": false,
+    "protected_existing_asset_files": 27078,
+    "reduced_scene_files": 16,
+    "retained_scene_documents": 80,
+    "same_instance_scene_join": true,
+    "scene_graphs_exact": 4,
+    "scene_join_diagnostic": {
+      "case_index": 3,
+      "completed_cases": 4,
+      "expected_target_count": 2,
+      "external_pointer_count": 2,
+      "external_target_count": 2,
+      "geometry_fields": 10,
+      "hierarchy_checks": {
+        "active_hierarchy_exact": true,
+        "depth_exact": true,
+        "layer_exact": true,
+        "world_matrix_within_tolerance": true
+      },
+      "matched_geometry_fields": 10,
+      "phase": "complete",
+      "texture_last_semantics": "RAW_MATCH",
+      "texture_top_passed": 13,
+      "texture_trace_count": 13,
+      "trace_counts": {
+        "alias_rejected": 0,
+        "ambiguous": 0,
+        "missing": 0,
+        "nonphysical_or_invalid": 0,
+        "unique_physical": 12
+      },
+      "trace_matched": 12,
+      "trace_requested": 12,
+      "unexpected_target_count": 0
+    },
+    "selected_material_identity_exact": 4,
+    "selected_new_graphs": 4,
+    "selected_new_materials": 4,
+    "selected_new_meshes": 4,
+    "selected_new_textures": 13,
+    "selected_normal_identity_exact": 4,
+    "selected_provider_bytes": 312860000,
+    "selected_provider_count": 2,
+    "selected_serialized_bytes": 412553008,
+    "selected_serialized_owners": 15,
+    "selected_source_texture_bytes": 10879256,
+    "selected_source_texture_mips": 135,
+    "source_color_census_cases": 4,
+    "source_descriptor_pairs_admitted": 128,
+    "source_descriptor_pairs_examined": 128,
+    "source_descriptor_rejections": {},
+    "source_export_texture_semantics_exact": 4,
+    "source_material_objects_scanned": 1556,
+    "source_material_scan_unproved": {},
+    "source_materials_by_shader": [
+      5,
+      674
+    ],
+    "source_mips": 41,
+    "source_new_single_slot_pairs_in_anchor_scene": 571,
+    "source_owners_rehashed": true,
+    "source_resource_owner_counts_by_shader": [
+      {},
+      {
+        "active_slots": 706,
+        "class_MeshRenderer": 953,
+        "class_ParticleSystemRenderer": 18,
+        "class_SkinnedMeshRenderer": 86,
+        "class_TrailRenderer": 3,
+        "matching_renderers": 1060,
+        "matching_slots": 1092,
+        "state_active": 682,
+        "state_hierarchy_inactive": 378
+      }
+    ],
+    "source_sample_hierarchy_admitted": 4,
+    "source_sample_hierarchy_depths": {
+      "7": 1,
+      "9": 1,
+      "10": 2
+    },
+    "source_sample_hierarchy_failure_types": {},
+    "source_scene_counts_by_shader": [
+      {
+        "active_slots": 1772,
+        "admitted_active_mesh_slots": 1772,
+        "class_MeshRenderer": 1772,
+        "distinct_active_materials": 5,
+        "distinct_active_scene_owners": 23,
+        "distinct_admitted_material_mesh_pairs": 18,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      {
+        "active_mesh_graph_unproved": 54,
+        "active_slots": 40729,
+        "admitted_active_mesh_slots": 40537,
+        "class_LineRenderer": 1,
+        "class_MeshRenderer": 60841,
+        "class_ParticleSystemRenderer": 150,
+        "class_SkinnedMeshRenderer": 18,
+        "distinct_active_materials": 540,
+        "distinct_active_scene_owners": 33,
+        "distinct_admitted_material_mesh_pairs": 2516,
+        "matching_renderers": 61010,
+        "matching_slots": 66095,
+        "state_active": 39154,
+        "state_hierarchy_inactive": 2075,
+        "state_renderer_disabled": 19781
+      }
+    ],
+    "source_scope_resource_owners_scanned": 42,
+    "source_scope_scan_unproved": {},
+    "source_scope_scene_owners_scanned": 40,
+    "source_shader_trace_exact": 4,
+    "source_world_within_tolerance": 4,
+    "status": "PREPARED_FIRST_COHORT_NATIVE_NORMAL_CHAIN",
+    "texture_top_exact": 13,
+    "texture_unique_source_censuses": 13,
+    "unavailable_external_owner_classes": {
+      "engine_builtin_owner_name": 2
+    },
+    "white_mesh_repair_verified": false
+  },
+  "scene_join": {
+    "XAPK": false,
+    "full_game_fanout_verified": false,
+    "game_runtime": false,
+    "mesh_geometry_fields_exact": 40,
+    "original_full_scene_import": false,
+    "original_materials": 4,
+    "original_payload_exported": false,
+    "original_shader_body_restored_here": false,
+    "original_shader_redirect_trace_exact": 4,
+    "phase": "complete",
+    "physical_phone": false,
+    "private_files": 58,
+    "private_source_rehashed": true,
+    "production_modified": false,
+    "scene_documents": 80,
+    "scene_graphs_exact": 4,
+    "selected_native_assets": 4,
+    "source_texture_top_exact": 13,
+    "status": "PREPARED_SAME_EXPORT_ASTC_REDUCED_SCENE_ABA",
+    "unity_scene_import": false
+  },
+  "transfer": {
+    "XAPK": false,
+    "actual_game_import": false,
+    "b46_missing_multiset_unchanged": true,
+    "bounded_material_slots_scanned": 7454,
+    "exact_rollback": true,
+    "full_game_export_closed": false,
+    "full_game_fanout_verified": false,
+    "game_runtime": false,
+    "installed_native_types_exact": 4,
+    "installed_payloads_exact": 4,
+    "material_consumer_multiset_exact": true,
+    "material_pointer_changes": 4,
+    "native_assets_added": 4,
+    "original_normal_consumer_slots": 5,
+    "original_payload_exported": false,
+    "other_files_unchanged": true,
+    "phase": "complete",
+    "physical_phone": false,
+    "production_modified": false,
+    "protected_existing_asset_files": 27078,
+    "selected_missing_slots": 0,
+    "status": "OBSERVED_BOUNDED_ORIGINAL_NORMAL_NATIVE_TRANSFER_ABA"
+  },
+  "artifact": {
+    "id": 16130182368,
+    "name": "wm01-vertex-channel-diagnostic-47975632553-1",
+    "size_in_bytes": 6674,
+    "digest": "sha256:41e9d9b6b6e1a0f529ea635346c8ffd528aff2f74951cf90af443a3e5d032646",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "Official GitHub Actions bounded aggregate logs, job steps and artifact metadata; ZIP unopened."
+}
