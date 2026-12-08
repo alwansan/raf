@@ -1,0 +1,96 @@
+{
+  "status": "PREPARED_AUTHORED_SAME_IMAGE_UNITY_AND_DIRECT_SAMPLER_BASIS",
+  "date": "2026-12-09",
+  "run": 48174262126,
+  "job": 147859979172,
+  "head": "6e4559cfa2a429a372cf6f20e994a121d9bcd168",
+  "guard_run": 48174262044,
+  "prior_native_run": 48172102799,
+  "prior_unity_run": 47400349564,
+  "prior_original_stage_run": 48170907552,
+  "source": "tools/gt_full_b46_native_arrays/sh_unity_sampler_basis",
+  "workflow": ".github/workflows/raft-gt-sh-unity-sampler-basis.yml",
+  "planned": {
+    "new_controls": 8,
+    "prior_controls": 14,
+    "legacy_draws": 42,
+    "legacy_lanes": 168,
+    "unity_basis_draws": 2080,
+    "unity_basis_lanes": 8320,
+    "native_draws": 208,
+    "native_lanes": 106496,
+    "formats": 2,
+    "quality_arms": 8,
+    "sampler_routes": 5,
+    "coordinates": 13,
+    "stages": 2,
+    "tolerance": 0.0005
+  },
+  "scope": "Authored only. Reproduce exact historical 42-draw shader and code first (only entrypoint and receipt renamed). Unity 2021.3.45f2 in same final pinned editor image as direct native Vulkan basis, with identical configured llvmpipe ICD and installed ICD/driver/loader fingerprints (not actual loaded library proof or historical driver equality). Multi-stage compiler installation excluded from runtime image. Point-associated, linear-associated, inline point on linear texture, inline linear on point texture and manual Load; quality/level A/B/A on same textures, both exact linear formats and 13 UVs; independent comparison to 72 historical affine observations and all 8 explicit native modes. No actual VkSampler descriptor or descriptor binding observation yet. No source acquisition, device, game or production proof.",
+  "observed_job_status": "in_progress",
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout only authored diagnostic and private launcher",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify source-free diagnostic and isolated project",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Require existing scoped Unity activation inputs before source or editor preparation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Prepare licensed editor software Vulkan image with private log guard",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Direct Vulkan basis in exact same final editor image and configured ICD",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Reproduce legacy grid and intervene in Unity associated and inline sampler routes",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Independently classify Unity A/B/A and same-image direct basis",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Publish safe synthetic receipt",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Remove temporary synthetic assets and editor logs",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Checkout only authored diagnostic and private launcher",
+      "status": "pending",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe exact input controls, signed image compile, direct same-image 208 draws, Unity legacy+2080 basis draws, independent comparison and cleanup. If failure, repair first exact gate; if success, distinguish driver-dependent effect from quality/inline association and actual descriptor state. Do not repeat completed original stage count capture."
+}
