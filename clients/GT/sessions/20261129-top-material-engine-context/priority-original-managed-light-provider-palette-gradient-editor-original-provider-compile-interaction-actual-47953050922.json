@@ -1,0 +1,235 @@
+{
+  "status": "ACTUAL_ORIGINAL_21_PROVIDER_PACKAGE_CS0117_REPRODUCED_DIAGNOSTIC_PASS",
+  "base": "2bb4c8e093efd8a26dadd35ae6e9742d07ec5865",
+  "prior_compile_run": 47929251658,
+  "prior_compile_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-compile-isolation-actual-47929251658.json",
+  "prior_compile_receipt_blob": "2f88426b35db3c984253358c012c4337419941e0",
+  "prior_baseline_run": 47940021540,
+  "prior_baseline_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-package-baseline-phase-delta-actual-47940021540.json",
+  "prior_baseline_receipt_blob": "b5f605fa92a916778dfad6ab3797fd8f1bad07b3",
+  "prior_scene_reference_run": 47949666802,
+  "prior_scene_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-consumer-scalar-scene-export-join-actual-47949666802.json",
+  "prior_scene_receipt_blob": "6e9c77292ffa1ce216874f73c3a1ddeee8510230",
+  "source": "scripts/gt_gradient_original_provider_compile_interaction.py",
+  "source_blob": "e4c5183b5f823120588fd1a03b2eab91e5860198",
+  "workflow": ".github/workflows/raft-gt-gradient-original-provider-compile-interaction.yml",
+  "workflow_blob": "66d16299f30c6ddf5947830276d60f5123e6d81f",
+  "planned_new_controls": 12,
+  "replayed_package_controls": 22,
+  "planned_bash_run_blocks": 10,
+  "scope": "Reproduce authenticated target assembly handoff and exact 21 original managed providers with 33 external dependencies in an isolated editor project with prior exact package manifest and unchanged authored smoke. No original serialized assets or full graphics export. Rehash originals, classify actual compiler diagnostics and CS0117 type/member name candidates from original closure vs original external metadata only; names remain private, no resolution/causality or strict import claim.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Actual CS0117 at fixed InputSystem package location; one unique candidate plugin public type name lacks member name, one original external public type name also lacks it. Full name overlap zero. Use isolated A/B/A candidate PluginImporter auto-reference toggle, all 21 DLL bytes unchanged, compiler response reference observation when available. No causal symbol binding yet.",
+  "head": "8ebe6f000105ac76c97971b7104420c3b2556fdc",
+  "run": 47953050922,
+  "job": 147095872005,
+  "artifact": 16120071300,
+  "artifact_sha256": "051ed9219eaa77d6a3ea06b0595921761a44f88bf84eb4f2b406b76f3db135c3",
+  "conclusion": "success",
+  "editor_compile_outcome": "failure",
+  "runner_guard_run": 47953050808,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47953050896,
+  "plan_guard_conclusion": "success",
+  "controls_passed": 12,
+  "replayed_package_controls_passed": 22,
+  "bash_run_blocks_passed": 10,
+  "exact_prior_owner_replay": true,
+  "cleanup_pass": true,
+  "independent_aggregate_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-compile-interaction-prepared.json",
+  "prepared_receipt_blob": "832b71eb7954945eaba6f1ac2b2302662addf9e3",
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-compile-interaction-actual-47953050922.json",
+  "observed": {
+    "XAPK": false,
+    "actual_original_import_verified": false,
+    "candidate_only": true,
+    "causal_conflict_verified": false,
+    "compiler_symbol_resolution_verified": false,
+    "device": false,
+    "distinct_parsed_package_cs0117_name_pairs": 1,
+    "editor_log": {
+      "allowlisted_package_locations": [
+        [
+          "com.unity.inputsystem",
+          "CS0117",
+          440,
+          33
+        ]
+      ],
+      "compilation_failed": true,
+      "compiler_codes": [
+        "CS0117"
+      ],
+      "compiler_error_lines": 2,
+      "location_categories": [
+        "com.unity.ugui",
+        "com.unity.textmeshpro",
+        "com.unity.inputsystem",
+        "builtin_module",
+        "other_package",
+        "authored_probe",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "present": true,
+      "within_bound": true
+    },
+    "editor_outcome": "failure",
+    "editor_stdout": {
+      "allowlisted_package_locations": [],
+      "compilation_failed": true,
+      "compiler_codes": [],
+      "compiler_error_lines": 0,
+      "location_categories": [
+        "com.unity.ugui",
+        "com.unity.textmeshpro",
+        "com.unity.inputsystem",
+        "builtin_module",
+        "other_package",
+        "authored_probe",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "present": true,
+      "within_bound": true
+    },
+    "external_dependencies": 33,
+    "guard_verified": true,
+    "input_pin_states": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "metadata": {
+      "external_original_public_type_rows": 3573,
+      "plugin_duplicate_full_names": 0,
+      "plugin_external_original_full_name_overlap": 0,
+      "plugin_public_type_rows": 4955
+    },
+    "original_external_providers_present": 33,
+    "original_plugins": 21,
+    "original_plugins_rehashed_unchanged": true,
+    "phase_diagnostics": {
+      "byte_states": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "manifest_deltas": [
+        {
+          "added_dependency_counts": [
+            0,
+            0
+          ],
+          "extra_top_level_keys": 0,
+          "requested_module_counts": [
+            31,
+            0,
+            0
+          ],
+          "requested_package_states": [
+            0,
+            0,
+            0
+          ],
+          "valid": true
+        },
+        {
+          "added_dependency_counts": [
+            0,
+            1
+          ],
+          "extra_top_level_keys": 0,
+          "requested_module_counts": [
+            31,
+            0,
+            0
+          ],
+          "requested_package_states": [
+            0,
+            0,
+            0
+          ],
+          "valid": true
+        }
+      ],
+      "phase_names": [
+        "before_target_editor",
+        "after_target_editor"
+      ],
+      "version_line_exact": [
+        true,
+        true
+      ]
+    },
+    "plugin_vs_original_external_candidate_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "production": false,
+    "requested_package_versions_exact": [
+      true,
+      true,
+      true
+    ],
+    "scope": "exact_21_original_plugins_fixed_package_compile_only",
+    "smoke_executed": false,
+    "strict_original_import_admitted": false,
+    "type_member_name_categories": [
+      "no_matching_type_name",
+      "ambiguous_type_name",
+      "unique_type_name_member_not_found",
+      "unique_type_name_member_name_found"
+    ]
+  }
+}

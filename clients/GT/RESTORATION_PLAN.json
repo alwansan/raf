@@ -586,7 +586,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "Prepared original 21-provider fixed package compile interaction clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-compile-interaction-prepared.json; prior scene refs 47949666802 57/57, no repeated full source export; strict active import remains false.",
+    "next": "Actual 47953050922 diagnostic PASS; clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-compile-interaction-actual-47953050922.json; InputSystem CS0117 one unique missing-member candidate in original plugin metadata, one original external name also missing member, full-name overlap zero, not causal. Prepared same-run single-plugin auto-reference A/B/A clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-ablation-prepared.json; 21 DLLs unchanged; no active import claim.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,
