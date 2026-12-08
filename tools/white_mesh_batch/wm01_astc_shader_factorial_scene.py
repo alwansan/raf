@@ -5,6 +5,8 @@ The gate is Unity Editor and streamed Android bundle evidence, not player draw.
 import argparse,hashlib,json,unittest
 from pathlib import Path
 from tools.white_mesh_batch import wm01_astc_scene_import as base
+from tools.white_mesh_batch import wm01_vertex_channel_semantic_contract as vertex
+from tools.white_mesh_batch.wm01_vertex_channel_semantic_contract import Controls as VertexLayoutControls
 from tools.white_mesh_batch import wm01_astc_shader_factorial_contract as factor
 from tools.white_mesh_batch import wm01_scene_bundle_probe as catalog
 from tools.white_mesh_batch import wm01_astc_scene_join as join
@@ -23,7 +25,7 @@ CRITICAL={"vertex_count","vertex_channels","vertex_buffer","index_format","index
 CANDIDATE=Path("tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs")
 
 def history():
-    base.history()
+    base.history();vertex.history()
     a=load(Path("clients/WHITE_MESH/actual-47970074113.json"));q=a["observation"]
     need(a["run_id"]==47970074113 and a["job_id"]==147153627653 and a["head_sha"]=="d1e377694d6ff17307f9969bb17cfea0960ad08a" and a["conclusion"]=="success" and a["authored_controls"]==47)
     need(q["status"]=="OBSERVED_SAME_EXPORT_ASTC_SCENE_IMPORT_ANDROID_BUNDLE_ABA" and q["actual_scene_imports"]==q["scene_bundles"]==12 and q["actual_scene_bundle_slots_exact"]==108 and q["actual_scene_native_bump_bindings"]==4 and q["rollback_bytes_exact"] and q["binary_mesh_and_chain_aba_exact"] and q["unchanged_engine_shader_redirect"])
@@ -133,7 +135,7 @@ def editor_source():
     replace('foreach(var name in new[]{"A","B","A_rollback"}){\n       bool b=name=="B";r.phase=name;SetArm(p,root,project,b);var arm=new Arm{name=name};r.arms.Add(arm);Observe(p,root,project,arm,b);','Need(p.candidate_lanes.Length==7&&p.candidate_lanes.Sum(x=>x.variants.Length)==524);Candidate(p);\n     for(int k=0;k<7;k++){\n       string name=ArmNames[k];r.phase=name;SetArm(p,root,project,k);var arm=new Arm{name=name};r.arms.Add(arm);Observe(p,root,project,arm,k);')
     replace("Need(r.arms.Count==3);","Need(r.arms.Count==7);")
     replace("SetArm(p,root,project,false);r.rollback_bytes_exact=Tracked(p,project,false);","SetArm(p,root,project,0);r.rollback_bytes_exact=Tracked(p,project,0);")
-    return s
+    return vertex.extend_editor(s)
 
 def reference(a):
     import UnityPy
@@ -221,11 +223,12 @@ def scene_bundle(q,m,z,arm,n,c,sig,shader_key,packet,ref,decoder,o):
     mesh=r.ptr(mf,fd["m_Mesh"],"Mesh");g=binary.mesh_geometry(mesh)
     expected=geo.export_geometry(ROOT/"payload"/q["mesh"]["path"],q["mesh"]["file_id"]);diff,zeros=geometry_delta(expected,g)
     o["last_geometry_observation"]=dict(case_index=i,arm=arm["name"],different_fields=diff,signed_zero_bind_pose_only_count=zeros)
-    need(not (CRITICAL&set(diff)))
+    layout=vertex.observe(expected,g,z["vertex_api"],i)
+    o["last_geometry_observation"].update(layout)
     need(len(rd["m_Materials"])==1);obj=r.ptr(mr,rd["m_Materials"][0],"Material")
     sh=check_material(r,obj,m,i,n,c,sig)
     need(check_shader(sh,objects,m,c,packet,ref,decoder)==shader_key)
-    return dict(mesh=g,chain=chain,shader=shader_key,diff=diff,normal_native=n,shader_candidate=c)
+    return dict(mesh=g,chain=chain,shader=shader_key,diff=diff,layout=layout,normal_native=n,shader_candidate=c)
 
 def verify(a,o):
     history()
@@ -251,12 +254,12 @@ def verify(a,o):
             need(q["case_index"]==m["case_index"]==z["case_index"]==i and z["hierarchy_depth"]==len(q["chain"]) and z["slots_exact"]==9 and z["unexpected_dependencies"]==0 and z["phase"]=="complete")
             need(all(z[f] is True for f in ("scene_loaded","anchors_exact","mesh_exact","geometry_counts_exact","world_exact","active_layer_exact","material_exact","bump_exact","built")))
             rows.append(scene_bundle(q,m,z,arm,n,c,sig,keys[i],packet,ref,a.decoder,o));o["completed_scene_bundles"]+=1
-            if k==0:o["geometry_cases"].append(dict(case_index=i,different_fields=rows[-1]["diff"],critical_fields_exact=True))
-    need(len(rows)==28 and all(s==oracles[0][0] for s,_ in oracles))
+            if k==0:o["geometry_cases"].append(rows[-1]["layout"])
+    need(len(rows)==28 and all(s==oracles[0][0] for s,_ in oracles));vertex.receipt_rows(o["geometry_cases"])
     for i in range(4):
-        z=rows[i::4];need(all(x["mesh"]==z[0]["mesh"] and x["chain"]==z[0]["chain"] and x["diff"]==z[0]["diff"] for x in z))
+        z=rows[i::4];need(all(x["mesh"]==z[0]["mesh"] and x["chain"]==z[0]["chain"] and x["diff"]==z[0]["diff"] and x["layout"]==z[0]["layout"] for x in z))
         need(z[0]==z[2]==z[6] and z[3]==z[5] and z[0]["shader"]==z[1]["shader"] and z[3]["shader"]==z[4]["shader"] and z[0]["shader"]!=z[3]["shader"])
-    o.update(status="OBSERVED_SAME_SOURCE_FACTORIAL_SCENE_ANDROID_BUNDLES",phase="complete",actual_scene_imports=28,scene_bundles=28,control_bundles=7,scene_slots_exact=252,candidate_scene_bundles=12,candidate_scene_pairs_exact=12*524,normal_native_scene_bindings=8,all_texture_control_payloads_invariant=True,critical_geometry_exact=True,mesh_hierarchy_invariant=True,exact_rollback=True,source_shader_identity_exact=True)
+    o.update(status="OBSERVED_SAME_SOURCE_FACTORIAL_SCENE_ANDROID_BUNDLES",phase="complete",actual_scene_imports=28,scene_bundles=28,control_bundles=7,scene_slots_exact=252,candidate_scene_bundles=12,candidate_scene_pairs_exact=12*524,normal_native_scene_bindings=8,all_texture_control_payloads_invariant=True,critical_geometry_exact=False,critical_geometry_layout_exact=True,vertex_api_layout_observations=28,raw_geometry_fields_exact_per_case=[10,10,10,9],observed_case3_normal_encoding_only=True,upper_bits_semantics_verified=False,mesh_hierarchy_invariant=True,exact_rollback=True,source_shader_identity_exact=True)
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
