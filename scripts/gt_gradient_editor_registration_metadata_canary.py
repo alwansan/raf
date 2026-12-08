@@ -51,14 +51,14 @@ def validate(q,positive=False):
     population(q["population"])
     if q["state"]==1:
         need(q["exactLoadedAssemblies"]==q["exactByteAssemblies"]==q["exactTypeMatches"]==1 and
-             all(q[k] for k in FLAGS[:5]) and q["modules"]>0,"metadata_exact_type")
+             all(q[k] for k in ("typeOwnedByAssembly","moduleOwnedByAssembly","moduleVersionIdPresent","metadataTokenIsTypeDef")) and q["modules"]>0,"metadata_exact_type")
     if positive:
-        need(q["state"]==1 and q["modules"]==1 and q["publicType"] and q["visibleType"] and q["classType"] and q["sealedType"] and
+        need(q["state"]==1 and q["manifestModuleExact"] and q["modules"]==1 and q["publicType"] and q["visibleType"] and q["classType"] and q["sealedType"] and
              q["scriptableType"] and not any(q[k] for k in ("nestedType","abstractType","genericType","openGenericType","importType")) and
              q["baseDepth"]==3 and q["scriptableBaseDepth"]==1 and q["unityObjectBaseDepth"]==2 and q["systemObjectBaseDepth"]==3 and
              q["sameAssemblyBases"]==0 and q["otherAssemblyBases"]==3 and q["referenceState"]==1 and
              q["coreReferenceNameMatches"]==1 and q["assemblyAttributes"]["state"]==q["typeAttributes"]["state"]==1 and
-             q["population"]["state"]==1 and q["population"]["scriptable"]==q["population"]["concreteScriptable"]==q["population"]["visibleConcreteScriptable"]==1,
+             q["population"]["state"]==1 and q["population"]["total"]==q["population"]["loaded"]==1 and q["population"]["classificationErrors"]==0 and q["population"]["scriptable"]==q["population"]["concreteScriptable"]==q["population"]["visibleConcreteScriptable"]==1,
              "metadata_positive")
     return q
 def historical(a):
