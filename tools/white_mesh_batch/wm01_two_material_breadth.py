@@ -277,6 +277,19 @@ class Controls(unittest.TestCase):
         self.assertIn(src[a:b],out);self.assertIn('arm.bump_null_exact=mats[0].GetTexture("_BumpMap")==null',out)
         self.assertIn("ObserveLayout(mesh)",out);self.assertIn("48L*Size*Size*4",out)
         with self.assertRaises(ValueError):extend_player(out)
+    def test_null_bump_preserves_all_other_guest_gates(self):
+        from tools.white_mesh_batch import wm01_astc_shader_factorial_runtime as factor
+        from tools.white_mesh_batch import wm01_new_material_shader_raster as raster
+        keys=["a"*32,"b"*32];m=dict(slots=[dict(name="_BumpMap" if i==0 else str(i),guid=keys[i-1] if i in (1,2) else "0"*32,file_id=2800000 if i in (1,2) else 0,scale=[1,1],offset=[0,0]) for i in range(9)])
+        signatures={k:(4,4,1,34,8,"a"*64) for k in keys}
+        with self.assertRaises(ValueError):raster.texture_slots(m,signatures)
+        tex,slots=raster.texture_slots(m,signatures,allow_null_bump=True)
+        self.assertEqual(slots[0]["texture"],-1)
+        p=dict(name="A",normal_native=False,materials=[dict(slots=slots)],textures=tex)
+        x=dict(name="A",hierarchy_depth=3,shader_names_exact=1,shader_supported_rows=1,keyword_rows_exact=1,exposed_slot_rows=9,uv_exact=9,nonnull_exact=2,texture_partition=2,texture_shapes_exact=2,null_exact=7,scene_valid_before=True,scene_loaded_before=True,scene_active_exact=True,scene_already_active=True,scene_activation_attempted=False,scene_activation_returned_true=False,bump_null_exact=True,bump_exposed=True,bump_texture_shape_exact=False,bump_native_expected=False,native_bump_exact=False,bump_sampler_exact=False)
+        x.update({k:True for k in factor.runtime.ARM_FLAGS});guest_arm(x,p,3)
+        for bad in (dict(x,bump_null_exact=False),dict(x,bump_texture_shape_exact=True),dict(x,null_exact=6),dict(x,bindings_stable=False),dict(x,scene_active_exact=False)):
+            with self.assertRaises(ValueError):guest_arm(bad,p,3)
     def test_packet_scope_rejects_third_sample_and_wrong_cardinality(self):
         p=self.fixture(2);packet_shape(p,2)
         with self.assertRaises(ValueError):packet_shape(p,3)
