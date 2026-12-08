@@ -1,0 +1,94 @@
+{
+  "status": "PREPARED_AUTHORED_DIRECT_CPU_VULKAN_SAMPLER_BASIS_DISCRIMINATOR",
+  "date": "2026-12-09",
+  "run": 48172102799,
+  "job": 147852460185,
+  "head": "b5c3c87a4980ebfc4bb3f295a0d0f172d882f38b",
+  "guard_run": 48172102345,
+  "prior_unity_run": 47400349564,
+  "prior_unity_receipt": "clients/GT/sessions/20261129-top-material-engine-context/texture-sample-grid-actual-47400349564.json",
+  "prior_unity_receipt_blob": "effb6577cd64a3d75d459cbbd372a9c8125088d6",
+  "prior_linear_channels": 72,
+  "prior_linear_matches": 8,
+  "parallel_original_stage_run": 48170907552,
+  "source": "tools/gt_full_b46_native_arrays/sh_sampler_basis_canary",
+  "workflow": ".github/workflows/raft-gt-sh-sampler-basis-canary.yml",
+  "planned": {
+    "controls": 9,
+    "formats": 2,
+    "sampler_modes": 8,
+    "coordinates": 13,
+    "cases": 208,
+    "stage_basis_vectors": 416,
+    "float_lanes": 106496,
+    "historical_affine_channels": 72,
+    "tolerance": 0.0005
+  },
+  "scope": "Independent authored direct CPU Vulkan with 2x2 four-corner one-hot basis, RGBA32 float and RGBA8 UNORM, nearest, linear without anisotropy, explicit anisotropy 1/2/4/8/16 and manual Load bilinear control, fixed explicit LOD0. Separate vertex and fragment attachments. Compare weight separability, actual vs bilinear and historical affine predictions, same tolerance; compare current Ubuntu driver to historical Unity observations without claiming same driver or Unity sampler identification. No original data, no original resource binding or game proof. If no full native match, use exact Unity sampler state/quality intervention rather than blind repetition.",
+  "observed_job_status": "completed",
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate actual historical negative numeric result and authored inputs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install signed public CPU Vulkan toolchain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compile direct graphics sampler basis fixture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Draw four independent texel weights with explicit sampler modes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compare independent basis oracle and exact historical affine observations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Remove authored temporary resources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "unity_sampler_state_observed": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
