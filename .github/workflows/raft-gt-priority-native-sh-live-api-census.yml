@@ -391,9 +391,20 @@ jobs:
             sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
           fi
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools g++ libvulkan-dev
           dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
           command -v vkd3d-compiler spirv-val spirv-opt spirv-cross glslangValidator >/dev/null
+      - name: Compile exact composed Vulkan census layer before original acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          p="$(mktemp -d "$RUNNER_TEMP/gt-sh-census-preflight.XXXXXXXX")"
+          trap 'rm -rf -- "$p"' EXIT
+          python3 -B -c 'from pathlib import Path; import sys; from tools.gt_full_b46_native_arrays.priority_native_sh_live_capture import patch_layer; Path(sys.argv[2]).write_text(patch_layer(Path(sys.argv[1]).read_text()))' tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp "$p/base.cpp"
+          python3 -B tools/gt_full_b46_native_arrays/sh_live_api_census/compose.py "$p/base.cpp" tools/gt_full_b46_native_arrays/sh_live_api_census/counts.inc tools/gt_full_b46_native_arrays/sh_live_api_census/wrappers.inc "$p/layer.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread "$p/layer.cpp" -o "$p/libGTshGraphicsCapture.so"
+          test -s "$p/libGTshGraphicsCapture.so"
+          echo GT_SH_LIVE_API_CENSUS_SOURCE_FREE_COMPILE_PASS=1
       - name: Build pinned public SMOL-V decoder
         run: |
           set -euo pipefail

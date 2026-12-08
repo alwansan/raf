@@ -1,0 +1,47 @@
+{
+  "status": "FAILED_NATIVE_LAYER_COMPILE_CORRECTED_RETRY_PREPARED",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48111467509,
+  "head": "69af4e2c582902e26a18b601374b18c6fc7c4502",
+  "job": 147637347113,
+  "conclusion": "failure",
+  "artifact": 16193750252,
+  "artifact_sha256": "36ffd17663c3432c1e07ca368b2fdafafaefa124894e9e841129a955a42842e4",
+  "artifact_listing_verified": true,
+  "artifact_contents_independently_verified": false,
+  "runner_guard": {
+    "run": 48111467321,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 48111467263,
+    "conclusion": "success"
+  },
+  "observed_from_job_steps_and_logs": {
+    "authored_controls_step": "success",
+    "bounded_original_export": "success",
+    "expanded_original_export": "success",
+    "expanded_typed_links": "success",
+    "isolated_editor_project_stage": "success",
+    "editor_image_build": "failure",
+    "unity_execution": "skipped",
+    "actual_live_abi_replay": "skipped",
+    "actual_api_census": "skipped",
+    "cleanup": "success",
+    "diagnostic": "g++ rejected observer wrapper argument/local shadowing; final log explicitly shows VkBuffer parameter d redeclared as local device pointer and wrong argument type."
+  },
+  "retry": {
+    "wrapper_count": 36,
+    "change": "Rename device pointer, downstream function and VkResult locals only; preserve original arguments and counters.",
+    "preflight": "Generate exact patch_layer+compose.py output, compile shared library with same flags on host before original acquisition; original licensed container build remains mandatory.",
+    "static_transform_checked": true,
+    "compile_observed": false,
+    "actual_observed": false
+  },
+  "scope": "Original-derived isolated editor diagnostic only; no original runtime binding or complete API coverage inferred.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe preflight and actual job. If build passes, require exact prior nine indexed draws/eighteen stages, independent ABI/count aggregates and cleanup; do not read original memory based on this failure."
+}
