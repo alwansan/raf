@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47978074306 PASS: clients/GT/sessions/20261208-sh-component-store-boundary-controls-actual-47978074306.json; 20/20 source-free strict typed store destination controls, exact prior 47975299820 receipt pinned (24 vec4 mask7 reads, each one store use). Next attach exact tested classifier only to original 24 store-boundary occurrences, preserve exact eight-stage and full aggregate replay; count Output/Private/Function direct or typed access-chain and unresolved, syntactic lane coverage only. No memory reload, value dependency, execution, output causality or runtime claim. G0–G6 open.",
+    "next": "Active original SH typed store destination diagnostic 47979299891: clients/GT/sessions/20261208-sh-paired-member-store-boundary-actual-prepared.json; head 2dc028e7, job 147184436445, runner guard 47979299756. Prior 47978074306 source-free strict typed destination controls 20/20 PASS; original 47975299820 all 24 vec4 mask7 one-use store boundaries, 72/96 historical-owned leaves. Reexecute exact full prior eight stages and classify typed destination (Output/Private/Function direct or constant access-chain, or unresolved). Require 20 controls and 10 adapter tests, independent destination and leaf partitions, cleanup. No actual destination classification yet; no memory edges, value dependency, execution, output causality or runtime claim. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
