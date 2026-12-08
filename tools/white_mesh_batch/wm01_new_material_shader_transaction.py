@@ -124,12 +124,16 @@ def editor_source(text):
         need(text.count(a)==1);text=text.replace(a,b)
     return text
 
-def prepare(a,o):
+def prepare(a,o,*,expected_cases=3):
+    need(type(expected_cases) is int and expected_cases in (1,3))
     history();s=load(a.source);v=load(a.candidate_verify)
     need(s["status"]=="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_SOURCE" and s["same_instance_source_shader_bound"] and s["source_rehash_gate_passed"])
     need(v["status"]=="OBSERVED_FIFTH_FULL_UNITY_IMPORT" and v["decoded_pairs"]==v["source_compatible_pairs"]==v["source_named_graph_exact_pairs"]==564 and v["diagnostic_exact_io_pairs"]==40 and v["original_exact_io_pairs"]==484 and v["candidate_bundle_verified"])
     p=load(ROOT/"input.json");b=load(ROOT/"candidate-binding-private.json");candidate=load(P/"input.json");build=load(P/"build.json");raw=(P/"candidate.shader").read_bytes()
     need(p["run_id"]==b["run_id"]==candidate["run_id"]==build["run_id"]==a.run_id and b["namespace_screened"] and b["scene_input_sha256"]==sha((ROOT/"input.json").read_bytes()))
+    need(s["scenes"]==expected_cases and len(p["scenes"])==expected_cases and [q["case_index"] for q in p["scenes"]]==list(range(expected_cases)))
+    if expected_cases==1:need(p["breadth_sample_index"]==s["sample_index"] and p["breadth_sample_index"] in (0,2))
+    else:need("breadth_sample_index" not in p)
     m=p["material"];need(b["source"]==dict(owner=m["source_shader"][0],path_id=m["source_shader"][1],raw_sha256=m["source_shader_sha256"]))
     need(sha(raw)==b["candidate_sha256"]==candidate["sha256"] and build["input_sha256"]==sha((P/"input.json").read_bytes()) and (P/"editor-output-private").read_text().strip()==a.run_id and (P/"editor-exit-code").read_text().strip()=="0")
     route.route_specs(candidate)
@@ -147,7 +151,7 @@ def prepare(a,o):
     p.update(candidate=dict(path=b["path"],guid=b["guid"],file_id=4800000,address="wm01_fifth_candidate"),candidate_name=candidate["name"],candidate_lanes=candidate["lanes"])
     need(len(p["files"])==s["private_files"]+2 and len({x["path"] for x in p["files"]})==len(p["files"]))
     (ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\n")
-    o.update(status="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA",phase="complete",private_files=len(p["files"]),source_shader_identity_exact=True,material_nonshader_bytes_exact=True,byte_exact_inverse=True,ordered_arms=3,scene_cases=3,candidate_keys=564)
+    o.update(status="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA",phase="complete",private_files=len(p["files"]),source_shader_identity_exact=True,material_nonshader_bytes_exact=True,byte_exact_inverse=True,ordered_arms=3,scene_cases=expected_cases,candidate_keys=564)
 
 def reference(a):
     import UnityPy
