@@ -1,0 +1,59 @@
+name: GT SH typed Private access-chain controls (NO ORIGINAL OR PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-priority-sh-private-access-chain-controls.yml
+      - tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-private-access-chain-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only authored controls and safe prior receipt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py
+            /tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py
+            /clients/GT/sessions/20261208-sh-paired-member-private-reload-actual-47960324347.json
+      - name: Authenticate immutable prior evidence and exact authored parser
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py)" = 28b38d1819b18a1579dcc1e8a4d8a51959a1792e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py)" = a94d031523383317f75ecc47a98f278404d8c1ba
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-private-reload-actual-47960324347.json)" = d764daaaf721ef8fe6361b88943d63efd65afc2f
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/GT/sessions/20261208-sh-paired-member-private-reload-actual-47960324347.json").read_text())
+          assert p["run"]==47960324347 and p["conclusion"]=="success"
+          assert p["cleanup_pass"] is True and p["independent_aggregate_pass"] is True
+          q=p["observed"]; t=q["paired_member_private_reload_totals"]
+          assert q["prior_member_private_store_exact_replay"] is True
+          assert q["admitted_layout_stages"]==0 and q["unsupported_layout_stages"]==8
+          assert t["cpu_followed_reload_occurrences"]==30 and t["cpu_rejected_load_occurrences"]==24
+          assert t["cpu_residual_presence"]==[24,0,0,0,0,0,0,0]
+          assert all(q[k] is False for k in ("production","device","XAPK","runtime_binding_verified","semantic_identity_verified","output_causality_verified"))
+          print("GT_SH_PRIVATE_ACCESS_CHAIN_PRIOR_PIN_PASS")
+          PY
+      - name: Execute exact typed path and overlap controls without original acquisition
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py
+          python3 -B tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py 2>&1 | tee "$RUNNER_TEMP/gt-sh-access-chain-controls.log"
+          test "$(grep -xc 'GT_SH_PRIVATE_ACCESS_CHAIN_FIXTURE_PASS=24' "$RUNNER_TEMP/gt-sh-access-chain-controls.log")" = 1
+          test ! -e zip2-original && test ! -e zip2-providers && test ! -e gt-original-array-unity-project
+          echo GT_SH_PRIVATE_ACCESS_CHAIN_SOURCE_FREE_PASS
