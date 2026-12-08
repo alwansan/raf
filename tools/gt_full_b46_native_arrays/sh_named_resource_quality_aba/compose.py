@@ -46,10 +46,10 @@ once('                    Vector4 actual=read.GetPixel(0,0),want=Expected(p,tint
                     var values=new[]{actual.x,actual.y,actual.z,actual.w};Need(values.All(Finite));
                     observation.readings.Add(new Reading{seed=k,mode=mode,quality=(int)QualitySettings.anisotropicFiltering,anisoA=tex[0].anisoLevel,anisoB=tex[1].anisoLevel,filterA=(int)tex[0].filterMode,filterB=(int)tex[1].filterMode,actual=values});''')
 once('            r.compileErrors=ShaderUtil.ShaderHasError(sh)?1:0;r.phase="complete";','''                Need(observation.readings.Count==Seeds*Modes);
-                Need(Object.ReferenceEquals(originalMat,m)&&Enumerable.Range(0,2).All(i=>Object.ReferenceEquals(originalTex[i],tex[i])&&Object.ReferenceEquals(originalBuffers[i],buffers[i])));
+                Need(System.Object.ReferenceEquals(originalMat,m)&&Enumerable.Range(0,2).All(i=>System.Object.ReferenceEquals(originalTex[i],tex[i])&&System.Object.ReferenceEquals(originalBuffers[i],buffers[i])));
             }
             r.sameManagedResourceObjects=true;
-            r.compileErrors=ShaderUtil.ShaderHasError(sh)?1:0;Need(r.compileErrors==0&&r.arms.Count==3);r.phase="complete";'''.replaceAll("Object.ReferenceEquals","System.Object.ReferenceEquals"))
+            r.compileErrors=ShaderUtil.ShaderHasError(sh)?1:0;Need(r.compileErrors==0&&r.arms.Count==3);r.phase="complete";''')
 once('        }catch(Exception){}finally{\n            RenderTexture.active=old;','''        }catch(Exception){}finally{
             QualitySettings.anisotropicFiltering=quality;r.qualityRestored=QualitySettings.anisotropicFiltering==quality;
             RenderTexture.active=old;''')
