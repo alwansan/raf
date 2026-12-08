@@ -18,15 +18,15 @@ def need(ok):
     if not ok:raise ValueError("private package admission mismatch")
 def command(*argv):
     return subprocess.check_output(argv,text=True,timeout=20).strip()
-def metadata(name,version):
-    text=command("apt-cache","show",name+"="+version)
+def metadata(name,version,root):
+    text=command("apt-cache","-o","Dir::Etc::sourcelist=/dev/null","-o","Dir::Etc::sourceparts="+str(root/"ubuntu-apt"),"show",name+"="+version)
     rows=[]
     for para in text.split("\n\n"):
         d={}
         for line in para.splitlines():
             if line and not line[0].isspace() and ": " in line:
                 k,v=line.split(": ",1);d[k]=v
-        if d.get("Package")==name and d.get("Version")==version and d.get("Architecture")=="amd64":
+        if d.get("Package")==name and d.get("Version")==version and d.get("Architecture")=="amd64" and "Filename" in d:
             f=d.get("Filename","");h=d.get("SHA256","");n=int(d.get("Size","0"))
             need(re.fullmatch(r"pool/[a-z0-9]+/[A-Za-z0-9.+_~/:-]+[.]deb",f) is not None and all(x not in ("",".","..") for x in f.split("/")))
             need(re.fullmatch(r"[0-9a-f]{64}",h) is not None and 0<n<=100*1024*1024)
@@ -39,7 +39,7 @@ def sha(path):
         for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
     return h.hexdigest()
 def fetch(name,version,root,sysroot):
-    file,digest,size=metadata(name,version)
+    file,digest,size=metadata(name,version,root)
     print(f"WM01_PRIVATE_PACKAGE_METADATA=PASS name={name} version={version} bytes={size}",flush=True)
     out=root/(name+".deb")
     for idx,base in enumerate(MIRRORS):
@@ -78,7 +78,7 @@ def setup(root,out):
         info=subprocess.check_output(["ldd",str(binary)],env=env,text=True,timeout=20)
         need("not found" not in info)
     with open(os.environ["GITHUB_ENV"],"a") as f:
-        f.write(f"WM01_VULKAN_SYSROOT={sysroot}\nWM01_VULKAN_LIBS={libs}\nWM01_VULKAN_ICD={selected}\nLD_LIBRARY_PATH={libs}\n")
+        f.write(f"WM01_VULKAN_SYSROOT={sysroot}\nWM01_VULKAN_LIBS={libs}\nWM01_VULKAN_ICD={selected}\n")
     with open(os.environ["GITHUB_PATH"],"a") as f:f.write(str(bins)+"\n")
     q=dict(status="PREPARED_AUTHORED_VULKAN_PRIVATE_PACKAGE_SYSROOT",packages=rows,icd_manifest=p.name,unique_lavapipe_manifest=True,absolute_icd_library_private=True,shared_dependencies_resolved=True,global_install=False,original_payload_exported=False,actual_guest=False,real_vulkan_render_verified=False)
     out.write_text(json.dumps(q,sort_keys=True)+"\n")
