@@ -24,5 +24,62 @@
   "device": false,
   "XAPK": false,
   "all_gates_open": true,
-  "next": "Observe real layer compile and event replay with exact prior pixel aggregate. Then design original KHR-specific bounded metadata census, not general original runtime binding proof."
+  "next": "Observe real layer compile and event replay with exact prior pixel aggregate. Then design original KHR-specific bounded metadata census, not general original runtime binding proof.",
+  "run": 48147180732,
+  "head": "368bdd68bdd98b03882e364cd0795adf7d20f7d4",
+  "job": 147764210820,
+  "ci_status_at_observation": "in_progress",
+  "ci_conclusion_at_observation": null,
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate authored inputs and exact prior route evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install signed public compiler and CPU Vulkan",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Compile authored template pixel diagnostic",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Draw ordinary core KHR push and template push cases",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Independently replay exact template generations and prior pixel aggregate",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Remove authored temporary resources",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "pending",
+      "conclusion": null
+    }
+  ]
 }
