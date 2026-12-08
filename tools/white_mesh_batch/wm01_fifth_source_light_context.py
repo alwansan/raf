@@ -37,8 +37,12 @@ def restricted_file(source,paths):
         return source.file(n)
     return read
 
-def illumination(g,chosen,chains,owner,paths,file):
+def illumination(g,chosen,chains,owner,paths,file,diagnostic=None):
+    # Only bounded phase and aggregate counts may be emitted on failure.
+    progress=diagnostic if diagnostic is not None else {}
+    progress.update(phase="scene_table_bound",scene_object_count=len(g.table))
     need(0<len(g.table)<=250000 and 1<=len(chosen)<=3)
+    progress["phase"]="renderer_pointer_census"
     from scripts.w1_probe_original_shader_links import resolve_pointer
     def resolve(n,p):return resolve_pointer(n,[x.path for x in file(n).externals],p)
     def lookup(k):
@@ -53,6 +57,7 @@ def illumination(g,chosen,chains,owner,paths,file):
             renderer_pointer_census=context.classify_pointer_rows(context.pointers(r),owner,resolve,lookup),
             active_light_mask_counts=Counter(),active_directional_mask_counts=Counter()))
     counts=Counter();types=Counter();active_types=Counter();mapping=Counter();modes=Counter();shadow_types=Counter();present=Counter();settings=[]
+    progress["phase"]="light_header_bound"
     for i,obj in g.table.items():
         typ=obj.type.name
         if typ in ("RenderSettings","LightmapSettings","LightingSettings","LightProbes","ReflectionProbe"):
@@ -67,7 +72,7 @@ def illumination(g,chosen,chains,owner,paths,file):
                 settings.append(item)
             except Exception:settings.append(dict(type=typ,decoded=False))
         if typ!="Light":continue
-        counts["light_headers"]+=1;need(counts["light_headers"]<=4096)
+        counts["light_headers"]+=1;progress.update(phase="light_header_bound",light_headers_seen=counts["light_headers"]);need(counts["light_headers"]<=4096)
         try:
             d=g.body(i);counts["light_decoded"]+=1
             go=local(d["m_GameObject"],g.table,{("GameObject",1)});need(i in g.ids(go))
@@ -96,6 +101,7 @@ def illumination(g,chosen,chains,owner,paths,file):
             st=mask_state(d.get("m_CullingMask"),chains[c["row"]["renderer"]]["layer"])
             cases[j]["active_light_mask_counts"][st]+=1
             if t=="1":cases[j]["active_directional_mask_counts"][st]+=1
+    progress.update(phase="count_consistency",light_headers_seen=counts["light_headers"])
     need(counts["light_headers"]==counts["complete_hierarchy"]+counts["activity_unproved"])
     need(counts["complete_hierarchy"]==counts["serialized_active"]+counts["serialized_inactive"])
     need(sum(types.values())==counts["complete_hierarchy"] and sum(active_types.values())==counts["serialized_active"])
@@ -137,13 +143,14 @@ def observe(original,source,chosen,**kw):
     # do not make an unrelated dose experiment fail for an unavailable setting.
     context_rows=[]
     for i,g in enumerate(groups):
+        diagnostic={}
         try:
             owner=g[0]["owner"];chosen=[dict(case_index=r["case_index"],row=dict(renderer=r["renderer"])) for r in g]
             chains={r["renderer"]:r["chain"] for r in g}
-            q=illumination(g[0]["graph"],chosen,chains,owner,paths,read)
+            q=illumination(g[0]["graph"],chosen,chains,owner,paths,read,diagnostic)
             context_rows.append(dict(scene_ordinal=i,case_indices=[r["case_index"] for r in g],status="OBSERVED",**q))
         except Exception as e:
-            context_rows.append(dict(scene_ordinal=i,case_indices=[r["case_index"] for r in g],status="INCONCLUSIVE",failure_type=type(e).__name__))
+            context_rows.append(dict(scene_ordinal=i,case_indices=[r["case_index"] for r in g],status="INCONCLUSIVE",failure_type=type(e).__name__,diagnostic=diagnostic))
     need(staged_owners(source)==paths)
     return result,dict(status="OBSERVED_FIFTH_SOURCE_LIGHT_CONTEXT" if all(r["status"]=="OBSERVED" for r in context_rows) else "INCONCLUSIVE_FIFTH_SOURCE_LIGHT_CONTEXT",
         exact_renderer_graphs=3,scene_owner_count=len(groups),scenes=context_rows,additional_source_owners_acquired=False,
@@ -153,9 +160,17 @@ def stage(a,o):
     history();old=scope.observe;captured={}
     def wrap(src,chosen,**kw):
         r,q=observe(old,src,chosen,**kw);captured.update(q);return r
+    # aba.main normally redirects --out to full-stage.json before aba.stage.
+    # This wrapper calls aba.stage directly, so preserve that exact handoff.
+    target=a.out;full_stage=target.with_name("full-stage.json")
+    need(target!=full_stage and not full_stage.exists() and not target.exists())
     try:
-        scope.observe=wrap;aba.stage(a,o)
-    finally:scope.observe=old
+        scope.observe=wrap;a.out=full_stage;aba.stage(a,o)
+    finally:
+        scope.observe=old;a.out=target
+    full=load(full_stage)
+    need(full["status"]=="PREPARED_FIFTH_FULL_UNITY_IMPORT" and full["run_id"]==a.run_id and full["full_candidate_keys"]==564 and full["source_rehash_gate_passed"] is True)
+    o["full_stage_handoff_verified"]=True
     need(captured.get("exact_renderer_graphs")==3 and o["source_rehash_gate_passed"])
     captured["source_rehash_gate_passed"]=True
     o["source_light_context"]=captured
@@ -175,6 +190,28 @@ class Controls(unittest.TestCase):
             paths=staged_owners(source);read=restricted_file(source,paths)
             self.assertEqual(read("level0"),"level0")
             with self.assertRaises(ValueError):read("missing")
+    def test_full_stage_handoff(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as d:
+            target=Path(d)/"aba-source.json";full=target.with_name("full-stage.json");a=SimpleNamespace(out=target,run_id="fixture-1");o={}
+            old=scope.observe
+            def fake_aba(cfg,receipt):
+                self.assertEqual(cfg.out,full)
+                scope.observe(None,None)
+                cfg.out.write_text(json.dumps(dict(status="PREPARED_FIFTH_FULL_UNITY_IMPORT",run_id=cfg.run_id,full_candidate_keys=564,source_rehash_gate_passed=True)))
+                receipt.update(status="PREPARED_FIFTH_SHADER_TRANSACTION_SOURCE",source_rehash_gate_passed=True)
+            with patch.object(aba,"stage",fake_aba),patch(__name__+".observe",return_value=({},dict(exact_renderer_graphs=3))):
+                stage(a,o)
+            self.assertEqual(a.out,target);self.assertIs(scope.observe,old)
+            self.assertFalse(target.exists());self.assertTrue(o["full_stage_handoff_verified"])
+            target.write_text(json.dumps(o));self.assertEqual(load(full)["status"],"PREPARED_FIFTH_FULL_UNITY_IMPORT")
+    def test_bound_diagnostic(self):
+        class Large:
+            def __len__(self):return 250001
+        d={}
+        with self.assertRaises(ValueError):illumination(SimpleNamespace(table=Large()),[{}],{},"",{},None,d)
+        self.assertEqual(d,dict(phase="scene_table_bound",scene_object_count=250001))
     def test_empty_scene_inventory(self):
         g=SimpleNamespace(table={3:SimpleNamespace(type=SimpleNamespace(name="MeshRenderer"))},body=lambda _:{"m_Enabled":True})
         q=illumination(g,[dict(case_index=2,row=dict(renderer=3))],{3:dict(chain=[0]*7,layer=0)},"x",{},lambda _:None)
