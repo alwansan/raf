@@ -23,6 +23,20 @@ def history():
     need(z["status"]=="AUTHORED_FIFTH_RESIDUAL_LIGHT_CONTROLS" and z["errors"]==z["failures"]==0 and z["target_cases"]==[0,2] and z["planned_frames_per_case"]==96 and z["historical_residual_white"]==600 and z["actual_guest"] is False)
     return q
 
+def selected_admission():
+    p=load(Path("clients/WHITE_MESH/actual-48025310191.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"])==(48025310191,147336353833,"7b00393f687ef968a4a7299ec78863edd6735677","success",35))
+    need(q["status"]=="OBSERVED_THREE_FIFTH_CASE_SELECTED_ROUTE_CENSUS" and q["layer_off_on_frames_exact"]==144 and q["catalog_matched_candidate_views"]==q["unique_candidate_key_views"]==6 and q["full_aba_pair_evidence_views"]==0)
+    need(q["actual_engine_selected_module_pairs_verified"] is p["baseline_rollback_module_identity_verified"] is False and p["raster_views_historical_exact"] is True)
+    need([c["case_index"] for c in q["cases"]]==[0,1,2])
+    for c in q["cases"]:
+        need(c["both_clean_exit"] and c["receipt_pair_exact"] and c["historical_raster_metrics_exact"] and c["catalog_matched_candidate_views"]==c["unique_candidate_key_views"]==2)
+        need(c["full_aba_pair_evidence_views"]==0 and c["actual_engine_selected_module_pairs_verified"] is False)
+        for v in c["views"]:
+            need(v["candidate"]["status"]=="ISOLATED_INDEXED_DRAW_PAIR" and v["baseline"]["status"]==v["rollback"]["status"]=="WINDOW_CONTAINS_UNRESOLVED_COMMANDS")
+            need(v["candidate_route"]["unique_diagnostic_key"] and v["candidate_route"]["all_matching_keys_saved_projection_compatible"])
+    return q
+
 def player_source():
     s=light.player_source()
     def r(a,b):
@@ -42,7 +56,7 @@ def player_source():
     return s
 
 def stage(out):
-    history();route.stage(out);(out/prior.PLAYER).write_text(player_source())
+    history();selected_admission();route.stage(out);(out/prior.PLAYER).write_text(player_source())
     p=out/prior.TRANSPORT;s=p.read_text()
     s=prior.replace(s,"head -c 3145729","head -c 6291457")
     s=prior.replace(s,"== 3145728","== 6291456")
@@ -86,18 +100,21 @@ def classify(windows,index_count,specs,reverse,saved,light_rows):
         catalog=routes.classify_pair(br,specs,reverse,saved) if br is not None else None
         exact_a=a0[1] is not None and a0[1]==a1[1]
         # Module match is not unique key identity. Preserve global ambiguity.
-        attributable=exact_a and all_same and catalog["catalog_module_pair_matched"]
+        # This intervention takes place only within B. The old A shader
+        # remains unresolved; its pixel rollback is separately exact.
+        # Do not turn a B-only result into full A/B/A module attribution.
+        attributable=all_same and catalog["catalog_module_pair_matched"] and catalog["unique_diagnostic_key"] and catalog["all_matching_keys_saved_projection_compatible"]
         q=dict(view=v,baseline=a0[0],rollback=a1[0],baseline_rollback_pair_exact=exact_a,
                candidate_levels=[dict(level=level,**z[0]) for level,z in zip(light.LEVELS,b,strict=True)],
                all_four_candidate_pairs_exact=all_same,baseline_candidate_route=catalog,
-               diagnostic_light_only_module_evidence=bool(attributable))
+               diagnostic_light_only_module_evidence=bool(attributable),full_aba_module_evidence=bool(exact_a and attributable))
         q["half_white_to_chromatic_with_stable_module_and_mask"]=light_rows[v]["half"]["white_to_chromatic"] if attributable and light_rows[v]["half"]["contribution_mask_exact"] and light_rows[v]["half"]["background_dependent"]==0 else 0
         q["quarter_white_to_chromatic_with_stable_module_and_mask"]=light_rows[v]["quarter"]["white_to_chromatic"] if attributable and light_rows[v]["quarter"]["contribution_mask_exact"] and light_rows[v]["quarter"]["background_dependent"]==0 else 0
         rows.append(q)
     return rows
 
 def verify(a,o):
-    history();need(a.case_index in light.TARGETS)
+    history();selected_admission();need(a.case_index in light.TARGETS)
     build=raster.runtime.build_gate(a.build,a.thread,a.run_id,a.apk);raster.bundle_gate(load(a.bundle_verify),a.run_id)
     need(a.layer.is_file() and not a.layer.is_symlink())
     layer_sha=sha(a.layer.read_bytes());o["phase"]="paired_transport"
@@ -134,12 +151,12 @@ def verify(a,o):
     o["phase"]="attribution"
     views=classify(windows,p["index_count"],specs,reverse,set(p["arms"][1]["materials"][0]["keywords"]),measured["views"])
     o.update(status="OBSERVED_FIFTH_RESIDUAL_LIGHT_ROUTE_CENSUS",phase="complete",catalog_keys=len(specs),route_views=views,
-             actual_selected_module_identity_verified=all(v["diagnostic_light_only_module_evidence"] for v in views),
+             actual_selected_module_identity_verified=all(v["diagnostic_light_only_module_evidence"] for v in views),full_aba_module_identity_verified=all(v["full_aba_module_evidence"] for v in views),intervention_scope="WITHIN_B_ONLY",
              half_conservative_white_to_chromatic=sum(v["half_white_to_chromatic_with_stable_module_and_mask"] for v in views),
              quarter_conservative_white_to_chromatic=sum(v["quarter_white_to_chromatic_with_stable_module_and_mask"] for v in views))
 
 class Controls(unittest.TestCase):
-    def test_history(self):history()
+    def test_history(self):history();selected_admission()
     def test_stage(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"stage";stage(p);s=(p/prior.PLAYER).read_text()
@@ -164,7 +181,14 @@ class Controls(unittest.TestCase):
         p=dict(white_to_chromatic=10,contribution_mask_exact=True,background_dependent=0)
         light_rows=[dict(view=v,half=p,quarter=p) for v in range(2)]
         rows=classify(w,12,specs,reverse,set(),light_rows)
-        self.assertTrue(all(v["diagnostic_light_only_module_evidence"] and not v["baseline_candidate_route"]["unique_candidate_key"] for v in rows))
+        self.assertTrue(all(not v["diagnostic_light_only_module_evidence"] and not v["baseline_candidate_route"]["unique_candidate_key"] for v in rows))
+        # An unresolved A cannot certify full A/B/A; a uniquely matched
+        # candidate across B levels can still certify the within-B dose.
+        for k in w:
+            if k.startswith("a") and k.endswith(("d","r")):w[k]=[("draw_indexed",12,1,None,False,"[]")]
+        reverse={("v","f"):[(1,("y",))]}
+        rows=classify(w,12,specs,reverse,set(),light_rows)
+        self.assertTrue(all(v["diagnostic_light_only_module_evidence"] and not v["full_aba_module_evidence"] for v in rows))
         for k in ("b2v0d","b2v0r"):w[k]=[("draw_indexed",12,1,("v","different"),False,"[]")]
         rows=classify(w,12,specs,reverse,set(),light_rows)
         self.assertFalse(rows[0]["diagnostic_light_only_module_evidence"]);self.assertEqual(rows[0]["quarter_white_to_chromatic_with_stable_module_and_mask"],0)
