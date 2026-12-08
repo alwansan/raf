@@ -73,7 +73,7 @@ def validated_payload(plan,packet,raw,run):
          plan.get("source_target_identity_exact") is True and plan.get("full_export_renderer_graph_exact") is True and
          plan.get("material_numeric_keyword_slots_exact") is True and
          plan.get("enabled_original_scenes")==40 and plan.get("vertices")==12,"full_join_required")
-    need(packet.get("run_id")==run and packet.get("source_shader_sha")==plan["source_shader_sha"] and
+    need(packet.get("run_id")==run and packet.get("source_rehash_gate_passed") is True and packet.get("source_shader_sha")==plan["source_shader_sha"] and
          packet.get("name")=="Hidden/WM01/FifthFullDiagnostic" and sha(raw)==packet.get("sha256"),"candidate_source_binding")
     lanes=packet.get("lanes")
     need(type(lanes) is list and len(lanes)==7 and
@@ -162,7 +162,7 @@ class Controls(unittest.TestCase):
         plan=dict(status="OBSERVED_CASE0_FULL_PROJECT_JOIN",run_id="1-1",source_target_identity_exact=True,
                   full_export_renderer_graph_exact=True,material_numeric_keyword_slots_exact=True,
                   enabled_original_scenes=40,vertices=12,source_shader_sha="a"*64)
-        packet=dict(run_id="1-1",source_shader_sha="a"*64,name="Hidden/WM01/FifthFullDiagnostic",sha256=sha(raw),
+        packet=dict(run_id="1-1",source_rehash_gate_passed=True,source_shader_sha="a"*64,name="Hidden/WM01/FifthFullDiagnostic",sha256=sha(raw),
                     lanes=[dict(variants=[dict(diagnostic_addition=j<a) for j in range(n)])
                            for n,a in zip([96,156,32,96,48,120,16],[16,0,0,16,8,0,0])])
         return plan,packet,raw
@@ -187,6 +187,25 @@ class Controls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"candidate_path_collision"):namespace(root,{"b"*32},{"assets/proof"})
     def test_pointer(self):
         self.assertEqual(ptr([48,"0000000000000000f000000000000000","0"]),(48,"0000000000000000f000000000000000",0))
+    def test_install_private_transaction(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        p,q,shader=self.fixture()
+        with tempfile.TemporaryDirectory() as td,patch.dict(os.environ,{"RUNNER_TEMP":td}):
+            d=Path(td);root=d/"ExportedProject";assets=root/"Assets";assets.mkdir(parents=True)
+            sh=(48,"0000000000000000f000000000000000",0);mt=(2100000,"b"*32,2)
+            original=b"%YAML 1.1\n--- !u!21 &2100000\nMaterial:\n  m_Shader: "+iso.pointer(*sh)+b"\n  m_SavedProperties: {}\n"
+            scene=b"%YAML 1.1\n"+b"".join(("--- !u!23 &%d\nMeshRenderer:\n  m_Materials:\n  - " % i).encode()+iso.pointer(*mt)+b"\n  m_Enabled: 1\n" for i in (101,102))
+            (assets/"original.mat").write_bytes(original);(assets/"scene.unity").write_bytes(scene)
+            p.update(scene_path="Assets/scene.unity",scene_build_index=11,scene_sha=sha(scene),renderer_id=101,game_object_id=103,mesh_guid="e"*32,mesh_id=4300000,material_path="Assets/original.mat",material_sha=sha(original),material_pointer=list(mt),shader_pointer=list(sh))
+            a=SimpleNamespace(project=root,join=d/"join.json",packet=d/"packet.json",shader=d/"candidate.shader",out=d/"safe.json",installed_plan=d/"installed.json",run_id="1-1")
+            a.join.write_text(json.dumps(p));a.packet.write_text(json.dumps(q));a.shader.write_bytes(shader)
+            o={};run(a,o)
+            self.assertEqual(o["status"],"INSTALLED_PRIVATE_CASE0_CANDIDATE")
+            self.assertEqual((assets/"original.mat").read_bytes(),original)
+            k=json.loads(a.installed_plan.read_text());self.assertEqual(k["scene_build_index"],11)
+            self.assertEqual((assets/"scene.unity").read_bytes(),iso.patch_renderer_slot(scene,101,mt,k["clone_guid"]))
+            self.assertTrue((root/k["clone_path"]).is_file())
 
 if __name__=="__main__":
     import sys
