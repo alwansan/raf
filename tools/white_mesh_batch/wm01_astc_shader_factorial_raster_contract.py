@@ -73,7 +73,8 @@ def player_source():
     r('x.file==new[]{"bundle","integrated-bundle","mesh-bundle"}[i]&&x.shaders.Length==1','x.file=="arm"+i&&x.shaders.Length==1&&x.normal_native==NativeOn[i]&&x.shader_candidate==ShaderOn[i]&&(x.shaders[0]=="Hidden/WM01/IntegratedOriginalRoutes")==ShaderOn[i]')
     r("r.arms.Count==3&&r.arms.All(x=>x.scene_unloaded)&&stream.Length==48L*Size*Size*4","r.arms.Count==7&&r.arms.All(x=>x.scene_unloaded)&&stream.Length==112L*Size*Size*4")
     # Preserve the actual failure phase, not the later cleanup phase.
-    need(s.count('r.failure_category=e.GetType().Name;')==6)
+    # Six original assignments plus the inserted failure helper.
+    need(s.count('r.failure_category=e.GetType().Name;')==7)
     s=s.replace('r.failure_category=e.GetType().Name;','Fail(r,e);')
     r('if(r.failure_category==null){Fail(r,e);r.failed_phase=r.phase;r.failure_line=gateLine;}','if(r.failure_category==null){r.failure_category=e.GetType().Name;r.failed_phase=r.phase;r.failure_line=gateLine;}')
     return s
