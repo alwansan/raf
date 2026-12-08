@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Active original diagnostic 47966052539: clients/GT/sessions/20261208-sh-paired-member-access-chain-actual-prepared.json; head 8bc913e1, job 147140046585, runner guard 47966052439 PASS. Source-free resolver 24/24 PASS on 47964521132. Replay exact 47960324347 eight stage reports and prior aggregate; classify only 24 rejected CPU fragment stores, distinguish whole-value and descendant component candidates, no new memory edge followed. Require nine adapter controls before acquisition, independent partition and cleanup. Ledger size revalidation 47965829864 PASS after seven-row exact archive; receipt clients/GT/sessions/20261208-ledger-size-revalidation-actual-47965829864.json. G0–G6 open; no runtime, production, device or XAPK.",
+    "next": "Actual 47966052539 PASS: clients/GT/sessions/20261208-sh-paired-member-access-chain-actual-47966052539.json; exact full historical aggregate and all eight stages replayed. All 24 historical rejected CPU fragment Private store occurrences classify with overlapping writes before read (24/24), zero unresolved roots, zero exact/descendant reload candidates, no new memory edge followed. Resolver 24/24 and adapter 9/9; independent aggregate and cleanup PASS. Next source-free strict same-block per-load last-reaching-write and component overwrite provenance controls; distinguish complete replacement from partial writes without resurrecting killed values or claiming semantics. Do not rerun identical census. G0–G6 open; no runtime/production/device/XAPK.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
