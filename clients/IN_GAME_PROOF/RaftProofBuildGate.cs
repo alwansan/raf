@@ -120,6 +120,7 @@ namespace RaftIndependentProof
                 EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android, "environment");
             Require(plan == null && !filtering, "not_reentrant");
             var run = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_RUN");
+            Debug.Log("RAFT_PROOF_CHECKPOINT_PREPARE_BEGIN run=" + run);
             var packetPath = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PACKET");
             Require(!String.IsNullOrEmpty(run) && !String.IsNullOrEmpty(packetPath) &&
                 File.Exists(path) && File.Exists(packetPath), "private_inputs");
@@ -138,6 +139,7 @@ namespace RaftIndependentProof
                 scenes[plan.scene_build_index] == plan.scene_path && scenes.All(File.Exists), "original_build_scene_order");
             Require(Hash(plan.scene_path) == plan.scene_sha && Hash(plan.clone_path) == plan.clone_sha &&
                 Hash(plan.shader_path) == plan.candidate_shader_sha, "private_file_preimage");
+            Debug.Log("RAFT_PROOF_CHECKPOINT_PLAN_VALIDATED run=" + run);
             clone = AssetDatabase.LoadAssetAtPath<Material>(plan.clone_path);
             shader = AssetDatabase.LoadAssetAtPath<Shader>(plan.shader_path);
             var original = AssetDatabase.LoadAssetAtPath<Material>(plan.source_material_path);
@@ -151,10 +153,12 @@ namespace RaftIndependentProof
             Require(keywords.SequenceEqual(Keywords(original)), "imported_keywords");
             Require(!Enumerable.Range(0,SceneManager.sceneCount).Select(SceneManager.GetSceneAt).Any(x=>x.isDirty),
                 "no_unsaved_scenes");
+            Debug.Log("RAFT_PROOF_CHECKPOINT_ASSETS_VALIDATED run=" + run);
             var setup = EditorSceneManager.GetSceneManagerSetup();
             try
             {
                 var scene = EditorSceneManager.OpenScene(plan.scene_path,OpenSceneMode.Single);
+                Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_OPEN run=" + run);
                 var guid = AssetDatabase.AssetPathToGUID(plan.scene_path);
                 var rr = Renderers(scene);
                 var selected = rr.Where(x=>SceneId(x,guid,plan.renderer_id)).ToArray();
@@ -168,6 +172,7 @@ namespace RaftIndependentProof
                     scene.GetRootGameObjects().Sum(x=>x.GetComponentsInChildren<MonoBehaviour>(true).Length)>0,
                     "full_scene_context");
                 hierarchy = Hierarchy(target.transform);
+                Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_VALIDATED run=" + run);
             }
             finally
             {
