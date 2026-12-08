@@ -1,0 +1,27 @@
+"use strict";
+const fs=require("fs"),assert=require("assert/strict");
+const {classifyTemplate,dynamicSlots,selftest}=require("../sh_descriptor_slot_model/controls.js");
+const b=(binding,type,count=1)=>({binding,type,count,immutable:false});
+const l=bindings=>({bindings,flags:0,pNext:false});
+const a=l([b(9,8,2),b(2,9,2),b(4,6)]),z=l([b(7,8),b(1,9)]);
+const all=l(Array.from({length:11},(_,i)=>b(i,i)).reverse());
+const e=Array.from({length:11},(_,i)=>({binding:i,type:i,first:0,count:1})).reverse();
+const q=classifyTemplate(all,e),p=classifyTemplate(a,[{binding:9,type:8,first:1,count:1}]);
+assert(q.eligible&&p.eligible);
+const expectedTypes=Object.keys(q.typeRows).map(k=>q.typeRows[k]+p.typeRows[k]);
+assert.deepEqual(expectedTypes,[1,1,1,1,1,1,1,1,2,1,1,0]);
+const cases=[[1,[a,z],6],[1,[a],4],[2,[z],2],[1,[a,z],6]];
+const expected=cases.map(([first,layouts,n])=>{
+ const x=dynamicSlots(first,layouts,n);assert.equal(x.status,"eligible");
+ return "BIND "+[first,layouts.length,n,...x.slots.map(s=>s.join(":"))].join(" ");
+});
+assert.equal(expected[0],"BIND 1 2 6 1:2:0:9 1:2:1:9 1:9:0:8 1:9:1:8 2:1:0:9 2:7:0:8");
+assert.equal(expected[1],"BIND 1 1 4 1:2:0:9 1:2:1:9 1:9:0:8 1:9:1:8");
+assert.equal(expected[2],"BIND 2 1 2 2:1:0:9 2:7:0:8");
+assert.equal(expected[3],expected[0]);
+const wanted=["GT_SH_SLOT_NATIVE_V1","TYPES "+expectedTypes.join(" "),...expected,"END 1",""].join("\n");
+assert.equal(process.argv.length,3);
+const path=process.argv[2];const st=fs.lstatSync(path);assert(st.isFile()&&!st.isSymbolicLink()&&st.size>0&&st.size<=16384);
+assert.equal(fs.readFileSync(path,"ascii"),wanted);
+const model=selftest();assert.equal(model.controls,32);
+console.log("GT_SH_SLOT_NATIVE_REPORT "+JSON.stringify({scope:"authored_cpu_vulkan_metadata_only",model_controls:32,core_descriptor_types:11,template_entry_rows:12,type_rows:expectedTypes,recorded_bind_calls:4,ordered_slots:18,joint_split_exact:true,partial_update_slot_order_exact:true,descriptor_payload_read:false,mapped_memory_bytes_read:false,queue_submission_verified:false,shader_pixels_verified:false,original_binding_verified:false,production:false,device:false,XAPK:false}));
