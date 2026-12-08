@@ -1,0 +1,39 @@
+{
+  "run_id": 48096633389,
+  "job_id": 147584418792,
+  "head_sha": "37e65c3a18de693922aef67024153187ca1ccf1a",
+  "conclusion": "success",
+  "successful_steps": 8,
+  "inherited_controls": 23,
+  "remaining_controls": 4,
+  "source_free": true,
+  "artifact": {
+    "id": 16181859167,
+    "size_bytes": 1587,
+    "digest": "sha256:3b0d42b2c36355bb154dc7f77074d2348013d649fdf2e3c1fe10264cc7f6a0e5",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_guest": false,
+    "case_index": null,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "full_observed_program_aba_verified": false,
+    "full_pipeline_identity_verified": false,
+    "game_runtime": false,
+    "original_module_identity_verified": false,
+    "original_payload_exported": false,
+    "original_specialization_capture_observed": false,
+    "original_specialized_machine_code_verified": false,
+    "phase": "history",
+    "physical_phone": false,
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_REMAINING_SPECIALIZATION_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
