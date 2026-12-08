@@ -1,0 +1,123 @@
+name: GT authored native descriptor types and dynamic slot ordering (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-descriptor-slot-native.yml
+      - 'tools/gt_full_b46_native_arrays/sh_descriptor_slot_native/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-descriptor-slot-native-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_descriptor_slot_native/
+            /tools/gt_full_b46_native_arrays/sh_descriptor_slot_model/
+            /tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp
+            /tools/gt_full_b46_native_arrays/sh_live_api_lifecycle/
+            /tools/gt_full_b46_native_arrays/sh_live_api_census/
+            /tools/gt_full_b46_native_arrays/sh_live_template_prefix/
+            /tools/gt_full_b46_native_arrays/sh_live_template_generation/
+            /clients/GT/sessions/20261208-sh-descriptor-slot-model-actual-48158849067.json
+            /clients/GT/sessions/20261208-sh-live-template-generation-prefix-actual-48149177579.json
+      - name: Authenticate prior models and unchanged observer inputs
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          p=tools/gt_full_b46_native_arrays
+          test "$(git hash-object "$p/sh_descriptor_slot_model/controls.js")" = b9215bf8672a45b4245d9cc1de027aa06ee75316
+          test "$(git hash-object "$p/sh_unity_live_graphics_canary/layer.cpp")" = c6979888efcfea9d4e9808c9345b7f879b7a79d1
+          test "$(git hash-object "$p/sh_live_api_lifecycle/lifecycle.py")" = af491be963aa9268aec71b5e9abc74ee455a64d7
+          test "$(git hash-object "$p/sh_live_api_census/compose.py")" = eb78ec15b223e7507477d3fdda7fcb9435279931
+          test "$(git hash-object "$p/sh_live_api_census/counts.inc")" = 3cdcdb1a5ffe3ecfbf6696283124518dec8f941a
+          test "$(git hash-object "$p/sh_live_api_census/wrappers.inc")" = 052a041ecde7e6a41e3de40be5102ae94c16b32f
+          test "$(git hash-object "$p/sh_live_template_prefix/compose.py")" = 14868c996bf6ff6eb6317034c1b299bf31c685ce
+          test "$(git hash-object "$p/sh_live_template_prefix/observer.inc")" = a5d8871644d84d45969b8ef2adf994cd5555b6d4
+          test "$(git hash-object "$p/sh_live_template_generation/compose.py")" = 2850972c8dbbc75a07c7314e98b24400214f23eb
+          test "$(git hash-object "$p/sh_live_template_generation/metadata.inc")" = 82c430ac78c1ece637b6dbc36c55ac1365831500
+          test "$(git hash-object "$p/sh_live_template_generation/verify.py")" = 3242740295add0832d749bd9ee2917ed6d1f02c2
+          test "$(git hash-object clients/GT/sessions/20261208-sh-descriptor-slot-model-actual-48158849067.json)" = a2c199bc2b4e26b68681d17bd0bb4f7b107a94f8
+          test "$(git hash-object clients/GT/sessions/20261208-sh-live-template-generation-prefix-actual-48149177579.json)" = bd382c0a25c9d3c7561fa990d7b228bb005e8b1a
+          node "$p/sh_descriptor_slot_model/controls.js" --selftest
+          python3 -B "$p/sh_live_template_generation/verify.py" --selftest
+      - name: Install signed public CPU Vulkan and C++ toolchain
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers
+      - name: Compose authored-only observer and compile native fixture
+        run: |
+          set -euo pipefail
+          umask 077
+          p=tools/gt_full_b46_native_arrays
+          root="$RUNNER_TEMP/gt-sh-slot-native"
+          d="$root/gt-sh-template-generation-preflight"
+          mkdir -p "$d"
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_api_lifecycle.lifecycle prepare --layer "$p/sh_unity_live_graphics_canary/layer.cpp" --counts "$p/sh_live_api_census/counts.inc" --wrappers "$p/sh_live_api_census/wrappers.inc" --compose "$p/sh_live_api_census/compose.py" --out "$root/core.cpp"
+          python3 -B "$p/sh_live_template_prefix/compose.py" "$root/core.cpp" "$p/sh_live_template_prefix/observer.inc" "$root/template.cpp"
+          python3 -B "$p/sh_live_template_generation/compose.py" "$root/template.cpp" "$p/sh_live_template_generation/metadata.inc" "$root/generation.cpp"
+          python3 -B "$p/sh_descriptor_slot_native/compose.py" "$root/generation.cpp" "$p/sh_descriptor_slot_native/slot.inc" "$root/layer.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-missing-field-initializers "$p/sh_descriptor_slot_native/main.cpp" -lvulkan -o "$root/probe"
+          g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread "$root/layer.cpp" -o "$root/libGTshGraphicsCapture.so"
+          python3 - "$root/libGTshGraphicsCapture.so" "$d/VkLayer_GT_sh_slots.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          Path(sys.argv[2]).write_text(json.dumps({"file_format_version":"1.2.0","layer":{"name":"VK_LAYER_GT_sh_slots","type":"GLOBAL","library_path":sys.argv[1],"api_version":"1.1.0","implementation_version":"1","description":"Authored metadata slots only"}}))
+          PY
+      - name: Run baseline and observed CPU Vulkan calls
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gt-sh-slot-native"
+          d="$root/gt-sh-template-generation-preflight"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset GT_SH_CAPTURE_DIR GT_SH_TEMPLATE_REPORT GT_SH_TEMPLATE_GENERATION_REPORT GT_SH_SLOT_REPORT VK_INSTANCE_LAYERS VK_LAYER_PATH
+          timeout 90s "$root/probe" | tee "$root/baseline.log"
+          grep -Fxq GT_SH_SLOT_NATIVE_CPU_VULKAN=1 "$root/baseline.log"
+          grep -Fxq GT_SH_SLOT_NATIVE_FIXTURE_COMPLETE=1 "$root/baseline.log"
+          VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_slots GT_SH_TEMPLATE_GENERATION_REPORT="$d/meta.tsv" GT_SH_SLOT_REPORT="$d/slots.tsv" timeout 90s "$root/probe" | tee "$root/observed.log"
+          cmp "$root/baseline.log" "$root/observed.log"
+          test -s "$d/meta.tsv" && test -s "$d/slots.tsv"
+      - name: Verify exact type partition and ordered slots against prior model
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-slot-native/gt-sh-template-generation-preflight"
+          node tools/gt_full_b46_native_arrays/sh_descriptor_slot_native/verify.js "$d/slots.tsv" | tee "$RUNNER_TEMP/gt-sh-slot-native-safe.log"
+          python3 - "$d/meta.tsv" <<'PY'
+          import sys,json
+          from pathlib import Path
+          from tools.gt_full_b46_native_arrays.sh_live_template_generation.verify import parse,NAMES
+          p=Path(sys.argv[1])
+          assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=8192
+          q=parse(p.read_text(encoding="ascii"))
+          expected=dict(CREATE=2,ORDINARY=2,ORDINARY_ELIGIBLE=2,ENTRY_ROWS=12,ELEMENTS=12,ENTRY_UBO=1,ENTRY_DYNAMIC_UBO=2,ENTRY_STORAGE=1,ENTRY_DYNAMIC_STORAGE=1,ENTRY_OTHER=7,ENTRY_NONZERO_OFFSET=10,ENTRY_NONZERO_STRIDE=12,UPDATE=1,UPDATE_SAME_GENERATION=1,DESTROY=2,DESTROY_KNOWN=2,CORE_CREATE=2,CORE_UPDATE=1,CORE_DESTROY=2)
+          assert q=={k:expected.get(k,0) for k in NAMES}
+          print("GT_SH_SLOT_NATIVE_PRIOR39 "+json.dumps(q,sort_keys=True))
+          PY
+          echo GT_SH_SLOT_NATIVE_INDEPENDENT_AGGREGATE_PASS
+      - name: Remove temporary authored resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-slot-native" "$RUNNER_TEMP/gt-sh-slot-native-safe.log"
+          test ! -e "$RUNNER_TEMP/gt-sh-slot-native" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_SLOT_NATIVE_SOURCE_FREE_CLEANUP_PASS
