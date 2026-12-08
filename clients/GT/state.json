@@ -1435,7 +1435,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47960324347 PASS: clients/GT/sessions/20261208-sh-paired-member-private-reload-actual-47960324347.json; 30/30 historical Private reloads followed to syntactic Output stores across two mask-3 vertex pairs; remaining 24 rejected occurrences are access-chain family only across two mask-3 fragment pairs. Ten new controls, exact prior replay, independent aggregate, cleanup PASS. Next source-free exact typed constant-index access-chain path and alias/disjointness controls; no new edge admission or runtime/semantic/output-causality claim. Strict layout gate unchanged, G0–G6 open.",
+    "next": "Actual 47964521132 PASS: clients/GT/sessions/20261208-sh-private-access-chain-controls-actual-47964521132.json; all 24 source-free typed constant-index path, overlap and escape controls passed against exact historical 47960324347 receipt. That historical result followed 30/30 Private reloads to syntactic Output stores, with 24 residual access-chain occurrences in mask-3 fragment pairs. Next authenticated diagnostic restricted to these 24 historical occurrences; retain all prior stages, distinguish exact whole-value vs descendant component candidates, reject dynamic/ambiguous/overwritten paths. No original access-chain result or runtime/semantic/output-causality claim yet; strict layout gate unchanged, G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
