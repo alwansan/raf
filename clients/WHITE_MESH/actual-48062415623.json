@@ -1,0 +1,36 @@
+{
+  "run_id": 48062415623,
+  "job_id": 147463641805,
+  "head_sha": "d3e58dc039c8400b4d1334cfe28f5c6d6494878e",
+  "conclusion": "failure",
+  "successful_steps": 6,
+  "inherited_controls_passed": 13,
+  "authored_controls": 6,
+  "artifact": {
+    "id": 16168752552,
+    "size_bytes": 360,
+    "digest": "sha256:4dd8e0f44f7b6a2dcaf15b079a776816e95cc01ac521098778753fdab394db5d",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_player_build": false,
+    "actual_source_packet": false,
+    "controls": 6,
+    "errors": 1,
+    "failures": 0,
+    "game_runtime": false,
+    "original_effective_cookie_verified": false,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "production_modified": false,
+    "run_id": null,
+    "status": "INCONCLUSIVE"
+  },
+  "failure_reason": "route_capture_anchor_drift at first pre-draw spot toggle insertion; 5/6 new controls passed; stage not reached",
+  "source_free": true
+}
