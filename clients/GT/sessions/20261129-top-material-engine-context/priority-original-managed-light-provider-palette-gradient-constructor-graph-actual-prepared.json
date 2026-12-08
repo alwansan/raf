@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_AUTHENTICATED_ORIGINAL_EXTERNAL_ENDPOINT_STATIC_DIRECT_CALL_GRAPH",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48045858608,
+  "head": "67cf7fff27abbfb1bb4bdb8ce1bc32f79975e2c4",
+  "prior_signature_run": 48044263919,
+  "tool_blob": "da87f9f55424ba0b7fc26807f33cb64037756b05",
+  "compose_blob": "0b9f58e036100945bea185023bef78a0ef2e0ef4",
+  "planned_new_controls": 7,
+  "checked_checkout_refs": 138,
+  "scope": "Replay exact 164 direct external site signature census and retain five distinct exact endpoint methods. Bounded 256-method metadata-only graph, strict owner and signature identities, no virtual dispatch guesses. Count reachable direct managed calls, opaque native/internalcall and other terminal methods, frontier, implicit initializer type occurrences, field writes and indirect/dynamic/virtual sites. No execution or runtime/callback-safety inference.",
+  "actual_observed": false,
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe exact graph and opaque boundaries; compare original/rebuilt types and bodies with same-run candidate later."
+}
