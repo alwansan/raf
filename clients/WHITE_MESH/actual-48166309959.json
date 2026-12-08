@@ -1,0 +1,15 @@
+{
+  "run_id": 48166309959,
+  "job_id": 147832027047,
+  "head_sha": "0f0b33bfeafe3bae30d4cf7297120bb4d6f83715",
+  "conclusion": "failure",
+  "authored_controls": 115,
+  "passed_controls": 114,
+  "failed_controls": 1,
+  "failed_test": "test_generated_editor_and_player",
+  "failure": "Repeated player source extension was not rejected",
+  "source_acquired": false,
+  "unity_player_built": false,
+  "actual_android_draw": false,
+  "original_geometry_admitted": false
+}
