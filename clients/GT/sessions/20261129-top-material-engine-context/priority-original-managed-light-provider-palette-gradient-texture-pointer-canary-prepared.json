@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_SOURCE_FREE_PNG_NATIVE_PNG_POINTER_SERIALIZER_CALIBRATION",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48043982458,
+  "runner_guard_run": 48043982326,
+  "head": "db31ed833f473124ef351e9b803657ef2b52dbbd",
+  "prior_matrix_failure": 48040809537,
+  "editor_blob": "24beb0db174aad0b1712cc0852262abd7296db68",
+  "scope": "Authored 4x4 PNG and 8-byte DXT1 fixture, isolated Unity project, same GUID/local ID PNG-native-PNG. Three canonical, type3 and type2 witnesses per target; save subphase, canonical reference syntax counts, exact identity and raw/readability predicates, including partial results. No original bytes, no remap, no game/device claim.",
+  "actual_observed": false,
+  "source_free": true,
+  "original_asset_loaded": false,
+  "original_pointer_remapped": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe per-phase diagnostic and use proven witness construction in original matrix only after calibration."
+}
