@@ -32,7 +32,7 @@ def hierarchy_state(r):
 def packet_ready(q,state):
     return state in ("bit_exact","signed_zero_only") and all(q.get(k) is True for k in ("source_graph_exact","source_renderer_enabled","export_renderer_enabled","single_material_slot","ordered_material_edges_exact","mesh_geometry_exact","reduced_scene_closed")) and q.get("mesh_geometry_fields")==q.get("mesh_geometry_matched")==10 and q.get("source_submeshes")==1
 
-def inspect(project,w,t,key,matches,hits,stats,details,progress):
+def inspect(project,w,t,key,matches,hits,stats,details,progress,*,ready_packet_hook=None):
     history()
     admitted=[]
     screen=preflight.inspect(project,w,t,key,matches,hits,stats,details,progress,pixel_ready_hook=admitted.extend)
@@ -80,6 +80,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
                 alias_ok=all(len(rev[p])==1 and next(iter(rev[p]))[0]==cls for p,cls in ((rr,23),(ff,33),(mm,43)))
                 good=packet_ready(q,state) and alias_ok and len(matptr)==1 and matptr.get(k)==exact[mk] and k==mk
                 outcomes.append((state,good,alias_ok))
+                if good and ready_packet_hook is not None:ready_packet_hook(i,group,mk,material,q,orig,h,c,raw,ego,rr,ff,mm,ix,matptr,project)
             try:
                 q=scope.renderer_scope(source,t,mk,project,selected,{rk:rt[rk] for rk,_ in selected},exact[mk],w,b,packet_hook=packet,expected_count=len(selected))
             except Exception:
