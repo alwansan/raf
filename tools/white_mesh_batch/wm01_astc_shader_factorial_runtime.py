@@ -24,13 +24,18 @@ def history():
     need(a["run_id"]==47974023346 and a["job_id"]==147166869861 and a["head_sha"]=="f5c8d14510f40ce6d3e90a584b9fc9caf95304fa" and a["conclusion"]=="success" and a["authored_controls"]==3)
     need(q["status"]=="AUTHORED_SEVEN_ARM_RASTER_ORACLE_CONTROLS" and q["ordered_arms"]==7 and q["frames_per_case"]==112 and q["raster_bytes_per_case"]==raster.TOTAL and q["synthetic_factor_interaction_verified"] and q["corrupt_hash_and_rollback_rejected"] and q["guest_source_generated"] and q["transport_bash_syntax_verified"])
     need(q["actual_player_build"] is q["actual_android_guest"] is q["game_runtime"] is False)
+    b=load(Path("clients/WHITE_MESH/actual-47976523120.json"));z=b["observation"]
+    need(b["run_id"]==47976523120 and b["job_id"]==147175136050 and b["head_sha"]=="e5cd7ddad55efcaf275890af58c6a8089d7973d3" and b["conclusion"]=="success" and b["authored_controls"]==7)
+    need(z["status"]=="OBSERVED_SOURCE_FREE_FACTORIAL_ANDROID_PLAYER_BUILD" and z["native_abis"]==["x86_64"] and z["required_elf_x86_64_exact"]==3 and z["il2cpp_metadata_present"] and z["linear"] and z["vulkan_only"] and z["mt_off"] and z["apk_bytes"]==12466934 and z["apk_sha256"]=="f2322c6f5901f4589d1ff5fb1edd976603d48e930facedf02d4bf5ec0a06ed6b")
+    need(z["game_assets_acquired"] is z["android_guest"] is z["game_runtime"] is False)
 
 def bundle_gate(v):
     need(v["status"]=="OBSERVED_SAME_SOURCE_FACTORIAL_SCENE_ANDROID_BUNDLES" and v["phase"]=="complete")
     need(v["actual_scene_imports"]==v["scene_bundles"]==v["completed_scene_bundles"]==28 and v["control_bundles"]==7 and v["scene_slots_exact"]==252 and v["candidate_scene_bundles"]==12 and v["candidate_scene_pairs_exact"]==12*524 and v["normal_native_scene_bindings"]==8)
-    need(all(v[k] is True for k in ("all_texture_control_payloads_invariant","critical_geometry_exact","mesh_hierarchy_invariant","exact_rollback","source_shader_identity_exact")))
+    need(all(v[k] is True for k in ("all_texture_control_payloads_invariant","critical_geometry_layout_exact","mesh_hierarchy_invariant","exact_rollback","source_shader_identity_exact","observed_case3_normal_encoding_only")))
+    need(v["critical_geometry_exact"] is v["upper_bits_semantics_verified"] is False and v["vertex_api_layout_observations"]==28 and v["raw_geometry_fields_exact_per_case"]==[10,10,10,9])
     need(v["game_runtime"] is v["physical_phone"] is v["production_modified"] is v["original_payload_exported"] is v["XAPK"] is False)
-    rows=v["geometry_cases"];need(len(rows)==4 and [x["case_index"] for x in rows]==list(range(4)) and all(x["critical_fields_exact"] is True and not (scene.CRITICAL&set(x["different_fields"])) for x in rows))
+    scene.vertex.receipt_rows(v["geometry_cases"])
 
 def texture_spec(sig,native=None):
     w,h,m,f,n,d=sig
@@ -143,11 +148,11 @@ def verify(a,o):
 class Controls(unittest.TestCase):
     def test_history(self):history()
     def test_bundle_gate(self):
-        v=dict(status="OBSERVED_SAME_SOURCE_FACTORIAL_SCENE_ANDROID_BUNDLES",phase="complete",actual_scene_imports=28,scene_bundles=28,completed_scene_bundles=28,control_bundles=7,scene_slots_exact=252,candidate_scene_bundles=12,candidate_scene_pairs_exact=6288,normal_native_scene_bindings=8,geometry_cases=[dict(case_index=i,critical_fields_exact=True,different_fields=[]) for i in range(4)])
-        v.update({k:True for k in ("all_texture_control_payloads_invariant","critical_geometry_exact","mesh_hierarchy_invariant","exact_rollback","source_shader_identity_exact")});v.update({k:False for k in ("game_runtime","physical_phone","production_modified","original_payload_exported","XAPK")})
+        v=dict(status="OBSERVED_SAME_SOURCE_FACTORIAL_SCENE_ANDROID_BUNDLES",phase="complete",actual_scene_imports=28,scene_bundles=28,completed_scene_bundles=28,control_bundles=7,scene_slots_exact=252,candidate_scene_bundles=12,candidate_scene_pairs_exact=6288,normal_native_scene_bindings=8,geometry_cases=[scene.vertex.observe(*scene.vertex.Controls().fixture(i),i) for i in range(4)],vertex_api_layout_observations=28,raw_geometry_fields_exact_per_case=[10,10,10,9],observed_case3_normal_encoding_only=True,critical_geometry_exact=False,upper_bits_semantics_verified=False)
+        v.update({k:True for k in ("all_texture_control_payloads_invariant","critical_geometry_layout_exact","mesh_hierarchy_invariant","exact_rollback","source_shader_identity_exact")});v.update({k:False for k in ("game_runtime","physical_phone","production_modified","original_payload_exported","XAPK")})
         bundle_gate(v)
         with self.assertRaises(ValueError):bundle_gate(dict(v,candidate_scene_pairs_exact=6287))
-        v["geometry_cases"][3]["different_fields"]=["vertex_channels"]
+        v["geometry_cases"][3]["normal_dimension_raw_export"]=36
         with self.assertRaises(ValueError):bundle_gate(v)
     def test_slots_per_arm(self):
         p="1"*32;n="2"*32;q="3"*32;native=dict(guid=n,file_id=2800000,width=4,height=4,mips=1,bytes=16,sha256="a"*64,sampler={k:0 for k in SAMPLER_KEYS})
