@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_AUTHENTICATED_ORIGINAL_GRADIENT_SOURCE_COHORT_PROJECTION",
+  "base": "1fa8d4f06bd8075ee59028e3d8a8968bea55f788",
+  "prior_run": 48009425674,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-assembly-name-factor-actual-48009425674.json",
+  "workflow": ".github/workflows/raft-gt-gradient-original-source-projection.yml",
+  "verifier": "scripts/gt_gradient_original_source_projection.py",
+  "probe": "tools/gt_gradient_original_editor/source-projection/GradientOriginalImportValidation.cs",
+  "source_workflow": ".github/workflows/raft-gt-original-managed-light-provider-palette-gradient-editor-import.yml",
+  "source_workflow_blob": "03e0896dbd9c3e485cab46c91d94515b1c9cee84",
+  "planned_controls": 8,
+  "scope": "Actual pinned ZIP2 same-export resource/script tuple and nine Gradient payload replay via existing acquisition and exporter. Stage entire actual emitted Assembly-CSharp C# source cohort with existing meta files unchanged, excluding only target DLL from disposable editor projection (21 original provider pins retained; 20 dependency DLLs staged). Default Assembly-CSharp source compilation, preserve target path/GUID/localID 11500000; verify exact registered class, compiled assembly location bytes, root field and three Gradient[] fields without creating/loading any serialized original asset. Preserve private asset bytes and all source data; no claim decompiled code is equivalent. If compilation blocked, retain bounded compiler codes and counts, do not invent stubs or patch without reviewed evidence.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "original_serialized_asset_import_verified": false,
+  "original_managed_method_equivalence_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe actual registration or compiler blocker. If exact source GUID/type/schema succeeds, inspect callback/constructor safety and serialized asset import of exact original pointer, then compare nine active Gradient key payloads. Never infer full original runtime parity from source registration."
+}
