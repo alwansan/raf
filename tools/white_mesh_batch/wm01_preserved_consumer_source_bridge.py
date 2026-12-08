@@ -41,7 +41,7 @@ def source_material(source,matkey,texturekey,typed,texture_ptr):
     source.obj(shader,"Shader")
     return shader,tuple(sorted(graph.keywords(obj))),uv
 
-def renderer_census(source,t,key,export_ptr,project):
+def renderer_census(source,t,key,export_ptr,project,*,inspection_hook=None):
     # Scan only owners already staged by the authenticated source gate. The
     # source API rechecks the manifest; never follow a raw external path.
     folder=source.a.original/"Raft_Data"
@@ -81,19 +81,25 @@ def renderer_census(source,t,key,export_ptr,project):
     need(stats["owners_read"]+stats["owner_unreadable"]==len(staged))
     need(stats["matching_renderers"]==len(matches)+stats["matching_other_renderer_classes"])
     keys={k for k,_ in matches};rt,classes=tx.prior.trace_targets(t,keys)
-    ix=tx.resources.file_index(project,{v[0] for v in rt.values()}) if rt else {}
-    for k,slots in matches:
-        target=rt.get(k)
-        if target is None or target[0] not in ix:
-            stats["matching_mesh_renderer_export_unproved"]+=1;continue
-        try:
-            doc=yaml.load(tx.resources.document(ix[target[0]][0],target[1],23),Loader=tx.fanout.UniqueLoader)
-            refs=doc["MeshRenderer"]["m_Materials"]
-            need(type(refs) is list and all(i<len(refs) for i in slots))
-            need(all(tx.join.compare_pointer(refs[i],target[0],(export_ptr[0],export_ptr[1],str(export_ptr[2])))=="exact_physical_reference" for i in slots))
-            stats["matching_mesh_renderer_export_exact"]+=1
-            stats["matching_mesh_renderer_export_slots_exact"]+=len(slots)
-        except Exception:stats["matching_mesh_renderer_export_unproved"]+=1
+    if inspection_hook is not None:
+        measured=inspection_hook(project,matches,rt,export_ptr)
+        for k in ("matching_mesh_renderer_export_exact","matching_mesh_renderer_export_slots_exact","matching_mesh_renderer_export_unproved"):
+            need(type(measured[k]) is int and measured[k]>=0)
+            stats[k]=measured[k]
+    else:
+        ix=tx.resources.file_index(project,{v[0] for v in rt.values()}) if rt else {}
+        for k,slots in matches:
+            target=rt.get(k)
+            if target is None or target[0] not in ix:
+                stats["matching_mesh_renderer_export_unproved"]+=1;continue
+            try:
+                doc=yaml.load(tx.resources.document(ix[target[0]][0],target[1],23),Loader=tx.fanout.UniqueLoader)
+                refs=doc["MeshRenderer"]["m_Materials"]
+                need(type(refs) is list and all(i<len(refs) for i in slots))
+                need(all(tx.join.compare_pointer(refs[i],target[0],(export_ptr[0],export_ptr[1],str(export_ptr[2])))=="exact_physical_reference" for i in slots))
+                stats["matching_mesh_renderer_export_exact"]+=1
+                stats["matching_mesh_renderer_export_slots_exact"]+=len(slots)
+            except Exception:stats["matching_mesh_renderer_export_unproved"]+=1
     need(stats["matching_mesh_renderer_export_exact"]+stats["matching_mesh_renderer_export_unproved"]==len(matches))
     fields=("owners_read","owner_unreadable","renderers_scanned","renderer_schema_unresolved","material_slots_scanned","null_slots","outside_staged_owner_slots","unresolved_pointer_slots","matching_renderers","matching_slots","matching_other_renderer_classes","matching_mesh_renderer_export_exact","matching_mesh_renderer_export_slots_exact","matching_mesh_renderer_export_unproved")
     return dict(staged_serialized_owner_candidates=len(staged),**{k:stats[k] for k in fields})
