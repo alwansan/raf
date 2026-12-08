@@ -1,0 +1,34 @@
+{
+  "run_id": 48065502116,
+  "job_id": 147474363230,
+  "head_sha": "fb26964648ba5f68b2c18c08d657ff55e7f5af2a",
+  "conclusion": "success",
+  "successful_steps": 10,
+  "inherited_controls": 9,
+  "authored_controls": 4,
+  "source_free": true,
+  "host_compile_verified": true,
+  "required_symbols_verified": true,
+  "android_compile_verified": false,
+  "generated_stage_passed": true,
+  "artifact": {
+    "id": 16169027621,
+    "size_bytes": 558,
+    "digest": "sha256:680f70309f968d67c8bd07e0c24e83f14b0c22bfa70be860704536b6e3ea6e69",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_source_packet": false,
+    "actual_unresolved_reason_observed": false,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_module_identity_verified": false,
+    "production_modified": false,
+    "status": "AUTHORED_ROUTE_REASON_CONTROLS"
+  }
+}
