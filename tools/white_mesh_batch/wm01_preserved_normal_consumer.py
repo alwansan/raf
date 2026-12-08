@@ -41,13 +41,19 @@ def canonical_pointer(p):
 def typed_hits(doc,targets):
     refs=REG.texenv(doc);parsed=yaml.load(doc,Loader=fanout.UniqueLoader)
     need(type(parsed) is dict and set(parsed)=={"Material"})
-    m=parsed["Material"];slots=normalize_texenvs(m["m_SavedProperties"]["m_TexEnvs"],exported=True)
+    # BaseLoader deliberately keeps all scalars as strings; use the existing
+    # independent typed material reader for PPtr/UV values.
+    m=tx.candidate.typed_material(doc);slots=normalize_texenvs(m["m_SavedProperties"]["m_TexEnvs"],exported=True)
     need(list(p for p,uv in slots.values())==[canonical_pointer(p) for p in refs])
     rows=[]
     for i,(name,(p,uv)) in enumerate(slots.items()):
         if p[1] not in targets:continue
         need(p[0]==2800000 and p[2]==3 and uv is not None)
-        rows.append(dict(slot_index=i,slot=name,texture_guid=p[1],pointer=p,uv=uv,shader=shader_pointer(m["m_Shader"])))
+        raw_shader=parsed["Material"]["m_Shader"]
+        need(type(raw_shader) is dict and set(raw_shader) in ({"fileID"},{"fileID","guid","type"}))
+        typed_shader=shader_pointer(m["m_Shader"])
+        need(typed_shader==(fanout.integer(raw_shader["fileID"]),raw_shader.get("guid","0"*32).lower(),fanout.integer(raw_shader.get("type","0"))))
+        rows.append(dict(slot_index=i,slot=name,texture_guid=p[1],pointer=p,uv=uv,shader=typed_shader))
     return rows
 
 def classify(plan,rows):
