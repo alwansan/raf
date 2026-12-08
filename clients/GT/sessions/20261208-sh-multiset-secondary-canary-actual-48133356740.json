@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_AUTHORED_MULTISET_SECONDARY_PIXEL_CALIBRATION_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48133356740,
+  "job": 147715175775,
+  "head": "0741b6773490f5771001c9d2ed1bdbb3557a79e9",
+  "artifact": 16201445619,
+  "artifact_sha256": "sha256:d002d2e6323c6b7ca4bb5425faa8a5ee0c03fc32b003e4913a5397136d15c0ed",
+  "conclusion": "success",
+  "controls_passed": 12,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261208-sh-multiset-secondary-canary-prepared.json",
+  "prepared_receipt_blob": "7a0e882fef36a346bf0f6fd2afc10bae92367ca3",
+  "guard_runs": [
+    {
+      "run": 48133356454,
+      "name": "GT restoration plan source/device evidence consistency",
+      "conclusion": "success"
+    },
+    {
+      "run": 48133356615,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "conclusion": "success"
+    }
+  ],
+  "prior_run": 48131459334,
+  "observed": {
+    "XAPK": false,
+    "authored_spirv_abi_verified": true,
+    "cases": 10,
+    "clear_cases": 2,
+    "complete_api_coverage_verified": false,
+    "device": false,
+    "draw_cases": 8,
+    "exact_float_lanes": 5120,
+    "exact_pixel_vectors": 1280,
+    "general_command_lifetime_verified": false,
+    "nonzero_firstset_rebind_verified": true,
+    "ordered_dynamic_array_verified": true,
+    "original_binding_verified": false,
+    "original_runtime_descriptor_values_verified": false,
+    "original_source_acquired": false,
+    "production": false,
+    "restoration_verified": true,
+    "scope": "authored_cpu_vulkan_multiset_secondary_pixels",
+    "secondary_draw_equivalence_verified": true,
+    "secondary_pool_reset_rerecord_pixels_verified": true,
+    "split_vs_joint_bind_verified": true
+  },
+  "evidence_source": "Completed job logs and artifact metadata; archive bytes not independently downloaded. Independent count reconciliation in JS.",
+  "all_gates_open": true,
+  "next": "Calibrate private metadata-only event replay for ordered multiset descriptor bindings and secondary command generations, including discarded pre-reset draw versus submitted draws; no original memory reads or production proof."
+}
