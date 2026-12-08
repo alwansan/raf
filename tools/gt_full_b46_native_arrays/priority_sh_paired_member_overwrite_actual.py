@@ -61,14 +61,14 @@ def add_read(q,r):
 
 def capture_store(idx,j,q,original):
     r=original(idx,j)
-    # The completed historical audit found exactly one rejected overlap read
-    # per store occurrence and zero whole/descendant reload candidates.
+    # The prior aggregate establishes 24 stores and 24 rejected reads, not
+    # one read per individual store. Preserve exact per-store multiplicity.
     need(r["status"]=="classified" and not r["exact"] and not r["components"]
-         and len(r["rejected"])==1 and r["rejected"][0][1]=="overlapping_write","overwrite_prior_store")
+         and all(why=="overlapping_write" for _,why in r["rejected"]),"overwrite_prior_store")
     c,root=chain.old.old.root(idx,j)
     need(c==0 and root is not None,"overwrite_private_root")
-    load_id=r["rejected"][0][0]
-    add_read(q,provenance.classify(idx,root[0],j,load_id))
+    for load_id,_ in r["rejected"]:
+        add_read(q,provenance.classify(idx,root[0],j,load_id))
     return r
 
 def validate(q,p):
@@ -96,7 +96,7 @@ def validate(q,p):
 def totals(rows):
     q=empty()
     for k in COUNTS:q[k]=sum(r[FIELD][k] for r in rows)
-    for k in ("read_partition","unresolved_reasons"):q[k]=[sum(r[FIELD][i][j] for r in rows) for j in range(len(q[k])) for i in (k,)]
+    for k in ("read_partition","unresolved_reasons"):q[k]=[sum(r[FIELD][k][j] for r in rows) for j in range(len(q[k]))]
     return q
 
 def prior():
