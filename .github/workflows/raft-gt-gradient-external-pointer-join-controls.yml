@@ -1,0 +1,44 @@
+name: GT G6 exact external pointer join controls (NO SOURCE)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-external-pointer-join-controls.yml
+      - scripts/gt_gradient_external_pointer_join.py
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-import-boundary-actual-48023767817.json
+      - name: Authenticate prior actual result and run source-free coordinate controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-import-boundary-actual-48023767817.json)" = e4fa275e4ca9dd9a1e864bc56f472d18fd4a630d
+          test "$(git hash-object scripts/gt_gradient_external_pointer_join.py)" = 8365a2854db5f0fbb2e854e18135884dae6aa353
+          test "$(git hash-object scripts/gt_gradient_original_import_boundary.py)" = 52ce087d0151871b05f0e691bc3cf57943823527
+          test "$(git hash-object scripts/gt_gradient_export_join.py)" = 2d60dfb017dd596844c6434aa64449a5c9d2b13d
+          test "$(git hash-object scripts/gt_gradient_original_script_join_export_capture.py)" = 857084121f05917fc4812069509ffa2ca7729a87
+          python3 - <<'PY'
+          import json
+          q=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-import-boundary-actual-48023767817.json"))
+          b=q["observed"]["serialized"]
+          assert q["run"]==48023767817 and q["conclusion"]=="success" and q["cleanup_pass"] and q["independent_aggregate_pass"]
+          assert b["exact_active_key_payload"] and b["pointer_counts"]=={"exact_script":1,"nonnull_external":1,"nonnull_local":0,"null":4,"unsupported":0}
+          assert not b["serialized_boundary_admitted"] and not q["callback_safety_verified"]
+          PY
+          python3 -B -m scripts.gt_gradient_external_pointer_join --selftest 2>&1 | tee "$RUNNER_TEMP/gt-gradient-pointer-controls.log"
+          grep -Fxq GT_GRADIENT_EXTERNAL_POINTER_JOIN_CONTROLS_PASS=14 "$RUNNER_TEMP/gt-gradient-pointer-controls.log"
+          test ! -e Raft
