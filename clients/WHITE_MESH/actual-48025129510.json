@@ -1,0 +1,28 @@
+{
+  "run_id": 48025129510,
+  "job_id": 147335746418,
+  "head_sha": "3d6a0e3eeef02a4cdffbfda619103ee993eb0c79",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 3,
+  "source_free": true,
+  "artifact": {
+    "id": 16150484592,
+    "size_bytes": 313,
+    "digest": "sha256:7c5d98654856f5837ca943b2b70b55f1b4627643b3f1f29f78c37a41f91d8692",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_guest": false,
+    "actual_layer_capture": false,
+    "actual_player_build": false,
+    "controls": 3,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "AUTHORED_FIFTH_ROUTE_TRANSPORT_CONTROLS"
+  }
+}
