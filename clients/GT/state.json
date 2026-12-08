@@ -495,7 +495,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "ACTUAL 48032629731 PASS original referenced 4096x2048 BC1/DXT1 single mip 4194304 stream bytes, 8388608/8388608 PNG pixels, 6/6 sampler fields, color/mip fields and original managed Texture2D coordinate exact. PREPARED 48037379984 head 36a27cf1 isolated native BC1 persistence, exact raw bytes and sampler/color/name, GUID/localID rebind via fresh native meta, authored unchanged type3 PPtr witness, no original Gradient load. Receipt clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-texture-native-actual-prepared.json. ACTUAL 48033821667 7 types/133 candidate fields/7 constructors; 105 external nonconstructor call sites still need identity/body census and original/rebuilt parity. Observe native test, preserve source/tuple, no callback safety or original asset import inference. G0–G6 open.",
+    "next": "ACTUAL 48032629731 PASS exact original 4096x2048 BC1/DXT1 4194304 bytes, PNG 8388608/8388608 pixels and sampler 6/6; PREPARED 48037379984 head 36a27cf1 isolated native BC1 persistence and unchanged authored PPtr witness active. ACTUAL 48033821667 seven types,133 candidate fields,7 constructors and 170 direct calls. PREPARED independent managed-only 48038887760 head d3fd66c4 exact original 151-provider resolver, 59 engine/core ctor +105 other direct external sites, exact method/assembly/signature and body classification, replay prior census. Receipt clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-constructor-endpoints-actual-prepared.json. Observe both actual runs; no original asset load, transitive safety, rebuilt parity or game proof. G0–G6 open.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,
@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "ACTUAL 48030728519 scoped Pass0 Vulkan capture PASS 6 windows, 9 indexed draws,18 valid stages, 737280 exact vectors; CPU pair no match 9/9, Unity static ambiguous exact pair 9/9. PREPARED 48035578379 head 11453704 finite full 16 mask x2 build target Unity static equivalence census with exact prior 4 candidate replay and same six live windows, 12 new controls. Receipt clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-prepared.json. Next observe finite population and per-arm equivalence classes; no original runtime, projected fragment, descriptor or device identity inferred. G0–G6 open.",
+    "next": "ACTUAL 48035578379 head 11453704 PASS full finite Pass0 wrapper population 32/32 static candidates,12 exact pair equivalence groups,6/6 windows and9/9 draw matches uniquely mask3 or19 (Linux/Android pairs byte-identical); prior 737280 exact vectors replay. Scoped diagnostic mask class established, no original runtime identity or descriptor values inferred. Receipt clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-actual-48035578379.json. Next reflect actual captured SPIR-V ABI and join exact source SH member semantics and offsets; then independently authenticate live descriptor writes/bound data. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
