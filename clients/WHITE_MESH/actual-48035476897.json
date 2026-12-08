@@ -1,0 +1,741 @@
+{
+  "run_id": 48035476897,
+  "job_id": 147371017678,
+  "head_sha": "fdfe4d05ae524291c364316b97337263e66ab48a",
+  "conclusion": "success",
+  "successful_steps": 35,
+  "artifact": {
+    "id": 16157819411,
+    "size_bytes": 12179,
+    "digest": "sha256:94c1880065fa8913cf96e4872951bf940c68999aae90cdc3cdd208dd4416627e",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "source_stage": {
+    "XAPK": false,
+    "candidate_keys": 564,
+    "export_inventory_unchanged": true,
+    "full_stage_handoff_verified": true,
+    "game_runtime": false,
+    "independent_ancestor_identities_verified": false,
+    "materials": 1,
+    "mesh_geometry_fields_exact": 30,
+    "namespace_screened": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "private_files": 22,
+    "production_modified": false,
+    "run_id": "48035476897-1",
+    "same_instance_source_shader_bound": true,
+    "scenes": 3,
+    "signed_zero_only_vectors": 11,
+    "source_calculated_world_matrices_exact": 3,
+    "source_light_context": {
+      "additional_source_owners_acquired": false,
+      "exact_renderer_graphs": 3,
+      "original_lighting_reproduced": false,
+      "original_payload_exported": false,
+      "runtime_contribution_verified": false,
+      "scene_owner_count": 1,
+      "scenes": [
+        {
+          "case_indices": [
+            0,
+            1,
+            2
+          ],
+          "diagnostic": {
+            "phase": "scene_table_bound",
+            "scene_object_count": 253566
+          },
+          "failure_type": "ValueError",
+          "scene_ordinal": 0,
+          "status": "INCONCLUSIVE"
+        }
+      ],
+      "source_rehash_gate_passed": true,
+      "status": "INCONCLUSIVE_FIFTH_SOURCE_LIGHT_CONTEXT"
+    },
+    "source_rehash_gate_passed": true,
+    "source_scene_documents": 52,
+    "status": "PREPARED_FIFTH_SHADER_TRANSACTION_SOURCE",
+    "textures": 4
+  },
+  "full_verify": {
+    "status": "OBSERVED_FIFTH_FULL_UNITY_IMPORT",
+    "decoded_pairs": 564,
+    "source_named_graph_exact_pairs": 564,
+    "source_exact_io_pairs": 524,
+    "diagnostic_decoded_pairs": 40,
+    "original_decoded_pairs": 524,
+    "original_exact_io_pairs": 484,
+    "original_per_pass_io_nonregression": true
+  },
+  "bundle_verify": {
+    "XAPK": false,
+    "actual_draw_capture_observed": false,
+    "actual_engine_selected_route_verified": false,
+    "actual_unity_scene_imports": 9,
+    "all_texture_signatures_invariant": true,
+    "android_scene_bundles": 9,
+    "candidate_control_module_pairs_exact": 564,
+    "candidate_scene_bundles": 3,
+    "candidate_scene_module_pairs_exact": 1692,
+    "candidate_source_identity_exact": true,
+    "case_index": 2,
+    "catalog_ambiguous_module_pairs": 76,
+    "catalog_distinct_module_pairs": 472,
+    "editor_arms": [
+      {
+        "last_scene_phase": "complete",
+        "name": "A",
+        "scene_count": 3,
+        "tracked_exact": true
+      },
+      {
+        "last_scene_phase": "complete",
+        "name": "B",
+        "scene_count": 3,
+        "tracked_exact": true
+      },
+      {
+        "last_scene_phase": "complete",
+        "name": "A_rollback",
+        "scene_count": 3,
+        "tracked_exact": true
+      }
+    ],
+    "editor_failure_category": "",
+    "editor_phase": "complete",
+    "editor_status": "OBSERVED",
+    "exact_rollback": true,
+    "game_runtime": false,
+    "local_vectors_numeric_exact": 207,
+    "material_control_bundles": 3,
+    "material_slots_exact": 81,
+    "mesh_geometry_fields_exact": 90,
+    "mesh_hierarchy_invariant": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "private_payload_unchanged": true,
+    "production_modified": false,
+    "run_id": "48035476897-1",
+    "status": "OBSERVED_FIFTH_SHADER_TRANSACTION_ABA",
+    "texture_payload_matches": 36,
+    "verified_arms": [
+      {
+        "candidate_catalog_exact_pairs": 0,
+        "name": "A",
+        "scenes": 3,
+        "slots": 27
+      },
+      {
+        "candidate_catalog_exact_pairs": 1692,
+        "name": "B",
+        "scenes": 3,
+        "slots": 27
+      },
+      {
+        "candidate_catalog_exact_pairs": 0,
+        "name": "A_rollback",
+        "scenes": 3,
+        "slots": 27
+      }
+    ]
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_selected_module_identity_verified": true,
+    "case_count": 2,
+    "cases": [
+      {
+        "XAPK": false,
+        "actual_selected_module_identity_verified": true,
+        "both_clean_exit": true,
+        "case_index": 0,
+        "catalog_keys": 564,
+        "exact_repeat_and_rollback": true,
+        "four_inputs_exact": true,
+        "full_aba_module_identity_verified": false,
+        "game_runtime": false,
+        "half_conservative_white_to_chromatic": 576,
+        "historical_raster_exact": true,
+        "intervention_scope": "WITHIN_B_ONLY",
+        "layer_off_on_frames_exact": 96,
+        "marker_windows": 48,
+        "observed_draw_records": 24,
+        "original_lighting_verified": false,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "private_frames": 96,
+        "production_modified": false,
+        "quarter_conservative_white_to_chromatic": 525,
+        "receipt_pair_exact": true,
+        "route_views": [
+          {
+            "all_four_candidate_pairs_exact": true,
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate_levels": [
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 1,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 0.5,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              }
+            ],
+            "diagnostic_light_only_module_evidence": true,
+            "full_aba_module_evidence": false,
+            "half_white_to_chromatic_with_stable_module_and_mask": 0,
+            "quarter_white_to_chromatic_with_stable_module_and_mask": 0,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 0
+          },
+          {
+            "all_four_candidate_pairs_exact": true,
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate_levels": [
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 1,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 0.5,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              }
+            ],
+            "diagnostic_light_only_module_evidence": true,
+            "full_aba_module_evidence": false,
+            "half_white_to_chromatic_with_stable_module_and_mask": 576,
+            "quarter_white_to_chromatic_with_stable_module_and_mask": 525,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 1
+          }
+        ],
+        "status": "OBSERVED_FIFTH_RESIDUAL_LIGHT_ROUTE_CENSUS",
+        "views": [
+          {
+            "half": {
+              "background_dependent": 0,
+              "baseline_union": 463,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 463,
+              "residual_white_positions": 0,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 0,
+              "white_to_neutral_nonwhite": 0,
+              "white_to_unobserved": 0
+            },
+            "quarter": {
+              "background_dependent": 0,
+              "baseline_union": 463,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 463,
+              "residual_white_positions": 0,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 0,
+              "white_to_neutral_nonwhite": 0,
+              "white_to_unobserved": 0
+            },
+            "view": 0
+          },
+          {
+            "half": {
+              "background_dependent": 0,
+              "baseline_union": 2812,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 2812,
+              "residual_white_positions": 599,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 576,
+              "white_to_neutral_nonwhite": 23,
+              "white_to_unobserved": 0
+            },
+            "quarter": {
+              "background_dependent": 0,
+              "baseline_union": 2812,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 2812,
+              "residual_white_positions": 599,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 525,
+              "white_to_neutral_nonwhite": 74,
+              "white_to_unobserved": 0
+            },
+            "view": 1
+          }
+        ],
+        "white_mesh_repair_verified": false
+      },
+      {
+        "XAPK": false,
+        "actual_selected_module_identity_verified": true,
+        "both_clean_exit": true,
+        "case_index": 2,
+        "catalog_keys": 564,
+        "exact_repeat_and_rollback": true,
+        "four_inputs_exact": true,
+        "full_aba_module_identity_verified": false,
+        "game_runtime": false,
+        "half_conservative_white_to_chromatic": 0,
+        "historical_raster_exact": true,
+        "intervention_scope": "WITHIN_B_ONLY",
+        "layer_off_on_frames_exact": 96,
+        "marker_windows": 48,
+        "observed_draw_records": 24,
+        "original_lighting_verified": false,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "private_frames": 96,
+        "production_modified": false,
+        "quarter_conservative_white_to_chromatic": 0,
+        "receipt_pair_exact": true,
+        "route_views": [
+          {
+            "all_four_candidate_pairs_exact": true,
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate_levels": [
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 1,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 0.5,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              }
+            ],
+            "diagnostic_light_only_module_evidence": true,
+            "full_aba_module_evidence": false,
+            "half_white_to_chromatic_with_stable_module_and_mask": 0,
+            "quarter_white_to_chromatic_with_stable_module_and_mask": 0,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 0
+          },
+          {
+            "all_four_candidate_pairs_exact": true,
+            "baseline": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "baseline_candidate_route": {
+              "all_matching_keys_diagnostic": true,
+              "all_matching_keys_saved_projection_compatible": true,
+              "catalog_module_pair_matched": true,
+              "matching_diagnostic_keys": 1,
+              "matching_keys": 1,
+              "matching_original_keys": 0,
+              "matching_passes": 1,
+              "saved_projected_subset_compatible_keys": 1,
+              "saved_projected_subset_missing_keys": 0,
+              "unique_candidate_key": true,
+              "unique_diagnostic_key": true
+            },
+            "baseline_rollback_pair_exact": false,
+            "candidate_levels": [
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 1,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 0.5,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              },
+              {
+                "added_draws": 1,
+                "draw_repeat_commands_equal": true,
+                "draw_window_draws": 1,
+                "empty0_draws": 0,
+                "empty1_draws": 0,
+                "empty_windows_equal": true,
+                "level": 2,
+                "repeat_window_draws": 1,
+                "status": "ISOLATED_INDEXED_DRAW_PAIR"
+              }
+            ],
+            "diagnostic_light_only_module_evidence": true,
+            "full_aba_module_evidence": false,
+            "half_white_to_chromatic_with_stable_module_and_mask": 0,
+            "quarter_white_to_chromatic_with_stable_module_and_mask": 0,
+            "rollback": {
+              "draw_repeat_commands_equal": true,
+              "draw_window_draws": 1,
+              "empty0_draws": 0,
+              "empty1_draws": 0,
+              "empty_windows_equal": true,
+              "repeat_window_draws": 1,
+              "status": "WINDOW_CONTAINS_UNRESOLVED_COMMANDS"
+            },
+            "view": 1
+          }
+        ],
+        "status": "OBSERVED_FIFTH_RESIDUAL_LIGHT_ROUTE_CENSUS",
+        "views": [
+          {
+            "half": {
+              "background_dependent": 0,
+              "baseline_union": 1625,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 1625,
+              "residual_white_positions": 0,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 0,
+              "white_to_neutral_nonwhite": 0,
+              "white_to_unobserved": 0
+            },
+            "quarter": {
+              "background_dependent": 0,
+              "baseline_union": 1625,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 1625,
+              "residual_white_positions": 0,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 0,
+              "white_to_neutral_nonwhite": 0,
+              "white_to_unobserved": 0
+            },
+            "view": 0
+          },
+          {
+            "half": {
+              "background_dependent": 0,
+              "baseline_union": 1894,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 1894,
+              "residual_white_positions": 1,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 0,
+              "white_to_neutral_nonwhite": 1,
+              "white_to_unobserved": 0
+            },
+            "quarter": {
+              "background_dependent": 0,
+              "baseline_union": 1894,
+              "contribution_mask_exact": true,
+              "gained": 0,
+              "lost": 0,
+              "new_white": 0,
+              "probe_union": 1894,
+              "residual_white_positions": 1,
+              "white_persisted": 0,
+              "white_to_background_dependent": 0,
+              "white_to_black": 0,
+              "white_to_chromatic": 0,
+              "white_to_neutral_nonwhite": 1,
+              "white_to_unobserved": 0
+            },
+            "view": 1
+          }
+        ],
+        "white_mesh_repair_verified": false
+      }
+    ],
+    "full_aba_module_identity_verified": false,
+    "game_runtime": false,
+    "half": {
+      "gained": 0,
+      "lost": 0,
+      "new_white": 0,
+      "residual_white_positions": 600,
+      "white_persisted": 0,
+      "white_to_background_dependent": 0,
+      "white_to_black": 0,
+      "white_to_chromatic": 576,
+      "white_to_neutral_nonwhite": 24,
+      "white_to_unobserved": 0
+    },
+    "half_conservative_white_to_chromatic": 576,
+    "intervention_scope": "WITHIN_B_ONLY",
+    "layer_off_on_frames_exact": 192,
+    "marker_windows": 96,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "physical_frames": 384,
+    "physical_phone": false,
+    "production_modified": false,
+    "quarter": {
+      "gained": 0,
+      "lost": 0,
+      "new_white": 0,
+      "residual_white_positions": 600,
+      "white_persisted": 0,
+      "white_to_background_dependent": 0,
+      "white_to_black": 0,
+      "white_to_chromatic": 525,
+      "white_to_neutral_nonwhite": 75,
+      "white_to_unobserved": 0
+    },
+    "quarter_conservative_white_to_chromatic": 525,
+    "status": "OBSERVED_FIFTH_RESIDUAL_LIGHT_DOSE_CENSUS",
+    "view_count": 4,
+    "white_mesh_repair_verified": false
+  }
+}
