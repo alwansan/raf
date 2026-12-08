@@ -1,0 +1,27 @@
+{
+  "run_id": 48018865007,
+  "job_id": 147314629488,
+  "head_sha": "1b102010faad27bbab98ba8ea515305df980c023",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 5,
+  "artifact": {
+    "id": 16148961801,
+    "size_bytes": 300,
+    "digest": "sha256:47111bca7fe842480e30530687d45945aa3c34b68c3c9ccbbbfea21ae00c9215",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "source_free": true,
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_guest": false,
+    "actual_player_build": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "AUTHORED_FIFTH_RASTER_CONTROLS"
+  }
+}
