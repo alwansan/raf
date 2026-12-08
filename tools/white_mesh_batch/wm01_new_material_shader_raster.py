@@ -25,8 +25,12 @@ def history():
     need(p["conclusion"]=="success" and q["status"]=="OBSERVED_FOUR_CASE_FACTORIAL_COLOR_CONTRIBUTION_CENSUS" and q["private_frames"]==448 and q["actual_scene_loads"]==28 and q["actual_exposed_slots_exact"]==252 and q["exact_repeat_rollback"])
 
 def packet_cardinality(p):
-    need(len(p["scenes"])==3 and 1<=len(p["textures"])<=8 and 0<len(p["files"])<=66)
-    need([q["case_index"] for q in p["scenes"]]==[0,1,2])
+    if "breadth_sample_index" in p:
+        from tools.white_mesh_batch import wm01_two_material_breadth as breadth
+        breadth.packet_shape(p,p["breadth_sample_index"],True);cases=1
+    else:cases=3
+    need(len(p["scenes"])==cases and 1<=len(p["textures"])<=8 and 0<len(p["files"])<=66)
+    need([q["case_index"] for q in p["scenes"]]==list(range(cases)))
     for q in p["scenes"]:
         need(1<=len(q["chain"])<=256 and 0<q["vertex_count"]<=1000000 and 0<q["index_count"]<=6000000 and len(q["world"])==16 and q["layer"] in range(32))
     return len(p["textures"]),3*sum(len(q["chain"])*3 for q in p["scenes"])
@@ -35,6 +39,9 @@ def bundle_gate(q,run,p=None):
     if p is None:p=load(ROOT/"input.json")
     n,vectors=packet_cardinality(p)
     from tools.white_mesh_batch import wm01_new_material_normal_layout_gate as normal
+    if "breadth_sample_index" in p:
+        from tools.white_mesh_batch import wm01_two_material_breadth as breadth
+        breadth.history();breadth.gate(q,run,p);return
     if q["status"]==normal.STATUS:
         need(p["run_id"]==run and n==3);normal.history();normal.gate(q,run);return
     need(q["run_id"]==p["run_id"]==run and q["status"]=="OBSERVED_NEW_MATERIAL_SHADER_TRANSACTION_ABA" and q["phase"]=="complete")
@@ -89,7 +96,7 @@ def stage(out):
     subprocess.run(["bash","-n",str(out/prior.TRANSPORT)],check=True)
     print("WM01_NEW_MATERIAL_RASTER_STAGE=PASS source_free=true arms=3 dual_background=true")
 
-def texture_slots(m,signatures):
+def texture_slots(m,signatures,*,allow_null_bump=False):
     keys=sorted(signatures);need(1<=len(keys)<=8 and len(m["slots"])==9 and len({x["name"] for x in m["slots"]})==9)
     rows=[];non=[]
     for x in m["slots"]:
@@ -98,19 +105,21 @@ def texture_slots(m,signatures):
         else:need(key=="0"*32)
         rows.append(dict(name=x["name"],texture=keys.index(key) if fid else -1,scale=x["scale"],offset=x["offset"]))
     need(len(non)==len(set(non))==len(keys) and set(non)==set(keys))
-    need(next(x for x in rows if x["name"]=="_BumpMap")["texture"]>=0)
+    need(next(x for x in rows if x["name"]=="_BumpMap")["texture"]>=(-1 if allow_null_bump else 0))
     return [factor.texture_spec(signatures[k]) for k in keys],rows
 
 def expected_packet(a):
     history();verification=load(a.bundle_verify);bundle_gate(verification,a.run_id)
     from tools.white_mesh_batch import wm01_new_material_normal_layout_gate as normal
-    semantic=verification["status"]==normal.STATUS
+    from tools.white_mesh_batch import wm01_two_material_breadth as breadth
+    distinct=verification["status"]==breadth.STATUS
+    semantic=verification["status"]==normal.STATUS or distinct
     runtime.build_gate(a.build,a.thread,a.run_id,a.apk)
     p=load(ROOT/"input.json");r=load(ROOT/"receipt.json")
     need(p["run_id"]==r["run_id"]==a.run_id and r["input_sha256"]==sha((ROOT/"input.json").read_bytes()) and r["status"]=="OBSERVED" and r["phase"]=="complete" and r["rollback_bytes_exact"] and r["tracked_exact"])
     packet_cardinality(p)
     need(p["candidate_name"]==CANDIDATE and [x["name"] for x in r["arms"]]==list(NAMES))
-    i=a.case_index;need(type(i) is int and 0<=i<3)
+    i=a.case_index;need(type(i) is int and 0<=i<len(p["scenes"]))
     q=p["scenes"][i];m=p["material"];need(q["case_index"]==i)
     arms=[];sources=[];signatures=[]
     for name,f,arm in zip(NAMES,FILES,r["arms"],strict=True):
@@ -123,16 +132,18 @@ def expected_packet(a):
         sig,sk,_=aba.baseline.material_check(res,obj,p,shader_name=arm["shader_name"],expected_texture_count=len(p["textures"]))
         if name=="B":need(sk==("packaged_shader",CANDIDATE))
         else:need(arm["shader_name"]!=CANDIDATE)
-        tex,slots=texture_slots(m,sig)
+        tex,slots=texture_slots(m,sig,allow_null_bump=distinct)
         arms.append(dict(name=name,file=f,sha256=z["bundle_sha256"],shaders=[arm["shader_name"]],materials=[dict(ordinal=0,keywords=m["keywords"],slots=slots)],textures=tex,normal_native=False,shader_candidate=name=="B"))
         if semantic:
-            projection,_=normal.private_scene(p,q,z,arm)
+            projection,_=(breadth.private_layout if distinct else normal.private_scene)(p,q,z,arm)
             arms[-1]["vertex_layout"]=normal.guest_spec(projection)
         signatures.append(sig);sources.append(path)
     need(signatures[0]==signatures[1]==signatures[2] and arms[0]["textures"]==arms[1]["textures"]==arms[2]["textures"] and arms[0]["materials"]==arms[1]["materials"]==arms[2]["materials"])
     need(arms[0]["shaders"]==arms[2]["shaders"]!=arms[1]["shaders"])
     if semantic:need(arms[0]["vertex_layout"]==arms[1]["vertex_layout"]==arms[2]["vertex_layout"])
-    return dict(run_id=a.run_id,case_index=i,scene=q["scene"],layer=q["layer"],world=q["world"],depth=len(q["chain"]),vertex_count=q["vertex_count"],index_count=q["index_count"],arms=arms),sources
+    result=dict(run_id=a.run_id,case_index=i,scene=q["scene"],layer=q["layer"],world=q["world"],depth=len(q["chain"]),vertex_count=q["vertex_count"],index_count=q["index_count"],arms=arms)
+    if distinct:result["breadth_sample_index"]=p["breadth_sample_index"]
+    return result,sources
 
 def prepare(a):
     p,sources=expected_packet(a);need(not a.guest.exists());a.guest.mkdir(mode=0o700)
@@ -175,12 +186,16 @@ def verify(a,o):
     o["phase"]="runtime_bindings"
     need(r["input_sha256"]==sha((a.guest/"input.json").read_bytes()) and r["case_index"]==p["case_index"]==a.case_index and r["status"]=="OBSERVED" and r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["guest_api"]==30 and r["backend"]=="Vulkan" and r["device_family"]=="lavapipe" and r["graphics_multi_threaded"] is False and r["android_player"] is r["linear"] is r["all_bundles_unloaded"] is True)
     need(r["width"]==r["height"]==coverage.SIZE and len(r["arms"])==3)
-    for x,z in zip(r["arms"],p["arms"],strict=True):factor.guest_arm(x,z,p["depth"])
     from tools.white_mesh_batch import wm01_new_material_normal_layout_gate as normal
-    if load(a.bundle_verify)["status"]==normal.STATUS:
+    from tools.white_mesh_batch import wm01_two_material_breadth as breadth
+    v=load(a.bundle_verify);distinct=v["status"]==breadth.STATUS
+    for x,z in zip(r["arms"],p["arms"],strict=True):(breadth.guest_arm if distinct else factor.guest_arm)(x,z,p["depth"])
+    if v["status"]==normal.STATUS or distinct:
         for x,z in zip(r["arms"],p["arms"],strict=True):
             normal.check_guest(z["vertex_layout"],x["layout_before"]);normal.check_guest(z["vertex_layout"],x["layout_after"])
-        o.update(android_mesh_api_layout_exact=True,android_layout_observations=6,strict_original_geometry_admitted=False,android_raw_vertex_buffer_observed=False)
+        o.update(android_mesh_api_layout_exact=True,android_layout_observations=6,strict_original_geometry_admitted=v["strict_original_geometry_admitted"] if distinct else False,android_raw_vertex_buffer_observed=False)
+    if distinct:
+        need(p["breadth_sample_index"]==v["sample_index"]);o.update(sample_index=v["sample_index"],bump_null_arms=sum(x["bump_null_exact"] is True for x in r["arms"]))
     o["phase"]="private_raster"
     rows=measure(r["arms"],(a.guest/"traced-raster.rgba").read_bytes())
     o.update(status="OBSERVED_NEW_MATERIAL_SHADER_ANDROID_RASTER_ABA",phase="complete",backend="Vulkan",guest_api=30,device_family="lavapipe",actual_scene_loads=3,actual_exposed_slots_exact=27,private_frames=48,exact_repeat_rollback=True,all_bindings_stable=True,transport_clean_exit=True,transport_four_input_byte_comparisons=True,transport_raster_pulled=True,baseline_visible_views=sum(x["coverage"]["baseline_union"]>0 for x in rows),candidate_visible_views=sum(x["coverage"]["candidate_union"]>0 for x in rows),candidate_no_magenta=all(x["candidate"]["magenta_like"]==0 for x in rows),android_runtime_draw_verified=all(x["coverage"]["candidate_union"]>0 for x in rows),views=rows)
