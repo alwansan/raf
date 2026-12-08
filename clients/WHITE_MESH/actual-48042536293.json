@@ -1,0 +1,34 @@
+{
+  "run_id": 48042536293,
+  "job_id": 147395270828,
+  "head_sha": "c314c516280d46392c0e05eb09b93a358b37f834",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 5,
+  "route_regression_controls": 13,
+  "source_free": true,
+  "artifact": {
+    "id": 16159541582,
+    "size_bytes": 367,
+    "digest": "sha256:9387761bd61e1b0e16cd9e75b6bd31966abe424f9794512183a4a7c17b60c9e9",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_player_build": false,
+    "actual_source_packet": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_FIFTH_SOURCE_AMBIENT_CONTROLS"
+  }
+}
