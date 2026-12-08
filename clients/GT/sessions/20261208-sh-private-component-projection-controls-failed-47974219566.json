@@ -1,0 +1,27 @@
+{
+  "status": "SOURCE_FREE_FIXTURES_FAILED_DUPLICATE_RESULT_IDS",
+  "run": 47974219566,
+  "job": 147167521145,
+  "head": "43c668515114a977da8f360c08a6aafb8679acb5",
+  "conclusion": "failure",
+  "prior_pin_verified": true,
+  "reported_tests": 26,
+  "passed": 23,
+  "errors": 3,
+  "error_category": "duplicate_result",
+  "affected_fixtures": [
+    "test_extract_bounds",
+    "test_extract_type",
+    "test_shuffle_reverse"
+  ],
+  "source_blob": "86cbf0d7b3d106cb759e082324929c9122c84648",
+  "correction_commit": "6c86f10a81181150371e42a5eb0864f132590d55",
+  "corrected_source_blob": "a709fd4d77bb61b2ab60a018aff973d42dea3e64",
+  "corrected_workflow_head": "1ef46e7e70204836e42dbf6ed9d7a67cadca7167",
+  "corrected_workflow_blob": "f04788916e6a9c321984de37d2a2624a6a20018d",
+  "scope": "Three synthetic result IDs %a collided with the already-declared array type %a. Renamed only those three results to %ex. No algorithm, test expectation, or guard relaxed.",
+  "source_free": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
