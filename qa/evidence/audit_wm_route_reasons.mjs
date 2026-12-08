@@ -38,7 +38,8 @@ function verify(log,history,run="48071044102-1"){
  }
  need(same(q.reason_counts,totals)&&same(q.marker_reason_counts,markers),"reason counts and marker parity");
  const admission=log.split(/\r?\n/).filter(l=>/^\S+ WM01_FIFTH_ROUTE_REASON_ADMISSION=PASS case=0 paired_frames=48 observed_rejection_only=true\s*$/.test(l));
- need(admission.length===1&&log.indexOf(admission[0])>log.indexOf("WM01_FIFTH_ROUTE_REASON_ACTUAL "+JSON.stringify(q)),"final admission");
+ const observedLine=log.split(/\r?\n/).find(l=>/^\S+ WM01_FIFTH_ROUTE_REASON_ACTUAL \{/.test(l)&&JSON.parse(l.slice(l.indexOf(" {")+1)).status==="OBSERVED_FIFTH_ORIGINAL_ROUTE_REJECTION_REASONS");
+ need(admission.length===1&&observedLine&&log.indexOf(admission[0])>log.indexOf(observedLine),"final admission");
  return {status:"PASS",scope:"OBSERVED_REJECTION_ONLY",draw_records:12,incomplete_records:8,reason_counts:totals};
 }
 
@@ -57,6 +58,8 @@ function selfTest(history){
  test(()=>verify(mk()+mk(),history),false);
  test(()=>verify(mk().split("\n").slice(0,2).join("\n"),history),false);
  test(()=>verify(mk(),"not a historical log"),false);
+ test(()=>{const l=mk().trim().split("\n");verify([l[0],l[2],l[1]].join("\n"),history)},false);
+ test(()=>{const l=mk().trim().split("\n");l[1]=l[1].replace(JSON.stringify(q),JSON.stringify(q).replace('"case_index":0','"case_index": 0'));verify(l.join("\n"),history)},true);
  return {passed,total};
 }
 
