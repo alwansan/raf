@@ -67,7 +67,7 @@ jobs:
             tools/gt_top_resource_closure
             tools/gt_original_light_hierarchy
             tools/gt_remaining_scene_lighting
-      - name: Verify new material scene and Vulkan transport controls
+      - name: Verify new material scene and Vulkan transport controls with duplicate instrumentation rejection
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
