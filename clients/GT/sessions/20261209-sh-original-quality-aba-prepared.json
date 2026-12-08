@@ -1,0 +1,184 @@
+{
+  "status": "PREPARED_ORIGINAL_DERIVED_PASS0_QUALITY_ABA",
+  "date": "2026-12-09",
+  "run": 48177523006,
+  "job": 147871403862,
+  "head": "b36a59c14a975ecc7eea1616329734d737890d28",
+  "guard_run": 48177522792,
+  "prior_named_run": 48175619222,
+  "prior_stage_run": 48170907552,
+  "prior_target_run": 47995353167,
+  "source": "tools/gt_full_b46_native_arrays/sh_original_quality_aba",
+  "workflow": ".github/workflows/raft-gt-priority-native-sh-original-quality-aba.yml",
+  "planned": {
+    "new_controls": 11,
+    "prior_target_controls": 12,
+    "witnesses": 3,
+    "arms": 12,
+    "frames": 36,
+    "private_readback_vectors": 884736,
+    "repeat_restore_comparison_vectors": 294912,
+    "tolerance": 0.00001
+  },
+  "scope": "Scoped genuine original-derived isolated render, using the prior authenticated 507 texture mip/sampler and 201 material links/UV admission, exact translated Pass0 shader and same native clone/meshes/target/camera/coefficients. Existing SH coefficient intervention retained. Compare each unchanged baseline quality A, contrast B=Disable (or ForceEnable if baseline disabled), repeat B, restore A; verify managed sampler properties, texture references/UV, geometry and camera unchanged. Aggregate RGB/RGBA/coverage change and restoration, with explicit zero effect allowed; compare readbacks independently and preserve 12 original SH response arms. Not an original game scene/production correction. No original raw readbacks/identities/payload export, actual VkSampler/binding or original binary semantic proof. No repeat of prior Vulkan count-only capture or target swap rendering.",
+  "observed_job_status": "in_progress",
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout only authored recovery tools and receipts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Authenticate recovery tools and run authored controls before original acquisition",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install bounded CPU shader translation toolchain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build pinned public SMOL-V decoder",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Require existing scoped Unity activation inputs before source or editor preparation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Obtain exact public AssetRipperCLI source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compile reviewed private same-export trace",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Verify disk space before original checkout",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Checkout only the 82 pinned original serialized owners and manifest",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Rejoin exact private source graph and bounded export owner union",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Checkout only source-declared stream provider",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Assemble exact source-declared bounded export inputs",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Perform one bounded genuine original source export with three same-instance traces",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Classify exact native source-to-export graph and retain count-only receipt",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Verify missing source asset identities and plan exact dependency expansion",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Gate exact expanded input scope and available disk space",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Checkout only seven original additional stream providers",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Authenticate seven additional owners and complete stream providers",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Genuine expanded original export with fresh same-instance traces",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Verify actual expanded typed native source-ordinal links",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Stage native mesh material packets and two isolated exact Pass0 diagnostic wrappers",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Prepare isolated source-authenticated native texture editor project",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Prepare licensed editor software Vulkan image with private log guard",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Compare original-derived full and Pass0 response plus same-instance scoped quality intervention",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Audit original closure and independent scoped quality repeat and restoration",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Publish only aggregate safe diagnostic receipt",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Delete all private source files and temporary translated programs",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Obtain exact public AssetRipperCLI source",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Checkout only authored recovery tools and receipts",
+      "status": "pending",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Check actual controls, original closure, same-instance renders, independent readback comparison and cleanup. Only interpret the quality-dependent effect if observed; zero effect valid. Do not globally change original quality or infer original game correction."
+}
