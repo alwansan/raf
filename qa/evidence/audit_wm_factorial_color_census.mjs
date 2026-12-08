@@ -72,9 +72,42 @@ function selfTest(){
  if(rejected!==mutations.length)throw Error("negative fixture not rejected");
  return {valid,negative_rejected:rejected,negative_total:mutations.length};
 }
+function auditReceipts(c,rs){
+ const need=(v,k)=>{if(!v)throw Error(k)};
+ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const names=["A","N","A_normal_rollback","S","SN","S_normal_rollback","A_final_rollback"];
+ const flags=["game_runtime","physical_phone","white_mesh_repair_verified","original_lighting_verified","actual_engine_selected_module_pairs_verified","original_payload_exported","production_modified","XAPK"];
+ const kPairs=[["baseline_union","baseline_union"],["candidate_union","candidate_union"],["common_contribution","union_intersection"],["mask_equal","dual_background_union_mask_equal"],["white_to_chromatic","baseline_white_to_candidate_chromatic_same_pixel"],["white_to_black","baseline_white_to_candidate_black_same_pixel"],["white_to_unobserved","baseline_white_to_candidate_unobserved"]];
+ need(Array.isArray(rs)&&rs.length===4,"four individual receipts");
+ for(let i=0;i<4;i++){
+  let r=rs[i],x=c.cases[i],p=r.guest_progress;
+  need(r.case_index===i&&r.status==="OBSERVED_SEVEN_ARM_ASTC_SHADER_ANDROID_VULKAN_RASTER"&&r.phase==="complete"&&flags.every(k=>r[k]===false),"case receipt status/scope");
+  need(r.backend==="Vulkan"&&r.device_family==="lavapipe"&&r.guest_api===30&&r.private_frames===112&&r.actual_scene_loads===7&&r.actual_exposed_slots_exact===63&&r.native_bound_arms===2,"case guest identity/counts");
+  need(["exact_repeat_rollback","all_bindings_stable","transport_clean_exit","transport_eight_input_byte_comparisons","transport_raster_pulled"].every(k=>r[k]===true),"case transport and rollback");
+  need(p.status==="OBSERVED"&&p.phase==="complete"&&equal(p.arms.map(a=>a.name),names),"case arm order/status");
+  need(p.arms.every((a,j)=>a.captured_frames===16&&a.exposed_slot_rows===9&&a.uv_exact===9&&a.nonnull_exact+a.null_exact===9&&a.nonnull_exact>=1&&a.nonnull_exact<=8&&a.nonnull_exact===a.texture_partition&&a.nonnull_exact===a.texture_shapes_exact&&a.bundle_sha_exact&&a.bindings_stable&&a.scene_loaded&&a.scene_unloaded&&a.scene_active_exact&&a.native_bump_exact===[1,4].includes(j)&&a.bump_native_expected===[1,4].includes(j)&&a.bump_sampler_exact===[1,4].includes(j)),"arm evidence");
+  need(r.android_runtime_draw_verified===x.all_arms_visible_in_both_views&&r.candidate_no_magenta===x.candidate_no_magenta&&r.views.length===2,"case flags");
+  for(let j=0;j<2;j++){
+   let v=r.views[j],s=x.views[j];
+   need(v.view===j&&s.view===j&&v.comparisons.length===4,"view identity");
+   for(let k=0;k<4;k++){
+    let a=v.comparisons[k],b=s.comparisons[k],z=a.coverage;
+    need(a.first===b.first&&a.second===b.second&&kPairs.every(([f,g])=>b[f]===z[g]),"pair coverage replay");
+    need(b.common_rgb_changed===a.common_covered_rgb_changed&&b.common_max_rgb_error_sum===a.common_covered_max_rgb_error_sum&&b.common_max_rgb_error_gt32===a.common_covered_max_rgb_error_gt32&&b.background_dependent_positions_sum===z.baseline_background_dependent_union+z.candidate_background_dependent_union,"pair RGB replay");
+    need(b.baseline_exact_white===v.metrics[a.first].exact_white&&b.candidate_magenta_like===v.metrics[a.second].magenta_like,"pair metrics replay");
+   }
+   // Combined A->SN is measured separately from private frames by the producer.
+   // Do not fabricate it from the four historical pairs.
+   const d=s.comparisons[4];
+   need(d.baseline_exact_white===v.metrics.A.exact_white&&d.candidate_magenta_like===v.metrics.SN.magenta_like,"direct A-SN endpoint metrics");
+   need(["common_four_arm_contribution_positions","nonzero_interaction_positions","max_channel_absolute_interaction_sum"].every(k=>s.interaction[k]===v.interaction[k]),"interaction replay");
+  }
+ }
+ return {status:"PASS_CASE_RECEIPT_REPLAY_ONLY",cases:4,views:8,replayed_pair_comparisons:32,direct_combined_pairs_separately_measured_not_raw_reverified:8,run_binding_requires_official_log_and_artifact:true};
+}
 try {
  const args=process.argv.slice(2);
  if(args.length===1&&args[0]==="--self-test")console.log(JSON.stringify(selfTest()));
- else if(args.length===2)console.log(JSON.stringify(audit(JSON.parse(readFileSync(args[1],"utf8")),args[0])));
- else throw Error("usage: node audit_wm_factorial_color_census.mjs RUN-ATTEMPT CENSUS.json | --self-test");
+ else if(args.length===2||args.length===6){const census=JSON.parse(readFileSync(args[1],"utf8"));const result=audit(census,args[0]);if(args.length===6)result.case_receipts=auditReceipts(census,args.slice(2).map(p=>JSON.parse(readFileSync(p,"utf8"))));console.log(JSON.stringify(result));}
+ else throw Error("usage: node audit_wm_factorial_color_census.mjs RUN-ATTEMPT CENSUS.json [CASE0.json CASE1.json CASE2.json CASE3.json] | --self-test");
 } catch(e){console.error("INCONCLUSIVE: "+e.message);process.exitCode=2;}
