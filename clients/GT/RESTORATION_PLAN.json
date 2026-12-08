@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Active original SH overwrite provenance diagnostic 47971519799: clients/GT/sessions/20261208-sh-paired-member-overwrite-actual-prepared.json; head 36af595f, job 147158506263, runner guard 47971519784. Previous 47970225679 source-free leaf last-write controls 24/24 PASS. Reexecute exact full 47966052539 aggregate and eight stage pairs, classify only its historical 24 overlap-rejected read occurrences (12 per mask-3 fragment arm), preserve per-store multiplicity; distinguish partially replaced, fully replaced by one or multiple later stores, unresolved. Require 24 controls and 10 adapter tests before acquisition plus independent leaf/owner partition and cleanup. No actual partition yet, no new memory edges or value dependency/semantic/runtime claim. G0–G6 open.",
+    "next": "Actual 47971519799 PASS: clients/GT/sessions/20261208-sh-paired-member-overwrite-actual-47971519799.json; exact prior 47966052539 eight stages and full aggregate replayed. All 24 historical overlap reads partially replaced, 96 typed leaf occurrences, 72 historical-owned and 24 later-owned, zero fully replaced/unresolved; no new memory edges. Controls 24/24 and adapter 10/10; independent aggregate and cleanup PASS. Aggregate does not establish individual read shape or which lanes survive. Next source-free typed surviving component mask projection and strict component-sensitive SSA use census (extract/shuffle/construct only initially, no arithmetic or output causality). Preserve exact replay and reject unknown/overwrite paths. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
