@@ -1,0 +1,184 @@
+{
+  "run_id": 47996112601,
+  "job_id": 147239735480,
+  "head_sha": "2c9174af147977f5436faeef3fe972417c78bddb",
+  "conclusion": "success",
+  "successful_steps": 17,
+  "authored_controls": 51,
+  "artifact": {
+    "id": 16139223512,
+    "size_bytes": 2831,
+    "digest": "sha256:508bcb9f9ea1e0f44078021c0fa10af66f2c199772896344611b0920a2ec83b8",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_route_verified": false,
+    "all_offline_witness_interfaces_compatible": true,
+    "by_pass": [
+      {
+        "pass_ordinal": 0,
+        "stages": {
+          "counts": {
+            "accepted": 32,
+            "named_cb_offsets_exact": 32,
+            "observed": 32,
+            "parameter_decoded": 32,
+            "resource_binding_exact": 32,
+            "vertex_semantics_exact": 16
+          },
+          "failures": {}
+        },
+        "witnesses": {
+          "counts": {
+            "accepted": 16,
+            "bound_stages_admitted": 16,
+            "observed": 16,
+            "original_signature_exact": 16,
+            "shared_uniform_layout_compatible": 16,
+            "vulkan_locations_exact": 16
+          },
+          "failures": {}
+        }
+      },
+      {
+        "pass_ordinal": 1,
+        "stages": {
+          "counts": {},
+          "failures": {}
+        },
+        "witnesses": {
+          "counts": {},
+          "failures": {}
+        }
+      },
+      {
+        "pass_ordinal": 2,
+        "stages": {
+          "counts": {},
+          "failures": {}
+        },
+        "witnesses": {
+          "counts": {},
+          "failures": {}
+        }
+      },
+      {
+        "pass_ordinal": 3,
+        "stages": {
+          "counts": {
+            "accepted": 32,
+            "named_cb_offsets_exact": 32,
+            "observed": 32,
+            "parameter_decoded": 32,
+            "resource_binding_exact": 32,
+            "vertex_semantics_exact": 16
+          },
+          "failures": {}
+        },
+        "witnesses": {
+          "counts": {
+            "accepted": 16,
+            "bound_stages_admitted": 16,
+            "observed": 16,
+            "original_signature_exact": 16,
+            "shared_uniform_layout_compatible": 16,
+            "vulkan_locations_exact": 16
+          },
+          "failures": {}
+        }
+      },
+      {
+        "pass_ordinal": 4,
+        "stages": {
+          "counts": {
+            "accepted": 16,
+            "named_cb_offsets_exact": 16,
+            "observed": 16,
+            "parameter_decoded": 16,
+            "resource_binding_exact": 16,
+            "vertex_semantics_exact": 8
+          },
+          "failures": {}
+        },
+        "witnesses": {
+          "counts": {
+            "accepted": 8,
+            "bound_stages_admitted": 8,
+            "observed": 8,
+            "original_signature_exact": 8,
+            "shared_uniform_layout_compatible": 8,
+            "vulkan_locations_exact": 8
+          },
+          "failures": {}
+        }
+      },
+      {
+        "pass_ordinal": 5,
+        "stages": {
+          "counts": {},
+          "failures": {}
+        },
+        "witnesses": {
+          "counts": {},
+          "failures": {}
+        }
+      },
+      {
+        "pass_ordinal": 6,
+        "stages": {
+          "counts": {},
+          "failures": {}
+        },
+        "witnesses": {
+          "counts": {},
+          "failures": {}
+        }
+      }
+    ],
+    "distinct_programs_observed": 50,
+    "distinct_programs_translated": 50,
+    "full_game_fanout_verified": false,
+    "game_runtime": false,
+    "inventory_unchanged": true,
+    "original_non_system_signature_exact": 40,
+    "original_payload_exported": false,
+    "orphan_pairs_installed": false,
+    "parameter_blobs_decoded": 36,
+    "parameter_blobs_observed": 36,
+    "parameter_decode_failures": {},
+    "phase": "complete",
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "production_modified": false,
+    "renderer_edges_exact": 3,
+    "run_id": "47996112601-1",
+    "source_rehash_gate_passed": true,
+    "stages": {
+      "counts": {
+        "accepted": 80,
+        "named_cb_offsets_exact": 80,
+        "observed": 80,
+        "parameter_decoded": 80,
+        "resource_binding_exact": 80,
+        "vertex_semantics_exact": 40
+      },
+      "failures": {}
+    },
+    "status": "OBSERVED_PRESERVED_CONSUMER_OFFLINE_INTERFACE_CENSUS",
+    "unity_shader_composed": false,
+    "witness_count": 40,
+    "witnesses": {
+      "counts": {
+        "accepted": 40,
+        "bound_stages_admitted": 40,
+        "observed": 40,
+        "original_signature_exact": 40,
+        "shared_uniform_layout_compatible": 40,
+        "vulkan_locations_exact": 40
+      },
+      "failures": {}
+    }
+  }
+}
