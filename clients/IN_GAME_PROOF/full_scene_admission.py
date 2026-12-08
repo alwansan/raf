@@ -72,17 +72,19 @@ def run(a,out):
     old=tx.identity_plan
     rows=[]
     private_headers={}
+    locator={}
+    active_source=None
     def hierarchy(G,go,d,export_go,owner,guid,t,orig,h,c):
         k=(guid,export_go)
         need(k not in private_headers)
-        private_headers[k]=(d,len(G.table),bool(re.fullmatch(r"level[0-9]+",Path(owner).name,re.I)))
+        private_headers[k]=(d,len(G.table),bool(re.fullmatch(r"level[0-9]+",Path(owner).name,re.I)),G,go,owner)
     def packet(q,orig,h,c,raw,ego,rr,ff,mm,ix,matptr,key,project):
         need(len(rows)<3 and baseline.zero_only(gap.classify(orig,h,c)))
         need(all(q.get(k) is True for k in ("source_graph_exact","source_renderer_enabled",
              "export_renderer_enabled","single_material_slot","ordered_material_edges_exact",
              "mesh_geometry_exact","reduced_scene_closed","export_renderer_filter_mesh_edges_exact")))
         need(len(matptr)==1 and key in matptr and q["mesh_geometry_fields"]==q["mesh_geometry_matched"]==10)
-        d,count,is_level=private_headers[(ego[0],ego[1])]
+        d,count,is_level,G,source_go,owner=private_headers[(ego[0],ego[1])]
         path=ix[rr[0]][0]
         need(path.suffix==".unity" and path.resolve().is_relative_to(project.resolve()))
         reader,_=tx.join.safe_scene_reader(path)
@@ -95,8 +97,27 @@ def run(a,out):
                    signed_zero_only_vectors=c["local_trs_vectors_expected"]-c["local_trs_vectors_exact"],
                    same_export_target_material_exact=True,source_mesh_geometry_fields_exact=10,
                    full_scene_rechecked=True,full_scene_modified=False)
+        if len(rows)==0 and a.private_plan is not None:
+            from hashlib import sha256
+            from scripts import gt_verify_original_mesh_export as geo
+            from clients.IN_GAME_PROOF.full_project_join import geometry_digest
+            ids=G.ids(source_go)
+            renderers=[i for i in ids if scope.kind(G.table[i])==("MeshRenderer",23)]
+            filters=[i for i in ids if scope.kind(G.table[i])==("MeshFilter",33)]
+            need(len(renderers)==len(filters)==1,"ambiguous_source_target")
+            src=active_source;need(src is not None)
+            mesh=src.resolve(owner,G.body(filters[0])["m_Mesh"])
+            m=src.obj(key,"Material");shader=src.resolve(key[0],m.read_typetree(check_read=False)["m_Shader"])
+            need(mesh is not None and shader is not None)
+            sh=src.obj(shader,"Shader")
+            locator.update(schema=1,run_id=a.run_id,owner=owner,renderer=renderers[0],mesh_filter=filters[0],game_object=source_go,
+                 mesh=list(mesh),material=list(key),shader=list(shader),material_sha=sha256(m.get_raw_data()).hexdigest(),
+                 shader_sha=sha256(sh.get_raw_data()).hexdigest(),geometry_digest=geometry_digest(geo.export_geometry(ix[mm[0]][0],mm[1])),
+                 source_owner_objects=count,local_vector_count=c["local_trs_vectors_expected"],vertices=q["source_vertices"])
         rows.append(ctx)
     def hook(cfg,src,chosen):
+        nonlocal active_source
+        active_source=src
         base=old(cfg,src,chosen)
         out["phase"]="full_export_target_context"
         res=scope.observe(src,chosen,hierarchy_hook=hierarchy,packet_hook=packet)
@@ -112,6 +133,12 @@ def run(a,out):
         need(rc==0 and len(rows)==3)
     finally:
         tx.identity_plan=old
+    if a.private_plan is not None:
+        import os
+        root=Path(os.environ["RUNNER_TEMP"]).resolve();dst=a.private_plan.absolute()
+        need(dst.parent.resolve().is_relative_to(root) and not dst.exists() and not dst.is_symlink() and locator.get("vertices")==rows[0]["source_mesh_vertices"],"unsafe_private_locator")
+        with dst.open("x",encoding="utf8") as f:json.dump(locator,f,sort_keys=True)
+        dst.chmod(0o600)
     out.update(status="OBSERVED_FULL_EXPORT_CASE0_CONTEXT_ONLY",phase="complete",
                source_rehash_gate_passed=True,matched_context_rows=3,
                historical_order_signature_replayed=True,case0=rows[0],
@@ -121,7 +148,8 @@ def run(a,out):
 def main():
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--run-id",required=True);a=p.parse_args()
+    p.add_argument("--run-id",required=True)
+    p.add_argument("--private-plan",type=Path);a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,
              production_modified=False,original_payload_exported=False,APK=False,XAPK=False)
     try:run(a,out)
