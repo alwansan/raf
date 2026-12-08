@@ -69,6 +69,7 @@ jobs:
             tools/gt_remaining_scene_lighting
             tools/gt_fire34_live_pipeline
             tools/gt_fire34_loader_compat
+      # Source-free streaming patch correction verified in 48119852347 (26/26).
       - name: Verify original scene evidence and nonexportable target discriminator controls
         run: |
           set -euo pipefail
