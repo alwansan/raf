@@ -1,0 +1,22 @@
+{
+  "run_id": 48025310191,
+  "head_sha": "7b00393f687ef968a4a7299ec78863edd6735677",
+  "ambient_controls_run_id": 48042536293,
+  "source_light_run_id": 48040405238,
+  "dose_run_id": 48035476897,
+  "ambient_recovery_run_id": 48058878769,
+  "spot_contract_run_id": 48060449761,
+  "controls_run_id": 48062575919,
+  "target_cases": [
+    0,
+    2
+  ],
+  "intervention_scope": "WITHIN_B_ONLY",
+  "contexts": [
+    "diagnostic",
+    "source_trilight_spot_off",
+    "source_trilight_spot_on",
+    "diagnostic_rollback"
+  ],
+  "original_effective_cookie_verified": false
+}
