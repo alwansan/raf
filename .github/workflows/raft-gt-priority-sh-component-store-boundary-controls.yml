@@ -1,0 +1,65 @@
+name: GT SH typed store destination boundary controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-priority-sh-component-store-boundary-controls.yml
+      - tools/gt_full_b46_native_arrays/priority_sh_component_store_boundary.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-sh-component-store-boundary-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout authored controls and count-only receipt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/priority_sh_component_store_boundary.py
+            /tools/gt_full_b46_native_arrays/priority_sh_private_component_projection.py
+            /tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py
+            /tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py
+            /tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py
+            /clients/GT/sessions/20261208-sh-paired-member-component-projection-actual-47975299820.json
+      - name: Authenticate historical exact mask and store boundary
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_component_store_boundary.py)" = 15546a306d36bcba5f83f92eb69784c7a1bd909e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_component_projection.py)" = a709fd4d77bb61b2ab60a018aff973d42dea3e64
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_overwrite_provenance.py)" = 46dd6074d640d885b30cf3e25215bd4cc3303439
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_private_access_chain.py)" = 28b38d1819b18a1579dcc1e8a4d8a51959a1792e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_function_local_store.py)" = a94d031523383317f75ecc47a98f278404d8c1ba
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-component-projection-actual-47975299820.json)" = 545638d3e9b6fe81b4a4b44f0dc91322189771d2
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261208-sh-paired-member-component-projection-actual-47975299820.json"))
+          assert p["run"]==47975299820 and p["job"]==147171114143 and p["conclusion"]=="success"
+          assert p["cleanup_pass"] and p["independent_aggregate_pass"] and p["exact_prior_aggregate_replayed"]
+          q=p["observed"];t=q["paired_member_component_projection_totals"]
+          assert len(q["stage_reports"])==8 and q["admitted_layout_stages"]==0
+          assert t["historical_partial_read_occurrences"]==t["projected_read_occurrences"]==t["trace_completed_occurrences"]==24
+          assert t["projected_seed_leaves"]==96 and t["projected_seed_owned_leaves"]==72
+          assert [(m,n) for m,n in zip(t["mask_categories"],t["mask_counts"]) if n]==[([4,7],24)]
+          assert t["trace_use_occurrences"]==24 and t["terminal_uses"]==[0,0,0,0,24]
+          assert t["accepted_operations"]==[0,0,0] and not any(t["projection_unresolved_reasons"]) and not any(t["trace_unresolved_reasons"])
+          assert all(t[k] is False for k in ("new_memory_edges_followed","value_dependency_verified","output_causality_verified","runtime_binding_verified"))
+          print("GT_SH_COMPONENT_STORE_BOUNDARY_PRIOR_PIN_PASS")
+          PY
+      - name: Test exact pointer types and syntactic destinations only
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_full_b46_native_arrays/priority_sh_component_store_boundary.py 2>&1 | tee "$RUNNER_TEMP/gt-sh-store-boundary-controls.log"
+          test "$(grep -xc GT_SH_COMPONENT_STORE_BOUNDARY_FIXTURE_PASS=20 "$RUNNER_TEMP/gt-sh-store-boundary-controls.log")" = 1
+          test ! -e zip2-original && test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private && test ! -e Raft
+          echo GT_SH_COMPONENT_STORE_BOUNDARY_SOURCE_FREE_PASS
