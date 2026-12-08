@@ -1,0 +1,529 @@
+{
+  "run_id": 47989597029,
+  "job_id": 147218345601,
+  "head_sha": "48144c9bca8f3d1e35f14cb491a4a9404a5750a9",
+  "conclusion": "success",
+  "successful_steps": 17,
+  "authored_controls": 38,
+  "artifact": {
+    "id": 16136785627,
+    "size_bytes": 2548,
+    "digest": "sha256:51bd990f8a90237e5583b5994beaa7f03bc7bf147da7d0428e953f07b7cdbf7b",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "all_target_pointers_png_type3": true,
+    "bounded_material_slots_scanned": 7454,
+    "exact_inventory_unchanged": true,
+    "full_game_fanout_verified": false,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "physical_phone": false,
+    "preserved_consumer_admitted_for_repair": false,
+    "preserved_consumers": 1,
+    "preserved_material_is_selected": false,
+    "preserved_serialized_shader_pointer_matches_selected": true,
+    "preserved_slot_is_bump_map": true,
+    "preserved_uv_matches_selected": true,
+    "production_modified": false,
+    "protected_existing_asset_files": 27078,
+    "run_id": "47989597029-1",
+    "selected_normal_consumers": 4,
+    "selected_shader_pointer_count": 1,
+    "shared_normal_case_index": 0,
+    "status": "OBSERVED_BOUNDED_PRESERVED_NORMAL_CONSUMER_CENSUS",
+    "typed_occurrence_count": 5,
+    "typed_vs_existing_pointer_multiset_exact": true
+  },
+  "source_color_census": {
+    "status": "PREPARED_FIRST_COHORT_NATIVE_NORMAL_CHAIN",
+    "source_owners_rehashed": true,
+    "new_sample_input_rehashed": true,
+    "source_color_census_cases": 4,
+    "cases": [
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 0,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 7,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 1048576,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 1048576,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 1048576,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "emission_hint",
+            "texture": {
+              "alpha_opaque": 1048576,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 78176,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 78176,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 913280,
+              "rgb_exact_neutral": 931252,
+              "rgb_exact_white": 16045,
+              "rgb_spread_ge12": 78176,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 1048576,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 649523,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 649523,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 1724,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 649523,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 1048473,
+              "alpha_zero": 103,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 1048576,
+              "rgb_exact_neutral": 1048576,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      },
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 1,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": false,
+            "rgb_all_zero": true,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 9,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 65536,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 65536,
+              "nonzero_alpha_rgb_spread_ge12": 65536,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 65536,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "emission_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 65536,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 65536,
+              "nonzero_alpha_rgb_spread_ge12": 65536,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 65536,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 65536,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 40046,
+              "alpha_zero": 25490,
+              "decoded_top_pixels": 65536,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 65536,
+              "rgb_exact_neutral": 65536,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      },
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 2,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": false,
+            "rgb_all_zero": true,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 10,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 1042,
+              "alpha_partial": 1047271,
+              "alpha_zero": 263,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 1047101,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 1042,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 471,
+              "rgb_exact_white": 471,
+              "rgb_spread_ge12": 1047364,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "emission_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 4194304,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 4194304,
+              "nonzero_alpha_rgb_spread_ge12": 2910738,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 2910738,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 4,
+              "rgb_exact_neutral": 515066,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 2910738,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 1035082,
+              "alpha_zero": 13494,
+              "decoded_top_pixels": 1048576,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 1048576,
+              "rgb_exact_neutral": 1048576,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      },
+      {
+        "all_source_texture_roles_proven": false,
+        "case_index": 3,
+        "serialized_color_slot_classes": [
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": true,
+            "rgb_all_zero": false,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "main_tint_hint"
+          },
+          {
+            "alpha_one": true,
+            "alpha_zero": false,
+            "rgb_all_one": false,
+            "rgb_all_zero": true,
+            "rgb_exact_neutral": true,
+            "rgb_outside_unit_interval": false,
+            "rgb_spread_ge_12_over_255": false,
+            "role_hint": "emission_tint_hint"
+          }
+        ],
+        "source_depth": 10,
+        "source_texture_slots": [
+          {
+            "nonnull": true,
+            "role_hint": "normal_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 262144,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 262144,
+              "nonzero_alpha_rgb_spread_ge12": 262144,
+              "normal_dxt5nm_declared": true,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 0,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 262144,
+              "source_color_space": 0,
+              "source_format": 12,
+              "source_usage": 3
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "detail_color_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "other_slot"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "normal_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "emission_hint"
+          },
+          {
+            "nonnull": true,
+            "role_hint": "main_color_hint",
+            "texture": {
+              "alpha_opaque": 262144,
+              "alpha_partial": 0,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 262144,
+              "nonzero_alpha_rgb_spread_ge12": 58,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 58,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 0,
+              "rgb_exact_neutral": 76622,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 58,
+              "source_color_space": 1,
+              "source_format": 10,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": true,
+            "role_hint": "metallic_smoothness_hint",
+            "texture": {
+              "alpha_opaque": 0,
+              "alpha_partial": 262144,
+              "alpha_zero": 0,
+              "decoded_top_pixels": 262144,
+              "nonzero_alpha_rgb_spread_ge12": 0,
+              "normal_dxt5nm_declared": false,
+              "opaque_rgb_spread_ge12": 0,
+              "raw_source_payload_authenticated": true,
+              "rgb_exact_black": 262144,
+              "rgb_exact_neutral": 262144,
+              "rgb_exact_white": 0,
+              "rgb_spread_ge12": 0,
+              "source_color_space": 1,
+              "source_format": 12,
+              "source_usage": 0
+            }
+          },
+          {
+            "nonnull": false,
+            "role_hint": "occlusion_hint"
+          },
+          {
+            "nonnull": false,
+            "role_hint": "height_hint"
+          }
+        ]
+      }
+    ]
+  }
+}
