@@ -15,7 +15,7 @@ from scripts.w1_probe_original_shader_links import resolve_pointer
 
 sp=spot.sp;context=sp.context;scope=sp.scope
 route=ambient.route;light=ambient.light;raster=ambient.raster;aba=ambient.aba
-need=ambient.need;load=ambient.load
+need=ambient.need;load=ambient.load;sha=ambient.sha
 PRIVATE=aba.ROOT/"spot-input-private.json"
 PIN="69dff8067a398fa77ba01ac1ba266da38a224ae8"
 CONTEXTS=("diagnostic","source_trilight_spot_off","source_trilight_spot_on","diagnostic_rollback")
@@ -201,6 +201,51 @@ def classify(windows,index_count,specs,reverse,saved,rows):
             conservative_rgb_changes=rows[i]["rgb_changed_both_backgrounds"] if paired and z["contribution_mask_exact"] and z["background_dependent"]==0 else 0))
     return out
 
+def verify(a,o):
+    history();route.selected_admission();need(a.case_index in light.TARGETS)
+    build=raster.runtime.build_gate(a.build,a.thread,a.run_id,a.apk);raster.bundle_gate(load(a.bundle_verify),a.run_id)
+    need(a.layer.is_file() and not a.layer.is_symlink())
+    layer_sha=sha(a.layer.read_bytes());o["phase"]="paired_transport"
+    for root,arm in ((a.baseline,"baseline"),(a.observed,"observed")):
+        route.route.transport_gate(load(root/"guest-safe.json"),load(root/"boot-diagnostic-safe.json"),build,a.run_id,arm,layer_sha)
+    for n in ("input.json","bundle","integrated-bundle","mesh-bundle","receipt.json","traced-raster.rgba"):
+        need((a.baseline/n).read_bytes()==(a.observed/n).read_bytes())
+    o["phase"]="guest_bindings"
+    p=load(a.baseline/"input.json");r=load(a.baseline/"receipt.json")
+    expected,_=expected_packet(a);need(p==expected)
+    for x in p["arms"]:need(sha((a.baseline/x["file"]).read_bytes())==x["sha256"])
+    need(r["run_id"]==p["run_id"]==a.run_id and r["input_sha256"]==sha((a.baseline/"input.json").read_bytes()) and r["case_index"]==p["case_index"]==a.case_index)
+    need(r["status"]=="OBSERVED" and r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["guest_api"]==30 and r["backend"]=="Vulkan" and r["device_family"]=="lavapipe" and r["graphics_multi_threaded"] is False and r["android_player"] is r["linear"] is r["all_bundles_unloaded"] is True)
+    need(r["width"]==r["height"]==light.SIZE and len(r["arms"])==3)
+    for x,z in zip(r["arms"],p["arms"],strict=True):raster.factor.guest_arm(x,z,p["depth"])
+    o["phase"]="raster";route.markers(r)
+    measured=measure(r["arms"],(a.baseline/"traced-raster.rgba").read_bytes(),a.case_index)
+    o.update(measured,layer_off_on_frames_exact=96,receipt_pair_exact=True,both_clean_exit=True,four_inputs_exact=True)
+    o["phase"]="trace";need(route.archive(a.baseline/"trace.tar")=={})
+    windows=route.contract.trace_windows(route.archive(a.observed/"trace.tar"),markers=route.MARKERS)
+    o.update(observed_draw_records=sum(map(len,windows.values())),marker_windows=len(windows))
+    o["phase"]="catalog"
+    packet,ref=aba.reference(a);scene_packet=load(aba.ROOT/"input.json");editor=load(aba.ROOT/"receipt.json")
+    need(scene_packet["run_id"]==editor["run_id"]==p["run_id"]==a.run_id and scene_packet["candidate_lanes"]==packet["lanes"])
+    arm=editor["arms"][1];i=a.case_index;need(arm["name"]=="B")
+    z=arm["scenes"][i];need(z["bundle_sha256"]==p["arms"][1]["sha256"])
+    objects,res=aba.baseline.open_bundle(a.baseline/"integrated-bundle",z)
+    rr=[x for x in objects if x.type.name=="MeshRenderer"];need(len(rr)==1)
+    refs=rr[0].read_typetree()["m_Materials"];need(len(refs)==1)
+    obj=res.ptr(rr[0],refs[0],"Material")
+    _,_,_,sh=aba.material(res,obj,objects,scene_packet,arm,packet,ref,a.decoder)
+    actual=route.routes.actual_catalog(sh.read_typetree(),packet,a.decoder)
+    specs,reverse=route.routes.compare_catalogs(packet,ref,actual);need(len(specs)==564)
+    o["phase"]="attribution"
+    views=classify(windows,p["index_count"],specs,reverse,set(p["arms"][1]["materials"][0]["keywords"]),measured["views"])
+    o.update(status="OBSERVED_FIFTH_SOURCE_SPOT_TOGGLE",phase="complete",case_index=a.case_index,catalog_keys=len(specs),route_views=views,
+        source_ambient_settings_readback_exact=True,source_linear_color_space_matched=True,source_spot_schedule_readback_exact=True,
+        explicit_null_cookie_readback=True,original_effective_cookie_verified=False,original_lighting_verified=False,
+        diagnostic_pixel_light_count=1,original_light_quality_verified=False,reflection_probes_and_other_lights_not_restored=True,
+        spot_off_on_same_unique_diagnostic_pair=all(v["spot_off_on_same_unique_diagnostic_pair"] for v in views),
+        conservative_rgb_changes=sum(v["conservative_rgb_changes"] for v in views),
+        full_aba_module_identity_verified=False,spot_runtime_contribution_verified=False,intervention_scope="WITHIN_B_ONLY")
+
 class Controls(unittest.TestCase):
     def test_history(self):history()
     def test_packet_and_masks(self):
@@ -243,10 +288,20 @@ class Controls(unittest.TestCase):
         self.assertTrue(q[0]["spot_off_on_both_unique_diagnostic_pairs"])
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=("controls","stage"));p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("controls","stage","source","prepare","verify"));p.add_argument("--out",type=Path);p.add_argument("--manifest",type=Path);p.add_argument("--tool",type=Path);p.add_argument("--run-id");p.add_argument("--case-index",type=int)
+    for k in ("guest","baseline","observed","build","thread","apk","layer","decoder","bundle-verify"):p.add_argument("--"+k,type=Path)
+    a=p.parse_args()
     if a.mode=="stage":stage(a.out);return 0
-    r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
-    o=dict(status="AUTHORED_FIFTH_SPOT_TOGGLE_CONTROLS" if r.wasSuccessful() else "INCONCLUSIVE",controls=r.testsRun,errors=len(r.errors),failures=len(r.failures),actual_guest=False,actual_source_packet=False,actual_player_build=False,original_effective_cookie_verified=False,original_lighting_verified=False,game_runtime=False,production_modified=False,XAPK=False)
+    if a.mode=="prepare":prepare(a);return 0
+    o=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,original_lighting_verified=False,original_effective_cookie_verified=False,original_payload_exported=False,production_modified=False,physical_phone=False,XAPK=False)
+    if a.mode=="controls":
+        r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
+        o.update(status="AUTHORED_FIFTH_SPOT_TOGGLE_CONTROLS" if r.wasSuccessful() else "INCONCLUSIVE",controls=r.testsRun,errors=len(r.errors),failures=len(r.failures),actual_guest=False,actual_source_packet=False,actual_player_build=False)
+    else:
+        try:source_stage(a,o) if a.mode=="source" else verify(a,o)
+        except Exception as e:o.update(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason="private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_FIFTH_SPOT_TOGGLE "+json.dumps(o,sort_keys=True))
-    return 0 if r.wasSuccessful() else 2
+    if a.mode=="controls":return 0 if o["status"]=="AUTHORED_FIFTH_SPOT_TOGGLE_CONTROLS" else 2
+    if a.mode=="source":return 0 if o["status"]=="PREPARED_FIFTH_SHADER_TRANSACTION_SOURCE" and o["phase"]=="complete" and o.get("source_spot_packet_private") is True else 2
+    return 0 if o["status"]=="OBSERVED_FIFTH_SOURCE_SPOT_TOGGLE" and o["phase"]=="complete" and o.get("case_index")==a.case_index else 2
 if __name__=="__main__":raise SystemExit(main())
