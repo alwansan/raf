@@ -1,0 +1,790 @@
+{
+  "status": "ACTUAL_AUTHORED_SAME_IMAGE_UNITY_AND_DIRECT_SAMPLER_BASIS_CAUSAL_QUALITY_PASS",
+  "as_of": "2026-12-08 UTC",
+  "run": 48174262126,
+  "job": 147859979172,
+  "head": "6e4559cfa2a429a372cf6f20e994a121d9bcd168",
+  "artifact": [
+    {
+      "id": 16223858115,
+      "name": "gt-sh-unity-sampler-basis-safe",
+      "expired": false
+    }
+  ],
+  "guard_run": 48174262044,
+  "guard_conclusion": "success",
+  "controls_passed": 22,
+  "prior_native_run": 48172102799,
+  "prior_unity_run": 47400349564,
+  "prior_original_stage_run": 48170907552,
+  "native_driver_version": 1,
+  "observed": {
+    "XAPK": false,
+    "actual_vulkan_descriptor_binding_observed": false,
+    "actual_vulkan_sampler_descriptor_observed": false,
+    "configured_llvmpipe_icd": true,
+    "device": false,
+    "driver_file_fingerprints": [
+      "25a8b4697f38966821971f7eed2db2196217e965f8d40179425bc08f54f661d2",
+      "a31f463d511cb71b6fa4065022f103d013a4f2ba2076569cd3af259e1d7b4922",
+      "f2c637267fc08e343f3d617252e1ddcaf035dc714728fbdc35ce9ebd8fc4a453"
+    ],
+    "game_render_verified": false,
+    "initial_aniso": [
+      1,
+      1
+    ],
+    "initial_quality": 2,
+    "interventions": [
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_point"
+      },
+      {
+        "changed": true,
+        "changed_max": 0.17560690641403198,
+        "format": "rgba32_float",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_linear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_point_on_linear_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_linear_on_point_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "manual_load_bilinear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_point"
+      },
+      {
+        "changed": true,
+        "changed_max": 0.17560690641403198,
+        "format": "rgba32_float",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_linear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_point_on_linear_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_linear_on_point_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "manual_load_bilinear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_point"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_linear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_point_on_linear_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_linear_on_point_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba32_float",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "manual_load_bilinear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_point"
+      },
+      {
+        "changed": true,
+        "changed_max": 0.17560690641403198,
+        "format": "rgba8_unorm",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_linear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_point_on_linear_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_linear_on_point_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "disable_quality",
+        "restore_max": 0,
+        "restored": true,
+        "route": "manual_load_bilinear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_point"
+      },
+      {
+        "changed": true,
+        "changed_max": 0.17560690641403198,
+        "format": "rgba8_unorm",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_linear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_point_on_linear_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_linear_on_point_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "enable_aniso_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "manual_load_bilinear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_point"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "associated_linear"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_point_on_linear_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "inline_linear_on_point_texture"
+      },
+      {
+        "changed": false,
+        "changed_max": 0,
+        "format": "rgba8_unorm",
+        "intervention": "force_quality_and_level",
+        "restore_max": 0,
+        "restored": true,
+        "route": "manual_load_bilinear"
+      }
+    ],
+    "legacy": {
+      "channels": 168,
+      "current_linear_matches": 8,
+      "current_linear_max_error": 0.018438742995262145,
+      "exact_prior_reproduction": true,
+      "max_prior_error": 0,
+      "prior_linear_matches": 8,
+      "prior_matches": 168,
+      "rows": 42,
+      "within_historical_tolerance": true
+    },
+    "manual_bilinear_control_pass": true,
+    "native_basis_lanes": 106496,
+    "native_draws": 208,
+    "native_float_aniso_errors": {
+      "linear_aniso_1": 0,
+      "linear_aniso_16": 0.17560690641403198,
+      "linear_aniso_2": 0.17560690641403198,
+      "linear_aniso_4": 0.17560690641403198,
+      "linear_aniso_8": 0.17560690641403198
+    },
+    "native_float_linear_max_error": 0,
+    "native_same_image_historical_matches": [
+      "linear_aniso_2",
+      "linear_aniso_4",
+      "linear_aniso_8",
+      "linear_aniso_16"
+    ],
+    "original_resource_binding_verified": false,
+    "original_source_acquired": false,
+    "production": false,
+    "quality_restored": true,
+    "same_historical_driver_verified": false,
+    "same_installed_icd_and_loader_file_fingerprints": true,
+    "scope": "authored_unity_same_image_native_sampler_basis_discriminator",
+    "unity_basis_lanes": 8320,
+    "unity_draws": 2080,
+    "unity_float_routes": {
+      "default_A": {
+        "associated_linear": {
+          "historical_matches": 72,
+          "linear_matches": 40,
+          "linear_max": 0.17560690641403198,
+          "native_matches": [
+            "linear_aniso_2",
+            "linear_aniso_4",
+            "linear_aniso_8",
+            "linear_aniso_16"
+          ],
+          "point_vectors": 2
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      },
+      "default_A2": {
+        "associated_linear": {
+          "historical_matches": 72,
+          "linear_matches": 40,
+          "linear_max": 0.17560690641403198,
+          "native_matches": [
+            "linear_aniso_2",
+            "linear_aniso_4",
+            "linear_aniso_8",
+            "linear_aniso_16"
+          ],
+          "point_vectors": 2
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      },
+      "default_A3": {
+        "associated_linear": {
+          "historical_matches": 72,
+          "linear_matches": 40,
+          "linear_max": 0.17560690641403198,
+          "native_matches": [
+            "linear_aniso_2",
+            "linear_aniso_4",
+            "linear_aniso_8",
+            "linear_aniso_16"
+          ],
+          "point_vectors": 2
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      },
+      "disable_B": {
+        "associated_linear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      },
+      "enable_level16_B": {
+        "associated_linear": {
+          "historical_matches": 72,
+          "linear_matches": 40,
+          "linear_max": 0.17560690641403198,
+          "native_matches": [
+            "linear_aniso_2",
+            "linear_aniso_4",
+            "linear_aniso_8",
+            "linear_aniso_16"
+          ],
+          "point_vectors": 2
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      },
+      "enable_level1_A": {
+        "associated_linear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      },
+      "enable_level1_A2": {
+        "associated_linear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      },
+      "force_level16": {
+        "associated_linear": {
+          "historical_matches": 72,
+          "linear_matches": 40,
+          "linear_max": 0.17560690641403198,
+          "native_matches": [
+            "linear_aniso_2",
+            "linear_aniso_4",
+            "linear_aniso_8",
+            "linear_aniso_16"
+          ],
+          "point_vectors": 2
+        },
+        "associated_point": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "inline_linear_on_point_texture": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        },
+        "inline_point_on_linear_texture": {
+          "historical_matches": 0,
+          "linear_matches": 48,
+          "linear_max": 0.75,
+          "native_matches": [
+            "nearest"
+          ],
+          "point_vectors": 26
+        },
+        "manual_load_bilinear": {
+          "historical_matches": 8,
+          "linear_matches": 104,
+          "linear_max": 0,
+          "native_matches": [
+            "linear_no_aniso",
+            "linear_aniso_1",
+            "manual_load_bilinear"
+          ],
+          "point_vectors": 10
+        }
+      }
+    },
+    "unity_version": "2021.3.45f2"
+  },
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "actual_observed": true,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Re-run exact earlier authored named-resource shader/draw fixture 47398482657 with scoped quality Disable B and restoration A2, retaining tolerance and unchanged shaders/CB/texture identity, to establish whether all 192 named-resource lanes match in B. Record actual native sampler descriptor creation and bound sampler linkage separately if possible. Do not globally change original anisotropy semantics or claim original-game correction."
+}
