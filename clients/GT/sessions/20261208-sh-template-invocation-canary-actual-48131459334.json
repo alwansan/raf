@@ -1,0 +1,258 @@
+{
+  "status": "ACTUAL_AUTHORED_TEMPLATE_PUSH_INVOCATION_CALIBRATION_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48131459334,
+  "job": 147708438804,
+  "head": "261fc2d2523418d909d7d9a375826e07194f6ec0",
+  "artifact": 16198064278,
+  "artifact_sha256": "sha256:40c86aee816d405dd36c6840ee246a4aa4f99a22e3dd21f07b5da921267811d0",
+  "conclusion": "success",
+  "controls_passed": 14,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prior_failure_run": 48131384319,
+  "guard_runs": [
+    {
+      "run": 48131459366,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "observed": {
+    "XAPK": false,
+    "baseline_and_observed_completed": 6,
+    "complete_api_coverage_verified": false,
+    "core_khr_alias_counts_verified": true,
+    "descriptor_values_verified": false,
+    "device": false,
+    "disabled_push_procs_rejected": true,
+    "exact_invocations": 10,
+    "lookup_only_zero_calls": true,
+    "modes": {
+      "calls": {
+        "vkCmdPushDescriptorSetKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkCmdPushDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 2,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 2,
+          "successful_create": 2
+        },
+        "vkCreateDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 1
+        },
+        "vkDestroyDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 2,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 2,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplate": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        }
+      },
+      "disabled": {
+        "vkCmdPushDescriptorSetKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCmdPushDescriptorSetWithTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        }
+      },
+      "lookup": {
+        "vkCmdPushDescriptorSetKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCmdPushDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        }
+      }
+    },
+    "original_binding_verified": false,
+    "original_source_acquired": false,
+    "production": false,
+    "query_counts_are_invocation_counts": false,
+    "scope": "authored_cpu_vulkan_template_push_invocation_only",
+    "shader_pixels_verified": false
+  },
+  "independent_log_replay": {
+    "exact_entry_points": 8,
+    "exact_invocations": 10,
+    "successful_create": 3,
+    "returned": 10,
+    "missing_downstream": 0,
+    "lookup_only_observed_lookup": 8,
+    "lookup_only_invocations": 0,
+    "disabled_observed_lookups": 8,
+    "disabled_unavailable_lookups": 5,
+    "disabled_invocations": 0,
+    "scope": "Counts at observer GDPA, not total application lookups; repeated fixture lookup was cached or not forwarded through observer, no assumption of cause."
+  },
+  "evidence_source": "Actual completed CI job logs and artifact metadata; artifact archive not independently downloaded.",
+  "next": "Source-free ordered multi-set bind, dynamic offset ordering and secondary command/pool generations. Maintain separate invocation-only calibration; no original descriptor memory or full-lifetime admission.",
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
