@@ -26,7 +26,7 @@ def canonical(v):
 def geometry_digest(v):
     return sha256(json.dumps(canonical(v),sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
 
-def build_membership(raw,target):
+def build_membership(raw,target,*,with_index=False):
     import yaml
     # Preserve the exact exported path; never infer a build index from levelN.
     markers=list(re.finditer(r"(?m)^--- !u!1045 &-?[0-9]+[ \t]*$",raw))
@@ -41,7 +41,7 @@ def build_membership(raw,target):
         if row["enabled"]:paths.append(row["path"])
     need(len(paths)==len(set(x.casefold() for x in paths)),"duplicate_build_scene")
     need(len(paths)==40 and paths.count(target)==1,"target_not_unique_enabled_original_scene")
-    return len(paths)
+    return (len(paths),paths.index(target)) if with_index else len(paths)
 
 def input_file(p,limit):
     need(p.is_file() and not p.is_symlink() and p.stat().st_size<=limit,"input_path_or_bound")
@@ -148,9 +148,20 @@ def run(a,o):
     need(good,"full_export_material_values_or_textures")
     o["phase"]="original_build_scene_membership"
     rel=path.relative_to(a.project).as_posix()
-    enabled=build_membership(input_file(a.project/"ProjectSettings/EditorBuildSettings.asset",4*1024**2).read_text(encoding="utf-8-sig"),rel)
+    enabled,scene_index=build_membership(input_file(a.project/"ProjectSettings/EditorBuildSettings.asset",4*1024**2).read_text(encoding="utf-8-sig"),rel,with_index=True)
     c=Counter(r[0] for r in d.rows.values())
     need(c[23]>1 and c[114]>0 and len(d.rows)>18,"full_scene_context")
+    if a.private_joined_plan is not None:
+        import os
+        target=a.private_joined_plan.absolute();temp=Path(os.environ["RUNNER_TEMP"]).resolve()
+        need(target.parent.resolve().is_relative_to(temp) and not target.exists() and not target.is_symlink(),"unsafe_joined_plan")
+        private=dict(status="OBSERVED_CASE0_FULL_PROJECT_JOIN",run_id=a.run_id,source_target_identity_exact=True,full_export_renderer_graph_exact=True,
+            material_numeric_keyword_slots_exact=True,enabled_original_scenes=enabled,vertices=12,source_shader_sha=plan["shader_sha"],
+            scene_path=rel,scene_build_index=scene_index,scene_sha=sha256(path.read_bytes()).hexdigest(),renderer_id=rr[1],game_object_id=ego[1],
+            mesh_guid=mm[0],mesh_id=mm[1],material_path=mpath.relative_to(a.project).as_posix(),material_sha=sha256(raw).hexdigest(),
+            material_pointer=list(mp),shader_pointer=list(sp))
+        with target.open("x",encoding="utf8") as f:json.dump(private,f,sort_keys=True)
+        target.chmod(0o600)
     o.update(status="OBSERVED_CASE0_FULL_PROJECT_JOIN",phase="complete",
              original_inputs_verified=134,export_instance_exact=True,enabled_original_scenes=enabled,
              target_in_enabled_build_scenes=True,full_scene_documents=len(d.rows),
@@ -162,7 +173,7 @@ def run(a,o):
 def main():
     p=argparse.ArgumentParser()
     for k in ("locator","restore","source","project","w1","b02","renderer","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--run-id",required=True);a=p.parse_args()
+    p.add_argument("--run-id",required=True);p.add_argument("--private-joined-plan",type=Path);a=p.parse_args()
     o=dict(status="INCONCLUSIVE",phase="input",run_id=a.run_id,APK=False,XAPK=False,production_modified=False,original_payload_exported=False,game_runtime=False)
     try:run(a,o)
     except Exception as e:
@@ -183,6 +194,7 @@ class Controls(unittest.TestCase):
     def test_enabled_membership(self):
         paths=["Assets/Test"+str(i)+".unity" for i in range(40)]
         self.assertEqual(build_membership(self.table(paths),paths[29]),40)
+        self.assertEqual(build_membership(self.table(paths),paths[29],with_index=True),(40,29))
         with self.assertRaisesRegex(ValueError,"target_not_unique"):build_membership(self.table(paths),"Assets/Other.unity")
     def test_reject_duplicate(self):
         paths=["Assets/Test"+str(i)+".unity" for i in range(40)]
