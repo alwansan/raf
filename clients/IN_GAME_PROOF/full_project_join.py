@@ -123,8 +123,10 @@ def run(a,o):
     path=ix[rr[0]][0]
     need(path.suffix==".unity" and path.resolve().is_relative_to(a.project.resolve()),"not_original_scene_file")
     o["phase"]="full_scene_document_read"
-    reader,_=tx.join.safe_scene_reader(path)
-    d=scope.hier.SceneDocs(reader(path,tx.join.LIMIT))
+    from clients.IN_GAME_PROOF import full_scene_reader as full_reader
+    o["full_scene_file_bytes"]=path.stat().st_size
+    d=full_reader.read_docs(path,scope.hier.SceneDocs)
+    o["full_scene_index_documents"]=len(d.rows)
     o["phase"]="target_renderer_document_edges"
     er=scope.scene.scene_edge_doc(d,rr[1],23);ef=scope.scene.scene_edge_doc(d,ff[1],33)
     ego=scope.graph.actual_key(er["m_GameObject"],rr[0])
@@ -157,7 +159,7 @@ def run(a,o):
         need(target.parent.resolve().is_relative_to(temp) and not target.exists() and not target.is_symlink(),"unsafe_joined_plan")
         private=dict(status="OBSERVED_CASE0_FULL_PROJECT_JOIN",run_id=a.run_id,source_target_identity_exact=True,full_export_renderer_graph_exact=True,
             material_numeric_keyword_slots_exact=True,enabled_original_scenes=enabled,vertices=12,source_shader_sha=plan["shader_sha"],
-            scene_path=rel,scene_build_index=scene_index,scene_sha=sha256(path.read_bytes()).hexdigest(),renderer_id=rr[1],game_object_id=ego[1],
+            scene_path=rel,scene_build_index=scene_index,scene_sha=d.text.sha256,renderer_id=rr[1],game_object_id=ego[1],
             mesh_guid=mm[0],mesh_id=mm[1],material_path=mpath.relative_to(a.project).as_posix(),material_sha=sha256(raw).hexdigest(),
             material_pointer=list(mp),shader_pointer=list(sp))
         with target.open("x",encoding="utf8") as f:json.dump(private,f,sort_keys=True)
@@ -180,6 +182,7 @@ def main():
         # Static authored reason strings only. Never expose exception details,
         # private source identity, paths, or original bytes.
         allowed={"trace_header","mixed_export_instances","empty_requested_keys","requested_trace_missing_or_ambiguous","target_trace_row_shape","target_trace_nonexportable","selected_w1_b02_mismatch","target_renderer_not_physical","target_renderer_alias","target_texture_alias","trace_pointer_shape","trace_source_shape","unique_export_renderer_filter_mesh","renderer_filter_scene","material_export","shader_export","full_export_textures","physical_export_targets","not_original_scene_file","exported_scene_renderer_graph","exported_target_material_slot","target_hierarchy_active","full_export_geometry_mismatch","material_document","material_export_shader_pointer","full_export_material_values_or_textures","build_settings_document","build_settings_shape","build_settings_rows","build_settings_row","duplicate_build_scene","target_not_unique_enabled_original_scene","full_scene_context","unsafe_or_excessive_export","invalid_or_duplicate_export_meta","input_path_or_bound","private_locator_history","source_scene_owner","source_renderer_binding","source_payload_identity","source_shader_binding","source_texture_identity","full_input_authentication"}
+        allowed.update({"full_scene_path","full_scene_file_bound","full_scene_line_bound","full_scene_yaml_preamble","full_scene_header_shape","full_scene_anchor_shape","full_scene_duplicate_anchor","full_scene_document_budget","full_scene_changed","full_scene_no_documents","full_scene_body_bound","scene_hierarchy_contract","unsafe_joined_plan"})
         o.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in allowed else "private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n")
     print("IN_GAME_FULL_PROJECT_JOIN "+json.dumps(o,sort_keys=True))
