@@ -97,7 +97,7 @@ public static class Wm01AstcMaterialImport {
      Need(p!=null&&p.run_id==run&&p.materials.Length==4&&p.textures.Length==13&&p.files.Length==42&&p.files.Select(x=>x.path).Distinct().Count()==42);
      for(int k=0;k<4;k++)Need(p.materials[k].case_index==k&&p.materials[k].a_slots.Length==9&&p.materials[k].b_slots.Length==9);
      r.phase="private_copy";
-     foreach(var x in p.files){string src=Join(Path.Combine(root,"payload"),x.path),dest=Join(project,x.path);Need(File.Exists(src)&&Sha(src)==x.sha256&&!File.Exists(dest));File.Copy(src,dest,false);}
+     foreach(var x in p.files){string src=Join(Path.Combine(root,"payload"),x.path),dest=Join(project,x.path);Need(File.Exists(src)&&Sha(src)==x.sha256&&!File.Exists(dest));Directory.CreateDirectory(Path.GetDirectoryName(dest));File.Copy(src,dest,false);}
      copied=true;AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
      foreach(var name in new[]{"A","B","A_rollback"}){
        bool b=name=="B";r.phase=name;SetArm(p,root,project,b);var arm=new Arm{name=name};r.arms.Add(arm);Observe(p,root,project,arm,b);
