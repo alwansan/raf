@@ -1,4 +1,5 @@
 # Two distinct ready materials, one shared source acquisition and one candidate. No production admission.
+# Retry after actual 48181419495 metadata merge failure: bounded lists held separately; source-free regression first.
 name: WHITE MESH two distinct materials shared-source Android raster
 on:
   push:
