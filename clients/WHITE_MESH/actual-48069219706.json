@@ -1,0 +1,41 @@
+{
+  "run_id": 48069219706,
+  "job_id": 147487270230,
+  "head_sha": "5344f8261c6ed324e73dde27aa988f256db95fd2",
+  "conclusion": "success",
+  "successful_steps": 12,
+  "inherited_controls": 9,
+  "authored_controls": 4,
+  "native_fixture_cases": 10,
+  "native_fixture_passed": true,
+  "source_free": true,
+  "host_compile_verified": true,
+  "android_compile_verified": true,
+  "ndk": "27.2.12479018",
+  "abi": "x86_64",
+  "target_api": 30,
+  "required_symbols_verified": true,
+  "real_vulkan": false,
+  "actual_guest": false,
+  "actual_unresolved_reason_observed": false,
+  "artifact": {
+    "id": 16171577541,
+    "size_bytes": 1052,
+    "digest": "sha256:c1ccd40db9624fd023e7094ea238ed0ae00bf65212f5d9776c22fe2639755244",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_source_packet": false,
+    "actual_unresolved_reason_observed": false,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_module_identity_verified": false,
+    "production_modified": false,
+    "status": "AUTHORED_ROUTE_REASON_CONTROLS"
+  }
+}
