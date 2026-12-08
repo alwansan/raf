@@ -1,0 +1,660 @@
+{
+  "status": "ACTUAL_ORIGINAL_PROVIDER_AUTO_REFERENCE_ABA_CAUSAL_COMPILE_PASS",
+  "base": "8ebe6f000105ac76c97971b7104420c3b2556fdc",
+  "prior_run": 47953050922,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-compile-interaction-actual-47953050922.json",
+  "prior_receipt_blob": "2ecb602e2cd2e396a2ec283c79b98fdaed3f44f8",
+  "source": "scripts/gt_gradient_original_provider_reference_ablation.py",
+  "source_blob": "5830029127f9e3a4d7c8699f9fe63b49db48af9a",
+  "workflow": ".github/workflows/raft-gt-gradient-original-provider-reference-ablation.yml",
+  "workflow_blob": "2f3576a9ac41263f70803493e4d158c1e60b8ade",
+  "planned_new_controls": 15,
+  "planned_bash_run_blocks": 15,
+  "scope": "Exact original 21-provider isolated compiler interaction replay, select unique missing-member candidate privately, snapshot all generated PluginImporter metadata. Fresh A1/B/A2 projects with all DLL bytes unchanged and all 20 other plugin metas exact; B toggles only candidate isExplicitlyReferenced 0->1, A2 restores exact original meta. Capture bounded actual InputSystem response-file reference presence where available, no asserted symbol binding. No source asset acquisition, player or production import.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Actual A/B/A compiler failure/success/failure and exact candidate reference removed/restored, all 21 original DLLs and noncandidate metadata unchanged. Reacquire private candidate via exact A1 replay only, reuse proven one-bit PluginImporter projection for original isolated Gradient asset import with full original payload and export identity preserved. No player/scene/production admission.",
+  "head": "e22bf6b74ae37d82dddbab176dba336c6ae4fb9e",
+  "run": 47954581758,
+  "job": 147101153118,
+  "artifact": 16119629833,
+  "artifact_sha256": "1c536eebadd59a4101cf8e9af98cb6208e966afc335115a7962ad9d51f5b5c15",
+  "conclusion": "success",
+  "runner_guard_run": 47954581357,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47954581419,
+  "plan_guard_conclusion": "success",
+  "controls_passed": 15,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-ablation-prepared.json",
+  "prepared_receipt_blob": "21d787071f79580b774de9dedf18c9ea2efb5a54",
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-ablation-actual-47954581758.json",
+  "observed": {
+    "XAPK": false,
+    "a2_exact_a1_aggregate": true,
+    "actual_original_import_verified": false,
+    "arms": [
+      {
+        "all_21_metadata_expected_exact": true,
+        "arm": "A1",
+        "candidate_auto_reference_disabled": false,
+        "distinct_error_pairs": 1,
+        "historical_error_pairs_reproduced": 1,
+        "inputsystem_response_reference_counts": [
+          0,
+          1
+        ],
+        "original_21_dlls_exact": true,
+        "other_20_metadata_exact": true,
+        "provider_report": {
+          "XAPK": false,
+          "actual_original_import_verified": false,
+          "candidate_only": true,
+          "causal_conflict_verified": false,
+          "compiler_symbol_resolution_verified": false,
+          "device": false,
+          "distinct_parsed_package_cs0117_name_pairs": 1,
+          "editor_log": {
+            "allowlisted_package_locations": [
+              [
+                "com.unity.inputsystem",
+                "CS0117",
+                440,
+                33
+              ]
+            ],
+            "compilation_failed": true,
+            "compiler_codes": [
+              "CS0117"
+            ],
+            "compiler_error_lines": 2,
+            "location_categories": [
+              "com.unity.ugui",
+              "com.unity.textmeshpro",
+              "com.unity.inputsystem",
+              "builtin_module",
+              "other_package",
+              "authored_probe",
+              "other"
+            ],
+            "location_counts": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "present": true,
+            "within_bound": true
+          },
+          "editor_outcome": "failure",
+          "editor_stdout": {
+            "allowlisted_package_locations": [],
+            "compilation_failed": true,
+            "compiler_codes": [],
+            "compiler_error_lines": 0,
+            "location_categories": [
+              "com.unity.ugui",
+              "com.unity.textmeshpro",
+              "com.unity.inputsystem",
+              "builtin_module",
+              "other_package",
+              "authored_probe",
+              "other"
+            ],
+            "location_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "present": true,
+            "within_bound": true
+          },
+          "external_dependencies": 33,
+          "guard_verified": true,
+          "input_pin_states": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "metadata": {
+            "external_original_public_type_rows": 3573,
+            "plugin_duplicate_full_names": 0,
+            "plugin_external_original_full_name_overlap": 0,
+            "plugin_public_type_rows": 4955
+          },
+          "original_external_providers_present": 33,
+          "original_plugins": 21,
+          "original_plugins_rehashed_unchanged": true,
+          "phase_diagnostics": {
+            "byte_states": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "manifest_deltas": [
+              {
+                "added_dependency_counts": [
+                  0,
+                  0
+                ],
+                "extra_top_level_keys": 0,
+                "requested_module_counts": [
+                  31,
+                  0,
+                  0
+                ],
+                "requested_package_states": [
+                  0,
+                  0,
+                  0
+                ],
+                "valid": true
+              },
+              {
+                "added_dependency_counts": [
+                  0,
+                  1
+                ],
+                "extra_top_level_keys": 0,
+                "requested_module_counts": [
+                  31,
+                  0,
+                  0
+                ],
+                "requested_package_states": [
+                  0,
+                  0,
+                  0
+                ],
+                "valid": true
+              }
+            ],
+            "phase_names": [
+              "before_target_editor",
+              "after_target_editor"
+            ],
+            "version_line_exact": [
+              true,
+              true
+            ]
+          },
+          "plugin_vs_original_external_candidate_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "production": false,
+          "requested_package_versions_exact": [
+            true,
+            true,
+            true
+          ],
+          "scope": "exact_21_original_plugins_fixed_package_compile_only",
+          "smoke_executed": false,
+          "strict_original_import_admitted": false,
+          "type_member_name_categories": [
+            "no_matching_type_name",
+            "ambiguous_type_name",
+            "unique_type_name_member_not_found",
+            "unique_type_name_member_name_found"
+          ]
+        }
+      },
+      {
+        "all_21_metadata_expected_exact": true,
+        "arm": "B",
+        "candidate_auto_reference_disabled": true,
+        "distinct_error_pairs": 0,
+        "historical_error_pairs_reproduced": 0,
+        "inputsystem_response_reference_counts": [
+          1,
+          0
+        ],
+        "original_21_dlls_exact": true,
+        "other_20_metadata_exact": true,
+        "provider_report": {
+          "XAPK": false,
+          "actual_original_import_verified": false,
+          "candidate_only": true,
+          "causal_conflict_verified": false,
+          "compiler_symbol_resolution_verified": false,
+          "device": false,
+          "distinct_parsed_package_cs0117_name_pairs": 0,
+          "editor_log": {
+            "allowlisted_package_locations": [],
+            "compilation_failed": false,
+            "compiler_codes": [],
+            "compiler_error_lines": 0,
+            "location_categories": [
+              "com.unity.ugui",
+              "com.unity.textmeshpro",
+              "com.unity.inputsystem",
+              "builtin_module",
+              "other_package",
+              "authored_probe",
+              "other"
+            ],
+            "location_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "present": true,
+            "within_bound": true
+          },
+          "editor_outcome": "success",
+          "editor_stdout": {
+            "allowlisted_package_locations": [],
+            "compilation_failed": false,
+            "compiler_codes": [],
+            "compiler_error_lines": 0,
+            "location_categories": [
+              "com.unity.ugui",
+              "com.unity.textmeshpro",
+              "com.unity.inputsystem",
+              "builtin_module",
+              "other_package",
+              "authored_probe",
+              "other"
+            ],
+            "location_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "present": true,
+            "within_bound": true
+          },
+          "external_dependencies": 33,
+          "guard_verified": true,
+          "input_pin_states": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "metadata": {
+            "external_original_public_type_rows": 3573,
+            "plugin_duplicate_full_names": 0,
+            "plugin_external_original_full_name_overlap": 0,
+            "plugin_public_type_rows": 4955
+          },
+          "original_external_providers_present": 33,
+          "original_plugins": 21,
+          "original_plugins_rehashed_unchanged": true,
+          "phase_diagnostics": {
+            "byte_states": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "manifest_deltas": [
+              {
+                "added_dependency_counts": [
+                  0,
+                  0
+                ],
+                "extra_top_level_keys": 0,
+                "requested_module_counts": [
+                  31,
+                  0,
+                  0
+                ],
+                "requested_package_states": [
+                  0,
+                  0,
+                  0
+                ],
+                "valid": true
+              },
+              {
+                "added_dependency_counts": [
+                  0,
+                  1
+                ],
+                "extra_top_level_keys": 0,
+                "requested_module_counts": [
+                  31,
+                  0,
+                  0
+                ],
+                "requested_package_states": [
+                  0,
+                  0,
+                  0
+                ],
+                "valid": true
+              }
+            ],
+            "phase_names": [
+              "before_target_editor",
+              "after_target_editor"
+            ],
+            "version_line_exact": [
+              true,
+              true
+            ]
+          },
+          "plugin_vs_original_external_candidate_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "production": false,
+          "requested_package_versions_exact": [
+            true,
+            true,
+            true
+          ],
+          "scope": "exact_21_original_plugins_fixed_package_compile_only",
+          "smoke_executed": true,
+          "strict_original_import_admitted": false,
+          "type_member_name_categories": [
+            "no_matching_type_name",
+            "ambiguous_type_name",
+            "unique_type_name_member_not_found",
+            "unique_type_name_member_name_found"
+          ]
+        }
+      },
+      {
+        "all_21_metadata_expected_exact": true,
+        "arm": "A2",
+        "candidate_auto_reference_disabled": false,
+        "distinct_error_pairs": 1,
+        "historical_error_pairs_reproduced": 1,
+        "inputsystem_response_reference_counts": [
+          0,
+          1
+        ],
+        "original_21_dlls_exact": true,
+        "other_20_metadata_exact": true,
+        "provider_report": {
+          "XAPK": false,
+          "actual_original_import_verified": false,
+          "candidate_only": true,
+          "causal_conflict_verified": false,
+          "compiler_symbol_resolution_verified": false,
+          "device": false,
+          "distinct_parsed_package_cs0117_name_pairs": 1,
+          "editor_log": {
+            "allowlisted_package_locations": [
+              [
+                "com.unity.inputsystem",
+                "CS0117",
+                440,
+                33
+              ]
+            ],
+            "compilation_failed": true,
+            "compiler_codes": [
+              "CS0117"
+            ],
+            "compiler_error_lines": 2,
+            "location_categories": [
+              "com.unity.ugui",
+              "com.unity.textmeshpro",
+              "com.unity.inputsystem",
+              "builtin_module",
+              "other_package",
+              "authored_probe",
+              "other"
+            ],
+            "location_counts": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "present": true,
+            "within_bound": true
+          },
+          "editor_outcome": "failure",
+          "editor_stdout": {
+            "allowlisted_package_locations": [],
+            "compilation_failed": true,
+            "compiler_codes": [],
+            "compiler_error_lines": 0,
+            "location_categories": [
+              "com.unity.ugui",
+              "com.unity.textmeshpro",
+              "com.unity.inputsystem",
+              "builtin_module",
+              "other_package",
+              "authored_probe",
+              "other"
+            ],
+            "location_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "present": true,
+            "within_bound": true
+          },
+          "external_dependencies": 33,
+          "guard_verified": true,
+          "input_pin_states": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "metadata": {
+            "external_original_public_type_rows": 3573,
+            "plugin_duplicate_full_names": 0,
+            "plugin_external_original_full_name_overlap": 0,
+            "plugin_public_type_rows": 4955
+          },
+          "original_external_providers_present": 33,
+          "original_plugins": 21,
+          "original_plugins_rehashed_unchanged": true,
+          "phase_diagnostics": {
+            "byte_states": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "manifest_deltas": [
+              {
+                "added_dependency_counts": [
+                  0,
+                  0
+                ],
+                "extra_top_level_keys": 0,
+                "requested_module_counts": [
+                  31,
+                  0,
+                  0
+                ],
+                "requested_package_states": [
+                  0,
+                  0,
+                  0
+                ],
+                "valid": true
+              },
+              {
+                "added_dependency_counts": [
+                  0,
+                  1
+                ],
+                "extra_top_level_keys": 0,
+                "requested_module_counts": [
+                  31,
+                  0,
+                  0
+                ],
+                "requested_package_states": [
+                  0,
+                  0,
+                  0
+                ],
+                "valid": true
+              }
+            ],
+            "phase_names": [
+              "before_target_editor",
+              "after_target_editor"
+            ],
+            "version_line_exact": [
+              true,
+              true
+            ]
+          },
+          "plugin_vs_original_external_candidate_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "production": false,
+          "requested_package_versions_exact": [
+            true,
+            true,
+            true
+          ],
+          "scope": "exact_21_original_plugins_fixed_package_compile_only",
+          "smoke_executed": false,
+          "strict_original_import_admitted": false,
+          "type_member_name_categories": [
+            "no_matching_type_name",
+            "ambiguous_type_name",
+            "unique_type_name_member_not_found",
+            "unique_type_name_member_name_found"
+          ]
+        }
+      }
+    ],
+    "candidate_reference_response_delta_observed": true,
+    "compiler_symbol_resolution_verified": false,
+    "device": false,
+    "editor_outcomes": [
+      "failure",
+      "success",
+      "failure"
+    ],
+    "exact_package_versions_all_arms": true,
+    "historical_error_pairs": [
+      1,
+      0,
+      1
+    ],
+    "isolated_auto_reference_compile_effect_verified": true,
+    "production": false,
+    "scope": "same_run_single_original_plugin_auto_reference_aba_compile_only",
+    "smoke_executed": [
+      false,
+      true,
+      false
+    ],
+    "strict_original_import_admitted": false
+  }
+}
