@@ -197,6 +197,8 @@ def observe(source,chosen,progress=None,inspection_hook=None):
         details={} if inspection_hook is not None else None
         export_audit(project,w,t,key,matches,hits,stats,progress,details)
         if inspection_hook is not None:
+            # Source access and known ordered five identities stay in-memory only.
+            details.update(source=src,known_ordered=tuple(captured))
             inspection=inspection_hook(project,w,t,key,matches,hits,stats,details,progress)
             progress["phase"]="inspection_metadata_merge"
             stats=merge_inspection(stats,inspection)
