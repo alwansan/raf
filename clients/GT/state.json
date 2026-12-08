@@ -586,7 +586,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "Actual 47954581758 PASS: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-ablation-actual-47954581758.json; exact A/B/A failure/success/failure and real compiler response reference removal/restoration, 21 DLLs and 20 noncandidate metas exact. Prepared actual isolated original asset import with one-bit candidate meta projection clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-import-prepared.json; strict import, source binding, scene and runtime not yet admitted.",
+    "next": "Actual 47956006965: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-import-actual-47956006965.json; clean compile confirmed, candidate reference absent, 21 DLLs and 21 expected metas exact, original export exact, script_lookup fails before active import. Prepared isolated original assembly/MonoScript lookup clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-script-lookup-diagnostic-prepared.json; no full export repeat or runtime/scene admission.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,

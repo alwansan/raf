@@ -1,0 +1,176 @@
+{
+  "status": "ACTUAL_ORIGINAL_GRADIENT_EDITOR_COMPILE_FIX_REPLAYED_SCRIPT_LOOKUP_BLOCKED",
+  "base": "e22bf6b74ae37d82dddbab176dba336c6ae4fb9e",
+  "prior_run": 47954581758,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-ablation-actual-47954581758.json",
+  "prior_receipt_blob": "18a350b6db4496bcec4e05f40e23b9f91a2888fc",
+  "source": "scripts/gt_gradient_original_provider_reference_import.py",
+  "source_blob": "677e7adaddb6e262bee34f0a70777d4709e18f9f",
+  "workflow": ".github/workflows/raft-gt-gradient-original-provider-reference-import.yml",
+  "workflow_blob": "1f38420358e0b04d31dadfc6317a18e3845b3266",
+  "planned_new_controls": 6,
+  "planned_bash_run_blocks": 25,
+  "scope": "Reacquire exact private A1 candidate only, authenticate actual causal A/B/A receipt, then perform full original source/export replay and isolated original Gradient asset import using unchanged original 21 DLLs. Apply proven one-bit metadata projection with 20 noncandidate metadata exact, pin all 21 metadata and verify post editor plus actual response references. Retain existing original import verifier and explicit diagnostic remap distinction. No player or production binding admission.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Compilation now clean and exact one-bit projection reverified, target MonoScript lookup failed before any import. Do not repeat full export. In private original 21-provider diagnostic, reproduce A1 and apply proven B; inventory exact target loaded assembly identity, byte hash, reflection type and Unity MonoScript database, plugin compatibility, runtime/editor script index (if available). No private names or source assets, no runtime or import admission.",
+  "head": "a7717cd4c15c5f08445c4922997259b2cc5442c5",
+  "run": 47956006965,
+  "job": 147106025562,
+  "artifact": 16122170932,
+  "artifact_sha256": "1f669c783bccf01153aa3f22a64e58eecd77856f1ed6c9dada4a33714de675aa",
+  "conclusion": "failure",
+  "runner_guard_run": 47956006925,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 47956007009,
+  "plan_guard_conclusion": "success",
+  "controls_passed": 6,
+  "prior_a1_exact_replay": true,
+  "original_export_exact_replay": true,
+  "metadata_independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-import-prepared.json",
+  "prepared_receipt_blob": "c335b48d82d7bdf57244df082fe8f38521ae338f",
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-provider-reference-import-actual-47956006965.json",
+  "observed": {
+    "XAPK": false,
+    "active_gradient_import_verified": false,
+    "counts": {
+      "alphaCountExact": 0,
+      "alphaTimesQuantizedExact": 0,
+      "alphaValuesExact": 0,
+      "arrays": 0,
+      "colorCountExact": 0,
+      "colorTimesQuantizedExact": 0,
+      "colorValuesExact": 0,
+      "gradients": 0,
+      "modeExact": 0
+    },
+    "destination_kind": 1,
+    "device": false,
+    "diagnostic_remap_only": false,
+    "editor_failure_stage": "script_lookup",
+    "editor_guard": true,
+    "editor_outcome": "failure",
+    "editor_result_present": true,
+    "external_dependencies": 33,
+    "flags": {
+      "assetClassExact": false,
+      "assetGuidExact": false,
+      "assetLocalIdExact": false,
+      "assetMetaExact": false,
+      "assetScriptExact": false,
+      "completed": false,
+      "guardVerified": true,
+      "originalPluginBytes": true,
+      "originalPointerUnchanged": false,
+      "projectionPointerChanged": false,
+      "scriptClassExact": false,
+      "scriptTupleKnown": false,
+      "sourcePrivateUnchanged": false
+    },
+    "full_scene_import_verified": false,
+    "input_drift": 0,
+    "managed_dlls_rehashed": 21,
+    "original_export_unchanged": true,
+    "original_plugin_meta_exact": false,
+    "original_private_unchanged": true,
+    "production": false,
+    "runtime_reachability_verified": false,
+    "unchanged_export_script_binding_verified": false
+  },
+  "diagnostic": {
+    "XAPK": false,
+    "device": false,
+    "editor_log": {
+      "assembly_load_failure": false,
+      "authored_locations": [],
+      "compilation_failed": false,
+      "compiler_codes": [],
+      "compiler_error_lines": 0,
+      "location_categories": [
+        "authored_probe",
+        "package",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        0
+      ],
+      "method_missing": false,
+      "present": true,
+      "within_bound": true
+    },
+    "editor_outcome": "failure",
+    "editor_result_file_present": true,
+    "editor_stdout": {
+      "assembly_load_failure": false,
+      "authored_locations": [],
+      "compilation_failed": false,
+      "compiler_codes": [],
+      "compiler_error_lines": 0,
+      "location_categories": [
+        "authored_probe",
+        "package",
+        "other"
+      ],
+      "location_counts": [
+        0,
+        0,
+        0
+      ],
+      "method_missing": false,
+      "present": true,
+      "within_bound": true
+    },
+    "private_stage_marker_present": true,
+    "production": false,
+    "scope": "bounded_editor_failure_diagnostic_no_private_payload",
+    "verification_failure": "none",
+    "verification_report_present": true
+  },
+  "metadata_observed": {
+    "XAPK": false,
+    "all_21_metadata_inputs_pinned": true,
+    "candidate_meta_exact_one_bit_projection": true,
+    "candidate_reference_absence_observed": true,
+    "device": false,
+    "inputsystem_response_reference_counts": [
+      1,
+      0
+    ],
+    "manifest_delta": {
+      "added_dependency_counts": [
+        0,
+        1
+      ],
+      "extra_top_level_keys": 0,
+      "requested_module_counts": [
+        31,
+        0,
+        0
+      ],
+      "requested_package_states": [
+        0,
+        0,
+        0
+      ],
+      "valid": true
+    },
+    "noncandidate_metas_exact": 20,
+    "original_dlls_exact": 21,
+    "prior_causal_compile_effect_replayed": true,
+    "production": false,
+    "requested_package_versions_exact": [
+      true,
+      true,
+      true
+    ],
+    "scope": "isolated_original_asset_import_proven_auto_reference_meta_projection",
+    "strict_package_byte_gate_unchanged": true
+  }
+}
