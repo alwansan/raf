@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL_ORIGINAL_DERIVED_PASS0_QUALITY_ABA_DIAGNOSTIC_PASS",
+  "as_of": "2026-12-09 Baghdad",
+  "run": 48177523006,
+  "job": 147871403862,
+  "head": "b36a59c14a975ecc7eea1616329734d737890d28",
+  "artifact": [
+    {
+      "id": 16224509773,
+      "name": "gt-priority-native-sh-original-quality-safe",
+      "expired": false
+    }
+  ],
+  "guard_run": 48177522792,
+  "guard_conclusion": "success",
+  "controls_passed": [
+    11,
+    12
+  ],
+  "prior_named_run": 48175619222,
+  "prior_stage_run": 48170907552,
+  "prior_target_run": 47995353167,
+  "source_admission": {
+    "native_mips_sampler_identity_exact": 507,
+    "material_saved_texture_links_and_uv_exact": 201,
+    "all_three_isolated_explicit_math_draw_witnesses_exact": true
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_vulkan_descriptor_binding_observed": false,
+    "actual_vulkan_sampler_descriptor_observed": false,
+    "arms": 12,
+    "bit_exact_repeat_vectors": 147456,
+    "bit_exact_restore_vectors": 147456,
+    "changed_coverage_outside_geometry": 0,
+    "changed_frames": 36,
+    "coefficient_response_arms": 12,
+    "comparison_vectors": 294912,
+    "coverage_added": 24,
+    "coverage_removed": 216,
+    "device": false,
+    "exact_managed_texture_state_restored": true,
+    "frames": 36,
+    "game_render_verified": false,
+    "max_quality_intervention_error": 1.1136823305860162,
+    "original_binary_module_identity_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_packet_replayed": true,
+    "original_output_causality_verified": false,
+    "original_payload_exported": false,
+    "original_quality_histogram": [
+      0,
+      0,
+      36
+    ],
+    "original_quality_setting_changed_in_production": false,
+    "original_resource_binding_verified": false,
+    "original_source_packet_replayed": true,
+    "production": false,
+    "readback_vectors": 884736,
+    "repeat_restore_within_historical_tolerance_vectors": 294912,
+    "rgb_changed": 9632,
+    "rgb_changed_frames": 36,
+    "rgba_changed": 9632,
+    "scope": "original_derived_exact_state_pass0_isolated_quality_intervention",
+    "texture_property_occurrence_counts": [
+      180,
+      96,
+      0,
+      96,
+      0,
+      0,
+      0,
+      96,
+      0
+    ],
+    "witnesses": 3
+  },
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "actual_observed": true,
+  "diagnostic_only": true,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Do not repeat the original quality A/B/A or count-only capture. First calibrate metadata-only VkSampler create/destroy and descriptor sampler association on authored CPU Vulkan, including anisotropy enabled/disabled, immutable samplers, separate/combined descriptors, template and direct updates, generations and explicit unsupported cases. No payload reads from original. Then use bounded source-derived per-resource discrimination only if calibration passes; retain original production quality and independent G4/G6 work."
+}
