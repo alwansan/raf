@@ -52,7 +52,7 @@ def project(v,f,saved,scope):
         case0_orphan_fragment=sum(k&scope==saved[0] for k in set(f)-paired),fifth_orphan_fragment=sum(k&scope==saved[1] for k in set(f)-paired),
         **{k:stats[k] for k in ("vertex_code_changed","fragment_code_changed","vertex_parameter_changed","fragment_parameter_changed","both_stages_and_parameters_identical")})
 
-def route_measure(source,rows):
+def route_measure(source,rows,*,orphan_hook=None):
     from scripts.w1_recover_graphics_programs import decoded_platforms,records
     from scripts.w1_recover_depth_passes import stage_variants,variant_key,linked_program
     need(len(rows)==5 and len({r[0] for r in rows})==5 and len({r[1] for r in rows})==1)
@@ -82,6 +82,7 @@ def route_measure(source,rows):
         full=project(vv,ff,pair,union)
         pass_used=project(vv,ff,[k&local for k in pair],local)
         all_projections=domain.projection(paired,set(vv),set(ff),saved,flags)
+        if orphan_hook is not None:orphan_hook(i,v,f,p,ov,of,vv,ff,pair,flags,len(names))
         reports.append(dict(pass_ordinal=i,light_mode=cover.MODES[i],original_paired_keys=len(paired),orphan_vertex=len(ov),orphan_fragment=len(of),case0_fifth_saved_difference_axes_in_pass=len((pair[0]^pair[1])&used),saved_union_projection=full,pass_used_saved_projection=pass_used,all_five_raw_flag_projections=all_projections))
     return dict(source_pair_count=524,source_orphan_vertex_count=private["multi_program_orphan_vs"],source_orphan_fragment_count=private["multi_program_orphan_fs"],source_saved_keyword_counts=[len(x) for x in all_saved],source_saved_undeclared_counts=[len(x-universe) for x in all_saved],case0_fifth_saved_common=len(all_saved[0]&all_saved[4]),case0_only_saved=len(all_saved[0]-all_saved[4]),fifth_only_saved=len(all_saved[4]-all_saved[0]),source_export_saved_keyword_equality=[r[3] for r in rows],passes=reports,actual_engine_selected_route_verified=False,orphan_pairs_synthesized=False,raw_flag_scope_semantics_verified=False)
 
