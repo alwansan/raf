@@ -18,7 +18,7 @@ public static class GTGradientPackageSmoke {
         public int objects,monoScripts,nullClasses,getClassErrors,exactTypes,scriptableTypes,exactBytes,validTuples,pathMatches;
     }
     [Serializable] public class Result {
-        public string run,phase,version,compiledCanarySha;
+        public string run,phase,version,compiledCanarySha,canaryTupleFingerprint;
         public bool completed,pluginImporterPresent,pluginEditorCompatible,pluginAnyPlatform,pluginAndroidCompatible,pluginNative,pluginBytesExact;
         public int failureStage,loadedCanaryAssemblies,loadedCanaryExactBytes,reflectionCanaryTypes,reflectionScriptableTypes;
         public int canaryAllState,canaryRepresentationsState,runtimeIndexState,editorIndexState,sourceControlState;
@@ -40,6 +40,7 @@ public static class GTGradientPackageSmoke {
            String.IsNullOrEmpty(guid)||local==0||AssetDatabase.AssetPathToGUID(path)!=guid||AssetDatabase.GUIDToAssetPath(guid)!=path)return false;
         key.guid=guid;key.local=local;return true;
     }
+    static string Fingerprint(TupleKey k) { using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(System.Text.Encoding.UTF8.GetBytes(k.guid+":"+k.local.ToString(System.Globalization.CultureInfo.InvariantCulture)))).Replace("-","").ToLowerInvariant(); }
     static bool Same(TupleKey a,TupleKey b) { return !String.IsNullOrEmpty(a.guid)&&a.guid==b.guid&&a.local!=0&&a.local==b.local; }
     static Counts Count(UnityEngine.Object[] assets,string full,string asm,string path,string sha,out TupleKey exact) {
         exact=new TupleKey();var c=new Counts();Need(assets!=null&&assets.Length<=200000);c.objects=assets.Length;
@@ -102,6 +103,7 @@ public static class GTGradientPackageSmoke {
                 TupleKey main;var c=Count(new UnityEngine.Object[]{AssetDatabase.LoadAssetAtPath<MonoScript>(path)},CanaryType,CanaryAssembly,path,sha,out main);
                 r.canaryTupleReplay=Exact(r.canaryAll)&&Exact(c)&&Same(all,main);
             }else r.canaryTupleReplay=Exact(r.canaryAll)&&Exact(r.canaryRepresentations)&&Same(all,rep);
+            if(r.canaryTupleReplay)r.canaryTupleFingerprint=Fingerprint(all);
             r.runtimeIndexState=Index("GetAllRuntimeMonoScripts",path,sha,out r.runtimeIndex);
             r.editorIndexState=Index("GetAllEditorMonoScripts",path,sha,out r.editorIndex);
             try {
