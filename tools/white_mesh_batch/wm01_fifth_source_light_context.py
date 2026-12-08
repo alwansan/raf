@@ -173,7 +173,7 @@ class Controls(unittest.TestCase):
             self.assertEqual(read("level0"),"level0")
             with self.assertRaises(ValueError):read("missing")
     def test_empty_scene_inventory(self):
-        g=SimpleNamespace(table={},body=lambda _:{"m_Enabled":True})
+        g=SimpleNamespace(table={3:SimpleNamespace(type=SimpleNamespace(name="MeshRenderer"))},body=lambda _:{"m_Enabled":True})
         q=illumination(g,[dict(case_index=2,row=dict(renderer=3))],{3:dict(chain=[0]*7,layer=0)},"x",{},lambda _:None)
         self.assertEqual(q["source_light_counts"]["light_headers"],0)
         self.assertTrue(q["source_light_counts"]["all_activity_proved"])
