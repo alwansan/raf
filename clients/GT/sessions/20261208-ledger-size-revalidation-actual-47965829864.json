@@ -1,0 +1,32 @@
+{
+  "status": "ACTUAL_BOUNDED_LEDGER_SIZE_REVALIDATION_PASS",
+  "base": "4e61dca4098c12609ad5f34d6492ea899802df83",
+  "failed_guard": 47964641564,
+  "failed_reason": "unsafe_or_oversized_plan_document",
+  "archive": "ledger/20261208-common-01.json",
+  "archive_blob": "fe2622b3476092bc611e1264ea1e759c1ab86982",
+  "archived_common_rows": 7,
+  "logical_per_key_roundtrip": true,
+  "old_parts": 27,
+  "new_parts": 28,
+  "plan_before_after_bytes": [
+    262253,
+    241521
+  ],
+  "state_before_after_bytes": [
+    252927,
+    232195
+  ],
+  "document_bound_bytes": 262144,
+  "guard_code_unchanged": true,
+  "head": "a5696a9f3e6fc709366c365c769df4735c6504d9",
+  "run": 47965829864,
+  "job": 147139306833,
+  "conclusion": "success",
+  "entrypoint_links_valid": true,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
