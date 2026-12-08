@@ -1,0 +1,126 @@
+name: GT authored stage module and layout linkage with exact vertex intervention (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-stage-layout-link-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_stage_layout_link_canary/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_stage_layout_link_canary/
+            /tools/gt_full_b46_native_arrays/sh_multiset_secondary_canary/
+            /tools/gt_full_b46_native_arrays/sh_multiset_observer_canary/
+            /tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp
+            /clients/GT/sessions/20261208-sh-multiset-observer-canary-actual-48135390407.json
+            /clients/GT/sessions/20261208-sh-live-descriptor-slot-prefix-actual-48162523107.json
+      - name: Authenticate prior scoped inputs and run fail-closed stage controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          p=tools/gt_full_b46_native_arrays
+          test "$(git hash-object "$p/sh_framebuffer_canary/main.cpp")" = 05b1244f554764feea1f4b74e7462ddcc3c83aa5
+          test "$(git hash-object "$p/sh_unity_live_graphics_canary/layer.cpp")" = c6979888efcfea9d4e9808c9345b7f879b7a79d1
+          test "$(git hash-object "$p/sh_multiset_secondary_canary/compose.py")" = 1ae709f6c34d753ae0e87b1a59afda383bd64411
+          test "$(git hash-object "$p/sh_multiset_secondary_canary/uniforms.frag")" = 75e43460c566f8eb6f59cab20c698b19c25379c8
+          test "$(git hash-object "$p/sh_multiset_secondary_canary/verify.py")" = 86f9620b4c2fdb0f9c739612cdfe2164841abadd
+          test "$(git hash-object "$p/sh_multiset_observer_canary/compose.py")" = 3f47918987315eef0d933e7ae577863e9690134e
+          test "$(git hash-object "$p/sh_multiset_observer_canary/observer.inc")" = d98dda16fc81d1cadf03dd9226ef2267fd57b345
+          test "$(git hash-object "$p/sh_multiset_observer_canary/verify.py")" = c918363096cf80aab9735cd6c2dec786c0b9cb34
+          test "$(git hash-object clients/GT/sessions/20261208-sh-multiset-observer-canary-actual-48135390407.json)" = 449a283f78ce35600925ac80b8895362df46cd3b
+          test "$(git hash-object clients/GT/sessions/20261208-sh-live-descriptor-slot-prefix-actual-48162523107.json)" = c8d0e75320aa80558734d66b5d985bc7789e391f
+          python3 -B "$p/sh_multiset_secondary_canary/verify.py" --selftest
+          python3 -B "$p/sh_multiset_observer_canary/verify.py" --selftest
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_stage_layout_link_canary.verify --selftest
+          python3 - <<'PY'
+          import json
+          q=json.load(open("clients/GT/sessions/20261208-sh-live-descriptor-slot-prefix-actual-48162523107.json"))
+          assert q["run"]==48162523107 and q["independent_aggregate_pass"] and q["private_cleanup_pass"]
+          assert q["observed"]["metrics"]["BIND_MATCH"]==1372 and q["observed"]["metrics"]["MATCH_UBO"]==10468
+          assert not q["original_binding_verified"] and not q["per_draw_attribution_verified"]
+          PY
+      - name: Install signed CPU Vulkan compiler and reflection tools
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools spirv-cross
+      - name: Compile authored shared-stage fixture and exact module observer
+        run: |
+          set -euo pipefail
+          umask 077
+          p=tools/gt_full_b46_native_arrays
+          d="$RUNNER_TEMP/gt-sh-multiset-observer"
+          mkdir -p "$d/positive" "$d/negative" "$d/restored"
+          python3 -B "$p/sh_multiset_secondary_canary/compose.py" "$p/sh_framebuffer_canary/main.cpp" "$d/base.cpp"
+          python3 -B "$p/sh_stage_layout_link_canary/compose.py" fixture "$d/base.cpp" "$d/main.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$d/main.cpp" -lvulkan -o "$d/probe"
+          glslangValidator -V --target-env vulkan1.1 -S vert "$p/sh_stage_layout_link_canary/stage.vert" -o "$d/vert.spv"
+          glslangValidator -V --target-env vulkan1.1 -S frag "$p/sh_multiset_secondary_canary/uniforms.frag" -o "$d/frag.spv"
+          spirv-val --target-env vulkan1.1 "$d/vert.spv"
+          spirv-val --target-env vulkan1.1 "$d/frag.spv"
+          spirv-cross "$d/vert.spv" --reflect > "$d/vert.json"
+          spirv-cross "$d/frag.spv" --reflect > "$d/frag.json"
+          python3 -B "$p/sh_multiset_observer_canary/compose.py" "$p/sh_unity_live_graphics_canary/layer.cpp" "$p/sh_multiset_observer_canary/observer.inc" "$d/base-layer.cpp"
+          python3 -B "$p/sh_stage_layout_link_canary/compose.py" layer "$d/base-layer.cpp" "$d/layer.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread "$d/layer.cpp" -o "$d/libGTshStageLink.so"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path(os.environ["RUNNER_TEMP"])/"gt-sh-multiset-observer"
+          q={"file_format_version":"1.2.0","layer":{"name":"VK_LAYER_GT_sh_stage_link","type":"GLOBAL","library_path":str(d/"libGTshStageLink.so"),"api_version":"1.1.0","implementation_version":"1","description":"Authored stage-specific UBO observer"}}
+          (d/"VkLayer_GT_sh_stage_link.json").write_text(json.dumps(q))
+          PY
+      - name: Run positive negative restored arms with identical shader and layout
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-multiset-observer"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset GT_SH_CAPTURE_DIR GT_SH_STAGE_FORCE_NEGATIVE VK_LAYER_PATH VK_INSTANCE_LAYERS GT_SH_MULTISET_TRACE_FILE GT_SH_STAGE_EXPECT_VERT GT_SH_STAGE_EXPECT_FRAG
+          VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_stage_link GT_SH_MULTISET_TRACE_FILE="$d/trace.tsv" GT_SH_STAGE_EXPECT_VERT="$d/vert.spv" GT_SH_STAGE_EXPECT_FRAG="$d/frag.spv" timeout 90s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/positive" | tee "$d/positive.log"
+          GT_SH_STAGE_FORCE_NEGATIVE=1 timeout 90s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/negative" | tee "$d/negative.log"
+          timeout 90s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/restored" | tee "$d/restored.log"
+          for x in positive negative restored; do
+            grep -Fxq GT_SH_MULTISET_CPU_VULKAN=true "$d/$x.log"
+            grep -Fxq GT_SH_MULTISET_CASES_COMPLETED=10 "$d/$x.log"
+          done
+      - name: Independently join exact module identities stage slots generations and pixel intervention
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-multiset-observer"
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_stage_layout_link_canary.verify --trace "$d/trace.tsv" --vert "$d/vert.json" --frag "$d/frag.json" --positive "$d/positive" --negative "$d/negative" --restored "$d/restored" --prior clients/GT/sessions/20261208-sh-multiset-observer-canary-actual-48135390407.json --out "$RUNNER_TEMP/gt-sh-stage-layout-link-safe.json"
+          echo GT_SH_STAGE_LAYOUT_LINK_INDEPENDENT_PASS
+      - name: Remove all temporary authored trace and pixel resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-multiset-observer"
+          test ! -e "$RUNNER_TEMP/gt-sh-multiset-observer" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_STAGE_LAYOUT_LINK_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-sh-stage-layout-link-safe
+          path: ${{ runner.temp }}/gt-sh-stage-layout-link-safe.json
+          if-no-files-found: error
+          retention-days: 7
