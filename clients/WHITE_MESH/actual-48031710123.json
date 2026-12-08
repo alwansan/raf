@@ -1,0 +1,29 @@
+{
+  "run_id": 48031710123,
+  "job_id": 147358114216,
+  "head_sha": "be52643ea19e8904cc33a4ef009edca1a736b7f1",
+  "conclusion": "success",
+  "successful_steps": 9,
+  "authored_controls": 6,
+  "source_free": true,
+  "host_shared_library_build_verified": true,
+  "actual_android_ndk_build": false,
+  "actual_capture": false,
+  "artifact": {
+    "id": 16155136130,
+    "size_bytes": 283,
+    "digest": "sha256:a9c72558fe23681d3e05d7a3c5e754d5f1edd1a38af13e614c1b40d50ea49a66",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_capture": false,
+    "actual_guest": false,
+    "controls": 6,
+    "errors": 0,
+    "failures": 0,
+    "old_shader_identity_verified": false,
+    "status": "AUTHORED_OBSERVER_REASON_CONTROLS"
+  }
+}
