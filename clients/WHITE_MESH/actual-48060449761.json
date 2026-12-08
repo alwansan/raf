@@ -1,0 +1,112 @@
+{
+  "run_id": 48060449761,
+  "job_id": 147456846186,
+  "head_sha": "560bbbc56b3c1a3749feeb2a2073605fd4e27990",
+  "conclusion": "success",
+  "successful_steps": 18,
+  "authored_controls": 76,
+  "artifact": {
+    "id": 16167887957,
+    "size_bytes": 3621,
+    "digest": "sha256:6c77753a3b43c00868fef409966bcde5ddd6cc638f97d0ef85ff792cdc368726",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "controls": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_source_census": false,
+    "actual_unity_build": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_FIFTH_SOURCE_SPOT_CONTROLS"
+  },
+  "observation": {
+    "XAPK": false,
+    "active_spot_count": 1,
+    "actual_guest": false,
+    "actual_unity_build": false,
+    "additional_source_owners_acquired": false,
+    "additional_stream_providers_acquired": false,
+    "all_three_masks_included": true,
+    "exact_renderer_graphs": 3,
+    "game_runtime": false,
+    "geometrically_excluded_case_indices": [
+      0,
+      1
+    ],
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "possible_case_indices": [
+      2
+    ],
+    "production_modified": false,
+    "run_id": "48060449761-1",
+    "runtime_contribution_verified": false,
+    "source_light_census_history_exact": true,
+    "source_rehash_gate_passed": true,
+    "source_spatial_history_exact": true,
+    "spot": {
+      "color_finite": true,
+      "color_nonnegative": true,
+      "cookie": {
+        "effective_runtime_cookie_verified": false,
+        "explicit_light_pointer": "null",
+        "payload_admitted": false,
+        "scene_default_pointer": "builtin_owner_unavailable"
+      },
+      "culling_mask_present": false,
+      "enums": {
+        "m_LightShadowCasterMode": "0",
+        "m_Lightmapping": "4",
+        "m_RenderMode": "2"
+      },
+      "exact_spot_reproduction_admitted": false,
+      "flags": {
+        "m_UseBoundingSphereOverride": "false",
+        "m_UseColorTemperature": "false",
+        "m_UseViewFrustumForShadowCasterCull": "true"
+      },
+      "inner_outer_angle_order_admitted": true,
+      "numeric_metadata_admitted": true,
+      "rendering_layer_mask_present": true,
+      "runtime_attenuation_verified": false,
+      "scalar_bounds": {
+        "m_BounceIntensity": "admitted",
+        "m_ColorTemperature": "admitted",
+        "m_CookieSize": "admitted",
+        "m_InnerSpotAngle": "admitted",
+        "m_Intensity": "admitted",
+        "m_Range": "admitted",
+        "m_SpotAngle": "admitted"
+      },
+      "scale": {
+        "all_uniform": true,
+        "all_unit": true,
+        "nonzero": true,
+        "positive": true
+      },
+      "shadow": {
+        "bias": "admitted",
+        "near_plane": "admitted",
+        "normal_bias": "admitted",
+        "resolution": "-1",
+        "strength": "admitted",
+        "type": "0"
+      },
+      "shadow_casters_reproduced": false,
+      "source_active_reciprocal_hierarchy": true,
+      "source_forward_unit": true,
+      "source_world_transform_finite": true
+    },
+    "status": "OBSERVED_FIFTH_SOURCE_SPOT_CONTRACT"
+  }
+}
