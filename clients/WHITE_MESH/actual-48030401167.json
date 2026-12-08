@@ -1,0 +1,34 @@
+{
+  "run_id": 48030401167,
+  "job_id": 147353635143,
+  "head_sha": "031c3f8d8b715ac497be2445ec254c1435487922",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 4,
+  "route_regression_controls": 13,
+  "source_free": true,
+  "artifact": {
+    "id": 16154275900,
+    "size_bytes": 275,
+    "digest": "sha256:866a401b3a584f85270f08d7b8c06e6f7196b4f349f30dd3f4fad4938879b0d6",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_source_census": false,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "AUTHORED_FIFTH_SOURCE_LIGHT_CONTEXT_CONTROLS"
+  },
+  "prior_failed_control": {
+    "run_id": 48030178201,
+    "job_id": 147352870141,
+    "head_sha": "0d21123c273a9a153bc252e1aef06fab6dd47dd5",
+    "errors": 1,
+    "reason": "zero_count_omitted_from_counter_receipt",
+    "fixed_commit": "05f82471dd3a5a65bc9fc0cd23ec44574ddee773"
+  }
+}
