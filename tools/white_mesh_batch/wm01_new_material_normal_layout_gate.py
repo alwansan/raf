@@ -143,6 +143,19 @@ class Controls(unittest.TestCase):
         check_guest(s,json.loads(json.dumps(s)))
         for bad in (dict(s,strides=[36]),dict(s,vertex_count=True),dict(s,channels=s["channels"][:-1])):
             with self.assertRaises(ValueError):check_guest(s,bad)
+    def test_diagnostic_gate_cannot_claim_strict_admission(self):
+        # Synthetic positive receipt from previously observed binary checks
+        # plus a fixture proof. Never written as an actual CI receipt.
+        p=load(Path("clients/WHITE_MESH/actual-48154557066.json"))["observation"]
+        a,b,raw,r=self.fixture();_,proof=geometry(a,b,raw,raw,r)
+        p.update(status=STATUS,phase="complete",same_run_semantic_layout_cases=3,same_run_semantic_layout_bundles=9,strict_original_geometry_admitted=False)
+        for x in p["scene_checks"]:x["normal_layout_diagnostic"]=dict(proof)
+        gate(p,p["run_id"])
+        for bad in (dict(p,independently_exact_aba_cases=3),dict(p,complete_aba_suite_verified=True),dict(p,game_runtime=True),dict(p,same_run_semantic_layout_bundles=8),dict(p,scene_checks=p["scene_checks"][:-1])):
+            with self.assertRaises(ValueError):gate(bad,p["run_id"])
+        with self.assertRaises(ValueError):gate(p,"other-run")
+        p["scene_checks"][0]["normal_layout_diagnostic"]["raw_descriptor_exact"]=True
+        with self.assertRaises(ValueError):gate(p,p["run_id"])
     def test_generated_editor_and_player(self):
         from tools.white_mesh_batch import wm01_fifth_route_capture_contract as c
         src=editor_source(Path("tools/white_mesh_batch/Wm01FifthShaderTransaction.cs").read_text())
