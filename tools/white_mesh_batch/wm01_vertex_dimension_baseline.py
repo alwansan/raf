@@ -50,7 +50,7 @@ def editor_source(text):
     # Exact single substitutions, only in this disposable baseline wrapper.
     for a,b in (
         ("p.textures.Length==4&&p.scenes.Length==3&&p.files.Length==22&&p.files.Select(x=>x.path).Distinct().Count()==22","p.textures.Length==3&&p.scenes.Length==3&&p.files.Length==20&&p.files.Select(x=>x.path).Distinct().Count()==20"),
-        ("assets.Length==5&&assets.Select","assets.Length==1+p.textures.Length&&assets.Select"),
+        ("assets.Length==5&&assets.Select(x=>x.address).Distinct().Count()==5","assets.Length==1+p.textures.Length&&assets.Select(x=>x.address).Distinct().Count()==assets.Length"),
         ('public string phase="entry";public bool scene_loaded','public Wm01VertexLayoutReadOnly.Observation vertex_layout;public string vertex_layout_failure;public string phase="entry";public bool scene_loaded'),
         ("Need(z.geometry_counts_exact);","Need(z.geometry_counts_exact);try{z.vertex_layout=Wm01VertexLayoutReadOnly.Read(mesh);}catch(Exception e){z.vertex_layout_failure=e.GetType().Name;}"),
         ("public bool private_guard,vulkan_only,tracked_exact;","public bool private_guard,vulkan_only,tracked_exact;public string control_phase=\"entry\",control_failure_category;public int texture_identities_exact,material_control_slots_exact;public bool material_control_identity_exact,material_control_shader_exact,material_control_keywords_exact,material_control_pointer_exact,material_control_complete;"),
@@ -209,6 +209,8 @@ class Controls(unittest.TestCase):
         self.assertLess(new.index('r.phase="scene_imports"'),new.index('r.phase="material_control"'))
         self.assertIn("ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate",new)
         self.assertIn("r.material_control_complete=true",new)
+        self.assertIn("assets.Select(x=>x.address).Distinct().Count()==assets.Length",new)
+        self.assertNotIn("assets.Select(x=>x.address).Distinct().Count()==5",new)
         with self.assertRaises(ValueError):editor_source(new)
 
 def main():
