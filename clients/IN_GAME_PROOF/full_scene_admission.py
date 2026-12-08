@@ -76,6 +76,7 @@ def run(a,out):
     active_source=None
     candidate_observation={}
     full=None
+    need(not a.capture_candidate_materials or a.private_plan is not None,"private_locator_required")
     if a.private_candidate_dir is not None:
         import os
         from tools.white_mesh_batch import wm01_preserved_consumer_full_unity as full
@@ -128,7 +129,21 @@ def run(a,out):
         active_source=src
         base=old(cfg,src,chosen)
         out["phase"]="full_export_target_context"
-        res=scope.observe(src,chosen,hierarchy_hook=hierarchy,packet_hook=packet)
+        if a.capture_candidate_materials:
+            from hashlib import sha256
+            captured=[];old_material=scope.bridge.source_material
+            def observe_material(source,mk,tk,typed,tp):
+                shader,keywords,uv=old_material(source,mk,tk,typed,tp)
+                need(tuple(sorted(scope.bridge.graph.keywords(typed)))==keywords,"candidate_material_keyword_drift")
+                captured.append(dict(key=list(mk),shader=list(shader),keywords=list(keywords),sha256=sha256(source.obj(mk,"Material").get_raw_data()).hexdigest()))
+                return shader,keywords,uv
+            try:
+                scope.bridge.source_material=observe_material
+                res=scope.observe(src,chosen,hierarchy_hook=hierarchy,packet_hook=packet)
+            finally:scope.bridge.source_material=old_material
+            need(len(captured)==5 and len({tuple(x["key"]) for x in captured})==5 and captured[4]["key"]==locator["material"] and all(x["shader"]==locator["shader"] for x in captured),"candidate_material_identity")
+            locator["candidate_materials"]=captured
+        else:res=scope.observe(src,chosen,hierarchy_hook=hierarchy,packet_hook=packet)
         need(res["inventory_unchanged"] and res["mesh_geometry_exact"]==3 and res["ordered_material_graphs_exact"]==3)
         need(res["fifth_material"]["material_saved_values_and_texture_edges_exact"] and res["fifth_material"]["texture_top_exact"]==4)
         need(len(rows)==3 and sorted(x["source_mesh_vertices"] for x in rows)==[12,160,280])
@@ -182,7 +197,7 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True)
-    p.add_argument("--private-plan",type=Path);p.add_argument("--private-candidate-dir",type=Path);a=p.parse_args()
+    p.add_argument("--private-plan",type=Path);p.add_argument("--private-candidate-dir",type=Path);p.add_argument("--capture-candidate-materials",action="store_true");a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,
              production_modified=False,original_payload_exported=False,APK=False,XAPK=False)
     try:run(a,out)
