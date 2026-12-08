@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft && test ! -e .gt-zip2
-          test "$(git hash-object scripts/gt_gradient_texture_toolchain_preseed.py)" = f39abf61682e4dfc28a841494e940637f3bacdde
+          test "$(git hash-object scripts/gt_gradient_texture_toolchain_preseed.py)" = 00a5ffa39740220552f1a517706b19fd5a28447c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-texture-manifest-census-actual-48053766702.json)" = c01b9d4026efee593ca20c1543ee29dc84f3a376
           python3 -B scripts/gt_gradient_texture_toolchain_preseed.py selftest
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-texture-pointer-matrix-admission-actual-48049313310.json)" = 74f73c13a6d280f542388cc4b0ff34398310ef9e

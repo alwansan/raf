@@ -14,7 +14,7 @@ ROOT_VERSION = "2.0.11"
 VERSION = b"m_EditorVersion: 2021.3.45f2\n"
 FILES = ("Assets/Editor/GTGradientTextureNative.cs", "Assets/GTTextureReferenceWitness.cs")
 FIXTURES = ("fixture.png", "fixture.raw", "texture-query.json")
-NAME_RE = re.compile(r"com\.unity\.[a-z0-9][a-z0-9.-]{0,95}")
+NAME_RE = re.compile(r"com\.unity\.[a-z0-9][a-z0-9._-]{0,95}")
 VERSION_RE = re.compile(r"[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}(?:-[a-z0-9.-]{1,32})?")
 
 def need(ok, code):
@@ -109,6 +109,10 @@ class Controls(unittest.TestCase):
         self.assertEqual((len(MANIFEST), sha(MANIFEST)), (77, MANIFEST_SHA))
     def test_positive(self):
         self.assertEqual(len(self.admit(self.fixture())), 2)
+    def test_architecture_underscore(self):
+        self.assertIsNotNone(NAME_RE.fullmatch(ROOT))
+        self.assertIsNotNone(NAME_RE.fullmatch("com.unity.sysroot.linux-x86_64"))
+        self.assertIsNone(NAME_RE.fullmatch("com.unity.pkg/unknown"))
     def test_duplicate(self):
         with self.assertRaises(ValueError): parse(b'{"dependencies":{},"dependencies":{}}')
     def test_version(self):
