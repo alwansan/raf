@@ -1,0 +1,230 @@
+{
+  "status": "PREPARED_ORIGINAL_DERIVED_DESCRIPTOR_TYPE_DYNAMIC_SLOT_AGGREGATE_PREFIX",
+  "as_of": "2026-12-08 Baghdad",
+  "prior_native_run": 48160764198,
+  "prior_original_run": 48149177579,
+  "prior_pixel_run": 48141038437,
+  "source": "tools/gt_full_b46_native_arrays/sh_live_descriptor_slot_prefix",
+  "workflow": ".github/workflows/raft-gt-priority-native-sh-descriptor-slot-prefix.yml",
+  "head": "f1e12d23d8b6a0364d564c97cda3ddbe39b4895f",
+  "run": 48162523107,
+  "guard_run": 48162522952,
+  "observed_jobs": [
+    {
+      "id": 147818570383,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout only authored recovery tools and receipts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Authenticate recovery tools and run authored controls before original acquisition",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Authenticate completed indexed calibration and scoped live candidate tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Authenticate exact live capture receipt and finite candidate partition controls",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Install bounded CPU shader translation toolchain",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Compile exact composed Vulkan census layer before original acquisition",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Build pinned public SMOL-V decoder",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Require existing scoped Unity activation inputs before source or editor preparation",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Obtain exact public AssetRipperCLI source",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Compile reviewed private same-export trace",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify disk space before original checkout",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Checkout only the 82 pinned original serialized owners and manifest",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Rejoin exact private source graph and bounded export owner union",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Checkout only source-declared stream provider",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Assemble exact source-declared bounded export inputs",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Perform one bounded genuine original source export with three same-instance traces",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Classify exact native source-to-export graph and retain count-only receipt",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify missing source asset identities and plan exact dependency expansion",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Gate exact expanded input scope and available disk space",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Checkout only seven original additional stream providers",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Authenticate seven additional owners and complete stream providers",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Genuine expanded original export with fresh same-instance traces",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify actual expanded typed native source-ordinal links",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Stage native mesh material packets and two isolated exact Pass0 diagnostic wrappers",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Prepare isolated source-authenticated native texture editor project",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Prepare licensed editor software Vulkan image with private log guard",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Compare full wrapper and exact original-state Pass0-only L1/L2 A/B/A",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Audit original closure and paired full versus Pass0 response",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify exact prior target swap and compare scoped captured stage pairs",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Resolve exact finite diagnostic route and build target equivalence classes",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Join captured SPIR-V Uniform blocks and source SH candidate offsets",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify strict ninth-capture API prefix with exact ABI and draw replay",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Admit separate eighth-entry-point template invocation counts at ninth capture",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify bounded same-lock template generation and metadata partitions",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify same-lock count-only descriptor type and dynamic slot aggregate",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Publish only aggregate safe diagnostic receipt",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Delete all private source files and temporary translated programs",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Checkout only authored recovery tools and receipts",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "planned_metrics": 38,
+  "planned_parser_controls": 13,
+  "scope": "Same approved original-derived isolated ninth-capture route. Separate count-only same-template-lock snapshot: 12 row buckets, 12 declared count buckets, 14 bind and status metrics. Exact prior 39-metric row/declared count joins, partition matched/unknown/unsupported/extent/mismatch, matched dynamic UBO/SSBO slots. Core prefix remains separately timed; no descriptor offsets, coordinates, payload or handle export.",
+  "preflight": "Require same final extended layer to replay prior 6144 pixel lanes and native 12 template entries, 4 binds/18 slots (9 UBO/9 SSBO), before original acquisition.",
+  "actual_observed": false,
+  "original_binding_verified": false,
+  "offset_values_read": false,
+  "descriptor_payload_read": false,
+  "mapped_memory_bytes_read": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe exact final-layer preflight, original-derived ninth capture, independent count partitions and private cleanup. Do not repeat active run. If a step fails, record precise failure before any retry."
+}
