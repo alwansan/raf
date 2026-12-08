@@ -78,7 +78,7 @@ def select(groups,slots,prior_four,limit=MAX_MATERIALS):
                 result.append((g,row));textures.update(new);pixels+=size;break
     return result,pixels,len(textures)
 
-def inspect(project,w,t,key,matches,hits,stats,details,progress):
+def inspect(project,w,t,key,matches,hits,stats,details,progress,*,pixel_ready_hook=None):
     history()
     source=details["source"];known=details["known_ordered"];exact=details["exact"]
     sets=list(dict.fromkeys(tuple(r[2]) for r in known));need(len(sets)==2)
@@ -175,6 +175,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
     need(out["screen_material_source_readable"]+out["screen_material_source_unproved"]==len(new))
     chosen,pixels,ntex=select(ready,slots,before)
     out.update(screen_novel_pixel_test_materials=len(chosen),screen_novel_pixel_test_distinct_textures=ntex,screen_novel_pixel_budget=pixels)
+    admitted=[]
     old_stream=source.stream;source.stream=lambda name:scope.staged_stream(source,name)
     try:
         for i,(group,row) in enumerate(chosen):
@@ -189,10 +190,12 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
                 if m["material_saved_values_and_texture_edges_exact"] and m["texture_top_exact"]==m["distinct_nonnull_textures"]:
                     out["screen_pixel_materials_all_exact"]+=1;out["screen_pixel_exact_source_slots"]+=slots[mk]
                     out[f"screen_group{group}_pixel_materials_all_exact"]+=1
+                    admitted.append((group,mk,m))
             except Exception:out["screen_pixel_materials_unproved"]+=1
     finally:source.stream=old_stream
     need(out["screen_pixel_materials_inspected"]+out["screen_pixel_materials_unproved"]==len(chosen))
     need(out["screen_pixel_materials_all_exact"]<=out["screen_pixel_materials_inspected"]<=out["screen_materials_preflight_ready"])
+    if pixel_ready_hook is not None:pixel_ready_hook(tuple(admitted))
     for c in ("screen_materials_preflight_ready","screen_preflight_ready_source_slots","screen_pixel_materials_all_exact","screen_pixel_exact_source_slots","screen_previous_four_materials_saved_values_and_edges_exact","screen_materials_all_texture_inputs_ready","screen_materials_saved_values_and_edges_exact"):out[c]+=0
     return dict(out,screen_new_materials=len(new),screen_distinct_texture_targets=len(texture_keys),screen_excluded_historical_materials=len(known_keys),screen_previous_failed_samples_excluded_from_pixel_retest=True,screen_new_providers_acquired=False,screen_material_readiness_only=True,screen_game_installation_admitted=False)
 
