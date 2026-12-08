@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47975299820 PASS: clients/GT/sessions/20261208-sh-paired-member-component-projection-actual-47975299820.json; all 24 original partial-overwrite reads width 4 mask 7 (72/96 historical-owned lanes), 24/24 traces complete, exactly 24 store-boundary uses, no accepted extract/shuffle/construct, no unknown cases; exact prior eight stages and aggregate, controls 26/26 adapter 11/11, independent aggregate and cleanup PASS. Next source-free strict store-boundary destination classification, authenticate exact operand/type and typed pointer path; distinguish Output direct/access-chain, Private, Function and unsupported, count output lane coverage without following memory edges or asserting SH causality. G0–G6 open.",
+    "next": "Actual 47978074306 PASS: clients/GT/sessions/20261208-sh-component-store-boundary-controls-actual-47978074306.json; 20/20 source-free strict typed store destination controls, exact prior 47975299820 receipt pinned (24 vec4 mask7 reads, each one store use). Next attach exact tested classifier only to original 24 store-boundary occurrences, preserve exact eight-stage and full aggregate replay; count Output/Private/Function direct or typed access-chain and unresolved, syntactic lane coverage only. No memory reload, value dependency, execution, output causality or runtime claim. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
