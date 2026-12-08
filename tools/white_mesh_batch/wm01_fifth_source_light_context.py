@@ -101,6 +101,9 @@ def illumination(g,chosen,chains,owner,paths,file):
     need(sum(types.values())==counts["complete_hierarchy"] and sum(active_types.values())==counts["serialized_active"])
     for x in cases:
         need(sum(x["active_light_mask_counts"].values())==counts["serialized_active"] and sum(x["active_directional_mask_counts"].values())==active_types["1"])
+    # Explicit zeros distinguish an observed empty scene from an absent field.
+    for k in ("light_headers","light_decoded","complete_hierarchy","activity_unproved","serialized_active","serialized_inactive","active_color_finite","active_intensity_finite","active_intensity_positive","active_range_finite","active_finite_trs_and_forward","active_trs_unproved","reflection_probe_headers"):
+        counts[k]+=0
     counts["all_activity_proved"]=counts["activity_unproved"]==0
     return dict(source_light_counts=dict(counts),all_light_type_enum_counts=dict(types),active_light_type_enum_counts=dict(active_types),
         active_lightmapping_enum_counts=dict(mapping),active_render_mode_enum_counts=dict(modes),active_shadow_type_enum_counts=dict(shadow_types),
