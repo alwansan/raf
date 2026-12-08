@@ -1,0 +1,97 @@
+{
+  "status": "PREPARED_AUTHORED_CPU_VULKAN_DESCRIPTOR_TYPE_ORDERED_SLOT_FIXTURE",
+  "as_of": "2026-12-08 Baghdad",
+  "prior_model_run": 48158849067,
+  "prior_original_run": 48149177579,
+  "source": "tools/gt_full_b46_native_arrays/sh_descriptor_slot_native",
+  "workflow": ".github/workflows/raft-gt-sh-descriptor-slot-native.yml",
+  "code_commits": [
+    "a9cbc7b35462a4de42e7086d7a1eb59e903c9e0c",
+    "82fd64272a5b96f77c859026605ac8de94ffd74c",
+    "964c88793f7511860f29f792b5f2c7a200602dc5",
+    "fe4ae6d1af471387dd01f27a549fecbeaeb6685c"
+  ],
+  "head": "6d03159447878be7b6473407c4955f20c2792280",
+  "run": 48160764198,
+  "guard_run": 48160763728,
+  "observed_jobs": [
+    {
+      "id": 147812322713,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Authenticate prior models and unchanged observer inputs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install signed public CPU Vulkan and C++ toolchain",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Compose authored-only observer and compile native fixture",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Run baseline and observed CPU Vulkan calls",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify exact type partition and ordered slots against prior model",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Remove temporary authored resources",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "planned": {
+    "core_descriptor_types": 11,
+    "template_entry_rows": 12,
+    "template_creates": 2,
+    "template_updates": 1,
+    "template_destroys": 2,
+    "recorded_bind_calls": 4,
+    "ordered_slots": 18,
+    "previous_schema_metrics": 39,
+    "model_controls": 32,
+    "prior_parser_controls": 13
+  },
+  "scope": "CPU Vulkan baseline/observed API calls; all eleven core types via successful template creation, dynamic UBO and SSBO arrays on two sets; joint/split firstSet 1/2, partial update after command reset and rerecord; no payload read, no offset values read, no draw, no submit. Unknown/invalid negatives stay in authored model; no original trace extension.",
+  "actual_observed": false,
+  "native_layer_verified": false,
+  "original_observed": false,
+  "original_binding_verified": false,
+  "descriptor_payload_read": false,
+  "mapped_memory_bytes_read": false,
+  "queue_submission_verified": false,
+  "shader_pixels_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe CI compilation, baseline and observed completion, independent exact slot and 39-counter verification and cleanup. Do not duplicate active run. If failure fix the exact source-free defect before any original replay."
+}
