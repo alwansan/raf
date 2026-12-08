@@ -1,0 +1,40 @@
+{
+  "run_id": 48076642046,
+  "job_id": 147513275807,
+  "head_sha": "0392196bc34f56de05cefcbf1e6b59eb69494404",
+  "conclusion": "success",
+  "successful_steps": 12,
+  "inherited_controls": 9,
+  "authored_controls": 5,
+  "native_fixture_cases": 12,
+  "native_fixture_passed": true,
+  "source_free": true,
+  "host_compile_verified": true,
+  "android_compile_verified": true,
+  "ndk": "27.2.12479018",
+  "abi": "x86_64",
+  "target_api": 30,
+  "required_symbols_verified": true,
+  "real_vulkan": false,
+  "actual_guest": false,
+  "actual_original_specialization_observed": false,
+  "artifact": {
+    "id": 16176280407,
+    "size_bytes": 1065,
+    "digest": "sha256:c92fabaef75d8fabb463a9c4aa00c676bf38ffc5151f6b72422c2ae2a5f8df42",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_original_specialization_observed": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_module_identity_verified": false,
+    "production_modified": false,
+    "status": "AUTHORED_SPECIALIZATION_OBSERVER_CONTROLS"
+  }
+}
