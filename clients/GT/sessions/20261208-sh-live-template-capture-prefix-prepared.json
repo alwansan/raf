@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_ORIGINAL_DERIVED_ISOLATED_TEMPLATE_CAPTURE_PREFIX_COUNTS",
+  "as_of": "2026-12-08 Baghdad",
+  "base": "1be1106c9c58b7266dc807565015c8f5b1e654e8",
+  "prior_core_run": 48123328526,
+  "prior_preflight_run": 48137462399,
+  "pins": {
+    "prior_workflow": "559c7ef80c9fb28c043bcd0787c295ec50b81c5f",
+    "prior_core": "f605222c402fd5f4101b0dbb0a2255e8c666e224",
+    "preflight": "1ef0a50d515ef8b27f504611853eac9efaaa12a2",
+    "compose": "14868c996bf6ff6eb6317034c1b299bf31c685ce",
+    "observer": "a5d8871644d84d45969b8ef2adf994cd5555b6d4",
+    "parser": "9e08fcebe4fc8a51c7388dce02c63e528fa1c7ef"
+  },
+  "workflow": ".github/workflows/raft-gt-priority-native-sh-template-capture-prefix.yml",
+  "source_root": "tools/gt_full_b46_native_arrays/sh_live_template_prefix_audit",
+  "planned_new_audit_controls": 7,
+  "planned_parser_controls": 12,
+  "entry_points": 8,
+  "counter_fields": 48,
+  "scope": "Same approved isolated original-derived ninth-capture Unity workflow, exact prior ABI and route replay; separate count-only report following successful core prefix write; private cleanup unchanged. No extra acquisition scope, no original descriptor payload, no original mapped memory read, no player or Android proof.",
+  "actual_observed": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe compile and controls before acquisition, then actual ninth-capture count report, prior core replay, ABI, cleanup; do not infer absence from zero or correlate per draw."
+}
