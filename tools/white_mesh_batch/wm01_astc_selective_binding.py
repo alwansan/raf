@@ -13,22 +13,29 @@ SLOT="_BumpMap"
 def guid(g):
     return type(g) is str and re.fullmatch("[0-9a-f]{32}",g) is not None and g!="0"*32
 
+def material_body(raw):
+    # The shared typed reader expects LF headers. Normalize only its read
+    # view, never the source bytes used for patching and exact rollback.
+    normalized=raw.replace(b"\r\n",b"\n")
+    need(b"\r" not in normalized,"astc_binding_newline")
+    return binding.clones.material_body(normalized)
+
 def patch_one(raw,source,target,occupied_guids):
     need(type(raw) is bytes and 0<len(raw)<=8*1024*1024,"astc_binding_document")
     need(guid(source) and guid(target) and source!=target,"astc_binding_identity")
     need(type(occupied_guids) in (set,frozenset) and all(guid(g) for g in occupied_guids)
          and source in occupied_guids and target not in occupied_guids,"astc_binding_namespace")
-    fid,doc=binding.clones.material_body(raw)
+    fid,doc=material_body(raw)
     before=binding.d.normalize_texenvs(doc["m_SavedProperties"]["m_TexEnvs"],exported=True)
     need(SLOT in before and before[SLOT][0]==(2800000,source,3),"astc_binding_slot")
     # Refuse aliases, including the same GUID appearing elsewhere in this
     # document. Never silently rewrite an unrelated texture consumer.
     need(sum(p[1]==source for p,uv in before.values() if p[0])==1
-         and raw.count(source.encode())==1 and target.encode() not in raw,"astc_binding_alias")
+         and raw.lower().count(source.encode())==1 and target.encode() not in raw.lower(),"astc_binding_alias")
     pattern=rb"(?m)^([ \t]*m_Texture: \{fileID: 2800000, guid: )"+source.encode()+rb", type: 3(\}[ \t]*\r?)$"
     fixed,n=re.subn(pattern,lambda m:m[1]+target.encode()+b", type: 2"+m[2],raw)
     need(n==1 and len(fixed)==len(raw),"astc_binding_grammar")
-    ef,parsed=binding.clones.material_body(fixed)
+    ef,parsed=material_body(fixed)
     after=binding.d.normalize_texenvs(parsed["m_SavedProperties"]["m_TexEnvs"],exported=True)
     need(ef==fid and set(after)==set(before),"astc_binding_delta")
     for name,(p,uv) in before.items():
@@ -62,6 +69,10 @@ class Controls(unittest.TestCase):
             with self.assertRaises(ValueError):patch_one(fixture(),G,H,occupied)
         with self.assertRaises(ValueError):patch_one(fixture(other=pointer(H)),G,H,{G,OTHER})
         with self.assertRaises(ValueError):patch_one(fixture(),G,G,{G,OTHER})
+    def test_bare_cr_and_case_insensitive_alias(self):
+        with self.assertRaises(ValueError):patch_one(fixture().replace(b"\n",b"\r"),G,H,{G,OTHER})
+        with self.assertRaises(ValueError):patch_one(fixture()+b"  m_Name: "+G.upper().encode()+b"\n",G,H,{G,OTHER})
+        with self.assertRaises(ValueError):patch_one(fixture()+b"  m_Name: "+H.upper().encode()+b"\n",G,H,{G,OTHER})
     def test_noncanonical_pointer(self):
         with self.assertRaises(ValueError):
             patch_one(fixture().replace(pointer(G).encode(),pointer(G).replace("guid: ","guid:  ").encode()),G,H,{G,OTHER})
