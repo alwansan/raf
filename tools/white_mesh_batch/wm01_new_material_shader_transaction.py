@@ -26,7 +26,7 @@ def history():
     need((q["new_scene_packet_ready_candidates"],q["new_scene_materials_with_ready_candidate"],q["new_scene_sample3_ready_candidates"],q["new_scene_hierarchy_nonzero_difference"])==(5,3,3,0))
     need(not q["new_scene_packet_materialized"] and not q["new_scene_runtime_verified"])
 
-def packet_capture(cfg,source,chosen,project,w,t,key,matches,hits,stats,details,progress,out):
+def packet_capture(cfg,source,chosen,project,w,t,key,matches,hits,stats,details,progress,out,*,capture_only=False):
     from tools.white_mesh_batch import wm01_pixel_exact_cohort_scene_readiness as ready
     from tools.white_mesh_batch import wm01_preserved_consumer_scene_scope as scope
     from tools.white_mesh_batch import wm01_preserved_consumer_hierarchy_gap as gap
@@ -77,6 +77,9 @@ def packet_capture(cfg,source,chosen,project,w,t,key,matches,hits,stats,details,
     need(tx.transfer.inventory(project)==snap)
     data=dict(run_id=cfg.run_id,export_instance=plan["export_instance"],files=[dict(path=k,sha256=h) for k,h in sorted(files.items())],material=materials[0],textures=list(textures.values()),scenes=rows)
     (ROOT/"input.json").write_text(json.dumps(data,sort_keys=True)+"\n")
+    if capture_only:
+        need(not P.exists())
+        return dict(result,new_transaction_sample_index=3,new_transaction_scenes=3,new_transaction_textures=len(textures),new_transaction_files=len(files),new_transaction_source_shader_bound=True,new_transaction_capture_only=True)
     # Rebuild the already proven 564-key candidate from the exact same Shader48.
     progress["phase"]="source_bound_new_material_candidate_reconstruction"
     need(not P.exists())
