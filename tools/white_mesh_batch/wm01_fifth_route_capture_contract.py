@@ -2,7 +2,7 @@
 No claim of engine route before actual candidate catalog and capture exist.
 No shader bytes, coordinates, or private frames leave the runner.
 """
-import argparse,collections,io,json,re,subprocess,tarfile,tempfile,unittest
+import argparse,collections,io,json,re,struct,subprocess,tarfile,tempfile,unittest
 from pathlib import Path
 from tools.white_mesh_batch import wm01_fifth_shader_raster as raster
 from tools.white_mesh_batch import wm01_fifth_route_evidence as routes
@@ -85,6 +85,27 @@ def read_tar(path):
             f=t.extractfile(m);need(f is not None);b=f.read(m.size+1);need(len(b)==m.size);out[n]=b
     return out
 
+def unique_selected_entry(module,model,name):
+    # A module hash is not a selected program identity if the module exposes
+    # several entry points. SPIR-V validation alone only checks stage models
+    # in the inherited validator, not the layer's recorded entry name.
+    need(type(name) is str and 0<len(name)<=256 and "\0" not in name)
+    need(len(module)>=20 and len(module)%4==0 and struct.unpack_from("<I",module)[0]==0x07230203)
+    entries=[];i=5;n=len(module)//4
+    while i<n:
+        w=struct.unpack_from("<I",module,i*4)[0];wc=w>>16;op=w&65535
+        need(wc>0 and i+wc<=n)
+        if op==15:
+            need(wc>=4)
+            stage=struct.unpack_from("<I",module,(i+1)*4)[0]
+            raw=module[(i+3)*4:(i+wc)*4];literal,sep,tail=raw.partition(b"\0")
+            need(bool(sep) and bool(literal) and len(literal)<=256)
+            padding=(-len(literal)-1)%4
+            need(tail[:padding]==b"\0"*padding)
+            entries.append((stage,literal.decode("utf-8","strict")))
+        i+=wc
+    need(entries==[(model,name)])
+
 def trace_windows(files,validate=canary.validate):
     need("capture-error" not in files and len(files)<=768)
     windows={k:[] for k in MARKERS};serials=set();consumed=set()
@@ -98,6 +119,7 @@ def trace_windows(files,validate=canary.validate):
         if r["complete"]:
             need(not r["dynamic_vertex"] and r["vertex_entry"] and r["fragment_entry"])
             v=files[stem+".vert.spv"];f=files[stem+".frag.spv"];validate(v,0);validate(f,4)
+            unique_selected_entry(v,0,r["vertex_entry"]);unique_selected_entry(f,4,r["fragment_entry"])
             pair=(sha(v),sha(f));consumed.update((stem+".vert.spv",stem+".frag.spv"))
         else:
             for ext in (".vert.spv",".frag.spv"):
@@ -112,6 +134,10 @@ def isolate(windows,prefix,index_count):
     need(type(index_count) is int and index_count>0 and all(prefix+x in windows for x in FRAMES.values()))
     e0,d,r,e1=(collections.Counter(windows[prefix+x]) for x in FRAMES.values())
     observed=dict(empty0_draws=sum(e0.values()),empty1_draws=sum(e1.values()),draw_window_draws=sum(d.values()),repeat_window_draws=sum(r.values()),empty_windows_equal=e0==e1,draw_repeat_commands_equal=d==r)
+    # Unresolved background records could conceal a changed shader/command;
+    # matching partial signatures is not proof that the background is stable.
+    if any(s[3] is None or s[4] for c in (e0,d,r,e1) for s in c):
+        return dict(observed,status="WINDOW_CONTAINS_UNRESOLVED_COMMANDS"),None
     if e0!=e1 or d!=r:return dict(observed,status="WINDOW_COMMANDS_UNSTABLE"),None
     if e0-d:return dict(observed,status="EMPTY_COMMANDS_NOT_PRESERVED"),None
     extra=d-e0;observed["added_draws"]=sum(extra.values())
@@ -160,11 +186,29 @@ class Controls(unittest.TestCase):
         w["b0v0d"].append(target);w["b0v0r"].append(target)
         self.assertEqual(isolate(w,"b0v0",12)[0]["status"],"NO_UNIQUE_ADDED_DRAW")
         w["b0v0r"].pop();self.assertEqual(isolate(w,"b0v0",12)[0]["status"],"WINDOW_COMMANDS_UNSTABLE")
+    @staticmethod
+    def fake_module(model,*names):
+        # Parser-only fixture; real modules must separately pass spirv-val.
+        b=struct.pack("<5I",0x07230203,0x00010000,0,16,0)
+        for i,name in enumerate(names,1):
+            n=name.encode()+b"\0";n+=b"\0"*((-len(n))%4)
+            b+=struct.pack("<3I",((3+len(n)//4)<<16)|15,model,i)+n
+        return b
+    def test_entry_identity_and_multiple_entries(self):
+        unique_selected_entry(self.fake_module(0,"main"),0,"main")
+        for b,m,n in ((self.fake_module(0,"main"),0,"wrong"),(self.fake_module(4,"main"),0,"main"),(self.fake_module(0,"main","other"),0,"main"),(self.fake_module(0,"main")[:-4],0,"main")):
+            with self.assertRaises(ValueError):unique_selected_entry(b,m,n)
+    def test_unresolved_background_rejected(self):
+        bg=("draw",3,1,None,False,"[]");target=("draw_indexed",12,1,("v","f"),False,"[]")
+        w={"b0v0e0":[bg],"b0v0e1":[bg],"b0v0d":[bg,target],"b0v0r":[bg,target]}
+        q,p=isolate(w,"b0v0",12);self.assertEqual(q["status"],"WINDOW_CONTAINS_UNRESOLVED_COMMANDS");self.assertIsNone(p)
     def test_trace_complete_and_serial_gap(self):
         f={}
         for i,m in enumerate(("b0v0d","b0v0r")):
-            stem=m+"-"+str(i);f[stem+".json"]=json.dumps(dict(schema=1,marker=m,kind="draw_indexed",count=12,instances=1,complete=True,dynamic_vertex=False,vertex_entry="main",fragment_entry="main",bindings=[],attributes=[],bound=[])).encode();f[stem+".vert.spv"]=b"v";f[stem+".frag.spv"]=b"f"
+            stem=m+"-"+str(i);f[stem+".json"]=json.dumps(dict(schema=1,marker=m,kind="draw_indexed",count=12,instances=1,complete=True,dynamic_vertex=False,vertex_entry="main",fragment_entry="main",bindings=[],attributes=[],bound=[])).encode();f[stem+".vert.spv"]=self.fake_module(0,"main");f[stem+".frag.spv"]=self.fake_module(4,"main")
         w=trace_windows(f,lambda *_:None);self.assertEqual(isolate(w,"b0v0",12)[0]["status"],"ISOLATED_INDEXED_DRAW_PAIR")
+        wrong=json.loads(f["b0v0d-0.json"]);wrong["vertex_entry"]="other"
+        with self.assertRaises(ValueError):trace_windows(dict(f,**{"b0v0d-0.json":json.dumps(wrong).encode()}),lambda *_:None)
         f.pop("b0v0d-0.json")
         with self.assertRaises(ValueError):trace_windows(f,lambda *_:None)
     def test_tar_no_traversal(self):
