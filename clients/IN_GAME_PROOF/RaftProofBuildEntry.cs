@@ -12,6 +12,8 @@ namespace RaftIndependentProof
     {
         public static void Build()
         {
+            var run = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_RUN");
+            UnityEngine.Debug.Log("RAFT_PROOF_CHECKPOINT_ENTRY run=" + run);
             if (String.IsNullOrEmpty(Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PLAN")))
                 throw new BuildFailedException("RAFT_PROOF_GATE missing_private_plan");
             var apis = PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
@@ -20,7 +22,9 @@ namespace RaftIndependentProof
             {
                 PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
                 PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
+                UnityEngine.Debug.Log("RAFT_PROOF_CHECKPOINT_VULKAN_SET run=" + run);
                 RaftProofBuildGate.Prepare();
+                UnityEngine.Debug.Log("RAFT_PROOF_CHECKPOINT_BUILDER_CALL run=" + run);
                 RaftAndroid.Editor.AndroidNativeBuild.Build();
             }
             finally
