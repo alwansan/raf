@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_BOUNDED_LEDGER_ARCHIVE_REVALIDATION_PASS",
+  "date": "2026-12-09",
+  "archive": "ledger/20261209-common-01.json",
+  "archive_blob": "656a02102152b6aee2ef1c0411d10fa75cedc27d",
+  "archived_shared_rows": 22,
+  "manifest_parts": 28,
+  "max_parts": 32,
+  "max_document_bytes": 262144,
+  "plan_bytes": 237627,
+  "state_bytes": 228301,
+  "plan_guard": {
+    "run": 48166139165,
+    "job": 147831429232,
+    "head": "c70a3e779d6ef6237bd2796be44a23b53b338712",
+    "conclusion": "success",
+    "tests": 11
+  },
+  "state_guard": {
+    "run": 48166151483,
+    "job": 147831472093,
+    "head": "e643aa95eeeafa7f9695a2e40563b10bb04a6a73",
+    "conclusion": "success",
+    "tests": 11
+  },
+  "observed": {
+    "device_proof_workstreams": 0,
+    "milestones": 6,
+    "native_build_latest_result_unverified": true,
+    "original_source_sha_pinned": true,
+    "owner_device_water_error_count": 42229,
+    "remaining_postvendor_dummy_material_docs": 770,
+    "source_owner_count": 82,
+    "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+    "workstreams": 12
+  },
+  "original_guard_unchanged": true,
+  "original_acceptance_unchanged": true
+}
