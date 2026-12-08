@@ -59,14 +59,16 @@ class SceneText:
             need(offset==self.size and pin(os.fstat(f.fileno()))==self.pin,"full_scene_changed")
             need(bool(self.rows),"full_scene_no_documents")
         self.sha256=h.hexdigest()
-    def __getitem__(self,key):
+    def raw_slice(self,key):
         need(isinstance(key,slice) and key.step is None and type(key.start) is int and type(key.stop) is int and
              0<=key.start<key.stop<=self.size and key.stop-key.start<=MAX_DOC,"full_scene_body_bound")
         with open_scene(self.path) as f:
             need(pin(os.fstat(f.fileno()))==self.pin,"full_scene_changed")
             f.seek(key.start);raw=f.read(key.stop-key.start)
             need(len(raw)==key.stop-key.start and pin(os.fstat(f.fileno()))==self.pin,"full_scene_changed")
-        return raw.decode("utf-8").replace("\r\n","\n")
+        return raw
+    def __getitem__(self,key):
+        return self.raw_slice(key).decode("utf-8").replace("\r\n","\n")
 
 def read_docs(path,scene_docs_class):
     text=SceneText(path)
