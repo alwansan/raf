@@ -66,10 +66,11 @@ def editor_source():
     replace("public MaterialRow[] materials;}","public MaterialRow[] materials;public SceneRow[] scenes;}")
     replace(" [Serializable] public class Arm {",''' [Serializable] public class Trs {public float[] position,rotation,scale;}
  [Serializable] public class SceneRow {public int case_index,layer,vertex_count,index_count;public string scene,scene_guid;public long renderer_id,filter_id,go_id;public AssetRow mesh;public Trs[] chain;public double[] world;}
- [Serializable] public class SceneObs {public int case_index,hierarchy_depth,local_vectors_exact,slots_exact,dependency_paths,unexpected_dependencies;public bool scene_loaded,anchors_exact,mesh_exact,geometry_counts_exact,world_exact,active_layer_exact,material_exact,bump_exact,built;public string bundle_sha256;public long bundle_bytes;}
+ [Serializable] public class SceneObs {public string phase="entry";public int case_index,hierarchy_depth,local_vectors_exact,slots_exact,dependency_paths,unexpected_dependencies;public bool scene_loaded,anchors_exact,mesh_exact,geometry_counts_exact,world_exact,active_layer_exact,material_exact,bump_exact,built;public string bundle_sha256;public long bundle_bytes;}
  [Serializable] public class Arm {public List<SceneObs> scenes=new List<SceneObs>();''')
     replace('p.files.Length==42&&p.files.Select(x=>x.path).Distinct().Count()==42','p.files.Length==58&&p.files.Select(x=>x.path).Distinct().Count()==58&&p.scenes.Length==4')
     replace('Path.Combine(project,"../wm01-astc-material-private")','Path.Combine(project,"../wm01-astc-scene-import-private")')
+    replace('r.private_guard=true;','r.private_guard=true;PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{UnityEngine.Rendering.GraphicsDeviceType.Vulkan});Need(PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{UnityEngine.Rendering.GraphicsDeviceType.Vulkan}));')
     replace('r.shader_names=names.ToArray();','r.shader_names=names.ToArray();\n   foreach(var q in p.scenes)ObserveScene(p,q,root,project,r,b);')
     replace(' public static void Run(){', ''' static bool V3(Vector3 v,float[] a){return a!=null&&a.Length==3&&Same(v.x,a[0])&&Same(v.y,a[1])&&Same(v.z,a[2]);}
  static bool Q4(Quaternion v,float[] a){return a!=null&&a.Length==4&&Same(v.x,a[0])&&Same(v.y,a[1])&&Same(v.z,a[2])&&Same(v.w,a[3]);}
@@ -77,37 +78,37 @@ def editor_source():
    var z=new SceneObs{case_index=q.case_index};arm.scenes.Add(z);
    Need(q.case_index==arm.scenes.Count-1&&q.chain.Length>0&&q.world.Length==16);
    var row=p.materials[q.case_index];var slots=b?row.b_slots:row.a_slots;
-   var s=EditorSceneManager.OpenScene(q.scene,OpenSceneMode.Single);
+   z.phase="scene_open";var s=EditorSceneManager.OpenScene(q.scene,OpenSceneMode.Single);
    z.scene_loaded=s.IsValid()&&s.isLoaded;Need(z.scene_loaded);
    try{
      var rr=s.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<MeshRenderer>(true)).ToArray();
      var ff=s.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<MeshFilter>(true)).ToArray();
      Need(rr.Length==1&&ff.Length==1&&s.GetRootGameObjects().Length==1);
      var mr=rr[0];var mf=ff[0];Need(mr.gameObject==mf.gameObject);
-     var ri=GlobalObjectId.GetGlobalObjectIdSlow(mr);var fi=GlobalObjectId.GetGlobalObjectIdSlow(mf);var gi=GlobalObjectId.GetGlobalObjectIdSlow(mr.gameObject);
+     z.phase="anchors";var ri=GlobalObjectId.GetGlobalObjectIdSlow(mr);var fi=GlobalObjectId.GetGlobalObjectIdSlow(mf);var gi=GlobalObjectId.GetGlobalObjectIdSlow(mr.gameObject);
      z.anchors_exact=unchecked((long)ri.targetObjectId)==q.renderer_id&&unchecked((long)fi.targetObjectId)==q.filter_id&&unchecked((long)gi.targetObjectId)==q.go_id&&ri.assetGUID.ToString()==q.scene_guid&&fi.assetGUID.ToString()==q.scene_guid&&gi.assetGUID.ToString()==q.scene_guid&&AssetDatabase.AssetPathToGUID(q.scene)==q.scene_guid;Need(z.anchors_exact);
-     var mesh=mf.sharedMesh;z.mesh_exact=mesh!=null&&Identity(mesh,q.mesh.guid,q.mesh.file_id);Need(z.mesh_exact);
+     z.phase="mesh";var mesh=mf.sharedMesh;z.mesh_exact=mesh!=null&&Identity(mesh,q.mesh.guid,q.mesh.file_id);Need(z.mesh_exact);
      z.geometry_counts_exact=mesh.vertexCount==q.vertex_count&&mesh.subMeshCount==1&&mesh.GetIndexCount(0)==q.index_count;Need(z.geometry_counts_exact);
      z.active_layer_exact=mr.enabled&&mr.gameObject.activeInHierarchy&&mr.gameObject.layer==q.layer;Need(z.active_layer_exact);
-     for(Transform t=mr.transform;t!=null;t=t.parent){int k=z.hierarchy_depth++;Need(k<q.chain.Length);var a=q.chain[k];if(V3(t.localPosition,a.position))z.local_vectors_exact++;if(Q4(t.localRotation,a.rotation))z.local_vectors_exact++;if(V3(t.localScale,a.scale))z.local_vectors_exact++;}
+     z.phase="hierarchy";for(Transform t=mr.transform;t!=null;t=t.parent){int k=z.hierarchy_depth++;Need(k<q.chain.Length);var a=q.chain[k];if(V3(t.localPosition,a.position))z.local_vectors_exact++;if(Q4(t.localRotation,a.rotation))z.local_vectors_exact++;if(V3(t.localScale,a.scale))z.local_vectors_exact++;}
      Need(z.hierarchy_depth==q.chain.Length);var world=mr.localToWorldMatrix;z.world_exact=true;
      for(int k=0;k<16;k++){double x=world[k/4,k%4],y=q.world[k];if(Double.IsNaN(x)||Double.IsInfinity(x)||Math.Abs(x-y)>Math.Max(1e-5,1e-6*Math.Max(Math.Abs(x),Math.Abs(y))))z.world_exact=false;}
      Need(z.world_exact);
-     var mats=mr.sharedMaterials;Need(mats.Length==1);var m=mats[0];var so=new SerializedObject(m);var shader=so.FindProperty("m_Shader");
+     z.phase="material";var mats=mr.sharedMaterials;Need(mats.Length==1);var m=mats[0];var so=new SerializedObject(m);var shader=so.FindProperty("m_Shader");
      z.material_exact=Identity(m,row.guid,row.file_id)&&m.shader!=null&&shader!=null&&shader.objectReferenceValue==m.shader&&Identity(m.shader,row.shader_guid,row.shader_file_id)&&Keywords(so).SequenceEqual(row.keywords);Need(z.material_exact);
      z.slots_exact=Slots(m,slots);Need(z.slots_exact==9);
      var bump=slots.Single(v=>v.name=="_BumpMap");z.bump_exact=m.HasProperty("_BumpMap")&&Identity(m.GetTexture("_BumpMap"),bump.guid,bump.file_id);Need(z.bump_exact);
    }finally{EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);}
-   var targets=p.textures.Concat(p.materials.Select(x=>(AssetRow)x.normal)).ToDictionary(x=>x.guid);
+   z.phase="dependencies";var targets=p.textures.Concat(p.materials.Select(x=>(AssetRow)x.normal)).ToDictionary(x=>x.guid);
    var known=new HashSet<string>(new[]{q.scene,q.mesh.path,row.path}.Concat(slots.Where(x=>x.file_id!=0).Select(x=>targets[x.guid].path)),StringComparer.Ordinal);
    var deps=AssetDatabase.GetDependencies(q.scene,true);z.dependency_paths=deps.Length;
    z.unexpected_dependencies=deps.Count(x=>!known.Contains(x)&&x!="Resources/unity_builtin_extra"&&x!="Library/unity default resources");
    Need(z.unexpected_dependencies==0&&known.All(x=>deps.Contains(x)));
-   string dir=Path.Combine(root,"scene-bundles","case"+q.case_index,arm.name);Need(!Directory.Exists(dir));Directory.CreateDirectory(dir);
+   z.phase="bundle";string dir=Path.Combine(root,"scene-bundles","case"+q.case_index,arm.name);Need(!Directory.Exists(dir));Directory.CreateDirectory(dir);
    const string bundle="wm01-astc-scene";
    var manifest=BuildPipeline.BuildAssetBundles(dir,new[]{new AssetBundleBuild{assetBundleName=bundle,assetNames=new[]{q.scene}}},BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle|BuildAssetBundleOptions.ChunkBasedCompression,BuildTarget.Android);
    string file=Path.Combine(dir,bundle);Need(manifest!=null&&manifest.GetAllAssetBundles().SequenceEqual(new[]{bundle})&&manifest.GetAllDependencies(bundle).Length==0&&File.Exists(file));
-   z.bundle_bytes=new FileInfo(file).Length;Need(z.bundle_bytes>0&&z.bundle_bytes<=256L*1024*1024);z.bundle_sha256=Sha(file);z.built=true;Need(Tracked(p,project,b));
+   z.bundle_bytes=new FileInfo(file).Length;Need(z.bundle_bytes>0&&z.bundle_bytes<=256L*1024*1024);z.bundle_sha256=Sha(file);z.built=true;Need(Tracked(p,project,b));z.phase="complete";
  }
  public static void Run(){''')
     return s
@@ -154,6 +155,8 @@ def scene_binary(p,q,m,arm,record,control):
 
 def verify(a,o):
     history();p=load(ROOT/"input.json");r=load(ROOT/"receipt.json");o.update(editor_status=r["status"],editor_phase=r["phase"],editor_arms=len(r["arms"]),editor_failure_category=r.get("failure_category",""),editor_scene_rows=[len(x.get("scenes",[])) for x in r["arms"]])
+    last=[z for x in r["arms"] for z in x.get("scenes",[])]
+    if last:o.update(editor_last_case=last[-1]["case_index"],editor_scene_phase=last[-1]["phase"] if last[-1]["phase"] in ("entry","scene_open","anchors","mesh","hierarchy","material","dependencies","bundle","complete") else "unknown")
     need(load(a.join)["status"]=="PREPARED_SAME_EXPORT_ASTC_REDUCED_SCENE_ABA" and p["run_id"]==r["run_id"]==a.run_id and r["input_sha256"]==sha((ROOT/"input.json").read_bytes()) and r["unity_version"]=="2021.3.45f2" and r["android_target"] is r["private_guard"] is r["rollback_bytes_exact"] is True and r["status"]=="OBSERVED" and r["phase"]=="complete" and int((ROOT/"editor-exit-code").read_text().strip())==0)
     need([x["name"] for x in r["arms"]]==list(NAMES) and len(p["files"])==58)
     for f in p["files"]:need(sha((ROOT/"payload"/f["path"]).read_bytes())==f["sha256"])
@@ -168,7 +171,7 @@ def verify(a,o):
         need(len(arm["scenes"])==4)
         for i,(q,m,z) in enumerate(zip(p["scenes"],p["materials"],arm["scenes"],strict=True)):
             o.update(phase="binary_scene_"+arm["name"],case_index=i)
-            need(q["case_index"]==m["case_index"]==z["case_index"]==i and z["hierarchy_depth"]==len(q["chain"]) and z["slots_exact"]==9 and z["unexpected_dependencies"]==0)
+            need(q["case_index"]==m["case_index"]==z["case_index"]==i and z["hierarchy_depth"]==len(q["chain"]) and z["slots_exact"]==9 and z["unexpected_dependencies"]==0 and z["phase"]=="complete")
             need(all(z[k] is True for k in ("scene_loaded","anchors_exact","mesh_exact","geometry_counts_exact","world_exact","active_layer_exact","material_exact","bump_exact","built")))
             observations.append(scene_binary(p,q,m,arm,z,control))
     need(controls[0]==controls[1]==controls[2] and len(observations)==12)
