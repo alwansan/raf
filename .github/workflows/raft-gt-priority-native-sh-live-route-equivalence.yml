@@ -1,0 +1,878 @@
+name: GT original-derived Pass0 finite mask and target equivalence (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-priority-native-sh-live-route-equivalence.yml
+      - tools/gt_full_b46_native_arrays/sh_live_route_equivalence.py
+permissions:
+  contents: read
+concurrency:
+  # Separate isolated native texture and material join.
+  group: gt-priority-native-sh-route-equivalence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct-source:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    environment: UNITY_LICENSE
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GT_MIP_IMAGE: raft-gt-sh-route-equivalence:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only authored recovery tools and receipts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/gt_rank2_b46_recovery
+            tools/gt_rank2_b46_streaming
+            tools/gt_rank2_b46_streaming_parts
+            tools/gt_rank2_b46_provider_export
+            tools/gt_rank2_b46_array_grid
+            tools/gt_rank2_b46_complete_targets
+            tools/gt_full_b46_source_correction
+            tools/gt_rank2_b46_array_editor
+            tools/gt_full_b46_native_arrays
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            clients/GT/sessions/20261208-sh-paired-member-store-boundary-actual-47979299891.json
+            clients/GT/sessions/20261208-sh-paired-member-output-interface-actual-47983676286.json
+            clients/GT/sessions/20261208-sh-unity-framebuffer-attachment-canary-actual-47992325004.json
+            .github/workflows/raft-gt-priority-native-sh-live-route-equivalence.yml
+            clients/GT/sessions/20261208-sh-original-derived-pass0-live-capture-actual-48030728519.json
+            clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json
+            clients/GT/sessions/20261208-sh-unity-indexed-graphics-module-canary-actual-48025097681.json
+            clients/GT/sessions/20261208-sh-live-stage-pair-identity-controls-actual-48020490588.json
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+            android-port/Experiments/ExportLineage
+      - name: Authenticate recovery tools and run authored controls before original acquisition
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_sh_pass0_target_swap.py)" = "$(git rev-parse "HEAD:tools/gt_full_b46_native_arrays/priority_native_sh_pass0_target_swap.py")"
+          test "$(git hash-object .github/workflows/raft-gt-priority-native-sh-live-route-equivalence.yml)" = "$(git rev-parse "HEAD:.github/workflows/raft-gt-priority-native-sh-live-route-equivalence.yml")"
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-pass0-scope-actual-47562137962.json)" = 532822fae23e0f6a7a34e88e83355f257e145c2f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-sh-compiled-load-actual-47565837736.json)" = b7ba5a2cc6bcfeab9a0880b9b98608b444490986
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-store-boundary-actual-47979299891.json)" = 8a613f755033a1def7a32d1abec8b16c608b111e
+          test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-output-interface-actual-47983676286.json)" = e1356fb2f24a4de94100125672382fb0bfae87b9
+          test "$(git hash-object clients/GT/sessions/20261208-sh-unity-framebuffer-attachment-canary-actual-47992325004.json)" = d216dda7d3bab9532fc2d8b4c09931b9e8416cfd
+          python3 -B tools/gt_full_b46_native_arrays/priority_native_sh_pass0_target_swap.py selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-pass0-target-controls.log"
+          grep -Fxq GT_SH_PASS0_TARGET_SWAP_CONTROLS_PASS=12 "$RUNNER_TEMP/gt-sh-pass0-target-controls.log"
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_source_array_recovery.py)" = 30e90f42dbf7ebcb2d7e8648f0baa3f0678d6183
+          test "$(git hash-object tools/gt_full_b46_native_arrays/shader_translation.py)" = 1bb3f32de2fa90594d913450dd9972f8d74e1763
+          test "$(git hash-object tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f
+          test "$(git hash-object tools/gt_full_b46_native_arrays/candidate_packet_gate.py)" = 25ad55a0324048c5d7330e17011e05ac8eeddca1
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object scripts/w1_probe_original_shader_links.py)" = 20d76334132c01b389168fe65fbdae2553694489
+          test "$(git hash-object scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          test "$(git hash-object scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-original-stage-translation-failure-47358217752.json)" = 6cb9b4b126676c3a3344b3e4211ca440a6fd3a17
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_source_array_abi.py)" = 361fa76818f0a9aa1f51c862ec49323b3667b6ad
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/direct-source-array-recovery-actual-47360221991.json)" = 2d44a57d51a23c99af80798f4b17213790a6d3a7
+          test "$(git hash-object scripts/a12_shader_parameter_decode.py)" = c057b630bfcab8d093ac77601b6e20d91215b20c
+          test "$(git hash-object scripts/b25_foam_cb_namebridge.py)" = a21be69327a7a862de392b1a5aee53dcdd16d345
+          test "$(git hash-object scripts/gt_resource_register_contract.py)" = 04e0d8e6f89794247b6d4c0a8ebdd558b724f20a
+          test "$(git hash-object scripts/gt_original_921_resource_rebind.py)" = 53440b6e09f13c691bc4c5ade48cb27c87f6a027
+          test "$(git hash-object scripts/gt_original_921_cb_layout.py)" = 61f668c59055f453f05334438aef3a0b5665010b
+          test "$(git hash-object scripts/gt_original_921_cb_hlsl.py)" = 975bb92f79598b2c3179ee4fa301da1e29160e1f
+          test "$(git hash-object scripts/gt_original_921_semantics.py)" = cfcfb698e0d5aca84dc622cd2d29b66ac2b767a4
+          test "$(git hash-object scripts/gt_original_921_keyword_routes.py)" = 1672c7e9ad6698c2703d57dc30c760f4bd4a41af
+          test "$(git hash-object scripts/t3_particle108_source_propstate.py)" = 0eeba8c40ff5a3ff77cd5c4ee625b5ecf307f8d1
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_keyword_structure.py)" = 56f29d7aa2febdc7c41febd4bcb2b563f4c28922
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_shaderlab_candidate.py)" = 97c3f1134d7c1058a4799e4947ed20a0e4c347dc
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/direct-array-combined-pin-actual-47374904650.json)" = 7a9f39ae49c31b36833e678655240136da599066
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-unity-modules-actual-47382477521.json)" = 28d7689bdde34ed931345857404b4a544509c019
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/bc3-context-readback-actual-47410892914.json)" = 79a4d71f5d52eac94b9d19928e14f9fbb3fb7e9c
+          test "$(git hash-object tools/gt_full_b46_native_arrays/original_array_draw_input_census.py)" = f34bf0ed9ba4bb9cf7f01ae87e55856b5fd78e8d
+          test "$(git hash-object scripts/b44_verify_material_colors.py)" = a90596c5845de7e8078b6716441f48c282bf9ac2
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-draw-input-census-actual-47412687978.json)" = d747b1e24eb25d54c5cc5f4c540aa11b18ff79dd
+          test "$(git hash-object tools/gt_full_b46_native_arrays/original_array_candidate_inputs.py)" = abeeb19c0dc284018c34eb2d1c2a0153673044f5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/original_array_gpu_source.py)" = 9709cbb0fb290d4b39f436bab52b436c7f9a31bd
+          test "$(git hash-object scripts/gt_verify_original_mesh_export.py)" = 77e6a626ac9542b6704ac1a46bc454ba7983e2bf
+          test "$(git hash-object tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-texture-effect-actual-47419423989.json)" = bd77b31adb60b26c2b6b60ea5e3706de972a7c1a
+          test "$(git hash-object tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py)" = 84e4e930ae952f02d7b50eb8cd976942be0cec4c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-expanded-inputs-failure-47421253399.json)" = 217ba181bd4ae767f64cd7cd11a6a192698dc9a1
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-expanded-inputs-actual-47422808133.json)" = 3f953016e1122ca0119acf70849cf8c9cb59d00b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-channel-diagnostic-prepared.json)" = e4e1c59a0f972be4670656c195520874ca22fba6
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-channel-diagnostic-actual-47424312825.json)" = 0e532b14604f7f139d9889e09051ec44ce96fa88
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-mesh-payload-prepared.json)" = 90530f587c6cf826dc5f1d1ae17417cbc7aa9946
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-mesh-payload-actual-47425924054.json)" = 03ab2ce0839c76b91d0e9249de39c7c6dd279ea1
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-mesh-cohort-prepared.json)" = 56f353044f70ad6c76e527ed0edfcb3a02da60a8
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_material_route_census.py)" = 8d4f0b0289774e5be1341df414e442fc9d8e60d3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-original-cohort-import-actual-47434083162.json)" = 925652b18ee2175de67b0cc51208503db9b3c420
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-route-census-prepared.json)" = 37b3d0923c0e9954215e4e30b0cbcad6dd52879d
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_saved_property_metadata.py)" = ed03ee2e6b2e0ebc9def330fba2e9ea9905d3ac9
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-draw-actual-47439207743.json)" = 4ca0a0a6a98d7410a94a57517a3941eaa6a5e0d4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-prepared.json)" = ada43eb6c54cbe39c28e5b8194b128208b7f6635
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_material_draw_stage.py)" = 4917bf33b00cad94578582948f2657e4a51ba084
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_explicit_sampler.py)" = 9999cf802c7e5657823ba6f10ef786b1dd30eaa0
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-payload-actual-47437357691.json)" = b5127da9fd35228b6fcd039c884a8d761a588409
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_renderer_context.py)" = 0bf1e1535bdc4d640999b7e67407b87d409c6877
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-renderer-context-prepared.json)" = 13b535c6b3de865bfb3032cac57e44e231c865e5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_remaining_draw_stage.py)" = 1a5262c4942fcc932f6d7eea02b5e369f72c43da
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-actual-47440312008.json)" = 9a7b1a8895b470900a09463ff7ea59d82fc1a69a
+          test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
+          test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py)" = bbd91807d59282199bd117e3161595b94d9d8227
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-actual-export-graph-prepared.json)" = 2f6702c478f32f94fd88d90b71d8a2c289f87cdd
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-actual-47446004571.json)" = f05c4db4dc36d69dbf573929b8cb4e98ae361e12
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-null-mesh-context-actual-47448698046.json)" = 0d34091befeea7e823ae955dd097682f25775a2b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-same-export-graph-controls-actual-47452588364.json)" = 89bcb09e0c040170f66ffaecc08ca7c42059fa4f
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py)" = afb1ee131b14faf02fec59f702cf522651efd31f
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object tools/gt_top_resource_closure/stage.py)" = d37420c72c7dae0b210be2c5905ed7f4af3f0e19
+          test "$(git hash-object tools/gt_top_original_renderer/stage.py)" = d500163d00994f66f59afed862ef724c177b4c2a
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_material_closure.py)" = 0ce22e2353e8e3d473cf80673fb5d21f88de4aa5
+          test "$(git hash-object tools/gt_top_resource_closure/probe.py)" = 7c6930b6cfd6560f89def401652edd1d6a33ae33
+          test "$(git hash-object scripts/gt_material_route_values.py)" = 9b65ad154710c688516859c0d169b0fa4b9516ce
+          test "$(git hash-object scripts/gt_particle108_local_texture_document.py)" = 08b9180b68683ae9a6392b63afd84f879c1d3915
+          python3 -B -c 'import pathlib; paths = [pathlib.Path(x) for x in ("tools/gt_full_b46_native_arrays/flagged_export_material_closure.py", "tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py", "tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py", "tools/gt_full_b46_native_arrays/flagged_export_empty_keyword_repair.py", "tools/gt_full_b46_native_arrays/flagged_export_mesh_closure.py", "tools/gt_full_b46_native_arrays/flagged_export_texture_closure.py", "tools/gt_full_b46_native_arrays/flagged_export_scene_context.py", "tools/gt_full_b46_native_arrays/flagged_export_shader_closure.py", "tools/gt_full_b46_native_arrays/flagged_export_shader_candidate.py")]; [compile(f.read_bytes(), str(f), "exec") for f in paths]'
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_empty_keyword_repair.py)" = 0dfaabc955dfb2903573b6ef1d5f1f44d95f8fcc
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_mesh_closure.py)" = b088d9850d66824cfc16e26847822fcb90636313
+          test "$(git hash-object scripts/compare_exported_mesh_geometry.py)" = e6a6260899a8091680b4c251e450c24d495f1982
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_texture_closure.py)" = 83c6ffeeeb894a8b45c3d153ead37840470df9c6
+          test "$(git hash-object tools/gt_rank2_b46_array_grid/audit.py)" = c1f8cb42b0d3b33150af4d1b897a668137573396
+          test "$(git hash-object tools/gt_top_resource_closure/texture_observation.py)" = 846b6f451142b2ca912271a5d8705a436aa9593c
+          test "$(git hash-object scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          test "$(git hash-object scripts/t3_normalmap_dxt5_semantic.py)" = ada9e63cf75c989f72ffe847ac993973e9cdd0fc
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_scene_context.py)" = fa051558e870ec32b8f16c186642e53d252745d4
+          test "$(git hash-object tools/gt_shader_fanout/audit.py)" = f85a0f3a4e92d382065d10dfb84e7d96dde3a43e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_shader_closure.py)" = 70475b7a4beb2eeea2f6018c6cf05cc19eb46ec1
+          test "$(git hash-object scripts/b49_shaderlab_pass_contract.py)" = b54d0174622de7da0d454a451e63023778696bb5
+          test "$(git hash-object scripts/t3_particle108_shaderlab_property_parity.py)" = 3671da55c287391dedc92651e2a1b3499e121b75
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_shader_candidate.py)" = 7d51e9365b5cba328bc269af585c66dde9456601
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_projected_unity_stage.py)" = fe4946569f72b9913e95dcc71ac4885b47edc6b2
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_combined_pin_witness.py)" = 86e10b0505fe6593895c4fabc7a51da421fb266b
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_varying_ab.py)" = 6c54d08c294bf668f63a39b8832f2176ef07472d
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_orphan_candidate.py)" = ab7cce4c401a95f68d639597d293a20099b4ebad
+          test "$(git hash-object tools/gt_full_b46_native_arrays/FlaggedExportShaderUnityProbe.cs)" = ccafaf3208f68c504093bfdc96a09562e36c9a76
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_shader_unity_audit.py)" = 237d7d98b0ebf17167573b6e57bd233cd814c45f
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          test "$(git hash-object scripts/gt_decode_smolv.cpp)" = 4d6abc4ebab4b721f2e823895e15702535844256
+          test "$(git hash-object tools/gt_full_b46_native_arrays/FlaggedExportGenuineMeshMaterialAdmission.cs)" = 79a30b20f2c574e0b8d6ce442cac3afb535050f5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_genuine_mesh_material_admission.py)" = d2d2d19807a9d48238dc3d8bcfc65a8b49d2f299
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-invalid-keyword-actual-47476326404.json)" = 957fdeb54fe48159d596f930ecc8a37e254d3625
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-genuine-mesh-material-admission-prepared.json)" = fb044849532f44dfb9490d300ffa6b54ae1ad859
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-post-import-actual-47475400839.json)" = 27692decfd9e68d6e7974c1c71b9bd72f904c9d6
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-invalid-keyword-prepared.json)" = 9e9f26f09977253a7b11dc6ebee29762040ae2f5
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-fresh-type2-actual-47474495643.json)" = b13b4c913fd52511639b6eb966b3db9d63077827
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-post-import-prepared.json)" = 68b8b181a54b02391e578670ae1b9ecd9594e424
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-pointer-diagnostic-actual-47473716101.json)" = 83a88dd8a140e4e8ac126bb97fea23f62b65a4a7
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-fresh-type2-prepared.json)" = 773b6585eb3bded80c08a8bb5aa5e174938d6658
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-pointer-diagnostic-actual-47473716101.json)" = 83a88dd8a140e4e8ac126bb97fea23f62b65a4a7
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_payload_run.py)" = 5a61789bbea0f122b48f38ed2e5183d48b5f6d54
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-scene-link-audit-actual-47482434937.json)" = a225993b3353937788543bd3e1e1f18ee598c984
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-payload-controls-actual-47483391094.json)" = b054088262594090c179d8d144379a7ad79decf5
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-payload-audit-prepared.json)" = 40d1f1ad2516e8802ee84b2d459f9b16d26b445e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_payload_audit.py)" = d5380851b2e37763beb0d18754bc65b0c7788a44
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_texture_builtin_run.py)" = 7352924d30f7016bab2425197b1c0d27108c17cd
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-payload-audit-actual-47484228372.json)" = 29d7754691cd9f3b88071a6f5cf5154f80f4de8d
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-texture-builtin-audit-prepared.json)" = 3911adb5c4f307d9ecb73a6ac1617f60e917425d
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_texture_audit.py)" = 5a289efa24dbb0177c7f8cac8092f1dde3bb96ff
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_material_pointer_repair.py)" = 20cb28bd8c0bace10133ea319fbad0883da86650
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-material-pointer-repair-prepared.json)" = c910b7a5e569523dbec57b716b080d757e01a879
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-native-texture-material-join-actual-47496972298.json)" = 0cae3e3afcc6c3b9bf1ead7a22f4b7ebd2e6e116
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-fresh-type2-actual-47474495643.json)" = b13b4c913fd52511639b6eb966b3db9d63077827
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-native-material-invalid-keyword-actual-47476326404.json)" = 957fdeb54fe48159d596f930ecc8a37e254d3625
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_original_bc7_admission.py)" = 686311fd458a7feb2043d2db69531d4639e86ff3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-original-bc7-admission-actual-47495317555.json)" = 1855830d6d30667564538458e89f14c2b0a68723
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-native-texture-material-join-prepared.json)" = 7b53fc45d65ac42acde7488fbc4f12f2fbb8055c
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_native_texture_readback_retry.py)" = 3e58312f0a69444c754ddcdf2b9420e3de5dd9de
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-native-texture-readback-retry-actual-47492710300.json)" = 8ab14e7469efb875d0ef1d6657d61bc09840f234
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/native-bc7-format25-probe-actual-47493578955.json)" = 96e03c085de55c375590e6917c1c3002f8123568
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-original-bc7-admission-prepared.json)" = e3b12b425829ae4e9e1ee48128c375cca0865ef4
+          test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderNativeMaterialGate.cs)" = d7a654b59cfacffd23e2a57f2cb6758e7e433d1d
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_explicit_draw_gate.py)" = 287e92e3bfe589ed44e54df236068cf7d4c93e89
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_translated_marker_camera.py)" = 9fa76dfd992d343bbfb41b35f1170056759f4a9b
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_translated_route_marker.py)" = f2c4fdf446352df628b49d5e794b4e25cdf95d92
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_original_translated_route_marker_audit.py)" = 72984a9cb18d202be3e6e62eea7d8c7cf99d715a
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_ambient_input_audit.py)" = aa16ec053bbc435c3590ffab8e93f514e1261496
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-translated-route-marker-audit-actual-47545236162.json)" = 28210671896e836f60238fedd6cb6e71041f0666
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_renderer_context_gate.py)" = 821fe84de642b7c02c026dc85a80c00223918285
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContextGate.cs)" = 09f9d80317136ae9921090725e11091670fd28ef
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs)" = 1a0896bbc637424b8eb3cf6642a87ce8c8f16cec
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_sh_intervention.py)" = e28d330d0cabd220c3ff1601249d05aaf380c5d1
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_sh_band_intervention.py)" = 3b5cea90e303a3a745f297359b34bcd20281f625
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_sh_pass0_scope.py)" = 4dde351768acb7347b19ed60fbf429c4b817a437
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeSHPass0Scope.cs)" = 4dc2e855f8ba5688a48a49083935a9d2d411350d
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-band-intervention-actual-47559095437.json)" = 4ecbef64047899ab5b3cda0370fe8c4a44c0e3bd
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeSHBandIntervention.cs)" = b952d9960b67bac6547cef05f7e1f723b3cd6155
+          test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseSHBandCanary.shader)" = 0dd9077d6066e80c536cfd356c215eabdd511d64
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-intervention-actual-47553209435.json)" = 4aa07945da6032dea0e7c264e37025fababd6445
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeSHIntervention.cs)" = 4125ff70e5e1af2ed556803a78bcc6b59426c81c
+          test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseSHInputCanary.shader)" = 3abd884d6c49f199b9dffda6a72284f23f83acaf
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-sh-input-canary-actual-47549393692.json)" = 94f18ef8ef61017042f7f1e41aaa3fc1e40dccc3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-translated-marker-camera-actual-47546392096.json)" = 6d680143cf601597c7a7c944f077a0e14f4bddba
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-translated-marker-ambient-route-join.json)" = c63157dfc9fc60c408e1be838b6a0d5050c1a14f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-intervention-design.json)" = 963c6544f48a52a036abd183b629cfb0f2fc3b29
+          test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.shader)" = a1e09efef160ca1652639262f1edda2ca1f25ee4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-coverage-actual-47536693991.json)" = 016e4d1db229b122118f51e5cae0297d14142efa
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-dual-instancing-prepared.json)" = 8f8d076943fca9764653bfe77324a3b7e5130b44
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-color-effect-actual-47520229227.json)" = 869daefae5b1aa68f9f056d2180e1746c4fce89c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-prepared.json)" = f6d08928b41c3f9cadd8ec0fc664e6aa4a1861d9
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-actual-47522826620.json)" = a9cc1bd67ffecebc13b7eb2b7f02ec89ccc1e7ef
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-actual-47524433379.json)" = 858bd66042aa04bace152b1f9fe966c145937175
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-pass-tag-correction-prepared.json)" = 4de77dae7abffa86357c046173d1c677e669c253
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-actual-47525500138.json)" = 907155ae9424e0bde8c3662f3b9b2286559729c3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-full-wrapper-camera-prepared.json)" = c344fc0d3676acaf0daa84bd6d95ccd180b8eda3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-full-wrapper-camera-actual-47527145889.json)" = b8dad4ba07b3ef13ba6d5ffb89077d54b8ff7954
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-lit-camera-texture-effects-prepared.json)" = f008e4a8950cd6a06a180472ae0779cd2a3b7a58
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_engine_camera_gate.py)" = f077d26b021cb2fe36b53e86dd0fcc0b1877121e
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-controls-actual-47531127025.json)" = 4a05419f319510503e580719878ecc758d58c30e
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-integration-prepared.json)" = 1adf6f6b7887d7e375c3a0a3cc724b3571138f77
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_color_effect_gate.py)" = b7cfbf5138db7a2ccc5fa102ba2b3fb8b2350f99
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeExplicitDrawGate.cs)" = 8bba08824b704a53e2e1c4e14673bbe6b543bf81
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeMeshDraw.cs)" = f014fda1051d0e91ba8728dd95e16f0aa217b14b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47516486589.json)" = 519138c456b17d7bf3cf58f769de8fcf7463e22f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-explicit-draw-prepared.json)" = c45895af3c00974eb0500439a75408c34ed784db
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_public_engine_route_probe.py)" = 0c177f83487b8ea768f7b910318d6524fdcba0f3
+          test "$(git hash-object tools/gt_full_b46_native_arrays/OriginalDrawWitness.shader)" = 4f3bf8ba49ec8e2ab81bbaa0e4dd8c679b4eeea9
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-draw-geometry-join-actual-47515758984.json)" = ddca0bcffd99661eafa790e17fe0ba5f72850012
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-actual-47506514615.json)" = 963ed9e53f733139a04478a4242b10dd835d30e6
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json)" = 020ba750f7b36c016bc301dca1aa9d14b747a33c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/expanded-projected-shader-unity-modules-actual-47505463815.json)" = d7b21e8f39766774f393d76dabdbbb4ea7f06c03
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/engine-keyword-routing-canary-actual-47506514665.json)" = d09a4a9a523bd2d8f24efc78ec8d76c6dd66dd63
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/expanded-shader-orphan-candidate-census-actual-47503816473.json)" = 1b5bdd45471227a64802c62d69eb21f6a2d75bdc
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/unity-variant-api-actual-47380685020.json)" = b2a8bd6a4700342b42f9f4df19c6b20c1fc8f451
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-remaining-shader-unity-modules-actual-47499501767.json)" = 393eedc154da6143b33f9ad6efb6ae0baf53c767
+          test "$(git hash-object tools/gt_full_b46_native_arrays/joint_priority_shader_native_material_gate.py)" = c5f52fff9c0b4861f447e50ee29d086d6513db00
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-actual-47504811337.json)" = 7d35940ff7181106d5016a03c57ee5fbe3554160
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-guard-retry-prepared.json)" = 7c8088e741b5855d370b05d6fd78918eb721a75a
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_projected_unity_audit.py)" = 6f7e43906367e98adc3eb2fdfc61009e30d0dcfe
+          test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderBinaryProbe.cs)" = 1f6a1fe7833321bde971b0ab005137fc933fb73a
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-prepared.json)" = 4295dda662105c70c3668d8cf5701496900373e2
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-material-pointer-repair-actual-47502215693.json)" = b5ef3dc2793ff3d8105e13cd6f66332116edc46b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-priority-shader-unity-modules-actual-47497802312.json)" = 853b12baab84930afc7a533dc16790a37aab29e2
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/expanded-material-keyword-route-census-actual-47502902527.json)" = ad33b5ab069788f1eaffa8cb59b3bb412325b3b7
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-texture-builtin-audit-actual-47485128417.json)" = f0a21bfe23c9230d41a3afe114e82a4f8ad9fb96
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-shader-controls-actual-47485959938.json)" = 89d8a5d94313a9e4fff842d4191387eb2b90e593
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-native-texture-admission-prepared.json)" = 6be3ecb341191f0a0fe380bd88618e0efabdb0c5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_shader_audit.py)" = de886e695db561a4be1b8cd8c705bfdcb0d914f0
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          python3 -m py_compile tools/gt_full_b46_native_arrays/flagged_export_genuine_mesh_material_admission.py
+          test "$(git hash-object tools/gt_full_b46_native_arrays/original_array_single_pass_stage.py)" = 7b88c8bc80888949cefc3e1fedd37233f930bfe8
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_actual_export_graph.Controls tools.gt_full_b46_native_arrays.flagged_same_export_graph_gate.Controls tools.gt_full_b46_native_arrays.flagged_export_material_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_empty_keyword_repair.Controls tools.gt_full_b46_native_arrays.flagged_export_mesh_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_texture_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_scene_context.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_candidate.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_unity_audit.Controls tools.gt_full_b46_native_arrays.flagged_export_genuine_mesh_material_admission.Controls
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.direct_source_array_recovery.Controls tools.gt_full_b46_native_arrays.candidate_packet_gate.Controls tools.gt_full_b46_native_arrays.shader_program_census.Controls tools.gt_full_b46_native_arrays.shader_translation.Controls tools.gt_full_b46_native_arrays.direct_source_array_abi.Controls tools.gt_full_b46_native_arrays.direct_array_keyword_structure.Controls tools.gt_full_b46_native_arrays.original_array_draw_input_census.Controls tools.gt_full_b46_native_arrays.original_array_candidate_inputs.Controls tools.gt_full_b46_native_arrays.original_array_expanded_inputs.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_scene_dependency_target_census.py)" = 8943d68f7dfcede7938c25390c72b773cc49a13e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_missing_scene_mesh_material_source.py)" = b799a798bebf06f263db7cf28118b5bfaeb270bf
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_missing_scene_resource_expansion.py)" = da51a4ce860f82475a27cdf7a6ba97adf159bcae
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_missing_scene_expanded_rejoin.py)" = 9a0a8382753a417ec067c7906a415f895194fcd4
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_expanded_scene_link_audit.py)" = 9c7486e8d3ec4614e651d4e93347141386e0f41b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-missing-scene-resource-expansion-actual-47481562683.json)" = 0de79d6ff8cd1e077d6472f13a0c91746be8b183
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-scene-link-audit-prepared.json)" = e857842d94215428af704507ef22fbc9b663b113
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-missing-scene-mesh-material-source-actual-47480743399.json)" = 9edf27075a2ac7dfc298c982e2c40acfc45ec4a5
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-missing-scene-resource-expansion-prepared.json)" = 77697b12d8ff643b9b72e4caa0f60531debe3609
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-scene-dependency-target-census-actual-47479882529.json)" = 22cbe84ea3d2395f671563724e76337a5d935302
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-missing-scene-mesh-material-source-prepared.json)" = b94d2131be2fb378b1975fbaeaeea2eccebb1d50
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-actual-scene-admission-boundary-actual-47478959002.json)" = b1581bd1877add980737c7a338830b6c3cdc9ca7
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-scene-dependency-target-census-prepared.json)" = 92edd8547455c12fd8f7c1c93c7a2bdd86a8a07a
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-export-genuine-mesh-material-admission-actual-47477204221.json)" = f1c616cdbefd06cfec1fba7d0e11fac675c1e393
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-scene-admission-boundary-controls-actual-47478106470.json)" = 873ca73cd1c919c22712b74ed9953d8dcb8843a4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-actual-scene-admission-boundary-prepared.json)" = b3088eb1c851f4c630b700e511c52047aa98fa4c
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_scene_admission_boundary.py)" = 33ae77d6c0bddd01fda194b81a05d6c7b0e45a74
+          python3 -m py_compile tools/gt_full_b46_native_arrays/flagged_missing_scene_expanded_rejoin.py tools/gt_full_b46_native_arrays/flagged_expanded_scene_link_audit.py
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_scene_admission_boundary.Controls tools.gt_full_b46_native_arrays.flagged_scene_dependency_target_census.Controls tools.gt_full_b46_native_arrays.flagged_missing_scene_expanded_rejoin.Controls tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_builtin_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_shader_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_material_pointer_repair.Controls tools.gt_full_b46_native_arrays.joint_priority_shader_native_material_gate.Controls tools.gt_full_b46_native_arrays.priority_native_draw_geometry_join.Controls tools.gt_full_b46_native_arrays.priority_native_explicit_draw_gate.Controls tools.gt_full_b46_native_arrays.priority_native_renderer_context_gate.Controls tools.gt_full_b46_native_arrays.priority_native_translated_marker_camera.Controls tools.gt_full_b46_native_arrays.priority_native_engine_camera_gate.Controls tools.gt_full_b46_native_arrays.direct_array_projected_unity_audit.Controls tools.gt_full_b46_native_arrays.priority_native_sh_intervention.Controls tools.gt_full_b46_native_arrays.priority_native_sh_band_intervention.Controls tools.gt_full_b46_native_arrays.priority_native_sh_pass0_scope.Controls
+      - name: Authenticate completed indexed calibration and scoped live candidate tools
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_sh_live_capture.py)" = 8b33ea5d7afbbfca429904c86830b180ed7f687e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeSHLiveCapture.cs)" = 6493bcd6395f72f5536e4946bec53a27e7805f59
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_live_stage_pair_identity.py)" = 446c15afcabe32da573667ba35c0d68a8044dbf3
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp)" = c6979888efcfea9d4e9808c9345b7f879b7a79d1
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/verify.py)" = f024e186235d8e24b9c486413a2b739b4f5fb43f
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/private-editor.sh)" = d4e3dc033a2e7652c9c24f6654e34c19796ddf96
+          test "$(git hash-object clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json)" = 3ae563e7475a7e9bac27feac694d17262fd2f544
+          test "$(git hash-object clients/GT/sessions/20261208-sh-unity-indexed-graphics-module-canary-actual-48025097681.json)" = 26bdd848f336de26414f609b60ad93bab35ab767
+          test "$(git hash-object clients/GT/sessions/20261208-sh-live-stage-pair-identity-controls-actual-48020490588.json)" = 14aa9a15c4892234f40c3863eacc81dc2887bd30
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/VkLayer_GT_sh_graphics_capture.json)" = "$(git rev-parse HEAD:tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/VkLayer_GT_sh_graphics_capture.json)"
+          python3 - <<'PY'
+          import json
+          a=json.load(open("clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json"));b=json.load(open("clients/GT/sessions/20261208-sh-unity-indexed-graphics-module-canary-actual-48025097681.json"));c=json.load(open("clients/GT/sessions/20261208-sh-live-stage-pair-identity-controls-actual-48020490588.json"))
+          assert a["run"]==47995353167 and a["conclusion"]=="success" and a["observed"]["bit_exact_comparison_vectors"]==737280
+          assert b["run"]==48025097681 and b["conclusion"]=="success" and b["source_free"] and b["cleanup_pass"] and b["independent_aggregate_pass"]
+          assert b["observed"]["direct_draws"]==3 and b["observed"]["indexed_draws"]==6 and b["observed"]["direct_indexed_same_module_pair"]
+          assert b["validated_stage_modules"]==18 and b["pixels"]["exact_float_lanes"]==5120
+          assert c["run"]==48020490588 and c["conclusion"]=="success" and c["controls_passed"]==12
+          assert not a["observed"]["original_binary_module_identity_verified"] and not b["original_binary_module_identity_verified"]
+          PY
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_stage_pair_identity --selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-live-pair-controls.log"
+          grep -Fxq GT_SH_LIVE_STAGE_PAIR_IDENTITY_CONTROLS_PASS=12 "$RUNNER_TEMP/gt-sh-live-pair-controls.log"
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_sh_live_capture selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-original-live-controls.log"
+          grep -Fxq GT_SH_ORIGINAL_LIVE_CAPTURE_CONTROLS_PASS=13 "$RUNNER_TEMP/gt-sh-original-live-controls.log"
+      - name: Authenticate exact live capture receipt and finite candidate partition controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_live_route_equivalence.py)" = a4c9bac78071d6f196f9426b040075aad64dae7a
+          test "$(git hash-object clients/GT/sessions/20261208-sh-original-derived-pass0-live-capture-actual-48030728519.json)" = 354a4465ebd8873006affdbd1285675f28986e22
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261208-sh-original-derived-pass0-live-capture-actual-48030728519.json"));q=r["observed"]
+          assert r["run"]==48030728519 and r["conclusion"]=="success" and r["cleanup_pass"] and r["independent_aggregate_pass"]
+          assert q["window_states"]=={"admitted":6,"clear_draw_observed":0,"draw_shape_unproved":0}
+          assert q["admitted_indexed_draws"]==9 and q["validated_captured_stages"]==18 and q["distinct_admitted_live_pairs"]==2
+          assert q["unity_static_candidate_pairs"]==4 and q["unity_static_unavailable_pairs"]==0
+          assert q["candidate_match_counts"]["unity_static"]["ambiguous_pair"]==9
+          assert not q["original_runtime_keyword_route_verified"] and not q["actual_runtime_descriptor_values_verified"]
+          PY
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_route_equivalence selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-route-equivalence-controls.log"
+          grep -Fxq GT_SH_LIVE_ROUTE_EQUIVALENCE_CONTROLS_PASS=12 "$RUNNER_TEMP/gt-sh-route-equivalence-controls.log"
+      - name: Install bounded CPU shader translation toolchain
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          command -v vkd3d-compiler spirv-val spirv-opt spirv-cross glslangValidator >/dev/null
+      - name: Build pinned public SMOL-V decoder
+        run: |
+          set -euo pipefail
+          smolv="$RUNNER_TEMP/gt-original-array-smolv"
+          mkdir "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl --retry 2 --max-time 60 -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl --retry 2 --max-time 60 -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile reviewed private same-export trace
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/gt-array-expanded-input-private"
+          p="$RUNNER_TEMP/gt-array-expanded-input-private"
+          python3 -B -m tools.gt_top_resource_closure.stage --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$p/RaftExportLineage.cs"
+          python3 -B -m scripts.patch_export_lineage --tool-source ar-host --helper "$p/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$p/compiled" > "$p/public-tool-build.log" 2>&1 || { tail -40 "$p/public-tool-build.log"; exit 1; }
+          dotnet "$p/compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Verify disk space before original checkout
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 12582912
+      - name: Checkout only the 82 pinned original serialized owners and manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/level0
+            /Raft/Raft_Data/level1
+            /Raft/Raft_Data/level2
+            /Raft/Raft_Data/level3
+            /Raft/Raft_Data/level4
+            /Raft/Raft_Data/level5
+            /Raft/Raft_Data/level6
+            /Raft/Raft_Data/level7
+            /Raft/Raft_Data/level8
+            /Raft/Raft_Data/level9
+            /Raft/Raft_Data/level10
+            /Raft/Raft_Data/level11
+            /Raft/Raft_Data/level12
+            /Raft/Raft_Data/level13
+            /Raft/Raft_Data/level14
+            /Raft/Raft_Data/level15
+            /Raft/Raft_Data/level16
+            /Raft/Raft_Data/level17
+            /Raft/Raft_Data/level18
+            /Raft/Raft_Data/level19
+            /Raft/Raft_Data/level20
+            /Raft/Raft_Data/level21
+            /Raft/Raft_Data/level22
+            /Raft/Raft_Data/level23
+            /Raft/Raft_Data/level24
+            /Raft/Raft_Data/level25
+            /Raft/Raft_Data/level26
+            /Raft/Raft_Data/level27
+            /Raft/Raft_Data/level28
+            /Raft/Raft_Data/level29
+            /Raft/Raft_Data/level30
+            /Raft/Raft_Data/level31
+            /Raft/Raft_Data/level32
+            /Raft/Raft_Data/level33
+            /Raft/Raft_Data/level34
+            /Raft/Raft_Data/level35
+            /Raft/Raft_Data/level36
+            /Raft/Raft_Data/level37
+            /Raft/Raft_Data/level38
+            /Raft/Raft_Data/level39
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets2.assets
+            /Raft/Raft_Data/sharedassets3.assets
+            /Raft/Raft_Data/sharedassets4.assets
+            /Raft/Raft_Data/sharedassets5.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets7.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+            /Raft/Raft_Data/sharedassets10.assets
+            /Raft/Raft_Data/sharedassets11.assets
+            /Raft/Raft_Data/sharedassets12.assets
+            /Raft/Raft_Data/sharedassets13.assets
+            /Raft/Raft_Data/sharedassets14.assets
+            /Raft/Raft_Data/sharedassets15.assets
+            /Raft/Raft_Data/sharedassets16.assets
+            /Raft/Raft_Data/sharedassets17.assets
+            /Raft/Raft_Data/sharedassets18.assets
+            /Raft/Raft_Data/sharedassets19.assets
+            /Raft/Raft_Data/sharedassets20.assets
+            /Raft/Raft_Data/sharedassets21.assets
+            /Raft/Raft_Data/sharedassets22.assets
+            /Raft/Raft_Data/sharedassets23.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets26.assets
+            /Raft/Raft_Data/sharedassets27.assets
+            /Raft/Raft_Data/sharedassets28.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets31.assets
+            /Raft/Raft_Data/sharedassets32.assets
+            /Raft/Raft_Data/sharedassets33.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets37.assets
+            /Raft/Raft_Data/sharedassets38.assets
+            /Raft/Raft_Data/sharedassets39.assets
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/globalgamemanagers
+            /Raft/Raft_Data/resources.assets
+      - name: Rejoin exact private source graph and bounded export owner union
+        id: candidates
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.flagged_actual_export_graph inventory --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --out "$RUNNER_TEMP/gt-flagged-export-plan-safe.json"
+      - name: Checkout only source-declared stream provider
+        if: steps.candidates.outputs.has_providers == 'true'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-providers
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ steps.candidates.outputs.sparse }}
+      - name: Assemble exact source-declared bounded export inputs
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.flagged_actual_export_graph assemble --zip2 zip2-original --providers zip2-providers --private "$RUNNER_TEMP/gt-array-expanded-input-private" --out "$RUNNER_TEMP/gt-flagged-export-input-safe.json"
+      - name: Perform one bounded genuine original source export with three same-instance traces
+        id: exporter
+        continue-on-error: true
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-array-expanded-input-private/w1-private.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/gt-array-expanded-input-private/texture-private.json
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/gt-array-expanded-input-private/renderer-private.json
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-array-expanded-input-private"
+          timeout 1800s dotnet "$p/compiled/ExportLineage.dll" "$p/export-input" "$p/export-project" > "$p/export-private.log" 2>&1
+          test -s "$p/w1-private.json" && test -s "$p/texture-private.json" && test -s "$p/renderer-private.json"
+      - name: Classify exact native source-to-export graph and retain count-only receipt
+        if: always() && steps.exporter.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          timeout 1200s python3 -B -m tools.gt_full_b46_native_arrays.flagged_actual_export_graph verify --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --child "${{ steps.exporter.outcome }}" --out "$RUNNER_TEMP/gt-flagged-actual-export-graph-safe.json"
+      - name: Verify missing source asset identities and plan exact dependency expansion
+        run: |
+          set -euo pipefail
+          timeout 1500s python3 -B -m tools.gt_full_b46_native_arrays.flagged_missing_scene_expanded_rejoin --tool-source ar-host --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --receipt "$RUNNER_TEMP/gt-flagged-actual-export-graph-safe.json" --out "$RUNNER_TEMP/gt-flagged-missing-scene-resource-expansion-safe.json"
+      - name: Gate exact expanded input scope and available disk space
+        id: expanded
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit prepare --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --out "$RUNNER_TEMP/gt-flagged-expanded-prepare-safe.json"
+      - name: Checkout only seven original additional stream providers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-expanded-providers
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ steps.expanded.outputs.sparse }}
+      - name: Authenticate seven additional owners and complete stream providers
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit assemble --zip2 zip2-original --providers zip2-expanded-providers --private "$RUNNER_TEMP/gt-array-expanded-input-private" --out "$RUNNER_TEMP/gt-flagged-expanded-assembly-safe.json"
+      - name: Genuine expanded original export with fresh same-instance traces
+        id: expanded_export
+        continue-on-error: true
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-array-expanded-input-private/expanded-w1-private.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/gt-array-expanded-input-private/expanded-texture-private.json
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/gt-array-expanded-input-private/expanded-renderer-private.json
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-array-expanded-input-private"
+          timeout 2400s dotnet "$p/compiled/ExportLineage.dll" "$p/export-input" "$p/expanded-export-project" > "$p/expanded-export-private.log" 2>&1
+          test -s "$p/expanded-w1-private.json" && test -s "$p/expanded-renderer-private.json" && test -s "$p/expanded-texture-private.json"
+      - name: Verify actual expanded typed native source-ordinal links
+        if: always() && steps.expanded_export.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit audit --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --child "${{ steps.expanded_export.outcome }}" --out "$RUNNER_TEMP/gt-flagged-expanded-links-safe.json"
+      - name: Stage native mesh material packets and two isolated exact Pass0 diagnostic wrappers
+        run: |
+          set -euo pipefail
+          timeout 3600s python3 -B -m tools.gt_full_b46_native_arrays.priority_native_renderer_context_gate stage --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --receipt "$RUNNER_TEMP/gt-flagged-expanded-links-safe.json" --out "$RUNNER_TEMP/gt-priority-native-context-stage-safe.json"
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_sh_pass0_scope stage-scope --private "$RUNNER_TEMP/gt-array-expanded-input-private"
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_sh_live_capture stage --private "$RUNNER_TEMP/gt-array-expanded-input-private"
+      - name: Prepare isolated source-authenticated native texture editor project
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-array-expanded-input-private/expanded-native-join"
+          test -s "$p/texture-join-plan.json"
+          mkdir -p gt-original-array-unity-project/Assets/Editor gt-original-array-unity-project/Packages gt-original-array-unity-project/ProjectSettings
+          mkdir -m 700 gt-mip-import-private
+          mkdir -m 700 gt-mip-import-private/vktrace
+          mkdir -m 700 "$RUNNER_TEMP/gt-sh-live-generated"
+          mv "$p" gt-mip-import-private/native-join
+          mv "$RUNNER_TEMP/gt-array-expanded-input-private/priority-native-draw-private" gt-mip-import-private/priority-native-draw-private
+          cp tools/gt_full_b46_native_arrays/PriorityNativeRendererContextGate.cs gt-original-array-unity-project/Assets/Editor/MipImportValidation.cs
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_sh_pass0_scope patch-editor --source tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs --destination gt-original-array-unity-project/Assets/Editor/PriorityNativeRendererContext.cs
+          python3 -B tools/gt_full_b46_native_arrays/priority_native_sh_pass0_target_swap.py patch --source tools/gt_full_b46_native_arrays/PriorityNativeSHPass0Scope.cs --destination gt-original-array-unity-project/Assets/Editor/PriorityNativeSHPass0Scope.cs
+          cp tools/gt_full_b46_native_arrays/PriorityNativeSHLiveCapture.cs gt-original-array-unity-project/Assets/Editor/
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_sh_live_capture patch --layer tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp --out-layer "$RUNNER_TEMP/gt-sh-live-generated/layer.cpp" --editor gt-original-array-unity-project/Assets/Editor/PriorityNativeSHPass0Scope.cs
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_route_equivalence patch --compile gt-original-array-unity-project/Assets/Editor/PriorityNativeSHLiveCapture.cs --scope gt-original-array-unity-project/Assets/Editor/PriorityNativeSHPass0Scope.cs
+          cp tools/gt_full_b46_native_arrays/ForwardBaseSHBandCanary.shader gt-original-array-unity-project/Assets/
+          cp tools/gt_full_b46_native_arrays/OriginalDrawWitness.shader gt-original-array-unity-project/Assets/
+          cp tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.shader gt-original-array-unity-project/Assets/
+          printf '%s\n' '{"dependencies":{}}' > gt-original-array-unity-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-original-array-unity-project/ProjectSettings/ProjectVersion.txt
+          cp tools/gt_full_b46_native_arrays/LinearProjectSettings.asset gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset
+          test "$(grep -c '^  m_ActiveColorSpace: 1$' gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset)" = 1
+          rm -rf -- ar-host zip2-original zip2-providers zip2-expanded-providers "$RUNNER_TEMP/gt-array-expanded-input-private"
+          test ! -e zip2-original && test ! -e zip2-providers && test ! -e zip2-expanded-providers && test ! -e "$RUNNER_TEMP/gt-array-expanded-input-private"
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/private-editor.sh tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/VkLayer_GT_sh_graphics_capture.json "$RUNNER_TEMP/gt-mip-import-docker/"
+          cp "$RUNNER_TEMP/gt-sh-live-generated/layer.cpp" "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev spirv-tools
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY layer.cpp VkLayer_GT_sh_graphics_capture.json /opt/gt-sh-graphics-layer/
+          RUN g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread /opt/gt-sh-graphics-layer/layer.cpp -o /opt/gt-sh-graphics-layer/libGTshGraphicsCapture.so
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Compare full wrapper and exact original-state Pass0-only L1/L2 A/B/A
+        id: array_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-sh-route-equivalence:local
+          projectPath: gt-original-array-unity-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Audit original closure and paired full versus Pass0 response
+        if: always() && steps.array_unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-original-array-unity-project gt-mip-import-private
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_sh_pass0_scope audit --private gt-mip-import-private --project gt-original-array-unity-project --decoder "$RUNNER_TEMP/gt-original-array-smolv/decode" --receipt "$RUNNER_TEMP/gt-priority-native-context-stage-safe.json" --run-id "$GT_MIP_RUN_ID" --out "$RUNNER_TEMP/gt-priority-native-sh-pass0-target-swap-actual-safe.json"
+          python3 -B tools/gt_full_b46_native_arrays/priority_native_sh_pass0_target_swap.py audit --raw gt-mip-import-private/sh-target-probe --base "$RUNNER_TEMP/gt-priority-native-sh-pass0-target-swap-actual-safe.json" --out "$RUNNER_TEMP/gt-sh-pass0-target-swap-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-pass0-target-swap-safe.json").read_text())
+          assert q["witnesses"]==3 and q["arms"]==12 and q["frames"]==36 and q["coefficient_response_arms"]==12
+          assert q["readback_vectors"]==1032192 and q["comparison_vectors"]==q["within_historical_tolerance_comparison_vectors"]==737280
+          assert q["original_derived_wrapper_target_swap_verified"] and q["original_derived_wrapper_rendertexture_binding_verified"]
+          assert q["historical_output_stores"]==24 and q["historical_strict_admitted_layout_stages"]==0 and q["historical_route_class_join_only"]
+          assert all(q[k] is False for k in ("original_binary_module_identity_verified","original_framebuffer_binding_verified","original_output_causality_verified","actual_runtime_descriptor_values_verified","direct_original_sh_consumption_verified","production","device","XAPK"))
+          print("GT_SH_PASS0_TARGET_SWAP_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Verify exact prior target swap and compare scoped captured stage pairs
+        if: success()
+        env:
+          UNITY_OUTCOME: ${{ steps.array_unity.outcome }}
+        run: |
+          set -euo pipefail
+          test "$UNITY_OUTCOME" = success
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_sh_live_capture audit --private gt-mip-import-private --project gt-original-array-unity-project --decoder "$RUNNER_TEMP/gt-original-array-smolv/decode" --prior clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json --target "$RUNNER_TEMP/gt-sh-pass0-target-swap-safe.json" --out "$RUNNER_TEMP/gt-sh-original-live-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-original-live-safe.json").read_text())
+          assert q["scope"]=="original_derived_pass0_scoped_direct_indexed_module_capture"
+          assert q["exact_target_swap_pixel_replay"] and q["expected_draw_windows"]==q["expected_clear_windows"]==6
+          assert q["cpu_translated_candidate_pairs"]==2 and q["unity_static_candidate_pairs"]+q["unity_static_unavailable_pairs"]==4
+          assert q["candidate_provenance_verified"] and q["limited_direct_indexed_window_capture"]
+          states=q["window_states"];assert set(states)=={"admitted","clear_draw_observed","draw_shape_unproved"}
+          assert all(type(v) is int and 0<=v<=6 for v in states.values()) and sum(states.values())==6
+          assert 0<=q["captured_draw_commands"]<=64 and q["validated_captured_stages"]==2*q["captured_draw_commands"]
+          assert states["admitted"]<=q["admitted_indexed_draws"]<=min(2*states["admitted"],q["captured_draw_commands"])
+          assert 0<=q["admitted_fragment_location0_draws"]<=q["admitted_indexed_draws"]
+          assert 0<=q["distinct_admitted_live_pairs"]<=q["admitted_indexed_draws"]
+          assert set(q["candidate_match_counts"])=={"cpu_translated","unity_static"}
+          for f in q["candidate_match_counts"].values():
+              assert set(f)=={"unique_pair","ambiguous_pair","split_stage","no_pair","no_candidates"} and all(type(v) is int and v>=0 for v in f.values())
+              assert sum(f.values())==q["admitted_indexed_draws"]
+          assert q["candidate_match_counts"]["cpu_translated"]["no_candidates"]==0
+          assert all(q[k] is False for k in ("complete_gpu_submission_coverage_verified","original_binary_module_identity_verified","original_runtime_keyword_route_verified","actual_runtime_descriptor_values_verified","original_output_causality_verified","production","device","XAPK"))
+          print("GT_SH_ORIGINAL_LIVE_CAPTURE_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Resolve exact finite diagnostic route and build target equivalence classes
+        if: success()
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_full_b46_native_arrays.sh_live_route_equivalence audit --private gt-mip-import-private --decoder "$RUNNER_TEMP/gt-original-array-smolv/decode" --prior clients/GT/sessions/20261208-sh-original-derived-pass0-live-capture-actual-48030728519.json --replay "$RUNNER_TEMP/gt-sh-original-live-safe.json" --out "$RUNNER_TEMP/gt-sh-route-equivalence-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-route-equivalence-safe.json").read_text())
+          assert q["scope"]=="original_derived_pass0_finite_diagnostic_wrapper_route_equivalence"
+          assert q["prior_live_aggregate_exact"] and q["prior_four_static_candidates_exact"] and q["candidate_provenance_verified"]
+          allowed={(m,t) for m in range(1,32,2) for t in (0,1)}
+          classes=q["candidate_equivalence_classes"];groups={};seen=set()
+          for i,c in enumerate(classes,1):
+              assert set(c)=={"group","members","mask_count","target_count"} and c["group"]==i
+              members=[tuple(x) for x in c["members"]]
+              assert members and len(members)==len(set(members)) and set(members)<=allowed and seen.isdisjoint(members)
+              assert c["mask_count"]==len({x[0] for x in members}) and c["target_count"]==len({x[1] for x in members})
+              seen.update(members);groups[i]=members
+          missing=[tuple(x) for x in q["unavailable_static_candidates"]]
+          assert len(missing)==len(set(missing)) and seen.isdisjoint(missing) and seen|set(missing)==allowed
+          assert q["expanded_static_candidates"]==len(seen) and q["complete_finite_wrapper_candidate_population"]==(seen==allowed)
+          assert q["paired_source_mask_candidates"]==sum(not(m&8) for m,t in seen) and q["projected_mask_candidates"]==sum(bool(m&8) for m,t in seen)
+          assert {(3,0),(3,1),(19,0),(19,1)}<=seen
+          ws=q["windows"];assert len(ws)==6
+          draws=[];arms=[set(),set()]
+          for w,(witness,arm) in zip(ws,[(w,a) for w in range(3) for a in (0,1)],strict=True):
+              assert set(w)=={"witness","arm","expected_mask","admitted","draws"}
+              assert (w["witness"],w["arm"],w["expected_mask"])==(witness,arm,(3,19)[arm]) and w["admitted"] is True
+              assert 1<=len(w["draws"])<=2
+              for d in w["draws"]:
+                  assert set(d)=={"group","pair_matches","vertex_matches","fragment_matches","same_expected_mask_only","expected_mask_in_matches"}
+                  assert type(d["group"]) is int and 0<=d["group"]<=len(classes)
+                  members=groups.get(d["group"],[]);masks={x[0] for x in members}
+                  assert d["pair_matches"]==len(members)<=min(d["vertex_matches"],d["fragment_matches"])<=len(seen)
+                  assert 0<=d["vertex_matches"]<=len(seen) and 0<=d["fragment_matches"]<=len(seen)
+                  assert d["same_expected_mask_only"]==(masks=={w["expected_mask"]})
+                  assert d["expected_mask_in_matches"]==(w["expected_mask"] in masks)
+                  arms[arm].add(d["group"]);draws.append(d)
+          assert q["admitted_draws"]==len(draws)==9
+          assert q["exact_pair_match_draws"]==sum(d["group"]!=0 for d in draws)==9
+          assert q["expected_mask_only_draws"]==sum(d["same_expected_mask_only"] for d in draws)
+          assert q["expected_mask_in_match_draws"]==sum(d["expected_mask_in_matches"] for d in draws)
+          assert q["scoped_diagnostic_mask_class_verified"]==(seen==allowed and q["expected_mask_only_draws"]==9)
+          assert q["admitted_arm_pair_classes_disjoint"]==(bool(all(arms)) and 0 not in arms[0]|arms[1] and arms[0].isdisjoint(arms[1]))
+          assert all(q[k] is False for k in ("original_runtime_keyword_route_verified","original_binary_module_identity_verified","original_projected_fragment_identity_verified","actual_runtime_descriptor_values_verified","complete_gpu_submission_coverage_verified","production","device","XAPK"))
+          print("GT_SH_LIVE_ROUTE_EQUIVALENCE_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Publish only aggregate safe diagnostic receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-priority-native-sh-route-equivalence-safe
+          path: |
+            ${{ runner.temp }}/gt-flagged-export-plan-safe.json
+            ${{ runner.temp }}/gt-flagged-export-input-safe.json
+            ${{ runner.temp }}/gt-flagged-actual-export-graph-safe.json
+            ${{ runner.temp }}/gt-flagged-missing-scene-resource-expansion-safe.json
+            ${{ runner.temp }}/gt-flagged-expanded-prepare-safe.json
+            ${{ runner.temp }}/gt-flagged-expanded-assembly-safe.json
+            ${{ runner.temp }}/gt-flagged-expanded-links-safe.json
+            ${{ runner.temp }}/gt-priority-native-context-stage-safe.json
+            ${{ runner.temp }}/gt-priority-native-sh-pass0-target-swap-actual-safe.json
+            ${{ runner.temp }}/gt-sh-pass0-target-swap-safe.json
+            ${{ runner.temp }}/gt-sh-original-live-safe.json
+            ${{ runner.temp }}/gt-sh-route-equivalence-safe.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Delete all private source files and temporary translated programs
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- ar-host zip2-original zip2-providers zip2-expanded-providers "$RUNNER_TEMP/gt-array-expanded-input-private" "$RUNNER_TEMP"/gt-array-expanded-input-private-*
+          sudo rm -rf -- gt-original-array-unity-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker" "$RUNNER_TEMP/gt-original-array-smolv"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
+          test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private
+          rm -f -- "$RUNNER_TEMP/gt-array-expanded-input-private.log"
+          test ! -e zip2-original && test ! -e zip2-providers && test ! -e zip2-expanded-providers && test ! -e "$RUNNER_TEMP/gt-array-expanded-input-private"
+          rm -f -- "$RUNNER_TEMP/gt-sh-pass0-target-controls.log"
+          rm -rf -- "$RUNNER_TEMP/gt-sh-live-generated"
+          rm -f -- "$RUNNER_TEMP/gt-sh-live-pair-controls.log" "$RUNNER_TEMP/gt-sh-original-live-controls.log"
+          test ! -e "$RUNNER_TEMP/gt-sh-live-generated"
+          rm -f -- "$RUNNER_TEMP/gt-sh-route-equivalence-controls.log"
+          echo GT_SH_LIVE_ROUTE_EQUIVALENCE_PRIVATE_CLEANUP_PASS
