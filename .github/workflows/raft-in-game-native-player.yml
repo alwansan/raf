@@ -1,0 +1,379 @@
+name: RAFT independent full original Android Vulkan diagnostic player
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-native-player.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-native-player-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 360
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port
+            Raft/Raft_Data/StreamingAssets
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            clients/IN_GAME_PROOF
+            Raft/Raft_Data/Managed
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+            tools/gt_fire34_live_pipeline
+            tools/gt_fire34_loader_compat
+      # Source-free streaming patch correction verified in 48119852347 (26/26).
+      - name: Verify original scene evidence and nonexportable target discriminator controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
+          python3 -B -m unittest tools.white_mesh_batch.wm01_preserved_consumer_hierarchy_gap tools.white_mesh_batch.wm01_preserved_consumer_scene_scope tools.white_mesh_batch.wm01_preserved_consumer_stage_gap tools.white_mesh_batch.wm01_preserved_consumer_keyword_routes tools.white_mesh_batch.wm01_preserved_consumer_source_bridge tools.white_mesh_batch.wm01_preserved_normal_consumer tools.white_mesh_batch.wm01_astc_normal_export_transaction tools.white_mesh_batch.wm01_astc_selective_binding tools.white_mesh_batch.wm01_astc_normal_bundle tools.white_mesh_batch.wm01_astc_normal_mip tools.white_mesh_batch.wm01_native_normal_chain tools.white_mesh_batch.wm01_first_cohort_native_normal_stage tools.white_mesh_batch.wm01_scene_export_join -v
+          python3 -B clients/IN_GAME_PROOF/full_scene_admission.py --self-test
+          python3 -B clients/IN_GAME_PROOF/full_project_join.py --self-test
+          python3 -B clients/IN_GAME_PROOF/selected_trace.py
+          python3 -B clients/IN_GAME_PROOF/full_scene_reader.py
+          python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
+          python3 -B -m py_compile clients/IN_GAME_PROOF/recover_joined_candidate.py clients/IN_GAME_PROOF/native_lineage.py
+          bash -n clients/IN_GAME_PROOF/stage_native_project.sh clients/IN_GAME_PROOF/private_native_editor.sh clients/IN_GAME_PROOF/private_guest_smoke.sh
+          python3 -c 'from clients.IN_GAME_PROOF.native_lineage import render; from pathlib import Path; assert len(render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()))>4000'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('clients/IN_GAME_PROOF/actual-48119960790.json').read_text())
+          assert p['conclusion']=='success' and p['join']['full_export_geometry_exact'] and p['install']['exactly_one_renderer_slot_changed']
+          assert p['recovery']['candidate_keys']==564 and p['install']['game_runtime'] is False
+          PY
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 45 * 1024**3"
+      - name: Require recorded actual original Vulkan census and corrected scope controls before source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-47981811057.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"]) == (47981811057,147192656268,"12c4a47e58d80412f07a7a169e060bdf7055ddf0","success",39)
+          q=p["observation"]
+          assert q["status"] == "OBSERVED_FOUR_CASE_FACTORIAL_COLOR_CONTRIBUTION_CENSUS"
+          assert (q["case_count"],q["private_frames"],q["actual_scene_loads"],q["actual_exposed_slots_exact"]) == (4,448,28,252)
+          assert q["exact_repeat_rollback"] and q["game_runtime"] is False and q["white_mesh_repair_verified"] is False
+          c=p["related_controls"]["preserved_consumer"]
+          assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_rank2_b46_provenance.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Reproduce only exact private case0 source identity needed for complete export
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/in-game-private"
+          timeout 6300s python3 -B -m clients.IN_GAME_PROOF.full_scene_admission --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-scene-context.json" --private-plan "$RUNNER_TEMP/in-game-private/locator.json" --capture-candidate-materials
+      - name: Release bounded export and source staging after retaining exact private locator
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/in-game-private/locator.json"
+          sudo rm -rf wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Compose the separate native exporter after bounded selection (public tool only)
+        run: |
+          set -euo pipefail
+          git -C ar-host restore --worktree -- Source
+          rm -f ar-host/Source/AssetRipper.Export.UnityProjects/RaftExportLineage.cs
+          mkdir -p "$RUNNER_TEMP/native-lineage"
+          python3 -m clients.IN_GAME_PROOF.native_lineage --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$RUNNER_TEMP/native-lineage/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/native-lineage/RaftExportLineage.cs" --native-texture-arrays
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/native-lineage-compiled" > "$RUNNER_TEMP/native-lineage-build.log" 2>&1 || { tail -60 "$RUNNER_TEMP/native-lineage-build.log"; exit 1; }
+          dotnet "$RUNNER_TEMP/native-lineage-compiled/ExportLineage.dll" --probe-tool >/dev/null
+      - name: Checkout immutable complete graphics source under existing permissions
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage authenticated full managed and 134 graphics inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          python3 -m scripts.stage_export_managed_providers --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" --destination "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed"
+          test -s "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed/Assembly-CSharp.dll"
+          test ! -e "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed/PlayFab_o.dll"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2 --input-root "$RUNNER_TEMP/in-game-private/input/Raft_Data" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/in-game-private/restore.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"in-game-private/restore.json").read_text())
+          assert q["original_resources_verified"]==134
+          assert q["original_bytes_materialized_or_reused"]==7532909297
+          assert q["git_lfs_used"] is False and q["original_payload_sha256_and_size_verified"]
+          print("IN_GAME_FULL_INPUTS_AUTHENTICATED=134")
+          PY
+      - name: Preserve verified serialized owners and restore native mesh ranges before export
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          python3 -m scripts.gt_stage_serialized_owners --source .gt-zip2/Raft/Raft_Data --manifest .gt-zip2/RAFT_FILE_MANIFEST.tsv --destination "$d/pristine" --report "$d/pristine-safe.json"
+          python3 -m scripts.fetch_verified_mesh_ranges --manifest config/mesh-stream-ranges.json --source-root "$d/input/Raft_Data" --cache "$d/verified-ranges" > "$d/mesh-range-private.log" 2>&1
+          python3 -m scripts.inline_verified_mesh_ranges --root "$d/input/Raft_Data" --manifest config/mesh-stream-ranges.json --cache "$d/verified-ranges" > "$d/mesh-inline-private.log" 2>&1
+          python3 -m scripts.audit_original_mesh_positions --root "$d/input/Raft_Data" --manifest config/mesh-stream-ranges.json > "$d/mesh-position-private.log" 2>&1
+          echo RAFT_INDEPENDENT_NATIVE_MESH_RANGES_VERIFIED=true
+      - name: Export full original game project with native arrays and same-instance target lineage
+        env:
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/in-game-private/w1.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/in-game-private/b02.json
+          RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE: '1'
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/in-game-private/renderer.json
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/in-game-private/mesh.json
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          DOTNET_PROCESSOR_COUNT: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 1800s dotnet "$RUNNER_TEMP/native-lineage-compiled/ExportLineage.dll" "$d/input" "$d/project" --full-install > "$d/export.private.log" 2>&1 || {
+            python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"in-game-private/export.private.log"
+          s=p.read_text(errors="replace")
+          print("IN_GAME_FULL_EXPORT_FAILED "+json.dumps(dict(log_bytes=len(s.encode()),loading_started="Processing loaded assets" in s,export_started="Starting export" in s,exception_type_count=len(set(re.findall(r"(?:System|AssetRipper)\.[A-Za-z.]+Exception",s)))),sort_keys=True))
+          PY
+            exit 1
+          }
+          test -s "$d/w1.json" && test -s "$d/b02.json" && test -s "$d/renderer.json" && test -s "$d/mesh.json"
+          test -d "$d/project/ExportedProject/Assets"
+          test -d "$d/project/ExportedProject/ProjectSettings"
+          python3 -m scripts.verify_assetripper_script_import --log "$d/export.private.log"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install exact translation and native validation tools before restoration
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check cryptography==50.0.2
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 240s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers g++
+      - name: Stage real original gameplay, native array, SDK, water and FMOD prerequisites with every guard intact
+        env:
+          FMOD_ANDROID_RUNTIME_KEY: ${{ secrets.FMOD_ANDROID_RUNTIME_KEY }}
+        run: bash clients/IN_GAME_PROOF/stage_native_project.sh
+      - name: Rejoin exact target after native restoration and before isolated candidate installation
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 600s python3 -B -m clients.IN_GAME_PROOF.full_project_join --locator "$d/locator.json" --restore "$d/restore.json" --source "$d/pristine" --project "$d/project/ExportedProject" --w1 "$d/w1.json" --b02 "$d/b02.json" --renderer "$d/renderer.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-project-join.json" --private-joined-plan "$d/joined.json"
+      - name: Recover source-bound candidate only after the complete original scene join succeeds
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          test -s "$d/joined.json"
+          timeout 5400s python3 -B -m clients.IN_GAME_PROOF.recover_joined_candidate --source "$d/pristine" --locator "$d/locator.json" --join "$d/joined.json" --destination "$d/candidate" --out "$RUNNER_TEMP/wm01-scope-safe/recovered-candidate.json" --run-id "$WM01_LAYOUT_RUN_ID"
+      - name: Install isolated candidate into exactly one original full scene renderer
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 600s python3 -B -m clients.IN_GAME_PROOF.install_candidate --project "$d/project/ExportedProject" --join "$d/joined.json" --packet "$d/candidate/input.json" --shader "$d/candidate/candidate.shader" --installed-plan "$d/installed.json" --out "$RUNNER_TEMP/wm01-scope-safe/candidate-install.json" --run-id "$WM01_LAYOUT_RUN_ID"
+      - name: Stage the tested observer and private build entry after installation
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          root="$d/project/ExportedProject"
+          mkdir -p "$root/Assets/RaftIndependentProof/Editor"
+          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofBuildEntry.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs "$root/Assets/RaftIndependentProof/Editor/"
+          test ! -e proof-native-project && test ! -e proof-native-private
+          mkdir -m 700 proof-native-private
+          cp "$d/installed.json" proof-native-private/installed.json
+          cp "$d/candidate/input.json" proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          mv "$root" proof-native-project
+          # No source or candidate bytes retained outside the private build.
+          sudo rm -rf "$d" .gt-zip2 zip2-original ar-host "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled"
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+      - name: Prepare the pinned private Unity Android editor
+        run: |
+          set -euo pipefail
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/native-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/native-private-docker"
+          cp clients/IN_GAME_PROOF/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/native-private-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-native-proof:local "$RUNNER_TEMP/native-private-docker" > "$RUNNER_TEMP/native-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-independent-native-proof:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+          test "$(df -Pk /mnt | awk 'NR==2 {print $4}')" -gt 16777216
+          sudo fallocate -l 12G /mnt/raft-independent-proof.swap
+          sudo chmod 600 /mnt/raft-independent-proof.swap
+          sudo mkswap /mnt/raft-independent-proof.swap >/dev/null
+          sudo swapon /mnt/raft-independent-proof.swap
+      - name: Build the full original Android player through the unchanged native build gates
+        id: unity_native
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-native-proof:local
+          projectPath: proof-native-project
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          androidExportType: androidPackage
+          buildName: RaftIndependentProof
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Classify the real native player result without printing original editor logs
+        if: always() && (steps.unity_native.outcome == 'success' || steps.unity_native.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-native-project
+          python3 - <<'PY'
+          import collections,json,os,re
+          from pathlib import Path
+          d=Path("proof-native-private");p=d/"editor.log";s=p.read_text(errors="replace") if p.is_file() else ""
+          e=d/"editor-exit-code";rc=int(e.read_text()) if e.is_file() else None
+          q=dict(editor_entered=(d/"editor-entered").is_file(),exit_code=rc,editor_log_present=p.is_file(),prebuild="RAFT_PROOF_GATE_PREBUILD" in s,build_copy_target="RAFT_PROOF_GATE_BUILD_COPY_TARGET" in s,postbuild="RAFT_PROOF_GATE_POSTBUILD" in s,compiler_error_codes=dict(collections.Counter(re.findall(r"\berror (CS[0-9]{4})\b",s))),gate_failure_codes=sorted(set(re.findall(r"RAFT_PROOF_GATE ([a-z_]+)",s)))[:50],sdk_validation="RAFT_SDK_VALIDATION_COMPLETE" in s,android_native_result_success="RAFT_ANDROID_NATIVE_RESULT result=Succeeded" in s,game_runtime=False,white_mesh_repair_verified=False,APK_delivered=False,XAPK=False)
+          out=Path(os.environ["RUNNER_TEMP"])/"wm01-scope-safe/native-player-safe.json"
+          out.write_text(json.dumps(q,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_NATIVE_PLAYER "+json.dumps(q,sort_keys=True))
+          assert rc==0 and q["prebuild"] and q["build_copy_target"] and q["postbuild"] and q["android_native_result_success"]
+          PY
+          test '${{ steps.unity_native.outcome }}' = success
+      - name: Reclaim the private editor project before same-run Android guest observation
+        run: |
+          set -euo pipefail
+          sudo rm -rf proof-native-project
+          sudo swapon --show
+          sudo swapoff /mnt/raft-independent-proof.swap
+          sudo rm -f /mnt/raft-independent-proof.swap
+          docker image rm raft-independent-native-proof:local >/dev/null 2>&1 || true
+      - name: Test the actual private full Android player in the translated guest
+        run: bash clients/IN_GAME_PROOF/private_guest_smoke.sh
+      - name: Publish only bounded aggregate receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-independent-native-player-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wm01-scope-safe/full-scene-context.json
+            ${{ runner.temp }}/wm01-scope-safe/full-project-join.json
+            ${{ runner.temp }}/wm01-scope-safe/recovered-candidate.json
+            ${{ runner.temp }}/wm01-scope-safe/candidate-install.json
+            ${{ runner.temp }}/wm01-scope-safe/native-player-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/package-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/runtime-safe.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove all original inputs, private locator, full project and logs
+        if: always()
+        run: |
+          sudo swapoff /mnt/raft-independent-proof.swap 2>/dev/null || true
+          sudo rm -f /mnt/raft-independent-proof.swap
+          sudo rm -rf proof-native-project proof-native-private wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original .gt-zip2 ar-host "$RUNNER_TEMP/in-game-private" "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled" "$RUNNER_TEMP/native-private-docker" "$RUNNER_TEMP/native-lineage-build.log" "$RUNNER_TEMP/native-image-build.log" "$RUNNER_TEMP/native-image-pull.log"
