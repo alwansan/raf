@@ -280,7 +280,7 @@ def aggregate(a,o):
             cases.append(dict(sample_index=i,strict_original_geometry_admitted=b["strict_original_geometry_admitted"],views=views,bump_null_arms=q["bump_null_arms"]))
             row.update(complete=True,phase="complete")
         except Exception as e:row["failure_type"]=type(e).__name__
-    o.update(summarize(cases),cases=cases,checks=checks,shared_candidate_reconstructions=1,source_acquisitions=1,phase="complete",status="OBSERVED_WM01_TWO_DISTINCT_MATERIALS_VULKAN_RASTER" if len(cases)==2 else "INCONCLUSIVE")
+    o.update(summarize(cases),cases=cases,checks=checks,shared_candidate_reconstructions=1,authenticated_export_instances=1,phase="complete",status="OBSERVED_WM01_TWO_DISTINCT_MATERIALS_VULKAN_RASTER" if len(cases)==2 else "INCONCLUSIVE")
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
