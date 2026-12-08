@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_AUTHORED_85_SCRIPTABLEOBJECT_POPULATION_REGISTRATION",
+  "base": "5500d22c2df25dddad8c63fc49d4462c1001d79b",
+  "prior_run": 47988371422,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-factorial-actual-47988371422.json",
+  "prior_receipt_blob": "9e05eabc1620f00c360440cafe3fb464562926a8",
+  "source": "scripts/gt_gradient_editor_registration_population85.py",
+  "smoke": "tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs",
+  "workflow": ".github/workflows/raft-gt-gradient-editor-registration-population85.yml",
+  "planned_controls": 10,
+  "planned_prior_controls": [
+    8,
+    32,
+    10,
+    8
+  ],
+  "historical_population": 4,
+  "authored_population": 85,
+  "planned_lookup_rows": 255,
+  "planned_reference_count": 2,
+  "scope": "Preserve all four prior authored type source identities and flags/attribute differences, append 81 direct public sealed ScriptableObject classes. One exact compiled DLL across fresh source/explicit/automatic projects, compare four target metadata rows to prior excluding population only, exact MonoScript GUID/local tuple, duplicate/absence accounting and cross-DLL replay. The 85 visible concrete types match only one original count; original 3032 total types, 87 ScriptableObject types, 36 references, exact attribute and other differences remain unresolved. No original acquisition or methods, asset activation or causal original claim.",
+  "actual_observed": false,
+  "source_free": true,
+  "original_source_acquired": false,
+  "actual_original_import_verified": false,
+  "causal_original_registration_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Require 10 new and 58 prior controls, exact 85 type population and two references, four historical type metadata rows unchanged excluding population, 255 lookup observations, independent aggregate and cleanup. Retain failures rather than infer original registration."
+}
