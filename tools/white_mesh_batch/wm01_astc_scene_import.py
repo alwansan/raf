@@ -27,6 +27,10 @@ def history():
     need(q["private_source_rehashed"] and s["source_world_within_tolerance"]==4 and s["local_vectors_exact"]==[16,23,25,26] and s["local_vectors_expected"]==[21,27,30,30])
     need(q["unity_scene_import"] is q["game_runtime"] is q["original_shader_body_restored_here"] is False)
 
+def chain_spec(chain):
+    # JSON sort_keys changes the quaternion mapping order. Never use values().
+    return [dict(position=[v["m_LocalPosition"][k] for k in ("x","y","z")],rotation=[v["m_LocalRotation"][k] for k in ("x","y","z","w")],scale=[v["m_LocalScale"][k] for k in ("x","y","z")]) for active,v in chain if active is True]
+
 def packet(a):
     history()
     q=load(a.join);need(q["status"]=="PREPARED_SAME_EXPORT_ASTC_REDUCED_SCENE_ABA" and q["private_files"]==58 and q["private_source_rehashed"])
@@ -43,7 +47,7 @@ def packet(a):
         for arm in ("a","b"):
             f=mat.ROOT/f"case{i}-{arm}.mat";need(sha(f.read_bytes())==t[arm+"_sha256"]);shutil.copyfile(f,ROOT/f.name)
         d=geo.export_geometry(payload/r["mesh"],r["mesh_file_id"]);need(len(d)==10 and d["vertex_count"]>0 and len(d["submesh_ranges"])==1 and d["submesh_ranges"][0][1]>0)
-        chain=[dict(position=list(v["m_LocalPosition"].values()),rotation=list(v["m_LocalRotation"].values()),scale=list(v["m_LocalScale"].values())) for active,v in r["exported_chain"] if active]
+        chain=chain_spec(r["exported_chain"])
         need(len(chain)==r["depth"]==join.DEPTHS[i])
         world=join.hier.draw.world([(True,"",v) for _,v in r["exported_chain"]])
         cases.append(dict(case_index=i,scene=r["scene"],scene_guid=r["scene_guid"],renderer_id=r["renderer_id"],filter_id=r["filter_id"],go_id=r["go_id"],layer=r["layer"],chain=chain,world=world,mesh=dict(path=r["mesh"],guid=r["mesh_guid"],file_id=r["mesh_file_id"]),vertex_count=d["vertex_count"],index_count=d["submesh_ranges"][0][1]))
@@ -109,7 +113,7 @@ def editor_source():
     return s
 
 def stage(a,o):
-    o.update(packet(a));need(a.editor.parent.is_dir() and not a.editor.exists());a.editor.write_text(editor_source())
+    s=editor_source();o.update(packet(a));need(a.editor.parent.is_dir() and not a.editor.exists());a.editor.write_text(s)
 
 def scene_binary(p,q,m,arm,record,control):
     import UnityPy
@@ -183,6 +187,8 @@ class Controls(unittest.TestCase):
         # still be exact, and source comparison is reported separately.
         self.assertEqual(geo.SUBMESH_FIELDS[1],"indexCount")
         self.assertEqual(join.DEPTHS,(7,9,10,10))
+        v={"m_LocalPosition":{"x":1,"y":2,"z":3},"m_LocalRotation":{"x":4,"y":5,"z":6,"w":7},"m_LocalScale":{"x":8,"y":9,"z":10}}
+        self.assertEqual(chain_spec(json.loads(json.dumps([[True,v]],sort_keys=True)))[0],dict(position=[1,2,3],rotation=[4,5,6,7],scale=[8,9,10]))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
