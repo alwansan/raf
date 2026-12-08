@@ -20,6 +20,8 @@ INVARIANTS = ("source_scene_sha", "export_scene_sha", "loaded_scene_graph_sha",
               "render_settings_sha", "frame_state_sha", "runtime_build_sha",
               "control_renderer_sha", "target_attribution_sha")
 MAX_PIXELS = 1920 * 1080
+MIN_BASELINE_WHITE = 64
+MIN_RECOVERY_PERCENT = 50
 
 def require(ok, code):
     if not ok:
@@ -38,7 +40,8 @@ def verify(meta, raw):
             meta.get("runtime_target_attribution_verified") is True and
             meta.get("actual_light_values_observed") is True and
             meta.get("actual_material_bindings_observed") is True and
-            meta.get("observed_program_identity_verified") is True, "missing_independent_admission")
+            meta.get("observed_program_identity_verified") is True and
+            meta.get("observer_raster_parity_verified") is True, "missing_independent_admission")
     require(set(meta.get("arms", {})) == set(ARMS) and set(raw) == set(ARMS), "arm_set")
     w, h = meta.get("width"), meta.get("height")
     require(type(w) is int and type(h) is int and 0 < w <= 1920 and
@@ -83,8 +86,8 @@ def verify(meta, raw):
             if max(y) <= 16: counts["white_to_black"] += 1
         if not white(x) and white(y): counts["new_white"] += 1
         if not magenta(x) and magenta(y): counts["new_magenta"] += 1
-    require(counts["baseline_white"] > 0, "baseline_not_white")
-    require(counts["white_to_chromatic"] > 0, "no_chromatic_recovery")
+    require(counts["baseline_white"] >= MIN_BASELINE_WHITE, "baseline_not_white")
+    require(counts["white_to_chromatic"] * 100 >= MIN_RECOVERY_PERCENT * counts["baseline_white"], "no_chromatic_recovery")
     require(not any(counts[k] for k in ("new_white","new_magenta","white_to_black","control_delta","outside_target_delta")), "regression_or_unstable_scene")
     return {"status":"PASS_RASTER_CONSISTENCY_ONLY", **counts,
             "in_game_proof_admitted":False, "original_payload_exported":False,
@@ -104,14 +107,14 @@ def load(directory):
 
 class Controls(unittest.TestCase):
     def fixture(self):
-        a = bytes([255,255,255, 45,70,100, 40,40,40])
-        b = bytes([120,70,25, 45,70,100, 40,40,40])
-        raw = {x:(f,f,bytes([1,0,0]),bytes([0,1,0])) for x,f in zip(ARMS,(a,b,a))}
+        a = bytes([255,255,255])*64 + bytes([45,70,100, 40,40,40])
+        b = bytes([120,70,25])*64 + bytes([45,70,100, 40,40,40])
+        raw = {x:(f,f,bytes([1])*64+bytes([0,0]),bytes([0])*64+bytes([1,0])) for x,f in zip(ARMS,(a,b,a))}
         meta = {"schema":1,"scene_scope":"full_original_game_scene","android":True,
                 "graphics_api":"Vulkan","intervention":"shader_only",
                 "original_scene_admission_verified":True,"runtime_target_attribution_verified":True,
                 "actual_light_values_observed":True,"actual_material_bindings_observed":True,
-                "observed_program_identity_verified":True,"width":3,"height":1,"arms":{}}
+                "observed_program_identity_verified":True,"observer_raster_parity_verified":True,"width":66,"height":1,"arms":{}}
         for x in ARMS:
             m = {k:"1"*64 for k in INVARIANTS}
             m["observed_program_sha"] = ("2" if x == "B" else "3")*64
@@ -130,7 +133,7 @@ class Controls(unittest.TestCase):
     def test_good_is_not_proof(self):
         m,r=self.fixture()
         x=verify(m,r)
-        self.assertEqual(x["white_to_chromatic"],1)
+        self.assertEqual(x["white_to_chromatic"],64)
         self.assertFalse(x["in_game_proof_admitted"])
     def test_reduced_scene(self):
         self.reject(lambda m,r:m.update(scene_scope="reduced_scene"),"not_full_scene")
@@ -153,15 +156,15 @@ class Controls(unittest.TestCase):
         def mut(m,r): r["R"]=r["B"];self.rehash(m,r)
         self.reject(mut,"rollback_frame_drift")
     def test_coverage_drift(self):
-        def mut(m,r): r["B"]=(*r["B"][:2],bytes([1,0,1]),r["B"][3]);self.rehash(m,r)
+        def mut(m,r): r["B"]=(*r["B"][:2],bytes([1])*64+bytes([0,1]),r["B"][3]);self.rehash(m,r)
         self.reject(mut,"target_coverage_drift")
     def test_control_drift(self):
         def mut(m,r):
-            f=bytearray(r["B"][0]);f[3]=46;r["B"]=(bytes(f),bytes(f),*r["B"][2:]);self.rehash(m,r)
+            f=bytearray(r["B"][0]);f[192]=46;r["B"]=(bytes(f),bytes(f),*r["B"][2:]);self.rehash(m,r)
         self.reject(mut,"regression_or_unstable_scene")
     def test_outside_target_drift(self):
         def mut(m,r):
-            f=bytearray(r["B"][0]);f[6]=41;r["B"]=(bytes(f),bytes(f),*r["B"][2:]);self.rehash(m,r)
+            f=bytearray(r["B"][0]);f[195]=41;r["B"]=(bytes(f),bytes(f),*r["B"][2:]);self.rehash(m,r)
         self.reject(mut,"regression_or_unstable_scene")
     def test_no_recovery(self):
         def mut(m,r):r["B"]=r["A"];self.rehash(m,r)
@@ -170,6 +173,12 @@ class Controls(unittest.TestCase):
         self.reject(lambda m,r:m["arms"]["B"].update(frame_sha="0"*64),"payload_digest")
     def test_non_vulkan(self):
         self.reject(lambda m,r:m.update(graphics_api="OpenGLES3"),"not_android_vulkan")
+    def test_missing_observer_parity(self):
+        self.reject(lambda m,r:m.update(observer_raster_parity_verified=False),"missing_independent_admission")
+    def test_one_pixel_is_not_recovery(self):
+        def mut(m,r):
+            f=r["B"][0][:3]+r["A"][0][3:];r["B"]=(f,f,*r["B"][2:]);self.rehash(m,r)
+        self.reject(mut,"no_chromatic_recovery")
     def test_missing_attribution(self):
         self.reject(lambda m,r:m.update(runtime_target_attribution_verified=False),"missing_independent_admission")
 
