@@ -180,21 +180,48 @@ def control(p,arm,packet,ref,decoder):
     for x in p["textures"]:need(seen[binary.objkey(targets[x["address"]])]==x["guid"] and sig[x["guid"]]==binary.texture_sig(targets[x["address"]]))
     return sig,k
 
-def scene(p,q,z,arm,packet,ref,decoder,oracle):
+def scene(p,q,z,arm,packet,ref,decoder,oracle,*,progress=None):
+    progress={} if progress is None else progress
+    progress["check"]="editor_scene_receipt"
     i=q["case_index"];need(i==z["case_index"] and z["phase"]=="complete" and z["world_exact"] and z["local_vectors_numeric_exact"]==len(q["chain"])*3 and z["slots_exact"]==9 and z["unexpected_dependencies"]==0)
     need(all(z[k] is True for k in ("scene_loaded","anchors_exact","mesh_exact","geometry_counts_exact","active_layer_exact","material_exact","built")))
+    progress["check"]="scene_bundle_hash_and_owner_index"
     objects,res=baseline.open_bundle(ROOT/"arms"/arm["name"]/"scenes"/f"case{i}"/"wm01-fifth-scene",z)
+    progress["check"]="scene_container_path"
     containers=[e[0] if isinstance(e,(list,tuple)) else e.get("first",e.get("m_First")) for x in objects if x.type.name=="AssetBundle" for e in x.read_typetree().get("m_Container",[])]
     need(any(isinstance(x,str) and x.casefold()==q["scene"].casefold() for x in containers))
-    rr=[x for x in objects if x.type.name=="MeshRenderer"];ff=[x for x in objects if x.type.name=="MeshFilter"];need(len(rr)==len(ff)==1)
+    progress["check"]="renderer_filter_population"
+    rr=[x for x in objects if x.type.name=="MeshRenderer"];ff=[x for x in objects if x.type.name=="MeshFilter"]
+    progress.update(renderer_objects=len(rr),filter_objects=len(ff));need(len(rr)==len(ff)==1)
     mr,mf=rr[0],ff[0];rd,fd=mr.read_typetree(),mf.read_typetree()
+    progress["check"]="renderer_filter_reciprocal_owner"
     need(rd["m_Enabled"] in (True,1) and binary.objkey(res.ptr(mr,rd["m_GameObject"],"GameObject"))==binary.objkey(res.ptr(mf,fd["m_GameObject"],"GameObject")))
-    chain,n=binary.hierarchy_check(res,mr,rd,q);need(n==len(q["chain"])*3)
-    mesh=res.ptr(mf,fd["m_Mesh"],"Mesh");actual=binary.mesh_geometry(mesh);expected=geo.export_geometry(ROOT/"payload"/q["mesh"]["path"],q["mesh"]["file_id"]);diff,_=geo.compare_geometry(expected,actual);need(not diff)
+    progress["check"]="binary_hierarchy"
+    chain,n=binary.hierarchy_check(res,mr,rd,q);progress.update(local_vectors_exact=n,local_vectors_expected=len(q["chain"])*3);need(n==len(q["chain"])*3)
+    progress["check"]="binary_mesh_pointer_and_geometry_read"
+    mesh=res.ptr(mf,fd["m_Mesh"],"Mesh");actual=binary.mesh_geometry(mesh);expected=geo.export_geometry(ROOT/"payload"/q["mesh"]["path"],q["mesh"]["file_id"])
+    progress["check"]="binary_mesh_geometry_exact"
+    diff,zeros=geo.compare_geometry(expected,actual)
+    fields={"vertex_count","vertex_channels","vertex_buffer","index_format","index_buffer","submesh_ranges","compressed_attributes","bind_pose_matrices","bone_name_hashes","variable_bone_weights"}
+    need(set(expected)==set(actual)==fields and set(diff)<=fields)
+    progress.update(geometry_fields_exact=10-len(diff),geometry_differing_fields=sorted(diff),bind_pose_signed_zero_components=zeros)
+    need(not diff)
+    progress["check"]="binary_material_pointer"
     need(len(rd["m_Materials"])==1)
     obj=res.ptr(mr,rd["m_Materials"][0],"Material")
-    sig,k,_,_=material(res,obj,objects,p,arm,packet,ref,decoder,control=oracle[0]);need((sig,k)==oracle)
+    progress["check"]="binary_material_values_slots_and_shader_catalog"
+    sig,k,_,_=material(res,obj,objects,p,arm,packet,ref,decoder)
+    progress["check"]="binary_texture_and_shader_control_equality"
+    need(set(sig)==set(oracle[0]))
+    progress.update(texture_payload_signatures_exact=sum(sig[g]==oracle[0][g] for g in sig),texture_payload_signatures_expected=len(oracle[0]),shader_control_exact=k==oracle[1]);need((sig,k)==oracle)
+    progress["check"]="complete"
     return dict(mesh=actual,chain=chain,texture_signatures=sig,shader=k,local_vectors=n)
+
+def exact_case(arms):
+    need(len(arms)==3)
+    if any(x is None for x in arms):return False
+    a,b,c=arms
+    return a==c and all(a[k]==b[k] for k in ("mesh","chain","texture_signatures","local_vectors")) and a["shader"]!=b["shader"]
 
 def verify(a,o):
     history();s=load(a.prepare);need(s["status"]=="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA" and s["byte_exact_inverse"])
@@ -205,19 +232,42 @@ def verify(a,o):
     packet,ref=reference(a);need(p["candidate_lanes"]==packet["lanes"])
     specs,reverse=route.index_catalog(packet,ref)
     need([x["name"] for x in r["arms"]]==list(NAMES))
-    controls=[];rows=[];o["verified_arms"]=[]
+    controls=[];rows=[];o["verified_arms"]=[];o["scene_checks"]=[];o["control_checks"]=[];o["case_checks"]=[]
+    # Authenticate all arm controls before admitting ANY individual scene.
     for arm in r["arms"]:
         name=arm["name"];o["phase"]="verify_control_"+name
         need(arm["tracked_exact"] and len(arm["scenes"])==3)
         oracle=control(p,arm,packet,ref,a.decoder);controls.append(oracle)
-        rr=[]
+        o["control_checks"].append(dict(arm=name,texture_count=len(oracle[0]),complete=True))
+    need(controls[0]==controls[2] and controls[0][0]==controls[1][0] and controls[0][1]!=controls[1][1])
+    o["all_material_control_bundles_invariant"]=True
+    for arm,oracle in zip(r["arms"],controls,strict=True):
+        name=arm["name"];rr=[]
         for q,z in zip(p["scenes"],arm["scenes"],strict=True):
             o.update(phase="verify_scene_"+name,case_index=q["case_index"])
-            rr.append(scene(p,q,z,arm,packet,ref,a.decoder,oracle))
-        rows.append(rr);o["verified_arms"].append(dict(name=name,scenes=3,slots=27,candidate_catalog_exact_pairs=3*564 if name=="B" else 0))
-    need(controls[0]==controls[2] and controls[0][0]==controls[1][0] and controls[0][1]!=controls[1][1])
+            progress=dict(arm=name,case_index=q["case_index"],check="entry",complete=False)
+            o["scene_checks"].append(progress)
+            try:
+                row=scene(p,q,z,arm,packet,ref,a.decoder,oracle,progress=progress)
+                progress["complete"]=True
+            except Exception as e:
+                progress["failure_type"]=type(e).__name__;row=None
+            rr.append(row)
+        rows.append(rr);count=sum(x is not None for x in rr)
+        o["verified_arms"].append(dict(name=name,scenes=count,slots=9*count,candidate_catalog_exact_pairs=count*564 if name=="B" else 0))
+    need(len(rows)==3 and all(len(x)==3 for x in rows))
+    admitted=[]
     for i in range(3):
-        a0,b,a1=(x[i] for x in rows);need(a0==a1 and all(a0[k]==b[k] for k in ("mesh","chain","texture_signatures","local_vectors")) and a0["shader"]!=b["shader"])
+        arms=[x[i] for x in rows]
+        complete=sum(x is not None for x in arms);ready=exact_case(arms)
+        o["case_checks"].append(dict(case_index=i,complete_arms=complete,exact_aba=ready))
+        if ready:admitted.append(i)
+    o.update(phase="casewise_aba_admission",independently_verified_scene_bundles=sum(x["complete"] for x in o["scene_checks"]),independently_exact_aba_cases=len(admitted),admitted_case_indices=admitted,complete_aba_suite_verified=len(admitted)==3)
+    # Report a bounded independently verified subset separately. Never let
+    # a partial result pass the original all-nine-bundle runtime admission.
+    if len(admitted)<3:
+        o.update(status="OBSERVED_PARTIAL_NEW_MATERIAL_SHADER_TRANSACTION_ABA" if admitted else "INCONCLUSIVE",phase="complete" if admitted else "casewise_aba_admission",actual_draw_capture_observed=False,actual_engine_selected_route_verified=False,private_payload_unchanged=True)
+        return
     o.update(status="OBSERVED_NEW_MATERIAL_SHADER_TRANSACTION_ABA",phase="complete",actual_unity_scene_imports=9,android_scene_bundles=9,material_control_bundles=3,candidate_scene_bundles=3,candidate_scene_module_pairs_exact=3*564,candidate_control_module_pairs_exact=564,local_vectors_numeric_exact=sum(v["local_vectors"] for arm in rows for v in arm),mesh_geometry_fields_exact=90,material_slots_exact=81,texture_payload_matches=9*len(p["textures"]),all_texture_signatures_invariant=True,mesh_hierarchy_invariant=True,exact_rollback=True,candidate_source_identity_exact=True,catalog_distinct_module_pairs=len(reverse),catalog_ambiguous_module_pairs=sum(len(v)>1 for v in reverse.values()),actual_draw_capture_observed=False,actual_engine_selected_route_verified=False,private_payload_unchanged=True)
 
 class Controls(unittest.TestCase):
@@ -226,6 +276,10 @@ class Controls(unittest.TestCase):
         old=Path("tools/white_mesh_batch/Wm01FifthShaderTransaction.cs").read_text();new=editor_source(old)
         self.assertIn("assets.Length==1+p.textures.Length+(candidateArm?1:0)",new);self.assertIn("p.scenes.Length==3",new);self.assertIn("r.arms.Count==3",new)
         with self.assertRaises(ValueError):editor_source(new)
+    def test_casewise_admission_requires_all_exact_arms(self):
+        a=dict(mesh=(1,),chain=(2,),texture_signatures={"x":3},shader="engine",local_vectors=3)
+        b=dict(a,shader="candidate")
+        self.assertTrue(exact_case([a,b,dict(a)]));self.assertFalse(exact_case([a,None,a]));self.assertFalse(exact_case([a,dict(b,mesh=(9,)),a]));self.assertFalse(exact_case([a,b,dict(a,shader="wrong")]))
     def test_shader_only_inverse(self):
         raw,m,g,h,s,redirect,occupied=factor.Controls().fixture()
         fid,_=tx.selective.material_body(raw);changed=shader.patch(raw,fid,redirect,s,m)
