@@ -776,6 +776,9 @@ jobs:
             xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
             grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
           '
+          test "$GT_MIP_IMAGE" = raft-gt-sh-template-prefix:local
+          docker image inspect "$GT_MIP_IMAGE" --format '{{.Id}}' | grep -Eq '^sha256:[0-9a-f]{64}$'
+          echo GT_SH_TEMPLATE_PREFIX_LOCAL_IMAGE_PRESENT=1
           printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
       - name: Compare full wrapper and exact original-state Pass0-only L1/L2 A/B/A
@@ -789,7 +792,7 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           unityVersion: 2021.3.45f2
-          customImage: raft-gt-sh-api-prefix:local
+          customImage: ${{ env.GT_MIP_IMAGE }}
           projectPath: gt-original-array-unity-project
           targetPlatform: StandaloneLinux64
           buildMethod: MipImportValidation.Run

@@ -1,0 +1,44 @@
+{
+  "status": "FAILED_ORIGINAL_DERIVED_TEMPLATE_PREFIX_DOCKER_IMAGE_NAME_MISMATCH",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48139130885,
+  "job": 147735611846,
+  "head": "d01ff743f209e485961cd10cb14bcf4476d1b965",
+  "artifact": 16204643049,
+  "artifact_sha256": "sha256:332bba54ea6acb4781d914ccbd3686ecfb53a4afa47f4f3a6c760f18c020b6cd",
+  "conclusion": "failure",
+  "prepared_receipt": "clients/GT/sessions/20261208-sh-live-template-capture-prefix-prepared.json",
+  "prepared_receipt_blob": "1e1773500264fa9362ada347ca3a964834190546",
+  "guard_runs": [
+    {
+      "run": 48139130526,
+      "name": "GT restoration plan source/device evidence consistency",
+      "conclusion": "success"
+    },
+    {
+      "run": 48139130522,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "conclusion": "success"
+    }
+  ],
+  "completed_source_free_controls_and_compile": true,
+  "bounded_original_export_and_staging_completed": true,
+  "image_build_completed": true,
+  "expected_image": "raft-gt-sh-template-prefix:local",
+  "requested_image": "raft-gt-sh-api-prefix:local",
+  "builder_exit_code": 125,
+  "editor_started": false,
+  "unity_step_reported_success_despite_builder_error": true,
+  "audit_rejection": "private_contract_unproved",
+  "template_prefix_step_skipped": true,
+  "template_prefix_observed": false,
+  "independent_aggregate_pass": false,
+  "cleanup_pass": true,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "evidence_source": "Completed job logs, stage status and artifact metadata; no private payload inspected.",
+  "next": "Fix only customImage reference and require exact local image inspection before invoking same pinned builder. Re-run same approved scope, no additional source acquisition scope."
+}

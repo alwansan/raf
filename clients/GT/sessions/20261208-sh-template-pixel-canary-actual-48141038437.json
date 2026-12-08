@@ -1,0 +1,53 @@
+{
+  "status": "ACTUAL_AUTHORED_TEMPLATE_PUSH_PIXEL_PARITY_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48141038437,
+  "job": 147742408912,
+  "head": "d83d68aad57769d5f91e04e81ac346bf6cbed249",
+  "artifact": 16203679170,
+  "artifact_sha256": "sha256:3d13b11b9a95d1b8ca23f93fcb78b5fead5832df618c44060a450da8c9a8be03",
+  "conclusion": "success",
+  "controls_passed": 14,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261208-sh-template-pixel-canary-prepared.json",
+  "prepared_receipt_blob": "868a3308ab9ca388a9e69d562758ed7d00112d47",
+  "guard_runs": [
+    {
+      "run": 48141038289,
+      "name": "GT restoration plan source/device evidence consistency",
+      "conclusion": "success"
+    },
+    {
+      "run": 48141038202,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "conclusion": "success"
+    }
+  ],
+  "observed": {
+    "XAPK": false,
+    "array_element_isolation_verified": true,
+    "authored_payload_replacement_after_update_or_record_verified": true,
+    "authored_spirv_abi_verified": true,
+    "cases": 12,
+    "clear_cases": 2,
+    "complete_api_coverage_verified": false,
+    "device": false,
+    "draw_cases": 10,
+    "exact_float_lanes": 6144,
+    "exact_pixel_vectors": 1536,
+    "nonzero_template_offset_and_padded_array_stride_verified": true,
+    "original_binding_verified": false,
+    "original_runtime_descriptor_values_verified": false,
+    "original_source_acquired": false,
+    "production": false,
+    "push_response_verified": true,
+    "regular_core_khr_direct_push_template_push_equivalent": true,
+    "restoration_verified": true,
+    "reversed_template_entry_order_verified": true,
+    "scope": "authored_cpu_vulkan_descriptor_template_push_pixel_parity"
+  },
+  "evidence_source": "Completed CI logs and artifact metadata; exact pixel count reconciliation, archive not independently downloaded.",
+  "all_gates_open": true,
+  "next": "Use this separate authored pixel evidence with original-derived count-only report; no original binding inference."
+}
