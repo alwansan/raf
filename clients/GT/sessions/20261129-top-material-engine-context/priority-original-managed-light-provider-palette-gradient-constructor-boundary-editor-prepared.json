@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_SOURCE_FREE_UNITY_CONSTRUCTOR_BOUNDARY",
+  "as_of": "2026-12-08 Baghdad",
+  "base": "2af264eea8cdc7e91a94a3362919ed86dc5da58f",
+  "prior_run": 48078712495,
+  "prior_receipt_blob": "2e8ba0b7243fc8d946efc72865b1d6a2a5a3c9fd",
+  "plan_guard_run": 48084574460,
+  "plan_guard_conclusion": "success",
+  "workflow": ".github/workflows/raft-gt-gradient-constructor-boundary-editor.yml",
+  "probe": "tools/gt_gradient_constructor_boundary/GTGradientPackageSmoke.cs",
+  "witness": "tools/gt_gradient_constructor_boundary/GTConstructorBoundaryWitness.cs",
+  "verifier": "tools/gt_gradient_constructor_boundary/verify.py",
+  "planned_verifier_controls": 9,
+  "planned_editor_predicates": 13,
+  "scope": "Authored public Gradient and AnimationCurve construction, ScriptableObject.CreateInstance, independent instances, key/sample persistence and exact asset GUID/localID, negative controls; installed engine reflection and bounded direct constructor IL metadata only, compare aggregate shape combinations without claiming original binding. No internalcall invocation via reflection, original acquisition, original code execution, GPU or player.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe the fresh source-free editor and independent aggregate. If candidate combinations are absent or ambiguous, preserve that result and continue exact original version/identity evidence separately."
+}

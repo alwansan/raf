@@ -1,0 +1,145 @@
+name: GT G6 authored public constructor boundary and installed metadata (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-constructor-boundary-editor.yml
+      - tools/gt_gradient_constructor_boundary/**
+permissions:
+  contents: read
+jobs:
+  constructor-boundary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-constructor-boundary:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/raft-gt-gradient-constructor-boundary-editor.yml
+            /tools/gt_gradient_constructor_boundary/
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-constructor-native-surface-actual-48078712495.json
+            /tools/gt_gradient_original_editor/package-smoke-private-editor.sh
+      - name: Authenticate prior aggregate and exercise verifier controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2 && test ! -e gt-light-reference-managed
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-constructor-native-surface-actual-48078712495.json)" = 2e8ba0b7243fc8d946efc72865b1d6a2a5a3c9fd
+          test "$(git hash-object tools/gt_gradient_original_editor/package-smoke-private-editor.sh)" = 9aeb65f43e2059fabd08362d97116d2818fb4710
+          for p in tools/gt_gradient_constructor_boundary/GTGradientPackageSmoke.cs tools/gt_gradient_constructor_boundary/GTConstructorBoundaryWitness.cs tools/gt_gradient_constructor_boundary/verify.py; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "HEAD:$p")"
+          done
+          bash -n tools/gt_gradient_original_editor/package-smoke-private-editor.sh
+          python3 -B tools/gt_gradient_constructor_boundary/verify.py selftest
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-constructor-native-surface-actual-48078712495.json"));o=p["observed"];c=o["census"]
+          assert p["run"]==48078712495 and p["conclusion"]=="success" and p["cleanup_pass"] and p["independent_aggregate_pass"]
+          assert c["sites"]==c["static_sites"]==c["nonpublic_sites"]==3 and c["byref_parameter_sites"]==0
+          assert [c["owners"][k] for k in ("gradient","animation_curve","scriptable_object")]==[1,1,1]
+          assert [c["known_api_families"][k] for k in ("gradient_init","other","scriptable_create")]==[1,1,1]
+          assert [c["parameter_counts"][k] for k in ("zero","one")]==[1,2]
+          assert [c["returns"][k] for k in ("intptr","void")]==[2,1]
+          assert o["unbound_candidate_ret_only"] and not o["candidate_binding_admitted"] and not o["native_execution_verified"]
+          PY
+      - name: Require scoped editor activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_CONSTRUCTOR_BOUNDARY_ACTIVATION_MISSING
+            exit 2
+          fi
+      - name: Prepare pinned licensed editor with existing private log guard
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/gt-constructor-docker"
+          cp tools/gt_gradient_original_editor/package-smoke-private-editor.sh "$RUNNER_TEMP/gt-constructor-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-constructor-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 900s docker pull unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee > "$RUNNER_TEMP/gt-constructor-image.private.log" 2>&1
+          timeout 360s docker build --pull=false --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-constructor-docker" >> "$RUNNER_TEMP/gt-constructor-image.private.log" 2>&1
+      - name: Stage only authored source and empty project
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p gt-gradient-editor-project/Assets/Editor gt-gradient-editor-project/Packages gt-gradient-editor-project/ProjectSettings gt-mip-import-private
+          cp tools/gt_gradient_constructor_boundary/GTGradientPackageSmoke.cs gt-gradient-editor-project/Assets/Editor/
+          cp tools/gt_gradient_constructor_boundary/GTConstructorBoundaryWitness.cs gt-gradient-editor-project/Assets/
+          printf '{"dependencies":{}}\n' > gt-gradient-editor-project/Packages/manifest.json
+          printf 'm_EditorVersion: 2021.3.45f2\n' > gt-gradient-editor-project/ProjectSettings/ProjectVersion.txt
+          printf '{"scope":"authored_only"}\n' > gt-mip-import-private/query.json
+      - name: Execute authored constructor and serialization controls
+        id: editor
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-constructor-boundary:local
+          projectPath: gt-gradient-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: GTGradientPackageSmoke.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Independently verify exact authored results and metadata candidates
+        env:
+          UNITY_OUTCOME: ${{ steps.editor.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-gradient-editor-project gt-mip-import-private
+          cmp tools/gt_gradient_constructor_boundary/GTGradientPackageSmoke.cs gt-gradient-editor-project/Assets/Editor/GTGradientPackageSmoke.cs
+          cmp tools/gt_gradient_constructor_boundary/GTConstructorBoundaryWitness.cs gt-gradient-editor-project/Assets/GTConstructorBoundaryWitness.cs
+          python3 -B tools/gt_gradient_constructor_boundary/verify.py gt-mip-import-private "$RUNNER_TEMP/gt-constructor-boundary-safe.json"
+      - name: Remove all disposable authored assets and private editor logs
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-gradient-editor-project gt-mip-import-private build "$RUNNER_TEMP/gt-constructor-docker"
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -f -- "$RUNNER_TEMP/gt-constructor-image.private.log"
+          test ! -e gt-gradient-editor-project && test ! -e gt-mip-import-private && test ! -e Raft && test ! -e .gt-zip2 && test ! -e gt-light-reference-managed
+          echo GT_CONSTRUCTOR_BOUNDARY_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-constructor-boundary-safe
+          path: ${{ runner.temp }}/gt-constructor-boundary-safe.json
+          if-no-files-found: error
+          retention-days: 7
