@@ -1,0 +1,26 @@
+"""Add count-only core API coverage census to exact existing original-derived graphics observer."""
+import sys
+from pathlib import Path
+s=Path(sys.argv[1]).read_text()
+def once(a,b):
+    global s
+    if s.count(a)!=1:raise ValueError("census_patch_anchor")
+    s=s.replace(a,b,1)
+once("#include <vector>","#include <vector>\n#include <atomic>\n#include <sstream>")
+once("void capture(const Pipeline& p,",Path(sys.argv[2]).read_text()+"\nvoid capture(const Pipeline& p,")
+once("PFN_vkVoidFunction device_intercept(const char*);","PFN_vkVoidFunction device_intercept(const char*);\n"+Path(sys.argv[3]).read_text())
+once('std::lock_guard<std::mutex> lock(mu);devices[key(*out)]=d;','std::lock_guard<std::mutex> lock(mu);devices[key(*out)]=d;census_start();')
+once('    if(next)next(h,a);\n}\nVKAPI_ATTR VkResult VKAPI_CALL create_shader','    census_finish();if(next)next(h,a);\n}\nVKAPI_ATTR VkResult VKAPI_CALL create_shader')
+once('    if(!ok||!exclusive_write(stem+".meta",meta.data(),meta.size()))exclusive_write(dir+"/capture-error",&failure,1);','    if(!ok||!exclusive_write(stem+".meta",meta.data(),meta.size()))exclusive_write(dir+"/capture-error",&failure,1);\n    else hit(std::strcmp(kind,"draw_indexed")==0?CAPTURED_INDEXED:CAPTURED_DIRECT);')
+once('    return downstream<PFN_vkBeginCommandBuffer>(d,"vkBeginCommandBuffer")(c,i);','    hit(CMD_BEGIN);auto r=downstream<PFN_vkBeginCommandBuffer>(d,"vkBeginCommandBuffer")(c,i);if(r==VK_SUCCESS)hit(CMD_BEGIN_OK);return r;')
+once('    downstream<PFN_vkFreeCommandBuffers>(d,"vkFreeCommandBuffers")(h,pool,n,c);','    hit(CMD_FREE);hit(CMD_FREE_COUNT,n);downstream<PFN_vkFreeCommandBuffers>(d,"vkFreeCommandBuffers")(h,pool,n,c);')
+once('    downstream<PFN_vkCmdBindPipeline>(d,"vkCmdBindPipeline")(c,point,p);','    hit(point==VK_PIPELINE_BIND_POINT_GRAPHICS?PIPE_BIND_GRAPHICS:PIPE_BIND_OTHER);downstream<PFN_vkCmdBindPipeline>(d,"vkCmdBindPipeline")(c,point,p);')
+once('    downstream<PFN_vkCmdDraw>(d,"vkCmdDraw")(c,n,inst,first,base);','    hit(DRAW_DIRECT);downstream<PFN_vkCmdDraw>(d,"vkCmdDraw")(c,n,inst,first,base);')
+once('    downstream<PFN_vkCmdDrawIndexed>(d,"vkCmdDrawIndexed")(c,n,inst,first,offset,base);','    hit(DRAW_INDEXED);downstream<PFN_vkCmdDrawIndexed>(d,"vkCmdDrawIndexed")(c,n,inst,first,offset,base);')
+once('    auto d=dev(h);\n    if(auto p=device_intercept(n))','    auto d=dev(h);query_census(n);\n    if(auto p=device_intercept(n))')
+once('    if(auto p=device_intercept(n))return p;\n    auto i=inst(h);','    query_census(n);if(auto p=device_intercept(n))return p;\n    auto i=inst(h);')
+once('"vkCmdBindPipeline","vkCmdDraw","vkCmdDrawIndexed"};',
+     '"vkCmdBindPipeline","vkCmdDraw","vkCmdDrawIndexed","vkAllocateMemory","vkFreeMemory","vkCreateBuffer","vkDestroyBuffer","vkBindBufferMemory","vkMapMemory","vkUnmapMemory","vkFlushMappedMemoryRanges","vkInvalidateMappedMemoryRanges","vkCreateDescriptorSetLayout","vkDestroyDescriptorSetLayout","vkCreateDescriptorPool","vkDestroyDescriptorPool","vkResetDescriptorPool","vkAllocateDescriptorSets","vkFreeDescriptorSets","vkUpdateDescriptorSets","vkCreatePipelineLayout","vkDestroyPipelineLayout","vkCmdBindDescriptorSets","vkCmdPushConstants","vkAllocateCommandBuffers","vkResetCommandBuffer","vkResetCommandPool","vkEndCommandBuffer","vkCmdExecuteCommands","vkQueueSubmit","vkQueueWaitIdle","vkDeviceWaitIdle","vkWaitForFences","vkResetFences","vkCmdCopyBuffer","vkCmdUpdateBuffer","vkCmdFillBuffer","vkCmdDrawIndirect","vkCmdDrawIndexedIndirect"};')
+once('    HOOK("vkCmdDrawIndexed",draw_indexed);',
+     '    HOOK("vkCmdDrawIndexed",draw_indexed);\n    HOOK("vkAllocateMemory",census_api_0);\n    HOOK("vkFreeMemory",census_api_1);\n    HOOK("vkCreateBuffer",census_api_2);\n    HOOK("vkDestroyBuffer",census_api_3);\n    HOOK("vkBindBufferMemory",census_api_4);\n    HOOK("vkMapMemory",census_api_5);\n    HOOK("vkUnmapMemory",census_api_6);\n    HOOK("vkFlushMappedMemoryRanges",census_api_7);\n    HOOK("vkInvalidateMappedMemoryRanges",census_api_8);\n    HOOK("vkCreateDescriptorSetLayout",census_api_9);\n    HOOK("vkDestroyDescriptorSetLayout",census_api_10);\n    HOOK("vkCreateDescriptorPool",census_api_11);\n    HOOK("vkDestroyDescriptorPool",census_api_12);\n    HOOK("vkResetDescriptorPool",census_api_13);\n    HOOK("vkAllocateDescriptorSets",census_api_14);\n    HOOK("vkFreeDescriptorSets",census_api_15);\n    HOOK("vkUpdateDescriptorSets",census_api_16);\n    HOOK("vkCreatePipelineLayout",census_api_17);\n    HOOK("vkDestroyPipelineLayout",census_api_18);\n    HOOK("vkCmdBindDescriptorSets",census_api_19);\n    HOOK("vkCmdPushConstants",census_api_20);\n    HOOK("vkAllocateCommandBuffers",census_api_21);\n    HOOK("vkResetCommandBuffer",census_api_22);\n    HOOK("vkResetCommandPool",census_api_23);\n    HOOK("vkEndCommandBuffer",census_api_24);\n    HOOK("vkCmdExecuteCommands",census_api_25);\n    HOOK("vkQueueSubmit",census_api_26);\n    HOOK("vkQueueWaitIdle",census_api_27);\n    HOOK("vkDeviceWaitIdle",census_api_28);\n    HOOK("vkWaitForFences",census_api_29);\n    HOOK("vkResetFences",census_api_30);\n    HOOK("vkCmdCopyBuffer",census_api_31);\n    HOOK("vkCmdUpdateBuffer",census_api_32);\n    HOOK("vkCmdFillBuffer",census_api_33);\n    HOOK("vkCmdDrawIndirect",census_api_34);\n    HOOK("vkCmdDrawIndexedIndirect",census_api_35);')
+Path(sys.argv[4]).write_text(s)
