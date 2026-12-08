@@ -1,0 +1,36 @@
+{
+  "run_id": 48062575919,
+  "job_id": 147464190667,
+  "head_sha": "c4e29f61fa0ca5f0b43e860df29e8240c31811c5",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "inherited_controls": 13,
+  "authored_controls": 6,
+  "source_free": true,
+  "generated_stage_passed": true,
+  "artifact": {
+    "id": 16167977398,
+    "size_bytes": 378,
+    "digest": "sha256:1bbcc32b6c9dc4130a5a345de50536b4f2e2478826c4f397d35cc17d9240d7ee",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_player_build": false,
+    "actual_source_packet": false,
+    "controls": 6,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_effective_cookie_verified": false,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_FIFTH_SPOT_TOGGLE_CONTROLS"
+  }
+}
