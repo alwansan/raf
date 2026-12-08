@@ -37,11 +37,16 @@ def restricted_file(source,paths):
         return source.file(n)
     return read
 
-def illumination(g,chosen,chains,owner,paths,file,diagnostic=None):
+def illumination(g,chosen,chains,owner,paths,file,diagnostic=None,*,admitted_scene_count=None):
     # Only bounded phase and aggregate counts may be emitted on failure.
     progress=diagnostic if diagnostic is not None else {}
     progress.update(phase="scene_table_bound",scene_object_count=len(g.table))
-    need(0<len(g.table)<=250000 and 1<=len(chosen)<=3)
+    # Default remains unchanged. Only the exact previously measured
+    # same-source owner and all three admitted cases may exceed the bound.
+    if admitted_scene_count is None:
+        need(0<len(g.table)<=250000 and 1<=len(chosen)<=3)
+    else:
+        need(admitted_scene_count==253566 and len(g.table)==admitted_scene_count and [c["case_index"] for c in chosen]==[0,1,2])
     progress["phase"]="renderer_pointer_census"
     from scripts.w1_probe_original_shader_links import resolve_pointer
     def resolve(n,p):return resolve_pointer(n,[x.path for x in file(n).externals],p)
@@ -111,7 +116,7 @@ def illumination(g,chosen,chains,owner,paths,file,diagnostic=None):
     for k in ("light_headers","light_decoded","complete_hierarchy","activity_unproved","serialized_active","serialized_inactive","active_color_finite","active_intensity_finite","active_intensity_positive","active_range_finite","active_finite_trs_and_forward","active_trs_unproved","reflection_probe_headers"):
         counts[k]+=0
     counts["all_activity_proved"]=counts["activity_unproved"]==0
-    return dict(source_light_counts=dict(counts),all_light_type_enum_counts=dict(types),active_light_type_enum_counts=dict(active_types),
+    return dict(scene_object_count=len(g.table),source_light_counts=dict(counts),all_light_type_enum_counts=dict(types),active_light_type_enum_counts=dict(active_types),
         active_lightmapping_enum_counts=dict(mapping),active_render_mode_enum_counts=dict(modes),active_shadow_type_enum_counts=dict(shadow_types),
         active_light_field_presence=dict(present),scene_settings=settings,cases=cases,
         runtime_contribution_verified=False,original_lighting_reproduced=False)
@@ -125,7 +130,7 @@ def group_cases(rows):
         groups.setdefault(r["owner"],[]).append(r)
     return list(groups.values())
 
-def observe(original,source,chosen,**kw):
+def observe(original,source,chosen,*,admitted_scene_count=None,**kw):
     paths=staged_owners(source);read=restricted_file(source,paths);rows=[]
     old=kw.get("hierarchy_hook")
     def hook(G,go,d,ego,owner,export_owner,t,orig,h,c):
@@ -138,6 +143,7 @@ def observe(original,source,chosen,**kw):
     result=original(source,chosen,**kw)
     need(result["original_renderer_filter_mesh_graphs_exact"]==result["ordered_material_graphs_exact"]==result["reduced_scene_closure_exact"]==3 and result["inventory_unchanged"])
     groups=group_cases(rows)
+    if admitted_scene_count is not None:need(len(groups)==1 and len(groups[0])==3)
     need([len(r["chain"]["chain"]) for r in rows]==[x["source_chain_depth"] for x in result["renderer_rows"]])
     # Independent optional inventory: preserve precise incomplete status,
     # do not make an unrelated dose experiment fail for an unavailable setting.
@@ -147,7 +153,7 @@ def observe(original,source,chosen,**kw):
         try:
             owner=g[0]["owner"];chosen=[dict(case_index=r["case_index"],row=dict(renderer=r["renderer"])) for r in g]
             chains={r["renderer"]:r["chain"] for r in g}
-            q=illumination(g[0]["graph"],chosen,chains,owner,paths,read,diagnostic)
+            q=illumination(g[0]["graph"],chosen,chains,owner,paths,read,diagnostic,admitted_scene_count=admitted_scene_count)
             context_rows.append(dict(scene_ordinal=i,case_indices=[r["case_index"] for r in g],status="OBSERVED",**q))
         except Exception as e:
             context_rows.append(dict(scene_ordinal=i,case_indices=[r["case_index"] for r in g],status="INCONCLUSIVE",failure_type=type(e).__name__,diagnostic=diagnostic))
