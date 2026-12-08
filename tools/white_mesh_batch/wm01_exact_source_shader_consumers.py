@@ -102,7 +102,7 @@ def scan(source,staged,target,known,progress=None):
     progress.update(phase='staged_renderer_slot_scan_complete',renderer_scan_completed=True,renderers_scanned=stats['renderers_scanned'],renderer_slots_scanned=stats['renderer_slots_scanned'],matching_renderer_slots=stats['matching_renderer_slots'],matching_renderers=stats['matching_renderers'])
     return matches,hits,stats
 
-def export_audit(project,w,t,source_shader,matches,hits,stats,progress=None):
+def export_audit(project,w,t,source_shader,matches,hits,stats,progress=None,details=None):
     if progress is None:progress={}
     progress['phase']='same_export_material_trace'
     targets=tx.join.inspect_targets(w,{(48,*source_shader)}|{(21,*k) for k in matches})
@@ -161,9 +161,11 @@ def export_audit(project,w,t,source_shader,matches,hits,stats,progress=None):
     stats["mesh_renderer_trace_unproved"]=len(meshkeys)-len(rt)
     stats["renderer_slots_with_exact_material_export"]=sum(k in exact for _,row in hits.values() for _,k in row)
     stats["renderer_slots_without_exact_material_export"]=stats["matching_renderer_slots"]-stats["renderer_slots_with_exact_material_export"]
+    if details is not None:
+        details.update(targets=targets,physical=physical,unique=unique,exact=exact,mesh_traces=rt)
     return stats
 
-def observe(source,chosen,progress=None):
+def observe(source,chosen,progress=None,inspection_hook=None):
     if progress is None:progress={}
     progress["phase"]="exact_five_material_source_bridge"
     captured=[];result={}
@@ -184,7 +186,10 @@ def observe(source,chosen,progress=None):
         progress["phase"]="known_material_and_fifth_slot_reconciliation"
         need(all(matches[r[0]]==r[2] for r in captured))
         need(sum(k==fifth for _,row in hits.values() for _,k in row)==3)
-        export_audit(project,w,t,key,matches,hits,stats,progress)
+        details={} if inspection_hook is not None else None
+        export_audit(project,w,t,key,matches,hits,stats,progress,details)
+        if inspection_hook is not None:
+            stats.update(inspection_hook(project,w,t,key,matches,hits,stats,details,progress))
         progress["phase"]="asset_inventory_rehash"
         need(tx.transfer.inventory(project)==snap)
         result.update(dict(stats),staged_serialized_owner_candidates=len(staged),source_shader_exact_identity=True,known_five_materials_recovered=True,fifth_three_source_slots_recovered=True,inventory_unchanged=True)
