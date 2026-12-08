@@ -1,0 +1,89 @@
+{
+  "run_id": 48033543632,
+  "job_id": 147364396882,
+  "head_sha": "85b8bd605c23b8b831b77ee1c9b0e228fc514d83",
+  "conclusion": "success",
+  "successful_steps": 8,
+  "source_free": true,
+  "artifact": {
+    "id": 16156225210,
+    "size_bytes": 593,
+    "digest": "sha256:38b2d351c7f3649896ae248af3c02d3c1f355ff198c4ada450bb47a553477149",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_android": false,
+    "actual_vulkan_driver": false,
+    "complete_module_records": 2,
+    "emission_parser_agreement": true,
+    "game_runtime": false,
+    "incomplete_module_records": 5,
+    "independent_spirv_validation": true,
+    "mock_forwarded_draws": 7,
+    "old_shader_identity_verified": false,
+    "original_assets_loaded": false,
+    "reason_census": {
+      "original_shader_identity_verified": false,
+      "raw_modules_exported": false,
+      "total_records": 7,
+      "windows": [
+        {
+          "marker": "complete",
+          "reason_counts": {
+            "complete": 1
+          },
+          "records": 1
+        },
+        {
+          "marker": "special",
+          "reason_counts": {
+            "fragment_code_missing": 1,
+            "specialization_rejected": 1
+          },
+          "records": 1
+        },
+        {
+          "marker": "missing",
+          "reason_counts": {
+            "fragment_code_missing": 1,
+            "module_lookup_misses": 1
+          },
+          "records": 1
+        },
+        {
+          "marker": "dynamic",
+          "reason_counts": {
+            "dynamic_vertex": 1
+          },
+          "records": 1
+        },
+        {
+          "marker": "badinput",
+          "reason_counts": {
+            "vertex_input_description_unadmitted": 1
+          },
+          "records": 1
+        },
+        {
+          "marker": "threestage",
+          "reason_counts": {
+            "stage_count_not_two": 1
+          },
+          "records": 1
+        },
+        {
+          "marker": "retained",
+          "reason_counts": {
+            "complete": 1
+          },
+          "records": 1
+        }
+      ]
+    },
+    "reason_records_exact": 7,
+    "retained_pipeline_modules_exact": true,
+    "status": "OBSERVED_AUTHORED_NATIVE_MOCK_DISPATCH"
+  }
+}
