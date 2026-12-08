@@ -1,0 +1,430 @@
+{
+  "status": "ACTUAL_FULL_FINITE_PASS0_DIAGNOSTIC_MASK_CLASSES_UNIQUE_BY_MASK",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "114537040eb5d8bc420a1e861e8090079beb8f4a",
+  "run": 48035578379,
+  "job": 147371369903,
+  "artifact": 16157635745,
+  "artifact_sha256": "898894857959c53f32a96746103acaa87dadf53789ab5e50a97a0b3c6926ab25",
+  "conclusion": "success",
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "controls_passed": 12,
+  "prepared_receipt": "clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-prepared.json",
+  "evidence_source": "Completed job aggregate logs and artifact metadata; archive not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "actual_runtime_descriptor_values_verified": false,
+    "admitted_arm_pair_classes_disjoint": true,
+    "admitted_draws": 9,
+    "candidate_equivalence_classes": [
+      {
+        "group": 1,
+        "mask_count": 2,
+        "members": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 2,
+        "mask_count": 1,
+        "members": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 3,
+        "mask_count": 2,
+        "members": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 4,
+        "mask_count": 1,
+        "members": [
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 5,
+        "mask_count": 1,
+        "members": [
+          [
+            11,
+            0
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 6,
+        "mask_count": 1,
+        "members": [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 7,
+        "mask_count": 2,
+        "members": [
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            25,
+            0
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 8,
+        "mask_count": 1,
+        "members": [
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 9,
+        "mask_count": 2,
+        "members": [
+          [
+            21,
+            0
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            29,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 10,
+        "mask_count": 1,
+        "members": [
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 11,
+        "mask_count": 1,
+        "members": [
+          [
+            27,
+            0
+          ],
+          [
+            27,
+            1
+          ]
+        ],
+        "target_count": 2
+      },
+      {
+        "group": 12,
+        "mask_count": 1,
+        "members": [
+          [
+            31,
+            0
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "target_count": 2
+      }
+    ],
+    "candidate_provenance_verified": true,
+    "complete_finite_wrapper_candidate_population": true,
+    "complete_gpu_submission_coverage_verified": false,
+    "device": false,
+    "exact_pair_match_draws": 9,
+    "expanded_static_candidates": 32,
+    "expected_mask_in_match_draws": 9,
+    "expected_mask_only_draws": 9,
+    "original_binary_module_identity_verified": false,
+    "original_projected_fragment_identity_verified": false,
+    "original_runtime_keyword_route_verified": false,
+    "paired_source_mask_candidates": 16,
+    "prior_four_static_candidates_exact": true,
+    "prior_live_aggregate_exact": true,
+    "production": false,
+    "projected_mask_candidates": 16,
+    "scope": "original_derived_pass0_finite_diagnostic_wrapper_route_equivalence",
+    "scoped_diagnostic_mask_class_verified": true,
+    "unavailable_static_candidates": [],
+    "windows": [
+      {
+        "admitted": true,
+        "arm": 0,
+        "draws": [
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 2,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          },
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 2,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          }
+        ],
+        "expected_mask": 3,
+        "witness": 0
+      },
+      {
+        "admitted": true,
+        "arm": 1,
+        "draws": [
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 8,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          }
+        ],
+        "expected_mask": 19,
+        "witness": 0
+      },
+      {
+        "admitted": true,
+        "arm": 0,
+        "draws": [
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 2,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          },
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 2,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          }
+        ],
+        "expected_mask": 3,
+        "witness": 1
+      },
+      {
+        "admitted": true,
+        "arm": 1,
+        "draws": [
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 8,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          }
+        ],
+        "expected_mask": 19,
+        "witness": 1
+      },
+      {
+        "admitted": true,
+        "arm": 0,
+        "draws": [
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 2,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          },
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 2,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          }
+        ],
+        "expected_mask": 3,
+        "witness": 2
+      },
+      {
+        "admitted": true,
+        "arm": 1,
+        "draws": [
+          {
+            "expected_mask_in_matches": true,
+            "fragment_matches": 2,
+            "group": 8,
+            "pair_matches": 2,
+            "same_expected_mask_only": true,
+            "vertex_matches": 2
+          }
+        ],
+        "expected_mask": 19,
+        "witness": 2
+      }
+    ]
+  },
+  "replay": {
+    "XAPK": false,
+    "actual_runtime_descriptor_values_verified": false,
+    "admitted_fragment_location0_draws": 9,
+    "admitted_indexed_draws": 9,
+    "candidate_match_counts": {
+      "cpu_translated": {
+        "ambiguous_pair": 0,
+        "no_candidates": 0,
+        "no_pair": 9,
+        "split_stage": 0,
+        "unique_pair": 0
+      },
+      "unity_static": {
+        "ambiguous_pair": 9,
+        "no_candidates": 0,
+        "no_pair": 0,
+        "split_stage": 0,
+        "unique_pair": 0
+      }
+    },
+    "candidate_provenance_verified": true,
+    "captured_draw_commands": 9,
+    "complete_gpu_submission_coverage_verified": false,
+    "cpu_translated_candidate_pairs": 2,
+    "device": false,
+    "distinct_admitted_live_pairs": 2,
+    "exact_target_swap_pixel_replay": true,
+    "expected_clear_windows": 6,
+    "expected_draw_windows": 6,
+    "limited_direct_indexed_window_capture": true,
+    "original_binary_module_identity_verified": false,
+    "original_output_causality_verified": false,
+    "original_runtime_keyword_route_verified": false,
+    "production": false,
+    "scope": "original_derived_pass0_scoped_direct_indexed_module_capture",
+    "unity_static_candidate_pairs": 4,
+    "unity_static_unavailable_pairs": 0,
+    "validated_captured_stages": 18,
+    "window_states": {
+      "admitted": 6,
+      "clear_draw_observed": 0,
+      "draw_shape_unproved": 0
+    }
+  },
+  "original_runtime_keyword_route_verified": false,
+  "original_binary_module_identity_verified": false,
+  "actual_runtime_descriptor_values_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Scoped diagnostic mask class 3/19 established across all 32 candidates; Linux and Android static binaries are byte-identical in each admitted class. Next reflect actual live SPIR-V descriptors and compare exact translated source semantics/offsets; distinguish static ABI from bound descriptor values. Do not infer original game runtime route."
+}
