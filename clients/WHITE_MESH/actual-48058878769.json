@@ -10,7 +10,7 @@
     "id": 16166681906,
     "size_bytes": 1162,
     "digest": "sha256:7c275bc71c7e335a46a083ba71e0f543211e2e907fc1e745214fbb40fe0b2e07",
-    "log_and_api_metadata_agree": false,
+    "log_and_api_metadata_agree": true,
     "zip_independently_opened": false
   },
   "controls": {
