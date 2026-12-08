@@ -1,0 +1,203 @@
+{
+  "status": "ACTUAL_ALL_164_DIRECT_EXTERNAL_SIGNATURE_ENDPOINTS_RESOLVED",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48044263919,
+  "job": 147401220797,
+  "head": "28576ebd21146d26199cbc519c80865bcd01d0d4",
+  "artifact": 16158933688,
+  "artifact_sha256": "b676ee3edf999fb6bcb6f07a918545f279d3ce02e6ff0833c09340dbb648f8ea",
+  "conclusion": "success",
+  "actual_observed": true,
+  "controls_passed": 9,
+  "cleanup_pass": true,
+  "independent_aggregate_pass": true,
+  "observed": {
+    "XAPK": false,
+    "all_direct_external_signatures_resolved": true,
+    "callback_safety_verified": false,
+    "device": false,
+    "engine_core_constructor_sites": {
+      "caller": {
+        "kinds": {
+          "depth_bound": 0,
+          "element_code": 0,
+          "named_type": 0,
+          "unsupported_shape": 0
+        },
+        "old_unresolved": 0,
+        "parameter_leaves": 0,
+        "reasons": {
+          "depth_bound": 0,
+          "element_code": 0,
+          "exact": 0,
+          "forwarder_cycle": 0,
+          "forwarder_identity_absent": 0,
+          "forwarder_invalid": 0,
+          "owner_identity_absent": 0,
+          "owner_same_name_identity_drift": 0,
+          "owner_type_absent": 0,
+          "unsupported_scope": 0,
+          "unsupported_shape": 0
+        },
+        "recovered": 0,
+        "return_leaves": 0,
+        "unresolved": 0
+      },
+      "caller_unresolved_sites": 0,
+      "definition": {
+        "kinds": {
+          "depth_bound": 0,
+          "element_code": 56,
+          "named_type": 0,
+          "unsupported_shape": 0
+        },
+        "old_unresolved": 56,
+        "parameter_leaves": 3,
+        "reasons": {
+          "depth_bound": 0,
+          "element_code": 56,
+          "exact": 0,
+          "forwarder_cycle": 0,
+          "forwarder_identity_absent": 0,
+          "forwarder_invalid": 0,
+          "owner_identity_absent": 0,
+          "owner_same_name_identity_drift": 0,
+          "owner_type_absent": 0,
+          "unsupported_scope": 0,
+          "unsupported_shape": 0
+        },
+        "recovered": 56,
+        "return_leaves": 53,
+        "unresolved": 0
+      },
+      "definition_unresolved_sites": 53,
+      "direct": 53,
+      "forwarded": 6,
+      "old_resolved_changed": 0,
+      "old_resolved_lost": 0,
+      "prior_signature_unresolved": 53,
+      "prior_strict_resolved": 6,
+      "recovered": 53,
+      "recovered_body_sites": {
+        "abstract": 0,
+        "internalcall": 0,
+        "managed_il": 53,
+        "other_bodyless": 0,
+        "pinvoke": 0,
+        "runtime_or_native": 0
+      },
+      "results": {
+        "exact_endpoint": 59,
+        "method_absent": 0,
+        "method_shape_mismatch": 0,
+        "owner_blocked": 0,
+        "signature_ambiguous": 0,
+        "signature_mismatch": 0,
+        "signature_unresolved": 0
+      },
+      "shape_candidates": 59,
+      "sites": 59,
+      "strict_element_resolved": 59,
+      "unique_endpoints": 4
+    },
+    "original_serialized_asset_import_verified": false,
+    "other_external_sites": {
+      "caller": {
+        "kinds": {
+          "depth_bound": 0,
+          "element_code": 0,
+          "named_type": 0,
+          "unsupported_shape": 0
+        },
+        "old_unresolved": 0,
+        "parameter_leaves": 0,
+        "reasons": {
+          "depth_bound": 0,
+          "element_code": 0,
+          "exact": 0,
+          "forwarder_cycle": 0,
+          "forwarder_identity_absent": 0,
+          "forwarder_invalid": 0,
+          "owner_identity_absent": 0,
+          "owner_same_name_identity_drift": 0,
+          "owner_type_absent": 0,
+          "unsupported_scope": 0,
+          "unsupported_shape": 0
+        },
+        "recovered": 0,
+        "return_leaves": 0,
+        "unresolved": 0
+      },
+      "caller_unresolved_sites": 0,
+      "definition": {
+        "kinds": {
+          "depth_bound": 0,
+          "element_code": 420,
+          "named_type": 0,
+          "unsupported_shape": 0
+        },
+        "old_unresolved": 420,
+        "parameter_leaves": 420,
+        "reasons": {
+          "depth_bound": 0,
+          "element_code": 420,
+          "exact": 0,
+          "forwarder_cycle": 0,
+          "forwarder_identity_absent": 0,
+          "forwarder_invalid": 0,
+          "owner_identity_absent": 0,
+          "owner_same_name_identity_drift": 0,
+          "owner_type_absent": 0,
+          "unsupported_scope": 0,
+          "unsupported_shape": 0
+        },
+        "recovered": 420,
+        "return_leaves": 0,
+        "unresolved": 0
+      },
+      "definition_unresolved_sites": 105,
+      "direct": 105,
+      "forwarded": 0,
+      "old_resolved_changed": 0,
+      "old_resolved_lost": 0,
+      "prior_signature_unresolved": 105,
+      "prior_strict_resolved": 0,
+      "recovered": 105,
+      "recovered_body_sites": {
+        "abstract": 0,
+        "internalcall": 0,
+        "managed_il": 105,
+        "other_bodyless": 0,
+        "pinvoke": 0,
+        "runtime_or_native": 0
+      },
+      "results": {
+        "exact_endpoint": 105,
+        "method_absent": 0,
+        "method_shape_mismatch": 0,
+        "owner_blocked": 0,
+        "signature_ambiguous": 0,
+        "signature_mismatch": 0,
+        "signature_unresolved": 0
+      },
+      "shape_candidates": 105,
+      "sites": 105,
+      "strict_element_resolved": 105,
+      "unique_endpoints": 1
+    },
+    "owner_identity_fallback_used": false,
+    "production": false,
+    "providers": 151,
+    "scope": "exact_owner_identity_and_ecma335_signature_element_census",
+    "source_assembly_pin_exact": true,
+    "transitive_call_closure_verified": false
+  },
+  "evidence_source": "Completed job logs and artifact metadata, archive not independently downloaded.",
+  "callback_safety_verified": false,
+  "transitive_call_closure_verified": false,
+  "original_serialized_asset_import_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Traverse exact 5 distinct direct external endpoint managed bodies and bounded reachable methods; distinguish managed control and field writes from terminal Unity native calls. All 476 previously unresolved signature leaves recovered from ECMA-335 element code on definition side; no named-type fallback."
+}
