@@ -1,0 +1,48 @@
+{
+  "status": "PREPARED_SOURCE_FREE_API_COVERAGE_PLANNER_CONTROLS_EXECUTED",
+  "as_of": "2026-12-08 Baghdad",
+  "base": "c78cd41d8975e4a442e470bd8afeb94ebabd33c9",
+  "active_prefix_run": 48123328526,
+  "active_prefix_job": 147679557494,
+  "active_prefix_status": "in_progress",
+  "active_prefix_observed_steps": {
+    "authored_controls": "success",
+    "source_free_layer_compile": "success",
+    "bounded_original_export": "success",
+    "missing_source_identity_expansion": "success"
+  },
+  "source": "tools/gt_full_b46_native_arrays/sh_live_api_prefix/coverage_plan.js",
+  "source_inputs": [
+    {
+      "path": "tools/gt_full_b46_native_arrays/sh_live_api_census/verify.py",
+      "blob": "501dca7e19aa3c0b2fc2e2300ff328d85462d23e"
+    },
+    {
+      "path": "tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/observer.inc",
+      "blob": "286b3cc19f63cc17e724f4513403d802e1af7e24"
+    },
+    {
+      "path": "tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/memory.inc",
+      "blob": "dda273961c45e8b304a90a51ba4afe0317f23f83"
+    },
+    {
+      "path": "tools/gt_full_b46_native_arrays/sh_live_api_prefix/verify.py",
+      "blob": "08a997ba461999d4cf5eece0835dbb6b684806cd"
+    }
+  ],
+  "prior_actual_descriptor_run": 48103032967,
+  "prior_actual_memory_run": 48107195865,
+  "prior_live_abi_run": 48094819333,
+  "authored_local_js_controls_passed": 18,
+  "control_execution": "Executed same classifyPrefix and selftest function bodies in tool JavaScript isolate before writing exact function text; Node CLI not independently executed.",
+  "group_count": 9,
+  "metric_schema_count": 152,
+  "lookup_metric_count": 23,
+  "scope": "Planning-only separation of actually nonzero core observations, zero observations (not absence), and newer/extension lookups (not calls). No memory dereference, handles, per-draw attribution, production or full-lifetime proof.",
+  "actual_prefix_applied": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Use only actual independently verified prefix aggregate after 48123328526 completes; classify needed source-free calibration extensions before bounded original metadata tracing. No rerun of active workflow."
+}
