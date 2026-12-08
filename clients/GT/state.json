@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "ACTUAL 48025097681 indexed calibration PASS 3 direct+6 indexed, 18 valid stages, 5120 exact float lanes and same pair. PREPARED 48030728519 head 83b4423e original-derived Pass0 scoped Vulkan capture six native + six clear windows, CPU mask3/19 exact body pairs, four same-run Unity API static candidates (Linux/Android), prior 737280 exact vectors replay; receipt clients/GT/sessions/20261208-sh-original-derived-pass0-live-capture-prepared.json. Observe 13 new+12 pair controls, capture admission and exact pair partition/cleanup. No original binary/descriptor/device claim. G0–G6 open.",
+    "next": "ACTUAL 48030728519 head 83b4423e scoped original-derived Pass0 Vulkan capture PASS 6/6 windows, 9 admitted indexed commands, 18 valid stages, no clear draws, 2 distinct live pairs; 737280/737280 exact target swap vectors replay. CPU translated pairs no match 9/9; Unity static exact but ambiguous pair matches 9/9 (4 candidates, all available), no unique route. Receipt clients/GT/sessions/20261208-sh-original-derived-pass0-live-capture-actual-48030728519.json. Next partition same-run candidate equality by mask vs build target and per-witness arm; establish scoped diagnostic route class if justified, not original game identity or runtime descriptors. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
