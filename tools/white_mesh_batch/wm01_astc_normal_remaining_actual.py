@@ -45,7 +45,7 @@ def stage_runtime(out):
     replacement="originalFormat==34&&("+"||".join(f"(q.case_index=={i}&&spec.width=={w}&&spec.height=={h}&&spec.mips=={m}&&q.normal_bytes=={n}&&q.normal_astc4_bytes=={ASTC_BYTES[i]})" for i,(w,h,m,n) in SHAPES.items())+")&&tex.width"
     s=prior.replace(s,original,replacement);p.write_text(s)
     p=out/prior.TRANSPORT;t=p.read_text()
-    t=prior.replace(t,'r["normal_contrast"] is True and r["case_index"]==p["case_index"]==i and p["normal_bytes"]==SHAPES[i][3] and p["normal_astc4_bytes"]==ASTC_BYTES[i] and len(r["arms"])==1','r["normal_contrast"] is True and r["case_index"] in (0,1,3) and len(r["arms"])==1')
+    t=prior.replace(t,'r["normal_contrast"] is True and r["case_index"]==2 and len(r["arms"])==1','r["normal_contrast"] is True and r["case_index"] in (0,1,3) and len(r["arms"])==1')
     p.write_text(t);subprocess.run(["bash","-n",str(p)],check=True)
     print("WM01_ASTC4_REMAINING_STAGE=PASS source_free=true")
 
@@ -128,7 +128,7 @@ def verify(a):
         o.update(transport_clean_exit=g.get("clean_exit") is True,transport_four_input_byte_comparisons=g.get("four_input_byte_comparisons") is True,transport_raster_pulled=g.get("raster_pulled") is True)
         o["phase"]="guest";need(g["run_id"]==p["run_id"]==r["run_id"]==a.run_id and g["apk_sha256"]==d["apk_sha256"]==build["apk_sha256"] and d["exit"]==0 and g["clean_exit"] is g["four_input_byte_comparisons"] is g["layer_disabled_exact"] is g["raster_pulled"] is True)
         need(r["input_sha256"]==sha((a.guest/"input.json").read_bytes()) and r["status"]=="OBSERVED" and r["phase"]=="complete" and r["backend"]=="Vulkan" and r["device_family"]=="lavapipe" and r["guest_api"]==30 and r["graphics_multi_threaded"] is False and r["android_player"] is r["linear"] is r["all_bundles_unloaded"] is True and r["unity_version"]=="2021.3.45f2")
-        need(r["case_index"]==2 and r["astc4_texture_supported"] is r["astc4_sample_supported"] is r["normal_packed_exact"] is r["normal_astc4_exact"] is r["normal_rollback_exact"] is r["only_normal_binding_changed"] is True)
+        need(r["case_index"]==p["case_index"]==i and p["normal_bytes"]==SHAPES[i][3] and p["normal_astc4_bytes"]==ASTC_BYTES[i] and r["astc4_texture_supported"] is r["astc4_sample_supported"] is r["normal_packed_exact"] is r["normal_astc4_exact"] is r["normal_rollback_exact"] is r["only_normal_binding_changed"] is True)
         need([x["name"] for x in r["arms"]]==list(NAMES))
         for x in r["arms"]:
             need(admit_scene_state(x))
@@ -147,7 +147,20 @@ def verify(a):
 class Controls(unittest.TestCase):
     def test_history(self):history()
     def test_stage(self):
-        with tempfile.TemporaryDirectory() as d:stage_runtime(Path(d)/"stage")
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"stage";stage_runtime(out)
+            player=(out/prior.PLAYER).read_text()
+            transport=(out/prior.TRANSPORT).read_text()
+            self.assertIn('r["case_index"] in (0,1,3)',transport)
+            self.assertNotIn('r["case_index"]==2',transport)
+            for i,(w,h,m,n) in SHAPES.items():
+                self.assertIn(f"q.case_index=={i}&&spec.width=={w}&&spec.height=={h}&&spec.mips=={m}&&q.normal_bytes=={n}&&q.normal_astc4_bytes=={ASTC_BYTES[i]}",player)
+    def test_case_gate(self):
+        for i in CASES:
+            self.assertNotEqual(i,2)
+            w,h,m,n=SHAPES[i]
+            self.assertEqual(sum(max(1,w>>j)*max(1,h>>j)*4 for j in range(m)),n)
+            self.assertEqual(sum(((max(1,w>>j)+3)//4)*((max(1,h>>j)+3)//4)*16 for j in range(m)),ASTC_BYTES[i])
     def test_scene_activation_admission(self):
         already=dict(scene_valid_before=True,scene_loaded_before=True,scene_already_active=True,scene_activation_attempted=False,scene_activation_returned_true=False,scene_active_exact=True)
         new=dict(already,scene_already_active=False,scene_activation_attempted=True,scene_activation_returned_true=True)
