@@ -52,7 +52,7 @@ def prepare_scene_patch(scene,text,target,original,clone_guid):
     need(target in text.rows and text.rows[target][:2]==[23,False],"target_document_not_unique_exact")
     _,_,start,end=text.rows[target]
     body=text.raw_slice(slice(start,end))
-    prefix=("%YAML 1.1\n--- !u!23 &%d\n"%target).encode()
+    prefix=f"%YAML 1.1\n--- !u!23 &{target}\n".encode()
     patched=iso.patch_renderer_slot(prefix+body,target,original,clone_guid)[len(prefix):]
     source_hash=hashlib.sha256();output_hash=hashlib.sha256()
     fd,name=tempfile.mkstemp(prefix=".raft-proof-scene-",dir=scene.parent)
