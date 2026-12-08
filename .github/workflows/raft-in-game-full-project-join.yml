@@ -74,6 +74,7 @@ jobs:
           python3 -B -m unittest tools.white_mesh_batch.wm01_preserved_consumer_hierarchy_gap tools.white_mesh_batch.wm01_preserved_consumer_scene_scope tools.white_mesh_batch.wm01_preserved_consumer_stage_gap tools.white_mesh_batch.wm01_preserved_consumer_keyword_routes tools.white_mesh_batch.wm01_preserved_consumer_source_bridge tools.white_mesh_batch.wm01_preserved_normal_consumer tools.white_mesh_batch.wm01_astc_normal_export_transaction tools.white_mesh_batch.wm01_astc_selective_binding tools.white_mesh_batch.wm01_astc_normal_bundle tools.white_mesh_batch.wm01_astc_normal_mip tools.white_mesh_batch.wm01_native_normal_chain tools.white_mesh_batch.wm01_first_cohort_native_normal_stage tools.white_mesh_batch.wm01_scene_export_join -v
           python3 -B clients/IN_GAME_PROOF/full_scene_admission.py --self-test
           python3 -B clients/IN_GAME_PROOF/full_project_join.py --self-test
+          python3 -B clients/IN_GAME_PROOF/selected_trace.py
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 45 * 1024**3"
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
