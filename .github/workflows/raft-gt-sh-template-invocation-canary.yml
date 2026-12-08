@@ -1,0 +1,109 @@
+name: GT source-free Vulkan template and push invocation calibration
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-template-invocation-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_template_invocation_canary/**'
+permissions:
+  contents: read
+jobs:
+  canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_template_invocation_canary/
+            /tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp
+            /clients/GT/sessions/20261208-sh-live-api-prefix-coverage-actual-48123328526.json
+            /.github/workflows/raft-gt-sh-template-invocation-canary.yml
+      - name: Authenticate prior prefix and run source-free verifier controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp)" = c6979888efcfea9d4e9808c9345b7f879b7a79d1
+          test "$(git hash-object clients/GT/sessions/20261208-sh-live-api-prefix-coverage-actual-48123328526.json)" = f605222c402fd5f4101b0dbb0a2255e8c666e224
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261208-sh-live-api-prefix-coverage-actual-48123328526.json"));q=r["actual_prefix"]
+          assert r["run"]==48123328526 and r["conclusion"]=="success" and r["independent_aggregate_pass"] and r["cleanup_pass"]
+          assert q["core_api_metrics"]["UPDATE"]==0 and q["core_api_metrics"]["SET_ALLOC_COUNT"]==2176
+          assert q["extension_or_newer_api_lookup_metrics"]["QUERY_UPDATE_TEMPLATE"]>0 and q["extension_or_newer_api_lookup_metrics"]["QUERY_PUSH_TEMPLATE"]>0
+          assert not q["query_counts_are_invocation_counts"] and not q["original_runtime_binding_verified"]
+          PY
+          python3 -B tools/gt_full_b46_native_arrays/sh_template_invocation_canary/verify.py --selftest
+      - name: Install signed public CPU Vulkan toolchain
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers
+      - name: Compile authored native fixture and exact composed layer
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/gt-sh-template-canary"
+          mkdir "$d"
+          python3 -B tools/gt_full_b46_native_arrays/sh_template_invocation_canary/compose.py tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp tools/gt_full_b46_native_arrays/sh_template_invocation_canary/observer.inc "$d/layer.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers tools/gt_full_b46_native_arrays/sh_template_invocation_canary/main.cpp -lvulkan -o "$d/probe"
+          g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread "$d/layer.cpp" -o "$d/libGTshTemplate.so"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path(os.environ["RUNNER_TEMP"])/"gt-sh-template-canary"
+          q={"file_format_version":"1.2.0","layer":{"name":"VK_LAYER_GT_sh_template","type":"GLOBAL","library_path":str(d/"libGTshTemplate.so"),"api_version":"1.1.0","implementation_version":"1","description":"Authored template invocation calibration"}}
+          (d/"VkLayer_GT_sh_template.json").write_text(json.dumps(q))
+          PY
+      - name: Run native baseline and observed calls, lookup-only, and extension-disabled cases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-template-canary"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset GT_SH_CAPTURE_DIR VK_INSTANCE_LAYERS VK_LAYER_PATH GT_SH_TEMPLATE_REPORT
+          for mode in calls lookup disabled; do
+            timeout 45s "$d/probe" "$mode" > "$d/$mode-baseline.log"
+            VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_template GT_SH_TEMPLATE_REPORT="$d/calls.tsv" timeout 45s "$d/probe" "$mode" > "$d/$mode-observed.log"
+            test -s "$d/calls.tsv"
+            mv "$d/calls.tsv" "$d/$mode.tsv"
+          done
+      - name: Independently verify exact alias counts and zero invocation controls
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_full_b46_native_arrays/sh_template_invocation_canary/verify.py --root "$RUNNER_TEMP/gt-sh-template-canary" --out "$RUNNER_TEMP/gt-sh-template-invocation-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-template-invocation-safe.json").read_text())
+          assert q["exact_invocations"]==10 and q["baseline_and_observed_completed"]==6
+          assert q["core_khr_alias_counts_verified"] and q["lookup_only_zero_calls"] and q["disabled_push_procs_rejected"]
+          assert all(not q[k] for k in ("query_counts_are_invocation_counts","descriptor_values_verified","shader_pixels_verified","original_binding_verified","original_source_acquired","complete_api_coverage_verified","production","device","XAPK"))
+          print("GT_SH_TEMPLATE_INVOCATION_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove all authored temporary resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-template-canary"
+          test ! -e "$RUNNER_TEMP/gt-sh-template-canary" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_TEMPLATE_INVOCATION_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-sh-template-invocation-safe
+          path: ${{ runner.temp }}/gt-sh-template-invocation-safe.json
+          if-no-files-found: error
+          retention-days: 7
