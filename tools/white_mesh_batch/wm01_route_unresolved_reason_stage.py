@@ -9,7 +9,6 @@ from pathlib import Path
 from tools.white_mesh_batch import wm01_android_layer_adapter as adapter
 from tools.white_mesh_batch import wm01_fifth_route_capture_contract as contract
 from tools.white_mesh_batch import wm01_fifth_residual_light_route as route
-from tools.white_mesh_batch import wm01_fifth_ambient_log_recovery as recovery
 
 need=contract.need
 BITS={
@@ -42,10 +41,10 @@ def instrument(raw):
             if(!g.pVertexInputState)p.reason_mask|=4u;
             if(g.stageCount==2&&g.pStages&&g.pVertexInputState){""")
     r("                    if(m==d->shaders.end()||!s.pName||std::strlen(s.pName)>128||(s.pSpecializationInfo&&(s.pSpecializationInfo->mapEntryCount||s.pSpecializationInfo->dataSize)))continue;",
-      """                    if(m==d->shaders.end())p.reason_mask|=8u;
-                    if(!s.pName||std::strlen(s.pName)>128)p.reason_mask|=16u;
-                    if(s.pSpecializationInfo&&(s.pSpecializationInfo->mapEntryCount||s.pSpecializationInfo->dataSize))p.reason_mask|=32u;
-                    if(m==d->shaders.end()||!s.pName||std::strlen(s.pName)>128||(s.pSpecializationInfo&&(s.pSpecializationInfo->mapEntryCount||s.pSpecializationInfo->dataSize)))continue;""")
+      """                    // Preserve the original first-rejection short-circuit.
+                    if(m==d->shaders.end()){p.reason_mask|=8u;continue;}
+                    if(!s.pName||std::strlen(s.pName)>128){p.reason_mask|=16u;continue;}
+                    if(s.pSpecializationInfo&&(s.pSpecializationInfo->mapEntryCount||s.pSpecializationInfo->dataSize)){p.reason_mask|=32u;continue;}""")
     r("                    p.complete=bool(p.vertex.code)&&bool(p.fragment.code);\n                }",
       """                    p.complete=bool(p.vertex.code)&&bool(p.fragment.code);
                 }else p.reason_mask|=64u;""")
@@ -72,8 +71,7 @@ def reasons(row):
     need(type(row["complete"]) is bool and type(row["dynamic_vertex"]) is bool)
     need(bool(mask&512)==row["dynamic_vertex"])
     # Every incomplete record must have an observed rejection condition.
-    # Complete may still contain incidental rejected extra metadata, e.g.
-    # malformed pipeline input, which remains unadmitted by a separate gate.
+    # A complete record must retain the original exact admission and no rejection.
     if row["complete"]:
         need(mask==0 and not row["dynamic_vertex"])
     else:
