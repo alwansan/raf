@@ -1,0 +1,30 @@
+{
+  "run_id": 48028362098,
+  "job_id": 147346693122,
+  "head_sha": "f193bda8e985f8a3b969eedbe7189f77489307b9",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 4,
+  "window_regression_controls": 9,
+  "source_free": true,
+  "artifact": {
+    "id": 16152982107,
+    "size_bytes": 323,
+    "digest": "sha256:b4a74f9b579fa8ac7d1beb6c79e13e929b73c701c1ca28496a419c39ffd7eb89",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_layer_capture": false,
+    "actual_player_build": false,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "marker_windows": 48,
+    "planned_frames": 96,
+    "status": "AUTHORED_FIFTH_RESIDUAL_LIGHT_ROUTE_CONTROLS"
+  }
+}
