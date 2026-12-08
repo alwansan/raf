@@ -36,7 +36,7 @@ def player_source():
         nonlocal s
         s=prior.replace(s,a,b)
     r('Names={"A","N","A_normal_rollback","S","SN","S_normal_rollback","A_final_rollback"}','Names={"A","B","A_rollback"}')
-    r('NativeOn={false,true,false,false,true,true,false}','NativeOn={false,false,false}')
+    r('NativeOn={false,true,false,false,true,false,false}','NativeOn={false,false,false}')
     r('ShaderOn={false,false,false,true,true,true,false}','ShaderOn={false,true,false}')
     r('q.arms.Length==7&&q.arms.All','q.arms.Length==3&&q.arms.All')
     r('q.case_index<4','q.case_index<3')
