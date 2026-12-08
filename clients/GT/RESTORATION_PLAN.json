@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47970225679 PASS: clients/GT/sessions/20261208-sh-private-overwrite-provenance-controls-actual-47970225679.json; 24/24 source-free typed per-leaf last-write provenance controls, exact prior 47966052539 receipt pinned. Distinguishes partial/full replacement, effective versus superseded later stores, fails closed on barriers, escapes and cross-block paths. Next apply exact classifier only to historical 24 overlap-rejected read occurrences in mask-3 fragment pairs; preserve eight prior stage reports and full aggregate. No original overwrite partition observed yet, no new memory edges, value dependency, semantic or runtime claim. G0–G6 open.",
+    "next": "Active original SH overwrite provenance diagnostic 47971519799: clients/GT/sessions/20261208-sh-paired-member-overwrite-actual-prepared.json; head 36af595f, job 147158506263, runner guard 47971519784. Previous 47970225679 source-free leaf last-write controls 24/24 PASS. Reexecute exact full 47966052539 aggregate and eight stage pairs, classify only its historical 24 overlap-rejected read occurrences (12 per mask-3 fragment arm), preserve per-store multiplicity; distinguish partially replaced, fully replaced by one or multiple later stores, unresolved. Require 24 controls and 10 adapter tests before acquisition plus independent leaf/owner partition and cleanup. No actual partition yet, no new memory edges or value dependency/semantic/runtime claim. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
