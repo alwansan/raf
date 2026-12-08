@@ -114,5 +114,11 @@ def main():
     report=dict(scope="authored_unity_same_image_native_sampler_basis_discriminator",unity_draws=2080,unity_basis_lanes=8320,native_draws=208,native_basis_lanes=106496,unity_version="2021.3.45f2",same_installed_icd_and_loader_file_fingerprints=True,configured_llvmpipe_icd=True,driver_file_fingerprints=list(f1),same_historical_driver_verified=False,initial_quality=u["initialQuality"],initial_aniso=u["initialAniso"],quality_restored=True,legacy=legacy,unity_matrix=matrix,interventions=interventions,native_same_image=native_report,manual_bilinear_control_pass=True,actual_vulkan_sampler_descriptor_observed=False,actual_vulkan_descriptor_binding_observed=False,original_source_acquired=False,original_resource_binding_verified=False,game_render_verified=False,production=False,device=False,XAPK=False)
     with a.out.open("x") as h:json.dump(report,h,sort_keys=True)
     # Only fixed aggregate numerical reports; no raw shader/data/paths.
-    print("GT_SH_UNITY_SAMPLER_BASIS "+json.dumps(report,sort_keys=True))
+    compact={k:v for k,v in report.items() if k not in ("unity_matrix","native_same_image","interventions")}
+    compact["native_same_image_historical_matches"]=native_report["complete_historical_native_matches"]
+    compact["native_float_linear_max_error"]=native_report["formats"]["rgba32_float"]["linear_no_aniso"]["stages"]["fragment"]["max_analytic_error"]
+    compact["native_float_aniso_errors"]={n:v["stages"]["fragment"]["max_analytic_error"] for n,v in native_report["formats"]["rgba32_float"].items() if n.startswith("linear_aniso_")}
+    compact["unity_float_routes"]={a:{m:dict(linear_matches=v["linear_matched_lanes"],linear_max=v["linear_max_error"],point_vectors=v["point_matching_vectors"],historical_matches=v["historical_affine_matched_lanes"],native_matches=[x["native_mode"] for x in v["same_image_native_modes"] if x["matched_vectors"]==26]) for m,v in routes.items()} for a,routes in matrix["rgba32_float"].items()}
+    compact["interventions"]=interventions
+    print("GT_SH_UNITY_SAMPLER_BASIS "+json.dumps(compact,sort_keys=True))
 if __name__=="__main__":main()
