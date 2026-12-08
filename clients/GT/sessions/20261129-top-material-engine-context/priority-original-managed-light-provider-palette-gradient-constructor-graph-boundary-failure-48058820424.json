@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_GRAPH_BOUNDARY_SYNTHETIC_CONTROL_INCONCLUSIVE",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48058820424,
+  "job": 147451236152,
+  "head": "3a752b3950273ef68f27054b991411acf5b16e91",
+  "conclusion": "failure",
+  "cleanup_pass": true,
+  "actual_observed": true,
+  "compiled": true,
+  "prior_controls": {
+    "serialized_type": 12,
+    "endpoint": 12,
+    "identity": 12,
+    "signature": 9
+  },
+  "graph_controls_marker_emitted": false,
+  "boundary_controls_marker_emitted": false,
+  "source_acquired": false,
+  "reason": "GT_GRADIENT_SERIALIZED_TYPE_CLOSURE_INCONCLUSIVE before original acquisition; masked exception, exact failing assertion not established.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Restore separate prior fixture replay; add bounded source-free diagnostic stage labels and separate boundary fixture controls. Do not print original identity."
+}
