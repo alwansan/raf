@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_EXACT_ORIGINAL_CONSTRUCTOR_NATIVE_SURFACE_DIAGNOSTIC",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "506d38bf876c8da06071bb252547fb1784b61a01",
+  "run": 48078712495,
+  "observed_status": "queued",
+  "scanner": "tools/gt_gradient_constructor_graph_native_surface/GraphCensus.cs",
+  "scanner_blob": "5b71ce72c8cb2b4e4906b07599baeb4546616629",
+  "workflow": ".github/workflows/raft-gt-gradient-constructor-graph-native-surface.yml",
+  "workflow_blob": "9df39d45a0860e1ad33bed541179e3db28bcac07",
+  "prior_branch_run": 48069201001,
+  "prior_receipt_blob": "cdc0b35fe7a6881a3461ebb227985b9b637fab94",
+  "planned_controls": 2,
+  "scope": "Preserve strict graph and all prior aggregates; classify three exact native internalcall methods by known engine API family, static/instance, parameter count and return shape. Verify whether the one-instruction unbound candidate is actually Ret. No fallback, no original execution, no changed graph resolution. All literal blob pins checked 143.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe metadata census and use exact API category for targeted authored runtime boundary tests. Combined original authored projection now independently PASS."
+}
