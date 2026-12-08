@@ -27,6 +27,28 @@ def history():
     need((q["sample_materials"],q["sample_source_slots"],q["sample_materials_saved_values_and_texture_edges_exact"],q["sample_texture_targets"],q["sample_texture_top_exact"],q["sample_materials_scene_ready"])==(4,12263,0,14,0,0))
     need(q["material_installation_admitted"] is q["additional_stream_providers_acquired"] is False)
 
+def inspect_texture_targets(w,keys):
+    # join.inspect_targets is deliberately limited to Material21/Shader48.
+    # Reuse its discriminator, not its class filter, for Texture2D28.
+    wanted={(28,*k) for k in keys}
+    rows=defaultdict(list)
+    for r in w["objects"]:
+        if r.get("class_id")!=28:continue
+        k=(28,*tx.prior.graph.identity(r["source"]))
+        if k in wanted:rows[k].append(r)
+    result={k:tx.join.classify_target(rows[k]) for k in wanted}
+    # Independently compare the physical subset with the existing texture-
+    # specific trace helper; never infer absence from the Material/Shader scan.
+    physical=tx.join.physical_texture_trace(w,wanted)
+    for k,(info,p,r) in result.items():
+        if info["classification"]=="exportable_physical_candidate":
+            need(k in physical and physical[k]==p)
+        elif k in physical:
+            # A physical-only scan may have discarded nonexportable duplicate
+            # rows; the all-row discriminator must keep those ambiguous.
+            need(info["classification"]=="ambiguous")
+    return result
+
 def texture_trace_state(k,targets,reverse,by_ptr,staged):
     info,p,row=targets[(28,*k)];c=info["classification"];need(c in KINDS)
     if c!="exportable_physical_candidate":return ("outside_staged_"+c if k[0] not in staged else c),None
@@ -84,7 +106,8 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
             out["screen_material_source_unproved"]+=1
     need(len(texture_keys)<=TEXTURE_LIMIT)
     progress.update(phase="screen_texture_trace",screen_distinct_texture_targets=len(texture_keys),screen_material_source_readable=out["screen_material_source_readable"])
-    targets=tx.join.inspect_targets(w,{(28,*k) for k in texture_keys})
+    targets=inspect_texture_targets(w,texture_keys)
+    progress.update(screen_texture_trace_rows_present=sum(info["row_count"]>0 for info,p,r in targets.values()),screen_texture_trace_rows_absent=sum(info["row_count"]==0 for info,p,r in targets.values()))
     rev=defaultdict(set)
     for r in w["objects"]:
         if r["class_id"]==28 and r["exportable"]:
@@ -199,6 +222,19 @@ class Controls(unittest.TestCase):
         r,p,n=select(groups,Counter({a:9,b:8,c:10}),{a})
         self.assertEqual([(g,q["key"]) for g,q in r],[(0,b)])
         self.assertEqual((p,n),(20,1))
+    def test_class28_trace_regression(self):
+        a,b,c,d,e=[("fixture",i) for i in range(5)]
+        g="1"*32;h="2"*32
+        def row(k,guid,exportable=True,cls=28):
+            return dict(class_id=cls,source=dict(owner=k[0],path_id=k[1]),export=dict(file_id=2800000,guid=guid,type=3),exportable=exportable,collection_type="AssetExportCollection")
+        w=dict(objects=[row(a,g),row(b,h,False),row(c,g),row(c,h,False),row(d,g,cls=21)])
+        keys={a,b,c,d,e}
+        # Reproduce false absence under the previous class21/48-only join.
+        old=tx.join.inspect_targets(w,{(28,*k) for k in keys})
+        self.assertTrue(all(v[0]["classification"]=="absent" for v in old.values()))
+        q=inspect_texture_targets(w,keys)
+        self.assertEqual([q[(28,*k)][0]["classification"] for k in (a,b,c,d,e)],["exportable_physical_candidate","nonexportable_nonengine","ambiguous","absent","absent"])
+        self.assertEqual(q[(28,*a)][1],(2800000,g,"3"))
     def test_trace_gap_not_proof(self):
         k=("a",1);targets={(28,*k):({"classification":"absent"},None,None)}
         self.assertEqual(texture_trace_state(k,targets,{}, {},set()),("outside_staged_absent",None))
