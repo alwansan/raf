@@ -91,6 +91,40 @@ jobs:
           assert p['conclusion']=='success' and p['join']['full_export_geometry_exact'] and p['install']['exactly_one_renderer_slot_changed']
           assert p['recovery']['candidate_keys']==564 and p['install']['game_runtime'] is False
           PY
+          # Reproduce the failed builtin ownership input contract before acquiring any game bytes.
+          python3 - <<'PY'
+          import hashlib,tempfile
+          from pathlib import Path
+          from scripts.w1_full_engine_sources import pins
+          from scripts.w1_stage_zip2_owners import PINS,stage,fingerprint
+          shader=pins()
+          overlap=set(shader)&set(PINS)
+          missing=set(PINS)-set(shader)
+          assert len(shader)==14 and len(overlap)==2 and len(missing)==2
+          assert all('/Resources/' in p for p in missing)
+          assert all(shader[p]==PINS[p] for p in overlap)
+          shell=Path('clients/IN_GAME_PROOF/stage_native_project.sh').read_text()
+          assert shell.index('py engine_sources scripts.w1_full_engine_sources') < shell.index('py engine_builtin_owners scripts.w1_stage_zip2_owners') < shell.index('py builtin_shaders scripts.restore_builtin_shaders')
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t)/'source'; dest=Path(t)/'dest'
+              root.mkdir()
+              fake={}
+              rows=['kind\tbytes\tsha256\tmode\trelative_path_under_Raft']
+              for i,p in enumerate(sorted(set(shader)|set(PINS))):
+                  payload=('synthetic fixture %d'%i).encode()
+                  source=root/'Raft'/p
+                  source.parent.mkdir(parents=True,exist_ok=True); source.write_bytes(payload)
+                  fake[p]=(len(payload),hashlib.sha256(payload).hexdigest())
+                  rows.append('plain\t%d\t%s\t100644\t%s'%(*fake[p],p))
+              (root/'RAFT_FILE_MANIFEST.tsv').write_text('\n'.join(rows)+'\n')
+              first=stage(root,dest,{p:fake[p] for p in shader})
+              assert len(first['owners'])==14 and all(not (dest/p).exists() for p in missing)
+              second=stage(root,dest,{p:fake[p] for p in PINS})
+              assert len(second['owners'])==4 and sum(x['cache_hit'] for x in second['owners'])==2
+              assert all(fingerprint(dest/p)==fake[p] for p in fake)
+          print('RAFT_INDEPENDENT_BUILTIN_OWNER_INPUT_FIX sourceFree=true shaderOwners=14 missingResources=2 verifiedUnion=16')
+          PY
+          python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 45 * 1024**3"
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
