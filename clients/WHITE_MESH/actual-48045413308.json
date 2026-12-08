@@ -1,0 +1,33 @@
+{
+  "run_id": 48045413308,
+  "job_id": 147405213925,
+  "head_sha": "132cfa32d759f97234927a078d1aa5e92f4afb67",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 5,
+  "inherited_controls": 8,
+  "source_free": true,
+  "artifact": {
+    "id": 16161171349,
+    "size_bytes": 360,
+    "digest": "sha256:705be75f2fe6cdef717f316992ac4b3ca73b25c69005a602b8410d9850fbc220",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest": false,
+    "actual_source_census": false,
+    "actual_unity_build": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_FIFTH_SPATIAL_DEPENDENCY_CONTROLS"
+  }
+}
