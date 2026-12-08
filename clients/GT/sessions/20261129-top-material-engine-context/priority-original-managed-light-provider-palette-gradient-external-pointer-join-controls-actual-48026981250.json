@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_EXACT_GRADIENT_EXTERNAL_POINTER_COORDINATE_CONTROLS_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "79998329592a5de1acba6b97ed0af33c41673634",
+  "run": 48026981250,
+  "job": 147341994063,
+  "conclusion": "success",
+  "actual_observed": true,
+  "controls_passed": 14,
+  "tool_blob": "8365a2854db5f0fbb2e854e18135884dae6aa353",
+  "prior_actual_run": 48023767817,
+  "source_free": true,
+  "original_source_acquired": false,
+  "scope": "Authored fixture controls for exact nested coordinate, source pointer shape, owner path/index admission, reciprocal trace matching and rejection of duplicates/wrong class/tuple. Actual source and destination not tested.",
+  "original_destination_verified": false,
+  "original_serialized_asset_import_verified": false,
+  "callback_safety_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Use fresh exact source roundtrip and same-instance export trace on the actual additional pointer before source cleanup."
+}
