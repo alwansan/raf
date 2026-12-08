@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_SOURCE_FREE_SH_PRIVATE_COMPONENT_PROJECTION_CONTROLS",
+  "base": "0ffa173e10e257afb4550bb94112564a873ade42",
+  "head": "43c668515114a977da8f360c08a6aafb8679acb5",
+  "run": 47974219566,
+  "prior_run": 47971519799,
+  "prior_receipt": "clients/GT/sessions/20261208-sh-paired-member-overwrite-actual-47971519799.json",
+  "prior_receipt_blob": "d09d8af95c45f65d0c30e82d987b94a100c0aca4",
+  "source": "tools/gt_full_b46_native_arrays/priority_sh_private_component_projection.py",
+  "source_blob": "86cbf0d7b3d106cb759e082324929c9122c84648",
+  "workflow": ".github/workflows/raft-gt-priority-sh-private-component-projection-controls.yml",
+  "workflow_blob": "ef4621c31c57ac4d446320cf78a69b057a115b88",
+  "planned_controls": 26,
+  "scope": "Recompute prior classified partial overlap read ownership independently, admit only exact typed scalar-element vectors and retain precise surviving-lane mask. Strict same-block structural SSA projection for extract, shuffle and construct; killed lanes never regained; arithmetic, stores, unknown operations, other scopes and barriers are terminal. No new memory edges or proof that historical stored value depends on SH. Source-free fixtures only.",
+  "actual_observed": false,
+  "source_free": true,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe 26 controls and authenticated prior receipt, then attach exact tested projection only to 24 historical partial overwrite read occurrences with count-only masks and structural-use census, independent full prior replay and cleanup."
+}
