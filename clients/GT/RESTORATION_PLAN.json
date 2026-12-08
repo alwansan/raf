@@ -495,7 +495,7 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-original-join-editor-import-blocked-47880195965.json",
-    "next": "Actual 47993639888 authored 3030-type population PASS: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population3030-actual-47993639888.json. 3030 loaded, 85 visible concrete ScriptableObjects, 255/255 registrations, 85/85 tuple replay, 80 controls, 2 refs, zero loader/classification errors. Inspect the remaining two original ScriptableObject types' abstract/concrete/visible partition, then isolate that difference while retaining authored 3030 baseline; reference closure and exact original attribute remain unresolved. Original import blocked. G0–G6 open.",
+    "next": "Prepared authored 3032 total-type registration abstract proxy: clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population3032-prepared.json. Keep all 3030 fixture types, add two abstract direct ScriptableObjects to match original count partition 3032/87/85; 255 target rows, 2 refs, 14 new +80 prior controls. Original exact nonconcrete type categories not known; 36 refs and attribute identity unresolved. Await actual run. G0–G6 open.",
     "head": "937e856ce1a3f2596354fc73af7fc0f75b8302fb",
     "run": 47880195965,
     "job": 146842535401,

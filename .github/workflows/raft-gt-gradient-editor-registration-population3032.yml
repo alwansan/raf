@@ -1,0 +1,317 @@
+name: GT G6 authored 3032 type population abstract proxy (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-gradient-editor-registration-population3032.yml
+      - scripts/gt_gradient_editor_registration_population3032.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-gradient-editor-registration-population3032-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    environment: UNITY_LICENSE
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-registration-population3032:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Checkout only authored tools and count-only receipt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_gradient_editor_registration_canary.py
+            /tools/gt_gradient_original_editor/registration-canary/GTGradientPackageSmoke.cs
+            /scripts/gt_gradient_editor_registration_metadata_canary.py
+            /scripts/gt_gradient_editor_registration_factorial.py
+            /scripts/gt_gradient_editor_registration_population85.py
+            /scripts/gt_gradient_editor_registration_population3030.py
+            /scripts/gt_gradient_editor_registration_population3032.py
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population3030-actual-47993639888.json
+            /.github/workflows/raft-gt-gradient-editor-registration-population3032.yml
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population85-actual-47990850666.json
+            /.github/workflows/raft-gt-gradient-editor-registration-population3030.yml
+            /tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-factorial-actual-47988371422.json
+            /.github/workflows/raft-gt-gradient-editor-registration-population85.yml
+            /tools/gt_gradient_original_editor/registration-factorial/GTGradientPackageSmoke.cs
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-registration-metadata-actual-47983727905.json
+            /.github/workflows/raft-gt-gradient-editor-registration-factorial.yml
+            /tools/gt_gradient_original_editor/registration-metadata/GTGradientPackageSmoke.cs
+            /tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-canary-actual-47976865515.json
+            /tools/gt_gradient_original_editor/package-smoke-private-editor.sh
+            /scripts/gt_gradient_editor_explicit_reference_controls.py
+            /scripts/gt_gradient_editor_package_baseline.py
+            /scripts/gt_gradient_original_editor_import.py
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json
+      - name: Authenticate exact inputs and run authored metadata and count controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_gradient_editor_registration_canary.py)" = 9fbc8fdb6a0b40db5bab89dc0e74be46fb65f55e
+          test "$(git hash-object tools/gt_gradient_original_editor/registration-canary/GTGradientPackageSmoke.cs)" = e49509bdfb7c34529eded91a8a1bbf598e10e2b4
+          test "$(git hash-object tools/gt_gradient_original_editor/package-smoke-private-editor.sh)" = 9aeb65f43e2059fabd08362d97116d2818fb4710
+          test "$(git hash-object scripts/gt_gradient_editor_explicit_reference_controls.py)" = f7dbab225542b97e714ff238701d46e00e17c5fe
+          test "$(git hash-object scripts/gt_gradient_editor_package_baseline.py)" = 64dd7f3d7f360adb6a8cc86d3a4d3a023fc05ff0
+          test "$(git hash-object scripts/gt_gradient_original_editor_import.py)" = 277ae8051b5d40841e1ca21e3038e419a5419858
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json)" = ff57d15e9e4c71db300c8e54cdfcaed97fb0df3d
+          test ! -e Raft && test ! -e zip2-original && test ! -e gt-light-reference-managed
+          bash -n tools/gt_gradient_original_editor/package-smoke-private-editor.sh
+          python3 -B -m scripts.gt_gradient_editor_registration_canary selftest 2>&1 | tee "$RUNNER_TEMP/gt-registration-controls.log"
+          grep -Fxq GT_REGISTRATION_CANARY_CONTROLS_PASS=8 "$RUNNER_TEMP/gt-registration-controls.log"
+          python3 -B scripts/gt_gradient_editor_explicit_reference_controls.py 2>&1 | tee "$RUNNER_TEMP/gt-registration-reference-controls.log"
+          grep -Fxq GT_GRADIENT_EXPLICIT_REFERENCE_FIXTURE_PASS=32 "$RUNNER_TEMP/gt-registration-reference-controls.log"
+          test "$(git hash-object scripts/gt_gradient_editor_registration_metadata_canary.py)" = 3e945ef04cfc082cd8e55f32053a1aa583415cd2
+          test "$(git hash-object tools/gt_gradient_original_editor/registration-metadata/GTGradientPackageSmoke.cs)" = 8e2de57858bccda43edf599d1803343f4a5c38af
+          test "$(git hash-object tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs)" = d338140ea467a4d4bfadf8cce0efd8f5088d3f6b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-canary-actual-47976865515.json)" = cca4b036d5dbd19faa77b080111b4e0816aca0b0
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("tools/gt_gradient_original_editor/registration-canary/GTGradientPackageSmoke.cs").read_text()
+          q=Path("tools/gt_gradient_original_editor/registration-metadata/GTGradientPackageSmoke.cs").read_text()
+          marker="            r.completed=true;r.failureStage=0;exit=0;"
+          assert p.count(marker)==1
+          assert q==p.replace(marker,"            GTRegistrationMetadata.Write(dir,CanaryAssembly,CanaryType,sha);\n"+marker)
+          PY
+          python3 -B -m scripts.gt_gradient_editor_registration_metadata_canary selftest 2>&1 | tee "$RUNNER_TEMP/gt-registration-metadata-controls.log"
+          grep -Fxq GT_REGISTRATION_METADATA_CONTROLS_PASS=10 "$RUNNER_TEMP/gt-registration-metadata-controls.log"
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json)" = fa93da69205d0c169090c161e5c74af8cd6d2aec
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-registration-metadata-actual-47983727905.json)" = 2d58fa977d2f1410e70cd35273572d7ebdefb1d7
+          for file in scripts/gt_gradient_editor_registration_factorial.py tools/gt_gradient_original_editor/registration-factorial/GTGradientPackageSmoke.cs .github/workflows/raft-gt-gradient-editor-registration-factorial.yml; do
+            test "$(git hash-object "$file")" = "$(git rev-parse "HEAD:$file")"
+          done
+          python3 -B -m scripts.gt_gradient_editor_registration_factorial selftest 2>&1 | tee "$RUNNER_TEMP/gt-registration-factorial-controls.log"
+          grep -Fxq GT_REGISTRATION_FACTORIAL_CONTROLS_PASS=8 "$RUNNER_TEMP/gt-registration-factorial-controls.log"
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-factorial-actual-47988371422.json)" = 9e05eabc1620f00c360440cafe3fb464562926a8
+          for file in scripts/gt_gradient_editor_registration_population85.py tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs .github/workflows/raft-gt-gradient-editor-registration-population85.yml; do
+            test "$(git hash-object "$file")" = "$(git rev-parse "HEAD:$file")"
+          done
+          python3 -B -m scripts.gt_gradient_editor_registration_population85 selftest 2>&1 | tee "$RUNNER_TEMP/gt-registration-population85-controls.log"
+          grep -Fxq GT_REGISTRATION_POPULATION85_CONTROLS_PASS=10 "$RUNNER_TEMP/gt-registration-population85-controls.log"
+          test "$(git hash-object scripts/gt_gradient_editor_registration_population85.py)" = 62ad52bc2ad19c273917abfe1ccf0a6a18285e91
+          test "$(git hash-object tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs)" = cb2b43ba5949c3793bef93437b2d9f2af33f9712
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population85-actual-47990850666.json)" = f652dca763210bdddac343343e7eede667ff69ae
+          for file in scripts/gt_gradient_editor_registration_population3030.py .github/workflows/raft-gt-gradient-editor-registration-population3030.yml; do
+            test "$(git hash-object "$file")" = "$(git rev-parse "HEAD:$file")"
+          done
+          python3 -B -m scripts.gt_gradient_editor_registration_population3030 selftest 2>&1 | tee "$RUNNER_TEMP/gt-registration-population3030-controls.log"
+          grep -Fxq GT_REGISTRATION_POPULATION3030_CONTROLS_PASS=12 "$RUNNER_TEMP/gt-registration-population3030-controls.log"
+          test "$(git hash-object scripts/gt_gradient_editor_registration_population3030.py)" = 8a01d05c9b10609a58d085aba806149a420ef6db
+          test "$(git hash-object tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs)" = cb2b43ba5949c3793bef93437b2d9f2af33f9712
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population3030-actual-47993639888.json)" = 1477380cae81eb4f21cfea3bba527fb83ba7ff0f
+          for file in scripts/gt_gradient_editor_registration_population3032.py .github/workflows/raft-gt-gradient-editor-registration-population3032.yml; do
+            test "$(git hash-object "$file")" = "$(git rev-parse "HEAD:$file")"
+          done
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 selftest 2>&1 | tee "$RUNNER_TEMP/gt-registration-population3032-controls.log"
+          grep -Fxq GT_REGISTRATION_POPULATION3032_CONTROLS_PASS=14 "$RUNNER_TEMP/gt-registration-population3032-controls.log"
+      - name: Require existing licensed editor activation inputs
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_REGISTRATION_CANARY_LICENSE_UNAVAILABLE
+            exit 2
+          fi
+      - name: Prepare exact licensed editor image with private compiler log guard
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/gt-registration-docker"
+          cp tools/gt_gradient_original_editor/package-smoke-private-editor.sh "$RUNNER_TEMP/gt-registration-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-registration-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 900s docker pull unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee > "$RUNNER_TEMP/gt-registration-image.private.log" 2>&1 || { echo GT_REGISTRATION_IMAGE_PULL_FAILED; exit 2; }
+          timeout 360s docker build --pull=false --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-registration-docker" >> "$RUNNER_TEMP/gt-registration-image.private.log" 2>&1 || { echo GT_REGISTRATION_IMAGE_BUILD_FAILED; exit 2; }
+      - name: Stage fresh authored source registration arm
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 stage --helper tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs --registration-prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json --phase source --source scripts/gt_gradient_original_editor_import.py --smoke tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs --prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json --project gt-gradient-editor-project --private gt-mip-import-private --state "$RUNNER_TEMP/gt-registration-state" --run "$GT_MIP_RUN_ID"
+      - name: Execute actual Unity source importer registration census
+        id: compile_source
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-registration-population3032:local
+          projectPath: gt-gradient-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: GTGradientPackageSmoke.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Verify source registration and remove project before next arm
+        env:
+          UNITY_OUTCOME: ${{ steps.compile_source.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-gradient-editor-project gt-mip-import-private
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 observe --helper tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs --registration-prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json --phase source --source scripts/gt_gradient_original_editor_import.py --smoke tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs --prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json --project gt-gradient-editor-project --private gt-mip-import-private --state "$RUNNER_TEMP/gt-registration-state" --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME"
+          sudo rm -rf -- gt-gradient-editor-project gt-mip-import-private build
+          test ! -e gt-gradient-editor-project && test ! -e gt-mip-import-private
+      - name: Stage fresh authored explicit registration arm
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 stage --helper tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs --registration-prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json --phase explicit --source scripts/gt_gradient_original_editor_import.py --smoke tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs --prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json --project gt-gradient-editor-project --private gt-mip-import-private --state "$RUNNER_TEMP/gt-registration-state" --run "$GT_MIP_RUN_ID"
+      - name: Execute actual Unity explicit importer registration census
+        id: compile_explicit
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-registration-population3032:local
+          projectPath: gt-gradient-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: GTGradientPackageSmoke.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Verify explicit registration and remove project before next arm
+        env:
+          UNITY_OUTCOME: ${{ steps.compile_explicit.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-gradient-editor-project gt-mip-import-private
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 observe --helper tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs --registration-prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json --phase explicit --source scripts/gt_gradient_original_editor_import.py --smoke tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs --prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json --project gt-gradient-editor-project --private gt-mip-import-private --state "$RUNNER_TEMP/gt-registration-state" --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME"
+          sudo rm -rf -- gt-gradient-editor-project gt-mip-import-private build
+          test ! -e gt-gradient-editor-project && test ! -e gt-mip-import-private
+      - name: Stage fresh authored automatic registration arm
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 stage --helper tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs --registration-prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json --phase automatic --source scripts/gt_gradient_original_editor_import.py --smoke tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs --prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json --project gt-gradient-editor-project --private gt-mip-import-private --state "$RUNNER_TEMP/gt-registration-state" --run "$GT_MIP_RUN_ID"
+      - name: Execute actual Unity automatic importer registration census
+        id: compile_automatic
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-registration-population3032:local
+          projectPath: gt-gradient-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: GTGradientPackageSmoke.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Verify automatic registration and remove project before next arm
+        env:
+          UNITY_OUTCOME: ${{ steps.compile_automatic.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-gradient-editor-project gt-mip-import-private
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 observe --helper tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs --registration-prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json --phase automatic --source scripts/gt_gradient_original_editor_import.py --smoke tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs --prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json --project gt-gradient-editor-project --private gt-mip-import-private --state "$RUNNER_TEMP/gt-registration-state" --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME"
+          sudo rm -rf -- gt-gradient-editor-project gt-mip-import-private build
+          test ! -e gt-gradient-editor-project && test ! -e gt-mip-import-private
+      - name: Compare count-only exact registration observations across arms
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_gradient_editor_registration_population3032 finish --helper tools/gt_gradient_original_editor/registration-metadata/GTRegistrationMetadata.cs --registration-prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-metadata-canary-actual-47980742795.json --source scripts/gt_gradient_original_editor_import.py --smoke tools/gt_gradient_original_editor/registration-population85/GTGradientPackageSmoke.cs --prior clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-explicit-reference-actual-47968867857.json --project gt-gradient-editor-project --private gt-mip-import-private --state "$RUNNER_TEMP/gt-registration-state" --run "$GT_MIP_RUN_ID" --report "$RUNNER_TEMP/gt-registration-population3032-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          state=Path(os.environ["RUNNER_TEMP"])/"gt-registration-state"
+          q=json.loads((state.parent/"gt-registration-population3032-safe.json").read_text())
+          assert q["scope"]=="authored_3032_total_type_abstract_proxy_registration"
+          assert q["source_free"] and q["compiled_canary_bytes_identical"] and q["metadata_replay_exact"]
+          assert q["historical_population"]==3030 and q["authored_population"]==3032 and q["authored_scriptable_population"]==87 and q["authored_concrete_scriptable_population"]==85 and q["authored_abstract_proxy_population"]==2 and q["authored_plain_population"]==2945 and q["reference_count"]==2
+          assert q["phases"]==["source","explicit","automatic"] and q["prior_four_type_metadata_except_population_exact"] and q["prior85_target_metadata_except_population_exact"] and q["prior3030_target_metadata_except_population_exact"]
+          assert q["original_population_counts_exact"] and q["original_nonconcrete_type_identity_verified"] is False
+          assert all(q[k] is False for k in ("original_source_acquired","actual_original_import_verified","causal_original_registration_verified","production","device","XAPK"))
+          private=[json.loads((state/(phase+"-population85.json")).read_text())["rows"] for phase in q["phases"]]
+          assert all(len(group)==85 for group in private)
+          assert q["registration_matrix"]==[[r["tupleReplay"] for r in group] for group in private]
+          assert q["registered_counts"]==[sum(r["tupleReplay"] for r in group) for group in private]
+          assert q["prior_four_registered_counts"]==[sum(r["tupleReplay"] for r in group[:4]) for group in private]
+          assert q["tuple_replay_across_plugin_arms"]==[private[1][i]["tupleReplay"] and private[2][i]["tupleReplay"] and private[1][i]["fingerprint"]==private[2][i]["fingerprint"] for i in range(85)]
+          assert q["lookup_population_counts"]==[[sum(r["all"][k] for r in group) for k in ("objects","monoScripts","nullClasses","getClassErrors","exactTypes","validTuples")] for group in private]
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-factorial-actual-47988371422.json"))["observed"]
+          def norm(m):return {k:v for k,v in m.items() if k!="population"}
+          for j,group in enumerate(private):
+              assert all(r["metadata"]["population"]["total"]==r["metadata"]["population"]["loaded"]==3032 and r["metadata"]["population"]["scriptable"]==87 and r["metadata"]["population"]["concreteScriptable"]==r["metadata"]["population"]["visibleConcreteScriptable"]==85 and r["metadata"]["referenceCount"]==2 for r in group)
+              assert all(norm(group[i]["metadata"])==norm(prior["rows"][j][i]["metadata"]) for i in range(4))
+          assert q["metadata"]==private[0][0]["metadata"]
+          p85=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population85-actual-47990850666.json"))["observed"]
+          assert norm(q["metadata"])==norm(p85["metadata"])
+          p3030=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-registration-population3030-actual-47993639888.json"))["observed"]
+          orig=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-editor-original-registration-metadata-actual-47983727905.json"))["observed"]["metadata"]
+          assert norm(q["metadata"])==norm(p3030["metadata"])
+          assert q["metadata"]["population"]==orig["population"]
+          print("GT_REGISTRATION_POPULATION3032_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove all authored temporary DLLs and private logs
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-gradient-editor-project gt-mip-import-private build
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-registration-state" "$RUNNER_TEMP/gt-registration-docker"
+          rm -f -- "$RUNNER_TEMP/gt-registration-image.private.log" "$RUNNER_TEMP/gt-registration-controls.log" "$RUNNER_TEMP/gt-registration-reference-controls.log" "$RUNNER_TEMP/gt-registration-metadata-controls.log" "$RUNNER_TEMP/gt-registration-factorial-controls.log" "$RUNNER_TEMP/gt-registration-population85-controls.log" "$RUNNER_TEMP/gt-registration-population3030-controls.log" "$RUNNER_TEMP/gt-registration-population3032-controls.log"
+          test ! -e gt-gradient-editor-project && test ! -e gt-mip-import-private && test ! -e "$RUNNER_TEMP/gt-registration-state"
+          test ! -e Raft && test ! -e zip2-original && test ! -e gt-light-reference-managed
+          echo GT_REGISTRATION_POPULATION3032_SOURCE_FREE_CLEANUP_PASS
+      - name: Publish only aggregate authored registration receipt
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-registration-population3032-safe
+          path: ${{ runner.temp }}/gt-registration-population3032-safe.json
+          if-no-files-found: error
+          retention-days: 7
