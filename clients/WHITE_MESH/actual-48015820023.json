@@ -1,0 +1,28 @@
+{
+  "run_id": 48015820023,
+  "job_id": 147304483573,
+  "head_sha": "4783142277fada7afc29672f2391aed0fad57074",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "authored_controls": 5,
+  "source_free": true,
+  "artifact": {
+    "id": 16147488325,
+    "size_bytes": 331,
+    "digest": "sha256:121fabbfd8e3d05552849d4a2ba7ae5596ba26bc7609b8cf98e235d0d84e8469",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_catalog_decoded": false,
+    "actual_draw_capture_observed": false,
+    "actual_engine_selected_route_verified": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "status": "AUTHORED_FIFTH_ROUTE_EVIDENCE_CONTROLS"
+  }
+}
