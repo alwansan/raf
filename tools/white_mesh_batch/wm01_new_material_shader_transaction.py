@@ -180,6 +180,24 @@ def control(p,arm,packet,ref,decoder):
     for x in p["textures"]:need(seen[binary.objkey(targets[x["address"]])]==x["guid"] and sig[x["guid"]]==binary.texture_sig(targets[x["address"]]))
     return sig,k
 
+def channel_gap(expected,actual):
+    """Aggregate descriptor-only differences. Never normalize or admit them."""
+    fields=geo.CHANNEL_FIELDS
+    need(fields==("stream","offset","format","dimension"))
+    for rows in (expected,actual):
+        need(type(rows) is tuple and 1<=len(rows)<=32)
+        need(all(type(row) is tuple and len(row)==4 and all(type(v) is int and 0<=v<=255 for v in row) for row in rows))
+    changes={k:0 for k in fields};same=inactive=active=0
+    for a,b in zip(expected,actual):
+        if a==b:
+            same+=1;continue
+        for k,x,y in zip(fields,a,b,strict=True):changes[k]+=int(x!=y)
+        if a[3]==b[3]==0:inactive+=1
+        else:active+=1
+    length_match=len(expected)==len(actual)
+    kind=("LENGTH_MISMATCH" if not length_match else "ACTIVE_DESCRIPTOR_DIFFERENCE" if active else "INACTIVE_DESCRIPTOR_METADATA_ONLY" if inactive else "EXACT")
+    return dict(classification=kind,expected_rows=len(expected),actual_rows=len(actual),expected_active_rows=sum(r[3]!=0 for r in expected),actual_active_rows=sum(r[3]!=0 for r in actual),same_rows=same,inactive_differing_rows=inactive,active_differing_rows=active,length_match=length_match,changed_fields=changes)
+
 def scene(p,q,z,arm,packet,ref,decoder,oracle,*,progress=None):
     progress={} if progress is None else progress
     progress["check"]="editor_scene_receipt"
@@ -205,7 +223,11 @@ def scene(p,q,z,arm,packet,ref,decoder,oracle,*,progress=None):
     fields={"vertex_count","vertex_channels","vertex_buffer","index_format","index_buffer","submesh_ranges","compressed_attributes","bind_pose_matrices","bone_name_hashes","variable_bone_weights"}
     need(set(expected)==set(actual)==fields and set(diff)<=fields)
     progress.update(geometry_fields_exact=10-len(diff),geometry_differing_fields=sorted(diff),bind_pose_signed_zero_components=zeros)
-    need(not diff)
+    progress["channel_descriptor_gap"]=channel_gap(expected["vertex_channels"],actual["vertex_channels"])
+    geometry_exact=not diff
+    # Continue diagnostics only when the sole known difference is channel
+    # descriptors. This cannot satisfy exact original geometry admission.
+    need(geometry_exact or diff==["vertex_channels"])
     progress["check"]="binary_material_pointer"
     need(len(rd["m_Materials"])==1)
     obj=res.ptr(mr,rd["m_Materials"][0],"Material")
@@ -214,14 +236,19 @@ def scene(p,q,z,arm,packet,ref,decoder,oracle,*,progress=None):
     progress["check"]="binary_texture_and_shader_control_equality"
     need(set(sig)==set(oracle[0]))
     progress.update(texture_payload_signatures_exact=sum(sig[g]==oracle[0][g] for g in sig),texture_payload_signatures_expected=len(oracle[0]),shader_control_exact=k==oracle[1]);need((sig,k)==oracle)
-    progress["check"]="complete"
-    return dict(mesh=actual,chain=chain,texture_signatures=sig,shader=k,local_vectors=n)
+    progress["other_binary_checks_complete"]=True
+    progress["check"]="complete" if geometry_exact else "geometry_channel_difference_unresolved"
+    return dict(mesh=actual,chain=chain,texture_signatures=sig,shader=k,local_vectors=n,geometry_exact=geometry_exact)
 
-def exact_case(arms):
+def invariant_case(arms):
     need(len(arms)==3)
     if any(x is None for x in arms):return False
     a,b,c=arms
     return a==c and all(a[k]==b[k] for k in ("mesh","chain","texture_signatures","local_vectors")) and a["shader"]!=b["shader"]
+
+def exact_case(arms):
+    need(len(arms)==3)
+    return all(x is not None and x.get("geometry_exact") is True for x in arms) and invariant_case(arms)
 
 def verify(a,o):
     history();s=load(a.prepare);need(s["status"]=="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA" and s["byte_exact_inverse"])
@@ -249,19 +276,21 @@ def verify(a,o):
             o["scene_checks"].append(progress)
             try:
                 row=scene(p,q,z,arm,packet,ref,a.decoder,oracle,progress=progress)
-                progress["complete"]=True
+                progress["complete"]=row["geometry_exact"]
             except Exception as e:
                 progress["failure_type"]=type(e).__name__;row=None
             rr.append(row)
-        rows.append(rr);count=sum(x is not None for x in rr)
-        o["verified_arms"].append(dict(name=name,scenes=count,slots=9*count,candidate_catalog_exact_pairs=count*564 if name=="B" else 0))
+        rows.append(rr);count=sum(x is not None and x["geometry_exact"] for x in rr)
+        o["verified_arms"].append(dict(name=name,scenes=count,slots=9*count,candidate_catalog_exact_pairs=count*564 if name=="B" else 0,diagnostic_scenes=sum(x is not None for x in rr)))
     need(len(rows)==3 and all(len(x)==3 for x in rows))
     admitted=[]
     for i in range(3):
         arms=[x[i] for x in rows]
-        complete=sum(x is not None for x in arms);ready=exact_case(arms)
-        o["case_checks"].append(dict(case_index=i,complete_arms=complete,exact_aba=ready))
+        diagnostic=sum(x is not None for x in arms)
+        complete=sum(x is not None and x["geometry_exact"] for x in arms);ready=exact_case(arms)
+        o["case_checks"].append(dict(case_index=i,complete_arms=complete,exact_aba=ready,diagnostic_arms=diagnostic,binary_mesh_identical_across_arms=diagnostic==3 and all(x["mesh"]==arms[0]["mesh"] for x in arms),diagnostic_shader_only_invariance=invariant_case(arms)))
         if ready:admitted.append(i)
+    o["diagnostically_read_scene_bundles"]=sum(x.get("other_binary_checks_complete") is True for x in o["scene_checks"])
     o.update(phase="casewise_aba_admission",independently_verified_scene_bundles=sum(x["complete"] for x in o["scene_checks"]),independently_exact_aba_cases=len(admitted),admitted_case_indices=admitted,complete_aba_suite_verified=len(admitted)==3)
     # Report a bounded independently verified subset separately. Never let
     # a partial result pass the original all-nine-bundle runtime admission.
@@ -277,9 +306,26 @@ class Controls(unittest.TestCase):
         self.assertIn("assets.Length==1+p.textures.Length+(candidateArm?1:0)",new);self.assertIn("p.scenes.Length==3",new);self.assertIn("r.arms.Count==3",new)
         with self.assertRaises(ValueError):editor_source(new)
     def test_casewise_admission_requires_all_exact_arms(self):
-        a=dict(mesh=(1,),chain=(2,),texture_signatures={"x":3},shader="engine",local_vectors=3)
+        a=dict(mesh=(1,),chain=(2,),texture_signatures={"x":3},shader="engine",local_vectors=3,geometry_exact=True)
         b=dict(a,shader="candidate")
         self.assertTrue(exact_case([a,b,dict(a)]));self.assertFalse(exact_case([a,None,a]));self.assertFalse(exact_case([a,dict(b,mesh=(9,)),a]));self.assertFalse(exact_case([a,b,dict(a,shader="wrong")]))
+    def test_channel_gap_distinguishes_inactive_metadata_from_active_or_length_change(self):
+        a=((0,0,0,3),(0,12,0,0))
+        self.assertEqual(channel_gap(a,a)["classification"],"EXACT")
+        q=channel_gap(a,(a[0],(1,0,1,0)))
+        self.assertEqual(q["classification"],"INACTIVE_DESCRIPTOR_METADATA_ONLY")
+        self.assertEqual(q["changed_fields"],dict(stream=1,offset=1,format=1,dimension=0))
+        self.assertEqual(channel_gap(a,((0,4,0,3),a[1]))["classification"],"ACTIVE_DESCRIPTOR_DIFFERENCE")
+        self.assertEqual(channel_gap(a,(a[0],(0,12,0,2)))["classification"],"ACTIVE_DESCRIPTOR_DIFFERENCE")
+        self.assertEqual(channel_gap(a,(a[0],))["classification"],"LENGTH_MISMATCH")
+        with self.assertRaises(ValueError):channel_gap(a,((False,0,0,3),a[1]))
+    def test_diagnostic_invariance_never_admits_unproved_original_geometry(self):
+        a=dict(mesh=(1,),chain=(2,),texture_signatures={"x":3},shader="engine",local_vectors=3,geometry_exact=False)
+        b=dict(a,shader="candidate")
+        self.assertTrue(invariant_case([a,b,dict(a)]))
+        self.assertFalse(exact_case([a,b,dict(a)]))
+        self.assertFalse(invariant_case([a,dict(b,mesh=(2,)),a]))
+        self.assertFalse(invariant_case([a,None,a]))
     def test_shader_only_inverse(self):
         raw,m,g,h,s,redirect,occupied=factor.Controls().fixture()
         fid,_=tx.selective.material_body(raw);changed=shader.patch(raw,fid,redirect,s,m)
