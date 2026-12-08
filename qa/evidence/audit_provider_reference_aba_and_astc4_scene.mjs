@@ -1,0 +1,30 @@
+// Aggregate-only auditor; input JSON is {rows:[...]} with official run, job, artifact, upload, receipt and WM transport/boot/bundles. No private archive input.
+import fs from 'node:fs';
+const specs=[[47954581758,147101153118,"e22bf6b74ae37d82dddbab176dba336c6ae4fb9e","feature/android-native-port","GT_PROVIDER_REFERENCE_ABLATION_CENSUS",29],[47953050922,147095872005,"8ebe6f000105ac76c97971b7104420c3b2556fdc","feature/android-native-port","GT_GRADIENT_PROVIDER_INTERACTION_CENSUS",22],[47948106941,147078781378,"eb6d2a03bb40989137dfc3b59948efe152843998","experiment/white-mesh-batch","WM01_ASTC4_SCENE_CONTRAST",31]];
+function audit(rows,specs){
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const check=(p,n)=>{if(!p)throw Error(n)};
+ for(let i=0;i<3;i++){
+  const [id,jid,sha,branch,,steps]=specs[i],{run,job,artifact,upload}=rows[i];
+  check(run.id===id&&run.head_sha===sha&&run.head_branch===branch&&run.run_attempt===1&&run.conclusion==="success"&&run.status==="completed","run "+i);
+  check(job.id===jid&&job.run_id===id&&job.conclusion==="success"&&job.steps.length===steps&&job.steps.every(x=>x.conclusion==="success"),"job "+i);
+  check(artifact.workflow_run.id===id&&artifact.workflow_run.head_sha===sha&&artifact.workflow_run.head_branch===branch&&artifact.id===upload.id&&artifact.size_in_bytes===upload.size&&artifact.digest==="sha256:"+upload.digest&&/^[a-f0-9]{64}$/.test(upload.digest),"artifact "+i);
+ }
+ const a=rows[0].receipt,p=rows[1].receipt,w=rows[2].receipt,t=rows[2].transport,b=rows[2].boot,u=rows[2].bundles;
+ check(eq(a.editor_outcomes,["failure","success","failure"])&&eq(a.historical_error_pairs,[1,0,1])&&eq(a.smoke_executed,[false,true,false])&&a.a2_exact_a1_aggregate===true&&a.candidate_reference_response_delta_observed===true&&a.isolated_auto_reference_compile_effect_verified===true&&a.exact_package_versions_all_arms===true,"ABA result");
+ check(a.arms.length===3&&a.arms.every((r,i)=>r.arm===["A1","B","A2"][i]&&r.candidate_auto_reference_disabled===(i===1)&&r.all_21_metadata_expected_exact===true&&r.original_21_dlls_exact===true&&r.other_20_metadata_exact===true&&eq(r.inputsystem_response_reference_counts,i===1?[1,0]:[0,1])&&r.distinct_error_pairs===(i===1?0:1)&&r.historical_error_pairs_reproduced===(i===1?0:1)&&r.provider_report.original_plugins===21&&r.provider_report.original_plugins_rehashed_unchanged===true&&r.provider_report.editor_outcome===a.editor_outcomes[i]&&r.provider_report.smoke_executed===a.smoke_executed[i]),"ABA arms");
+ check(eq(a.arms[0].provider_report,a.arms[2].provider_report)&&eq(a.arms[0].provider_report,p)&&p.distinct_parsed_package_cs0117_name_pairs===1&&eq(p.editor_log.allowlisted_package_locations,[["com.unity.inputsystem","CS0117",440,33]]),"historical baseline");
+ check([a,p,...a.arms.map(x=>x.provider_report)].every(r=>["XAPK","actual_original_import_verified","device","production","strict_original_import_admitted","compiler_symbol_resolution_verified"].every(k=>r[k]===false)),"GT claim boundary");
+ check(w.status==="OBSERVED_TARGETED_ASTC4_NORMAL_BINDING_CONTRAST"&&w.phase==="complete"&&w.case_index===2&&w.astc4_compressed_bytes===1398128&&w.native_bytes===5592404&&w.private_frames===64&&w.repeat_rollback_exact===true&&w.baseline_historical_counters_exact===true&&w.historical_native_contrast_exact===true&&w.only_normal_binding_changed===true&&w.clean_exit===true&&w.transport_clean_exit===true&&w.transport_four_input_byte_comparisons===true&&w.transport_raster_pulled===true,"WM result");
+ const g=w.guest_progress;
+ check(g.guest_status==="OBSERVED"&&g.guest_phase==="complete"&&g.frames_written===64&&g.partial_arms.length===4&&g.all_bundles_unloaded===true&&g.astc4_sample_supported===true&&g.astc4_texture_supported===true&&g.normal_unique_slot_exact===true&&g.normal_source_sampler_exact===true&&g.partial_arms.every((r,i)=>r.name===["ETC","PACKED","ASTC4","ETC_rollback"][i]&&r.captured_frames===16&&r.geometry_counts_exact===true&&r.bundle_sha_exact===true&&r.bindings_stable===true&&r.uv_exact===9&&r.scene_active_exact===true&&r.scene_unloaded===true),"WM arms");
+ const values=[[365,240,243,124,643,662,138,0,0,0],[254,237,238,133,1081,1106,213,2,1,0]];
+ check(w.views.length===2&&w.views.every((v,i)=>v.view===i&&v.baseline.exact_white===0&&v.baseline.near_white===0&&v.comparisons.length===3&&v.comparisons.every((r,j)=>r.first===["ETC","ETC","PACKED"][j]&&r.second===["PACKED","ASTC4","ASTC4"][j]&&r.changed_rgb_positions===values[i][1+j]&&r.max_rgb_error_sum===values[i][4+j]&&r.max_rgb_error_gt32_positions===values[i][7+j]&&r.coverage.baseline_union===values[i][0]&&r.coverage.candidate_union===values[i][0]&&r.coverage.union_intersection===values[i][0]&&r.coverage.dual_background_union_mask_equal===true&&r.coverage.baseline_only_union===0&&r.coverage.candidate_only_union===0&&r.second_metrics.exact_white===0&&r.second_metrics.near_white===0)),"WM contrast");
+ check(t.android_api===30&&t.requested_gpu==="lavapipe"&&t.run_id==="47948106941-1"&&t.apk_sha256===b.apk_sha256&&/^[a-f0-9]{64}$/.test(t.apk_sha256)&&t.clean_exit===true&&t.fatal_signal_count===0&&t.java_fatal_count===0&&t.matched_process_records===0&&t.layer_disabled_exact===true&&t.four_input_byte_comparisons===true&&t.raster_pulled===true&&b.exit===0&&b.actual_runtime_receipt_pulled===true,"WM transport");
+ check(u.verified_binary_cases===4&&u.total_exact_candidate_pairs_across_cases===2096&&u.cases.length===4&&u.cases.every((r,i)=>r.case_index===i&&r.admitted===true&&r.arms.length===3&&r.candidate_scene_keys===524&&r.candidate_scene_decoded_pairs===524&&r.candidate_scene_pair_hashes_exact===524&&r.candidate_scene_keys_extra===0&&r.candidate_scene_keys_missing===0),"bundle catalog");
+ check(["XAPK","game_runtime","physical_phone","white_mesh_repair_verified","original_lighting_verified","original_shader_sampling_semantics_verified","actual_engine_selected_module_pairs_verified"].every(k=>w[k]===false),"WM claim boundary");
+ return true;
+}
+const {rows}=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+audit(rows,specs);
+console.log('PASS: three pinned aggregate receipts and claim boundaries');
