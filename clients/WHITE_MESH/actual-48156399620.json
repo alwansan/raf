@@ -1,0 +1,25 @@
+{
+  "run_id": 48156399620,
+  "job_id": 147796840395,
+  "head_sha": "e56f262b2ce3c6321c7ad025b124f21abd5266d4",
+  "conclusion": "success",
+  "authored_controls": 8,
+  "tests": [
+    "test_active_descriptor_change_rejected",
+    "test_equal_byte_payload_required",
+    "test_inactive_descriptor_only",
+    "test_no_flag_mask_length_coercion_or_sparse_streams",
+    "test_no_overlap_or_guessed_internal_padding",
+    "test_report_rejects_extra_keys_and_boolean_alias",
+    "test_runtime_report_requires_exact_layout_and_stream_bytes",
+    "test_stream_alignment_and_final_padding"
+  ],
+  "source_free": true,
+  "private_source_acquired": false,
+  "actual_unity_mesh_observed": false,
+  "android_vulkan_draw_verified": false,
+  "original_geometry_admitted": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
