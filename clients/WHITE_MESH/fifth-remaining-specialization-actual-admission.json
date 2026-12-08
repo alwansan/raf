@@ -1,0 +1,12 @@
+{
+  "case0_run_id": 48088059007,
+  "prior_route_run_id": 48025310191,
+  "remaining_controls_run_id": 48096633389,
+  "target_cases": [
+    1,
+    2
+  ],
+  "observer_scope": "SPECIALIZATION_SCHEMA2_REMAINING",
+  "expected_frames": 96,
+  "expected_marker_windows": 48
+}
