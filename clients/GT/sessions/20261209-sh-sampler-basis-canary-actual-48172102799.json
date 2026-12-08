@@ -1,0 +1,478 @@
+{
+  "status": "ACTUAL_AUTHORED_DIRECT_CPU_VULKAN_SAMPLER_BASIS_DISCRIMINATOR_PASS_NEGATIVE_HISTORICAL_REPRODUCTION",
+  "as_of": "2026-12-08 UTC",
+  "run": 48172102799,
+  "job": 147852460185,
+  "head": "b5c3c87a4980ebfc4bb3f295a0d0f172d882f38b",
+  "artifact": [
+    {
+      "id": 16221653639,
+      "name": "gt-sh-sampler-basis-safe",
+      "expired": false
+    }
+  ],
+  "guard_run": 48172102345,
+  "guard_conclusion": "success",
+  "prior_unity_run": 47400349564,
+  "controls_passed": 9,
+  "driver_version": 104865800,
+  "packages": [],
+  "observed": {
+    "XAPK": false,
+    "cases": 208,
+    "complete_historical_native_matches": [],
+    "coordinate_count": 13,
+    "device": false,
+    "float_lanes": 106496,
+    "format_count": 2,
+    "formats": {
+      "rgba32_float": {
+        "linear_aniso_1": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_16": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_2": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_4": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_8": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_no_aniso": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "manual_load_bilinear": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "nearest": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.10500000715255742,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 24,
+              "max_analytic_error": 0.75,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 13
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 24,
+              "max_analytic_error": 0.75,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 13
+            }
+          }
+        }
+      },
+      "rgba8_unorm": {
+        "linear_aniso_1": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_16": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_2": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_4": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_aniso_8": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "linear_no_aniso": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 31,
+              "max_analytic_error": 0.0019608139991760254,
+              "max_separability_residual": 0.003921627998352051,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0.003921627998352051,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "manual_load_bilinear": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 8,
+          "historical_affine_max_error": 0.018438742995262145,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 52,
+              "max_analytic_error": 0,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 5
+            }
+          }
+        },
+        "nearest": {
+          "historical_affine_lanes": 72,
+          "historical_affine_matched_lanes": 0,
+          "historical_affine_max_error": 0.10500000715255742,
+          "stage_max_difference": 0,
+          "stages": {
+            "fragment": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 24,
+              "max_analytic_error": 0.75,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 13
+            },
+            "vertex": {
+              "analytic_lanes": 52,
+              "analytic_matched_lanes": 24,
+              "max_analytic_error": 0.75,
+              "max_separability_residual": 0,
+              "max_texel_center_error": 0,
+              "max_weight_sum_error": 0,
+              "point_matching_samples": 13
+            }
+          }
+        }
+      }
+    },
+    "game_render_verified": false,
+    "historical_affine_rows": 72,
+    "historical_tolerance": 0.0005,
+    "manual_bilinear_control_pass": true,
+    "original_resource_binding_verified": false,
+    "original_source_acquired": false,
+    "pixel_vectors": 26624,
+    "point_control_pass": true,
+    "production": false,
+    "same_driver_as_prior_unity_verified": false,
+    "sampler_modes": 8,
+    "scope": "authored_direct_cpu_vulkan_sampler_basis_discriminator",
+    "unique_basis_vectors": 416,
+    "unity_sampler_state_observed": false
+  },
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "actual_observed": true,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_original_stage_run": 48170907552,
+  "parallel_original_status": "in_progress",
+  "parallel_original_steps_success": 22,
+  "next": "Do not repeat direct sampler basis. Need exact same Unity image/driver/settings, sampler creation and actual sampled resource binding, explicit inline vs texture-associated and quality/aniso A/B/A, non-affine basis and manual Load control. No driver equality inferred; direct maxLod=0 and one mip only. Keep original stage linkage workflow running. No original repair or Unity root cause admitted."
+}
