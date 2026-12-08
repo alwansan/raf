@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47995353167 original-derived exact-state translated Pass0 target swap PASS: clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json. 36/36 frames, 12/12 arms, 1,032,192 readback vectors, 737,280/737,280 bit-exact comparisons, 507 mips/201 links, source/material packet unchanged. Original-derived exact-state translated Pass0 camera target binding proved for 12 arms/36 frames. Next isolate actual submitted runtime SPIR-V module identity and Uniform descriptor binding/values via bounded Unity Vulkan pipeline capture feasibility; strict layout 0/8 remains. Do not infer exact original identity from route-class join or repeat completed target swap. G0–G6 open.",
+    "next": "Actual 47995353167 original-derived Pass0 target swap remains PASS. Prepared authored Unity live graphics module capture feasibility: clients/GT/sessions/20261208-sh-unity-live-graphics-module-canary-prepared.json. Adapt previously exercised FFT layer cached dispatch to bounded graphics draw/module capture, 9 direct draws/18 stages, exact 5120 prior float lanes, SPIR-V validation, clear control, 8 new +12 prior controls. No public loader or original acquisition; strict original layout 0/8 unchanged. After actual feasibility, bounded original-derived Pass0 capture. G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [

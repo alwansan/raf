@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_GT_sh_graphics_capture",
+    "type": "GLOBAL",
+    "library_path": "/opt/gt-sh-graphics-layer/libGTshGraphicsCapture.so",
+    "api_version": "1.1.0",
+    "implementation_version": "1",
+    "description": "Scoped private authored graphics draw module observer"
+  }
+}

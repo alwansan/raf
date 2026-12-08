@@ -1,0 +1,272 @@
+name: GT authored Unity Vulkan live graphics module capture canary (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-unity-live-graphics-module-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/**'
+permissions:
+  contents: read
+jobs:
+  source-free-editor:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: UNITY_LICENSE
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GT_MIP_IMAGE: raft-gt-sh-live-graphics:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Checkout only authored diagnostic inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/
+            /tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/
+            /.github/workflows/raft-gt-sh-unity-live-graphics-module-canary.yml
+            /clients/GT/sessions/20261208-sh-unity-framebuffer-attachment-canary-actual-47992325004.json
+            /clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json
+            /clients/GT/sessions/20261128-fft-live-module/actual-46167412584.json
+            /tools/gt_fft_live_module/layer.cpp
+            /.github/workflows/raft-gt-sh-unity-framebuffer-attachment-canary.yml
+            /clients/GT/sessions/20261208-sh-framebuffer-attachment-canary-actual-47989751706.json
+            /tools/gt_full_b46_native_arrays/LinearProjectSettings.asset
+            /tools/gt_top_engine_mip_import/private-editor.sh
+      - name: Authenticate CPU Vulkan result and authored Unity attachment verifier
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261208-sh-framebuffer-attachment-canary-actual-47989751706.json)" = db3863026e70983206a0049447a13d217e1ec919
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          for f in tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/MipImportValidation.cs tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/AttachmentCanary.shader tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/verify.py .github/workflows/raft-gt-sh-unity-framebuffer-attachment-canary.yml; do
+            test "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")"
+          done
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261208-sh-framebuffer-attachment-canary-actual-47989751706.json"))
+          assert p["run"]==47989751706 and p["conclusion"]=="success" and p["cleanup_pass"] and p["independent_aggregate_pass"]
+          q=p["observed"]
+          assert q["exact_float_lanes"]==5120 and q["cases"]==10 and q["authored_attachment_binding_verified"]
+          assert q["unbound_slot0_unchanged"] and q["unbound_slot1_unchanged"] and not q["original_framebuffer_binding_verified"]
+          print("GT_SH_UNITY_ATTACHMENT_PRIOR_PIN_PASS")
+          PY
+          test ! -e Raft && test ! -e zip2-original
+          python3 -B tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/verify.py --selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-unity-attachment-controls.log"
+          grep -Fxq GT_SH_UNITY_ATTACHMENT_CONTROLS_PASS=12 "$RUNNER_TEMP/gt-sh-unity-attachment-controls.log"
+          test "$(git hash-object clients/GT/sessions/20261208-sh-unity-framebuffer-attachment-canary-actual-47992325004.json)" = d216dda7d3bab9532fc2d8b4c09931b9e8416cfd
+          test "$(git hash-object clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json)" = 3ae563e7475a7e9bac27feac694d17262fd2f544
+          test "$(git hash-object clients/GT/sessions/20261128-fft-live-module/actual-46167412584.json)" = e7cd85f95a00e7f3e38aa75c0a296454495e6432
+          test "$(git hash-object tools/gt_fft_live_module/layer.cpp)" = 5b32b111a265a976a7e63488382a64681f2cd92e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/MipImportValidation.cs)" = 7f790c556ab2c4811bf4be61f6d9c440a97c2314
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/verify.py)" = 403fd28e52f41fe2dfc506a08dd943a262f15989
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/AttachmentCanary.shader)" = 6cb2de62c812286d4788941a5c0e0f808b02b354
+          for f in tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/VkLayer_GT_sh_graphics_capture.json tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/private-editor.sh tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/MipImportValidation.cs tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/verify.py .github/workflows/raft-gt-sh-unity-live-graphics-module-canary.yml; do
+            test "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")"
+          done
+          python3 -B tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/verify.py --selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-live-graphics-controls.log"
+          grep -Fxq GT_SH_LIVE_GRAPHICS_CONTROLS_PASS=8 "$RUNNER_TEMP/gt-sh-live-graphics-controls.log"
+          python3 - <<'PY'
+          import json
+          a=json.load(open("clients/GT/sessions/20261208-sh-unity-framebuffer-attachment-canary-actual-47992325004.json"));b=json.load(open("clients/GT/sessions/20261208-sh-original-state-pass0-target-swap-actual-47995353167.json"));c=json.load(open("clients/GT/sessions/20261128-fft-live-module/actual-46167412584.json"))
+          assert a["run"]==47992325004 and a["conclusion"]=="success" and a["observed"]["exact_float_lanes"]==5120
+          assert b["run"]==47995353167 and b["observed"]["bit_exact_comparison_vectors"]==737280 and b["observed"]["historical_strict_admitted_layout_stages"]==0
+          assert c["run"]==46167412584 and c["conclusion"]=="success"
+          print("GT_SH_LIVE_GRAPHICS_PRIOR_PINS_PASS")
+          PY
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare only authored isolated diagnostic project
+        run: |
+          set -euo pipefail
+          mkdir -p gt-original-array-unity-project/Assets/Editor gt-original-array-unity-project/Packages gt-original-array-unity-project/ProjectSettings
+          mkdir -m 700 gt-mip-import-private
+          mkdir -m 700 gt-mip-import-private/vktrace
+          cp tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/MipImportValidation.cs gt-original-array-unity-project/Assets/Editor/MipImportValidation.cs
+          cp tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/AttachmentCanary.shader gt-original-array-unity-project/Assets/
+          printf '%s\n' '{"dependencies":{}}' > gt-original-array-unity-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-original-array-unity-project/ProjectSettings/ProjectVersion.txt
+          cp tools/gt_full_b46_native_arrays/LinearProjectSettings.asset gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset
+          test "$(grep -c '^  m_ActiveColorSpace: 1$' gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset)" = 1
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          cp tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/VkLayer_GT_sh_graphics_capture.json "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev spirv-tools
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY layer.cpp VkLayer_GT_sh_graphics_capture.json /opt/gt-sh-graphics-layer/
+          RUN g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread /opt/gt-sh-graphics-layer/layer.cpp -o /opt/gt-sh-graphics-layer/libGTshGraphicsCapture.so
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Observe explicit Unity Vulkan RenderTexture draw and readback
+        id: array_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-sh-live-graphics:local
+          projectPath: gt-original-array-unity-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Verify actual Unity outcome and independent bit-exact pixels
+        env:
+          UNITY_OUTCOME: ${{ steps.array_unity.outcome }}
+        if: always() && steps.array_unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-mip-import-private
+          test "$UNITY_OUTCOME" = success
+          python3 -B tools/gt_full_b46_native_arrays/sh_unity_framebuffer_canary/verify.py --private gt-mip-import-private --run-id "$GT_MIP_RUN_ID" --out "$RUNNER_TEMP/gt-sh-unity-attachment-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-unity-attachment-safe.json").read_text())
+          assert q["scope"]=="authored_unity_vulkan_explicit_rendertexture_attachment"
+          assert q["cases"]==10 and q["exact_pixel_vectors"]==1280 and q["exact_float_lanes"]==5120 and q["isolated_changed_lanes"]==4
+          assert q["case_bindings"]==[[0,1]]*7+[[1,0],[1,-1],[0,-1]]
+          assert all(q["editor_flags"].values())
+          assert all(q[k] for k in ("authored_rendertexture_binding_verified","authored_output_value_dependency_verified","restoration_exact","swapped_binding_exact","single_physical_a_unchanged","single_physical_b_unchanged","clear_only_rejected"))
+          assert all(q[k] is False for k in ("explicit_vulkan_slot0_hole_verified","original_source_acquired","original_framebuffer_binding_verified","original_output_causality_verified","production","device","XAPK"))
+          print("GT_SH_UNITY_ATTACHMENT_INDEPENDENT_AGGREGATE_PASS")
+          PY
+          # Validate every actual captured stage privately in the exact editor image.
+          docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,src=$PWD/gt-mip-import-private/vktrace,dst=/capture,readonly" --entrypoint /bin/bash "$GT_MIP_IMAGE" -c 'set -eu; count=0; for f in /capture/*.spv; do spirv-val --target-env vulkan1.1 "$f" >/dev/null 2>&1; count=$((count+1)); done; test "$count" = 18' || { echo GT_SH_LIVE_GRAPHICS_SPIRV_VALIDATION_INCONCLUSIVE; exit 2; }
+          python3 -B tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/verify.py --private gt-mip-import-private --pixels "$RUNNER_TEMP/gt-sh-unity-attachment-safe.json" --prior clients/GT/sessions/20261208-sh-unity-framebuffer-attachment-canary-actual-47992325004.json --out "$RUNNER_TEMP/gt-sh-live-graphics-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-live-graphics-safe.json").read_text())
+          assert q["captured_draws"]==9 and q["exact_stage_modules"]==18 and q["fragment_location0_rows"]==q["fragment_location1_rows"]==9
+          assert q["exact_prior_pixel_replay"] and q["clear_case_no_matching_draw"] and q["mrt_pair_replay"] and q["single_target_pair_replay"]
+          assert 1<=q["distinct_vertex_modules"]<=2 and 1<=q["distinct_fragment_modules"]<=2
+          assert all(q[k] is False for k in ("original_source_acquired","original_binary_module_identity_verified","actual_runtime_descriptor_values_verified","original_output_causality_verified","production","device","XAPK"))
+          print("GT_SH_LIVE_GRAPHICS_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove authored isolated editor, raw pixels and private logs
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-original-array-unity-project gt-mip-import-private build
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-sh-unity-attachment-controls.log"
+          test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private && test ! -e Raft && test ! -e zip2-original
+          rm -f -- "$RUNNER_TEMP/gt-sh-live-graphics-controls.log"
+          echo GT_SH_LIVE_GRAPHICS_SOURCE_FREE_CLEANUP_PASS
+      - name: Publish only aggregate authored Unity receipt
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-sh-live-graphics-safe
+          path: |
+            ${{ runner.temp }}/gt-sh-unity-attachment-safe.json
+            ${{ runner.temp }}/gt-sh-live-graphics-safe.json
+          if-no-files-found: error
+          retention-days: 7
