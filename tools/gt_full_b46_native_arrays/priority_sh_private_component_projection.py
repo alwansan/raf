@@ -188,10 +188,10 @@ class Controls(unittest.TestCase):
     def test_barrier_prior(self):self.assertEqual(fixture(BASE+prior.SX+"OpMemoryBarrier %zero %one\n"+prior.LV)[1]["status"],"prior_unresolved")
     def test_extract_retained(self):self.assertEqual(self.analyze(LEFT+EX1)[1]["nonzero_projection_operations"],[1,0,0])
     def test_extract_replaced(self):self.assertEqual(self.analyze(LEFT+EX0)[1]["zero_projection_operations"],[1,0,0])
-    def test_extract_bounds(self):self.assertEqual(self.analyze(LEFT+"%a = OpCompositeExtract %f %l 2\n")[1]["terminal_uses"][1],1)
-    def test_extract_type(self):self.assertEqual(self.analyze(LEFT+"%a = OpCompositeExtract %i %l 1\n")[1]["terminal_uses"][1],1)
+    def test_extract_bounds(self):self.assertEqual(self.analyze(LEFT+"%ex = OpCompositeExtract %f %l 2\n")[1]["terminal_uses"][1],1)
+    def test_extract_type(self):self.assertEqual(self.analyze(LEFT+"%ex = OpCompositeExtract %i %l 1\n")[1]["terminal_uses"][1],1)
     def test_shuffle_reverse(self):
-        q,r=self.analyze(LEFT+"%s2 = OpVectorShuffle %v %l %vec 1 0\n%a = OpCompositeExtract %f %s2 0\n")
+        q,r=self.analyze(LEFT+"%s2 = OpVectorShuffle %v %l %vec 1 0\n%ex = OpCompositeExtract %f %s2 0\n")
         self.assertEqual(r["nonzero_projection_operations"],[1,1,0])
     def test_shuffle_killed(self):self.assertEqual(self.analyze(LEFT+"%s2 = OpVectorShuffle %v %l %vec 0 2\n")[1]["zero_projection_operations"],[0,1,0])
     def test_shuffle_duplicate_operand(self):
