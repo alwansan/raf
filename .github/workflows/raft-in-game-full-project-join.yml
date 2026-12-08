@@ -14,7 +14,7 @@ jobs:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
     runs-on: ubuntu-24.04
     environment: UNITY_LICENSE
-    timeout-minutes: 100
+    timeout-minutes: 160
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
@@ -67,6 +67,8 @@ jobs:
             tools/gt_top_resource_closure
             tools/gt_original_light_hierarchy
             tools/gt_remaining_scene_lighting
+            tools/gt_fire34_live_pipeline
+            tools/gt_fire34_loader_compat
       - name: Verify original scene evidence and nonexportable target discriminator controls
         run: |
           set -euo pipefail
@@ -75,6 +77,9 @@ jobs:
           python3 -B clients/IN_GAME_PROOF/full_scene_admission.py --self-test
           python3 -B clients/IN_GAME_PROOF/full_project_join.py --self-test
           python3 -B clients/IN_GAME_PROOF/selected_trace.py
+          python3 -B clients/IN_GAME_PROOF/full_scene_reader.py
+          python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
+          python3 -B -m py_compile clients/IN_GAME_PROOF/recover_joined_candidate.py
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 45 * 1024**3"
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
@@ -136,7 +141,7 @@ jobs:
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/in-game-private"
-          timeout 6300s python3 -B -m clients.IN_GAME_PROOF.full_scene_admission --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-scene-context.json" --private-plan "$RUNNER_TEMP/in-game-private/locator.json"
+          timeout 6300s python3 -B -m clients.IN_GAME_PROOF.full_scene_admission --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-scene-context.json" --private-plan "$RUNNER_TEMP/in-game-private/locator.json" --capture-candidate-materials
       - name: Release bounded export and source staging after retaining exact private locator
         run: |
           set -euo pipefail
@@ -206,7 +211,22 @@ jobs:
           set -euo pipefail
           umask 077
           d="$RUNNER_TEMP/in-game-private"
-          timeout 600s python3 -B -m clients.IN_GAME_PROOF.full_project_join --locator "$d/locator.json" --restore "$d/restore.json" --source "$d/input/Raft_Data" --project "$d/project/ExportedProject" --w1 "$d/w1.json" --b02 "$d/b02.json" --renderer "$d/renderer.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-project-join.json"
+          timeout 600s python3 -B -m clients.IN_GAME_PROOF.full_project_join --locator "$d/locator.json" --restore "$d/restore.json" --source "$d/input/Raft_Data" --project "$d/project/ExportedProject" --w1 "$d/w1.json" --b02 "$d/b02.json" --renderer "$d/renderer.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-project-join.json" --private-joined-plan "$d/joined.json"
+      - name: Recover source-bound candidate only after the complete original scene join succeeds
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          test -s "$d/joined.json"
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross
+          timeout 5400s python3 -B -m clients.IN_GAME_PROOF.recover_joined_candidate --source "$d/input/Raft_Data" --locator "$d/locator.json" --join "$d/joined.json" --destination "$d/candidate" --out "$RUNNER_TEMP/wm01-scope-safe/recovered-candidate.json" --run-id "$WM01_LAYOUT_RUN_ID"
+      - name: Install isolated candidate into exactly one original full scene renderer
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 600s python3 -B -m clients.IN_GAME_PROOF.install_candidate --project "$d/project/ExportedProject" --join "$d/joined.json" --packet "$d/candidate/input.json" --shader "$d/candidate/candidate.shader" --installed-plan "$d/installed.json" --out "$RUNNER_TEMP/wm01-scope-safe/candidate-install.json" --run-id "$WM01_LAYOUT_RUN_ID"
       - name: Publish only bounded aggregate receipts
         if: always()
         uses: actions/upload-artifact@v4
@@ -215,6 +235,8 @@ jobs:
           path: |
             ${{ runner.temp }}/wm01-scope-safe/full-scene-context.json
             ${{ runner.temp }}/wm01-scope-safe/full-project-join.json
+            ${{ runner.temp }}/wm01-scope-safe/recovered-candidate.json
+            ${{ runner.temp }}/wm01-scope-safe/candidate-install.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Remove all original inputs, private locator, full project and logs
