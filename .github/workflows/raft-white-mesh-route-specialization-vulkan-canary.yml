@@ -14,7 +14,7 @@ jobs:
   direct:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
@@ -85,65 +85,26 @@ jobs:
           sparse-checkout: |
             tools/gt_fire34_live_pipeline
             tools/gt_fire34_loader_compat
-      - name: Admit required host Vulkan packages with bounded Ubuntu-only setup
+      - name: Extract verified private Vulkan toolchain without installing system packages
         run: |
           set -euo pipefail
           umask 077
           root="$RUNNER_TEMP/wm01-reason-private"
-          pkgs=(libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools)
-          missing=()
-          for p in "${pkgs[@]}";do
-            status="$(dpkg-query -W -f='${Status}' "$p" 2>/dev/null || true)"
-            if [[ "$status" != 'install ok installed' ]];then missing+=("$p");fi
-          done
-          echo "WM01_SPECIALIZATION_PACKAGES_MISSING=${#missing[@]}"
-          if (( ${#missing[@]} > 0 ));then
-            # Use only the runner's configured Ubuntu repository and signed package indexes.
-            # Avoid unrelated third-party repository outages. Do not change trust or global apt sources.
-            test -f /etc/apt/sources.list.d/ubuntu.sources
-            mkdir -m 755 "$root/ubuntu-apt"
-            sed 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources >"$root/ubuntu-apt/ubuntu.sources"
-            chmod 644 "$root/ubuntu-apt/ubuntu.sources"
-            opts=(-o "Dir::Etc::sourcelist=/dev/null" -o "Dir::Etc::sourceparts=$root/ubuntu-apt" -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o DPkg::Lock::Timeout=45)
-            # First try existing signed indexes: no unnecessary network refresh.
-            echo WM01_SPECIALIZATION_APT_PHASE=install_cached
-            set +e
-            timeout 180s sudo apt-get "${opts[@]}" -y -qq --no-install-recommends install "${missing[@]}"
-            rc=$?
-            set -e
-            echo "WM01_SPECIALIZATION_APT_CACHED_EXIT=$rc"
-            if (( rc != 0 ));then
-              for attempt in 1 2;do
-                echo "WM01_SPECIALIZATION_APT_PHASE=update attempt=$attempt"
-                set +e
-                timeout 180s sudo apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update -qq
-                rc=$?
-                set -e
-                echo "WM01_SPECIALIZATION_APT_UPDATE_EXIT=$rc attempt=$attempt"
-                if (( rc == 0 ));then break;fi
-              done
-              test "$rc" = 0
-              echo WM01_SPECIALIZATION_APT_PHASE=install_refreshed
-              set +e
-              timeout 240s sudo apt-get "${opts[@]}" -y -qq --no-install-recommends install "${missing[@]}"
-              rc=$?
-              set -e
-              echo "WM01_SPECIALIZATION_APT_INSTALL_EXIT=$rc"
-              test "$rc" = 0
-            fi
-          fi
-          for p in "${pkgs[@]}";do
-            test "$(dpkg-query -W -f='${Status}' "$p")" = 'install ok installed'
-            dpkg-query -W -f='WM01_SPECIALIZATION_PACKAGE=${Package} version=${Version}\n' "$p"
-          done
-          command -v glslangValidator spirv-val g++
-          test -f /usr/include/vulkan/vulkan.h
-          echo WM01_SPECIALIZATION_PACKAGE_SETUP=PASS
+          test -f /etc/apt/sources.list.d/ubuntu.sources
+          mkdir -m 755 "$root/ubuntu-apt"
+          sed 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources >"$root/ubuntu-apt/ubuntu.sources"
+          chmod 644 "$root/ubuntu-apt/ubuntu.sources"
+          echo WM01_PRIVATE_VULKAN_PHASE=signed_index_refresh
+          timeout 180s sudo apt-get -o "Dir::Etc::sourcelist=/dev/null" -o "Dir::Etc::sourceparts=$root/ubuntu-apt" -o Acquire::Retries=1 -o Acquire::https::Timeout=20 -o APT::Update::Error-Mode=any update -qq
+          echo WM01_PRIVATE_VULKAN_SIGNED_INDEX=PASS
+          python3 -B -m tools.white_mesh_batch.wm01_specialization_private_vulkan_packages --root "$root" --out "$RUNNER_TEMP/wm01-reason-safe/private-toolchain.json"
       - name: Compile authored specialization shaders, canary and separate host observer
         run: |
           set -euo pipefail
           umask 077
           root="$RUNNER_TEMP/wm01-reason-private"
+          export LD_LIBRARY_PATH="$WM01_VULKAN_LIBS"
+          test -f "$WM01_VULKAN_SYSROOT/usr/include/vulkan/vulkan.h"
           echo WM01_SPECIALIZATION_BUILD_PHASE=stage_observer
           python3 -B wm01-reason-reference/tools/gt_fire34_loader_compat/stage-lifecycle.py --source wm01-reason-reference/tools/gt_fire34_live_pipeline/layer.cpp --out "$root/fixed.cpp"
           python3 -B -m tools.white_mesh_batch.wm01_route_specialization_observer stage --source "$root/fixed.cpp" --out "$root/specialization.cpp"
@@ -161,9 +122,9 @@ jobs:
           (root/"layer.json").write_text(json.dumps(p))
           PY
           echo WM01_SPECIALIZATION_BUILD_PHASE=compile_observer
-          g++ -std=c++17 -O2 -shared -fPIC -fvisibility=hidden -Wl,-Bsymbolic -Wl,--no-undefined "$root/host.cpp" -o "$root/libVkLayer_WM01_spec.so"
+          g++ -I"$WM01_VULKAN_SYSROOT/usr/include" -std=c++17 -O2 -shared -fPIC -fvisibility=hidden -Wl,-Bsymbolic -Wl,--no-undefined "$root/host.cpp" -o "$root/libVkLayer_WM01_spec.so"
           echo WM01_SPECIALIZATION_BUILD_PHASE=compile_canary
-          g++ -std=c++17 -O2 -UNDEBUG tools/white_mesh_batch/Wm01SpecializationVulkanCanary.cpp -lvulkan -o "$root/canary"
+          g++ -I"$WM01_VULKAN_SYSROOT/usr/include" -L"$WM01_VULKAN_LIBS" -std=c++17 -O2 -UNDEBUG tools/white_mesh_batch/Wm01SpecializationVulkanCanary.cpp -lvulkan -o "$root/canary"
           cat >"$root/canary.vert" <<'GLSL'
           #version 450
           layout(constant_id=7) const uint vertexFlag=0u;
@@ -195,31 +156,10 @@ jobs:
           set -euo pipefail
           umask 077
           root="$RUNNER_TEMP/wm01-reason-private"
-          # Discover only a unique Mesa-package-owned lavapipe manifest, not a GPU fallback.
-          echo WM01_SPECIALIZATION_PHASE=icd_discovery
-          dpkg-query -L mesa-vulkan-drivers >"$root/mesa-package-files"
-          python3 - "$root" <<'PY'
-          import sys,json
-          from pathlib import Path
-          root=Path(sys.argv[1])
-          owned=set((root/"mesa-package-files").read_text().splitlines())
-          candidates=[]
-          for p in sorted(Path("/usr/share/vulkan/icd.d").glob("*.json")):
-              if str(p) not in owned or not p.is_file():continue
-              d=json.loads(p.read_text())
-              lib=Path(d.get("ICD",{}).get("library_path",""))
-              if lib.name not in ("libvulkan_lvp.so","libvulkan_lvp.so.1"):continue
-              candidates.append(p)
-          print("WM01_SPECIALIZATION_ICD_CANDIDATES="+str(len(candidates)),flush=True)
-          assert len(candidates)==1,"require exactly one package-owned lavapipe manifest"
-          p=candidates[0]
-          assert str(p) in owned
-          (root/"selected-icd").write_text(str(p)+"\n")
-          print("WM01_SPECIALIZATION_ICD_SELECTED="+p.name,flush=True)
-          PY
-          export VK_ICD_FILENAMES="$(cat "$root/selected-icd")"
+          export LD_LIBRARY_PATH="$WM01_VULKAN_LIBS"
+          export VK_ICD_FILENAMES="$WM01_VULKAN_ICD"
           test -f "$VK_ICD_FILENAMES"
-          echo WM01_SPECIALIZATION_PHASE=icd_selected
+          echo WM01_SPECIALIZATION_PHASE=private_icd_selected
           export VK_LAYER_PATH="$root"
           export NODEVICE_SELECT=1
           unset VK_INSTANCE_LAYERS VK_LOADER_LAYERS_ENABLE VK_LOADER_LAYERS_DISABLE || true
@@ -234,6 +174,7 @@ jobs:
       - name: Independently verify captured specialized programs and exact pixels
         run: |
           set -euo pipefail
+          export LD_LIBRARY_PATH="$WM01_VULKAN_LIBS"
           python3 -B -m tools.white_mesh_batch.wm01_route_specialization_vulkan_canary verify --root "$RUNNER_TEMP/wm01-reason-private" --run-id "${{ github.run_id }}-${{ github.run_attempt }}" --out "$RUNNER_TEMP/wm01-reason-safe/vulkan-receipt.json"
       - name: Publish bounded aggregate receipts only
         if: always()
