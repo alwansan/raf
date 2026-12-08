@@ -1,0 +1,36 @@
+name: RAFT independent private build admission
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - '.github/workflows/raft-in-game-private-build-admission.yml'
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-private-build-admission-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  scoped-admission:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 5
+    steps:
+      - name: Check existing scoped activation and runtime inputs without accessing source assets
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          FMOD_ANDROID_RUNTIME_KEY: ${{ secrets.FMOD_ANDROID_RUNTIME_KEY }}
+        run: |
+          set -euo pipefail
+          set +x
+          unity=false
+          fmod=false
+          if [ -n "${UNITY_LICENSE:-}" ] || { [ -n "${UNITY_SERIAL:-}" ] && [ -n "${UNITY_EMAIL:-}" ] && [ -n "${UNITY_PASSWORD:-}" ]; }; then unity=true; fi
+          if [ -n "${FMOD_ANDROID_RUNTIME_KEY:-}" ]; then fmod=true; fi
+          printf '{"status":"PRIVATE_ADMISSION_INPUT_PRESENCE_ONLY","unity_activation_input_present":%s,"fmod_key_present":%s,"original_source_acquired":false,"license_activation_verified":false,"apk_created":false,"game_runtime":false,"XAPK":false}\n' "$unity" "$fmod"
+          test "$unity" = true
+          test "$fmod" = true
