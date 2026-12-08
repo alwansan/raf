@@ -85,7 +85,7 @@ def material_scope(source,key,export_ptr,w,b,project):
         except Exception:texture_status[stage+"_unproved"]+=1
     return dict(texture_slots=len(slots),distinct_nonnull_textures=len(keys),same_instance_texture_traces=len(trace),material_saved_values_and_texture_edges_exact=exact,material_measurement=measure,texture_top_status=dict(texture_status),texture_top_exact=texture_status["RAW_MATCH"]+texture_status["SOURCE_DECLARED_UNPACK_MATCH"],texture_missing_provider_count=len(missing),texture_missing_pinned_provider_bytes=sum(source.records.get("Raft_Data/"+n,(None,0))[1] for n in missing))
 
-def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b):
+def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b,*,hierarchy_hook=None):
     base=gap.inspect(project,matches,rt,export_ptr)
     need(base["matching_mesh_renderer_export_exact"]==3)
     rows=[];graphs={};scenes={};providers=set()
@@ -131,6 +131,7 @@ def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b):
             try:
                 orig=first.source_sample_chain(G,rid,fid);depth=len(orig["chain"])
                 raw,h,external=scene.reduced(d,ego[1],rr[1],ff[1],depth);c=hier.compare(orig,h)
+                if hierarchy_hook is not None:hierarchy_hook(G,go,d,ego[1],owner,rr[0],t,orig,h,c)
                 q.update(source_chain_depth=depth,hierarchy_exact=c["exported_world_transform_verified"],local_trs_vectors_exact=c["local_trs_vectors_exact"],local_trs_vectors_expected=c["local_trs_vectors_expected"])
                 expected={mm}|{tx.prior.census.export_key(p) for p in matptr.values() if p[2]!="0"}
                 actual={v[:2] for v in external}
@@ -144,12 +145,12 @@ def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b):
     ready=sum(all(r.get(k) is True for k in ("single_material_slot","source_renderer_enabled","export_renderer_enabled","ordered_material_edges_exact","mesh_geometry_exact","hierarchy_exact","reduced_scene_closed")) for r in rows)
     return dict(renderer=base,renderer_rows=rows,original_renderer_filter_mesh_graphs_exact=sum(r.get("export_renderer_filter_mesh_edges_exact") is True for r in rows),ordered_material_graphs_exact=sum(r["ordered_material_edges_exact"] for r in rows),mesh_geometry_exact=sum(r["mesh_geometry_exact"] for r in rows),hierarchy_exact=sum(r["hierarchy_exact"] for r in rows),reduced_scene_closure_exact=sum(r["reduced_scene_closed"] for r in rows),single_material_scene_ready=ready,fifth_material=m,mesh_missing_provider_count=len(providers),mesh_missing_pinned_provider_bytes=sum(source.records.get("Raft_Data/"+n,(None,0))[1] for n in providers),scene_packet_ready=ready>0 and m["material_saved_values_and_texture_edges_exact"] and m["texture_top_exact"]==m["distinct_nonnull_textures"])
 
-def observe(source,chosen):
+def observe(source,chosen,*,hierarchy_hook=None):
     w,b=(load(tx.ROOT/n) for n in ("w1.json","b02.json"))
     old=bridge.renderer_census;old_stream=source.stream;result={}
     def wrap(src,t,key,p,project):
         def inspect(project,matches,rt,export_ptr):
-            q=renderer_scope(src,t,key,project,matches,rt,export_ptr,w,b);result.update(q);return q["renderer"]
+            q=renderer_scope(src,t,key,project,matches,rt,export_ptr,w,b,hierarchy_hook=hierarchy_hook);result.update(q);return q["renderer"]
         return old(src,t,key,p,project,inspection_hook=inspect)
     bridge.renderer_census=wrap;source.stream=lambda name:staged_stream(source,name)
     try:q=bridge.observe(source,chosen)
