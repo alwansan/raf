@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 47974315226 PASS: clients/GT/sessions/20261208-sh-private-component-projection-controls-actual-47974315226.json; corrected source-free controls 26/26 PASS and historical evidence authenticated. Initial 47974219566 failed three duplicate synthetic IDs, exact failure retained and only fixture IDs renamed; no guard relaxed. Original 47971519799 all 24 partial overwrite reads, 72/96 historical-owned leaves. Next apply exact tested typed surviving-lane projection and strict extract/shuffle/construct SSA census only to original 24 occurrences; retain full prior replay, report actual masks/unsupported cases and count-only structural uses. No new memory edges, value dependency, arithmetic, output causality or runtime claim. G0–G6 open.",
+    "next": "Active original SH component projection diagnostic 47975299820: clients/GT/sessions/20261208-sh-paired-member-component-projection-actual-prepared.json; head 6a455c19, job 147171114143, runner guard 47975299810. Previous corrected source-free 47974315226 controls 26/26 PASS; original 47971519799 all 24 partial overwrite reads, 72/96 historical-owned leaves. Reexecute exact full prior eight stages, capture per-read original provenance unchanged; report typed surviving masks and strict extract/shuffle/construct SSA census, distinguish unsupported projection/trace separately. Require 26 controls and 11 adapter tests, independent mask/leaf/use partitions and cleanup. No actual masks or new memory edges, SH dependence, arithmetic, output causality or runtime claim; G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
