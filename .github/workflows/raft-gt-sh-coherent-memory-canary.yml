@@ -1,0 +1,161 @@
+name: GT source-free coherent mapped uniform bytes at recording and submit (CPU Vulkan)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sh-coherent-memory-canary.yml
+      - 'tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/**'
+permissions:
+  contents: read
+jobs:
+  canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/
+            /tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/
+            /tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/
+            /clients/GT/sessions/20261208-sh-descriptor-observer-canary-actual-48103032967.json
+            /tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp
+            /clients/GT/sessions/20261208-sh-original-derived-pass0-live-abi-actual-48094819333.json
+            /clients/GT/sessions/20261208-sh-descriptor-range-canary-actual-48096724513.json
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp
+            /tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert
+            /clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-actual-48035578379.json
+            /.github/workflows/raft-gt-sh-coherent-memory-canary.yml
+      - name: Authenticate authored inputs and exact prior route evidence
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp)" = 05b1244f554764feea1f4b74e7462ddcc3c83aa5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert)" = cf9439247be3b6d572baab94cbd010b66806c3f3
+          test "$(git hash-object clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-actual-48035578379.json)" = 33718100cafb9fd765388d5fe3fbd4d5d277411d
+          for p in tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/compose.py tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/uniforms.frag tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/verify.py; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "HEAD:$p")"
+          done
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261208-sh-original-derived-pass0-route-equivalence-actual-48035578379.json"));q=r["observed"]
+          assert r["run"]==48035578379 and r["conclusion"]=="success" and r["cleanup_pass"] and r["independent_aggregate_pass"]
+          assert q["admitted_draws"]==9 and q["scoped_diagnostic_mask_class_verified"] and not q["actual_runtime_descriptor_values_verified"]
+          PY
+          python3 -B tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/verify.py --selftest
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp)" = c6979888efcfea9d4e9808c9345b7f879b7a79d1
+          test "$(git hash-object clients/GT/sessions/20261208-sh-original-derived-pass0-live-abi-actual-48094819333.json)" = 8f830c118c017bb300d186804687641856ddd2d3
+          test "$(git hash-object clients/GT/sessions/20261208-sh-descriptor-range-canary-actual-48096724513.json)" = e9402159f4bd0adc3a9f6bf3123e0c12f8549af8
+          python3 - <<'PY'
+          import json
+          a=json.load(open("clients/GT/sessions/20261208-sh-original-derived-pass0-live-abi-actual-48094819333.json"));b=json.load(open("clients/GT/sessions/20261208-sh-descriptor-range-canary-actual-48096724513.json"))
+          assert a["run"]==48094819333 and a["conclusion"]=="success" and a["totals"]["coordinate_collision"]==14 and a["totals"]["live_collision_groups"]==0
+          assert b["run"]==48096724513 and b["conclusion"]=="success" and b["observed"]["exact_float_lanes"]==6144
+          assert a["cleanup_pass"] and b["cleanup_pass"] and not a["semantic_identity_verified"] and not b["original_binding_verified"]
+          PY
+          python3 -B tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/verify.py --selftest
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/compose.py)" = a75a19d1c70900c26ae81b0e9fad5a19f5b6a827
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/observer.inc)" = 286b3cc19f63cc17e724f4513403d802e1af7e24
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/verify.py)" = a9bbddf73b638fab9671502f9efddccab9bb912d
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/compose.py)" = 0b7ba937b5ec3df5a23d44f2cbe9f78078acc3de
+          test "$(git hash-object tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/verify.py)" = 2e397efa6a3e4368f248764d70707b58db9a3679
+          test "$(git hash-object clients/GT/sessions/20261208-sh-descriptor-observer-canary-actual-48103032967.json)" = 1ae98ce275696a761a4550a4e0865a2cd25853c3
+          python3 -B tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/verify.py --selftest
+      - name: Install signed public compiler and CPU Vulkan
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers glslang-tools spirv-tools spirv-cross
+      - name: Compile authored explicit descriptor-range diagnostic
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/gt-sh-coherent-memory"
+          mkdir -p "$d/raw"
+          python3 -B tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/compose.py tools/gt_full_b46_native_arrays/sh_framebuffer_canary/main.cpp "$d/main.cpp"
+          python3 -B tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/compose.py fixture "$d/main.cpp" "$d/memory-main.cpp"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$d/memory-main.cpp" -lvulkan -o "$d/probe"
+          glslangValidator -V --target-env vulkan1.1 -S vert tools/gt_full_b46_native_arrays/sh_framebuffer_canary/fullscreen.vert -o "$d/vert.spv"
+          glslangValidator -V --target-env vulkan1.1 -S frag tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/uniforms.frag -o "$d/frag.spv"
+          spirv-val --target-env vulkan1.1 "$d/vert.spv"
+          spirv-val --target-env vulkan1.1 "$d/frag.spv"
+          spirv-cross "$d/frag.spv" --reflect > "$d/reflect.json"
+          python3 -B tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/compose.py tools/gt_full_b46_native_arrays/sh_unity_live_graphics_canary/layer.cpp tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/observer.inc "$d/layer.cpp"
+          python3 -B tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/compose.py layer "$d/layer.cpp" "$d/memory-layer.cpp" tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/memory.inc
+          python3 -B tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/compose.py replay tools/gt_full_b46_native_arrays/sh_descriptor_observer_canary/verify.py "$d/replay.py"
+          g++ -std=c++17 -O2 -Wall -Wextra -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread "$d/memory-layer.cpp" -o "$d/libGTshDescriptorObserver.so"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path(os.environ["RUNNER_TEMP"])/"gt-sh-coherent-memory"
+          q={"file_format_version":"1.2.0","layer":{"name":"VK_LAYER_GT_sh_descriptor_observer","type":"GLOBAL","library_path":str(d/"libGTshDescriptorObserver.so"),"api_version":"1.1.0","implementation_version":"1","description":"Authored descriptor observer calibration"}}
+          (d/"VkLayer_GT_sh_descriptor_observer.json").write_text(json.dumps(q))
+          PY
+      - name: Draw explicit dynamic static copy overwrite and restoration cases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-coherent-memory"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          export VK_LAYER_PATH="$d" VK_INSTANCE_LAYERS=VK_LAYER_GT_sh_descriptor_observer GT_SH_DESCRIPTOR_TRACE_FILE="$d/trace.tsv" GT_SH_AUTHORED_MEMORY_FIXTURE=coherent-memory-v1
+          timeout 90s "$d/probe" "$d/vert.spv" "$d/frag.spv" "$d/raw" | tee "$d/execute.log"
+          test -s "$d/trace.tsv"
+          unset VK_INSTANCE_LAYERS VK_LAYER_PATH GT_SH_DESCRIPTOR_TRACE_FILE GT_SH_AUTHORED_MEMORY_FIXTURE
+          grep -Fxq GT_SH_DESCRIPTOR_CPU_VULKAN=true "$d/execute.log"
+          grep -Fxq GT_SH_DESCRIPTOR_CASES_COMPLETED=12 "$d/execute.log"
+          python3 -B tools/gt_full_b46_native_arrays/sh_descriptor_range_canary/verify.py --raw "$d/raw" --reflection "$d/reflect.json" --report "$RUNNER_TEMP/gt-sh-coherent-memory-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-coherent-memory-safe.json").read_text())
+          assert q["cases"]==12 and q["draw_cases"]==10 and q["clear_cases"]==2 and q["exact_pixel_vectors"]==1536 and q["exact_float_lanes"]==6144
+          assert all(q[k] is True for k in ("authored_dynamic_offset_verified","authored_static_offset_verified","authored_descriptor_copy_verified","authored_descriptor_overwrite_verified","authored_isolation_verified","authored_restore_verified","authored_spirv_abi_verified"))
+          assert all(q[k] is False for k in ("original_source_acquired","original_runtime_descriptor_values_verified","original_binding_verified","production","device","XAPK"))
+          print("GT_SH_DESCRIPTOR_RANGE_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Replay memory generations, coherent host byte snapshots and late writes independently
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-sh-coherent-memory"
+          python3 -B tools/gt_full_b46_native_arrays/sh_coherent_memory_canary/verify.py --base "$d/replay.py" --trace "$d/trace.tsv" --pixels "$RUNNER_TEMP/gt-sh-coherent-memory-safe.json" --pixel-prior clients/GT/sessions/20261208-sh-descriptor-range-canary-actual-48096724513.json --observer-prior clients/GT/sessions/20261208-sh-descriptor-observer-canary-actual-48103032967.json --out "$RUNNER_TEMP/gt-sh-coherent-memory-events-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-sh-coherent-memory-events-safe.json").read_text())
+          assert q["scope"]=="authored_coherent_mapped_uniform_memory_at_record_and_pre_submit"
+          assert (q["mapped_allocations"],q["unmapped_allocations"],q["successful_queue_waits"])==(36,36,12)
+          assert (q["snapshots"],q["exact_sample_vectors"],q["record_descriptor_ranges"],q["submit_descriptor_ranges"])==(22,352,20,20)
+          assert (q["changed_descriptor_ranges"],q["changed_float_lanes"])==(2,2)
+          assert (q["exact_pixel_vectors"],q["exact_float_lanes"])==(1536,6144)
+          assert all(q[k] is True for k in ("authored_coherent_host_bytes_verified","authored_record_vs_submit_late_write_verified","prior_observer_replay_exact","prior_pixel_replay_exact"))
+          assert all(q[k] is False for k in ("complete_api_coverage_verified","device_local_memory_contents_verified","original_binding_verified","original_runtime_descriptor_values_verified","production","device","XAPK"))
+          print("GT_SH_COHERENT_MEMORY_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove authored temporary resources
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-sh-coherent-memory"
+          test ! -e "$RUNNER_TEMP/gt-sh-coherent-memory" && test ! -e Raft && test ! -e zip2-original
+          echo GT_SH_COHERENT_MEMORY_SOURCE_FREE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-sh-coherent-memory-safe
+          path: |
+            ${{ runner.temp }}/gt-sh-coherent-memory-safe.json
+            ${{ runner.temp }}/gt-sh-coherent-memory-events-safe.json
+          if-no-files-found: error
+          retention-days: 7
