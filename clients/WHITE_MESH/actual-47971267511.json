@@ -1,0 +1,28 @@
+{
+  "run_id": 47971267511,
+  "run_attempt": 1,
+  "job_id": 147157688896,
+  "head_sha": "94a7303e6233e24bfae89255f1fa94f8019f5888",
+  "conclusion": "success",
+  "authored_controls": 4,
+  "observation": {
+    "status": "AUTHORED_FACTORIAL_EXACT_POINTER_CONTROLS",
+    "controls": [
+      "test_candidate_requires_source_identity_and_current_run",
+      "test_factorial_and_exact_inverse",
+      "test_refuse_collisions_and_wrong_redirect",
+      "test_refuse_extra_shader_and_normal_alias"
+    ],
+    "unique_arms": 4,
+    "ordered_arms": 7,
+    "normal_and_shader_pointer_patches_commute": true,
+    "exact_rollback": true,
+    "authenticated_original_candidate_in_this_run": false,
+    "actual_scene_import": false,
+    "game_runtime": false,
+    "production_modified": false,
+    "physical_phone": false,
+    "XAPK": false
+  },
+  "source": "Official GitHub Actions source-free control logs and job status"
+}
