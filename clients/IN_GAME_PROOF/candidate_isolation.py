@@ -23,7 +23,8 @@ def need(ok, code):
 
 def pointer(fid, guid, typ):
     need(type(fid) is int and fid != 0 and -(2**63) <= fid < 2**63 and
-         isinstance(guid,str) and GUID.fullmatch(guid) and type(typ) is int and typ in (2,3),"invalid_pointer")
+         isinstance(guid,str) and GUID.fullmatch(guid) and type(typ) is int and typ in (0,2,3),"invalid_pointer")
+    need(typ!=0 or guid in ("0000000000000000f000000000000000","0000000000000000e000000000000000"),"invalid_builtin_pointer")
     return ("{fileID: %d, guid: %s, type: %d}" % (fid,guid,typ)).encode("ascii")
 
 def doc_span(raw, cls, fid):
@@ -67,11 +68,14 @@ def patch_renderer_slot(raw, renderer_id, original_material, clone_guid):
     entries=re.match(rb"\r?\n  - (\{[^{}\r\n]+\})[ \t]*(?:\r?\n|$)",d[m.end():])
     need(entries is not None,"single_slot_not_observed")
     rest=d[m.end()+entries.end():]
-    need(not re.match(rb"[ \t]*-",rest),"multi_slot_renderer_rejected")
+    for line in rest.splitlines():
+        if not line.strip() or line.lstrip().startswith(b"#"):continue
+        need(re.match(rb"^  [A-Za-z_][A-Za-z0-9_]*:",line) is not None,"multi_slot_renderer_rejected")
+        break
     start=a+m.end()+entries.start(1)
     end=a+m.end()+entries.end(1)
     old=pointer(*original_material)
-    need(original_material[0]==2100000,"unexpected_material_fileid")
+    need(original_material[0]==2100000 and original_material[2] in (2,3),"unexpected_material_fileid")
     return replace_exact(raw,start,end,old,pointer(2100000,clone_guid,2))
 
 def new_guids(source_material_sha, candidate_sha, scene_sha, renderer_id, occupied):
@@ -88,7 +92,7 @@ def clone_meta(guid):
 
 class Controls(unittest.TestCase):
     def setUp(self):
-        self.old_shader=(46,"a"*32,2)
+        self.old_shader=(48,"0000000000000000f000000000000000",0)
         self.old_mat=(2100000,"b"*32,2)
         self.new_shader="c"*32;self.new_mat="d"*32
         self.mat=b"%YAML 1.1\n--- !u!21 &2100000\nMaterial:\n  m_Shader: "+pointer(*self.old_shader)+b"\n  m_SavedProperties:\n    m_TexEnvs: []\n"
@@ -120,6 +124,13 @@ class Controls(unittest.TestCase):
         raw=self.scene.replace(b"  m_Enabled:",b"  - "+pointer(*self.old_mat)+b"\n  m_Enabled:",1)
         with self.assertRaisesRegex(ValueError,"multi_slot"):
             patch_renderer_slot(raw,101,self.old_mat,self.new_mat)
+    def test_hidden_second_slot_rejected(self):
+        raw=self.scene.replace(b"  m_Enabled:",b"  # comment\n\n  - "+pointer(*self.old_mat)+b"\n  m_Enabled:",1)
+        with self.assertRaisesRegex(ValueError,"multi_slot"):
+            patch_renderer_slot(raw,101,self.old_mat,self.new_mat)
+    def test_invalid_builtin_rejected(self):
+        with self.assertRaisesRegex(ValueError,"invalid_builtin"):
+            pointer(48,"a"*32,0)
     def test_shader_duplicate_rejected(self):
         with self.assertRaisesRegex(ValueError,"shader_field_not_unique"):
             clone_material(self.mat+b"  m_Shader: "+pointer(*self.old_shader)+b"\n",2100000,self.old_shader,self.new_shader)
