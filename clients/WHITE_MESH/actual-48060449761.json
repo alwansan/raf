@@ -4,7 +4,7 @@
   "head_sha": "560bbbc56b3c1a3749feeb2a2073605fd4e27990",
   "conclusion": "success",
   "successful_steps": 18,
-  "authored_controls": 76,
+  "authored_controls": 78,
   "artifact": {
     "id": 16167887957,
     "size_bytes": 3621,
