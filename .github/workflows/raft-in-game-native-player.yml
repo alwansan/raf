@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
           lfs: false
           sparse-checkout: |
+            .github/workflows
             android-port
             Raft/Raft_Data/StreamingAssets
             scripts
@@ -125,6 +126,38 @@ jobs:
           print('RAFT_INDEPENDENT_BUILTIN_OWNER_INPUT_FIX sourceFree=true shaderOwners=14 missingResources=2 verifiedUnion=16')
           PY
           python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
+          # Check the original-managed, owner native and independent native copy contracts
+          # before spending time acquiring or exporting private game inputs.
+          python3 -m scripts.t5_validate_runtime_staging_parity
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil,tempfile
+          from scripts.t5_validate_runtime_staging_parity import verify,verify_staged_runtime_bytes,MANAGED_HELPER,NATIVE_WORKFLOW,RUNTIME_DIR,COPY_LINE
+          managed=MANAGED_HELPER.read_text(encoding='utf-8')
+          owner=NATIVE_WORKFLOW.read_text(encoding='utf-8')
+          independent=Path('clients/IN_GAME_PROOF/stage_native_project.sh').read_text(encoding='utf-8')
+          source_copy='cp "android-port/Runtime/Platform/$name" "$root/Assets/RaftAndroid/Platform/"'
+          assert independent.count(source_copy)==1
+          # Adapt the one independent literal destination for the unchanged strict parser.
+          names=verify(managed,owner,RUNTIME_DIR)
+          assert len(names)==18 and verify(managed,independent.replace(source_copy,COPY_LINE),RUNTIME_DIR)==names
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t)
+              dest=root/'Assets/RaftAndroid/Platform'
+              dest.mkdir(parents=True)
+              for name in names:
+                  shutil.copy2(RUNTIME_DIR/name,dest/name)
+              assert verify_staged_runtime_bytes(RUNTIME_DIR,root,names)==names
+              p=dest/names[0]
+              with p.open('ab') as stream: stream.write(b'\n// negative fixture\n')
+              try:
+                  verify_staged_runtime_bytes(RUNTIME_DIR,root,names)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('staged byte drift accepted')
+          print('RAFT_INDEPENDENT_RUNTIME_PARITY_PREFLIGHT sourceFree=true matchedNames=18 actualSupportBytes=true driftRejected=true')
+          PY
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 45 * 1024**3"
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
