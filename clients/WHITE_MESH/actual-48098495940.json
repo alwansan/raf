@@ -1,0 +1,29 @@
+{
+  "run_id": 48098495940,
+  "job_id": 147591044382,
+  "head_sha": "bf8387aa46e024b20641fccbf69708822013033e",
+  "conclusion": "failure",
+  "failed_step": 12,
+  "failed_step_name": "Build Android x86_64 specialization-aware schema2 diagnostic layer from exact lifecycle-fixed observer",
+  "exit_code": 124,
+  "elapsed_seconds_approx": 180,
+  "observed_failure": "package setup step timeout before any observed native compilation",
+  "exact_apt_subcommand_proven": false,
+  "source_free_player_build_verified": true,
+  "remaining_case_controls_passed": true,
+  "android_schema2_compile_verified": false,
+  "original_source_acquired": false,
+  "actual_guest": false,
+  "white_mesh_repair_verified": false,
+  "production_modified": false,
+  "physical_phone": false,
+  "XAPK": false,
+  "cleanup_passed": true,
+  "artifact": {
+    "id": 16184324425,
+    "size_bytes": 1963,
+    "digest": "sha256:06816c3ee050d1bf2694de10f154083d46aca0061016b6e7dd6b2935eb2ed59d",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  }
+}
