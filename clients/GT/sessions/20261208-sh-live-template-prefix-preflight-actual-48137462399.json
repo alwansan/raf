@@ -1,0 +1,257 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_INTEGRATED_TEMPLATE_PREFIX_PREFLIGHT_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48137462399,
+  "job": 147729715411,
+  "head": "363fb2b59f6c2ce02994d99795c0f1193e495d2f",
+  "artifact": 16203475887,
+  "artifact_sha256": "sha256:c9e1b3059fb4b5763da2a4631d0aec7dda479ba292035e65ed000931945d6517",
+  "conclusion": "success",
+  "parser_controls_passed": 12,
+  "prior_template_controls_passed": 14,
+  "prior_template_run": 48131459334,
+  "prior_template_receipt_blob": "c183295f39042024e0b95ac072aeef5ca43211f4",
+  "prior_aggregate_exact": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "prepared_receipt": "clients/GT/sessions/20261208-sh-live-template-prefix-preflight-prepared.json",
+  "prepared_receipt_blob": "b1417be6a2e625dd1b85417efb246ce5089d5360",
+  "guard_runs": [
+    {
+      "run": 48137462517,
+      "name": "GT restoration plan source/device evidence consistency",
+      "conclusion": "success"
+    },
+    {
+      "run": 48137462358,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "conclusion": "success"
+    }
+  ],
+  "observed": {
+    "XAPK": false,
+    "baseline_and_observed_completed": 6,
+    "complete_api_coverage_verified": false,
+    "core_khr_alias_counts_verified": true,
+    "descriptor_values_verified": false,
+    "device": false,
+    "disabled_push_procs_rejected": true,
+    "exact_invocations": 10,
+    "lookup_only_zero_calls": true,
+    "modes": {
+      "calls": {
+        "vkCmdPushDescriptorSetKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkCmdPushDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 2,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 2,
+          "successful_create": 2
+        },
+        "vkCreateDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 1
+        },
+        "vkDestroyDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 2,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 2,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplate": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 1,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 1,
+          "successful_create": 0
+        }
+      },
+      "disabled": {
+        "vkCmdPushDescriptorSetKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCmdPushDescriptorSetWithTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplateKHR": {
+          "available_lookups": 0,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        }
+      },
+      "lookup": {
+        "vkCmdPushDescriptorSetKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCmdPushDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkCreateDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkDestroyDescriptorUpdateTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplate": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        },
+        "vkUpdateDescriptorSetWithTemplateKHR": {
+          "available_lookups": 1,
+          "invocations": 0,
+          "lookups": 1,
+          "missing_downstream": 0,
+          "returned": 0,
+          "successful_create": 0
+        }
+      }
+    },
+    "original_binding_verified": false,
+    "original_source_acquired": false,
+    "production": false,
+    "query_counts_are_invocation_counts": false,
+    "scope": "authored_cpu_vulkan_template_push_invocation_only",
+    "shader_pixels_verified": false
+  },
+  "ninth_capture_boundary_exercised": false,
+  "original_source_acquired": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "evidence_source": "Completed CI logs and artifact metadata; exact prior aggregate independently compared; archive not downloaded.",
+  "next": "Integrate separate count-only ninth-capture report into isolated original-derived workflow, preserving core prefix and ABI verification and cleanup; no original descriptor payload or memory reads."
+}
