@@ -951,7 +951,7 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Actual 48012968206 authored Unity live graphics module capture PASS, 9 draws/18 stages. Actual 48020490588 exact stage-pair comparison controls PASS 12 new +8 prior, receipt clients/GT/sessions/20261208-sh-live-stage-pair-identity-controls-actual-48020490588.json. Next bounded original-derived Pass0 live capture with same-run static candidate provenance and spirv-val. No original module identity or descriptor admission. G0–G6 open.",
+    "next": "Actual 48012968206 authored direct draw capture PASS 9 draws/18 stages; 48020490588 exact pair comparator controls PASS 12+8. Prepared 48025097681 head 88f5430c source-free mixed direct/indexed Unity Vulkan capture: 3 direct +6 indexed draws, 18 stages, exact 5120 float lane replay, count/kind/instance marker, 12 new controls. Receipt clients/GT/sessions/20261208-sh-unity-indexed-graphics-module-canary-prepared.json. Shared editor queue retained. Next observe actual calibration, then bounded original-derived indexed Pass0 marker and same-run static candidate provenance. No original identity or descriptor admission; G0–G6 open.",
     "job": 145904972428,
     "artifact": 15964176777,
     "controls_passed": [
