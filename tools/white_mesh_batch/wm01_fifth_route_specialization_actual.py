@@ -91,6 +91,12 @@ def attribution(windows,index_count,specs,reverse,saved,expected):
 
 def verify(a,o):
     expected=history();need(a.case_index==TARGET)
+    verify_case(a,o,expected)
+
+def verify_case(a,o,expected,extra_attribution=None):
+    # The case0 entry point remains unchanged; extension callers must bind their
+    # exact per-case history before using the same verified transport gates.
+    need(type(a.case_index) is int and a.case_index in (0,1,2) and len(expected)==2)
     historical=transport.history()
     build=raster.runtime.build_gate(a.build,a.thread,a.run_id,a.apk)
     raster.bundle_gate(load(a.bundle_verify),a.run_id)
@@ -134,6 +140,8 @@ def verify(a,o):
     o["phase"]="attribution"
     q=attribution(windows,p["index_count"],specs,reverse,set(p["arms"][1]["materials"][0]["keywords"]),expected)
     o.update(q)
+    if extra_attribution is not None:
+        o["raw_stage_catalog_census"]=extra_attribution(windows,p["index_count"],specs,reverse)
     o.update(status="OBSERVED_FIFTH_SPECIALIZATION_PROGRAM_CENSUS",phase="complete",actual_guest=True,original_specialization_capture_observed=q["original_both_stages_specialized_views"]>0,full_observed_program_aba_verified=q["full_observed_program_aba_views"]==2,original_specialized_machine_code_verified=False,full_pipeline_identity_verified=False,original_module_identity_verified=False,actual_engine_selected_module_pairs_verified=False)
 
 class Controls(unittest.TestCase):
