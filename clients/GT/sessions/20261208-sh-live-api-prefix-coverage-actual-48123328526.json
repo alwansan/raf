@@ -1,0 +1,498 @@
+{
+  "status": "ACTUAL_ORIGINAL_DERIVED_SCOPED_API_PREFIX_PASS_COVERAGE_PLAN_APPLIED",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48123328526,
+  "job": 147679557494,
+  "head": "c78cd41d8975e4a442e470bd8afeb94ebabd33c9",
+  "artifact": 16197642251,
+  "artifact_sha256": "sha256:406816d548f7f6c57b9051865038b779205dc6c9d5a6e7e4925b80229d02cca7",
+  "conclusion": "success",
+  "all_job_steps_success": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "planner_blob": "b7fdd7b3ecd87bf590f70b432403fc9418e7b289",
+  "planner_base": "cbb8f0f33403dea2c6bc2ca075022760a0957e64",
+  "classification_execution": "Independent implementation of pinned planner admission and classification in JavaScript isolate, using its exact parsed FIELDS and GROUPS and actual independently verified job-log JSON; Node CLI and artifact archive bytes not independently executed/downloaded.",
+  "actual_prefix": {
+    "XAPK": false,
+    "capture_prefix_aggregate_only": true,
+    "complete_api_coverage_verified": false,
+    "coordinate_collision_candidates": 14,
+    "core_api_metrics": {
+      "BIND_DYN_COUNT": 10468,
+      "BIND_FIRST_NONZERO": 458,
+      "BIND_GRAPHICS": 1372,
+      "BIND_HAS_DYN": 1372,
+      "BIND_MULTI_SET": 914,
+      "BIND_OTHER": 0,
+      "BIND_SETS": 1372,
+      "BIND_SET_COUNT": 2286,
+      "BUF_BIND": 1178,
+      "BUF_BIND_NONZERO": 1122,
+      "BUF_BIND_OK": 1178,
+      "BUF_CREATE": 1178,
+      "BUF_CREATE_OK": 1178,
+      "BUF_DESTROY": 1126,
+      "BUF_PNEXT": 0,
+      "BUF_STORAGE": 2,
+      "BUF_UNIFORM": 41,
+      "CAPTURED_DIRECT": 0,
+      "CAPTURED_INDEXED": 9,
+      "CMD_ALLOC": 35,
+      "CMD_ALLOC_COUNT": 35,
+      "CMD_ALLOC_OK": 35,
+      "CMD_ALLOC_PNEXT": 0,
+      "CMD_ALLOC_SECONDARY": 2,
+      "CMD_BEGIN": 11219,
+      "CMD_BEGIN_OK": 11219,
+      "CMD_END": 11218,
+      "CMD_END_OK": 11218,
+      "CMD_FREE": 0,
+      "CMD_FREE_COUNT": 0,
+      "CMD_POOL_RESET": 17735,
+      "CMD_POOL_RESET_OK": 17735,
+      "CMD_RESET": 0,
+      "CMD_RESET_OK": 0,
+      "COPY_ARRAY": 0,
+      "COPY_BUFFER": 0,
+      "COPY_PNEXT": 0,
+      "COPY_ROWS": 0,
+      "DEVICE_CREATED": 1,
+      "DEVICE_DESTROYED": 0,
+      "DEVICE_IDLE": 0,
+      "DEVICE_IDLE_OK": 0,
+      "DRAW_DIRECT": 0,
+      "DRAW_INDEXED": 1372,
+      "DRAW_INDEXED_INDIRECT": 0,
+      "DRAW_INDIRECT": 0,
+      "DSL_ARRAY_BINDINGS": 0,
+      "DSL_BINDINGS": 213,
+      "DSL_CREATE": 25,
+      "DSL_CREATE_OK": 25,
+      "DSL_DESTROY": 0,
+      "DSL_DYNAMIC_STORAGE": 0,
+      "DSL_DYNAMIC_UBO": 153,
+      "DSL_FLAGS": 0,
+      "DSL_MULTI_BINDINGS": 23,
+      "DSL_OTHER": 60,
+      "DSL_PNEXT": 0,
+      "DSL_STORAGE": 0,
+      "DSL_UBO": 0,
+      "EXECUTE_SECONDARY": 1059,
+      "EXECUTE_SECONDARY_COUNT": 1059,
+      "FILL_BUFFER": 0,
+      "FLUSH": 0,
+      "FLUSH_OK": 0,
+      "FLUSH_RANGES": 0,
+      "INVALIDATE": 0,
+      "INVALIDATE_OK": 0,
+      "INVALIDATE_RANGES": 0,
+      "MAP": 606,
+      "MAP_FLAGS": 0,
+      "MAP_NONZERO": 0,
+      "MAP_OK": 606,
+      "MAP_WHOLE": 606,
+      "MEM_ALLOC": 1315,
+      "MEM_ALLOC_OK": 1315,
+      "MEM_ALLOC_PNEXT": 1315,
+      "MEM_FREE": 711,
+      "OVERSIZE": 0,
+      "PIPE_BIND_GRAPHICS": 1002,
+      "PIPE_BIND_OTHER": 0,
+      "PL_CREATE": 862,
+      "PL_CREATE_OK": 862,
+      "PL_DESTROY": 713,
+      "PL_MULTI_SET": 862,
+      "PL_PNEXT": 0,
+      "PL_PUSH_RANGE": 811,
+      "POOL_CREATE": 17,
+      "POOL_CREATE_OK": 17,
+      "POOL_DESTROY": 0,
+      "POOL_FLAGS": 0,
+      "POOL_PNEXT": 0,
+      "POOL_RESET": 0,
+      "POOL_RESET_OK": 0,
+      "PUSH_CONSTANTS": 0,
+      "QUEUE_IDLE": 4190,
+      "QUEUE_IDLE_OK": 4190,
+      "RESET_FENCES": 7544,
+      "RESET_FENCES_OK": 7544,
+      "SET_ALLOC": 17,
+      "SET_ALLOC_COUNT": 2176,
+      "SET_ALLOC_MULTI": 17,
+      "SET_ALLOC_OK": 17,
+      "SET_ALLOC_PNEXT": 0,
+      "SET_FREE": 0,
+      "SET_FREE_COUNT": 0,
+      "SET_FREE_OK": 0,
+      "SUBMIT": 7574,
+      "SUBMIT_BATCH": 7574,
+      "SUBMIT_CMD_COUNT": 10159,
+      "SUBMIT_FENCE": 7574,
+      "SUBMIT_MULTI_BATCH": 0,
+      "SUBMIT_MULTI_CMD": 2585,
+      "SUBMIT_OK": 7574,
+      "SUBMIT_PNEXT": 0,
+      "SUBMIT_SEMAPHORES": 0,
+      "UNMAP": 4,
+      "UPDATE": 0,
+      "UPDATE_BUFFER": 0,
+      "WAIT_FENCES": 1,
+      "WAIT_FENCES_OK": 1,
+      "WRITE_ARRAY": 0,
+      "WRITE_DYNAMIC_STORAGE": 0,
+      "WRITE_DYNAMIC_UBO": 0,
+      "WRITE_NONZERO_ARRAY": 0,
+      "WRITE_OTHER": 0,
+      "WRITE_PNEXT": 0,
+      "WRITE_ROWS": 0,
+      "WRITE_STORAGE": 0,
+      "WRITE_UBO": 0
+    },
+    "counter_snapshot_is_atomic_transaction": false,
+    "device": false,
+    "device_destroy_hook_observed": false,
+    "device_destroy_required_for_full_census": true,
+    "direct_indexed_capture_replayed": true,
+    "extension_or_newer_api_lookup_metrics": {
+      "QUERY_BIND_DESCRIPTOR_BUFFERS": 0,
+      "QUERY_BIND_MEMORY2": 1,
+      "QUERY_BIND_MEMORY2_KHR": 1,
+      "QUERY_BIND_SETS2": 0,
+      "QUERY_BIND_SETS2_KHR": 0,
+      "QUERY_COPY_BUFFER2": 1,
+      "QUERY_COPY_BUFFER2_KHR": 1,
+      "QUERY_CREATE_TEMPLATE": 1,
+      "QUERY_CREATE_TEMPLATE_KHR": 1,
+      "QUERY_DRAW_INDEXED_INDIRECT_COUNT": 1,
+      "QUERY_DRAW_INDEXED_INDIRECT_COUNT_KHR": 1,
+      "QUERY_GET_DESCRIPTOR": 0,
+      "QUERY_MAP2": 0,
+      "QUERY_MAP2_KHR": 0,
+      "QUERY_PUSH_DESCRIPTOR": 1,
+      "QUERY_PUSH_TEMPLATE": 1,
+      "QUERY_SET_DESCRIPTOR_BUFFER_OFFSETS": 0,
+      "QUERY_SUBMIT2": 1,
+      "QUERY_SUBMIT2_KHR": 1,
+      "QUERY_UNMAP2": 0,
+      "QUERY_UNMAP2_KHR": 0,
+      "QUERY_UPDATE_TEMPLATE": 1,
+      "QUERY_UPDATE_TEMPLATE_KHR": 1
+    },
+    "final_file_state": "absent",
+    "full_lifetime_census_verified": false,
+    "later_queue_submission_or_teardown_not_required_for_prefix": true,
+    "lifecycle_markers": {
+      "finish-enter": "absent",
+      "finish-failed": "absent",
+      "finish-inactive": "absent",
+      "finish-written": "absent",
+      "multiple": "absent",
+      "start": "valid"
+    },
+    "mapped_memory_bytes_read": false,
+    "metric_count": 152,
+    "ninth_capture_may_precede_submission": true,
+    "original_binary_module_identity_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_binding_verified": false,
+    "original_runtime_descriptor_values_verified": false,
+    "per_draw_api_attribution_verified": false,
+    "prior_abi_replayed_exact": true,
+    "prior_authored_memory_calibration_authenticated": true,
+    "process_lifetime_aggregate_only": false,
+    "production": false,
+    "query_counts_are_invocation_counts": false,
+    "scope": "original_derived_isolated_unity_editor_api_capture_prefix",
+    "snapshot_boundary": "ninth_successful_scoped_capture_after_command_recording_hook",
+    "validated_captured_stages": 18,
+    "zero_counts_prove_absence": false
+  },
+  "coverage_plan": {
+    "scope": "diagnostic_api_path_planning_only",
+    "observations": [
+      {
+        "path": "descriptor_layout",
+        "nonzero_metrics": [
+          {
+            "metric": "DSL_OTHER",
+            "count": 60
+          },
+          {
+            "metric": "DSL_MULTI_BINDINGS",
+            "count": 23
+          }
+        ],
+        "zero_metrics": [
+          "DSL_ARRAY_BINDINGS",
+          "DSL_DYNAMIC_STORAGE",
+          "DSL_STORAGE",
+          "DSL_FLAGS",
+          "DSL_PNEXT"
+        ],
+        "next_calibration": "Variable layout count/type, descriptor arrays, layout flags and pNext; previous authored observer accepts exactly two bindings and no flags/pNext.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "pipeline_layout",
+        "nonzero_metrics": [
+          {
+            "metric": "PL_MULTI_SET",
+            "count": 862
+          },
+          {
+            "metric": "PL_PUSH_RANGE",
+            "count": 811
+          }
+        ],
+        "zero_metrics": [
+          "PL_PNEXT",
+          "PUSH_CONSTANTS"
+        ],
+        "next_calibration": "Track ordered set layouts, compatible ranges and push-constant paths; previous observer accepts a single set and no push ranges.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "descriptor_pool_and_set_lifetime",
+        "nonzero_metrics": [
+          {
+            "metric": "SET_ALLOC_MULTI",
+            "count": 17
+          }
+        ],
+        "zero_metrics": [
+          "POOL_FLAGS",
+          "POOL_PNEXT",
+          "POOL_RESET",
+          "SET_FREE",
+          "SET_ALLOC_PNEXT"
+        ],
+        "next_calibration": "Track pool generation, reset/free, arbitrary allocation count, allocation pNext and flags; authored fixture admitted exactly two allocated sets.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "descriptor_update_shape",
+        "nonzero_metrics": [],
+        "zero_metrics": [
+          "WRITE_ARRAY",
+          "WRITE_NONZERO_ARRAY",
+          "WRITE_OTHER",
+          "WRITE_STORAGE",
+          "WRITE_DYNAMIC_STORAGE",
+          "WRITE_PNEXT",
+          "COPY_ARRAY",
+          "COPY_PNEXT"
+        ],
+        "next_calibration": "Classify descriptor type, array spans and copy/update semantics; authored observer accepted one UBO element per write, no pNext.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "descriptor_bind_shape",
+        "nonzero_metrics": [
+          {
+            "metric": "BIND_FIRST_NONZERO",
+            "count": 458
+          },
+          {
+            "metric": "BIND_MULTI_SET",
+            "count": 914
+          },
+          {
+            "metric": "BIND_HAS_DYN",
+            "count": 1372
+          },
+          {
+            "metric": "BIND_DYN_COUNT",
+            "count": 10468
+          }
+        ],
+        "zero_metrics": [
+          "BIND_OTHER"
+        ],
+        "next_calibration": "Track firstSet, set layout compatibility, ordered dynamic offsets and bind points; authored observer accepted firstSet=0, one set and exactly one dynamic offset. Nonzero dynamic counts alone do not show a mismatch.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "command_lifetime",
+        "nonzero_metrics": [
+          {
+            "metric": "CMD_POOL_RESET",
+            "count": 17735
+          },
+          {
+            "metric": "CMD_ALLOC_SECONDARY",
+            "count": 2
+          },
+          {
+            "metric": "EXECUTE_SECONDARY",
+            "count": 1059
+          }
+        ],
+        "zero_metrics": [
+          "CMD_RESET",
+          "CMD_ALLOC_PNEXT",
+          "DRAW_INDIRECT",
+          "DRAW_INDEXED_INDIRECT"
+        ],
+        "next_calibration": "Track command/pool generations, secondary inheritance/execution and indirect work; reject unsupported target command chains.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "submission_shape",
+        "nonzero_metrics": [
+          {
+            "metric": "SUBMIT_MULTI_CMD",
+            "count": 2585
+          },
+          {
+            "metric": "SUBMIT_FENCE",
+            "count": 7574
+          },
+          {
+            "metric": "WAIT_FENCES",
+            "count": 1
+          },
+          {
+            "metric": "RESET_FENCES",
+            "count": 7544
+          }
+        ],
+        "zero_metrics": [
+          "SUBMIT_MULTI_BATCH",
+          "SUBMIT_SEMAPHORES",
+          "SUBMIT_PNEXT",
+          "DEVICE_IDLE"
+        ],
+        "next_calibration": "Track batched queue work, fence generations, semaphore dependencies and completion; previous authored observer accepted one batch and command with no semaphores.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "buffer_memory_provenance",
+        "nonzero_metrics": [
+          {
+            "metric": "BUF_BIND_NONZERO",
+            "count": 1122
+          },
+          {
+            "metric": "BUF_STORAGE",
+            "count": 2
+          },
+          {
+            "metric": "MEM_ALLOC_PNEXT",
+            "count": 1315
+          },
+          {
+            "metric": "MAP_WHOLE",
+            "count": 606
+          },
+          {
+            "metric": "UNMAP",
+            "count": 4
+          }
+        ],
+        "zero_metrics": [
+          "BUF_PNEXT",
+          "MAP_NONZERO",
+          "MAP_FLAGS",
+          "FLUSH",
+          "INVALIDATE"
+        ],
+        "next_calibration": "Track exact allocation type flags, buffer binding range, map lifetime, noncoherent visibility and remapping; do not read original memory. Authored fixture had one small coherent UBO at snapshot.",
+        "counts_establish_target_attribution": false
+      },
+      {
+        "path": "buffer_gpu_writes",
+        "nonzero_metrics": [],
+        "zero_metrics": [
+          "COPY_BUFFER",
+          "UPDATE_BUFFER",
+          "FILL_BUFFER"
+        ],
+        "next_calibration": "Track destination range and dependency barriers for potential GPU writes; aggregate counts do not identify overlap with target uniform memory.",
+        "counts_establish_target_attribution": false
+      }
+    ],
+    "newer_or_extension_lookup_only": [
+      {
+        "metric": "QUERY_BIND_MEMORY2",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_BIND_MEMORY2_KHR",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_COPY_BUFFER2",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_COPY_BUFFER2_KHR",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_CREATE_TEMPLATE",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_CREATE_TEMPLATE_KHR",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_DRAW_INDEXED_INDIRECT_COUNT",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_DRAW_INDEXED_INDIRECT_COUNT_KHR",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_PUSH_DESCRIPTOR",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_PUSH_TEMPLATE",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_SUBMIT2",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_SUBMIT2_KHR",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_UPDATE_TEMPLATE",
+        "count": 1
+      },
+      {
+        "metric": "QUERY_UPDATE_TEMPLATE_KHR",
+        "count": 1
+      }
+    ],
+    "lookup_invocations_verified": false,
+    "zero_counts_prove_absence": false,
+    "original_memory_read_allowed": false,
+    "original_binding_admitted": false,
+    "full_lifetime_census_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "actual_prefix_applied": true,
+  "negative_controls_passed": 8,
+  "groups_with_nonzero_observations": 7,
+  "groups_without_nonzero_observations": 2,
+  "nonzero_lookup_metrics": 14,
+  "priority_next": {
+    "reason": "Core UPDATE and all WRITE/COPY counters zero despite 2176 allocated sets and 1372 graphics bind calls; template/push lookup nonzero. This is a coverage gap, not evidence of an invocation or missing binding.",
+    "first": "Source-free instrument and calibrate invocation counters for core/KHR descriptor template create/update/destroy and push descriptor/template paths; distinguish lookup, unsupported/null, actual call, success, alias duplicate and no-call controls; no raw handles or original payload.",
+    "second": "Source-free ordered multiple set layouts and firstSet/nonzero ordered dynamic offsets, secondary command inheritance/reset and multi-command submission; positive/negative controls for incompatible layouts, stale generations and out-of-range offsets.",
+    "third": "Only after calibration, bounded original-derived metadata tracing; no memory dereference until exact per-draw identity and lifetime gates."
+  },
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
