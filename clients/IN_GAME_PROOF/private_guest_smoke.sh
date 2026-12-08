@@ -69,27 +69,47 @@ timeout 300s adb push "$obb" "/sdcard/Android/obb/$pkg/main.$version.$pkg.obb" >
 phase=start
 adb logcat -c
 timeout 30s adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > "$d/start-private.log" 2>&1
-# Observe actual normal startup. No assertion that startup means world entry.
+# Observe the normal startup. Bind Unity markers to the unique live package
+# PID before/after each private threadtime snapshot and this CI attempt.
 phase=observe
+snapshot_pid(){
+  local p
+  p="$(timeout 8s adb shell pidof "$pkg" 2>/dev/null | tr -d '\r' || true)"
+  if [[ "$p" =~ ^[1-9][0-9]*$ ]]; then printf '%s' "$p"; fi
+}
+python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
 for i in $(seq 1 30); do
   sleep 10
-  timeout 20s adb logcat -d -v brief > "$d/runtime-private.log" 2>&1 || true
-  if grep -q 'RAFT_PROOF_TARGET_STABLE_CALLBACKS' "$d/runtime-private.log"; then break;fi
+  before="$(snapshot_pid)"
+  if ! timeout 20s adb logcat -d -v threadtime > "$d/runtime-private.log" 2>&1; then
+    : > "$d/runtime-private.log"
+    before=
+  fi
+  after="$(snapshot_pid)"
+  args=()
+  if [ -n "$before" ]; then args+=(--pid-before "$before"); fi
+  if [ -n "$after" ]; then args+=(--pid-after "$after"); fi
+  python3 clients/IN_GAME_PROOF/guest_receipt.py --log "$d/runtime-private.log" --run-id "$WM01_LAYOUT_RUN_ID" "${args[@]}" --out "$d/callback-audit-private.json" > "$d/callback-audit-private.log"
+  if python3 - "$d/callback-audit-private.json" <<'PY'
+import json,sys
+sys.exit(0 if json.load(open(sys.argv[1]))['target_stable_callbacks_admitted'] else 1)
+PY
+  then break; fi
 done
-python3 - "$d/runtime-private.log" "$safe/runtime-safe.json" <<'PY'
-import json,re,sys
+python3 - "$d/callback-audit-private.json" "$safe/runtime-safe.json" <<'PY'
+import json,sys
 from pathlib import Path
-s=Path(sys.argv[1]).read_text(errors="replace")
-q=dict(android_guest=True,arm64_translated_guest=True,original_game_started=True,
- unity_vulkan_log=bool(re.search(r"(?i)(?:GfxDevice.*Vulkan|Vulkan.*device|Vulkan API)",s)),
- target_observer_ready="RAFT_PROOF_TARGET_OBSERVER_READY" in s,
- target_camera_submission="RAFT_PROOF_TARGET_CAMERA_SUBMISSION" in s,
- target_stable_callbacks="RAFT_PROOF_TARGET_STABLE_CALLBACKS" in s,
- target_binding_rejected="RAFT_PROOF_TARGET_BINDING_REJECTED" in s,
- actual_gpu_draw_verified=False,pixel_proof=False,white_mesh_repair_verified=False,
- fatal_exception_count=len(re.findall(r"FATAL EXCEPTION|Fatal signal [0-9]+",s)))
-Path(sys.argv[2]).write_text(json.dumps(q,sort_keys=True)+"\n")
-print("RAFT_INDEPENDENT_RUNTIME_STARTUP "+json.dumps(q,sort_keys=True))
+q=json.loads(Path(sys.argv[1]).read_text())
+q.update(android_guest=True,arm64_translated_guest=True,launcher_command_succeeded=True,
+    original_game_started=q['unity_process_log_observed'],
+    target_observer_ready=q['target_ready_count']>0,
+    target_camera_submission=q['target_submission_count']>0,
+    target_stable_callbacks=q['target_stable_callbacks_admitted'],
+    target_binding_rejected=q['target_rejection_count']>0,
+    vulkan_callback_claim_admitted=q['target_stable_callbacks_admitted'])
+# Process-scoped Unity log observation is not world entry or actual GPU draw.
+Path(sys.argv[2]).write_text(json.dumps(q,sort_keys=True)+'\n')
+print('RAFT_INDEPENDENT_RUNTIME_STARTUP '+json.dumps(q,sort_keys=True))
 PY
 phase=complete
 # This job is not a successful repair proof, even if callbacks were observed.
