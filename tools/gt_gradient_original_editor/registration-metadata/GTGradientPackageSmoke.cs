@@ -1,0 +1,123 @@
+// Authored-only Unity importer registration controls. No game assets or scripts.
+// Count exact class/assembly/byte/asset tuple observations without instantiation.
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEngine;
+public static class GTGradientPackageSmoke {
+    const string CanaryAssembly="GTRegistrationCanary", CanaryType="GTRegistrationFixtures.GTRegistrationCanary";
+    const string ControlAssembly="GTRegistrationSourceControl", ControlType="GTRegistrationFixtures.GTRegistrationSourceControl";
+    const string CanarySource="Assets/Canary/GTRegistrationCanary.cs";
+    const string ControlSource="Assets/SourceControl/GTRegistrationSourceControl.cs";
+    const string Plugin="Assets/Plugins/GTOriginal/GTRegistrationCanary.dll";
+    [Serializable] public class Query { public string run,phase,sha; }
+    [Serializable] public class Counts {
+        public int objects,monoScripts,nullClasses,getClassErrors,exactTypes,scriptableTypes,exactBytes,validTuples,pathMatches;
+    }
+    [Serializable] public class Result {
+        public string run,phase,version,compiledCanarySha,canaryTupleFingerprint;
+        public bool completed,pluginImporterPresent,pluginEditorCompatible,pluginAnyPlatform,pluginAndroidCompatible,pluginNative,pluginBytesExact;
+        public int failureStage,loadedCanaryAssemblies,loadedCanaryExactBytes,reflectionCanaryTypes,reflectionScriptableTypes;
+        public int canaryAllState,canaryRepresentationsState,runtimeIndexState,editorIndexState,sourceControlState;
+        public bool canaryTupleReplay,sourceTupleReplay;
+        public Counts canaryAll=new Counts(),canaryRepresentations=new Counts(),runtimeIndex=new Counts(),editorIndex=new Counts(),sourceControl=new Counts();
+    }
+    struct TupleKey { public string guid;public long local; }
+    static void Need(bool v) { if(!v)throw new InvalidOperationException("GT authored registration check"); }
+    static string Arg(string name) { var a=Environment.GetCommandLineArgs();int i=Array.IndexOf(a,name);Need(i>=0&&i+1<a.Length);return a[i+1]; }
+    static string Sha(string p) { using(var f=File.OpenRead(p))using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(f)).Replace("-","").ToLowerInvariant(); }
+    static bool Bytes(Assembly a,string sha) {
+        try { return !String.IsNullOrEmpty(a.Location)&&File.Exists(a.Location)&&Sha(a.Location)==sha; }
+        catch(Exception) { return false; }
+    }
+    static bool Key(MonoScript s,string path,out TupleKey key) {
+        key=new TupleKey();
+        string guid;long local;
+        if(AssetDatabase.GetAssetPath(s)!=path||!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s,out guid,out local)||
+           String.IsNullOrEmpty(guid)||local==0||AssetDatabase.AssetPathToGUID(path)!=guid||AssetDatabase.GUIDToAssetPath(guid)!=path)return false;
+        key.guid=guid;key.local=local;return true;
+    }
+    static string Fingerprint(TupleKey k) { using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(System.Text.Encoding.UTF8.GetBytes(k.guid+":"+k.local.ToString(System.Globalization.CultureInfo.InvariantCulture)))).Replace("-","").ToLowerInvariant(); }
+    static bool Same(TupleKey a,TupleKey b) { return !String.IsNullOrEmpty(a.guid)&&a.guid==b.guid&&a.local!=0&&a.local==b.local; }
+    static Counts Count(UnityEngine.Object[] assets,string full,string asm,string path,string sha,out TupleKey exact) {
+        exact=new TupleKey();var c=new Counts();Need(assets!=null&&assets.Length<=200000);c.objects=assets.Length;
+        foreach(var obj in assets) {
+            var s=obj as MonoScript;if(s==null)continue;c.monoScripts++;
+            Type t;
+            try { t=s.GetClass(); }catch(Exception){c.getClassErrors++;continue;}
+            if(t==null){c.nullClasses++;continue;}
+            if(t.FullName!=full||t.Assembly.GetName().Name!=asm)continue;c.exactTypes++;
+            if(!typeof(ScriptableObject).IsAssignableFrom(t)||t.IsAbstract||t.ContainsGenericParameters)continue;c.scriptableTypes++;
+            if(!Bytes(t.Assembly,sha))continue;c.exactBytes++;
+            if(AssetDatabase.GetAssetPath(s)==path)c.pathMatches++;
+            TupleKey k;if(!Key(s,path,out k))continue;c.validTuples++;exact=k;
+        }
+        return c;
+    }
+    static int Index(string method,string path,string sha,out Counts c) {
+        c=new Counts();var m=typeof(MonoImporter).GetMethod(method,BindingFlags.Public|BindingFlags.Static,null,Type.EmptyTypes,null);
+        if(m==null||m.ReturnType!=typeof(MonoScript[]))return 0;
+        try { TupleKey ignored;c=Count((MonoScript[])m.Invoke(null,null),CanaryType,CanaryAssembly,path,sha,out ignored);return 1; }
+        catch(Exception){return 2;}
+    }
+    static bool Exact(Counts c){return c.exactTypes==1&&c.scriptableTypes==1&&c.exactBytes==1&&c.pathMatches==1&&c.validTuples==1;}
+    public static void Run() {
+        var r=new Result{version=Application.unityVersion,failureStage=1};string dir=null;int exit=1;
+        try {
+            dir=Arg("-gtMipPrivate");r.run=Arg("-gtMipRunId");
+            Need(File.ReadAllText(Path.Combine(dir,"editor-output-private")).Trim()==r.run&&r.version=="2021.3.45f2");
+            var q=JsonUtility.FromJson<Query>(File.ReadAllText(Path.Combine(dir,"query.json")));
+            Need(q!=null&&q.run==r.run&&(q.phase=="source"||q.phase=="explicit"||q.phase=="automatic"));
+            r.phase=q.phase;bool source=q.phase=="source";string path=source?CanarySource:Plugin;
+            r.failureStage=2;
+            string sha=source?Sha("Library/ScriptAssemblies/"+CanaryAssembly+".dll"):q.sha;
+            Need(sha!=null&&sha.Length==64);
+            r.compiledCanarySha=sha;
+            if(!source) {
+                r.pluginBytesExact=Sha(Plugin)==sha;Need(r.pluginBytesExact);
+                var importer=AssetImporter.GetAtPath(Plugin) as PluginImporter;
+                r.pluginImporterPresent=importer!=null;
+                if(importer!=null) {
+                    r.pluginEditorCompatible=importer.GetCompatibleWithEditor();
+                    r.pluginAnyPlatform=importer.GetCompatibleWithAnyPlatform();
+                    r.pluginAndroidCompatible=importer.GetCompatibleWithPlatform(BuildTarget.Android);
+                    r.pluginNative=importer.isNativePlugin;
+                }
+            }
+            r.failureStage=3;
+            foreach(var a in AppDomain.CurrentDomain.GetAssemblies().Where(a=>a.GetName().Name==CanaryAssembly)) {
+                r.loadedCanaryAssemblies++;
+                if(Bytes(a,sha))r.loadedCanaryExactBytes++;
+                var t=a.GetType(CanaryType,false,false);
+                if(t==null)continue;r.reflectionCanaryTypes++;
+                if(typeof(ScriptableObject).IsAssignableFrom(t)&&!t.IsAbstract&&!t.ContainsGenericParameters)r.reflectionScriptableTypes++;
+            }
+            r.failureStage=4;
+            TupleKey all=new TupleKey(),rep=new TupleKey(),sourceKey=new TupleKey(),sourceAgain=new TupleKey();
+            try { r.canaryAll=Count(AssetDatabase.LoadAllAssetsAtPath(path),CanaryType,CanaryAssembly,path,sha,out all);r.canaryAllState=1; }catch(Exception){r.canaryAllState=2;}
+            try { r.canaryRepresentations=Count(AssetDatabase.LoadAllAssetRepresentationsAtPath(path),CanaryType,CanaryAssembly,path,sha,out rep);r.canaryRepresentationsState=1; }catch(Exception){r.canaryRepresentationsState=2;}
+            if(source) {
+                TupleKey main;var c=Count(new UnityEngine.Object[]{AssetDatabase.LoadAssetAtPath<MonoScript>(path)},CanaryType,CanaryAssembly,path,sha,out main);
+                r.canaryTupleReplay=Exact(r.canaryAll)&&Exact(c)&&Same(all,main);
+            }else r.canaryTupleReplay=Exact(r.canaryAll)&&Exact(r.canaryRepresentations)&&Same(all,rep);
+            if(r.canaryTupleReplay)r.canaryTupleFingerprint=Fingerprint(all);
+            r.runtimeIndexState=Index("GetAllRuntimeMonoScripts",path,sha,out r.runtimeIndex);
+            r.editorIndexState=Index("GetAllEditorMonoScripts",path,sha,out r.editorIndex);
+            try {
+                string controlSha=Sha("Library/ScriptAssemblies/"+ControlAssembly+".dll");
+                r.sourceControl=Count(AssetDatabase.LoadAllAssetsAtPath(ControlSource),ControlType,ControlAssembly,ControlSource,controlSha,out sourceKey);
+                var again=Count(new UnityEngine.Object[]{AssetDatabase.LoadAssetAtPath<MonoScript>(ControlSource)},ControlType,ControlAssembly,ControlSource,controlSha,out sourceAgain);
+                r.sourceTupleReplay=Exact(r.sourceControl)&&Exact(again)&&Same(sourceKey,sourceAgain);r.sourceControlState=1;
+            }catch(Exception){r.sourceControlState=2;}
+            GTRegistrationMetadata.Write(dir,CanaryAssembly,CanaryType,sha);
+            r.completed=true;r.failureStage=0;exit=0;
+        }catch(Exception){ /* Count-only diagnostic; don't log paths or exception contents. */ }
+        finally {
+            if(dir!=null&&Directory.Exists(dir))File.WriteAllText(Path.Combine(dir,"registration-result.json"),JsonUtility.ToJson(r));
+            EditorApplication.Exit(exit);
+        }
+    }
+}
