@@ -6,6 +6,7 @@ on:
       - '.github/workflows/raft-in-game-candidate-isolation.yml'
       - 'clients/IN_GAME_PROOF/candidate_isolation.py'
       - 'clients/IN_GAME_PROOF/install_candidate.py'
+      - 'clients/IN_GAME_PROOF/full_scene_reader.py'
 permissions:
   contents: read
 concurrency:
@@ -28,10 +29,12 @@ jobs:
             clients/IN_GAME_PROOF/install_candidate.py
             clients/IN_GAME_PROOF/full_scene_admission.py
             clients/IN_GAME_PROOF/full_project_join.py
+            clients/IN_GAME_PROOF/full_scene_reader.py
           sparse-checkout-cone-mode: false
       - name: Execute authored single-renderer isolation controls without game assets
         run: |
           set -euo pipefail
           python3 -B clients/IN_GAME_PROOF/candidate_isolation.py
+          python3 -B clients/IN_GAME_PROOF/full_scene_reader.py
           python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
           python3 -B -m py_compile clients/IN_GAME_PROOF/full_scene_admission.py clients/IN_GAME_PROOF/full_project_join.py
