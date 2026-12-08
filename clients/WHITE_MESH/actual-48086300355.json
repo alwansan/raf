@@ -1,0 +1,41 @@
+{
+  "run_id": 48086300355,
+  "job_id": 147547599239,
+  "head_sha": "469ec277fefddff56bed12a75189c150817156e4",
+  "conclusion": "success",
+  "successful_steps": 8,
+  "inherited_controls": 9,
+  "specialization_controls": 5,
+  "canary_controls": 2,
+  "actual_controls": 7,
+  "source_free": true,
+  "artifact": {
+    "id": 16180320904,
+    "size_bytes": 1137,
+    "digest": "sha256:31797c2c88257f159e27c8363487853081563636a7d75f93d124b106ec28c25b",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_guest": false,
+    "case_index": null,
+    "controls": 7,
+    "errors": 0,
+    "failures": 0,
+    "full_observed_program_aba_verified": false,
+    "full_pipeline_identity_verified": false,
+    "game_runtime": false,
+    "original_module_identity_verified": false,
+    "original_payload_exported": false,
+    "original_specialization_capture_observed": false,
+    "original_specialized_machine_code_verified": false,
+    "phase": "history",
+    "physical_phone": false,
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_FIFTH_SPECIALIZATION_ACTUAL_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
