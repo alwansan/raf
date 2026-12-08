@@ -1,0 +1,20 @@
+{
+  "run_id": 47978060874,
+  "job_id": 147180297096,
+  "head_sha": "1fd2f4d7c00bd5ddedd1c766438ac4b2d5c4bdc9",
+  "conclusion": "success",
+  "authored_controls": 7,
+  "observation": {
+    "status": "AUTHORED_FACTORIAL_GUEST_PACKET_CONTROLS",
+    "actual_player_build": false,
+    "actual_android_guest": false,
+    "game_runtime": false,
+    "physical_phone": false,
+    "XAPK": false,
+    "case3_receipt_exact_layout_required": true,
+    "raw_geometry_difference_preserved": true,
+    "unsupported_descriptor_rejected": true,
+    "actual_prior_player_build_admitted": true
+  },
+  "source": "Official GitHub Actions step conclusions and bounded test logs; no runtime or asset evidence."
+}
