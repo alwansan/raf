@@ -325,14 +325,14 @@ jobs:
           grep -Fxq GT_SH_COMPONENT_STORE_BOUNDARY_FIXTURE_PASS=20 "$RUNNER_TEMP/gt-sh-store-boundary-controls.log"
           PYTHONPATH=. python3 -B tools/gt_full_b46_native_arrays/priority_sh_paired_member_store_boundary_actual.py selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-store-boundary-adapter.log"
           grep -Fxq GT_SH_PAIRED_MEMBER_STORE_BOUNDARY_ADAPTER_PASS=10 "$RUNNER_TEMP/gt-sh-store-boundary-adapter.log"
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_paired_member_output_interface_actual.py)" = 8c9f6fea442fd3b296e76f5dbf667e815491758f
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_paired_member_output_interface_actual.py)" = f28cd8ea4cd81f7a7cd15558fa5160aa3a8b4f1a
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_fragment_output_interface.py)" = 8cc75bdf797f0529213088ca667cd28221f33201
           test "$(git hash-object clients/GT/sessions/20261208-sh-paired-member-store-boundary-actual-47979299891.json)" = 8a613f755033a1def7a32d1abec8b16c608b111e
           test "$(git hash-object clients/GT/sessions/20261208-sh-fragment-output-interface-controls-actual-47982079493.json)" = 019b551d87029e6bbfeda18450de52bf922fe42c
           PYTHONPATH=. python3 -B tools/gt_full_b46_native_arrays/priority_sh_fragment_output_interface.py 2>&1 | tee "$RUNNER_TEMP/gt-sh-output-interface-controls.log"
           grep -Fxq GT_SH_FRAGMENT_OUTPUT_INTERFACE_FIXTURE_PASS=25 "$RUNNER_TEMP/gt-sh-output-interface-controls.log"
           PYTHONPATH=. python3 -B tools/gt_full_b46_native_arrays/priority_sh_paired_member_output_interface_actual.py selftest 2>&1 | tee "$RUNNER_TEMP/gt-sh-output-interface-adapter.log"
-          grep -Fxq GT_SH_PAIRED_MEMBER_OUTPUT_INTERFACE_ADAPTER_PASS=11 "$RUNNER_TEMP/gt-sh-output-interface-adapter.log"
+          grep -Fxq GT_SH_PAIRED_MEMBER_OUTPUT_INTERFACE_ADAPTER_PASS=13 "$RUNNER_TEMP/gt-sh-output-interface-adapter.log"
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47514825783.json)" = 9c5a28d8b0d75aa63dcf097f0c10c19ad7417c54
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-combined-api-correction-prepared.json)" = d85bc3d218a3f336498731a18ce62745e93b2e6b
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/unity-variant-api-actual-47380685020.json)" = b2a8bd6a4700342b42f9f4df19c6b20c1fc8f451
