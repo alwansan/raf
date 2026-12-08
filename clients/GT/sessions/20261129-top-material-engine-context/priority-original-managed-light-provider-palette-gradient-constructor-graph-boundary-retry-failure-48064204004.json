@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_GRAPH_BOUNDARY_FIXTURE_NULLABILITY_COMPILE_FAILURE",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48064204004,
+  "job": 147469833151,
+  "head": "c32524218bf10b77c732584fe54a9dca414c0d54",
+  "conclusion": "failure",
+  "cleanup_pass": true,
+  "runner_guard_run": 48064204245,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 48064293529,
+  "plan_guard_conclusion": "success",
+  "actual_observed": true,
+  "compiled": false,
+  "source_acquired": false,
+  "fixture_executed": false,
+  "reason": "GraphCensus.cs(229,35) CS8602: Dereference of a possibly null reference. Need(...) does not annotate non-null for compiler flow analysis.",
+  "repair": "Explicit null coalescing throw for absent fixture type; no disabled warnings or changed graph/metadata checks.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

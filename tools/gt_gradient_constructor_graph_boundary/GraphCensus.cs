@@ -222,8 +222,8 @@ internal static partial class Program {
             }
             stage=2;Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=2");
             using var r=new PinnedResolver(dir,1);
-            var owner=r.Exact(new AssemblyNameReference("Fixture",new Version(1,0,0,0)))!.MainModule.GetType("Fixture.T");
-            Need(owner!=null&&owner.Methods.Count==3&&owner.Methods.Count(m=>m.IsConstructor&&m.IsStatic)==1);
+            var owner=r.Exact(new AssemblyNameReference("Fixture",new Version(1,0,0,0)))?.MainModule.GetType("Fixture.T") ?? throw new InvalidDataException("fixture owner absent");
+            Need(owner.Methods.Count==3&&owner.Methods.Count(m=>m.IsConstructor&&m.IsStatic)==1);
             stage=3;Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=3");
             var b=new BoundaryCounts();
             var q=GraphScan(new[]{owner.Methods.Single(m=>m.Name=="Root")},r,16,b);
