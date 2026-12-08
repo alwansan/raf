@@ -50,6 +50,9 @@ py material_colors scripts.b44_verify_material_colors --source "$pristine" --zip
 py linear_settings scripts.b04_restore_original_color_settings --original "$src/globalgamemanagers" --project "$root" --apply
 py color_gamuts scripts.b11_restore_original_color_gamuts --original "$src/globalgamemanagers" --project "$root" --apply
 py engine_sources scripts.w1_full_engine_sources --zip2-checkout "$zip" --destination "$engine"
+# Ownership verifier also reads the two pinned Unity Resources owners for fonts.
+# Reuse the two already staged overlapping shader owners via the existing authenticated cache.
+py engine_builtin_owners scripts.w1_stage_zip2_owners --zip2-checkout "$zip" --destination "$engine"
 step engine_db timeout 600s dotnet run --project android-port/Experiments/W1EngineDatabase/W1EngineDatabase.csproj -c Release -- "$d/engine-db.json" "$d/engine-db-safe.json"
 py builtin_shaders scripts.restore_builtin_shaders --project "$root" --backup "$d/original-builtin" --engine-source "$engine" --private-export-trace "$d/w1.json" --private-engine-database "$d/engine-db.json" --engine-reader-summary "$d/engine-db-safe.json"
 py scene_assets scripts.reembed_scene_bound_assets --project "$root" --apply --backup-dir "$d/original-scene-bound"
