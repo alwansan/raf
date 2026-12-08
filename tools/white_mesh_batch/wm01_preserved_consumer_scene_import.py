@@ -109,7 +109,7 @@ def open_bundle(path,r):
     objects=list(UnityPy.load(raw).objects);need(0<len(objects)<=5000)
     return objects,binary.Resolver(objects)
 
-def material_check(res,obj,p,control=None,shader_name=None):
+def material_check(res,obj,p,control=None,shader_name=None,*,expected_texture_count=4):
     m=p["material"];t=obj.read_typetree();shader=res.ptr(obj,t["m_Shader"],"Shader",engine=True)
     need(shader is not None)
     if isinstance(shader,tuple):need(shader[2]==m["shader_file_id"]);sk=shader
@@ -124,7 +124,7 @@ def material_check(res,obj,p,control=None,shader_name=None):
         if not x["file_id"]:need(tex is None);continue
         need(tex is not None);g=x["guid"];tk=binary.objkey(tex);need(tk not in seen and g not in sig);seen[tk]=g;sig[g]=binary.texture_sig(tex)
         if control is not None:need(sig[g]==control[g])
-    need(len(sig)==4)
+    need(1<=expected_texture_count<=24 and len(sig)==expected_texture_count)
     return sig,sk,seen
 
 def verify(a,o):
