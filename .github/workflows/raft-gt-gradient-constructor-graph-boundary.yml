@@ -535,7 +535,7 @@ jobs:
           assert not q["simple_name_fallback_used"] and not q["callback_safety_verified"]
           PY
           python3 -B tools/gt_gradient_constructor_signature/compose.py tools/gt_gradient_constructor_identity/IdentityCensus.cs "$d/IdentityCensus.cs"
-          test "$(git hash-object tools/gt_gradient_constructor_graph_boundary/GraphCensus.cs)" = e4ad31c06bbd98ca78e4d26d1ab601e3c5fa5fb7
+          test "$(git hash-object tools/gt_gradient_constructor_graph_boundary/GraphCensus.cs)" = b53020e0c6b2462414d1fbacf41072d9c40662c8
           test "$(git hash-object tools/gt_gradient_constructor_graph/compose.py)" = 0b9f58e036100945bea185023bef78a0ef2e0ef4
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-gradient-constructor-signature-actual-48044263919.json)" = a8f924f510e41d9627167497f0b0b4a2d6a945a9
           python3 - <<'PY'

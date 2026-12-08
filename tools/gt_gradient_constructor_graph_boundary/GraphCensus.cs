@@ -179,8 +179,6 @@ internal static partial class Program {
                 var loop=Create("Loop");var unresolved=Create("Unresolved");
                 void Body(MethodDefinition d,params MethodDefinition[] calls){var il=d.Body.GetILProcessor();foreach(var c in calls)il.Append(Instruction.Create(OpCodes.Call,c));il.Append(Instruction.Create(OpCodes.Ret));}
                 Body(x,y,y,z);Body(y,z);Body(loop,loop);
-                var init=new MethodDefinition(".cctor",MethodAttributes.Private|MethodAttributes.Static|MethodAttributes.SpecialName|MethodAttributes.RTSpecialName,m.TypeSystem.Void);
-                t.Methods.Add(init);Body(init,y);
                 var il=unresolved.Body.GetILProcessor();var mt=new TypeReference("Other","Missing",m,new AssemblyNameReference("Missing",new Version(1,0,0,0)));
                 il.Append(Instruction.Create(OpCodes.Call,new MethodReference("Missing",m.TypeSystem.Void,mt)));il.Append(Instruction.Create(OpCodes.Ret));
                 a.Write(Path.Combine(dir,"Fixture.dll"));
@@ -196,17 +194,55 @@ internal static partial class Program {
             q=GraphScan(new[]{M("Loop")},r,16);Need(q.visited_methods==1&&q.call_sites==1&&q.frontier_methods==0);
             q=GraphScan(new[]{M("Unresolved")},r,16);Need(q.unresolved_direct_sites==1&&q.unresolved_reasons["owner_unresolved"]==1);
             q=GraphScan(new[]{M("Root"),M("Helper")},r,16);Need(q.root_methods==2&&q.visited_methods==3);
-            var b=new BoundaryCounts();q=GraphScan(new[]{M("Unresolved")},r,16,b);
-            Need(b.owner_sites==1&&b.owner_reasons["owner_identity_absent"]==1&&b.owner_forms["named"]==1&&b.owner_member_forms["other"]==1);
-            Need(b.initializer_types==1&&b.initializer_methods==1&&b.initializer_managed==1&&b.initializer_instructions==2&&b.initializer_calls==1&&b.initializer_exact_direct==1);
-            var arr=new ArrayType(root.Module.TypeSystem.Int32,2);
-            var arrayCtor=new MethodReference(".ctor",root.Module.TypeSystem.Void,arr);
-            var ba=new BoundaryCounts();ba.ObserveOwner(arrayCtor,r);
-            Need(ba.owner_reasons["unsupported_scope"]==1&&ba.owner_forms["array"]==1&&ba.owner_member_forms["ctor"]==1);
-            var empty=new BoundaryCounts();q=GraphScan(new[]{M("Root")},r,16,empty);
-            Need(empty.owner_sites==0&&empty.initializer_types==1);
         }finally{Directory.Delete(dir,true);}
         Console.WriteLine("GT_GRADIENT_CONSTRUCTOR_GRAPH_CONTROLS_PASS=7");
-        Console.WriteLine("GT_GRADIENT_CONSTRUCTOR_GRAPH_BOUNDARY_CONTROLS_PASS=4");
+        GraphBoundarySelftest();
+    }
+    static void GraphBoundarySelftest(){
+        string dir=Path.Combine(Path.GetTempPath(),"gt-graph-boundary-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        int stage=1;
+        try{
+            Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=1");
+            using(var a=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("Fixture",new Version(1,0,0,0)),"Fixture",ModuleKind.Dll)){
+                var m=a.MainModule;
+                var t=new TypeDefinition("Fixture","T",TypeAttributes.Public|TypeAttributes.Class,m.TypeSystem.Object);m.Types.Add(t);
+                var helper=new MethodDefinition("Helper",MethodAttributes.Public|MethodAttributes.Static,m.TypeSystem.Void);t.Methods.Add(helper);
+                helper.Body.GetILProcessor().Append(Instruction.Create(OpCodes.Ret));
+                var root=new MethodDefinition("Root",MethodAttributes.Public|MethodAttributes.Static,m.TypeSystem.Void);t.Methods.Add(root);
+                var il=root.Body.GetILProcessor();
+                var missing=new AssemblyNameReference("Missing",new Version(1,0,0,0));m.AssemblyReferences.Add(missing);
+                var mt=new TypeReference("Other","Missing",m,missing);
+                il.Append(Instruction.Create(OpCodes.Call,new MethodReference("Missing",m.TypeSystem.Void,mt)));
+                il.Append(Instruction.Create(OpCodes.Ret));
+                var init=new MethodDefinition(".cctor",MethodAttributes.Private|MethodAttributes.Static|MethodAttributes.SpecialName|MethodAttributes.RTSpecialName,m.TypeSystem.Void);
+                t.Methods.Add(init);
+                var ci=init.Body.GetILProcessor();ci.Append(Instruction.Create(OpCodes.Call,helper));ci.Append(Instruction.Create(OpCodes.Ret));
+                a.Write(Path.Combine(dir,"Fixture.dll"));
+            }
+            stage=2;Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=2");
+            using var r=new PinnedResolver(dir,1);
+            var owner=r.Exact(new AssemblyNameReference("Fixture",new Version(1,0,0,0)))!.MainModule.GetType("Fixture.T");
+            Need(owner!=null&&owner.Methods.Count==3&&owner.Methods.Count(m=>m.IsConstructor&&m.IsStatic)==1);
+            stage=3;Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=3");
+            var b=new BoundaryCounts();
+            var q=GraphScan(new[]{owner.Methods.Single(m=>m.Name=="Root")},r,16,b);
+            Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_CENSUS "+JsonSerializer.Serialize(b,Options));
+            Need(q.unresolved_direct_sites==1&&b.owner_sites==1&&b.owner_reasons["owner_identity_absent"]==1&&b.owner_forms["named"]==1&&b.owner_member_forms["other"]==1);
+            stage=4;Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=4");
+            Need(b.initializer_types==1&&b.initializer_methods==1&&b.initializer_managed==1&&b.initializer_instructions==2&&b.initializer_calls==1&&b.initializer_exact_direct==1);
+            stage=5;Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=5");
+            var arr=new ArrayType(owner.Module.TypeSystem.Int32,2);
+            var arrayCtor=new MethodReference(".ctor",owner.Module.TypeSystem.Void,arr);
+            var ba=new BoundaryCounts();ba.ObserveOwner(arrayCtor,r);
+            Need(ba.owner_reasons["unsupported_scope"]==1&&ba.owner_forms["array"]==1&&ba.owner_member_forms["ctor"]==1);
+            stage=6;Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_STAGE=6");
+            var empty=new BoundaryCounts();q=GraphScan(new[]{owner.Methods.Single(m=>m.Name=="Helper")},r,16,empty);
+            Need(empty.owner_sites==0&&empty.initializer_types==1);
+            Console.WriteLine("GT_GRADIENT_CONSTRUCTOR_GRAPH_BOUNDARY_CONTROLS_PASS=4");
+        }catch(Exception e){
+            Console.WriteLine("GT_GRAPH_BOUNDARY_FIXTURE_FAILED_STAGE="+stage+" KIND="+e.GetType().Name);
+            throw;
+        }finally{Directory.Delete(dir,true);}
     }
 }
