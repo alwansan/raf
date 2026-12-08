@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_AUTHORED_DESCRIPTOR_TYPE_DYNAMIC_SLOT_MODEL_PASS",
+  "as_of": "2026-12-08 Baghdad",
+  "run": 48158849067,
+  "job": 147805561725,
+  "head": "47ddd55b3138478faa031339bec5cd5d593925b3",
+  "runner_guard_run": 48158848787,
+  "runner_guard_conclusion": "success",
+  "prior_original_run": 48149177579,
+  "source": "tools/gt_full_b46_native_arrays/sh_descriptor_slot_model/controls.js",
+  "workflow": ".github/workflows/raft-gt-sh-descriptor-slot-model.yml",
+  "controls_passed": 32,
+  "observed": {
+    "scope": "authored_metadata_only",
+    "controls": 32,
+    "descriptor_core_types": 11,
+    "unknown_bucket": true,
+    "rollover_admitted": false,
+    "original_binding_verified": false,
+    "descriptor_payload_read": false,
+    "mapped_memory_bytes_read": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "native_layer_verified": false,
+  "original_observed": false,
+  "all_gates_open": true,
+  "next": "Native source-free Vulkan fixture with independent per-type and dynamic slot partitions, preserving the prior 39-counter model; no original replay before successful native controls; no payload or original memory read."
+}
