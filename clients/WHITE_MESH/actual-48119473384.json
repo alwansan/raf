@@ -1,0 +1,33 @@
+{
+  "run_id": 48119473384,
+  "job_id": 147665816430,
+  "head_sha": "8a47bb08a8048a48a3554a7aa9913278f4ffe614",
+  "conclusion": "failure",
+  "authored_controls": 44,
+  "source_free_controls_passed": true,
+  "export_tool_compile_passed": true,
+  "cleanup_passed": true,
+  "artifact": {
+    "id": 16195226958,
+    "size_in_bytes": 2209,
+    "digest": "sha256:ce1aad28bf55472d3f1b302305e1207a50f9c8ef3c7262e96b71876c39a68544",
+    "metadata_verified": true,
+    "zip_opened_independently": false
+  },
+  "observation": {
+    "status": "INCONCLUSIVE",
+    "phase": "same_source_shader_consumer_census",
+    "failure_type": "ValueError",
+    "failure_reason": "private_failure",
+    "full_game_fanout_verified": false,
+    "ordered_renderer_export_slots_verified": false,
+    "production_admitted": false,
+    "production_modified": false,
+    "game_runtime": false,
+    "physical_phone": false,
+    "original_payload_exported": false,
+    "XAPK": false
+  },
+  "source_census_counts_observed": false,
+  "diagnosed_code_defect": "inspect_targets returns triples; the material loop unpacked only two fields. Exact failing line not present in the historical safe log."
+}
