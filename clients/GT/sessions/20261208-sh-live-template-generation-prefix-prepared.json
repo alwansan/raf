@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_ORIGINAL_DERIVED_TEMPLATE_GENERATION_METADATA_PREFIX",
+  "as_of": "2026-12-08 Baghdad",
+  "base": "7c2c3b6e3efe9e0899fe1cad01596f6567f4fe2e",
+  "prior_original_run": 48142865245,
+  "prior_metadata_run": 48147180732,
+  "prior_pixel_run": 48141038437,
+  "workflow": ".github/workflows/raft-gt-priority-native-sh-template-generation-prefix.yml",
+  "source_root": "tools/gt_full_b46_native_arrays/sh_live_template_generation",
+  "planned_controls": 13,
+  "planned_metrics": 39,
+  "preflight": "Exact authored 12-case 6144-lane replay on final composed core/template generation layer, 7 create/destroy generations and 4 same-layout updates. Preflight must pass before original acquisition.",
+  "scope": "Same approved original-derived isolated ninth-capture route and ABI; single device bounded in-memory generation identities, copied layout binding metadata retained across layout destruction; classify ordinary template entries within one binding only; separate unknown/unsupported/different generation, alias return partitions under same template mutex. No pData dereference, raw handle export, or production edits. Core snapshot remains separate.",
+  "actual_observed": false,
+  "original_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe source-free exact native preflight and actual original-derived capture. If preflight fails, fix precise defect before acquisition."
+}
