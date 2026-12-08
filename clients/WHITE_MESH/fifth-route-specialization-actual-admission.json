@@ -1,0 +1,10 @@
+{
+  "reason_run_id": 48071044102,
+  "ndk_run_id": 48076642046,
+  "host_vulkan_run_id": 48084440372,
+  "actual_controls_run_id": 48086300355,
+  "target_case": 0,
+  "observer_scope": "SPECIALIZATION_SCHEMA2",
+  "expected_frames": 48,
+  "expected_marker_windows": 24
+}
