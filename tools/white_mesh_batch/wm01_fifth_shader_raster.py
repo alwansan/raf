@@ -124,7 +124,7 @@ def verify(a,o):
     history();bundle_gate(load(a.bundle_verify),a.run_id);build=runtime.build_gate(a.build,a.thread,a.run_id,a.apk)
     o["phase"]="guest_receipt"
     p=load(a.guest/"input.json");r=load(a.guest/"receipt.json")
-    o["guest_progress"]=factor.safe_progress(r)
+    o["guest_progress"]=dict(status=r.get("status") if r.get("status") in ("OBSERVED","INCONCLUSIVE") else "unknown",phase=r.get("phase") if r.get("phase") in ("start","environment","input","complete",*(k+n for k in ("load_","draw_","unload_") for n in NAMES)) else "unknown",failure_line=r.get("failure_line") if type(r.get("failure_line")) is int and 0<r["failure_line"]<=1000 else None,arms=[runtime.safe_arm(x) for x in r.get("arms",[])[:3]])
     expected,_=expected_packet(a);need(p==expected)
     for x in p["arms"]:need(sha((a.guest/x["file"]).read_bytes())==x["sha256"])
     g=load(a.guest/"guest-safe.json");d=load(a.guest/"boot-diagnostic-safe.json")
