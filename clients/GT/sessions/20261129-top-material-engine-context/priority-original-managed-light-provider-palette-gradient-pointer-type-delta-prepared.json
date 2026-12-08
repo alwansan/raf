@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_SOURCE_FREE_BYTE_LOCAL_POINTER_TYPE_TRANSITION",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "4dfff02fa07cf94370dcd7ef3254764438aeef8b",
+  "run": 48065796003,
+  "observed_status": "in_progress",
+  "script": "scripts/gt_gradient_pointer_type_delta.py",
+  "script_blob": "2a5441a5fbb2e2bf0231d28cff169da1650b7445",
+  "workflow": ".github/workflows/raft-gt-gradient-pointer-type-delta.yml",
+  "workflow_blob": "ccd9132dd76d31246cf66d9e5ed234066a3840c1",
+  "prior_native_pass": 48057187189,
+  "prior_native_receipt_blob": "5d306eb242be7892a0869b60488a4ed8f22a8628",
+  "planned_controls": 14,
+  "scope": "Source-free strict class114 YAML document ID, SHA, unique non-script external pointer path and exact tuple; bounded parser, no aliases or duplicate keys, one ASCII digit change, exact byte reverse, semantic equivalence other than type; no file writes or Unity execution. No original remap.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe actual 14 controls and aggregate. If pass, integrate with source-authenticated disposable exported document without original script load, preserving originals; separate Unity witness proof still required."
+}
