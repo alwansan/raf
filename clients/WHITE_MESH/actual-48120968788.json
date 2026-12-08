@@ -1,0 +1,32 @@
+{
+  "run_id": 48120968788,
+  "job_id": 147671128225,
+  "head_sha": "bab486e3f6ffbf0cab5bc8e3aed4f26f9ac37900",
+  "conclusion": "failure",
+  "authored_controls": 45,
+  "passed_controls": 44,
+  "failed_controls": 1,
+  "failed_test": "test_export_audit_real_three_field_trace_and_alias",
+  "expected": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "observed": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "failure_phase": "source_free_controls",
+  "actual_source_acquired": false,
+  "export_tool_compiled": false,
+  "cleanup_passed": true,
+  "artifact_count": 0,
+  "diagnosis": "Typed YAML fileID/type are numeric while compare_pointer delegates to lexical string-only integer parser. Use existing separate class21 document/UniqueLoader as source bridge does; maintain typed keyword verification.",
+  "production_modified": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
