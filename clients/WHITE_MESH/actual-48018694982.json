@@ -1,0 +1,31 @@
+{
+  "run_id": 48018694982,
+  "job_id": 147314050734,
+  "head_sha": "bd9bb9dda80b8859f8c3a93dbe4e419a40c89ab4",
+  "conclusion": "failure",
+  "successful_steps": 5,
+  "authored_controls": 5,
+  "source_free": true,
+  "artifact": {
+    "id": 16147699367,
+    "size_bytes": 287,
+    "digest": "sha256:9ecd29a45c1e40260eefa2141ddd0cfcc15d27abb8eb6e25231c312cef1cd694",
+    "log_and_api_metadata_agree": true,
+    "zip_independently_opened": false
+  },
+  "failed_control": "test_stage",
+  "failure_reason": "NativeOn source replacement anchor differs from pinned factorial source (sixth element true instead of false)",
+  "observation": {
+    "XAPK": false,
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_guest": false,
+    "actual_player_build": false,
+    "controls": 5,
+    "errors": 1,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "INCONCLUSIVE"
+  },
+  "corrected_commit": "844b93a7eabbd57a0a62ec1a1e7bd0180f00db67",
+  "retry_run": 48018865007
+}
