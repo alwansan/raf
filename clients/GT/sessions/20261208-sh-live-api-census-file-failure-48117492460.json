@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_PARTIAL_ORIGINAL_DERIVED_DRAW_ABI_PASS_CENSUS_FILE_BLOCKED",
+  "as_of": "2026-12-08 Baghdad",
+  "head": "067a2704e32ebc1bec4c37ee1ec71c7585cc5e89",
+  "run": 48117492460,
+  "job": 147658755219,
+  "conclusion": "failure",
+  "artifact": 16194613421,
+  "artifact_sha256": "2c000b57f69abfe1c89a5f6044c393cbc62d211c5f39e4966040458dee52d93e",
+  "artifact_contents_independently_verified": false,
+  "observed_from_actions_steps_logs": {
+    "source_free_compile": "success",
+    "licensed_image": "success",
+    "unity_draw": "success",
+    "target_swap_independent_aggregate": "success",
+    "capture_independent_aggregate": "success",
+    "route_equivalence_independent_aggregate": "success",
+    "live_abi_independent_aggregate": "success",
+    "captured_indexed_draws": 9,
+    "validated_stages": 18,
+    "distinct_live_pairs": 2,
+    "admitted_windows": 6,
+    "census": "failure",
+    "census_failure_code": "census_file",
+    "census_failure_reason_unresolved": true,
+    "cleanup": "success"
+  },
+  "next": {
+    "workflow": ".github/workflows/raft-gt-sh-unity-api-census-lifecycle.yml",
+    "scope": "Source-free exact authored Unity nine capture replay; private start/multiple/finish markers and count snapshot at ninth draw, distinguish missing, invalid, no destroy, counter/file failure; no original export or admission.",
+    "actual_observed": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
