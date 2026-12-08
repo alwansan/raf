@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_SOURCE_FREE_SH_TYPED_STORE_BOUNDARY_CONTROLS",
+  "base": "16b38127f1508027927f2cac83bc506943c58d67",
+  "head": "79cdef0a62f52d4957f4c976da2f36087af7d2b6",
+  "run": 47978074306,
+  "prior_run": 47975299820,
+  "prior_receipt": "clients/GT/sessions/20261208-sh-paired-member-component-projection-actual-47975299820.json",
+  "prior_receipt_blob": "545638d3e9b6fe81b4a4b44f0dc91322189771d2",
+  "source": "tools/gt_full_b46_native_arrays/priority_sh_component_store_boundary.py",
+  "source_blob": "15546a306d36bcba5f83f92eb69784c7a1bd909e",
+  "workflow": ".github/workflows/raft-gt-priority-sh-component-store-boundary-controls.yml",
+  "workflow_blob": "1000fd64e0221501c3e4482535b2f0688d56f149",
+  "planned_controls": 20,
+  "scope": "Exact prior one-use vec4 mask7 store boundary only. Authenticate stored operand, pointee type, scope and constant typed access-chain destination. Classify direct or access-chain Output/Private/Function; fail closed on unknown destinations, memory operands, barriers, other shapes. Syntactic count-only destination and leaf coverage; no later reload, execution, value dependence or output causality.",
+  "actual_observed": false,
+  "source_free": true,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Require actual 20/20 controls and prior receipt authentication before original store destination census."
+}
