@@ -1,5 +1,8 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 authored packed binding PREPARED** [الإيصال](sessions/20261209-volumetric-authored-packed-binding-prepared.json)،[48325085467/job148377865415](https://github.com/alwansan/raf/actions/runs/48325085467)،headb5e0eaeb،15 new+33 replay controls وargument contract/staging PASS،four passes singleton2D/Cube training + dual holdout with changed names/order،raw signed/unsigned texture/sampler words،independent type anchors وOpLoad/OpSampledImage graph،nonoverlapping bit-field hypotheses مع collision/holdout negatives،no general decoder or original/runtime/game/device/XAPK؛Unity actual pending. G0–G6 مفتوحة. Ledger: [common-05](ledger/20261209-common-05.json) two completed raw-identical rows archived،32/32 parts،logical roundtrip exact،limits/guard unchanged،CI revalidation pending.
+
+
 - **G5/P08 authored name canary ACTUAL PASS** [48320811272/job148362492881](https://github.com/alwansan/raf/actions/runs/48320811272)،head09a14417،artifact16292059429،[الإيصال](sessions/20261209-volumetric-authored-name-canary-actual-48320811272.json):13+20 controls،6 snapshots،6 routes/2 Vulkan modules،9/9 common member names و6/6 texture names،0 raw debug/reflection/parameter-blob name hits،9 unique offset/shape candidates؛6 image+6 sampler coordinates unsupported. Unity exit0/7198B/0 errors،cleanup/runner48320811210 PASS. التالي authored-only packed-index calibration مع تغيير هويات الموارد وضبط فرضيات bit fields؛لا original reacquisition قبل المعايرة ولا إثبات binding أصلي/runtime/production/game/device/XAPK،G0–G6 مفتوحة.
 
 
