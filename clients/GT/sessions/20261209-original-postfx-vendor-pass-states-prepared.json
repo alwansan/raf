@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_ORIGINAL_POSTFX_VENDOR_PASS_STATES",
+  "date": "2026-12-09",
+  "base": "024606dafe829074efc26bc4edf96b9eb32d47e7",
+  "prior_run": 48217821607,
+  "prior_receipt": "clients/GT/sessions/20261209-original-postfx-vendor-topology-actual-48217821607.json",
+  "prior_blob": "1bf3351cb5f8d95d641966cd1582c974b148cdd8",
+  "source": "scripts/gt_original_postfx_vendor_pass_states.py",
+  "workflow": ".github/workflows/raft-gt-original-postfx-vendor-pass-states.yml",
+  "planned_new_controls": 16,
+  "source_owners": 14,
+  "source_owner_bytes": 488439356,
+  "scope": "Exact prior 14-name and ordered subshader pass-count replay. Lexically isolate direct Shader/SubShader/Pass declarations, omit comments, quoted strings from syntax and code blocks, compare explicit pass name and effective explicit ZWrite/ZTest/Cull/ZClip/AlphaToMask (pass overrides subshader) against original serialized values, including property identifiers. No implicit default inference or complete state/program/export/runtime equivalence. Only fixed aggregates and cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
