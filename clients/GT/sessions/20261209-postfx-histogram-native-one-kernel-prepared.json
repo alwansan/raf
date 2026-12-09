@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_NATIVE_ONE_KERNEL_HISTOGRAM_SOURCE_WIRING_AND_ACTUAL_EXPORT",
+  "date": "2026-12-09",
+  "base": "e2f9bc4e13c7fd3cf76597b5176be8358f36442f",
+  "prior_native_workflow_blob": "090a428bd1b9db6157e5729c239632567cc2acad",
+  "native_workflow_blob": "0309ad01ca7fe77587ff85355c830c485f631aa4",
+  "native_workflow": ".github/workflows/raft-unity-editor-android-import.yml",
+  "guard_workflow": ".github/workflows/raft-gt-native-exact-postfx-integration-guard.yml",
+  "actual_export_workflow": ".github/workflows/raft-gt-postfx-retained-one-kernel-export.yml",
+  "actual_cli_receipt": "clients/GT/sessions/20261209-postfx-histogram-retained-cli-actual-48254321586.json",
+  "actual_cli_receipt_blob": "eb07e8007c3fd5811619d40adc496a5abaed46d7",
+  "scope": "Replace legacy two-kernel compute invocation only with admitted one-kernel exact CLI; pristine original cache covers 3/3 owners, absolute receipt/trace/project paths, fresh strict shader receipt, separate safe aggregate, unchanged explicit native request trigger. Five new structural controls plus retained guards. One fresh full export tests the same exact native CLI with private root substitutions; previous 14 shader retained pass is prerequisite, not new restoration claim. No Unity, Player, game runtime, device or XAPK. Prior actual identity was isolated, not actual retained full export.",
+  "planned_new_structural_controls": 5,
+  "planned_native_structural_total": 12,
+  "actual_observed": false,
+  "native_source_wired": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

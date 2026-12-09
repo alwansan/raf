@@ -1590,3 +1590,7 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 - **G5/P08 retained transaction ACTUAL PASS** [48250035188/job148117867600](https://github.com/alwansan/raf/actions/runs/48250035188)،head994d2f2، [الإيصال](sessions/20261209-postfx-histogram-retained-controls-actual-48250035188.json):9+14 controls،exact public candidate/rollback/guards PASS. مؤلف فقط.
 - **G5/P08 retained CLI PREPARED** [الإيصال](sessions/20261209-postfx-histogram-retained-cli-prepared.json):9+14+9 controls،pinned actual receipts،original owners/objects and same-export trace،strict shader receipt،rehash داخل rollback guard. لا native wiring أو actual retained original install أو Unity/game/device/XAPK. G0–G6 مفتوحة.
 
+
+- **G5/P08 retained CLI ACTUAL PASS** [48254321586/job148132163439](https://github.com/alwansan/raf/actions/runs/48254321586)،head e2f9bc4، [الإيصال](sessions/20261209-postfx-histogram-retained-cli-actual-48254321586.json):9+14+9=32/32،receipt/rollback/CLI help وguards48254321391/48254321406 PASS. authored only.
+- **G5/P08 one-kernel native source WIRED / guard + actual export PREPARED** [الإيصال](sessions/20261209-postfx-histogram-native-one-kernel-prepared.json):استبدال الاستدعاء القديم فقط،absolute paths وw1-original (3/3 owners)،fresh strict shader receipt،pinned proofs،aggregate مستقل؛5 ضوابط structural جديدة،full export واحد لإثبات retained compute الحقيقي بنفس command،لا إعادة احتساب14 shader كإنجاز جديد. native request trigger unchanged. لا actual native install أو game/device/XAPK. G0–G6 مفتوحة.
+

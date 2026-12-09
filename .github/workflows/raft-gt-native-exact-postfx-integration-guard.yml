@@ -7,6 +7,14 @@ on:
       - .github/workflows/raft-unity-editor-android-import.yml
       - tests/test_gt_native_exact_postfx_integration.py
       - scripts/gt_install_exact_postfx_shaders.py
+      - scripts/gt_install_exact_postfx_histogram.py
+      - scripts/gt_install_exact_postfx_histogram_cli.py
+      - tests/test_gt_install_exact_postfx_histogram.py
+      - tests/test_gt_install_exact_postfx_histogram_cli.py
+      - clients/GT/sessions/20261209-postfx-histogram-original-identity-actual-48248878424.json
+      - clients/GT/sessions/20261209-postfx-histogram-retained-controls-actual-48250035188.json
+      - clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json
+      - clients/GT/sessions/20261209-postfx-histogram-retained-cli-actual-48254321586.json
       - scripts/gt_original_postfx_same_export_transaction.py
       - clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json
       - clients/GT/sessions/20261209-postfx-retained-install-controls-actual-48229218721.json
@@ -33,6 +41,13 @@ jobs:
             /tests/test_gt_native_zip2_integration.py
             /tests/test_restore_postfx_shaders.py
             /tests/test_restore_postfx_compute.py
+            /tests/test_gt_install_exact_postfx_histogram.py
+            /tests/test_gt_install_exact_postfx_histogram_cli.py
+            /clients/GT/sessions/20261209-postfx-retained-export-histogram-actual-48231639890.json
+            /clients/GT/sessions/20261209-postfx-histogram-original-identity-actual-48248878424.json
+            /clients/GT/sessions/20261209-postfx-histogram-retained-controls-actual-48250035188.json
+            /clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json
+            /clients/GT/sessions/20261209-postfx-histogram-retained-cli-actual-48254321586.json
             /.github/workflows/raft-unity-editor-android-import.yml
             /clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json
             /clients/GT/sessions/20261209-postfx-retained-install-controls-actual-48229218721.json
@@ -48,5 +63,7 @@ jobs:
           python3 -B -m unittest discover -s tests -p test_gt_native_zip2_integration.py -v
           python3 -B -m unittest discover -s tests -p test_restore_postfx_shaders.py -v
           python3 -B -m unittest discover -s tests -p test_restore_postfx_compute.py -v
+          python3 -B -m unittest discover -s tests -p test_gt_install_exact_postfx_histogram.py -v
+          PYTHONPATH=tests:. python3 -B -m unittest test_gt_install_exact_postfx_histogram_cli.ReceiptControls -v
           test ! -e Raft
           echo GT_NATIVE_EXACT_POSTFX_SOURCE_WIRING_GUARD_PASS

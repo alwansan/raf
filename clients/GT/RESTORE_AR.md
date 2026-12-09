@@ -179,6 +179,10 @@
 - **G5/P08 retained CLI PREPARED** [الإيصال](sessions/20261209-postfx-histogram-retained-cli-prepared.json):9+14+9 controls،pinned actual receipts،original owners/objects and same-export trace،strict shader receipt،rehash داخل rollback guard. لا native wiring أو actual retained original install أو Unity/game/device/XAPK. G0–G6 مفتوحة.
 
 
+- **G5/P08 retained CLI ACTUAL PASS** [48254321586/job148132163439](https://github.com/alwansan/raf/actions/runs/48254321586)،head e2f9bc4، [الإيصال](sessions/20261209-postfx-histogram-retained-cli-actual-48254321586.json):9+14+9=32/32،receipt/rollback/CLI help وguards48254321391/48254321406 PASS. authored only.
+- **G5/P08 one-kernel native source WIRED / guard + actual export PREPARED** [الإيصال](sessions/20261209-postfx-histogram-native-one-kernel-prepared.json):استبدال الاستدعاء القديم فقط،absolute paths وw1-original (3/3 owners)،fresh strict shader receipt،pinned proofs،aggregate مستقل؛5 ضوابط structural جديدة،full export واحد لإثبات retained compute الحقيقي بنفس command،لا إعادة احتساب14 shader كإنجاز جديد. native request trigger unchanged. لا actual native install أو game/device/XAPK. G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

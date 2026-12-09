@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_POSTFX_HISTOGRAM_RETAINED_CLI_AUTHORED_GUARD_PASS",
+  "date": "2026-12-09",
+  "run": 48254321586,
+  "job": 148132163439,
+  "head": "e2f9bc4e13c7fd3cf76597b5176be8358f36442f",
+  "conclusion": "success",
+  "controls_passed": [
+    9,
+    14,
+    9
+  ],
+  "total_passed": 32,
+  "new_controls": 9,
+  "plan_guard": 48254321391,
+  "runner_guard": 48254321406,
+  "guards_pass": true,
+  "receipt_pins_pass": true,
+  "rollback_revalidate_inside_transaction_pass": true,
+  "cli_help_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_only": true,
+  "actual_original_install": false,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

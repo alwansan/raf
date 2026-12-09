@@ -46,10 +46,11 @@ class NativeExactPostfx(unittest.TestCase):
     def test_compute_and_other_vendors_preserved(self):
         a=self.text.index("python3 -m scripts.restore_tmp_shaders --project")
         b=self.text.index("python3 -B -m scripts.gt_install_exact_postfx_shaders")
-        c=self.text.index("python3 -m scripts.restore_postfx_compute --project")
+        c=self.text.index("python3 -B -m scripts.gt_install_exact_postfx_histogram_cli")
         d=self.text.index("python3 -m scripts.restore_volumetric_shaders --project")
         self.assertTrue(a<b<c<d)
-        self.assertEqual(self.text.count("python3 -m scripts.restore_postfx_compute --project"),1)
+        self.assertEqual(self.text.count("python3 -B -m scripts.gt_install_exact_postfx_histogram_cli"),1)
+        self.assertNotIn("python3 -m scripts.restore_postfx_compute --project",self.text)
     def test_only_aggregate_uploaded(self):
         block=self.text.split("- name: Retain only admitted exact PostFX native installation aggregate",1)[1].split("\n      - name: ",1)[0]
         self.assertIn("if: always()",block)
@@ -62,3 +63,65 @@ class NativeExactPostfx(unittest.TestCase):
         self.assertNotIn("scripts/",trigger)
         self.assertNotIn("raft-unity-editor-android-import.yml",trigger)
         self.assertIn('test "$NATIVE_REQUESTED" = "true"',self.text)
+
+class NativeExactHistogram(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text=WORKFLOW.read_text(encoding="utf-8")
+        cls.block=cls.text.split("- name: Restore exact one-kernel original PostFX histogram after admitted shader includes",1)[1].split("\n      - name: ",1)[0]
+    def test_exact_cli_only(self):
+        self.assertEqual(self.text.count("python3 -B -m scripts.gt_install_exact_postfx_histogram_cli"),1)
+        self.assertNotIn("python3 -m scripts.restore_postfx_compute --project",self.text)
+        self.assertIn("set -euo pipefail",self.block)
+        self.assertNotIn("|| true",self.block)
+        self.assertNotIn("continue-on-error",self.block)
+        self.assertLess(self.text.index("python3 -B -m scripts.gt_install_exact_postfx_shaders"),self.text.index("python3 -B -m scripts.gt_install_exact_postfx_histogram_cli"))
+    def test_pinned_receipts_and_tools(self):
+        for path,pin in (
+            ("clients/GT/sessions/20261209-postfx-histogram-original-identity-actual-48248878424.json","49ba51a82796992515d66201405e8287d3075f5f"),
+            ("clients/GT/sessions/20261209-postfx-histogram-retained-controls-actual-48250035188.json","76ba4ad1129e92efa9ffe3ef96fa27010ddae925"),
+            ("clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json","182e388a687de63ed286e02ef39a13447c47936d"),
+            ("clients/GT/sessions/20261209-postfx-histogram-retained-cli-actual-48254321586.json","eb07e8007c3fd5811619d40adc496a5abaed46d7"),
+            ("scripts/gt_install_exact_postfx_histogram_cli.py","0df40bf5d4317d9f30b8eb0622e124ac641cc437"),
+            ("scripts/gt_install_exact_postfx_histogram.py","ca9096fe22061ef4fc8e1511fec444f07f4ba882"),
+        ):
+            self.assertEqual(blob(ROOT/path),pin)
+            marker='test "$(git hash-object '+path+')" = '+pin
+            self.assertIn(marker,self.block)
+            self.assertLess(self.block.index(marker),self.block.index("python3 -B -m scripts.gt_install_exact_postfx_histogram_cli"))
+        r=json.loads((ROOT/"clients/GT/sessions/20261209-postfx-histogram-retained-cli-actual-48254321586.json").read_text())
+        self.assertEqual((r["run"],r["conclusion"],r["total_passed"]),(48254321586,"success",32))
+        self.assertFalse(r["actual_original_install"])
+    def test_absolute_same_export_and_fresh_shader_receipt(self):
+        for arg in (
+            '--source "$RUNNER_TEMP/w1-original/Raft_Data"',
+            '--zip2 "$GITHUB_WORKSPACE/zip2-original"',
+            '--project "$RUNNER_TEMP/project/ExportedProject"',
+            '--trace "$RUNNER_TEMP/private-export-lineage.json"',
+            '--retained "$RUNNER_TEMP/gt-native-exact-postfx-install.json"',
+            '--vendor-manifest "$GITHUB_WORKSPACE/config/postfx-v1-shader-sources.json"',
+            '--backup "$RUNNER_TEMP/original-postfx-compute"',
+            '--output "$RUNNER_TEMP/gt-native-exact-postfx-histogram.json"',
+            '--identity-receipt "$GITHUB_WORKSPACE/clients/GT/sessions/20261209-postfx-histogram-original-identity-actual-48248878424.json"',
+            '--controls-receipt "$GITHUB_WORKSPACE/clients/GT/sessions/20261209-postfx-histogram-retained-controls-actual-48250035188.json"',
+            '--numeric-receipt "$GITHUB_WORKSPACE/clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json"',
+        ):
+            self.assertIn(arg,self.block)
+        self.assertIn("RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'",self.text)
+        self.assertNotIn('--source "$RUNNER_TEMP/input/Raft_Data"',self.block)
+    def test_original_owner_cache_covers_all_compute_owners(self):
+        from scripts.gt_compute_typed_program_census import OWNERS
+        from scripts.w1_full_engine_sources import pins
+        self.assertEqual(len(OWNERS),3)
+        self.assertEqual(sum(x[0] for x in OWNERS.values()),236709884)
+        self.assertEqual({k:pins()["Raft_Data/"+k] for k in OWNERS},OWNERS)
+    def test_independent_aggregate_and_upload(self):
+        self.assertIn('q["status"]=="RETAINED_ONE_KERNEL_HISTOGRAM_EXACT_EXPORT"',self.block)
+        self.assertIn('==(3,9,1,7200000)',self.block)
+        for field in ("actual_original_install","original_guid_imported","original_runtime_verified","source_and_trace_rehashed"):
+            self.assertIn('"'+field+'"',self.block)
+        upload=self.text.split("- name: Retain only admitted exact PostFX histogram native aggregate",1)[1].split("\n      - name: ",1)[0]
+        self.assertIn("if: always()",upload)
+        self.assertIn("path: ${{ runner.temp }}/gt-native-exact-postfx-histogram.json",upload)
+        self.assertNotIn("original-postfx-compute",upload)
+        self.assertNotIn("private-export-lineage",upload)
