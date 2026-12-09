@@ -15,5 +15,19 @@
   "production": false,
   "device": false,
   "XAPK": false,
-  "all_gates_open": true
+  "all_gates_open": true,
+  "run": 48319202579,
+  "job": 148356781120,
+  "runner_guard": 48319202494,
+  "runner_guard_conclusion": "success",
+  "observed_preflight": {
+    "status": "in_progress",
+    "authenticated_inputs_and_controls": "success",
+    "authored_fixture_staged": "success",
+    "activation_inputs_present": "success",
+    "pinned_editor_image": "in_progress",
+    "unity_bundle": "pending",
+    "serialized_reflection": "pending",
+    "cleanup": "pending"
+  }
 }
