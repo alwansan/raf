@@ -1,0 +1,20 @@
+{
+  "status": "ACTUAL_PROACTIVE_LEDGER_ARCHIVE_03_GUARD_PASS",
+  "date": "2026-12-09",
+  "run": 48257221348,
+  "job": 148141821736,
+  "head": "34c3f7e1234783d38bf2b4e7dd8e146dce8a00d3",
+  "conclusion": "success",
+  "archive": "ledger/20261209-common-03.json",
+  "archive_blob": "af30a48ee7c4a91722ac103e6e68f0f492dc599d",
+  "archived_values": 15,
+  "parts": 30,
+  "limits_unchanged": true,
+  "source_device_consistency_pass": true,
+  "entrypoint_links_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

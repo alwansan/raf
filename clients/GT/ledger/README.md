@@ -56,3 +56,5 @@ Plan Guard 46595241147 on 8a2335a0 completed successfully after the seven-row mi
 2026-12-09: Plan Guard 48213772887/job147996298616 PASS 11/11 on c3a95ee; all original source/device checks and entrypoint links retained after eight-value archive, 29 parts; [actual receipt](../sessions/20261209-ledger-proactive-archive-02-actual-48213772887.json).
 
 2026-12-09: Proactive archive of 15 raw-identical completed historical SH/G4 checkpoints into `ledger/20261209-common-03.json` (blob `af30a48ee7c4a91722ac103e6e68f0f492dc599d`, 16799 bytes); exact raw value-token and logical roundtrip before active checkpoint update; plan/state 256107/246781 -> 241183/231857 bytes; 29 -> 30 parts. Original 256 KiB/32-part limits, all prior manifests and guard code unchanged. [Prepared receipt](../sessions/20261209-ledger-proactive-archive-03-prepared.json); guard revalidation pending.
+
+2026-12-09: Plan Guard 48257221348/job148141821736 PASS on 34c3f7e, 30 parts, original limits and source/device checks retained; [actual receipt](../sessions/20261209-ledger-proactive-archive-03-actual-48257221348.json).

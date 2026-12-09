@@ -187,6 +187,11 @@
 - **Ledger archive PREPARED** [الإيصال](sessions/20261209-ledger-proactive-archive-03-prepared.json):15 قيم تاريخية متطابقة حرفيًا،[جزء السجل](ledger/20261209-common-03.json)،29→30 أجزاء، plan/state 256107/246781→241183/231857 bytes،raw/logical roundtrip،حدود وحماية unchanged،guard مطلوب. G0–G6 مفتوحة،لا game/device/XAPK.
 
 
+- **G5/P08 retained one-kernel full export ACTUAL PASS** [48255777611/job148137005803](https://github.com/alwansan/raf/actions/runs/48255777611)، headfb73158،artifact16261436823، [الإيصال](sessions/20261209-postfx-histogram-native-one-kernel-retained-actual-48255777611.json):134 files/7532909297B،14/14 retained shader/no fallback،EyeHistogram actual retained 1 kernel،3 owners/9 objects،original export GUID/type2/7200000 محفوظ،exact backup/delta/unique Resources وrehash،independent/cleanup/guards PASS. native-equivalent retained export،لا actual full native build أو Unity جديد أو runtime/game/device/XAPK. لا تكرار.
+- **Ledger archive ACTUAL PASS** [48257221348/job148141821736](https://github.com/alwansan/raf/actions/runs/48257221348)، head34c3f7e، [الإيصال](sessions/20261209-ledger-proactive-archive-03-actual-48257221348.json):plan/state وentrypoint PASS،30 أجزاء،حدود unchanged.
+- **G2/G6 original-to-export quality PREPARED** [الإيصال](sessions/20261209-original-export-quality-settings-prepared.json):13+19 ضابطًا،exact source class47 prior replay،16 حقلا،unique tier-name join/order/missing/unknown/float32،current وplatform defaults serialized فقط،full export قبل أي restorer،لا إعادة تثبيت PostFX أو تعديل جودة/Unity/game/device/XAPK. G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

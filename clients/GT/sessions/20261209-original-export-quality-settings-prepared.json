@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_ORIGINAL_FULL_EXPORT_QUALITY_SETTINGS_COMPARISON",
+  "date": "2026-12-09",
+  "base": "34c3f7e1234783d38bf2b4e7dd8e146dce8a00d3",
+  "source": "scripts/gt_original_export_quality_settings.py",
+  "source_blob": "5da9473ae9b3e5d5e0b01de62b149518ae8e22fd",
+  "workflow": ".github/workflows/raft-gt-original-export-quality-settings.yml",
+  "prior_source_run": 48204153247,
+  "prior_source_receipt": "clients/GT/sessions/20261209-original-global-quality-aniso-actual-48204153247.json",
+  "prior_export_run": 48255777611,
+  "prior_export_receipt": "clients/GT/sessions/20261209-postfx-histogram-native-one-kernel-retained-actual-48255777611.json",
+  "planned_prior_controls": 13,
+  "planned_new_controls": 19,
+  "scope": "Compare unmodified full-export class47 YAML vs pinned original class47 data and exact prior summary. 16 bounded scalar fields, unique exact tier-name matching independent of order, source-only/export-only tiers, missing/unknown/distinct fields, float32 precision and explicit current/platform selection as serialized. No name or payload output. One fresh full export for new decision only, no PostFX rerun or shader mutation, no Unity or Player. No quality edit without actual comparison.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
