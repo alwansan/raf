@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 reference pointer call structure ACTUAL diagnostic PASS** [48374771337/job148556382524](https://github.com/alwansan/raf/actions/runs/48374771337)،head b4f412d6،artifact16319541223،[الإيصال](sessions/20261209-volumetric-original-pointer-call-structure-actual-48374771337.json):prior census exact،7 sites/50 barrier events/3 groups،0 admitted by existing calibrations. 44 events/6 sites use integer Function-pointer selector to OpSwitch251 and float-vector return,7/24 blocks,16/84 direct Uniform-chain reads and1 formal load per callee,0 direct stores/nested calls observed;6 events/1 site void single-block wrapper with8 nested calls and Private/Function read/write. Independent/cleanup/runner48374771135 PASS. Next source-free typed switch Uniform accessor and complete read-only opcode boundary calibration; no original gate relaxation/dataflow proof/Unity/production/game/device/XAPK،G0–G6 مفتوحة.
+
+
 - **G5/P08 reference pointer call structure PREPARED** [48374771337](https://github.com/alwansan/raf/actions/runs/48374771337)،head b4f412d6،[الإيصال](sessions/20261209-volumetric-original-pointer-call-structure-prepared.json):7 exact sites/50 barrier events, prior reference census exact, anonymous groups by CFG/terminators/merges, pointer parameter type and root provenance, callee memory operations and calibrated whole-root/diamond classifier decisions. No original IDs/effects exported or original barrier relaxation/Unity/production/game/device/XAPK; actual CI required،G0–G6 مفتوحة.
 
 
