@@ -85,7 +85,7 @@ def calibrate(output):
         'OpEntryPoint Vertex %100 "main" %30\nOpDecorate %30 BuiltIn Position')
     header=header.replace("%20 = OpVariable", "%16 = OpTypePointer Output %4\n%30 = OpVariable %16 Output\n%20 = OpVariable",1)
     source=header+function(100,"OpStore %22 %11\n%110 = OpFunctionCall %1 %200")+function(200,
-        "%300 = OpLoad %4 %22\nOpStore %30 %300\n%301 = OpLoad %4 %22\nOpStore %30 %301")
+        "%300 = OpLoad %4 %22\n%301 = OpLoad %4 %22\nOpStore %30 %300\nOpStore %30 %301")
     with tempfile.TemporaryDirectory(prefix="gt-private-overlay-authored-") as d:
         tmp=Path(d);asm=tmp/"overlay.spvasm";binary=tmp/"overlay.spv"
         asm.write_text(source,encoding="ascii")
