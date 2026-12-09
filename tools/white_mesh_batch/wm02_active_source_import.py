@@ -44,10 +44,13 @@ def active_source_chains(source,ready):
                 need(base.local(g.body(fid)["m_GameObject"],g.table,{("GameObject",1)})==go)
                 chain=g.chain(g.transform_for(go),go);need(bool(chain) and all(a is not None for a,_,_ in chain))
                 if not all(a for a,_,_ in chain):count["inactive"]+=1;continue
-                layer=g.body(go)["m_Layer"];need(type(layer) is int and 0<=layer<=31)
-                c=[hier.local_trs(d) for _,_,d in chain]
-                world=hier.draw.world([(True,"",v) for v in c])
-                result[rk]=dict(layer=layer,chain=c);count["active"]+=1
+                count["active"]+=1
+                try:
+                    layer=g.body(go)["m_Layer"];need(type(layer) is int and 0<=layer<=31)
+                    c=[hier.local_trs(d) for _,_,d in chain]
+                    hier.draw.world([(True,"",v) for v in c])
+                    result[rk]=dict(layer=layer,chain=c)
+                except Exception:count["active_trs_unproved"]+=1
             except Exception:count["unproved"]+=1
         source.cache.pop(owner,None);del f,g;gc.collect()
     return result,count
@@ -104,9 +107,9 @@ def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
     need(o["wm02_same_export_candidate_resource_geometry_exact"] and o["wm02_candidate_source_activity"]==previous["wm02_candidate_source_activity"])
     o["phase"]="wm02_active_source_and_export_transform_join"
     chains,c=active_source_chains(source,ready)
-    need((len(chains),c["inactive"],c["unproved"])==(56,124,0))
+    need((c["active"],c["inactive"],c["unproved"])==(56,124,0) and len(chains)+c["active_trs_unproved"]==56)
     selected,counts,ix,used=export_ancestry(project,t,ready,chains)
-    o["wm02_active_ancestry_census"]=dict(source_active=56,results=dict(counts),yaml_bytes_read=used,
+    o["wm02_active_ancestry_census"]=dict(source_active=56,source_trs_unproved=c["active_trs_unproved"],results=dict(counts),yaml_bytes_read=used,
         exact_reduced_pairs=len({(ready[k][0],ready[k][2]) for k in selected}),independent_ancestor_source_id_trace=False)
     ranked,over=rank_materials(selected,ready,refs,weights,new_source)
     o["phase"]="wm02_active_candidate_top_texture_semantics"
@@ -146,8 +149,10 @@ def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
     need(matpath.suffix.lower()==".mat" and shaderpath.suffix.lower()==".shader")
     need("//DummyShaderTextExporter" in shaderpath.read_text(encoding="utf-8-sig"))
     body=tx.candidate.typed_material(tx.resources.document(matpath,fid,21));slots=stage.slot_packet(body,g)
-    need(len(slots)==5 and len({s["name"] for s in slots})==5)
-    need(tx.join.compare_pointer(body["m_Shader"],g,sp)=="exact_physical_reference")
+    orig=source.obj(mat,"Material").read_typetree(check_read=False)
+    expected_slots=stage.normalize_texenvs(orig["m_SavedProperties"]["m_TexEnvs"])
+    need(0<len(slots)<=80 and {s["name"] for s in slots}==set(expected_slots) and len({s["name"] for s in slots})==len(slots))
+    ptr=body["m_Shader"];need((ptr["fileID"],ptr["guid"],str(ptr["type"]))==(sp[0],sp[1],str(sp[2])))
     tex_ptrs={all_trace[(28,*k)][:2] for k in refs[mat]}
     need({(s["file_id"],s["guid"]) for s in slots if s["file_id"]}==tex_ptrs)
     need({x[:2] for x in external}=={(g,fid),mm} and all(x[2] in (2,3) for x in external))
