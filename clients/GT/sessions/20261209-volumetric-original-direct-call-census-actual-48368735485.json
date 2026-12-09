@@ -1,0 +1,122 @@
+{
+  "status": "ACTUAL_REFERENCE_DIRECT_CALL_CENSUS_DIAGNOSTIC_PASS",
+  "date": "2026-12-09",
+  "head": "a8c05afa8abac47dde8c870f9182e7147b218cc2",
+  "run": 48368735485,
+  "job": 148534737392,
+  "artifact": 16315299808,
+  "runner_guard": 48368734794,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "dcdfffa3f456c9af5493a25456327c97e8fb82ad",
+  "workflow_blob": "836c3a61e29640079046cbea7d57b982dcf19c68",
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "evidence": "Exact completed job aggregate checked against successful job and artifact metadata; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "barrier_relaxation_applied": false,
+    "calibration_run": 48366769788,
+    "device": false,
+    "integration_replay_exact": true,
+    "negative_nonuse_proven": false,
+    "original_numeric_visual_verified": false,
+    "original_tracer_changed": false,
+    "prior_run": 48358857319,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "reference_pair_exact": true,
+    "runtime_parameter_semantics_verified": false,
+    "selected_ordinal": 12,
+    "stage_rows": [
+      {
+        "barrier_events_by_class": {
+          "pointer_parameter": 44,
+          "unsupported_type": 6
+        },
+        "barrier_events_by_storage": {
+          "6": 14,
+          "7": 36
+        },
+        "barrier_events_by_storage_and_class": {
+          "6:pointer_parameter": 8,
+          "6:unsupported_type": 6,
+          "7:pointer_parameter": 36
+        },
+        "barrier_events_mapped": 50,
+        "barrier_relaxation_applied": false,
+        "call_sites": 10,
+        "classification": {
+          "pointer_parameter": 9,
+          "unsupported_type": 1
+        },
+        "direct_load_pointer_storage_occurrences_per_call": {
+          "2": 400,
+          "6": 6,
+          "7": 21
+        },
+        "direct_store_pointer_storage_occurrences_per_call": {
+          "6": 4,
+          "7": 17
+        },
+        "distinct_barrier_call_sites": 7,
+        "distinct_callees": 4,
+        "functions": 5,
+        "model": 0,
+        "opaque_call_barrier_events": 50,
+        "pointer_parameter_storage_occurrences": {
+          "7": 9
+        },
+        "prior_reference_trace_exact": true,
+        "pure_call_admission_is_structural_only": true,
+        "signature_and_body_features": {
+          "callee_direct_load": 10,
+          "callee_direct_store": 2,
+          "callee_nested_call": 2,
+          "callee_non_single_block": 8,
+          "pointer_parameter_calls": 9,
+          "signature_exact": 10
+        }
+      },
+      {
+        "call_sites": 3,
+        "classification": {
+          "pointer_parameter": 2,
+          "unsupported_type": 1
+        },
+        "direct_load_pointer_storage_occurrences_per_call": {
+          "0": 4,
+          "2": 24,
+          "6": 6,
+          "7": 15
+        },
+        "direct_store_pointer_storage_occurrences_per_call": {
+          "6": 3,
+          "7": 10
+        },
+        "distinct_callees": 3,
+        "functions": 4,
+        "model": 4,
+        "pointer_parameter_storage_occurrences": {
+          "7": 2
+        },
+        "pure_call_admission_is_structural_only": true,
+        "signature_and_body_features": {
+          "callee_direct_load": 3,
+          "callee_direct_store": 2,
+          "callee_nested_call": 2,
+          "callee_non_single_block": 1,
+          "pointer_parameter_calls": 2,
+          "signature_exact": 3
+        }
+      }
+    ],
+    "status": "OBSERVED_REFERENCE_DIRECT_CALL_CENSUS",
+    "validated_reference_modules": 2
+  },
+  "next": "Source-free typed Function-pointer effect calibration first: direct scalar/vector loads/stores, read-only and definite writes, ordered same-root aliases, unknown pointer and nested/CFG/aggregate effects rejected. Prior 44/50 pointer-class barrier events are not proved writes or safe; 8/10 vertex call sites have non-single-block callees. Do not relax original trace yet; do not equate call classification with visual repair.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
