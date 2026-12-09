@@ -30,6 +30,26 @@ def history():
     need(all(not z[k] for k in ("actual_gpu_descriptor_values_verified","actual_uniform_values_verified","black_root_cause_verified","original_runtime_parity_verified")))
     return z
 
+def actual_history():
+    old=history()
+    p=load(Path("clients/WHITE_MESH/actual-48388819326.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+        (48388819326,148606608174,"9b058a696912113df0820541d6411c31f7e42d86","success",7,7))
+    need(p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16328336092)
+    need(p["artifact"]["sha256"]=="ef47aac06f3b107ae9e4aa7ba1b1a5fbdb748f7af38893deba7ad081e5b6f269")
+    need(q["status"]=="AUTHORED_WM02_CASE2_UNIFORM_METADATA_CONTROLS" and q["controls"]==7 and q["errors"]==q["failures"]==0)
+    need(all(q[k] is False for k in ("actual_selected_metadata_audited","actual_uniform_values_verified","black_root_cause_verified","game_runtime","XAPK")))
+    return old
+
+def gate_inventory(current):
+    old=actual_history()
+    need(current==old)
+    return old
+
+def audit(*args,**kwargs):
+    actual_history()
+    return inventory.audit(*args,**kwargs,uniform_audit=audit_selected)
+
 def name(n):
     need(type(n) is str and 0<len(n)<=512 and not any(c in n for c in ("\0","\r","\n")))
     return n
