@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_G4_EXTERNAL_GAMEOBJECT_IDENTITY",
+  "date": "2026-12-09",
+  "base": "950ecfab9bdcb319265c8add46a0b1a4eb2a5c38",
+  "prior_run": 48215208427,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-residual-source-join-actual-48215208427.json",
+  "prior_blob": "a8b30cf72d9c18695f6469444543457168bad91d",
+  "hook": "scripts/gt_patch_scene_gameobject_lineage.py",
+  "source": "scripts/gt_original_scene_external_gameobject_identity.py",
+  "driver": "scripts/gt_original_scene_external_gameobject_identity_actual.py",
+  "workflow": ".github/workflows/raft-gt-original-scene-external-gameobject-identity.yml",
+  "planned_new_controls": 13,
+  "scope": "One private same-instance export. Add separate class1 trace only from ExportableAssets of exportable collections using exact exporter pointer API; no change to prior trace, original source or runtime. Exact prior original field roundtrip + class1 source and native header replay. Match unique exact export tuple to same SHA-authenticated original owner/path ID. No names or class-only admission. Partition absent/ambiguous/invalid/mismatched/exact, independent verifier and cleanup. Additional script compiled identity remains open.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,462 @@
+{
+  "status": "ACTUAL_G4_EXTERNAL_RESIDUAL_SOURCE_JOIN_PASS",
+  "date": "2026-12-09",
+  "run": 48215208427,
+  "job": 148001151648,
+  "head": "a6714426157f098353ce064407fccc3323d1431a",
+  "artifact": 16242917434,
+  "conclusion": "success",
+  "new_controls_passed": 12,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48215208223,
+  "runner_guard": 48215208344,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "original_export_unchanged": true,
+    "prior_residual": {
+      "XAPK": false,
+      "additional_importer_identity_verified": false,
+      "all_external_dependencies_verified": false,
+      "alternate_columns": [
+        "none",
+        "same_guid_other_local_same_type",
+        "same_guid_same_local_other_type",
+        "same_guid_other_local_other_type",
+        "mixed"
+      ],
+      "alternate_distinct": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alternate_occurrences": [
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alternate_tuple_admitted": false,
+      "compiled_script_reverified_this_run": false,
+      "device": false,
+      "direct_consumer_occurrences": [
+        9,
+        0
+      ],
+      "external_runtime_resolution_verified": false,
+      "nonexportable_shape_columns": [
+        "not_unique_explicit_false",
+        "invalid_class_or_source",
+        "monoscript_shape",
+        "other_class_shape"
+      ],
+      "nonexportable_shape_distinct": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "nonexportable_shape_occurrences": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "original_consumer_source_rows": 9,
+      "original_export_unchanged": true,
+      "original_scene_loaded": false,
+      "original_script_destination_replayed": true,
+      "original_script_source_rows": 9,
+      "other_visited_occurrences": [
+        0,
+        4
+      ],
+      "physical_class_columns": [
+        "unavailable_or_ambiguous",
+        "native_class_114",
+        "native_class_115",
+        "native_class_72",
+        "other_native_class"
+      ],
+      "physical_class_distinct": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "physical_class_occurrences": [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "physical_class_original_source_verified": false,
+      "physical_selected_files_rehashed": 8,
+      "prior_boundary_replayed": true,
+      "prior_closure_replayed": true,
+      "production": false,
+      "residual_distinct": [
+        1,
+        1
+      ],
+      "residual_occurrences": [
+        9,
+        4
+      ],
+      "residual_type_rows": [
+        2,
+        3
+      ],
+      "scene_count": 3,
+      "scene_residual_partitions": [
+        {
+          "XAPK": false,
+          "additional_importer_identity_verified": false,
+          "alternate_columns": [
+            "none",
+            "same_guid_other_local_same_type",
+            "same_guid_same_local_other_type",
+            "same_guid_other_local_other_type",
+            "mixed"
+          ],
+          "alternate_distinct": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alternate_occurrences": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alternate_tuple_admitted": false,
+          "device": false,
+          "direct_consumer_occurrences": [
+            3,
+            0
+          ],
+          "external_runtime_resolution_verified": false,
+          "nonexportable_shape_columns": [
+            "not_unique_explicit_false",
+            "invalid_class_or_source",
+            "monoscript_shape",
+            "other_class_shape"
+          ],
+          "nonexportable_shape_distinct": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonexportable_shape_occurrences": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_scene_loaded": false,
+          "other_visited_occurrences": [
+            0,
+            0
+          ],
+          "physical_class_columns": [
+            "unavailable_or_ambiguous",
+            "native_class_114",
+            "native_class_115",
+            "native_class_72",
+            "other_native_class"
+          ],
+          "physical_class_distinct": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "physical_class_occurrences": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "physical_class_original_source_verified": false,
+          "production": false,
+          "residual_distinct": [
+            1,
+            0
+          ],
+          "residual_occurrences": [
+            3,
+            0
+          ],
+          "residual_type_rows": [
+            2,
+            3
+          ]
+        },
+        {
+          "XAPK": false,
+          "additional_importer_identity_verified": false,
+          "alternate_columns": [
+            "none",
+            "same_guid_other_local_same_type",
+            "same_guid_same_local_other_type",
+            "same_guid_other_local_other_type",
+            "mixed"
+          ],
+          "alternate_distinct": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alternate_occurrences": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alternate_tuple_admitted": false,
+          "device": false,
+          "direct_consumer_occurrences": [
+            3,
+            0
+          ],
+          "external_runtime_resolution_verified": false,
+          "nonexportable_shape_columns": [
+            "not_unique_explicit_false",
+            "invalid_class_or_source",
+            "monoscript_shape",
+            "other_class_shape"
+          ],
+          "nonexportable_shape_distinct": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonexportable_shape_occurrences": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_scene_loaded": false,
+          "other_visited_occurrences": [
+            0,
+            0
+          ],
+          "physical_class_columns": [
+            "unavailable_or_ambiguous",
+            "native_class_114",
+            "native_class_115",
+            "native_class_72",
+            "other_native_class"
+          ],
+          "physical_class_distinct": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "physical_class_occurrences": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "physical_class_original_source_verified": false,
+          "production": false,
+          "residual_distinct": [
+            1,
+            0
+          ],
+          "residual_occurrences": [
+            3,
+            0
+          ],
+          "residual_type_rows": [
+            2,
+            3
+          ]
+        },
+        {
+          "XAPK": false,
+          "additional_importer_identity_verified": false,
+          "alternate_columns": [
+            "none",
+            "same_guid_other_local_same_type",
+            "same_guid_same_local_other_type",
+            "same_guid_other_local_other_type",
+            "mixed"
+          ],
+          "alternate_distinct": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alternate_occurrences": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alternate_tuple_admitted": false,
+          "device": false,
+          "direct_consumer_occurrences": [
+            3,
+            0
+          ],
+          "external_runtime_resolution_verified": false,
+          "nonexportable_shape_columns": [
+            "not_unique_explicit_false",
+            "invalid_class_or_source",
+            "monoscript_shape",
+            "other_class_shape"
+          ],
+          "nonexportable_shape_distinct": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "nonexportable_shape_occurrences": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "original_scene_loaded": false,
+          "other_visited_occurrences": [
+            0,
+            4
+          ],
+          "physical_class_columns": [
+            "unavailable_or_ambiguous",
+            "native_class_114",
+            "native_class_115",
+            "native_class_72",
+            "other_native_class"
+          ],
+          "physical_class_distinct": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "physical_class_occurrences": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "physical_class_original_source_verified": false,
+          "production": false,
+          "residual_distinct": [
+            1,
+            1
+          ],
+          "residual_occurrences": [
+            3,
+            4
+          ],
+          "residual_type_rows": [
+            2,
+            3
+          ]
+        }
+      ],
+      "status": "OBSERVED_G4_EXTERNAL_RESIDUAL_EXPORT_ONLY",
+      "unity": false,
+      "visited_documents": 192
+    },
+    "production": false,
+    "source_join": {
+      "XAPK": false,
+      "additional_script_compiled_identity_verified": false,
+      "additional_script_distinct_tuples": 1,
+      "additional_script_exact_export_path": true,
+      "additional_script_exact_metadata_count": 1,
+      "additional_script_references": 4,
+      "additional_script_source_auth_categories": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "additional_script_source_providers_rehashed": 1,
+      "consumer_providers_rehashed": 3,
+      "device": false,
+      "distinct_original_target_pointers": 1,
+      "field_columns": [
+        "export_base_field",
+        "nested_or_multiple",
+        "generated_layout_unavailable",
+        "field_schema_unmatched",
+        "whole_object_roundtrip_failed",
+        "known_compute_or_script_mismatch",
+        "source_pointer_unresolved",
+        "exact_source_pointer"
+      ],
+      "field_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "managed_providers_rehashed": 151,
+      "original_runtime_binding_verified": false,
+      "physical_unity_class_id": 1,
+      "production": false,
+      "source_export_resource_identity_verified": false,
+      "target_class_columns": [
+        "owner_missing_or_digest",
+        "source_object_absent",
+        "source_class_mismatch",
+        "source_class_matches_physical"
+      ],
+      "target_class_counts": [
+        0,
+        0,
+        0,
+        9
+      ],
+      "target_providers_rehashed": 1
+    },
+    "source_rehashed": true,
+    "status": "OBSERVED_G4_EXTERNAL_RESIDUAL_SOURCE_JOIN",
+    "unity": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Nine direct exact original fields resolve to one original GameObject (class1); physical YAML class1 matches, not yet source/export identity. Four additional script references have authenticated original metadata and exact export path, not compiled identity. Extend same-instance lineage to actual exportable GameObject rows and prove exact source/export tuple; do not use name/class equivalence."
+}

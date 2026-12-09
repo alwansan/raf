@@ -19,17 +19,20 @@ jobs:
         with:
           persist-credentials: false
           lfs: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            config
-            clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json
+            /scripts/
+            /config/
+            /clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json
       - name: Admit prior official vendor evidence and authored controls
         run: |
           set -euo pipefail
-          test ! -e Raft
-          test "$(git hash-object clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json)" = 23d3379b7c9a0f6fd597d78317d84e34a44ec019
-          test "$(git hash-object config/postfx-v1-shader-sources.json)" = b5fbb035c537c94e6ddd80d17e1960587a5ebedc
-          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 27c2b01bf387a8c24b0b7f5fe9bf81bffb6b290a
+          test ! -e Raft || { echo GT_POSTFX_PREFLIGHT_UNEXPECTED_SOURCE; exit 1; }
+          echo GT_POSTFX_PREFLIGHT_NO_SOURCE_PASS
+          test "$(git hash-object clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json)" = 23d3379b7c9a0f6fd597d78317d84e34a44ec019 || { echo GT_POSTFX_PREFLIGHT_RECEIPT_PIN; exit 1; }
+          test "$(git hash-object config/postfx-v1-shader-sources.json)" = b5fbb035c537c94e6ddd80d17e1960587a5ebedc || { echo GT_POSTFX_PREFLIGHT_VENDOR_PIN; exit 1; }
+          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 62a850c1f71e5aba12461ad64ec8027dd9987c1a || { echo GT_POSTFX_PREFLIGHT_OWNER_PIN; exit 1; }
+          echo GT_POSTFX_PREFLIGHT_PINS_PASS
           python3 -B - <<'PY'
           import json
           from pathlib import Path
