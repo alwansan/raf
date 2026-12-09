@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_REFERENCE_DIRECT_CALL_CENSUS",
+  "date": "2026-12-09",
+  "head": "a8c05afa8abac47dde8c870f9182e7147b218cc2",
+  "source": "tools/gt_volumetric_unity/original_direct_call_census.py",
+  "source_blob": "dcdfffa3f456c9af5493a25456327c97e8fb82ad",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-direct-call-census.yml",
+  "workflow_blob": "836c3a61e29640079046cbea7d57b982dcf19c68",
+  "prior_run": 48358857319,
+  "calibration_run": 48366769788,
+  "expected_barrier_events": 50,
+  "expected_storage_counts": {
+    "6": 14,
+    "7": 36
+  },
+  "scope": "Authenticate prior reference reconstruction and replay exact safe integration aggregate, validate two reference modules Vulkan1.1, classify call signatures and storage classes with independent raw-ID disassembly type index. Observe exact existing opaque barrier line with Python trace hook, require unchanged returned trace and exact historical reference rows/counts, associate all 50 events to call sites privately. No Unity compile, no barrier relaxation, no runtime or output equivalence claim.",
+  "observed_runs": [
+    {
+      "id": 48368734794,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48368735485,
+      "name": "GT BilateralBlur reference direct call census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
