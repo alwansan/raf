@@ -47,6 +47,10 @@ namespace RaftIndependentProof
             if(reported || Time.unscaledTime<5f) return;
             reported=true;
             Mark("FIVE_SECONDS");
+            try {
+                System.IO.File.WriteAllText(System.IO.Path.Combine(Application.persistentDataPath,"canary-managed-ready.txt"),
+                    "RAFT_PROOF_CANARY_FILE run="+Run+" graphics="+SystemInfo.graphicsDeviceType+"\n");
+            } catch(Exception) { Debug.Log("RAFT_PROOF_CANARY_FILE_UNAVAILABLE run="+Run); }
             RaftAndroid.Diagnostics.AndroidRuntimeLog.Flush();
         }
 #endif
