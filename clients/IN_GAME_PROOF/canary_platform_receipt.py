@@ -5,7 +5,8 @@ from clients.IN_GAME_PROOF.guest_receipt import LINE,RUN
 from clients.IN_GAME_PROOF.canary_receipt import classify,read,MAX_BYTES
 
 PACKAGE="com.alwansan.raft.proofcanary"
-ARM_APIS={"VK":"Vulkan","GLES":"OpenGLES3"}
+ARM_APIS={"VK":"Vulkan","GLES":"OpenGLES3","VKX64":"Vulkan"}
+ARM_ABIS={"VK":"arm64-v8a","GLES":"arm64-v8a","VKX64":"x86_64"}
 PATTERNS={
     "native_unity_init":r"Initialize engine version|Unity version|UnityPlayer",
     "vulkan":r"\bVulkan\b",
@@ -21,7 +22,7 @@ PATTERNS={
 def inspect(log,activity,surfaces,marker,run,arm,before,after):
     if not RUN.fullmatch(run) or arm not in ARM_APIS:raise ValueError("invalid identity")
     stable=type(before) is int and before>0 and type(after) is int and before==after
-    transport=0;parsed=0;app_lines=0;unity_lines=0
+    transport=0;transport_end=0;parsed=0;app_lines=0;unity_lines=0
     counts={k:0 for k in PATTERNS}
     for line in log.splitlines():
         m=LINE.fullmatch(line)
@@ -29,6 +30,7 @@ def inspect(log,activity,surfaces,marker,run,arm,before,after):
         parsed+=1
         tag,msg=m[2].strip(),m[3].strip()
         if tag=="RaftProofTransport" and msg=="RAFT_PROOF_TRANSPORT run="+run+" arm="+arm:transport+=1
+        if tag=="RaftProofTransport" and msg=="RAFT_PROOF_TRANSPORT_END run="+run+" arm="+arm:transport_end+=1
         if not stable or int(m[1])!=before:continue
         app_lines+=1
         if tag=="Unity":unity_lines+=1
@@ -37,7 +39,7 @@ def inspect(log,activity,surfaces,marker,run,arm,before,after):
     foreground=sum(bool(re.search(r"\b(?:topResumedActivity|mResumedActivity|ResumedActivity)\b",line,re.I) and PACKAGE+"/" in line) for line in activity.splitlines())
     surface_count=sum(PACKAGE in line for line in surfaces.splitlines())
     exact_marker="RAFT_PROOF_CANARY_FILE run="+run+" graphics="+ARM_APIS[arm]+"\n"
-    return dict(arm=arm,expected_api=ARM_APIS[arm],pid_stable=stable,transport_marker_count=transport,
+    return dict(arm=arm,expected_api=ARM_APIS[arm],pid_stable=stable,transport_marker_count=transport,transport_end_marker_count=transport_end,
         threadtime_parsed_lines=parsed,app_log_lines=app_lines,unity_log_lines=unity_lines,
         app_signals={k:v for k,v in counts.items() if v},resumed_activity_observations=foreground,
         package_surface_count=surface_count,managed_file_exact=bool(stable and marker==exact_marker),
@@ -73,6 +75,9 @@ def main():
         return raw.decode("utf8","replace") if len(raw)<=limit else ""
     q=inspect(bounded("continuous.log",MAX_BYTES),bounded("activity.log",2*1024*1024),
         bounded("surfaces.log",1024*1024),bounded("managed.txt",1024),a.run,a.arm,a.pid_before,a.pid_after)
+    abis=re.findall(r"(?m)^\s*primaryCpuAbi=(arm64-v8a|x86_64)\s*$",bounded("package.log",2*1024*1024))
+    q["expected_abi"]=ARM_ABIS[a.arm]
+    q["primary_abi_exact"]=bool(abis and set(abis)=={ARM_ABIS[a.arm]})
     a.out.write_text(json.dumps(q,sort_keys=True)+"\n")
     print("RAFT_INDEPENDENT_CANARY_PLATFORM "+json.dumps(q,sort_keys=True))
 if __name__=="__main__":main()
