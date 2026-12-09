@@ -1,0 +1,62 @@
+{
+  "status": "ACTUAL_POSTFX_VENDOR_ANDROID_BUNDLE_PASS",
+  "date": "2026-12-09",
+  "run": 48225373576,
+  "job": 148035638695,
+  "head": "7334041aebe189a698ffee90673e0baf267216b1",
+  "artifact": 16247193655,
+  "conclusion": "success",
+  "controls_passed": 8,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48225373493,
+  "runner_guard": 48225373492,
+  "observed": {
+    "XAPK": false,
+    "all_variants_verified": false,
+    "bundle_bytes": 1060955,
+    "bundle_sha256": "4079973cab7d04279f3181999b14f2cf2e3f2e1a957aed8224426b654f20616b",
+    "device": false,
+    "editor_child_exit": 0,
+    "editor_phase": "complete",
+    "imported": 14,
+    "log_error_lines": 0,
+    "original_guid_verified": false,
+    "original_program_equivalence": false,
+    "post_errors": 0,
+    "pre_errors": 0,
+    "production": false,
+    "serialized_passes_counted": 69,
+    "staged_files_unchanged": 30,
+    "status": "OBSERVED_POSTFX_VENDOR_ANDROID_BUNDLE",
+    "target_columns": [
+      "missing",
+      "ambiguous",
+      "wrong_platform_or_empty_blob",
+      "unique_vulkan_nonempty_blob"
+    ],
+    "target_counts": [
+      0,
+      0,
+      0,
+      14
+    ],
+    "topology_columns": [
+      "unadmitted",
+      "different",
+      "exact_ordered_counts"
+    ],
+    "topology_counts": [
+      0,
+      0,
+      14
+    ]
+  },
+  "actual_observed": true,
+  "original_guid_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Prove exact source-linked original metadata and fileID imports with restored shaders copied during the authenticated same-export transaction, then Android Vulkan bundle. No original semantic or every variant proof."
+}

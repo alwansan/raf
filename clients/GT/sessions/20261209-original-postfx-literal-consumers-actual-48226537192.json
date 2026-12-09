@@ -1,0 +1,123 @@
+{
+  "status": "ACTUAL_ORIGINAL_POSTFX_LITERAL_CONSUMERS_PASS",
+  "date": "2026-12-09",
+  "run": 48226537192,
+  "job": 148039525912,
+  "head": "6ed4fcd08c67bca8fa34ec3a7758bbb177b85634",
+  "artifact": 16247248778,
+  "conclusion": "success",
+  "controls_passed": [
+    12,
+    11
+  ],
+  "prior_replayed_exact": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48226537113,
+  "runner_guard": 48226537161,
+  "observed": {
+    "status": "OBSERVED_ORIGINAL_POSTFX_MANAGED_FIND_BOUNDARY",
+    "method_bodies": 19118,
+    "instruction_count": 491490,
+    "vendor_targets": 14,
+    "candidate_sites": 81,
+    "site_columns": [
+      "direct_static_call",
+      "function_reference",
+      "other_reference",
+      "invalid_instance_opcode",
+      "unadmitted_api_shape"
+    ],
+    "site_counts": [
+      81,
+      0,
+      0,
+      0,
+      0
+    ],
+    "argument_columns": [
+      "exact_vendor_literal",
+      "other_literal",
+      "unknown"
+    ],
+    "argument_counts": [
+      0,
+      77,
+      4
+    ],
+    "distinct_vendor_targets_called": 0,
+    "target_literal_sites_any_context": 20,
+    "distinct_vendor_targets_literal_any_context": 14,
+    "original_assembly_executed": false,
+    "runtime_reachability_verified": false,
+    "runtime_shader_binding_verified": false,
+    "other_assemblies_or_native_excluded": false,
+    "original_identifiers_exported": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "consumer": {
+      "status": "OBSERVED_ORIGINAL_POSTFX_LITERAL_CONSUMERS",
+      "consumer_columns": [
+        "direct_shader_find",
+        "same_module_static_parameter_forward_candidate",
+        "same_module_nonvirtual_parameter_forward_candidate",
+        "same_module_typed_last_string_other",
+        "external_or_unresolved_typed_last_string",
+        "local_store",
+        "field_store",
+        "return_string",
+        "discard",
+        "other_or_unadmitted",
+        "control_boundary"
+      ],
+      "consumer_counts": [
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_target_counts": [
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_sites": 20,
+      "distinct_targets": 14,
+      "distinct_literal_owner_methods": 17,
+      "distinct_forward_candidate_callees": 0,
+      "runtime_reachability_verified": false,
+      "runtime_shader_binding_verified": false,
+      "whole_program_dataflow_verified": false,
+      "original_assembly_executed": false,
+      "original_identifiers_exported": false,
+      "production": false,
+      "device": false,
+      "XAPK": false
+    },
+    "source_rehashed": true,
+    "source_bytes": 3211776,
+    "vendor_names_from_pinned_public_blobs": true
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "All 20 exact target strings passed as last string operands to same-module methods in 17 owners; no simple direct final-parameter Shader.Find forwarding, not absence of consumers. Further interprocedural/static evidence optional, not blocking exact GUID import."
+}

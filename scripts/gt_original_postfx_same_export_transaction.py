@@ -68,7 +68,7 @@ def restore_candidates(project):
         if m is not None and m[1].startswith("Hidden/Post FX/"):helper[m[1]].append(p)
     return dict(result),dict(helper)
 
-def transaction(project,backup,paths,vendor,includes,license):
+def transaction(project,backup,paths,vendor,includes,license,observer=None):
     need(project.is_absolute() and backup.is_absolute() and not backup.exists() and not backup.is_relative_to(project),"transaction_scope")
     need(set(paths)==set(vendor) and all(p.is_relative_to(project/"Assets") for p in paths.values()),"transaction_population")
     selected={k:[p] for k,p in paths.items()};actual,helper=restore_candidates(project)
@@ -107,6 +107,11 @@ def transaction(project,backup,paths,vendor,includes,license):
         for p,v in changed.items():
             t=p.read_text(encoding="utf-8")
             need(p.read_bytes()==v and "//DummyShaderTextExporter" not in t and pass_coverage(t)["all_subshaders_programmed"],"candidate_program")
+        # Observer may copy verified installed bytes to an external private staging area.
+        # The original finally still enforces byte-exact rollback of the whole export.
+        if observer is not None:
+            observer(project,paths,changed,meta,additions)
+            need(snapshot(project)==(expected,dirs|newdirs),"observer_mutated_export")
         success=True
     finally:
         # Restore only bytes known to be ours or the exact original. Never
@@ -130,7 +135,7 @@ def transaction(project,backup,paths,vendor,includes,license):
                 no_generated_fallbacks=True,full_project_snapshot_exact_except_planned=True,
                 full_project_byte_exact_rollback=True,original_shader_program_bytes_verified=False)
 
-def run(a):
+def run(a,observer=None):
     import UnityPy
     records=manifest(a.zip2);pins={};original=defaultdict(list);keys={};n=0
     vendors,includes,license=sources(json.loads(a.vendor_manifest.read_text(encoding="utf-8")),download)
@@ -174,7 +179,7 @@ def run(a):
     actual,helper=restore_candidates(a.project)
     q["vendor_restore_selection_exact"]=actual==helper=={k:[p] for k,p in paths.items()} and set(paths)==set(vendors)
     if counts[6]==14 and q["vendor_restore_selection_exact"]:
-        q.update(transaction(a.project,a.backup,paths,vendors,includes,license))
+        q.update(transaction(a.project,a.backup,paths,vendors,includes,license,observer=observer))
     need(all(fingerprint(p)==pin for p,pin in pins.items()) and fingerprint(a.trace)==trace_pin,"source_rehash")
     q["source_and_trace_rehashed"]=True;return q
 
@@ -237,7 +242,7 @@ def main():
         with a.output.open("x",encoding="utf-8") as f:json.dump(q,f,sort_keys=True)
         print("GT_POSTFX_SAME_EXPORT_TRANSACTION "+json.dumps(q,sort_keys=True));return 0
     except Exception as e:
-        allowed={"source_pin","source_count","source_name","source_identity","source_rehash","prior","prior_topology","prior_states","trace_bound","trace_partition","target_collision","target_partition","transaction_scope","transaction_population","restore_selection","include_conflict","shader_bound","target_pin","addition_conflict","restore_population","backup_exact","meta_exact","transaction_snapshot","candidate_program","rollback_conflict","rollback_meta","rollback_addition_conflict","rollback_snapshot","transaction_incomplete","output_scope"}
+        allowed={"source_pin","source_count","source_name","source_identity","source_rehash","prior","prior_topology","prior_states","trace_bound","trace_partition","target_collision","target_partition","transaction_scope","transaction_population","restore_selection","include_conflict","shader_bound","target_pin","addition_conflict","restore_population","backup_exact","meta_exact","transaction_snapshot","candidate_program","rollback_conflict","rollback_meta","rollback_addition_conflict","rollback_snapshot","transaction_incomplete","output_scope","observer_mutated_export"}
         k=e.args[0] if type(e) is ValueError and len(e.args)==1 and type(e.args[0]) is str and e.args[0] in allowed else type(e).__name__
         print("GT_POSTFX_SAME_EXPORT_TRANSACTION_INCONCLUSIVE="+k);return 2
 if __name__=="__main__":raise SystemExit(main())

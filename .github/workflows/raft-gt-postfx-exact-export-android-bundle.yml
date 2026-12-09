@@ -1,0 +1,295 @@
+name: GT original PostFX exact same-export Android Vulkan bundle (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-exact-export-android-bundle.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-zip2-real-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  postfx-exact-export:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 140
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_POSTFX_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tools/gt_postfx_exact_export_android_bundle/
+            /tools/gt_postfx_vendor_android_bundle/
+            /clients/GT/sessions/20261209-postfx-vendor-android-bundle-actual-48225373576.json
+            /clients/GT/sessions/20261209-original-postfx-same-export-transaction-actual-48220426484.json
+            /config/
+            /tests/
+            /android-port/Experiments/ExportLineage/
+            /Raft/Raft_Data/Managed/
+            /clients/GT/sessions/20261209-original-postfx-vendor-pass-states-actual-48219032551.json
+            /clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-gameobject-identity-actual-48217821648.json
+      - name: Admit actual original and vendor evidence and exact prior tools
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261209-original-postfx-vendor-pass-states-actual-48219032551.json)" = 6f591a1c87a5a3a5b27a38faa72820b2b8b0bd6a
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-gameobject-identity-actual-48217821648.json)" = fe2fbde0586047bc0c74740f04059b2995add43c
+          test "$(git hash-object scripts/gt_original_postfx_vendor_pass_states.py)" = 742cc37bcc21817469f2bc386fe459fa7fe70a6e
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          test "$(git hash-object scripts/restore_tmp_shaders.py)" = 2e7d4324320faf130559f4b23148fc0f4faa598c
+          test "$(git hash-object scripts/restore_postfx_shaders.py)" = 44f8b44be9e52e49eee0fd1b4840676a08c98f8f
+          test "$(git hash-object config/postfx-v1-shader-sources.json)" = b5fbb035c537c94e6ddd80d17e1960587a5ebedc
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/gt_zip2_export_resources.py)" = 3b1f047b99686d6fe1c12f506c071f2d45d344e9
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -B -m scripts.gt_original_postfx_vendor_topology --selftest
+          python3 -B -m scripts.gt_original_postfx_vendor_pass_states --selftest
+          test "$(git hash-object tools/gt_postfx_vendor_android_bundle/audit.py)" = c9c350cd212a50985ac9711314a3e46bf3a1595b
+          python3 -B -m scripts.gt_original_postfx_same_export_transaction --selftest
+          python3 -B -m tools.gt_postfx_exact_export_android_bundle.audit selftest
+          bash -n tools/gt_postfx_exact_export_android_bundle/private-editor.sh
+          python3 - <<'PY'
+          from pathlib import Path
+          from types import SimpleNamespace
+          from tools.gt_postfx_exact_export_android_bundle.audit import prior
+          prior(SimpleNamespace(unity_prior=Path("clients/GT/sessions/20261209-postfx-vendor-android-bundle-actual-48225373576.json"),transaction_prior=Path("clients/GT/sessions/20261209-original-postfx-same-export-transaction-actual-48220426484.json")))
+          PY
+          mkdir -m 700 "$RUNNER_TEMP/gt-postfx-transaction-safe"
+      - name: Require existing scoped Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_POSTFX_ACTIVATION_INPUTS_MISSING
+            exit 2
+          fi
+      - name: Check disk for full 7.53GB Raft source and actual AssetRipper export
+        run: |
+          df -h /
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable full Raft graphics ZIP2 checkout, never Git LFS
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage exact original managed providers for full AssetRipper import
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          python3 -m scripts.stage_export_managed_providers \
+            --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" \
+            --destination "$RUNNER_TEMP/gt-input/Raft_Data/Managed"
+          test -s "$RUNNER_TEMP/gt-input/Raft_Data/Managed/Assembly-CSharp.dll"
+          test ! -e "$RUNNER_TEMP/gt-input/Raft_Data/Managed/PlayFab_o.dll"
+      - name: Restore complete 134 SHA-authentic original graphics and scenes to real exporter input
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m scripts.gt_zip2_export_resources \
+            --zip2-checkout .gt-zip2 \
+            --input-root "$RUNNER_TEMP/gt-input/Raft_Data" \
+            --profile full \
+            --byte-budget 10000000000 \
+            --report "$RUNNER_TEMP/gt-export-original-restore.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-export-original-restore.json"
+          result=json.loads(p.read_text())
+          assert result["original_resources_verified"]==134
+          assert result["original_bytes_materialized_or_reused"]==7532909297
+          assert result["git_lfs_used"] is False
+          assert result["original_payload_sha256_and_size_verified"]
+          print("GT_REAL_EXPORT_INPUT_READY originalFiles=134 originalBytes=7532909297 managed=true LFS=false")
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          sparse-checkout: Source
+      - name: Instrument and publish exact native-pipeline AssetRipper for same-instance lineage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/IExportCollection.cs)" = 65c44b20e50db9b695075e9db8a4100c091ad273
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/SingleRedirectExportCollection.cs)" = 58ecf9e070ec09699e83215af024bf5b11df3664
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExporter.cs)" = 53db5d5159f370e0dfa0fd4636f09883b53d08a9
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptDecompiler.cs)" = b9b324a7dd71756a92d8ec5569a57664db764528
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExportCollection.cs)" = ba74769787d88a1fa6e97c0aaee92e6a60a67f7a
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptHashing.cs)" = 1a6bc1bc9b08fddf5319ee977cd96035511ca75f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExportCollectionBase.cs)" = 3a4a88455760f1a018f51f92e425f5669be2edae
+          test "$(git -C ar-host hash-object Source/AssetRipper.IO.Files/SpecialFileNames.cs)" = 9f77159308499d5dd620b914ac0a2f38d9da97f0
+          test "$(git -C ar-host hash-object Source/AssetRipper.Import/Structure/Assembly/MonoScriptExtensions.cs)" = 2880766ad4365f964373604b5d96fca9b708a06f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Project/SceneExportCollection.cs)" = 798fc97810f49033d1eb9f671aa92179e3519a3f
+          python3 -m scripts.gt_patch_compute_scene_consumer_lineage \
+            --tool-source ar-host \
+            --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs
+          dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/gt-ar" \
+            > "$RUNNER_TEMP/gt-public-tool-build.log" 2>&1 || {
+              tail -30 "$RUNNER_TEMP/gt-public-tool-build.log"
+              exit 1
+            }
+          dotnet "$RUNNER_TEMP/gt-ar/ExportLineage.dll" --probe-tool \
+            > "$RUNNER_TEMP/gt-tool-smoke.log" 2>&1 || {
+              tail -30 "$RUNNER_TEMP/gt-tool-smoke.log"
+              exit 1
+            }
+      - name: Run genuine exporter on fully restored Raft scene/texture/mesh streams
+        env:
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-private-export-lineage.json
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/gt-private-mesh-export-lineage.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_SCRIPT_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_SCENE_CONSUMER_LINEAGE: '1'
+          DOTNET_PROCESSOR_COUNT: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 1200s dotnet "$RUNNER_TEMP/gt-ar/ExportLineage.dll" \
+            "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" --full-install \
+            > "$RUNNER_TEMP/gt-export-log.private.txt" 2>&1 || {
+              python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-export-log.private.txt"
+          s=p.read_text(errors="replace")
+          d={"export_completed":False,
+             "has_missing_assembly":"Could not load file or assembly" in s,
+             "loading_started":"Processing loaded assets" in s,
+             "export_started":"Starting export" in s,
+             "managed_assembly_initialization_failure":"Could not initialize assembly manager" in s,
+             "known_exception_types":len(set(re.findall(r'(?:System|AssetRipper)\.[a-zA-Z.]+Exception',s))),
+             "log_bytes":len(s.encode())}
+          (Path(os.environ["RUNNER_TEMP"])/"gt-export-failure-safe.json").write_text(json.dumps(d,sort_keys=True,indent=2)+"\n")
+          print("GT_EXPORTER_FAILED_AGGREGATE "+json.dumps(d,sort_keys=True))
+          PY
+              exit 1
+            }
+          test -s "$RUNNER_TEMP/gt-private-export-lineage.json"
+          test -d "$RUNNER_TEMP/gt-project/ExportedProject/Assets"
+          test -d "$RUNNER_TEMP/gt-project/ExportedProject/ProjectSettings"
+          python3 -m scripts.verify_assetripper_script_import \
+            --log "$RUNNER_TEMP/gt-export-log.private.txt" > "$RUNNER_TEMP/gt-script-import.private.txt" 2>&1 || { echo GT_FULL_COMPUTE_EXPORT_SCRIPT_IMPORT_INCONCLUSIVE; exit 2; }
+          echo GT_FULL_COMPUTE_EXPORT_READY
+      - name: Copy exact restored shaders and original metadata during verified transaction
+        id: stage
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m tools.gt_postfx_exact_export_android_bundle.audit stage \
+            --source "$RUNNER_TEMP/gt-input/Raft_Data" --zip2 .gt-zip2 \
+            --export "$RUNNER_TEMP/gt-project/ExportedProject" --trace "$RUNNER_TEMP/gt-private-export-lineage.json" \
+            --prior clients/GT/sessions/20261209-original-postfx-vendor-pass-states-actual-48219032551.json \
+            --vendor-manifest config/postfx-v1-shader-sources.json --backup "$RUNNER_TEMP/gt-postfx-transaction-backup" \
+            --unity-prior clients/GT/sessions/20261209-postfx-vendor-android-bundle-actual-48225373576.json \
+            --transaction-prior clients/GT/sessions/20261209-original-postfx-same-export-transaction-actual-48220426484.json \
+            --project gt-postfx-exact-project --private gt-postfx-exact-private --run-id "$GT_POSTFX_RUN_ID" \
+            --out "$RUNNER_TEMP/gt-postfx-transaction-safe/stage.json"
+      - name: Free original source and export disk before isolated editor
+        run: |
+          set -euo pipefail
+          rm -rf -- Raft .gt-zip2 ar-host "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" "$RUNNER_TEMP/gt-ar" "$RUNNER_TEMP/gt-postfx-transaction-backup"
+          rm -f -- "$RUNNER_TEMP/gt-private-export-lineage.json" "$RUNNER_TEMP/gt-private-mesh-export-lineage.json" "$RUNNER_TEMP/gt-export-log.private.txt" "$RUNNER_TEMP/gt-script-import.private.txt" "$RUNNER_TEMP/gt-export-original-restore.json" "$RUNNER_TEMP/gt-export-failure-safe.json" "$RUNNER_TEMP/gt-public-tool-build.log" "$RUNNER_TEMP/gt-tool-smoke.log"
+          test ! -e Raft && test ! -e .gt-zip2 && test ! -e "$RUNNER_TEMP/gt-project"
+      - name: Prepare pinned Android editor image and private log wrapper
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/postfx-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/postfx-exact-docker"
+          cp tools/gt_postfx_exact_export_android_bundle/private-editor.sh "$RUNNER_TEMP/postfx-exact-docker/"
+          cat > "$RUNNER_TEMP/postfx-exact-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 180s docker build --pull=false --tag raft-gt-postfx-exact-bundle:local "$RUNNER_TEMP/postfx-exact-docker" > "$RUNNER_TEMP/postfx-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-gt-postfx-exact-bundle:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+      - name: Compile shader asset bundle only using Android Vulkan
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-postfx-exact-bundle:local
+          projectPath: gt-postfx-exact-project
+          targetPlatform: Android
+          buildMethod: RaftGT.PostfxExactExportBundle.Validate
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_POSTFX_RUN_ID }}
+      - name: Independently verify original meta and imported GUID local ID and Android Vulkan topology
+        if: always() && steps.stage.outcome == 'success' && steps.unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-postfx-exact-project gt-postfx-exact-private
+          python3 -B -m tools.gt_postfx_exact_export_android_bundle.audit verify \
+            --project gt-postfx-exact-project --private gt-postfx-exact-private --run-id "$GT_POSTFX_RUN_ID" \
+            --out "$RUNNER_TEMP/gt-postfx-transaction-safe/editor.json"
+          test '${{ steps.unity.outcome }}' = success
+      - name: Scrub private original, export, project, bundle and logs
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo rm -rf gt-postfx-exact-project gt-postfx-exact-private
+          rm -rf -- Raft .gt-zip2 ar-host "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" "$RUNNER_TEMP/gt-ar" "$RUNNER_TEMP/gt-postfx-transaction-backup" "$RUNNER_TEMP/postfx-exact-docker"
+          rm -f -- "$RUNNER_TEMP/gt-private-export-lineage.json" "$RUNNER_TEMP/gt-private-mesh-export-lineage.json" "$RUNNER_TEMP/gt-export-log.private.txt" "$RUNNER_TEMP/gt-script-import.private.txt" "$RUNNER_TEMP/gt-export-original-restore.json" "$RUNNER_TEMP/gt-export-failure-safe.json" "$RUNNER_TEMP/gt-public-tool-build.log" "$RUNNER_TEMP/gt-tool-smoke.log" "$RUNNER_TEMP/postfx-image-pull.log" "$RUNNER_TEMP/postfx-image-build.log"
+          docker image rm raft-gt-postfx-exact-bundle:local >/dev/null 2>&1 || true
+          test ! -e Raft && test ! -e .gt-zip2 && test ! -e "$RUNNER_TEMP/gt-project" && test ! -e "$RUNNER_TEMP/gt-private-export-lineage.json" && test ! -e gt-postfx-exact-private && test ! -e gt-postfx-exact-project
+          echo GT_POSTFX_EXACT_EXPORT_CLEANUP_PASS
+      - name: Publish only safe stage and editor aggregates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-postfx-exact-export-android-bundle-safe
+          path: ${{ runner.temp }}/gt-postfx-transaction-safe/*.json
+          if-no-files-found: warn
+          retention-days: 14
