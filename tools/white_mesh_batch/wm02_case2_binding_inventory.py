@@ -26,6 +26,17 @@ def history():
     need(q["layer_off_on_frames_exact"] and q["exact_frames"]==48 and not q["original_engine_selection_verified"] and not q["game_runtime"])
     return q
 
+def actual_history():
+    q=history()
+    p=load(Path("clients/WHITE_MESH/actual-48366816643.json"));v=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48366816643,148527902145,"98eff5ec4f31138523c8fe75199fdc9aca146605","success",7,5))
+    need(p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16314168818)
+    need(p["artifact"]["sha256"]=="9d51c0f80acfd189002c0c29070004f8c5def647fb84f2a4aded1ebf543bdb90")
+    need(v["status"]=="AUTHORED_WM02_CASE2_BINDING_INVENTORY_CONTROLS" and v["controls"]==5 and v["errors"]==v["failures"]==0)
+    need(all(v[k] is False for k in ("actual_selected_route_audited","actual_gpu_descriptor_values_verified","actual_uniform_values_verified","black_root_cause_verified","game_runtime","white_mesh_repair_verified","XAPK")))
+    return q
+
 def unique_route(rp,actual,pair):
     specs,rev=routes.reverse_index(rp,actual);keys=rev.get(tuple(pair),[])
     need(len(keys)==1)
