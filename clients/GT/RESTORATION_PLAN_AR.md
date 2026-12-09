@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 authored switch Uniform accessor ACTUAL PASS** [48376951031/job148564176532](https://github.com/alwansan/raf/actions/runs/48376951031)،head54cf3ccf،artifact16322641673،[الإيصال](sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json):15 validated Vulkan1.1 calls+5 malformed controls،9 read-only structural admissions/5 selected return provenance/6 strict rejections،7/24-block shapes16/84 Uniform reads, all-arm whitelist and typed matrix/array scalar lanes exact, known/unknown/default/unreachable selectors distinguished. Independent aggregate/runner48376951152 PASS. Next original six switch sites/44 events replay with unchanged tracer and anonymous strict frontier; remaining6 wrapper events opaque. No original dataflow/runtime/production/game/device/XAPK proof،G0–G6 مفتوحة.
+
+
 - **G5/P08 authored switch Uniform accessor PREPARED** [48376951031](https://github.com/alwansan/raf/actions/runs/48376951031)،head 54cf3ccf،[الإيصال](sessions/20261209-volumetric-authored-switch-uniform-accessor-prepared.json):15 valid+5 malformed controls,7/24-block synthetic switch structures with16/84 Uniform scalar loads,exact integer-pointer selector/constant typed paths,all-arm read-only whitelist and known/unknown/default distinction. 9 expected structural admissions/5 selected provenance,6 strict rejection; actual CI required. No original tracer relaxation/runtime/production/game/device/XAPK،G0–G6 مفتوحة.
 
 
