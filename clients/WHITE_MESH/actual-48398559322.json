@@ -1,0 +1,36 @@
+{
+  "run_id": 48398559322,
+  "job_id": 148641601711,
+  "attempt": 1,
+  "head_sha": "667078e37b9210d8d6782ce9954764a3b7d45fd9",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 5,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16332727762,
+    "size_bytes": 392,
+    "sha256": "9ca692e2d96ce9ce0ade0887d4001aac6cf952f3bc47ceb176beddfc8300aaea",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest_draw": false,
+    "actual_route_capture": false,
+    "android_runtime_draw_verified": false,
+    "case_index": 8,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_WM02_CASE8_CAMERA_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
