@@ -1,0 +1,37 @@
+name: GT G4 external residual classification source-free preflight
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-scene-external-residual-preflight.yml
+      - scripts/gt_original_scene_external_residual.py
+permissions:
+  contents: read
+jobs:
+  residual-preflight:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            config
+            tests
+            clients/GT/sessions/20261203-nonfft-compute-translation
+      - name: Authenticate successful bounded original result and exercise source-free residual controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-actual-48208194630.json)" = 8d997e77bfdd3727684f0a283629e44d499aeb83
+          test "$(git hash-object scripts/gt_original_scene_external_pointer_boundary.py)" = c8d50dfa0b4698c9adb0f19f8c20f77557227c26
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -B -m scripts.gt_original_scene_external_pointer_boundary --selftest
+          python3 -B -m scripts.gt_original_scene_external_residual --prior "clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-actual-48208194630.json"
+          echo GT_G4_EXTERNAL_RESIDUAL_SOURCE_FREE_PREFLIGHT_PASS

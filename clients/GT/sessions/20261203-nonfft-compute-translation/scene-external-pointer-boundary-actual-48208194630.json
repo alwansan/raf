@@ -1,0 +1,427 @@
+{
+  "status": "ACTUAL_G4_BOUNDED_EXTERNAL_POINTER_BOUNDARY_PASS",
+  "date": "2026-12-09",
+  "run": 48208194630,
+  "job": 147977366058,
+  "head": "c6bc3a659cd854dc4fde1d6863613706ce52ed44",
+  "artifact": 16239738593,
+  "conclusion": "success",
+  "controls_passed": 32,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48208194597,
+  "runner_guard": 48208194732,
+  "observed": {
+    "XAPK": false,
+    "all_external_dependencies_verified": false,
+    "complete_scene_closure_verified": false,
+    "device": false,
+    "dispatch_executed": false,
+    "external_runtime_resolution_verified": false,
+    "global_aggregate": {
+      "distinct_partitions": [
+        [
+          1,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          1
+        ]
+      ],
+      "distinct_tuples": 4,
+      "occurrence_partitions": [
+        [
+          9,
+          0,
+          13,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          31
+        ],
+        [
+          0,
+          13,
+          0,
+          0,
+          0,
+          9,
+          0,
+          9
+        ],
+        [
+          13,
+          9,
+          0,
+          9
+        ]
+      ],
+      "occurrences": 31,
+      "type_destination_occurrence_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          9
+        ],
+        [
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "original_export_unchanged": true,
+    "original_scene_loaded": false,
+    "partition_columns": [
+      [
+        "absent",
+        "ambiguous",
+        "not_exportable",
+        "invalid_source",
+        "exact"
+      ],
+      [
+        "absent",
+        "ambiguous",
+        "asset_missing_or_directory",
+        "unique_asset"
+      ],
+      [
+        "not_unique_asset",
+        "type3_importer_opaque",
+        "type2_header_unavailable",
+        "type2_local_id_absent",
+        "type2_header_ambiguous_or_stripped",
+        "type2_class_unproven",
+        "type2_class_mismatch",
+        "type2_header_and_trace_class_exact"
+      ],
+      [
+        "other",
+        "known_compute_exact",
+        "known_script_exact_exportable",
+        "known_script_authenticated_nonexportable"
+      ]
+    ],
+    "physical_selected_files_rehashed": 8,
+    "prior_closure_replayed": true,
+    "prior_frontier_reciprocal": 6520,
+    "production": false,
+    "projection_authorized": false,
+    "scene_aggregates": [
+      {
+        "distinct_partitions": [
+          [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "distinct_tuples": 3,
+        "occurrence_partitions": [
+          [
+            3,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            3,
+            0,
+            3
+          ]
+        ],
+        "occurrences": 9,
+        "type_destination_occurrence_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "distinct_partitions": [
+          [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "distinct_tuples": 3,
+        "occurrence_partitions": [
+          [
+            3,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            3,
+            0,
+            3
+          ]
+        ],
+        "occurrences": 9,
+        "type_destination_occurrence_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "distinct_partitions": [
+          [
+            1,
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ],
+        "distinct_tuples": 4,
+        "occurrence_partitions": [
+          [
+            3,
+            0,
+            7,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            13
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            7,
+            3,
+            0,
+            3
+          ]
+        ],
+        "occurrences": 13,
+        "type_destination_occurrence_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "scene_count": 3,
+    "status": "OBSERVED_G4_BOUNDED_EXTERNAL_POINTER_BOUNDARY",
+    "type_rows": [
+      2,
+      3
+    ],
+    "visited_documents": 192
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Do not repeat successful known tuple proof. Residual 13 occurrences comprise one type2 tuple (9 absent exact trace, physical header present with class unproven) and one additional type3 tuple (4 nonexportable, importer opaque). Diagnose exact same-GUID alternatives and physical header class; distinguish direct consumer versus closure sources. Do not admit alternate tuples or unknown importer IDs."
+}
