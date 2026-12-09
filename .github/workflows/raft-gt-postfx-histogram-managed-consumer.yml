@@ -1,0 +1,108 @@
+name: GT original EyeHistogram managed consumer and reset boundary (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-histogram-managed-consumer.yml
+permissions:
+  contents: read
+jobs:
+  histogram-managed-consumer:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_postfx_histogram_managed_consumer/
+            /clients/GT/sessions/20261209-postfx-histogram-kernel-source-diagnostic-actual-48233131069.json
+            /clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json
+      - name: Admit exact original single-kernel evidence and official Vulkan receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-kernel-source-diagnostic-actual-48233131069.json)" = 82eecbfefe91db38e3f8431d2db1edb511fb310a
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json)" = 8eaad09157dfc8a9d305820fb84a565da153fee3
+          python3 - <<'PY'
+          import json
+          a=json.load(open("clients/GT/sessions/20261209-postfx-histogram-kernel-source-diagnostic-actual-48233131069.json"));b=json.load(open("clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json"))
+          assert a["run"]==48233131069 and a["conclusion"]=="success" and a["independent_aggregate_pass"] and a["private_cleanup_pass"]
+          assert a["observed"]["original_kernel_count"]==1 and a["observed"]["exact_vendor_name_counts"]==[1,0] and a["observed"]["exact_named_workgroup_matches"]==[1,0]
+          assert b["run"]==48232967195 and b["conclusion"]=="success" and b["observed"]["serialized_kernels"]==2 and all(x["validator_exit"]==0 for x in b["observed"]["vulkan_modules"])
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile scanner and exercise authored controls before original
+        run: |
+          set -euo pipefail
+          timeout 240s dotnet publish tools/gt_postfx_histogram_managed_consumer/HistogramManagedConsumer.csproj -c Release --self-contained false -o "$RUNNER_TEMP/gt-histogram-managed-tool"
+          dotnet "$RUNNER_TEMP/gt-histogram-managed-tool/HistogramManagedConsumer.dll" --selftest
+      - name: Obtain only authenticated original managed assembly
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-histogram-managed-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Inspect original static calls without assembly execution
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-histogram-managed-zip2 rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-histogram-managed-zip2 hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          p=gt-histogram-managed-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll
+          test "$(stat -c '%s' "$p")" = 3211776
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+          mkdir "$RUNNER_TEMP/gt-histogram-managed-safe"
+          timeout 120s dotnet "$RUNNER_TEMP/gt-histogram-managed-tool/HistogramManagedConsumer.dll" "$p" "$RUNNER_TEMP/gt-histogram-managed-safe/result.json"
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+      - name: Independently verify literal and typed API scope partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-histogram-managed-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_POSTFX_HISTOGRAM_MANAGED_CONSUMER" and q["source_rehashed"] and q["source_bytes"]==3211776
+          assert (q["method_bodies"],q["instruction_count"])==(19118,491490)
+          l,s=q["literal_counts"],q["typed_load_store_counts"]
+          assert len(l)==len(s)==5 and all(type(v) is int and 0<=v<=491490 for v in l+s)
+          assert sum(s)==q["exact_typed_resource_loads"]<=l[0] and 0<=q["case_only_typed_resource_loads"]<=l[1]
+          assert 0<=q["typed_load_owner_methods"]<=q["literal_owner_methods"]<=q["literal_owner_type_method_bodies"]<=19118
+          assert 0<=q["literal_owner_types"]<=q["literal_owner_methods"]
+          a,b,c=q["global_api_counts"],q["literal_owner_type_api_counts"],q["literal_owner_method_api_counts"]
+          assert len(q["api_columns"])==len(a)==len(b)==len(c)==16
+          assert all(type(x) is type(y) is type(z) is int and 0<=z<=y<=x<=491490 for x,y,z in zip(a,b,c))
+          assert all(q[k] is False for k in ("receiver_dataflow_verified","buffer_zero_content_verified","clear_before_dispatch_verified","original_assembly_executed","runtime_verified","production","device","XAPK"))
+          print("GT_POSTFX_HISTOGRAM_MANAGED_INDEPENDENT_PASS")
+          PY
+      - name: Scrub private original and tool inputs
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-histogram-managed-zip2 "$RUNNER_TEMP/gt-histogram-managed-tool"
+          test ! -e gt-histogram-managed-zip2 && test ! -e "$RUNNER_TEMP/gt-histogram-managed-tool"
+          echo GT_POSTFX_HISTOGRAM_MANAGED_CLEANUP_PASS
+      - name: Publish only aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-postfx-histogram-managed-safe
+          path: ${{ runner.temp }}/gt-histogram-managed-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

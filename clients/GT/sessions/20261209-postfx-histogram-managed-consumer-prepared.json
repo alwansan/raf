@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_MANAGED_CONSUMER",
+  "date": "2026-12-09",
+  "base": "80d8a1854155f7723307ce200cfb9ce2f743afed",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-managed-consumer.yml",
+  "source": "tools/gt_postfx_histogram_managed_consumer/Program.cs",
+  "original_kernel_receipt": "clients/GT/sessions/20261209-postfx-histogram-kernel-source-diagnostic-actual-48233131069.json",
+  "official_vulkan_receipt": "clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json",
+  "scope": "Only SHA-authenticated original Assembly-CSharp 3211776B static CIL, 13 authored controls, exact resource and kernel literals, generic/non-generic typed Resources.Load adjacency, immediate storage, typed API counts global vs literal owner methods/types, named FindKernel, Dispatch, SetBuffer/Texture/Vector, ComputeBuffer SetData/SetCounterValue/GetData/Release/ctor and adjacent 64 int/uint newarr. No receiver or buffer content dataflow or clear-order proof; no alias, no source replacement, no full export/Unity repeat. Original single-kernel mismatch blocks vendor substitution until consumer evidence; native historical compute invocation not newly validated.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

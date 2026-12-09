@@ -1,0 +1,68 @@
+{
+  "status": "ACTUAL_POSTFX_HISTOGRAM_ORIGINAL_KERNEL_DIAGNOSTIC_PASS",
+  "date": "2026-12-09",
+  "run": 48233131069,
+  "job": 148061628599,
+  "head": "80d8a1854155f7723307ce200cfb9ce2f743afed",
+  "artifact": 16250688972,
+  "conclusion": "success",
+  "controls_passed": [
+    9,
+    8
+  ],
+  "plan_guard": 48233130805,
+  "runner_guard": 48233130821,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "case_only_vendor_name_counts": [
+      0,
+      0
+    ],
+    "device": false,
+    "distinct_kernel_names": 1,
+    "exact_named_source_objects": 1,
+    "exact_named_workgroup_matches": [
+      1,
+      0
+    ],
+    "exact_vendor_name_counts": [
+      1,
+      0
+    ],
+    "exact_vendor_name_set": false,
+    "kernel_alias_admitted": false,
+    "migration": false,
+    "ordered_exact_vendor_names": false,
+    "original_identifiers_exported": false,
+    "original_kernel_count": 1,
+    "original_objects_authenticated": 9,
+    "original_owners": 3,
+    "original_source_bytes": 236709884,
+    "prior_strict_admission_would_pass": false,
+    "production": false,
+    "source_rehashed": true,
+    "status": "OBSERVED_POSTFX_HISTOGRAM_ORIGINAL_KERNEL_DIAGNOSTIC",
+    "unity": false,
+    "unmatched_name_count": 0,
+    "valid_direct_dxbc_entries": 1,
+    "workgroup_columns": [
+      "16x16x1",
+      "16x1x1",
+      "other_unique",
+      "absent_or_ambiguous"
+    ],
+    "workgroup_counts": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
