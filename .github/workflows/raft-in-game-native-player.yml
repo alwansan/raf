@@ -83,7 +83,7 @@ jobs:
           python3 -B clients/IN_GAME_PROOF/full_scene_reader.py
           python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
           python3 -B -m py_compile clients/IN_GAME_PROOF/recover_joined_candidate.py clients/IN_GAME_PROOF/native_lineage.py
-          bash -n clients/IN_GAME_PROOF/stage_native_project.sh clients/IN_GAME_PROOF/private_native_editor.sh clients/IN_GAME_PROOF/private_guest_smoke.sh
+          for script in stage_native_project.sh private_native_editor.sh private_guest_smoke.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
           python3 -c 'from clients.IN_GAME_PROOF.native_lineage import render; from pathlib import Path; assert len(render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()))>4000'
           python3 - <<'PY'
           import json
@@ -145,6 +145,37 @@ jobs:
           test "$(git hash-object android-port/Editor/SdkScriptBindingCore.cs)" = 6a1f8ffacaa24dc82cfb525f17066946c9871bc3
           python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --self-test
           echo 'RAFT_INDEPENDENT_SDK_TRANSITION_SOURCE_MATCH run=48242671098 fixtureOnly=true'
+          # Actual pinned editor fixture PASS 48292813918; no synthetic fixtures
+          # are copied into the private original build. Preserve every prior gate.
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatchProbe.cs)" = 9fa791a2dad7cced09b84c722c12944bd32dc132
+          test "$(git hash-object clients/IN_GAME_PROOF/stage_scene_watch_config.py)" = 252eb8542d2c0d29563e5710ebffed5757db4018
+          test "$(git hash-object clients/IN_GAME_PROOF/scene_watch_receipt.py)" = 46813274d4d1b615600452c71107331fa99f115b
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRoute.cs)" = e80c95086cb162a7061c8f9e71f3bb56fdf6f403
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs)" = 5854fa3012c0791eddf46ed05ed4ca5ffa185002
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteFixtureReceiver.cs)" = 1f906bfcd11a401a3df0e4856ff25b835ba21800
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteProbe.cs)" = 97b8bb22fd1fddddd9f27ad1fde62dd91d82c8a0
+          test "$(git hash-object clients/IN_GAME_PROOF/menu_route_receipt.py)" = 74f0909ccea847b4721b57913654198b2b41ba7a
+          test "$(git hash-object clients/IN_GAME_PROOF/owner_startup_receipt.py)" = cc0b4498b063a8f10b00bc535d1b788a69473118
+          test "$(git hash-object clients/IN_GAME_PROOF/private_guest_smoke.sh)" = 0e1569634988ccb38bbdaf8aeb0e96cc578d44bd
+          test "$(git hash-object android-port/Runtime/Platform/AndroidTestDiagnostics.cs)" = d508f2297ca48ea2955fd4dc20612e120d80a168
+          test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
+          test "$(git hash-object config/runtime-operation-traces.json)" = 1411e6dd1233bec2a055b0c6b74a1e958d239fba
+          test "$(git hash-object scripts/instrument_android_runtime_operations.py)" = 7b86f90562382a6e5d83bfaf64d13014dd994901
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --self-test
+          python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --self-test
+          python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt self-test
+          python3 -B -m clients.IN_GAME_PROOF.owner_startup_receipt --self-test
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-48243562956.json').read_text())
+          assert q['run']==48243562956 and q['conclusion']=='success'
+          assert q['editor']['android_native_result_success'] is True
+          assert q['guest']['status']=='NO_ADMITTED_STABLE_CALLBACKS'
+          assert q['guest']['target_ready_count']==0 and q['guest']['white_mesh_repair_verified'] is False
+          print('RAFT_INDEPENDENT_REACHABILITY_SOURCE_MATCH fixtureRun=48292813918 priorNativeRun=48243562956 distinctRuntimeObservation=true')
+          PY
           # Check the original-managed, owner native and independent native copy contracts
           # before spending time acquiring or exporting private game inputs.
           python3 -m scripts.t5_validate_runtime_staging_parity
@@ -364,7 +395,12 @@ jobs:
           d="$RUNNER_TEMP/in-game-private"
           root="$d/project/ExportedProject"
           mkdir -p "$root/Assets/RaftIndependentProof/Editor"
-          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs clients/IN_GAME_PROOF/RaftProofMenuRoute.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs "$root/Assets/RaftIndependentProof/Editor/"
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --plan "$d/installed.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$root/Assets/RaftIndependentProof/RaftProofSceneWatchConfig.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/RaftProofMenuRouteFixtureReceiver.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuRouteProbe.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofSceneWatchProbe.cs"
           python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --project "$root"
           cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofBuildEntry.cs clients/IN_GAME_PROOF/RaftProofSdkTransition.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs "$root/Assets/RaftIndependentProof/Editor/"
           test ! -e proof-native-project && test ! -e proof-native-private
@@ -422,6 +458,7 @@ jobs:
           set -euo pipefail
           sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-native-project
           python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/wm01-scope-safe/editor-diagnostics-safe.json"
+          python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt build --log proof-native-private/editor.log --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/menu-build-safe.json"
           python3 - <<'PY'
           import collections,json,os,re
           from pathlib import Path
@@ -458,6 +495,10 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/editor-diagnostics-safe.json
             ${{ runner.temp }}/wm01-scope-safe/package-safe.json
             ${{ runner.temp }}/wm01-scope-safe/runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/scene-watch-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/menu-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/menu-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/owner-startup-safe.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Remove all original inputs, private locator, full project and logs
