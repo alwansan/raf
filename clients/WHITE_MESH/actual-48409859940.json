@@ -1,0 +1,26 @@
+{
+  "run_id": 48409859940,
+  "job_id": 148682187419,
+  "attempt": 1,
+  "head_sha": "d93c0d7e9d19c32eff77f4ccf0e163fa4285457d",
+  "conclusion": "failure",
+  "successful_steps": 7,
+  "failed_step": 4,
+  "cleanup_success": true,
+  "artifact": null,
+  "observation": {
+    "status": "INCONCLUSIVE",
+    "phase": "wait_off",
+    "terminal": "MISSING_OR_INVALID",
+    "java_stage": "native_pass",
+    "jni_stage": "run_pass",
+    "transport_exit_code": 2,
+    "exact_host_staging_passed": true,
+    "apk_build_install_launch_gate_passed": true,
+    "layer_on_attempted": false,
+    "authored_android_vulkan_raster_verified": false,
+    "root_cause_verified": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
