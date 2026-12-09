@@ -3,6 +3,8 @@
 // It verifies and marks one original scene object in the build COPY only.
 using System;
 using System.IO;
+using System.Globalization;
+using System.Text;
 using System.Linq;
 using System.Collections.Generic;
 using System.Security.Cryptography;
@@ -25,6 +27,9 @@ namespace RaftIndependentProof
                 source_material_path, shader_path, candidate_name, candidate_shader_sha;
             public int scene_build_index, vertices;
             public long renderer_id, game_object_id, mesh_id;
+            public int scene_documents, scene_renderer_headers, scene_explicit_renderer_count, scene_script_headers, target_hierarchy_depth;
+            public string scene_renderer_anchor_sha;
+            public long[] scene_renderer_ids;
         }
         [Serializable] sealed class Packet
         {
@@ -109,6 +114,50 @@ namespace RaftIndependentProof
             return r.enabled && r.gameObject.activeInHierarchy && f && f.sharedMesh == mesh &&
                 r.sharedMaterials.Length == 1 && r.sharedMaterials[0] == clone &&
                 clone.shader == shader && mesh.vertexCount == plan.vertices;
+        }
+
+        // Match every explicitly serialized MeshRenderer anchor against the
+        // real imported scene. Prefab-generated extra renderers are allowed;
+        // missing or ambiguous explicit anchors are not. Hierarchy root count
+        // is not a measure of whether the original scene is complete.
+        static string AnchorDigest(long[] ids)
+        {
+            var b=new StringBuilder();
+            foreach(long id in ids) b.Append(id.ToString(CultureInfo.InvariantCulture)).Append('\n');
+            using(var sha=SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(Encoding.ASCII.GetBytes(b.ToString()))).Replace("-","").ToLowerInvariant();
+        }
+        static void ValidateSceneContext(Scene scene, MeshRenderer[] rr, Transform target, string run)
+        {
+            var ids=plan.scene_renderer_ids;
+            Require(ids!=null && ids.Length==plan.scene_explicit_renderer_count &&
+                    ids.Length>1 && ids.Length<=200000 && plan.scene_renderer_headers>=ids.Length &&
+                    plan.scene_script_headers>0 && plan.scene_documents>18 &&
+                    plan.target_hierarchy_depth>0 && plan.target_hierarchy_depth<=1024 &&
+                    ids.All(x=>x!=0) && ids.Zip(ids.Skip(1),(a,b)=>a<b).All(x=>x) &&
+                    Array.BinarySearch(ids,plan.renderer_id)>=0 &&
+                    AnchorDigest(ids)==plan.scene_renderer_anchor_sha,"full_scene_context_manifest");
+            var expected=new HashSet<long>(ids);
+            var seen=new HashSet<long>();
+            int duplicates=0;
+            var guid=AssetDatabase.AssetPathToGUID(scene.path);
+            foreach(var r in rr)
+            {
+                if(!r) continue;
+                var g=GlobalObjectId.GetGlobalObjectIdSlow(r);
+                var id=unchecked((long)g.targetObjectId);
+                if(g.assetGUID.ToString()==guid && expected.Contains(id) && !seen.Add(id)) duplicates++;
+            }
+            int roots=scene.rootCount, depth=Hierarchy(target).Length;
+            // Script loading is a separate runtime/owner concern. The original
+            // script headers remain pinned by the scene file hash; never report
+            // them as successfully imported just because the headers exist.
+            Debug.Log("RAFT_PROOF_SCENE_CENSUS run="+run+" expected="+ids.Length+
+                " actual="+rr.Length+" matched="+seen.Count+" duplicates="+duplicates+
+                " roots="+roots+" depth="+depth+" expected_depth="+plan.target_hierarchy_depth);
+            Require(roots>0 && rr.Length>=ids.Length && seen.Count==ids.Length && duplicates==0,
+                    "full_scene_renderer_census");
+            Require(depth==plan.target_hierarchy_depth,"full_scene_hierarchy_depth");
         }
 
         static string ExceptionKind(Exception e)
@@ -207,7 +256,7 @@ namespace RaftIndependentProof
             Debug.Log("RAFT_PROOF_CHECKPOINT_PREPARE_BEGIN run=" + run);
             var packetPath = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PACKET");
             Require(!String.IsNullOrEmpty(run) && !String.IsNullOrEmpty(packetPath) &&
-                File.Exists(path) && File.Exists(packetPath), "private_inputs");
+                File.Exists(path) && new FileInfo(path).Length<=8*1024*1024 && File.Exists(packetPath), "private_inputs");
             plan = JsonUtility.FromJson<Plan>(File.ReadAllText(path));
             var packet = JsonUtility.FromJson<Packet>(File.ReadAllText(packetPath));
             Require(plan != null && packet != null && plan.run_id == run && packet.run_id == run &&
@@ -258,9 +307,7 @@ namespace RaftIndependentProof
                         rr.Count(x=>x.sharedMaterials.Contains(clone)) == 1, "original_scene_unique_binding");
                     Debug.Log("RAFT_PROOF_CHECKPOINT_BINDING_VALIDATED run="+run);
                     phase="SCENE_CONTEXT";
-                    Require(rr.Length > 1 && scene.GetRootGameObjects().Length > 1 &&
-                        scene.GetRootGameObjects().Sum(x=>x.GetComponentsInChildren<MonoBehaviour>(true).Length)>0,
-                        "full_scene_context");
+                    ValidateSceneContext(scene,rr,target.transform,run);
                     phase="SCENE_HIERARCHY";
                     hierarchy = Hierarchy(target.transform);
                     Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_VALIDATED run=" + run);
