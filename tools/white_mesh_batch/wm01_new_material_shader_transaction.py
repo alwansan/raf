@@ -132,7 +132,11 @@ def prepare(a,o,*,expected_cases=3):
     p=load(ROOT/"input.json");b=load(ROOT/"candidate-binding-private.json");candidate=load(P/"input.json");build=load(P/"build.json");raw=(P/"candidate.shader").read_bytes()
     need(p["run_id"]==b["run_id"]==candidate["run_id"]==build["run_id"]==a.run_id and b["namespace_screened"] and b["scene_input_sha256"]==sha((ROOT/"input.json").read_bytes()))
     need(s["scenes"]==expected_cases and len(p["scenes"])==expected_cases and [q["case_index"] for q in p["scenes"]]==list(range(expected_cases)))
-    if expected_cases==1:need(p["breadth_sample_index"]==s["sample_index"] and p["breadth_sample_index"] in (0,2))
+    if expected_cases==1:
+        need(p["breadth_sample_index"]==s["sample_index"])
+        if p["breadth_sample_index"]==1:
+            need(p.get("high_use_restored_scene") is True and s.get("high_use_restored_scene") is True and p.get("high_use_source_slots")==s.get("high_use_source_slots")==5695 and p.get("high_use_history_run")==s.get("high_use_history_run")==48202610021)
+        else:need(p["breadth_sample_index"] in (0,2) and "high_use_restored_scene" not in p)
     else:need("breadth_sample_index" not in p)
     m=p["material"];need(b["source"]==dict(owner=m["source_shader"][0],path_id=m["source_shader"][1],raw_sha256=m["source_shader_sha256"]))
     need(sha(raw)==b["candidate_sha256"]==candidate["sha256"] and build["input_sha256"]==sha((P/"input.json").read_bytes()) and (P/"editor-output-private").read_text().strip()==a.run_id and (P/"editor-exit-code").read_text().strip()=="0")
