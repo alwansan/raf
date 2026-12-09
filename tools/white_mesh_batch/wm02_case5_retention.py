@@ -57,7 +57,13 @@ def scope_gate(a):
     return s
 
 def prepare(a,o):
-    scope_gate(a);trial.prepare_case(a,o)
+    scope_gate(a);prepare_scoped(a,o,CASE)
+
+def prepare_scoped(a,o,case_index,*,selection=None):
+    """Internal shared transaction; caller authenticates its own historical scope."""
+    _,i=trial.case_projection(a,selection=selection);need(i==case_index)
+    trial.prepare_case(a,o,selection=selection)
+    need(o["case_index"]==case_index)
     f=aba.active.PROJECT/"Assets/Editor/Wm02ActiveBundleAba.cs"
     need(f.read_text()==aba.editor_source())
     f.write_text(editor_source());o["retention_experiment_editor_staged"]=True
@@ -95,8 +101,13 @@ def compare_callbacks(lanes,default,keep,restored):
         recovered_all31=all(not x["missing"] for x in b))
 
 def verify(a,o):
-    s=scope_gate(a);o["case_index"]=CASE
-    need(load(a.prepare)["case_index"]==CASE and load(a.prepare)["retention_experiment_editor_staged"])
+    s=scope_gate(a);verify_scoped(a,o,s,CASE)
+    o["actual_case5_retention_observed"]=True
+
+def verify_scoped(a,o,s,case_index):
+    """Check identical reversible retention, independent of selected ordinal."""
+    o["case_index"]=case_index
+    need(load(a.prepare)["case_index"]==case_index and load(a.prepare)["retention_experiment_editor_staged"])
     private=aba.active.PRIVATE;plan=load(private/"aba-input.json");q=load(private/"case5-retention-build.json")
     o["retention_phase"]=q["phase"] if q["phase"] in ("entry","default","keep_all","restored","complete") else "unknown"
     o.update(settings_restored=q["settings_restored"],graphics_file_bytes_restored=q["graphics_file_bytes_restored"],
@@ -134,7 +145,6 @@ def verify(a,o):
     o["retention_keep_all_catalog_exact"]=binary[1]["catalog_exact"]
     o["retention_effect_proven"]=o["recovered_all31"] and binary[1]["catalog_exact"] and o.get("admitted") is True
     o["instancing_axis_causal_discriminator"]=o["retention_effect_proven"] and o["missing_keys_all_instancing_axis"] and o["missing_keys_complementary_without_instancing_axis"]
-    o["actual_case5_retention_observed"]=True
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
