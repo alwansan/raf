@@ -1,0 +1,86 @@
+name: GT authored Function pointer effects (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-function-pointer-effect.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/authored_function_pointer_effect.py
+            /tools/gt_volumetric_unity/authored_direct_call_boundary.py
+            /clients/GT/sessions/20261209-volumetric-original-direct-call-census-actual-48368735485.json
+      - name: Authenticate scoped source and historical actual census
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_volumetric_unity/authored_function_pointer_effect.py)" = ecc57fc8d29922f98fbbf966ce79061d4a8dd16e
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("clients/GT/sessions/20261209-volumetric-original-direct-call-census-actual-48368735485.json").read_text())
+          assert d["run"]==48368735485 and d["conclusion"]=="success" and d["independent_aggregate_pass"] and d["private_cleanup_pass"]
+          v=d["observed"]["stage_rows"][0]
+          assert v["barrier_events_by_class"]=={"pointer_parameter":44,"unsupported_type":6}
+          assert v["signature_and_body_features"]["callee_non_single_block"]==8
+          PY
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          spirv-as --version
+      - name: Replay authored direct call boundary
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_direct_call_boundary --output "$RUNNER_TEMP/gt-function-pointer-replay.json"
+          rm -f -- "$RUNNER_TEMP/gt-function-pointer-replay.json"
+      - name: Assemble and validate authored pointer fixture and classify ordered effects
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_function_pointer_effect --output "$RUNNER_TEMP/gt-function-pointer-safe/diagnosis.json"
+      - name: Independently verify alias, overwrite, read-only and rejection controls
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-function-pointer-safe/diagnosis.json").read_text())
+          assert d["status"]=="AUTHORED_FUNCTION_POINTER_EFFECT_PASS"
+          assert (d["valid_calls"],d["malformed_controls"],d["admitted"],d["rejected"])==(12,5,7,5)
+          r=d["observations"]
+          assert set(r)=={str(i) for i in range(220,232)}
+          e=lambda i:r[str(i)]["effect"]
+          assert e(220)["return_lanes"] is None and e(220)["final_written_roots"]=={"202":[["argument",20,0]]}
+          assert e(221)["final_written_roots"]=={} and e(221)["return_lanes"]==[["initial",202,0]]
+          assert e(222)["return_lanes"]==[["argument",21,0]] and e(222)["alias_count"]==1
+          assert e(223)["return_lanes"]==[["initial",203,0]] and e(223)["alias_count"]==0
+          assert e(224)["return_lanes"]==[["argument",21,0]] and e(224)["final_written_roots"]=={"202":[["argument",21,0]]}
+          assert e(225)["return_lanes"]==[["argument",20,0]] and len(e(225)["final_written_roots"])==2
+          assert e(226)["return_lanes"]==[["argument",23,i] for i in range(4)]
+          for i,reason in {227:"unknown_or_global_load",228:"nested_call",229:"control_flow_or_return",230:"unsupported_opcode",231:"subobject_pointer"}.items():
+              assert r[str(i)]=={"classification":reason,"effect":None}
+          for k in ("original_read","original_tracer_changed","barrier_relaxation","runtime","production","device","XAPK"):
+              assert d[k] is False
+          print("GT_FUNCTION_POINTER_EFFECT_INDEPENDENT_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-authored-function-pointer-effect
+          path: ${{ runner.temp }}/gt-function-pointer-safe/diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
