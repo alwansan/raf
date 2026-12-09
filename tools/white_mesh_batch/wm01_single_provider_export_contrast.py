@@ -206,7 +206,8 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
     o.update(contrast_original_input_unchanged=True,contrast_augmented_input_rehashed=True,contrast_both_export_inventories_unchanged=True,contrast_distinct_export_instances=True,contrast_original_ids_rejoined=True,contrast_exporter_internal_skip_cause_confirmed=False,contrast_full_mip_sampler_import_verified=False,contrast_material_installation_admitted=False)
 
-def main():
+def main(*,batch_plan=None,status=STATUS):
+    need((batch_plan is None and status==STATUS) or (callable(batch_plan) and status=="OBSERVED_WM01_DISJOINT_PROVIDER_EXPORT_CONTRAST"))
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -215,7 +216,7 @@ def main():
     # Contrast progress is intentionally separate from the scalar census and
     # only merged after both the new and inherited source/inventory gates.
     def run_contrast(*args):
-        contrast(a,*args[:-1],extra)
+        contrast(a,*args[:-1],extra,batch_plan=batch_plan)
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
         captured.update(pre.census.observe(src,chosen,o,functools.partial(audit.inspect,contrast_hook=run_contrast)))
@@ -225,13 +226,13 @@ def main():
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and extra["contrast_both_export_inventories_unchanged"] and extra["contrast_augmented_input_rehashed"])
         need(not set(extra)&set(captured)-{"phase"})
-        o.update(captured);o.update(extra);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
+        o.update(captured);o.update(extra);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:
         # Fixed phase/count fields only; no path or exception text.
         o.update(extra);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
-    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_SINGLE_PROVIDER_EXPORT_CONTRAST "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"]==STATUS else 2
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print(status.removeprefix("OBSERVED_")+" "+json.dumps(o,sort_keys=True))
+    return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
