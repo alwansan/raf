@@ -1,0 +1,28 @@
+{
+  "run_id": 48350031630,
+  "job_id": 148467693788,
+  "attempt": 1,
+  "head_sha": "b78f430e227d81f2996f2097a5cb80b1c5c0c29d",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 4,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16307936428,
+    "size_bytes": 309,
+    "sha256": "314689b8ae375178ad39bd2c807295bdb670572f9749cf6d159454d7b4116db3",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest_draw": false,
+    "actual_new_scene_packets": 0,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "AUTHORED_WM02_ACTIVE_BATCH_SCOPE_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
