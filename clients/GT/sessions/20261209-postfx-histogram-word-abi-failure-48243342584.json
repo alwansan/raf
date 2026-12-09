@@ -1,0 +1,68 @@
+{
+  "status": "ACTUAL_POSTFX_HISTOGRAM_WORD_ABI_PREFLIGHT_INCONCLUSIVE",
+  "date": "2026-12-09",
+  "run": 48243342584,
+  "job": 148095589389,
+  "head": "f61af95f73388f319180fbb1d7ce71850b67fbf0",
+  "artifact": 16255532744,
+  "conclusion": "failure",
+  "controls_passed": [
+    8,
+    12,
+    8
+  ],
+  "native_canary_cases": 4,
+  "native_canary_exact_bins": 256,
+  "native_canary_layouts": [
+    {
+      "all_nested_offsets_zero": true,
+      "root_member_offset": 0,
+      "runtime_stride": 4,
+      "signed": false,
+      "storage_class": "StorageBuffer",
+      "word_bits": 32,
+      "wrappers": [
+        "struct"
+      ]
+    },
+    {
+      "all_nested_offsets_zero": true,
+      "root_member_offset": 0,
+      "runtime_stride": 4,
+      "signed": true,
+      "storage_class": "StorageBuffer",
+      "word_bits": 32,
+      "wrappers": [
+        "struct",
+        "array1"
+      ]
+    }
+  ],
+  "plan_guard": 48243342511,
+  "runner_guard": 48243342653,
+  "guards_pass": true,
+  "failed_step": 10,
+  "reason": "ValueError",
+  "exit_code": 2,
+  "prior_module_hashes_exact": true,
+  "staged_files_unchanged": 17,
+  "bundle_bytes": 2896,
+  "actual_public_word_abi_verified": false,
+  "original_checkout_skipped": true,
+  "comparison_dispatches": 0,
+  "independent_comparison_skipped": true,
+  "private_cleanup_pass": true,
+  "review": {
+    "confirmed_workflow_path_mismatch": true,
+    "actual_staged_project": "gt-postfx-histogram-project",
+    "preflight_project": "gt-histogram-project",
+    "source": "workflow at exact run head and echoed command in job log",
+    "precise_exception_cause_verified": false,
+    "scope": "Wrong input path is a concrete wiring defect. No raw ABI rejection log; actual module ABI remains unknown."
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

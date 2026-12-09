@@ -1,0 +1,99 @@
+{
+  "status": "ACTUAL_AUTHORED_PUBLIC_HISTOGRAM_REFERENCE_PASS",
+  "date": "2026-12-09",
+  "run": 48244521667,
+  "job": 148099567692,
+  "head": "3b22fffdaa17e37f6a438233393354a253d9162d",
+  "artifact": 16256068851,
+  "conclusion": "success",
+  "controls_passed": 8,
+  "plan_guard": 48244521533,
+  "runner_guard": 48244521565,
+  "independent_aggregate_pass": true,
+  "observed": {
+    "XAPK": false,
+    "authored_bins": 256,
+    "authored_cases": 4,
+    "case_rows": [
+      {
+        "authored_exact_bins_sha256": "302ba464ac8dc99345c90980f7d641bf94aefd3b87ccec833a35bc8bb7bd9e4b",
+        "case": [
+          16,
+          16,
+          0,
+          0
+        ],
+        "exact_and_sequential_f32_bins_equal": true,
+        "exact_delta": 11428,
+        "max_float32_error": 0,
+        "near_integer_pixels": 8,
+        "nonzero_bins": 1,
+        "sequential_float32_delta": 11428,
+        "weight_truncation_differences": 0
+      },
+      {
+        "authored_exact_bins_sha256": "4e39eeb091ff1fa4d00559b0553877ee02a557a1943f65bad6c5640e1b04f6fa",
+        "case": [
+          17,
+          19,
+          1,
+          0
+        ],
+        "exact_and_sequential_f32_bins_equal": true,
+        "exact_delta": 14396,
+        "max_float32_error": 0.000006432529893629635,
+        "near_integer_pixels": 5,
+        "nonzero_bins": 9,
+        "sequential_float32_delta": 14396,
+        "weight_truncation_differences": 0
+      },
+      {
+        "authored_exact_bins_sha256": "8359521b4651a0d81a7255c58aced913d24ebba9e573503aae229285dfea26dc",
+        "case": [
+          32,
+          16,
+          2,
+          0
+        ],
+        "exact_and_sequential_f32_bins_equal": true,
+        "exact_delta": 22846,
+        "max_float32_error": 0,
+        "near_integer_pixels": 8,
+        "nonzero_bins": 9,
+        "sequential_float32_delta": 22846,
+        "weight_truncation_differences": 0
+      },
+      {
+        "authored_exact_bins_sha256": "6bc94655e566522b16d68754b9eede5d2b7551bc624b595c9503a6c54c2f8b24",
+        "case": [
+          17,
+          19,
+          1,
+          7
+        ],
+        "exact_and_sequential_f32_bins_equal": true,
+        "exact_delta": 14396,
+        "max_float32_error": 0.000006432529893629635,
+        "near_integer_pixels": 5,
+        "nonzero_bins": 9,
+        "sequential_float32_delta": 14396,
+        "weight_truncation_differences": 0
+      }
+    ],
+    "device": false,
+    "exact_rational_float32_match": true,
+    "initial_offset_preserved": true,
+    "original_program_equivalence": false,
+    "original_source_read": false,
+    "production": false,
+    "runtime_verified": false,
+    "source_pins_verified": true,
+    "status": "OBSERVED_AUTHORED_PUBLIC_HISTOGRAM_REFERENCE",
+    "vulkan_dispatches": 0
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

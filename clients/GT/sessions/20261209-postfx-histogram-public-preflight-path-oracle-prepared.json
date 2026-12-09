@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_CORRECT_PUBLIC_PREFLIGHT_PATH_AND_ORACLE_JOIN",
+  "date": "2026-12-09",
+  "base": "3b22fffdaa17e37f6a438233393354a253d9162d",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-numeric-comparison.yml",
+  "failure_receipt": "clients/GT/sessions/20261209-postfx-histogram-word-abi-failure-48243342584.json",
+  "failure_blob": "6d66141d244cd79e1a1c33c2f8b27185b233d39d",
+  "oracle_receipt": "clients/GT/sessions/20261209-postfx-histogram-public-oracle-actual-48244521667.json",
+  "oracle_blob": "61c2ebf120694948c2e9bc7bd53bb66a7239e2bc",
+  "scope": "Fix concrete project path mismatch in prior workflow; exact staged bundle existence check and three path controls, bounded allowlisted diagnostic reasons. Keep raw word ABI and original strict descriptor admission unchanged. Authenticate actual CPU authored reference; replay exact per-case SHA256; perform four public-only CPU Vulkan dispatches first, preserve per-case comparisons even when not equal. Then original checkout and original/direct/roundtrip/public comparison with exact replay of public result and comparison to authored reference. Actual public ABI not yet proven. No arbitrary sampler/runtime claim, game/device/production/XAPK or all-input equivalence.",
+  "planned_path_controls": 3,
+  "planned_public_preflight_dispatches": 4,
+  "planned_original_comparison_dispatches": 12,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

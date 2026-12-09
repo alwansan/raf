@@ -148,6 +148,10 @@ def compare_bins(a,b):
 def run(a):
     r=json.loads(a.prior.read_text());need(r["run"]==48232967195 and r["conclusion"]=="success" and r["private_cleanup_pass"],"prior")
     q=json.loads(a.flow.read_text());need(q["run"]==48235477422 and q["observed"]["flow"]["reset_precedes_every_normal_dispatch_entry"] and q["observed"]["flow"]["same_buffer_storage_expression_no_explicit_store"],"flow")
+    from tools.gt_postfx_histogram_numeric_comparison.public_oracle_join import reference,observation,bins_hash
+    expected=reference(json.loads(a.oracle.read_text()))
+    preflight=json.loads(a.preflight.read_text())
+    need(preflight["status"]=="OBSERVED_PUBLIC_HISTOGRAM_WORD_ABI_AND_NUMERIC" and preflight["oracle_run"]==48244521667 and preflight["dispatches"]==4 and not preflight["original_source_read"],"public_preflight")
     raw,k=source(a.source,a.zip2)
     with tempfile.TemporaryDirectory(prefix="histogram-numeric-",dir=a.scratch) as td:
         work=Path(td);pa,ma,pb,mb=original(raw,k,a.helper,a.compiler,work)
@@ -164,9 +168,11 @@ def run(a):
                 print("GT_HISTOGRAM_DISPATCH_PASS case="+str(i)+" arm="+label+" delta="+str(delta),flush=True)
                 arms.append((bins,delta))
             (aa,ad),(bb,bd),(vv,vd)=arms
-            rows.append(dict(case=i,width=c[0],height=c[1],seed=c[2],initial=c[3],original_delta=ad,roundtrip_delta=bd,vendor_delta=vd,original_vs_roundtrip=compare_bins(aa,bb),original_vs_vendor=compare_bins(aa,vv)))
+            public=observation(i,c,vv,vd,expected[i])
+            need(public==preflight["case_rows"][i],"public_replay")
+            rows.append(dict(case=i,width=c[0],height=c[1],seed=c[2],initial=c[3],original_delta=ad,roundtrip_delta=bd,vendor_delta=vd,original_vs_roundtrip=compare_bins(aa,bb),original_vs_vendor=compare_bins(aa,vv),public_reference=public,original_vs_authored_public=compare_bins(aa,expected[i]),roundtrip_vs_authored_public=compare_bins(bb,expected[i])))
     need(all(fingerprint(a.source/n)==p for n,p in OWNERS.items()),"source_rehash")
-    return dict(status="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON",original_objects_authenticated=9,source_owners=3,exact_original_kernel=1,explicit_original_binding_join=True,official_prior_module_sha_verified=True,public_four_descriptor_map=True,public_sampler_bound=True,public_word_stride4=True,public_word_layout=word,source_rehashed=True,cpu_vulkan=True,dispatches=12,comparison_cases=rows,original_roundtrip_exact_cases=sum(x["original_vs_roundtrip"]["different_bins"]==0 for x in rows),original_vendor_exact_cases=sum(x["original_vs_vendor"]["different_bins"]==0 for x in rows),whole_program_equivalence=False,original_runtime_verified=False,android_device=False,production=False,XAPK=False)
+    return dict(status="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON",original_objects_authenticated=9,source_owners=3,exact_original_kernel=1,explicit_original_binding_join=True,official_prior_module_sha_verified=True,public_four_descriptor_map=True,public_sampler_bound=True,public_word_stride4=True,public_word_layout=word,public_preflight_replayed=True,public_oracle_run=48244521667,source_rehashed=True,cpu_vulkan=True,dispatches=12,comparison_cases=rows,original_roundtrip_exact_cases=sum(x["original_vs_roundtrip"]["different_bins"]==0 for x in rows),original_vendor_exact_cases=sum(x["original_vs_vendor"]["different_bins"]==0 for x in rows),whole_program_equivalence=False,original_runtime_verified=False,android_device=False,production=False,XAPK=False)
 class Controls(unittest.TestCase):
     def test_compare_exact(self):self.assertEqual(compare_bins([0]*64,[0]*64)["different_bins"],0)
     def test_compare_different(self):self.assertEqual(compare_bins([1]*64,[2]*64),dict(different_bins=64,max_absolute_difference=1,sum_absolute_difference=64))
@@ -204,19 +210,19 @@ class Controls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"entry_point"):reflected_map(dict(entryPoints=[dict(mode="comp",workgroup_size=[16,1,1])]),Path("unused"))
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true")
-    for k in ("source","zip2","project","scratch","prior","flow","runner","helper","compiler","out"):p.add_argument("--"+k,type=Path)
+    for k in ("source","zip2","project","scratch","prior","flow","runner","helper","compiler","out","oracle","preflight"):p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     if a.selftest:
         r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
         if r.wasSuccessful():print("GT_POSTFX_HISTOGRAM_NUMERIC_CONTROLS_PASS="+str(r.testsRun))
         return 0 if r.wasSuccessful() else 2
     try:
-        for p in (a.source,a.zip2,a.project,a.scratch,a.prior,a.flow,a.runner,a.helper,a.compiler,a.out):safe(p)
+        for p in (a.source,a.zip2,a.project,a.scratch,a.prior,a.flow,a.runner,a.helper,a.compiler,a.out,a.oracle,a.preflight):safe(p)
         need(not a.out.exists() and not a.out.is_relative_to(a.source),"output_scope")
         q=run(a)
         with a.out.open("x") as o:json.dump(q,o,sort_keys=True)
         print("GT_POSTFX_HISTOGRAM_NUMERIC "+json.dumps(q,sort_keys=True));return 0
     except Exception as e:
-        allowed={"owner_pin","source_population","object_digest","source_kernel","source_program","source_group","owner_rehash","source_target","entry_point","vendor_entry","vendor_population","vendor_descriptor_shape","vendor_overlap","vendor_parameter_texture_sampler","vendor_parameter_layout","vendor_outer_storage","vendor_inner_storage","vendor_word_abi","descriptor_population","descriptor_shape","descriptor_overlap","parameter_or_texture_shape","parameter_layout","texel_shape","storage_shape","module_group","source_descriptor_population","source_descriptor_join","source_resource_names","explicit_binding_join","roundtrip_layout","vendor_population","prior_module","vendor_module_pin","dispatch_failed","dispatch_output","dispatch_bounds","dispatch_nontrivial","comparison_count","prior","flow","source_rehash","output_scope","contract"}
+        allowed={"owner_pin","source_population","object_digest","source_kernel","source_program","source_group","owner_rehash","source_target","entry_point","vendor_entry","vendor_population","vendor_descriptor_shape","vendor_overlap","vendor_parameter_texture_sampler","vendor_parameter_layout","vendor_outer_storage","vendor_inner_storage","vendor_word_abi","public_preflight","public_replay","oracle_receipt","oracle_replay","oracle_bin_shape","descriptor_population","descriptor_shape","descriptor_overlap","parameter_or_texture_shape","parameter_layout","texel_shape","storage_shape","module_group","source_descriptor_population","source_descriptor_join","source_resource_names","explicit_binding_join","roundtrip_layout","vendor_population","prior_module","vendor_module_pin","dispatch_failed","dispatch_output","dispatch_bounds","dispatch_nontrivial","comparison_count","prior","flow","source_rehash","output_scope","contract"}
         print("GT_POSTFX_HISTOGRAM_NUMERIC_INCONCLUSIVE="+(str(e) if type(e) is ValueError and str(e) in allowed else type(e).__name__));return 2
 if __name__=="__main__":raise SystemExit(main())

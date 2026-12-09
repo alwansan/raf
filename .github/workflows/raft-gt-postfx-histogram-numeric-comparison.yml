@@ -31,6 +31,8 @@ jobs:
             /tools/gt_postfx_histogram_numeric_comparison/
             /clients/GT/sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json
             /clients/GT/sessions/20261209-postfx-histogram-numeric-four-descriptor-failure-48241952274.json
+            /clients/GT/sessions/20261209-postfx-histogram-word-abi-failure-48243342584.json
+            /clients/GT/sessions/20261209-postfx-histogram-public-oracle-actual-48244521667.json
             /clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json
             /clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json
             /tools/gt_postfx_vendor_android_bundle/
@@ -44,6 +46,10 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-word-abi-failure-48243342584.json)" = 6d66141d244cd79e1a1c33c2f8b27185b233d39d
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-public-oracle-actual-48244521667.json)" = 61c2ebf120694948c2e9bc7bd53bb66a7239e2bc
+          test "$(git hash-object tools/gt_postfx_histogram_numeric_comparison/public_oracle.py)" = d81e458784425b184dfafc11ad3d476a65828a1b
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.public_preflight --selftest
           test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-numeric-four-descriptor-failure-48241952274.json)" = 9a75bf52961a677cf81a6ceb690fbd15b2f361af
           python3 -B -m tools.gt_postfx_histogram_numeric_comparison.storage_abi --selftest
           test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json)" = bdff7af73d7bff7b643bc132fe98ee1299140772
@@ -164,12 +170,16 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" gt-postfx-histogram-project gt-postfx-histogram-private
           python3 -B -m tools.gt_postfx_histogram_android_bundle.audit verify --project gt-postfx-histogram-project --private gt-postfx-histogram-private --run-id "$GT_POSTFX_RUN_ID" --decoder "$RUNNER_TEMP/gt-postfx-histogram-smolv/decode" --out "$RUNNER_TEMP/postfx-histogram-bundle-safe.json"
           test '${{ steps.unity.outcome }}' = success
-      - name: Gate exact public module raw storage ABI before original source retrieval
+      - name: Gate exact public raw ABI and compare four public Vulkan dispatches with authored reference before original source retrieval
         run: |
           set -euo pipefail
           umask 077
           mkdir "$RUNNER_TEMP/gt-histogram-public-word"
-          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.public_preflight --project "$PWD/gt-histogram-project" --scratch "$RUNNER_TEMP/gt-histogram-public-word" --prior "clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json" --out "$RUNNER_TEMP/gt-histogram-public-word-safe.json"
+          test -d gt-postfx-histogram-project
+          test -e gt-postfx-histogram-project/ProbeResults/Private/histogram
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES"
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.public_preflight --project gt-postfx-histogram-project --scratch "$RUNNER_TEMP/gt-histogram-public-word" --prior "clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json" --oracle "clients/GT/sessions/20261209-postfx-histogram-public-oracle-actual-48244521667.json" --runner "$RUNNER_TEMP/gt-histogram-dispatch" --out "$RUNNER_TEMP/gt-histogram-public-word-safe.json"
       - name: Obtain exact original compute owners for private numerical comparison only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -202,6 +212,7 @@ jobs:
             --source "$p/source/Raft/Raft_Data" --zip2 gt-histogram-numeric-zip2 --project gt-postfx-histogram-project --scratch "$p/scratch" \
             --prior clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json --flow clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json \
             --runner "$RUNNER_TEMP/gt-histogram-dispatch" --helper "$RUNNER_TEMP/gt-histogram-dxbc-scan" --compiler "$RUNNER_TEMP/gt-histogram-explicit" \
+            --oracle clients/GT/sessions/20261209-postfx-histogram-public-oracle-actual-48244521667.json --preflight "$RUNNER_TEMP/gt-histogram-public-word-safe.json" \
             --out "$RUNNER_TEMP/postfx-histogram-numeric-safe.json"
       - name: Independently verify comparison counts without claiming equality
         run: |
@@ -214,7 +225,10 @@ jobs:
           assert q["original_objects_authenticated"]==9 and q["exact_original_kernel"]==1 and q["source_owners"]==3
           assert all(q[k] is True for k in ("explicit_original_binding_join","official_prior_module_sha_verified","public_four_descriptor_map","public_sampler_bound","public_word_stride4","source_rehashed","cpu_vulkan"))
           preflight=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-histogram-public-word-safe.json").read_text())
-          assert preflight["exact_prior_module_sha_verified"] and not preflight["original_source_read"] and preflight["dispatches"]==0
+          assert preflight["status"]=="OBSERVED_PUBLIC_HISTOGRAM_WORD_ABI_AND_NUMERIC" and preflight["oracle_run"]==48244521667
+          assert preflight["exact_prior_module_sha_verified"] and not preflight["original_source_read"] and preflight["dispatches"]==4
+          assert q["public_preflight_replayed"] and q["public_oracle_run"]==48244521667
+          assert len(preflight["case_rows"])==4 and preflight["public_exact_authored_cases"]==sum(x["public_vs_authored"]["different_bins"]==0 for x in preflight["case_rows"])
           assert q["public_word_layout"]==preflight["layout"]
           word=q["public_word_layout"]
           assert word["word_bits"]==32 and word["runtime_stride"]==4 and word["root_member_offset"]==0 and word["all_nested_offsets_zero"]
@@ -224,7 +238,10 @@ jobs:
           for i,r in enumerate(rows):
               assert r["case"]==i
               assert all(0<r[k]<=64*r["width"]*r["height"] for k in ("original_delta","roundtrip_delta","vendor_delta"))
-              for k in ("original_vs_roundtrip","original_vs_vendor"):
+              assert r["public_reference"]==preflight["case_rows"][i]
+              assert r["vendor_delta"]==r["public_reference"]["actual_delta"]
+              assert r["public_reference"]["authored_delta"]==[11428,14396,22846,14396][i]
+              for k in ("original_vs_roundtrip","original_vs_vendor","original_vs_authored_public","roundtrip_vs_authored_public"):
                   m=r[k];assert 0<=m["different_bins"]<=64 and 0<=m["max_absolute_difference"]<=m["sum_absolute_difference"]
                   assert (m["different_bins"]==0)==(m["sum_absolute_difference"]==0)
           for k,v in (("original_roundtrip_exact_cases","original_vs_roundtrip"),("original_vendor_exact_cases","original_vs_vendor")):
