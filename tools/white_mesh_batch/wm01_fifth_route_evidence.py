@@ -45,8 +45,8 @@ def index_catalog(packet,catalog,counts=COUNTS,added=ADDED):
         reverse[tuple(pair)].append(key)
     return specs,dict(reverse)
 
-def compare_catalogs(packet,reference,actual):
-    specs,reverse=index_catalog(packet,reference);index_catalog(packet,actual)
+def compare_catalogs(packet,reference,actual,counts=COUNTS,added=ADDED):
+    specs,reverse=index_catalog(packet,reference,counts,added);index_catalog(packet,actual,counts,added)
     need(reference==actual)
     return specs,reverse
 
@@ -82,9 +82,9 @@ def capture_pair(files,marker,index_count,validate=capture.validate):
     need(0<observed<=128 and len(matches)==1)
     return matches[0],observed
 
-def actual_catalog(tree,packet,decoder):
-    c=bundle.catalog(tree,packet,decoder,expected_counts=COUNTS)
-    index_catalog(packet,c)
+def actual_catalog(tree,packet,decoder,counts=COUNTS,added=ADDED):
+    c=bundle.catalog(tree,packet,decoder,expected_counts=counts)
+    index_catalog(packet,c,counts,added)
     return c
 
 class Controls(unittest.TestCase):
