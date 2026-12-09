@@ -18,6 +18,7 @@ require_vulkan_configuration original_build_scene_order private_file_preimage
 candidate_import saved_texture_slots unique_texture_slots imported_texture_edges
 imported_keywords no_unsaved_scenes original_scene_anchors
 original_scene_unique_binding full_scene_context import_no_disk_drift
+full_scene_context_manifest full_scene_renderer_census full_scene_hierarchy_depth
 prepared_build_entry clone_outside_target_scene build_copy_target
 no_prior_observer postbuild_gate
 inspection_prior_setup inspection_existing_target inspection_new_scene inspection_active_target
@@ -66,6 +67,7 @@ def classify(lines, *, run_id, exit_code, editor_entered, log_present):
         raise ValueError("invalid run ID")
     codes, exceptions, gates, signals, checkpoints = (collections.Counter() for _ in range(5))
     scene_failures = collections.Counter()
+    scene_census = []
     oversized = wrong_run = unknown_gate = 0
     for raw in lines:
         if len(raw) > MAX_LINE:
@@ -98,12 +100,17 @@ def classify(lines, *, run_id, exit_code, editor_entered, log_present):
                 wrong_run += 1
             elif phase in SCENE_PHASES and kind in SCENE_KINDS:
                 scene_failures[phase+":"+kind] += 1
+        for observed_run,*values in re.findall(r"\bRAFT_PROOF_SCENE_CENSUS run=(\d+-\d+) expected=(\d{1,7}) actual=(\d{1,7}) matched=(\d{1,7}) duplicates=(\d{1,7}) roots=(\d{1,7}) depth=(\d{1,7}) expected_depth=(\d{1,7})\b",raw):
+            if observed_run != run_id:
+                wrong_run += 1
+            elif len(scene_census)<32:
+                scene_census.append(dict(zip(("expected","actual","matched","duplicates","roots","depth","expected_depth"),map(int,values))))
     reached = [x for x in CHECKPOINTS if checkpoints[x]]
     return dict(run_id=run_id, exit_code=exit_code, editor_entered=editor_entered,
                 editor_log_present=log_present, compiler_error_codes=dict(codes),
                 exception_type_counts=dict(exceptions), known_gate_failure_counts=dict(gates),
                 unknown_gate_count=unknown_gate, observed_signal_counts=dict(signals),
-                scene_failure_counts=dict(scene_failures),
+                scene_failure_counts=dict(scene_failures), scene_census=scene_census,
                 run_bound_checkpoint_counts=dict(checkpoints), last_expected_checkpoint=reached[-1] if reached else None,
                 wrong_run_marker_count=wrong_run, oversized_line_count=oversized,
                 cause_confirmed=False, game_runtime=False, white_mesh_repair_verified=False)
@@ -160,6 +167,12 @@ class Controls(unittest.TestCase):
         self.assertEqual(q["wrong_run_marker_count"],1)
         self.assertNotIn("PRIVATE_IDENTIFIER",json.dumps(q))
         self.assertFalse(q["cause_confirmed"])
+    def test_scene_census_allowlist(self):
+        q=self.result("RAFT_PROOF_SCENE_CENSUS run=123-1 expected=44439 actual=44439 matched=44439 duplicates=0 roots=1 depth=8 expected_depth=8 private/path",
+                      "RAFT_PROOF_SCENE_CENSUS run=123-2 expected=2 actual=1 matched=1 duplicates=0 roots=1 depth=2 expected_depth=2")
+        self.assertEqual(q["scene_census"],[dict(expected=44439,actual=44439,matched=44439,duplicates=0,roots=1,depth=8,expected_depth=8)])
+        self.assertEqual(q["wrong_run_marker_count"],1)
+        self.assertNotIn("private/path",json.dumps(q))
     def test_unknown_failure(self):
         q=self.result("arbitrary unknown private cause")
         self.assertFalse(q["cause_confirmed"] or q["game_runtime"] or q["white_mesh_repair_verified"])
