@@ -3,7 +3,7 @@ on:
   push:
     branches: [experiment/white-mesh-batch]
     paths:
-      - .github/workflows/raft-white-mesh-wm02-third-tranche-reconcile-controls.yml
+      - .github/workflows/raft-white-mesh-wm02-third-tranche-reconcile.yml
   workflow_dispatch:
 permissions:
   contents: read
