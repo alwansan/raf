@@ -1,0 +1,53 @@
+name: GT exact histogram retained CLI receipt and rollback guard (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-histogram-retained-cli.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_gt_install_exact_postfx_histogram.py
+            /tests/test_gt_install_exact_postfx_histogram_cli.py
+            /tests/test_restore_postfx_compute.py
+            /clients/GT/sessions/20261209-postfx-histogram-original-identity-actual-48248878424.json
+            /clients/GT/sessions/20261209-postfx-histogram-retained-controls-actual-48250035188.json
+            /clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json
+            /clients/GT/sessions/20261209-postfx-retained-export-histogram-actual-48231639890.json
+      - name: Authenticate actual receipts and run authored CLI guards
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-original-identity-actual-48248878424.json)" = 49ba51a82796992515d66201405e8287d3075f5f
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-retained-controls-actual-48250035188.json)" = 76ba4ad1129e92efa9ffe3ef96fa27010ddae925
+          test "$(git hash-object scripts/gt_postfx_histogram_same_export.py)" = 85c38d5fa6150d7c0616a4491ed520713c24fdc1
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -B -m unittest discover -s tests -p test_restore_postfx_compute.py -v
+          python3 -B - <<'PY'
+          import sys,unittest
+          sys.path.insert(0,"tests")
+          from test_gt_install_exact_postfx_histogram import Controls
+          from test_gt_install_exact_postfx_histogram_cli import ReceiptControls
+          for cls,n in ((Controls,14),(ReceiptControls,9)):
+              r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(cls))
+              assert r.wasSuccessful() and r.testsRun==n
+          print("GT_HISTOGRAM_RETAINED_CLI_CONTROLS_PASS=23")
+          PY
+          python3 -B -m scripts.gt_install_exact_postfx_histogram_cli --help >/dev/null
+          test ! -e Raft

@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL_POSTFX_HISTOGRAM_RETAINED_TRANSACTION_AUTHORED_CONTROLS_PASS",
+  "date": "2026-12-09",
+  "run": 48250035188,
+  "job": 148117867600,
+  "head": "994d2f2da1b1abfff3eb4b7e2104158f98f28703",
+  "conclusion": "success",
+  "controls_passed": [
+    9,
+    14
+  ],
+  "plan_guard": 48250035066,
+  "runner_guard": 48250035025,
+  "guards_pass": true,
+  "public_program_exact": true,
+  "source_free": true,
+  "independent_aggregate_pass": true,
+  "actual_original_install": false,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

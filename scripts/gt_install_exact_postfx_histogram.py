@@ -61,7 +61,8 @@ def remove_owned(created):
         except (OSError,ValueError,RuntimeError):failed=True
     return not failed
 
-def install_candidate(project,backup,trace,key,raw,include_sources,original_names):
+def install_candidate(project,backup,trace,key,raw,include_sources,original_names,revalidate=None):
+    need(revalidate is None or callable(revalidate),"retained_guard")
     for p in (project,backup):safe(p)
     need(project.is_absolute() and backup.is_absolute() and not backup.exists() and not backup.is_relative_to(project),"scope")
     need(original_names==["KEyeHistogram"],"original_kernel_contract")
@@ -116,6 +117,8 @@ def install_candidate(project,backup,trace,key,raw,include_sources,original_name
         om.unlink();removed.append((om,origmeta))
         need(metas(project/"Assets",{g})=={g:[dm]},"unique_guid")
         need(snapshot(project)==(expected,dirs|newdirs),"snapshot_delta")
+        if revalidate is not None:revalidate()
+        need(snapshot(project)==(expected,dirs|newdirs),"post_guard_snapshot_delta")
     except BaseException as e:
         ok=True
         for p,b in removed:
