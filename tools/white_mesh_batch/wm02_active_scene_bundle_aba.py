@@ -112,40 +112,43 @@ def editor_source():
 
 def prepare(a,o):
     s=stage_gate(a)
+    prepare_case(a,o,s,SCENE_PRIVATE,SCENE_PROJECT,router.PRIVATE)
+    need(not ROUTER_PRIVATE.exists() and not ROUTER_PROJECT.exists())
+    router.PRIVATE.rename(ROUTER_PRIVATE);router.PROJECT.rename(ROUTER_PROJECT)
+    SCENE_PRIVATE.rename(active.PRIVATE);SCENE_PROJECT.rename(active.PROJECT)
+
+def prepare_case(a,o,s,scene_private,scene_project,reference_private):
     r=load(a.router_verify);need(r["status"]==router.OBSERVED and r["run_id"]==a.run_id and r["wm02_exact_integrated_shader_admitted"])
     need(r["wm02_router_totals"]["decoded"]==r["wm02_router_totals"]["calibrated_graph"]==31)
-    rp=load(router.PRIVATE/"input.json");routes.specs(rp)
-    candidate=(router.PRIVATE/"candidate.shader").read_bytes();need(sha(candidate)==rp["sha256"])
+    rp=load(reference_private/"input.json");routes.specs(rp)
+    candidate=(reference_private/"candidate.shader").read_bytes();need(sha(candidate)==rp["sha256"])
     o["phase"]="actual_reference_catalog"
-    br=load(router.PRIVATE/"build.json");raw=(router.PRIVATE/"bundle"/"wm02-integrated-original").read_bytes()
+    br=load(reference_private/"build.json");raw=(reference_private/"bundle"/"wm02-integrated-original").read_bytes()
     need(sha(raw)==br["bundle_sha256"])
     z,entries=router.load_shader(raw,rp["name"]);reference=routes.actual_catalog(rp,z,entries,a.decoder)
     need(len(reference)==31)
-    oracle=contract.packet_oracle(SCENE_PRIVATE,s["wm02_active_packet_input_sha256"]);p=oracle["packet"]
+    oracle=contract.packet_oracle(scene_private,s["wm02_active_packet_input_sha256"]);p=oracle["packet"]
     need(p["run_id"]==a.run_id and len(p["slots"])==5)
     o["phase"]="exact_shader_pointer_patch"
     guid="a"+sha(("wm02-scene-router:"+rp["sha256"]+":"+a.run_id).encode())[1:32]
-    metas=[(SCENE_PRIVATE/"payload"/f["path"]).read_text(encoding="utf-8-sig") for f in p["files"] if f["path"].endswith(".meta")]
+    metas=[(scene_private/"payload"/f["path"]).read_text(encoding="utf-8-sig") for f in p["files"] if f["path"].endswith(".meta")]
     need(guid not in RESERVED_META_GUIDS and not any(guid in m for m in metas))
-    original=(SCENE_PRIVATE/"payload"/p["material"]).read_bytes();b=patch_material(original,p,guid)
+    original=(scene_private/"payload"/p["material"]).read_bytes();b=patch_material(original,p,guid)
     need(original!=b)
     rawmeta=patcher.meta(guid);rel="Assets/Wm02Candidate.shader"
     need(all(f["path"].casefold() not in (rel.casefold(),(rel+".meta").casefold()) for f in p["files"]))
     for n,data in (("candidate.shader",candidate),("candidate.shader.meta",rawmeta),("arm-b.mat",b)):
-        dest=SCENE_PRIVATE/n;need(not dest.exists());dest.write_bytes(data)
+        dest=scene_private/n;need(not dest.exists());dest.write_bytes(data)
     plan=dict(run_id=a.run_id,input_sha256=s["wm02_active_packet_input_sha256"],candidate_name=rp["name"],
         candidate_path=rel,candidate_guid=guid,candidate_sha256=sha(candidate),meta_sha256=sha(rawmeta),
         a_sha256=sha(original),b_sha256=sha(b),lanes=rp["lanes"])
-    (SCENE_PRIVATE/"aba-input.json").write_text(json.dumps(plan,sort_keys=True)+"\n")
-    editor=SCENE_PROJECT/"Assets/Editor";need((editor/"Wm02ActiveSourceImport.cs").is_file())
+    (scene_private/"aba-input.json").write_text(json.dumps(plan,sort_keys=True)+"\n")
+    editor=scene_project/"Assets/Editor";need((editor/"Wm02ActiveSourceImport.cs").is_file())
     (editor/"Wm02ActiveSourceImport.cs").unlink()
     (editor/"Wm02ActiveBundleAba.cs").write_text(editor_source())
     shutil.copyfile(Path(__file__).with_name("Wm02IntegratedOriginalBuild.cs"),editor/"Wm02IntegratedOriginalBuild.cs")
-    need(not ROUTER_PRIVATE.exists() and not ROUTER_PROJECT.exists())
-    router.PRIVATE.rename(ROUTER_PRIVATE);router.PROJECT.rename(ROUTER_PROJECT)
-    SCENE_PRIVATE.rename(active.PRIVATE);SCENE_PROJECT.rename(active.PROJECT)
     o.update(status="PREPARED_WM02_ACTIVE_BUNDLE_ABA",phase="complete",reference_catalog_pairs=31,
-        material_pointer_only_patch=True,aba_input_sha256=sha((active.PRIVATE/"aba-input.json").read_bytes()))
+        material_pointer_only_patch=True,aba_input_sha256=sha((scene_private/"aba-input.json").read_bytes()))
 
 IMPORT_CHECKS=("input_hash_exact","meta_hash_exact","import_returned","shader_loaded","asset_guid_exact","local_id_exact","shader_name_exact","property_count_exact","editor_supported")
 SCENE_CHECKS=("scene_loaded","renderer_filter_exact","material_shader_exact","material_id_exact","mesh_id_exact","geometry_counts_exact","hierarchy_layer_exact","world_within_tolerance","saved_slots_exact")
@@ -168,7 +171,10 @@ def editor_checks(q):
     return dict(candidate_import_checks={k:ic[k] for k in (*IMPORT_CHECKS,"editor_pass_count","editor_shader_errors")},candidate_scene_checks=result)
 
 def verify(a,o):
-    s=stage_gate(a);prep=load(a.prepare);need(prep["status"]=="PREPARED_WM02_ACTIVE_BUNDLE_ABA" and prep["run_id"]==a.run_id)
+    return verify_case(a,o,stage_gate(a))
+
+def verify_case(a,o,s):
+    prep=load(a.prepare);need(prep["status"]=="PREPARED_WM02_ACTIVE_BUNDLE_ABA" and prep["run_id"]==a.run_id)
     plan_path=active.PRIVATE/"aba-input.json";need(sha(plan_path.read_bytes())==prep["aba_input_sha256"])
     plan=load(plan_path);need(plan["run_id"]==a.run_id)
     project_receipt(s,active.STAGED,a.out.with_name("wm02-aba-active-stage-projection.json"))
