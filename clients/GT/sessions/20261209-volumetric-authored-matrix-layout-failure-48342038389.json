@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_PRE_EDITOR_PREDECESSOR_ASSERTION_FAILURE",
+  "date": "2026-12-09",
+  "run": 48342038389,
+  "job": 148438850516,
+  "head": "3ab49422703f6f25d46e66d6c9e15d7dd9471a80",
+  "conclusion": "failure",
+  "workflow_blob": "70de6736a560de2ca918ab7ed54d0995b6e00f64",
+  "runner_guard": 48342036858,
+  "runner_guard_conclusion": "success",
+  "private_cleanup_pass": true,
+  "artifact": null,
+  "editor_started": false,
+  "observed": {
+    "argument_contract_pass": true,
+    "assertion_line": 12,
+    "assertion": "prev['observed']['ubo_literal_matches']==prev['observed']['ubo_rows']==8",
+    "prior_legacy_literal_matches": 0,
+    "prior_ubo_rows": 8,
+    "prior_interpretation_stage_set_binding_relation_ubos": 8,
+    "prior_raw_ubo_stage_set_binding_relation_matches": 8
+  },
+  "next": "Correct only the erroneous predecessor assertion; require the old count to remain zero and independently recompute stage prefix plus set*65536 plus binding against all eight raw rows. All source/Unity/cleanup gates unchanged.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
