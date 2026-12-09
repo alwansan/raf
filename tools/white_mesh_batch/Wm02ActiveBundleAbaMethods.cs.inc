@@ -95,7 +95,11 @@
        ic.editor_pass_count=candidate.passCount;ic.editor_supported=candidate.isSupported;
        ic.editor_shader_errors=ShaderUtil.GetShaderMessages(candidate).Count(x=>x.severity.ToString()=="Error");
      }
-     Need(ic.local_id_exact&&ic.shader_name_exact&&ic.property_count_exact&&ic.editor_pass_count==4);
+     // The isolated actual Android import proved editor passCount=6
+     // before/after build, while serialized Vulkan topology remained four.
+     // Keep identity and support strict. Binary verification must admit
+     // exactly four actual passes and all 31 original projected pairs.
+     Need(ic.import_returned&&ic.shader_loaded&&ic.asset_guid_exact&&ic.local_id_exact&&ic.shader_name_exact&&ic.property_count_exact&&ic.editor_supported&&ic.editor_shader_errors==0&&(ic.editor_pass_count==4||ic.editor_pass_count==6));
      q.phase="material_pointer_only_import";
      touched=true;File.Copy(Path.Combine(root,"arm-b.mat"),matPath,true);
      AssetDatabase.ImportAsset(p.material,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
