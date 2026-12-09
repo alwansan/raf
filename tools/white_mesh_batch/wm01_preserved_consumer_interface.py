@@ -51,7 +51,7 @@ def select_witnesses(v,f,paired,sets,name_count):
         out.append((vk,fk))
     return out
 
-def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None,witness_plan=None):
+def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None,witness_plan=None,result_hook=None):
     from scripts.w1_recover_graphics_programs import translate
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
     from scripts.gt_original_921_semantics import verify_varyings
@@ -125,6 +125,7 @@ def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None,witne
         with ThreadPoolExecutor(max_workers=4) as pool:checks=list(pool.map(compare,enumerate(pairs)))
         if compose_hook is not None:compose_hook(parsed,rows,saved,tasks,pairs,stage_results,checks,dirs,bound,root)
     need(len(checks)==total and len(stage_results)==2*total)
+    if result_hook is not None:result_hook(tasks,pairs,checks)
     sf=("parameter_decoded","resource_binding_exact","named_cb_offsets_exact","vertex_semantics_exact","accepted")
     pf=("original_signature_exact","bound_stages_admitted","vulkan_locations_exact","shared_uniform_layout_compatible","accepted")
     by_pass=[dict(pass_ordinal=i,stages=param.tally([r for r in stage_results if r["pass_ordinal"]==i],sf),witnesses=param.tally([r for r in checks if r["pass_ordinal"]==i],pf)) for i in range(7)]
