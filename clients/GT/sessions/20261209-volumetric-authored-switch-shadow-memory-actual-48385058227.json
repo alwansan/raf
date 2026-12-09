@@ -1,0 +1,311 @@
+{
+  "status": "ACTUAL_AUTHORED_SWITCH_SHADOW_MEMORY_PASS",
+  "date": "2026-12-09",
+  "head": "3a2d1a7276b7e69a4c39225240e8d0381b557d36",
+  "run": 48385058227,
+  "job": 148593159905,
+  "artifact": 16325867326,
+  "runner_guard": 48385058442,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "20c4e2cd34c14e7d5c27f472fa5c724d9cd83f45",
+  "workflow_blob": "541ff9057664d7c45eed1bac79a362df79a05822",
+  "independent_aggregate_pass": true,
+  "evidence": "Exact completed job aggregate and artifact metadata; artifact bytes not independently downloaded.",
+  "superseded_run": {
+    "run": 48385014048,
+    "job": 148593004007,
+    "conclusion": "failure",
+    "failure_step": "Independently verify exact new lanes and blocked cases",
+    "reason": "Expected 10 blocked probes instead of 11; aggregate identical to corrected successful run",
+    "aggregate_exact": true
+  },
+  "observed": {
+    "XAPK": false,
+    "baseline_edges": 5,
+    "baseline_preserved": true,
+    "blocked_probes": 11,
+    "call_return_edges_added": false,
+    "certified_sites": [
+      920,
+      921,
+      934
+    ],
+    "decisions": {
+      "920": "certified_known_uniform_case",
+      "921": "certified_known_uniform_case",
+      "922": "nonadmitted_default",
+      "923": "nonadmitted_unknown_selector",
+      "924": "nonadmitted_unknown_selector",
+      "925": "nonadmitted_unreachable_arm",
+      "926": "nonadmitted_unreachable_arm",
+      "927": "nonadmitted_unreachable_arm",
+      "928": "dynamic_access_index",
+      "929": "memory_write",
+      "930": "memory_write",
+      "931": "nested_call",
+      "932": "unsupported_opcode",
+      "933": "memory_operand",
+      "934": "certified_known_uniform_case"
+    },
+    "device": false,
+    "empty_scope_pass": true,
+    "executable_binary_changed": false,
+    "explicit_scope_pass": true,
+    "new_edges": 19,
+    "original_read": false,
+    "original_tracer_changed": false,
+    "positive_probe_lanes": 19,
+    "positive_probes": 7,
+    "prior_calibration_exact": true,
+    "probes": {
+      "5100": {
+        "baseline": [],
+        "shadow": [
+          [
+            0,
+            21,
+            0
+          ]
+        ]
+      },
+      "5101": {
+        "baseline": [],
+        "shadow": [
+          [
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            22,
+            1
+          ],
+          [
+            2,
+            22,
+            2
+          ],
+          [
+            3,
+            22,
+            3
+          ]
+        ]
+      },
+      "5102": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5103": {
+        "baseline": [],
+        "shadow": [
+          [
+            0,
+            21,
+            0
+          ]
+        ]
+      },
+      "5104": {
+        "baseline": [],
+        "shadow": [
+          [
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            22,
+            1
+          ],
+          [
+            2,
+            22,
+            2
+          ],
+          [
+            3,
+            22,
+            3
+          ]
+        ]
+      },
+      "5105": {
+        "baseline": [],
+        "shadow": [
+          [
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            22,
+            1
+          ],
+          [
+            2,
+            22,
+            2
+          ],
+          [
+            3,
+            22,
+            3
+          ]
+        ]
+      },
+      "5106": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5107": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5108": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5109": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5110": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5111": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5112": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5113": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5114": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5115": {
+        "baseline": [],
+        "shadow": []
+      },
+      "5116": {
+        "baseline": [],
+        "shadow": [
+          [
+            0,
+            21,
+            0
+          ]
+        ]
+      },
+      "5117": {
+        "baseline": [],
+        "shadow": [
+          [
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            22,
+            1
+          ],
+          [
+            2,
+            22,
+            2
+          ],
+          [
+            3,
+            22,
+            3
+          ]
+        ]
+      },
+      "5118": {
+        "baseline": [
+          [
+            0,
+            20,
+            0
+          ]
+        ],
+        "shadow": [
+          [
+            0,
+            20,
+            0
+          ]
+        ]
+      },
+      "5119": {
+        "baseline": [
+          [
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            22,
+            1
+          ],
+          [
+            2,
+            22,
+            2
+          ],
+          [
+            3,
+            22,
+            3
+          ]
+        ],
+        "shadow": [
+          [
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            22,
+            1
+          ],
+          [
+            2,
+            22,
+            2
+          ],
+          [
+            3,
+            22,
+            3
+          ]
+        ]
+      }
+    },
+    "production": false,
+    "runtime": false,
+    "shadow_edges": 24,
+    "status": "AUTHORED_SWITCH_SHADOW_MEMORY_PASS",
+    "unchanged_probes": 2,
+    "unknown_site_rejected": true
+  },
+  "next": "Bounded reference-only shadow replay across the six previously certified known Uniform-case sites. Use isolated diagnostic trace invocation, unchanged original memory helper and binary, no call-return edges. Compare baseline exact, preserve all previous edges and count restored versus still opaque original barrier lanes. Keep wrapper opaque; no production or runtime claim.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
