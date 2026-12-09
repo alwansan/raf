@@ -145,7 +145,11 @@ def stage(a,o):
 
 def aggregate(a,o):
     history();s=load(a.safe/"breadth-source.json");f=load(a.safe/"full-verify.json");b=load(a.safe/"sample1-verify.json");q=load(a.safe/"sample1-raster.json")
-    need(all(x["run_id"]==a.run_id for x in (s,f,b,q)))
+    validate_receipts(s,f,b,q,a.run_id,o)
+
+def validate_receipts(s,f,b,q,run_id,o):
+    # Future receipts must carry the independently checked run identity.
+    need(all(x.get("run_id")==run_id for x in (s,f,b,q)))
     need(s["status"]=="PREPARED_WM01_HIGH_USE_RESTORED_SCENE" and s["source_rehash_gate_passed"] and s["high_use_source_slots"]==5695 and s["high_use_ready_candidates"]==3 and s["high_use_scene_packet_materialized"])
     need(f["status"]=="OBSERVED_FIFTH_FULL_UNITY_IMPORT" and f["candidate_bundle_verified"] and f["decoded_pairs"]==f["source_compatible_pairs"]==f["source_named_graph_exact_pairs"]==564)
     need(b["sample_index"]==q["sample_index"]==1 and b["status"]==breadth.STATUS and b["phase"]=="complete" and b["all_editor_meshdata_exact"] and b["private_payload_unchanged"])
@@ -171,6 +175,9 @@ def main():
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
+    def test_receipt_missing_run_identity_rejected(self):
+        with self.assertRaises(ValueError):validate_receipts({"run_id":"r"},{},{"run_id":"r"},{"run_id":"r"},"r",{})
+        with self.assertRaises(ValueError):validate_receipts({"run_id":"r"},{"run_id":"r"},{"run_id":"r"},{"run_id":"other"},"r",{})
     def test_explicit_scope_marker(self):
         p=breadth.Controls().fixture(1)
         with self.assertRaises(ValueError):breadth.packet_shape(p,1)
