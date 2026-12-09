@@ -1,0 +1,32 @@
+{
+  "run_id": 48318967741,
+  "job_id": 148355946155,
+  "attempt": 1,
+  "head_sha": "8e8fd22bd842d0793dbfe8f6e80aabc7e999e097",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "failed_steps": [],
+  "skipped_steps": [],
+  "authored_controls": 6,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16292104702,
+    "size_bytes": 342,
+    "sha256": "e04c4d05ee84b43624f94ff72788f1250863e0e2bcaf8afbbac2c0788003501a",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_catalog_decoded": false,
+    "actual_draw_capture_observed": false,
+    "controls": 6,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_engine_selection_verified": false,
+    "original_payload_exported": false,
+    "status": "AUTHORED_WM02_ROUTE_CAPTURE_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
