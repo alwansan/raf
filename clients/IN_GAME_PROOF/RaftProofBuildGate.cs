@@ -111,6 +111,81 @@ namespace RaftIndependentProof
                 clone.shader == shader && mesh.vertexCount == plan.vertices;
         }
 
+        static string ExceptionKind(Exception e)
+        {
+            if (e is BuildFailedException) return "BuildFailedException";
+            if (e is NullReferenceException) return "NullReferenceException";
+            if (e is ArgumentException) return "ArgumentException";
+            if (e is InvalidOperationException) return "InvalidOperationException";
+            if (e is IOException) return "IOException";
+            return "OtherException";
+        }
+        static void SceneFailure(string run, string phase, Exception e)
+        {
+            Debug.Log("RAFT_PROOF_SCENE_FAILURE run="+run+" phase="+phase+" kind="+ExceptionKind(e));
+        }
+        // Preserve the actual loaded scenes, including a clean untitled scene
+        // which is absent from GetSceneManagerSetup(). Never save or reopen it.
+        static void InspectScene(string path, string run, Action<Scene> inspect)
+        {
+            var previous = Enumerable.Range(0,SceneManager.sceneCount).Select(SceneManager.GetSceneAt).ToArray();
+            var active = SceneManager.GetActiveScene();
+            Require(active.IsValid() && active.isLoaded && previous.Any(s=>s.handle==active.handle) &&
+                    previous.All(s=>s.IsValid() && !s.isDirty), "inspection_prior_setup");
+            var matches=previous.Where(s=>s.path==path).ToArray();
+            Require(matches.Length<=1 && matches.All(s=>s.isLoaded), "inspection_existing_target");
+            Scene scene=default(Scene);
+            bool ownsScene=false, primaryFailure=false;
+            string phase="SCENE_OPEN";
+            try
+            {
+                if(matches.Length==1) scene=matches[0];
+                else
+                {
+                    scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+                    ownsScene=scene.IsValid() && previous.All(s=>s.handle!=scene.handle);
+                    Require(ownsScene, "inspection_new_scene");
+                }
+                Require(scene.IsValid() && scene.isLoaded && scene.path==path &&
+                        SceneManager.SetActiveScene(scene), "inspection_active_target");
+                Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_OPEN run="+run);
+                phase="SCENE_INSPECT";
+                inspect(scene);
+                Require(!scene.isDirty, "inspection_target_dirty");
+            }
+            catch(Exception e)
+            {
+                primaryFailure=true;
+                SceneFailure(run,phase,e);
+                throw;
+            }
+            finally
+            {
+                try
+                {
+                    // Close only the newly opened inspection scene. Leave any
+                    // pre-existing target scene loaded, and restore active handle.
+                    Require(active.IsValid() && active.isLoaded && SceneManager.SetActiveScene(active),
+                            "inspection_restore_active");
+                    if(ownsScene)
+                        Require(scene.IsValid() && scene.isLoaded && EditorSceneManager.CloseScene(scene,true),
+                                "inspection_close_target");
+                    var after=Enumerable.Range(0,SceneManager.sceneCount).Select(SceneManager.GetSceneAt).ToArray();
+                    Require(after.Select(s=>s.handle).SequenceEqual(previous.Select(s=>s.handle)) &&
+                            after.All(s=>s.IsValid() && !s.isDirty) &&
+                            SceneManager.GetActiveScene().handle==active.handle, "inspection_restore_exact");
+                    Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_RESTORED run="+run);
+                }
+                catch(Exception e)
+                {
+                    SceneFailure(run,"SCENE_RESTORE",e);
+                    // A cleanup error must not erase the original failure.
+                    // Either error fails the build; never proceed to the owner builder.
+                    if(!primaryFailure) throw;
+                }
+            }
+        }
+
         // Open the original scene before entering BuildPipeline, never
         // open or close scenes inside a build callback.
         public static void Prepare()
@@ -154,31 +229,39 @@ namespace RaftIndependentProof
             Require(!Enumerable.Range(0,SceneManager.sceneCount).Select(SceneManager.GetSceneAt).Any(x=>x.isDirty),
                 "no_unsaved_scenes");
             Debug.Log("RAFT_PROOF_CHECKPOINT_ASSETS_VALIDATED run=" + run);
-            var setup = EditorSceneManager.GetSceneManagerSetup();
-            try
+            InspectScene(plan.scene_path,run,scene =>
             {
-                var scene = EditorSceneManager.OpenScene(plan.scene_path,OpenSceneMode.Single);
-                Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_OPEN run=" + run);
-                var guid = AssetDatabase.AssetPathToGUID(plan.scene_path);
-                var rr = Renderers(scene);
-                var selected = rr.Where(x=>SceneId(x,guid,plan.renderer_id)).ToArray();
-                Require(selected.Length == 1 && SceneId(selected[0].gameObject,guid,plan.game_object_id), "original_scene_anchors");
-                var target = selected[0];
-                var filter = target.GetComponent<MeshFilter>();
-                mesh = filter ? filter.sharedMesh : null;
-                Require(AssetId(mesh,plan.mesh_guid,plan.mesh_id) && Binding(target) &&
-                    rr.Count(x=>x.sharedMaterials.Contains(clone)) == 1, "original_scene_unique_binding");
-                Require(rr.Length > 1 && scene.GetRootGameObjects().Length > 1 &&
-                    scene.GetRootGameObjects().Sum(x=>x.GetComponentsInChildren<MonoBehaviour>(true).Length)>0,
-                    "full_scene_context");
-                hierarchy = Hierarchy(target.transform);
-                Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_VALIDATED run=" + run);
-            }
-            finally
-            {
-                // Never save the opened game scene or a diagnostic observer.
-                EditorSceneManager.RestoreSceneManagerSetup(setup);
-            }
+                var phase="RENDERER_ENUM";
+                try
+                {
+                    var guid = AssetDatabase.AssetPathToGUID(plan.scene_path);
+                    var rr = Renderers(scene);
+                    Debug.Log("RAFT_PROOF_CHECKPOINT_RENDERERS_ENUMERATED run="+run);
+                    phase="SCENE_ANCHORS";
+                    var selected = rr.Where(x=>SceneId(x,guid,plan.renderer_id)).ToArray();
+                    Require(selected.Length == 1 && SceneId(selected[0].gameObject,guid,plan.game_object_id), "original_scene_anchors");
+                    Debug.Log("RAFT_PROOF_CHECKPOINT_ANCHORS_VALIDATED run="+run);
+                    phase="MESH_BINDING";
+                    var target = selected[0];
+                    var filter = target.GetComponent<MeshFilter>();
+                    mesh = filter ? filter.sharedMesh : null;
+                    Require(AssetId(mesh,plan.mesh_guid,plan.mesh_id) && Binding(target) &&
+                        rr.Count(x=>x.sharedMaterials.Contains(clone)) == 1, "original_scene_unique_binding");
+                    Debug.Log("RAFT_PROOF_CHECKPOINT_BINDING_VALIDATED run="+run);
+                    phase="SCENE_CONTEXT";
+                    Require(rr.Length > 1 && scene.GetRootGameObjects().Length > 1 &&
+                        scene.GetRootGameObjects().Sum(x=>x.GetComponentsInChildren<MonoBehaviour>(true).Length)>0,
+                        "full_scene_context");
+                    phase="SCENE_HIERARCHY";
+                    hierarchy = Hierarchy(target.transform);
+                    Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_VALIDATED run=" + run);
+                }
+                catch(Exception e)
+                {
+                    SceneFailure(run,phase,e);
+                    throw;
+                }
+            });
             Require(Hash(plan.scene_path) == plan.scene_sha && Hash(plan.clone_path) == plan.clone_sha, "import_no_disk_drift");
             marked = 0;
             Wm01IntegratedOriginalFilter.Begin(shader,packet.lanes);
