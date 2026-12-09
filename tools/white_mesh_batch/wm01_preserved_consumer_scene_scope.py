@@ -85,7 +85,7 @@ def material_scope(source,key,export_ptr,w,b,project):
         except Exception:texture_status[stage+"_unproved"]+=1
     return dict(texture_slots=len(slots),distinct_nonnull_textures=len(keys),same_instance_texture_traces=len(trace),material_saved_values_and_texture_edges_exact=exact,material_measurement=measure,texture_top_status=dict(texture_status),texture_top_exact=texture_status["RAW_MATCH"]+texture_status["SOURCE_DECLARED_UNPACK_MATCH"],texture_missing_provider_count=len(missing),texture_missing_pinned_provider_bytes=sum(source.records.get("Raft_Data/"+n,(None,0))[1] for n in missing))
 
-def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b,*,hierarchy_hook=None,packet_hook=None,expected_count=3):
+def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b,*,hierarchy_hook=None,packet_hook=None,mesh_hook=None,expected_count=3):
     need(1<=expected_count<=3)
     base=gap.inspect(project,matches,rt,export_ptr,expected_count=expected_count)
     need(base["matching_mesh_renderer_export_exact"]==expected_count)
@@ -122,10 +122,12 @@ def renderer_scope(source,t,key,project,matches,rt,export_ptr,w,b,*,hierarchy_ho
             try:
                 tree=source.obj(mk,"Mesh").read_typetree(check_read=False)
                 name,_,size=resources.mesh.source_stream_descriptor(tree["m_StreamData"])
+                if mesh_hook is not None:mesh_hook(q,mk,name,size,None)
                 if size:
                     try:staged_stream(source,name)
                     except Exception:providers.add(name);raise ValueError("provider_not_already_staged")
                 m=resources.mesh_check(source,mk,ix[mm[0]][0],mm[1])
+                if mesh_hook is not None:mesh_hook(q,mk,name,size,m)
                 q.update(mesh_geometry_fields=m["geometry_fields"],mesh_geometry_matched=m["matched_geometry_fields"],mesh_geometry_exact=m["status"]=="MATCH" and m["geometry_fields"]==m["matched_geometry_fields"],source_submeshes=m["source_submesh_count"],source_vertices=m["source_vertex_count"])
             except Exception as e:q["mesh_geometry_issue"]="provider_not_already_staged" if str(e)=="provider_not_already_staged" else type(e).__name__
             q["phase"]="hierarchy_and_reduction"
