@@ -124,11 +124,17 @@ def editor_source(text):
         need(text.count(a)==1);text=text.replace(a,b)
     return text
 
-def prepare(a,o,*,expected_cases=3):
+def candidate_contract(expanded=False):
+    if not expanded:return "Hidden/WM01/FifthFullDiagnostic",route.COUNTS,route.ADDED
+    from tools.white_mesh_batch import wm01_expanded_692_unity as x
+    return "Hidden/WM01/Expanded692Diagnostic",tuple(x.COUNTS),tuple(x.ADDED)
+
+def prepare(a,o,*,expected_cases=3,expanded=False):
     need(type(expected_cases) is int and expected_cases in (1,3))
     history();s=load(a.source);v=load(a.candidate_verify)
     need(s["status"]=="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_SOURCE" and s["same_instance_source_shader_bound"] and s["source_rehash_gate_passed"])
-    need(v["status"]=="OBSERVED_FIFTH_FULL_UNITY_IMPORT" and v["decoded_pairs"]==v["source_compatible_pairs"]==v["source_named_graph_exact_pairs"]==564 and v["diagnostic_exact_io_pairs"]==40 and v["original_exact_io_pairs"]==484 and v["candidate_bundle_verified"])
+    name,counts,added=candidate_contract(expanded);total=sum(counts)
+    need(v["status"]==("OBSERVED_WM01_EXPANDED_692_UNITY_IMPORT" if expanded else "OBSERVED_FIFTH_FULL_UNITY_IMPORT") and v["decoded_pairs"]==v["source_compatible_pairs"]==v["source_named_graph_exact_pairs"]==total and v["diagnostic_exact_io_pairs"]==sum(added) and v["original_exact_io_pairs"]==484 and v["candidate_bundle_verified"])
     p=load(ROOT/"input.json");b=load(ROOT/"candidate-binding-private.json");candidate=load(P/"input.json");build=load(P/"build.json");raw=(P/"candidate.shader").read_bytes()
     need(p["run_id"]==b["run_id"]==candidate["run_id"]==build["run_id"]==a.run_id and b["namespace_screened"] and b["scene_input_sha256"]==sha((ROOT/"input.json").read_bytes()))
     need(s["scenes"]==expected_cases and len(p["scenes"])==expected_cases and [q["case_index"] for q in p["scenes"]]==list(range(expected_cases)))
@@ -142,7 +148,8 @@ def prepare(a,o,*,expected_cases=3):
     else:need("breadth_sample_index" not in p)
     m=p["material"];need(b["source"]==dict(owner=m["source_shader"][0],path_id=m["source_shader"][1],raw_sha256=m["source_shader_sha256"]))
     need(sha(raw)==b["candidate_sha256"]==candidate["sha256"] and build["input_sha256"]==sha((P/"input.json").read_bytes()) and (P/"editor-output-private").read_text().strip()==a.run_id and (P/"editor-exit-code").read_text().strip()=="0")
-    route.route_specs(candidate)
+    need(candidate["name"]==name and (p.get("expanded_692_trial") is True)==expanded and s["candidate_keys"]==total)
+    route.route_specs(candidate,counts,added)
     payload=ROOT/"payload";need(len(p["files"])==s["private_files"]<=64 and len(p["textures"])==s["textures"])
     for f in p["files"]:need(sha((payload/f["path"]).read_bytes())==f["sha256"])
     original=(payload/m["path"]).read_bytes();need(sha(original)==m["sha256"])
@@ -157,15 +164,16 @@ def prepare(a,o,*,expected_cases=3):
     p.update(candidate=dict(path=b["path"],guid=b["guid"],file_id=4800000,address="wm01_fifth_candidate"),candidate_name=candidate["name"],candidate_lanes=candidate["lanes"])
     need(len(p["files"])==s["private_files"]+2 and len({x["path"] for x in p["files"]})==len(p["files"]))
     (ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\n")
-    o.update(status="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA",phase="complete",private_files=len(p["files"]),source_shader_identity_exact=True,material_nonshader_bytes_exact=True,byte_exact_inverse=True,ordered_arms=3,scene_cases=expected_cases,candidate_keys=564)
+    o.update(status="PREPARED_NEW_MATERIAL_SHADER_TRANSACTION_ABA",phase="complete",private_files=len(p["files"]),source_shader_identity_exact=True,material_nonshader_bytes_exact=True,byte_exact_inverse=True,ordered_arms=3,scene_cases=expected_cases,candidate_keys=total)
 
-def reference(a):
+def reference(a,*,expanded=False):
     import UnityPy
     packet=load(P/"input.json");r=load(P/"build.json")
     raw=(P/"bundle"/"wm01-integrated-original").read_bytes();need(sha(raw)==r["bundle_sha256"] and packet["run_id"]==a.run_id)
     env=UnityPy.load(raw);owners=[x for x in env.objects if x.type.name=="AssetBundle"];need(len(owners)==1)
     assets=serialized_container(owners[0],owners[0].read_typetree(),{"wm01_integrated_shader":"Shader","wm01_integrated_material":"Material"},{})
-    ref=route.actual_catalog(assets["wm01_integrated_shader"].read_typetree(),packet,a.decoder);need(len(ref)==564)
+    name,counts,added=candidate_contract(expanded);need(packet["name"]==name)
+    ref=route.actual_catalog(assets["wm01_integrated_shader"].read_typetree(),packet,a.decoder,counts,added);need(len(ref)==sum(counts))
     return packet,ref
 
 def material(res,obj,objects,p,arm,packet,ref,decoder,control=None):
@@ -174,7 +182,8 @@ def material(res,obj,objects,p,arm,packet,ref,decoder,control=None):
     selected=[x for x in objects if x.type.name=="Shader" and binary.shader_name(x)==packet["name"]]
     if b:
         need(not isinstance(sh,tuple) and len(selected)==1 and binary.objkey(sh)==binary.objkey(selected[0]))
-        actual=route.actual_catalog(sh.read_typetree(),packet,decoder);route.compare_catalogs(packet,ref,actual)
+        name,counts,added=candidate_contract(p.get("expanded_692_trial") is True);need(packet["name"]==name)
+        actual=route.actual_catalog(sh.read_typetree(),packet,decoder,counts,added);route.compare_catalogs(packet,ref,actual,counts,added)
     else:need(not selected and arm["shader_name"]!=packet["name"])
     return sig,k,seen,sh
 
