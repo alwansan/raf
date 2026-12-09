@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "status": "PREPARED_AUTHORED_PRIVATE_TYPED_DISTINCT_STORE",
+  "head": "479588ffed5f35f7dba5326c14931925dbc9e0c1",
+  "source": "tools/gt_volumetric_unity/authored_private_typed_distinct_store.py",
+  "source_blob": "4f1a38994901105a47828f7d316a9233d7548afe",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-private-typed-distinct-store.yml",
+  "workflow_blob": "75530508a86cde4ddf7ca23325b415b11c1f2581",
+  "prior_calibration_run": 48400657353,
+  "prior_predicate_run": 48404217242,
+  "runs_observed": [
+    {
+      "id": 48406163809,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "expected": {
+    "prior_exact_cases": 18,
+    "validated_modules": 26,
+    "new_cases": 8,
+    "new_positive_cases": 2,
+    "new_positive_lanes": 5,
+    "new_nonadmitted_cases": 6,
+    "missing_and_conflicting_index_controls": true
+  },
+  "scope": "Authored only. Permit skip of direct distinct Function variable store when its missing restricted SSA value type is exactly established by validated complete index. No new alias, target store, opaque call, opcode, CFG or original edge admission. Independent CI required.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
