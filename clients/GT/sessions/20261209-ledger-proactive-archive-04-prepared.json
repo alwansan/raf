@@ -1,0 +1,25 @@
+{
+  "status": "PREPARED_PROACTIVE_LEDGER_ARCHIVE",
+  "base": "e29a4c5264d510279e06a07fa44beef117340c7a",
+  "date": "2026-12-09",
+  "archive": "ledger/20261209-common-04.json",
+  "archive_blob": "edadd7e6272e1a875ed7ce94b712433be063cc6a",
+  "keys": [
+    "latest_full_compute_case_editor_actual",
+    "latest_full_compute_resource_install",
+    "latest_full_compute_resource_install_diagnostic",
+    "latest_full_nonfft_consumer_census",
+    "latest_full_nonfft_consumer_census_actual"
+  ],
+  "prior_parts": 30,
+  "new_parts": 31,
+  "raw_values_exact": true,
+  "logical_roundtrip_before_checkpoint_update": true,
+  "state_bytes_before": 250859,
+  "state_bytes_after": 245400,
+  "plan_bytes_before": 260185,
+  "plan_bytes_after": 254726,
+  "original_limits_unchanged": true,
+  "guard_code_unchanged": true,
+  "revalidation_pending": true
+}

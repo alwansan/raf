@@ -281,6 +281,9 @@
 
 - **G5/P08 exact vendor import upgrade PREPARED** [الإيصال](sessions/20261209-volumetric-vendor-import-upgrade-prepared.json)،head7ae22116،public pinned blob a55627f2،3 legacy MVP calls→UnityObjectToClipPos (-3B) + exact note/blank (+84B)=+81B hypothesis only؛11 new+66 retained controls،2 synchronous imports/3 private snapshots،exact entire bytes/second idempotence/negative same-size wrong bytes،no bundle/ZIP2/hybrid/standalone or gate relaxation. Actual CI required؛G0–G6 مفتوحة.
 
+
+- **G5/P08 exact vendor import upgrade ACTUAL PASS** [48299220503/job148286715798](https://github.com/alwansan/raf/actions/runs/48299220503)،head7ae22116،artifact16283070454،[الإيصال](sessions/20261209-volumetric-vendor-import-upgrade-actual-48299220503.json):11 new+66 retained controls،3 replacements+exact note +81B،whole bytes exact both imports،second idempotent،13 passes/0 compiler errors both،input exact،cleanup/runner48299220422 PASS. Next vendor pre-upgraded derived candidate،original preserved separately،strict gate unchanged و6 snapshots+bundle decode،no ZIP2/Hybrid repeat before vendor result. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

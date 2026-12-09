@@ -1,0 +1,71 @@
+{
+  "status": "ACTUAL_VENDOR_EXACT_IMPORT_UPGRADE_CONFIRMED",
+  "date": "2026-12-09",
+  "run": 48299220503,
+  "job": 148286715798,
+  "head": "7ae221167c88901a47396cfe7c6afdf3f48e3ffe",
+  "artifact": 16283070454,
+  "runner_guard": 48299220422,
+  "conclusion": "success",
+  "new_controls": 11,
+  "retained_controls": 66,
+  "private_cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "bundle_built": false,
+    "compiler_errors": [
+      0,
+      0
+    ],
+    "device": false,
+    "pass_counts": [
+      13,
+      13
+    ],
+    "prediction": {
+      "exact_predicted_import": true,
+      "exact_predicted_reimport": true,
+      "expected_note_prefix": true,
+      "legacy_calls": 3,
+      "new_calls_delta": 3,
+      "old_calls_after": 0,
+      "predicted_delta_bytes": 81,
+      "reimport_idempotent": true,
+      "stages": [
+        {
+          "asset_bytes": 17364,
+          "asset_relation": "exact",
+          "input_exact": true,
+          "stage": "01-copy"
+        },
+        {
+          "asset_bytes": 17445,
+          "asset_relation": "text_changed",
+          "input_exact": true,
+          "stage": "02-import"
+        },
+        {
+          "asset_bytes": 17445,
+          "asset_relation": "text_changed",
+          "input_exact": true,
+          "stage": "03-reimport"
+        }
+      ],
+      "strict_original_asset_equal": false
+    },
+    "private_assets_removed": true,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "run": "48299220503-1-7ae221167c88901a47396cfe7c6afdf3f48e3ffe",
+    "source_digest_matched": true,
+    "status": "OBSERVED_VENDOR_IMPORT_UPGRADE",
+    "strict_gate_unchanged": true,
+    "unity": true
+  },
+  "interpretation": "Exact public vendor-derived input bytes predict Unity rewrite: three replacements of old MVP calls and one upgrade note; net +81 bytes. Full prediction matches both imports, second import idempotent, input preserved, both imports passCount13 and no observed compiler errors. This establishes vendor asset byte divergence, not Hybrid behavior, numeric or visual equivalence, successful bundle, or game fix.",
+  "next": "Use pre-upgraded vendor-only candidate with original raw bytes preserved separately, exact derived transformation provenance, unchanged existing strict acceptance expression, independent bundle decode, six stage snapshot stability. No ZIP2 or Hybrid replay before vendor result.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
