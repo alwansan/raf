@@ -1264,3 +1264,86 @@ assert ("position_a",0) not in x[11] and xc["frontier_opcodes"]=={"unknown_or_in
 - IN_GAME_PROOF [48421731584/job148724515578](https://github.com/alwansan/raf/actions/runs/48421731584) in_progress18 successes, active19 guarded original prerequisites, head`7878255da7d74ad7f45691a69a82680664fb1f14`. No new terminal proof, preserve active owner job.
 - Lab-only README update, actual Python source-free controls, exact producer-source comparison and official jobs/logs; no new CI/guest, original acquisition, cross-branch edits, production changes, native ARM64, APK/XAPK or full-game repair.
 
+
+
+## Independent output-terminal memory reason observer and actual 4/40/48 compiled parity — 10 December 2026 (Baghdad)
+
+- GT [48426212793/job148740401280](https://github.com/alwansan/raf/actions/runs/48426212793/job/148740401280) SUCCESS17/17 head`492d19b00adb723b62fa08a350e5ddf0c2bfa5c8`, artifact16343998768 5021B sha256:f372fe613c4d3a2823f85a680c5bd76c15952d8c6234f99eb7b64964f85b9db5 exact official upload/API. Actual authored Vulkan1.1 fixture, independent PASS: exact six overlay rejection cases, seven lane controls, canonical compiled vs isolated corrected fixture results exact; distinct functions/source equality/globals unchanged. Actual original baseline4/shadow40/diagnostic48 memory edges, added8 Private lanes, prior edges and six opaque wrapper lanes preserved, compiled and isolated aggregate results exact, original raw binary and tracer globals unchanged. Both target matrix rows each16 typed load events/16 value lanes/0 reachable lanes and storage elements; all three views same two output seeds (position4/varying2), all six terminal load events at Function storage7, no followed loads or traversed opcodes. Therefore new diagnostic edges remain disconnected from output-seeded graph; do not interpret 48 edges or zero reachable lanes as final output equivalence or proof of matrix nonuse. No original edges installed, call-return edges, production change, Unity/player/device execution. This confirms previous independent canonical tracer identity diagnosis; prior scalar-key problem only in authored helper. Cleanup PASS.
+- Next independent boundary: exact compiled trace_side blob`749f2b037457b3bf715372bc603b699255d869ae` seeds typed final output stores and calls canonical lane-keyed traversal; same_block_memory_edges from blob`4878238bb5f51dfecb7700be184974a1e6d6716c` classifies load-specific prior same-block writes. Existing aggregate storage7 unadmitted reasons cannot establish which exact output seed is blocked by which reason. For example overlay aggregate six unsupported overlapping-store observations does NOT identify them as six final sink lanes. Scanner's path_lanes supports struct/vector/matrix but not OpTypeArray; load path rejection can occur before per-lane scanning, distinct from whole aggregate store rejection, unresolved pointer, cross-block no store or opaque call. Do not speculate actual six reason identities from counts.
+- Independent ACTUAL local Python execution, extracted exact functions from pinned authored_matrix_vertex_private.py: value_width 228 bytes FNV1a 06c7336d SHA256 9be1546030d0bc4634975f19695fb36224b58ec1da86f1c606f59853a8a05e6f; same_block_memory_edges 3323 bytes FNV1a 2a661ab0 SHA256 c4e63b631249d4950d33d476aeadfd321dbb604933884c11668d528d183c8f7b, matching remote length/FNV before execution. Nonmutating scoped sys.settrace observer of scanner's exact code object, three unique source-line anchors, captures per-(load,lane) admission/reason and separate whole-load/unresolved-pointer events; duplicate key rejected, baseline return exactly equals observed return, admitted keys exactly equal edge keys, trace restored in finally. ACTUAL `GT_SINK_MEMORY_REASON_OBSERVER_PASS 12/12 authored_tuple_model=true spirv_validated=false original_read=false runtime=false`. Controls: positive same-block, absent prior store, opaque call, dynamic alias, unresolved store pointer, distinct root unaffected, cross-block prior store rejected, whole aggregate overlapping store rejected, unsupported array path whole-load rejection, unresolved load pointer, partial scalar overwrite exact lane0 vs lanes1-3, mixed two loads same aggregate storage7 with per-load identity preserved. Harness git blob`f49d6ac689cf23244da12648bf433b6f5106bf61` SHA256 0bd12e03283b5b9805661cc9838805e540964931c97ee0a6c32259f5f2ab929b,4398 bytes. Real Python execution on authored instruction tuples, NOT assembled/validated SPIR-V or original module. No GPU or original reason census performed here.
+- Decision: next owner scoped calibrated output-terminal census should join canonical component_trace's actual seed-terminal (SSA ID,lane) observations to this exact per-load scanner decision; check six events vs distinct IDs/lanes, separate whole-load diagnostics, owner/block/control-flow and typed pointer path, certify exact prior 4/40/48 outputs and observer cleanup. Preserve original trace/edge maps; if unsupported aggregate store, calibrate typed aggregate element extraction separately; if call/CFG barrier, prove specific reaching definition separately, never blanket skip. Do not add output edges based on aggregate counts or prematurely promote eight Private edges. Reproduction details below.
+- WM [preflight receipt](https://github.com/alwansan/raf/blob/772d0ac30d0624c9a637cc0cfcf99a14efff54dc/clients/WHITE_MESH/case10-preflight-and-uniform-history-recheck.json) blob`93870b2f80e6e4287b856d5f65bc872ca31b4466`, owner restore`1b4a7bfeb3a0031cdd36aeae1dd14165a58d982b`: owner independently authenticated five bounded historical receipts and case10 scope with 8 negative mutations using JS; case10 actual camera contrast still not executed. Historical Skybox UBO encoding rejection (47647916578) and lane probe (47646888500) not new runs or transferable case2 descriptor identity evidence. Keep CB binding encoding uncalibrated; no reuse of image/sampler tag encoding. No new indexed GPU run, owner workflow creation blocker persists. Local direct probe confirms python3 and g++ present, adb, glslangValidator, KVM, Vulkan headers and ICD directories absent.
+- IN_GAME_PROOF [48421731584/job148724515578](https://github.com/alwansan/raf/actions/runs/48421731584) in_progress18 successes, active19 guarded prerequisites. No terminal evidence; preserve owner job.
+- Lab-only README checkpoint, no new CI/guest, ZIP unopened, no original acquisition, cross-branch edits, production, native ARM64 or XAPK.
+
+### Reproduce independent per-load reason observer
+
+Extract exact value_width and same_block_memory_edges from pinned helper above; import the latter as scan. The following reproduces the tested observer and fixture cases (authored tuple model, not SPIR-V validation).
+
+```python
+import inspect, sys
+lines,start=inspect.getsourcelines(scan)
+anchors={
+ 'lane':'if not admitted:bump(reason);',
+ 'whole':'bump("unadmitted_local_or_output_load");',
+ 'unresolved':'if x is None:bump("unresolved_load_pointer");',
+}
+loc={}
+for k,a in anchors.items():
+    hits=[start+i for i,line in enumerate(lines) if a in line]
+    assert len(hits)==1
+    loc[hits[0]]=k
+def observe(*args):
+    assert sys.gettrace() is None and sys.getprofile() is None
+    seen={}; prior=scan(*args)
+    def callback(frame,event,arg):
+        if frame.f_code is scan.__code__ and event=='line' and frame.f_lineno in loc:
+            q=frame.f_locals;k=loc[frame.f_lineno]
+            if k=='lane':
+                key=(q['id_'],q['lane']);val=('admitted' if q['admitted'] else q['reason'])
+            elif k=='whole':
+                key=(q['id_'],None);val='whole_load_unadmitted'
+            elif k=='unresolved' and q['x'] is None:
+                key=(q['id_'],None);val='unresolved_load_pointer'
+            else:return callback
+            assert key not in seen
+            seen[key]=val
+        return callback
+    def enter(frame,event,arg):
+        return callback if frame.f_code is scan.__code__ else None
+    try:
+        sys.settrace(enter);out=scan(*args)
+    finally:sys.settrace(None)
+    assert out==prior and sys.gettrace() is None
+    assert {k for k,v in seen.items() if v=='admitted'}==set(out[0])
+    return out,seen
+
+types={1:(22,(32,)),2:(23,(1,4)),3:(32,(7,2)),4:(32,(7,1)),5:(28,(2,9)),6:(32,(7,5)),7:(30,(2,)),8:(32,(7,7))}
+variables={100:(3,7),110:(3,7),120:(6,7),130:(8,7)}
+pointers={100:(100,()),101:(100,(0,)),102:(100,(None,)),110:(110,()),120:(120,()),121:(120,(0,)),130:(130,()),131:(130,(0,))}
+ops={10:(44,2,(1,1,1,1)),11:(43,1,(0,)),12:(44,7,(10,)),20:(61,2,(100,)),21:(61,2,(110,)),22:(61,2,(121,)),23:(61,2,(131,)),24:(61,2,(999,))}
+L=(248,(200,));S=(62,(100,10));R=(61,(2,20,100))
+cases=[
+ ('same_block_positive',[L,S,R],20,dict.fromkeys(range(4),'admitted')),
+ ('no_store',[L,R],20,dict.fromkeys(range(4),'no_prior_same_block_store')),
+ ('opaque_call',[L,S,(57,(1,40,500)),R],20,dict.fromkeys(range(4),'opaque_barrier_57')),
+ ('dynamic_alias',[L,S,(62,(102,11)),R],20,dict.fromkeys(range(4),'dynamic_alias')),
+ ('unresolved_store',[L,S,(62,(999,11)),R],20,dict.fromkeys(range(4),'unresolved_store_pointer')),
+ ('distinct_root',[L,S,(62,(110,10)),R],20,dict.fromkeys(range(4),'admitted')),
+ ('cross_block',[L,S,(249,(201,)),(248,(201,)),R],20,dict.fromkeys(range(4),'no_prior_same_block_store')),
+ ('whole_aggregate_store',[L,(62,(130,12)),(61,(2,23,131))],23,dict.fromkeys(range(4),'unsupported_overlapping_store')),
+ ('unsupported_array_path',[L,(61,(2,22,121))],22,{None:'whole_load_unadmitted'}),
+ ('unresolved_load',[L,(61,(2,24,999))],24,{None:'unresolved_load_pointer'}),
+ ('partial_overwrite',[L,S,(62,(101,11)),R],20,dict.fromkeys(range(4),'admitted')),
+]
+for name,ins,lid,expected in cases:
+    result,seen=observe(ins,types,ops,variables,pointers.get)
+    assert seen=={(lid,k):v for k,v in expected.items()},(name,seen)
+    if name=='partial_overwrite':assert result[0][(20,0)]==(11,0) and all(result[0][(20,i)]==(10,i) for i in range(1,4))
+    print('PASS',name,len(seen))
+ins=[L,S,R,(57,(1,40,500)),(61,(2,21,110))]
+result,seen=observe(ins,types,ops,variables,pointers.get)
+assert all(seen[20,i]=='admitted' and seen[21,i]=='opaque_barrier_57' for i in range(4))
+assert result[1]['admitted_storage_7']==4 and result[1]['storage_7_opaque_barrier_57']==4
+print('PASS mixed_load_identity')
+```
