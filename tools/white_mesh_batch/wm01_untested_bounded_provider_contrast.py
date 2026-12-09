@@ -31,11 +31,15 @@ def plan(records,chosen,cap,summary):
     need(sum(p[1] for p in pins.values())==EXPECTED["overlap_best_batch_provider_bytes"]<=min(cap,overlap.CAP))
     return pins
 
-def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None):
+def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None):
     # Default is the original immutable first-batch contract. A disjoint
     # caller independently reidentifies the first batch and passes its exact
     # remaining source identity partition and verified byte requirements.
-    if disjoint_plan is None:
+    need(disjoint_plan is None or combined_cross is None)
+    if combined_cross is not None:
+        need(combined_cross<=rows and len(combined_cross)==4 and sum(slots[k] for k in combined_cross)==56)
+        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=70,2176,7,172,len(set().union(*(refs[k] for k in rows))&{k for k,v in physical.items() if v=="no_registered_guid"}))
+    elif disjoint_plan is None:
         expect_rows,expect_slots,expect_providers,expect_targets,expect_used=48,1872,3,112,109
     else:
         expect_rows,expect_slots,expect_providers,expect_targets,expect_used=disjoint_plan
@@ -50,8 +54,12 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     old_export=tx.transfer.inventory(project)
     free=shutil.disk_usage(project).free
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
-    cap=min(overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
-    if disjoint_plan is None:pins=plan(source.records,chosen,cap,summary)
+    cap=min(3858934672 if combined_cross is not None else overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+    if combined_cross is not None:
+        need(len(chosen)==7 and all(audit.stream_name(n)==n for n in chosen))
+        pins={n:source.records["Raft_Data/"+n] for n in chosen}
+        need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())==3858934672<=cap)
+    elif disjoint_plan is None:pins=plan(source.records,chosen,cap,summary)
     else:
         need(len(chosen)==4 and all(audit.stream_name(n)==n for n in chosen))
         pins={n:source.records["Raft_Data/"+n] for n in chosen}
@@ -118,7 +126,9 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     o.update(counts);need(counts["untested_material_edges_exact"]+counts["untested_material_edges_unproved"]==expect_rows)
     progress["phase"]="untested_contrast_bounded_top_pixels"
     tested={};passed=0;pixel_slots=0;counts=Counter()
-    samples,budget,n=single.select_pixel_materials(complete,refs,new_source,current,slots,selected) if complete else ([],0,0)
+    pixel_rows=complete if combined_cross is None else complete&combined_cross
+    if combined_cross is not None:o.update(combined_cross_closed_materials=len(pixel_rows),combined_cross_closed_slots=sum(slots[k] for k in pixel_rows))
+    samples,budget,n=single.select_pixel_materials(pixel_rows,refs,new_source,current,slots,selected) if pixel_rows else ([],0,0)
     for _,row in samples:
         mk=row["key"]
         for k in sorted(refs[mk]):
