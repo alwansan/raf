@@ -1,0 +1,63 @@
+{
+  "status": "ACTUAL_POSTFX_HISTOGRAM_SINGLE_KERNEL_EXACT_GATHER_PASS",
+  "date": "2026-12-09",
+  "run": 48247232968,
+  "job": 148108611840,
+  "head": "ec8b20334ead9e3ca569368672c6a5286161a860",
+  "artifact": 16257206715,
+  "conclusion": "success",
+  "controls_passed": [
+    8,
+    8
+  ],
+  "plan_guard": 48247232862,
+  "runner_guard": 48247232857,
+  "guards_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "authoredIdentityAfter": true,
+    "authoredIdentityBefore": true,
+    "authored_local_file_id": 7200000,
+    "bundle_bytes": 2651,
+    "device": false,
+    "editor_child_exit": 0,
+    "editor_phase": "complete",
+    "gather_module_exact": true,
+    "kernelsAfter": 1,
+    "kernelsBefore": 1,
+    "log_error_lines": 0,
+    "original_guid_verified": false,
+    "original_program_equivalence": false,
+    "original_runtime_verified": false,
+    "postErrors": 0,
+    "pragma_only_source_delta": true,
+    "preErrors": 0,
+    "production": false,
+    "resourceAfter": true,
+    "resourceBefore": true,
+    "serialized_class72": 1,
+    "serialized_kernels": 1,
+    "source_numeric_prior_exact_cases": 4,
+    "source_numeric_prior_run": 48245809045,
+    "staged_files_unchanged": 18,
+    "status": "OBSERVED_POSTFX_HISTOGRAM_SINGLE_KERNEL_EXACT_GATHER",
+    "vulkan_module": {
+      "bytes": 6100,
+      "encoding": "raw_spirv",
+      "group": [
+        16,
+        16,
+        1
+      ],
+      "sha256": "9397bc6af24e1681335a5d76f4fce520a2fb964744c33be0930e76dccb85b9d7",
+      "validator_exit": 0
+    }
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
