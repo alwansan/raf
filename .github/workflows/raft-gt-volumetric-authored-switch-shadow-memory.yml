@@ -1,0 +1,92 @@
+name: GT authored switch shadow memory replay (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-switch-shadow-memory.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/
+            /tools/gt_volumetric_unity/
+            /clients/GT/sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json
+            /clients/GT/sessions/20261209-volumetric-original-switch-uniform-accessor-actual-48382879109.json
+      - name: Authenticate exact historical analyzer and actual calibration receipts
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+          test "$(git hash-object tools/gt_volumetric_unity/authored_switch_shadow_memory.py)" = 20c4e2cd34c14e7d5c27f472fa5c724d9cd83f45
+          test "$(git hash-object tools/gt_volumetric_unity/authored_switch_uniform_accessor.py)" = d0004bf1fbcc1e96d6ef74ea9fd6880e357deeed
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          test "$(git hash-object tools/gt_volumetric_unity/authored_matrix_vertex_private.py)" = 4878238bb5f51dfecb7700be184974a1e6d6716c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json)" = c9889cf823a6c506d5f3589f1389035327c0a166
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-switch-uniform-accessor-actual-48382879109.json)" = c7aced9f6427382cd15095e2450ce505684c340b
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("clients/GT/sessions/20261209-volumetric-original-switch-uniform-accessor-actual-48382879109.json").read_text())
+          assert d["run"]==48382879109 and d["conclusion"]=="success" and d["independent_aggregate_pass"] and d["private_cleanup_pass"]
+          o=d["observed"]
+          assert (o["switch_sites"],o["switch_events"],o["structural_admitted_events"],o["selected_provenance_events"],o["opaque_wrapper_events"])==(6,44,44,44,6)
+          assert all(g["structure"]["selected_uniform_lane_count"]==4 and g["structure"]["all_switch_targets_return"] and g["structure"]["selected_kind"]=="case" for g in o["groups"])
+          assert not o["barrier_relaxation_applied"] and not o["original_tracer_changed"]
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends spirv-tools
+          fi
+      - name: Validate authored Vulkan fixtures and compare baseline versus shadow edges
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_switch_shadow_memory --calibration clients/GT/sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json --output "$RUNNER_TEMP/gt-switch-shadow-safe/diagnosis.json"
+      - name: Independently verify exact new lanes and blocked cases
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-switch-shadow-safe/diagnosis.json").read_text())
+          assert d["status"]=="AUTHORED_SWITCH_SHADOW_MEMORY_PASS"
+          assert d["certified_sites"]==[920,921,934] and d["prior_calibration_exact"]
+          assert d["baseline_preserved"] and d["explicit_scope_pass"] and d["empty_scope_pass"] and d["unknown_site_rejected"]
+          assert len(d["decisions"])==15 and sum(v=="certified_known_uniform_case" for v in d["decisions"].values())==3
+          p=d["probes"]
+          assert set(p)=={str(i) for i in range(5100,5120)}
+          scalar=[[0,21,0]];vector=[[i,22,i] for i in range(4)]
+          for i in (5100,5103,5116):
+              assert p[str(i)]=={"baseline":[],"shadow":scalar}
+          for i in (5101,5104,5105,5117):
+              assert p[str(i)]=={"baseline":[],"shadow":vector}
+          for i in (5102,5106,5107,5108,5109,5110,5111,5112,5113,5114,5115):
+              assert p[str(i)]=={"baseline":[],"shadow":[]}
+          assert p["5118"]=={"baseline":[[0,20,0]],"shadow":[[0,20,0]]}
+          assert p["5119"]=={"baseline":vector,"shadow":vector}
+          assert (d["positive_probes"],d["positive_probe_lanes"],d["blocked_probes"],d["unchanged_probes"])==(7,19,10,2)
+          assert d["new_edges"]==d["shadow_edges"]-d["baseline_edges"]>=19
+          for k in ("original_read","original_tracer_changed","executable_binary_changed","call_return_edges_added","runtime","production","device","XAPK"):
+              assert d[k] is False
+          print("GT_AUTHORED_SWITCH_SHADOW_MEMORY_INDEPENDENT_PASS")
+          PY
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-authored-switch-shadow-memory
+          path: ${{ runner.temp }}/gt-switch-shadow-safe/diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
