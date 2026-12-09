@@ -1,0 +1,49 @@
+{
+  "run_id": 48221419789,
+  "attempt": 1,
+  "job_id": 148022291857,
+  "head_sha": "602c4964e4fa585062528da82f85b9aff9abcc87",
+  "conclusion": "failure",
+  "authored_controls": 58,
+  "successful_steps": 14,
+  "failed_steps": [
+    9
+  ],
+  "observation": {
+    "XAPK": false,
+    "additional_source_materials": 445,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "matching_renderer_slots": 34585,
+    "matching_renderers": 31837,
+    "matching_source_materials": 450,
+    "material_export_body_exact": 449,
+    "material_export_body_unproved": 0,
+    "material_export_trace_unproved": 1,
+    "material_scan_completed": true,
+    "material_unique_export_trace": 449,
+    "materials_scanned": 1173,
+    "original_payload_exported": false,
+    "overlap_prior_descriptors_completed": 832,
+    "phase": "overlap_strict_dependency_partition",
+    "physical_phone": false,
+    "production_modified": false,
+    "renderer_scan_completed": true,
+    "renderer_slots_scanned": 55667,
+    "renderers_scanned": 48953,
+    "run_id": "48221419789-1",
+    "status": "INCONCLUSIVE"
+  },
+  "artifact": {
+    "id": 16245572775,
+    "bytes": 2361,
+    "sha256": "ee1b9a6f311b9c483bec0eb200168bc6a91fea2143fec76e659ba65d841a9b28",
+    "digest_evidence": "upload_log_and_api_metadata",
+    "zip_independently_opened": false
+  },
+  "cleanup_success": true,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
