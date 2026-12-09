@@ -33,8 +33,8 @@ jobs:
           bash -n clients/IN_GAME_PROOF/private_canary_maven_probe.sh
           bash -n clients/IN_GAME_PROOF/private_canary_editor.sh
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanaryBuild.cs)" = a104af884e9ddc597d76baf4acdb6a65065afcf5
-          test "$(git hash-object clients/IN_GAME_PROOF/canary_platform_receipt.py)" = 4956b6525a9f3b8de3bdd5462df76267671288a7
-          test "$(git hash-object clients/IN_GAME_PROOF/private_canary_guest.sh)" = 291a40de53fa1a216587e039e3ba571856808fd4
+          test "$(git hash-object clients/IN_GAME_PROOF/canary_platform_receipt.py)" = 246bd8b88d8b97e6d8cd10ca89f7721cb2c338c3
+          test "$(git hash-object clients/IN_GAME_PROOF/private_canary_guest.sh)" = d1fe2ad76e35afa1faddbd0ea04a38e006843e4a
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanary.cs)" = 496cd5e11aabe2e2b8ca9fb107fc6913a8a02f62
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
@@ -67,7 +67,11 @@ jobs:
           assert failed['build']['exit_code']==1 and failed['build']['reports'][0]['arm']=='GLES'
           assert failed['build']['signals']['gradle_failure']>0 and failed['build']['signals']['package_dependency']>0
           assert not failed['backend_observed']
-          print('RAFT_INDEPENDENT_CANARY_NEED measuredNativeAndTranslatedVulkanGap=true backendControlNeeded=true measuredGradleDependencyFailure=true noOriginalGameSource=true')
+          backend=json.loads(Path('clients/IN_GAME_PROOF/canary-48355345571.json').read_text())
+          assert backend['build']['exit_code']==0 and len(backend['platform'])==4
+          assert {(p['requested_emulator_gpu'],p['arm']) for p in backend['platform']}=={(g,a) for g in ('lavapipe','swiftshader') for a in ('VKX64','VK')}
+          assert all(p['primary_abi_exact'] and p['pid_stable'] and p['transport_marker_count']==1 and p['transport_end_marker_count']==1 and not p['managed_file_exact'] and not p['lifecycle']['unity_lifecycle_admitted'] for p in backend['platform'])
+          print('RAFT_INDEPENDENT_CANARY_NEED measuredBothBackendGap=true androidApiControlNeeded=true noOriginalGameSource=true')
           PY
       - name: Prepare only authored canary and pinned private editor
         run: |
@@ -193,24 +197,26 @@ jobs:
           print('RAFT_INDEPENDENT_CANARY_BUILD PASS fixture_only=true arm64_and_x86_64_il2cpp=true original_game=false')
           PY
           test '${{ steps.build.outcome }}' = success
-      - name: Compare identical Vulkan APKs under lavapipe on API35
+      - name: Compare identical Vulkan APKs under lavapipe on API30
         id: lavapipe
         continue-on-error: true
         env:
           CANARY_GPU: lavapipe
+          CANARY_ANDROID_API: '30'
         run: bash clients/IN_GAME_PROOF/private_canary_guest.sh
-      - name: Compare identical Vulkan APKs under SwiftShader on API35
-        id: swiftshader
+      - name: Compare identical Vulkan APKs under lavapipe on API35
+        id: api35
         if: always() && steps.lavapipe.outcome != 'skipped'
         continue-on-error: true
         env:
-          CANARY_GPU: swiftshader
+          CANARY_GPU: lavapipe
+          CANARY_ANDROID_API: '35'
         run: bash clients/IN_GAME_PROOF/private_canary_guest.sh
-      - name: Require both backend transports before admitting a complete comparison
+      - name: Require both Android API transports before admitting a complete comparison
         if: always() && steps.lavapipe.outcome != 'skipped'
         run: |
           test '${{ steps.lavapipe.outcome }}' = success
-          test '${{ steps.swiftshader.outcome }}' = success
+          test '${{ steps.api35.outcome }}' = success
       - name: Publish only safe authored fixture aggregates
         if: always()
         uses: actions/upload-artifact@v4
