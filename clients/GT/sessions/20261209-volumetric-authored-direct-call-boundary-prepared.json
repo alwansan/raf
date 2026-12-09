@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_AUTHORED_SPIRV_DIRECT_CALL_BOUNDARY",
+  "date": "2026-12-09",
+  "head": "57526c3eeebcebc6fdd8b597f96534ef69859e7e",
+  "source": "tools/gt_volumetric_unity/authored_direct_call_boundary.py",
+  "source_blob": "7459ef0d0e9fd3adb6d663411f5dbff5365c732c",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-direct-call-boundary.yml",
+  "workflow_blob": "3e63c43b7ebeb8b7527272e7b6b6940ac6d9426f",
+  "prior_run": 48358857319,
+  "planned_valid_binary_controls": 13,
+  "planned_malformed_call_controls": 6,
+  "planned_pure_admissions": 7,
+  "planned_valid_rejections": 6,
+  "scope": "Assemble authored numeric-ID SPIR-V and validate Vulkan1.1 before classifying direct calls with exact signature and single-block by-value float32 scalar/vector return lane maps. Independently check call-site substitution and rejection of pointer, global read/write, nested, CFG and unsupported operations. Malformed controls are not valid SPIR-V. Do not relax original opaque call barrier or infer original dataflow or non-use.",
+  "observed_runs": [
+    {
+      "id": 48366769634,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48366769788,
+      "name": "GT authored SPIR-V direct call boundary (NO ORIGINAL NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
