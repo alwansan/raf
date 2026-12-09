@@ -66,6 +66,11 @@ test -n "$version"
 timeout 300s adb install "$apk" > "$d/install-private.log" 2>&1
 adb shell mkdir -p "/sdcard/Android/obb/$pkg"
 timeout 300s adb push "$obb" "/sdcard/Android/obb/$pkg/main.$version.$pkg.obb" > "$d/obb-private.log" 2>&1
+# New app installation, same private guest. Owner log admission additionally
+# requires a fresh startup directory before launch; absence is not assumed.
+owner_startup="/sdcard/Android/data/$pkg/files/raft-logs/startup"
+owner_fresh=0
+if timeout 8s adb shell "test ! -e '$owner_startup'" > "$d/owner-fresh-private.log" 2>&1; then owner_fresh=1; fi
 phase=start
 adb logcat -c
 timeout 30s adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > "$d/start-private.log" 2>&1
@@ -111,5 +116,31 @@ q.update(android_guest=True,arm64_translated_guest=True,launcher_command_succeed
 Path(sys.argv[2]).write_text(json.dumps(q,sort_keys=True)+'\n')
 print('RAFT_INDEPENDENT_RUNTIME_STARTUP '+json.dumps(q,sort_keys=True))
 PY
+# Classify additional distinct observations from the same final PID snapshot.
+phase=reachability_audit
+python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --log "$d/runtime-private.log" --run-id "$WM01_LAYOUT_RUN_ID" "${args[@]}" --out "$safe/scene-watch-safe.json"
+python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt guest --log "$d/runtime-private.log" --run-id "$WM01_LAYOUT_RUN_ID" "${args[@]}" --build "$safe/menu-build-safe.json" --out "$safe/menu-runtime-safe.json"
+# Read at most one bounded startup JSONL from the fresh app-owned directory.
+# No guest-controlled filenames, payloads, paths or stderr reach public logs.
+phase=owner_startup_audit
+owner_args=()
+if [ "$owner_fresh" = 1 ]; then owner_args+=(--fresh); fi
+: > "$d/owner-startup-private.jsonl"
+owner_before="$(snapshot_pid)"
+if [ "$owner_fresh" = 1 ] && [ -n "$after" ] && [ "$owner_before" = "$after" ]; then
+    if timeout 10s adb shell ls -1 "$owner_startup" > "$d/owner-list-private.log" 2> "$d/owner-list-error-private.log"; then
+        filename="$(tr -d '\r' < "$d/owner-list-private.log")"
+        if [[ "$filename" =~ ^startup-[0-9]{8}T[0-9]{9}-[0-9a-f]{8}\.jsonl$ ]]; then
+            if timeout 15s adb exec-out cat "$owner_startup/$filename" 2> "$d/owner-read-error-private.log" | head -c 262145 > "$d/owner-startup-private.jsonl"; then
+                owner_args+=(--single)
+            else
+                : > "$d/owner-startup-private.jsonl"
+            fi
+        fi
+    fi
+fi
+owner_after="$(snapshot_pid)"
+if [ -n "$before" ] && [ "$before" = "$after" ] && [ "$owner_before" = "$after" ] && [ "$owner_after" = "$after" ]; then owner_args+=(--pid-stable); fi
+python3 -B -m clients.IN_GAME_PROOF.owner_startup_receipt --log "$d/owner-startup-private.jsonl" --watch "$safe/scene-watch-safe.json" --run-id "$WM01_LAYOUT_RUN_ID" "${owner_args[@]}" --out "$safe/owner-startup-safe.json"
 phase=complete
 # This job is not a successful repair proof, even if callbacks were observed.
