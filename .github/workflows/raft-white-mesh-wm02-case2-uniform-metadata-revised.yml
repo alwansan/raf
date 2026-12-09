@@ -1,6 +1,9 @@
 name: WHITE MESH WM02 case2 revised actual selected serialized uniform metadata
 on:
-  # Manual-only until the final untouched tranche and case8 queue permit activation.
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-case2-uniform-metadata-revised.yml
   workflow_dispatch:
 permissions:
   contents: read
