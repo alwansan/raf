@@ -183,6 +183,10 @@
 - **G5/P08 one-kernel native source WIRED / guard + actual export PREPARED** [الإيصال](sessions/20261209-postfx-histogram-native-one-kernel-prepared.json):استبدال الاستدعاء القديم فقط،absolute paths وw1-original (3/3 owners)،fresh strict shader receipt،pinned proofs،aggregate مستقل؛5 ضوابط structural جديدة،full export واحد لإثبات retained compute الحقيقي بنفس command،لا إعادة احتساب14 shader كإنجاز جديد. native request trigger unchanged. لا actual native install أو game/device/XAPK. G0–G6 مفتوحة.
 
 
+- **G5/P08 one-kernel native source guard ACTUAL PASS** [48255777906/job148137005769](https://github.com/alwansan/raf/actions/runs/48255777906)، headfb73158، [الإيصال](sessions/20261209-postfx-histogram-native-one-kernel-guard-actual-48255777906.json):75 استدعاء اختبار (منها12 structural/5 جديدة، تكرار fixtures محسوب)،3/3 pristine owners،guards48255777526/48255777531 PASS. التصدير الفعلي [48255777611/job148137005803](https://github.com/alwansan/raf/actions/runs/48255777611) steps1–11 PASS،134 files/7532909297B،step12 جارٍ عند الرصد. لا actual retained histogram بعد ولا تكرار. اختبار offline منفصل48255777555 فشل في concurrent profile identity (16/17)،سبب داخلي أو انحدار رسومي غير مثبت؛ لم نعدّل offline.
+- **Ledger archive PREPARED** [الإيصال](sessions/20261209-ledger-proactive-archive-03-prepared.json):15 قيم تاريخية متطابقة حرفيًا،[جزء السجل](ledger/20261209-common-03.json)،29→30 أجزاء، plan/state 256107/246781→241183/231857 bytes،raw/logical roundtrip،حدود وحماية unchanged،guard مطلوب. G0–G6 مفتوحة،لا game/device/XAPK.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

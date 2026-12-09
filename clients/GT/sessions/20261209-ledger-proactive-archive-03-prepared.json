@@ -1,0 +1,56 @@
+{
+  "status": "PREPARED_PROACTIVE_GT_BOUNDED_LEDGER_ARCHIVE",
+  "date": "2026-12-09",
+  "base": "fb731589f675ea847e1d3484afa0cbac3f8ab673",
+  "archive": "ledger/20261209-common-03.json",
+  "archive_blob": "af30a48ee7c4a91722ac103e6e68f0f492dc599d",
+  "archive_keys": [
+    "latest_g2_g3_g6_compiled_sh_load_controls_actual_checkpoint",
+    "latest_g2_g3_g6_native_sh_band_intervention_actual_checkpoint",
+    "latest_g2_g3_g6_native_sh_causal_intervention_actual_checkpoint",
+    "latest_g2_g3_g6_native_sh_pass0_scope_actual_checkpoint",
+    "latest_g2_g3_g6_original_compiled_sh_load_actual_checkpoint",
+    "latest_g2_g3_g6_sh_layout_multiset_checkpoint",
+    "latest_g2_g3_g6_unity_api_sh_load_actual_checkpoint",
+    "latest_g4_base_direct_forward_controls_actual_checkpoint",
+    "latest_g4_base_generic_slot_controls_actual_checkpoint",
+    "latest_g4_cast_argument_metadata_controls_actual_pass_checkpoint",
+    "latest_g4_default_expression_consumer_shape_controls_actual_pass_checkpoint",
+    "latest_g4_original_base_direct_forward_actual_checkpoint",
+    "latest_g4_original_base_generic_slot_actual_checkpoint",
+    "latest_g4_original_default_base_ctor_generic_actual_checkpoint",
+    "latest_sh_paired_member_load_controls_checkpoint"
+  ],
+  "archived_values": 15,
+  "archive_bytes": 16799,
+  "old_parts": [
+    29,
+    29
+  ],
+  "new_parts": [
+    30,
+    30
+  ],
+  "old_live_bytes": [
+    256107,
+    246781
+  ],
+  "migrated_live_bytes": [
+    240499,
+    231173
+  ],
+  "new_live_bytes": [
+    241183,
+    231857
+  ],
+  "exact_raw_value_roundtrip": true,
+  "logical_roundtrip_before_checkpoint_update": true,
+  "previous_manifests_unchanged": true,
+  "guard_code_unchanged": true,
+  "limits_unchanged": true,
+  "actual_guard_revalidation_pending": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
