@@ -155,7 +155,7 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
     o.update(untested_input_exact_additions=True,untested_both_inputs_rehashed=True,untested_both_exports_unchanged=True,untested_distinct_export_instances=True,untested_source_identity_rejoined=True,untested_full_mip_sampler_import_verified=False,untested_installation_admitted=False,untested_provider_acquired=True)
 
-def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=None):
+def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=None,program_hook=None,finalize_hook=None):
     need(readiness_hook is None or partition_hook is None)
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
@@ -173,7 +173,7 @@ def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=No
                         planned.update(overlap.inspect(*q,selection_hook=lambda *z:observe(a,actual,key,*z,readiness_hook=ready)))
                     else:planned.update(overlap.inspect(*q,partition_hook=lambda *z:partition_hook(a,actual,key,*z)))
                 extra.update(dep.inspect(*p,planning_hook=planning))
-            return domain.inspect(*args,projection_hook=project)
+            return domain.inspect(*args,projection_hook=project,program_hook=program_hook)
         captured.update(census.observe(src,chosen,o,measure));o["phase"]="inherited_source_rehash";return base
     try:
         history()
@@ -182,7 +182,9 @@ def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=No
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and actual["untested_both_inputs_rehashed"] and actual["untested_both_exports_unchanged"])
         need(not set(extra)&set(captured) and not set(planned)&(set(extra)|set(captured)) and not set(actual)&(set(extra)|set(captured)|set(planned)))
-        o.update(captured);o.update(extra);o.update(planned);o.update(actual);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
+        o.update(captured);o.update(extra);o.update(planned);o.update(actual)
+        if finalize_hook is not None:finalize_hook(a,o)
+        o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:o.update(actual);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_UNTESTED_PROVIDER_CONTRAST "+json.dumps(o,sort_keys=True))
