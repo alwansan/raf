@@ -1,3 +1,4 @@
+# Retry only the geometry blocker investigation: reidentify 14 exact textures, not all 1027.
 name: WHITE MESH high use mesh blockers
 on:
   push:
