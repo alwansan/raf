@@ -93,7 +93,7 @@ def select_pixel_materials(rows,refs,source,physical,slots,selected):
         except Exception:continue
     return pre.select({0:group},slots,set())
 
-def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,states,eligible,selection,baseline,o,*,batch_plan=None):
+def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,states,eligible,selection,baseline,o,*,batch_plan=None,combined_plan=None):
     need(all(baseline.get(k)==v for k,v in EXPECTED.items()))
     name,first_rows=selection;first_rows=set(first_rows)
     need(len(first_rows)==86 and sum(slots[k] for k in first_rows)==14528 and audit.stream_name(name)==name)
@@ -106,7 +106,16 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
     free=shutil.disk_usage(project).free
     cap=min(audit.MAX_PROVIDER,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
-    if batch_plan is None:
+    need(batch_plan is None or combined_plan is None)
+    if combined_plan is not None:
+        batches,rows,selected,pixel_rows=combined_plan(name,first_rows,first_targets,refs,slots,states,eligible,source.records)
+        batches=[set(x) for x in batches];names=set().union(*batches);rows=set(rows);selected=set(selected);pixel_rows=set(pixel_rows)
+        need(len(batches)==3 and len(names)==sum(map(len,batches))==8 and rows==set(refs) and len(rows)==356 and pixel_rows<=rows)
+        need(selected=={k for k,v in states.items() if v[0]=="stream_not_in_export_input"} and len(selected)==886 and all(eligible[k]=="no_registered_guid" for k in selected))
+        need(all(0<sum(source.records["Raft_Data/"+n][1] for n in batch)<=audit.MAX_PROVIDER for batch in batches))
+        cap=min(3928964048,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+        o.update(contrast_combined_scope=True,contrast_acquisition_batches=3,contrast_cross_batch_pixel_materials_planned=len(pixel_rows),contrast_total_scope_budget_bytes=cap)
+    elif batch_plan is None:
         names={name};rows=first_rows;selected=first_targets
     else:
         names,rows,selected=batch_plan(name,refs,slots,states,eligible,source.records,cap)
@@ -124,11 +133,18 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     new_input=ROOT/"input";shutil.copytree(original,new_input)
     new_folder=new_input/"Raft_Data";need(folder_inventory(new_folder,source.records)==before)
     o["phase"]="contrast_acquire_pinned_providers"
-    progress={};provider=audit.direct.acquire_streams(a,ROOT/"acquire",source.records,names,progress)
-    need(progress["stream_provider_bytes_authenticated"]==total and progress["stream_providers_authenticated"]==len(names))
-    for n,pin in pins.items():
-        need(fingerprint(provider/n)==tuple(pin[1:]))
-        shutil.move(str(provider/n),str(new_folder/n))
+    if combined_plan is None:batches=[names]
+    authenticated=0
+    for i,batch in enumerate(batches):
+        work=ROOT/"acquire"/str(i);work.mkdir(mode=0o700)
+        progress={};provider=audit.direct.acquire_streams(a,work,source.records,batch,progress)
+        need(progress["stream_provider_bytes_authenticated"]==sum(pins[n][1] for n in batch) and progress["stream_providers_authenticated"]==len(batch))
+        for n in batch:
+            pin=pins[n];need(fingerprint(provider/n)==tuple(pin[1:]) and not (new_folder/n).exists())
+            shutil.move(str(provider/n),str(new_folder/n))
+        authenticated+=len(batch);o["contrast_providers_authenticated_so_far"]=authenticated
+        shutil.rmtree(work)
+    need(authenticated==len(names))
     after=folder_inventory(new_folder,source.records);verify_additions(before,after,pins)
     o.update(contrast_provider_authenticated=True,contrast_provider_bytes=total,contrast_input_single_addition=len(names)==1,contrast_input_exact_additions=True)
     o["phase"]="contrast_second_export"
@@ -183,7 +199,7 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     need(material_counts["contrast_material_edges_exact"]+material_counts["contrast_material_edges_unproved"]==len(rows))
     o.update(material_counts)
     o["phase"]="contrast_bounded_source_pixel_semantics"
-    chosen,budget,n=select_pixel_materials(complete,refs,new_source,physical,slots,selected)
+    chosen,budget,n=select_pixel_materials(complete if combined_plan is None else complete&pixel_rows,refs,new_source,physical,slots,selected)
     tested={};passed=0;count=Counter()
     for _,row in chosen:
         mk=row["key"]
@@ -201,13 +217,15 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
             passed+=1;count["contrast_pixel_exact_source_slots"]+=slots[mk]
     need(len(tested)==n and sum(v for k,v in count.items() if k!="contrast_pixel_exact_source_slots")==n)
     o.update(count,contrast_pixel_test_materials=len(chosen),contrast_pixel_test_distinct_targets=n,contrast_pixel_budget=budget,contrast_pixel_exact_materials=passed,contrast_pixel_newly_restored_targets=sum(k in selected and v in ("RAW_MATCH","SOURCE_DECLARED_UNPACK_MATCH") for k,v in tested.items()))
+    if combined_plan is not None:
+        o.update(contrast_combined_all_targets_present=all(v=="png_importer" for v in physical.values()),contrast_combined_all_materials_closed=complete==set(refs),contrast_cross_batch_materials_closed=len(complete&pixel_rows),contrast_cross_batch_pixel_materials_exact=passed)
     o["phase"]="contrast_final_rehash"
     need(folder_inventory(folder,source.records)==before and folder_inventory(new_folder,source.records)==after)
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
     o.update(contrast_original_input_unchanged=True,contrast_augmented_input_rehashed=True,contrast_both_export_inventories_unchanged=True,contrast_distinct_export_instances=True,contrast_original_ids_rejoined=True,contrast_exporter_internal_skip_cause_confirmed=False,contrast_full_mip_sampler_import_verified=False,contrast_material_installation_admitted=False)
 
-def main(*,batch_plan=None,status=STATUS):
-    need((batch_plan is None and status==STATUS) or (callable(batch_plan) and status in ("OBSERVED_WM01_DISJOINT_PROVIDER_EXPORT_CONTRAST","OBSERVED_WM01_REMAINING_PROVIDER_EXPORT_CONTRAST")))
+def main(*,batch_plan=None,combined_plan=None,status=STATUS):
+    need((batch_plan is None and combined_plan is None and status==STATUS) or (combined_plan is None and callable(batch_plan) and status in ("OBSERVED_WM01_DISJOINT_PROVIDER_EXPORT_CONTRAST","OBSERVED_WM01_REMAINING_PROVIDER_EXPORT_CONTRAST")) or (batch_plan is None and callable(combined_plan) and status=="OBSERVED_WM01_COMBINED_PROVIDER_EXPORT_CONTRAST"))
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -216,7 +234,7 @@ def main(*,batch_plan=None,status=STATUS):
     # Contrast progress is intentionally separate from the scalar census and
     # only merged after both the new and inherited source/inventory gates.
     def run_contrast(*args):
-        contrast(a,*args[:-1],extra,batch_plan=batch_plan)
+        contrast(a,*args[:-1],extra,batch_plan=batch_plan,combined_plan=combined_plan)
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
         captured.update(pre.census.observe(src,chosen,o,functools.partial(audit.inspect,contrast_hook=run_contrast)))
