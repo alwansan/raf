@@ -1,0 +1,40 @@
+{
+  "run_id": 48402400759,
+  "job_id": 148655371763,
+  "attempt": 1,
+  "head_sha": "8ddc0950d62c4d0a7521886f3ec7d70a630218df",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16333827601,
+    "size_bytes": 508,
+    "sha256": "85c0cb0683dd019aab1420e7365626098cde3e1d8c475580d41d44eb311b870e",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "status": "OBSERVED_AUTHORED_VULKAN_DYNAMIC_UBO_CALIBRATION",
+    "dispatches": 2,
+    "exact_gpu_readback_words": 8,
+    "descriptor_copies": 2,
+    "copied_set_base_retained": true,
+    "updated_original_base_observed": true,
+    "nonzero_buffer_memory_binding": true,
+    "base_plus_dynamic_offset_verified": true,
+    "post_record_pre_submit_host_write_observed": true,
+    "record_time_values_rejected": true,
+    "input_host_coherent": true,
+    "output_host_coherent": true,
+    "explicit_input_flush": false,
+    "explicit_output_invalidate": false,
+    "lavapipe": true,
+    "khronos_validation_enabled": true,
+    "validation_errors": 0,
+    "layer_interception_verified": false,
+    "android_runtime": false,
+    "actual_case2_values_verified": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
