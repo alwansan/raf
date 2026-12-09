@@ -66,7 +66,7 @@ def strict_candidate_gate(g):
             and g["strict_joint_distinct_materials"]==8 and g["strict_joint_distinct_meshes"]==14
             and not g["zero_sign_only_joint_renderers"])
 
-def observe(source,new_source,project,w,t,rows,refs,weights,complete,physical,o):
+def observe(source,new_source,project,w,t,rows,refs,weights,complete,physical,o,*,packet_hook=None):
     prior,resource_history=history()
     check_closure(rows,refs,weights,complete,physical)
     for k in ("wm02_augmented_material_edges_exact","wm02_augmented_material_uv_exact","wm02_augmented_material_nonnull_exact",
@@ -112,6 +112,8 @@ def observe(source,new_source,project,w,t,rows,refs,weights,complete,physical,o)
              wm02_same_export_candidate_resource_geometry_exact=True,
              wm02_candidate_scope_expanded=False,wm02_candidate_shader_installed=False,
              wm02_candidate_runtime_ready=False,wm02_candidate_draw_verified=False)
+    if packet_hook is not None:
+        packet_hook(source,new_source,project,w,t,ready,exact,refs,weights,o)
 
 class Controls(unittest.TestCase):
     def test_receipts(self):history()
