@@ -50,7 +50,7 @@ def texture_screen(source,mk,tested,trace,ix):
         with img.convert("RGBA") as rgba:q=chroma(rgba.getdata(),w*h)
     return dict(status="main_slot_raw_exact_color_sample",**q)
 
-def observe(hits,source,project,w,b,t,key,matptr,complete,refs,slots,tested,samples,trace,ix,o):
+def observe(hits,source,project,w,b,t,key,matptr,complete,refs,slots,tested,samples,trace,ix,o,*,ready_hook=None):
     need((len(complete),len(samples),len(tested),sum(slots[k] for k in complete))==(48,4,11,1872))
     chosen={row["key"] for _,row in samples}
     need(len(chosen)==4 and chosen<=complete and sum(slots[k] for k in chosen)==1657)
@@ -61,13 +61,16 @@ def observe(hits,source,project,w,b,t,key,matptr,complete,refs,slots,tested,samp
         except Exception:screens[mk]=dict(status="main_slot_screen_unproved",chromatic_per_mille=0)
     ordered=sorted(chosen,key=lambda k:(-screens[k]["chromatic_per_mille"],-slots[k],k))
     ready={}
-    high.inspect_scenes([(0,mk) for mk in ordered],hits,source,project,w,b,t,key,matptr,chosen,refs,slots,tested,ready)
+    captured=[]
+    def retain(i,mk,selected):captured.append((i,mk,selected))
+    high.inspect_scenes([(0,mk) for mk in ordered],hits,source,project,w,b,t,key,matptr,chosen,refs,slots,tested,ready,ready_hook=None if ready_hook is None else retain)
     need(ready["high_use_materials_considered"]==4 and ready["high_use_pixel_exact_materials"]==4)
     rows=[]
     for i,mk in enumerate(ordered):
         q=screens[mk]
         rows.append(dict(sample_ordinal=i,source_slots=slots[mk],color_screen=q,scene_candidates=ready.get(f"high_use_sample{i}_scene_candidates",0),strict_ready_candidates=ready.get(f"high_use_sample{i}_ready_candidates",0)))
     candidates=[q for q in rows if q["strict_ready_candidates"]>0 and q["color_screen"]["status"]=="main_slot_raw_exact_color_sample" and q["color_screen"]["chromatic_per_mille"]>0]
+    if ready_hook is not None:ready_hook(source,project,w,key,ordered,rows,captured)
     o.update(new_set_scene_readiness=ready,new_set_color_ranked_samples=rows,new_set_chromatic_ready_materials=len(candidates),new_set_chromatic_ready_source_slots=sum(q["source_slots"] for q in candidates),new_set_chromatic_ready_candidates=sum(q["strict_ready_candidates"] for q in candidates),new_set_color_screen_shader_role_verified=False,new_set_runtime_verified=False,new_set_private_packet_materialized=False)
 
 def main():
