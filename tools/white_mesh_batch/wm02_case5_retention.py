@@ -32,6 +32,13 @@ def history():
     need([x["kept_distinct"] for x in rows]==[4,13,4,2] and [x["missing_original"] for x in rows]==[4,0,4,0] and not any(x["removed_original"] for x in rows))
     return p["stage_observation"],rows
 
+def actual_history():
+    history()
+    p=load(Path("clients/WHITE_MESH/actual-48360683767.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48360683767,148506076427,"b994e3fb1393bb92e0602f88cb0252e1e811af3b","success",7,4))
+    need(p["cleanup_success"] and q["status"]=="AUTHORED_WM02_CASE5_RETENTION_CONTROLS" and q["controls"]==4 and q["errors"]==q["failures"]==0 and not q["actual_case5_retention_observed"])
+
 def editor_source():
     s=aba.editor_source()
     a='''     Wm02IntegratedOriginalFilter.Begin(candidate,plan.lanes);
@@ -44,7 +51,7 @@ def editor_source():
     return s.replace(a,b).rstrip()[:-1]+helper+"\n}\n"
 
 def scope_gate(a):
-    old,_=history();s,i=trial.case_projection(a);need(i==CASE and a.trial==TRIAL)
+    actual_history();old,_=history();s,i=trial.case_projection(a);need(i==CASE and a.trial==TRIAL)
     ledger.compare_scope(old,load(a.stage),"48352227530-1",a.run_id)
     need(s["wm02_active_packet_depth"]==9 and s["wm02_active_packet_texture_count"]==3)
     return s
