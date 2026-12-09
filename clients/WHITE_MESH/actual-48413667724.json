@@ -1,0 +1,41 @@
+{
+  "run_id": 48413667724,
+  "job_id": 148695781959,
+  "attempt": 1,
+  "head_sha": "d888e24b3cb54c013ff38b2d12d3cfbe3cde8abe",
+  "conclusion": "success",
+  "successful_steps": 8,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16338128302,
+    "size_bytes": 536,
+    "sha256": "c9e6f27cda2f5958b826581e5f1f502be9e142604fee457922b79418bde93d80",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "abi": "x86_64",
+    "actual_case2_values_verified": false,
+    "actual_game_graphics_interception_verified": false,
+    "android_api": 30,
+    "android_device_type": 3,
+    "android_runtime": true,
+    "authored_graphics_interception_verified": true,
+    "coherent_host_only": true,
+    "draws_per_arm": 2,
+    "emulator_gpu_requested": "lavapipe",
+    "exact_gpu_readback_words_per_arm": 8,
+    "game_runtime": false,
+    "integer_pixels_per_arm": 2,
+    "intercepted_snapshot_words": 8,
+    "khronos_validation_enabled": false,
+    "layer_configuration_exact": true,
+    "layer_off_on_gpu_readback_exact": true,
+    "post_record_host_mutation_verified": true,
+    "shader_transport_exact": true,
+    "status": "OBSERVED_AUTHORED_WM02_ANDROID_GRAPHICS_DESCRIPTOR_INTERCEPTION",
+    "submission_snapshot_gpu_exact": true,
+    "validation_errors": null
+  }
+}
