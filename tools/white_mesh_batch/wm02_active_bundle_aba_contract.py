@@ -118,6 +118,22 @@ RENDERER_STATE=("m_Enabled","m_CastShadows","m_ReceiveShadows","m_DynamicOcclude
     "m_LightProbeUsage","m_ReflectionProbeUsage","m_RayTracingMode","m_RayTraceProcedural","m_RenderingLayerMask",
     "m_RendererPriority","m_LightmapIndex","m_LightmapIndexDynamic","m_LightmapTilingOffset","m_LightmapTilingOffsetDynamic",
     "m_StaticBatchInfo","m_SortingLayerID","m_SortingLayer","m_SortingOrder","m_AdditionalVertexStreams","m_EnlightenVertexStream")
+def candidate_layout(expected,actual):
+    # Editor-selected pass count is not target topology. Independently verify
+    # the actual target's exact envelope and states except the established
+    # compiler-assigned gpuProgramID field.
+    packed=routes.router.layout.packed
+    need(len(expected["properties"])==len(actual["properties"])==16 and packed(expected["properties"])==packed(actual["properties"]))
+    need(set(expected)==set(actual) and packed({k:v for k,v in expected.items() if k not in ("properties","subshaders")})==
+        packed({k:v for k,v in actual.items() if k not in ("properties","subshaders")}))
+    es,ac=expected["subshaders"],actual["subshaders"];need(len(es)==len(ac)==1)
+    x,y=es[0],ac[0];need(packed({k:v for k,v in x.items() if k!="passes"})==packed({k:v for k,v in y.items() if k!="passes"}))
+    need(len(x["passes"])==len(y["passes"])==4)
+    for a,b in zip(x["passes"],y["passes"],strict=True):
+        need(a["type"]==b["type"] and packed({k:v for k,v in a["state"].items() if k!="gpuProgramID"})==
+            packed({k:v for k,v in b["state"].items() if k!="gpuProgramID"}))
+    return True
+
 def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=None,decoder=None,progress=None):
     progress={} if progress is None else progress
     progress['check']='bundle_digest_and_scene_container'
@@ -149,6 +165,10 @@ def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=No
     count=sum(len(x["m_Passes"]) for x in parsed["m_SubShaders"])
     if name=="B":
         need(route_packet is not None and reference_catalog is not None and decoder is not None and sn==route_packet["name"] and count==4)
+        progress["check"]="binary_candidate_target_layout"
+        need(candidate_layout(route_packet["expected"],routes.router.layout.layout_snapshot(parsed)))
+        progress["candidate_pass_states_exact_except_program_id"]=4
+        progress["check"]="binary_shader_catalog"
         (platform,segment),=list(routes.router.decoded_platforms(tree));need(platform==18)
         catalog=routes.actual_catalog(route_packet,parsed,routes.router.records(segment),decoder)
         routes.compare_catalogs(route_packet,reference_catalog,catalog)
@@ -172,6 +192,15 @@ def compare_arms(arms):
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
+    def test_target_layout_independent_of_program_id(self):
+        import copy
+        a=dict(name="candidate",properties=list(range(16)),fallback="",custom_editor="",subshaders=[dict(lod=0,tags={},passes=[dict(type=0,state=dict(m_LOD=0,gpuProgramID=i,other=i)) for i in range(4)])])
+        b=copy.deepcopy(a);b["subshaders"][0]["passes"][0]["state"]["gpuProgramID"]=99
+        self.assertTrue(candidate_layout(a,b))
+        b["subshaders"][0]["passes"][0]["state"]["other"]=99
+        with self.assertRaises(ValueError):candidate_layout(a,b)
+        b=copy.deepcopy(a);b["subshaders"][0]["passes"]*=2
+        with self.assertRaises(ValueError):candidate_layout(a,b)
     def fixture(self):
         base=dict(mesh=("mesh",),chain=("chain",),numeric={"float":1},keywords=frozenset(),texture_signatures={("g",1):("hash","settings")},texture_partition={"_MainTex":("g",1)},material_render_state="same-mat",renderer_state="same-renderer",geometry_exact=True,all_packet_checks_exact=True)
         return [dict(base,name=n,shader=("candidate",4,"b") if n=="B" else ("dummy",1,"a"),candidate_catalog_exact=n=="B") for n in NAMES]
