@@ -1,0 +1,563 @@
+name: GT BilateralBlur Private local declaration census (NO UNITY NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-original-private-local-declaration-census.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        arm: [hybrid]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_VOLUMETRIC_ARM: ${{ matrix.arm }}
+      GT_VOLUMETRIC_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/
+            /tools/gt_volumetric_unity/
+            /clients/GT/sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json
+            /clients/GT/sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json
+            /clients/GT/sessions/20261209-volumetric-vendor-import-upgrade-actual-48299220503.json
+            /clients/GT/sessions/20261209-volumetric-vendor-preupgraded-bundle-actual-48306959548.json
+            /clients/GT/sessions/20261209-volumetric-hybrid-preupgraded-bundle-actual-48307989250.json
+            /clients/GT/sessions/20261209-volumetric-compiled-pass-ab-actual-48309904238.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json
+            /clients/GT/sessions/20261209-volumetric-parameter-layout-actual-48278589821.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-binding-join-actual-48285535506.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-named-candidate-actual-48287712898.json
+            /clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json
+            /clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json
+            /clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-output-actual-48346175854.json
+            /clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-join-actual-48348188234.json
+            /clients/GT/sessions/20261209-volumetric-authored-multi-matrix-ubo-actual-48350270664.json
+            /clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-reconciled-actual-48352306377.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-private-actual-48356650543.json
+            /clients/GT/sessions/20261209-volumetric-authored-direct-call-boundary-actual-48366769788.json
+            /clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json
+            /clients/GT/sessions/20261209-volumetric-original-direct-call-census-actual-48368735485.json
+            /clients/GT/sessions/20261209-volumetric-authored-function-pointer-effect-actual-48370867834.json
+            /clients/GT/sessions/20261209-volumetric-authored-function-pointer-branch-effect-actual-48373098740.json
+            /clients/GT/sessions/20261209-volumetric-original-pointer-call-structure-actual-48374771337.json
+            /clients/GT/sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json
+            /clients/GT/sessions/20261209-volumetric-original-switch-uniform-accessor-actual-48382879109.json
+            /clients/GT/sessions/20261209-volumetric-authored-switch-shadow-memory-actual-48385058227.json
+            /clients/GT/sessions/20261209-volumetric-original-switch-shadow-memory-actual-48386925765.json
+            /clients/GT/sessions/20261209-volumetric-original-switch-shadow-frontier-actual-48388787649.json
+            /clients/GT/sessions/20261209-volumetric-original-switch-shadow-second-failure-48390734274.json
+            /clients/GT/sessions/20261209-volumetric-original-switch-shadow-terminal-frontier-actual-48398527554.json
+            /clients/GT/sessions/20261209-volumetric-authored-private-reaching-definition-actual-48400657353.json
+            /clients/GT/sessions/20261209-volumetric-original-private-reaching-definition-census-actual-48402323556.json
+            /clients/GT/sessions/20261209-volumetric-original-private-store-predicate-census-actual-48404217242.json
+            /clients/GT/sessions/20261209-volumetric-authored-private-typed-distinct-store-actual-48406164186.json
+            /clients/GT/sessions/20261210-volumetric-original-private-typed-distinct-store-census-actual-48408127707.json
+            /clients/GT/sessions/20261210-volumetric-original-private-arithmetic-boundary-census-actual-48410219647.json
+            /clients/GT/sessions/20261210-volumetric-original-private-vector-boundary-census-actual-48412026489.json
+            /clients/GT/sessions/20261210-volumetric-original-private-root-writer-census-failure-48413782717.json
+            /clients/GT/sessions/20261210-volumetric-original-private-root-writer-census-diagnostic-failure-48415656622.json
+            /clients/GT/sessions/20261210-volumetric-original-private-root-writer-profile-census-actual-48417436918.json
+            /clients/GT/sessions/20261210-volumetric-original-private-caller-interval-census-actual-48419329157.json
+      - name: Admit actual original topology and authenticate recovery tools
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-parameter-layout-actual-48278589821.json)" = a0114265dcfd37af6c7b999174999d473ef72bfb
+          test "$(git hash-object scripts/gt_original_volumetric_extra_pass.py)" = 2903c987717fc4394225d6e7089649de0d2d1b89
+          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 62a850c1f71e5aba12461ad64ec8027dd9987c1a
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          test "$(git hash-object scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          test "$(git hash-object scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          test "$(git hash-object scripts/a12_shader_parameter_decode.py)" = c057b630bfcab8d093ac77601b6e20d91215b20c
+          test "$(git hash-object scripts/a12r_dx11_cb_declarations.py)" = f21f24a0688ca9c5ee5cc6aa8d3cc300de143797
+          test "$(git hash-object scripts/a12r_190657_blur_cb_reflection.py)" = eed8126b3ee1900d2797f040fa52860a346c0044
+          test "$(git hash-object scripts/w1_depth_shaderlab.py)" = 10a6efbeea001607934973974182a3fe29a78429
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_parameter_layout.py)" = ee2742b73f323831ed81384109a4836ed32d9ac5
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_binding_join.py)" = d6721f7641f44e9b2ef210c571b3bb56c5f59a7d
+          test "$(git hash-object scripts/gt_original_921_cb_layout.py)" = 61f668c59055f453f05334438aef3a0b5665010b
+          test "$(git hash-object scripts/blur_cb_instruction.py)" = 98f7def870bf752a92deb324e3a84f1b09516e43
+          test "$(git hash-object scripts/blur_cb_operand.py)" = 08350d8ab5b9687f732400eaf03f4b43fb18a9b3
+          test "$(git hash-object scripts/t3_particle108_original_dxbc_declarations.py)" = cd344cb7ea1341465fc1e37e50afea9ee50dac6f
+          test "$(git hash-object scripts/t3_particle108_original_dxbc_operand_bindings.py)" = 717558c4ec5b6d7ba42422d98f86316e800bb98f
+          python3 -B -m scripts.gt_volumetric_extra_pass_parameter_layout --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-binding-join-actual-48285535506.json)" = d500975ae02dc28782befd1cff8f5a5627621160
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_named_candidate.py)" = b52bbcd3340da56c2d890b859ff709d370a0c3ba
+          test "$(git hash-object scripts/gt_original_921_cb_hlsl.py)" = 975bb92f79598b2c3179ee4fa301da1e29160e1f
+          test "$(git hash-object scripts/gt_resource_register_contract.py)" = 04e0d8e6f89794247b6d4c0a8ebdd558b724f20a
+          python3 -B -m scripts.gt_volumetric_extra_pass_binding_join --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-named-candidate-actual-48287712898.json)" = 88c9fe03813697ece191f5bd0e6551c079ecd20e
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_integration.py)" = 02b965dfe0c28ea64a3287347fc1de5cf6dbebc0
+          test "$(git hash-object config/volumetric-shader-sources.json)" = badf1d551d418c989a6ef65612baccd6d63f5662
+          test "$(git hash-object scripts/gt_original_921_shaderlab.py)" = 33d08da56c3e11fb18f4ce511e8bfc17279edf67
+          test "$(git hash-object scripts/gt_original_921_semantics.py)" = cfcfb698e0d5aca84dc622cd2d29b66ac2b767a4
+          test "$(git hash-object scripts/restore_volumetric_shaders.py)" = 4b839799f83980945f2f56f8bb63edec94e3eb0b
+          test "$(git hash-object scripts/b49_shaderlab_pass_contract.py)" = b54d0174622de7da0d454a451e63023778696bb5
+          test "$(git hash-object scripts/t3_particle108_source_propstate.py)" = 0eeba8c40ff5a3ff77cd5c4ee625b5ecf307f8d1
+          test "$(git hash-object scripts/run_original_dxbc_translation_probe.py)" = 8640f32ab2835b542f70fc7e583096db499ec127
+          python3 -B -m scripts.gt_volumetric_extra_pass_named_candidate --selftest
+          python3 -B -m scripts.gt_volumetric_extra_pass_integration --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json)" = 917898a6c5765bf1aa783ed6435f01451a3c24f5
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricOrdinal12Probe.cs)" = 3ed875c463f813d3be10dfeeb5b45bd88ec73835
+          test "$(git hash-object tools/gt_volumetric_unity/private-editor.sh)" = c123874efa0437a39537b90ffd8fa030469811aa
+          test "$(git hash-object tools/gt_volumetric_unity/audit.py)" = e22e95cc574d6fdf2365f57dd75969542d220b9a
+          test "$(git hash-object scripts/gt_verify_921_shader_bundle.py)" = 1ca7907a7d0614acf733d9711a6eb68659e7eee1
+          test "$(git hash-object scripts/gt_decode_smolv.cpp)" = 4d6abc4ebab4b721f2e823895e15702535844256
+          python3 -B -m tools.gt_volumetric_unity.audit --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json)" = 51e5a8aecf5bc384a65d3c9662eebfd59869750c
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricHybridDiagnosis.cs)" = ab9fb6f4d9f043f46743d09a3ba08ba63e37bf92
+          test "$(git hash-object tools/gt_volumetric_unity/diagnostic-editor.sh)" = 1c35c01f50973d16e1b1fb3893d53be6aa8dc60b
+          test "$(git hash-object tools/gt_volumetric_unity/diagnose.py)" = da0dcb6ffbfede7b54fea528812e32fafc410c8b
+          python3 -B -m tools.gt_volumetric_unity.diagnose --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json)" = ecbe16b2d32cefe3237604bd83891b8e5afe017a
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricVendorByteProvenance.cs)" = 68d463ead29ee24d72814dbaece8a72511f61565
+          test "$(git hash-object tools/gt_volumetric_unity/byte_provenance.py)" = a92c6bff491ff3cad41dd1c89d8db773056f4e45
+          python3 -B -m tools.gt_volumetric_unity.byte_provenance --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-vendor-import-upgrade-actual-48299220503.json)" = 6660e58c385da58603616c195ba653bc40dfa7ae
+          test "$(git hash-object tools/gt_volumetric_unity/import_upgrade.py)" = ff7f1bdabf270c330ff5248b9e26f5b0d9f50ddc
+          test "$(git hash-object tools/gt_volumetric_unity/vendor_preupgraded_bundle.py)" = 30ab11925112c1e7f7e45fd60b630bd64dfd5644
+          python3 -B -m tools.gt_volumetric_unity.import_upgrade --selftest
+          python3 -B -m tools.gt_volumetric_unity.vendor_preupgraded_bundle --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-vendor-preupgraded-bundle-actual-48306959548.json)" = 105a61a4cd4c4598a8d65b311a00d5e06185bdcd
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricHybridByteProvenance.cs)" = d1cf5130fc66ea7fb50999d51a0e2c213ee2a7c0
+          test "$(git hash-object tools/gt_volumetric_unity/hybrid_preupgraded_bundle.py)" = 1e77aada1194c03f7d4f4fdbaf907cbf8a5d4c61
+          python3 -B -m tools.gt_volumetric_unity.hybrid_preupgraded_bundle --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-hybrid-preupgraded-bundle-actual-48307989250.json)" = 7e10f45efaf9619ac66ead24a48bbbf69e4595aa
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-pass-ab-actual-48309904238.json)" = 54ade6be74f052e8f429b011de617c92dbeaa6c9
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_pass_ab.py)" = fca8c7ee2e682238e497867aeadca2e1a9020d8d
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_reflection.py)" = b66d85caf00333ae5e31abe9e3aca9e00c5b82cb
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_serialized_binding_join.py)" = 821a0d0795f28896e077450a221ca6ac3716338b
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json)" = c70dd8948ec3d3a966a8c0c6543087d1d393f3a4
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json)" = c08c0bb91d7190daada265725748bb576536e488
+          test "$(git hash-object tools/gt_volumetric_unity/authored_same_type_lod_dataflow.py)" = d31df8b7cb367fd3c48e34ebab9f8b89930f0a70
+          test "$(git hash-object tools/gt_volumetric_unity/authored_packed_binding_canary.py)" = 1b4ba75473d6cb4a1536e07ed8ba15900ff4b04d
+          test "$(git hash-object tools/gt_volumetric_unity/authored_name_canary.py)" = fe13f6f2df0c43880b9ff4308d32af820aa8eda4
+          test "$(git hash-object tools/gt_volumetric_unity/authored_packed_shader_batch.py)" = 9701d9cad73975a916f3e382ad027a68f06bcd49
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json").read_text())
+          assert a["run"]==48333360754 and a["conclusion"]=="success" and a["private_cleanup_pass"]
+          q=a["interpretation"]
+          assert q["same_type_pairs"]==12 and q["stage_set_binding_relation_images"]==q["stage_set_binding_relation_samplers"]==12
+          assert q["stage_set_binding_relation_ubos"]==q["ubo_rows"]==8
+          assert q["observed_stage_prefixes"]=={"vertex":"0x04000000","fragment":"0x08000000"}
+          assert q["observed_sets_by_family"]=={"image":[0],"sampler":[0],"ubo":[1]}
+          assert not q["general_decoder_proven"] and not q["original_binding_verified"]
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json").read_text())
+          assert p["run"]==48311778224 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          assert p["interpretation"]["source_named_members_matched"]==p["interpretation"]["source_named_resources_matched"]==0
+          PY
+          python3 -B -m tools.gt_volumetric_unity.compiled_pass_ab --selftest
+          python3 -B -m tools.gt_volumetric_unity.compiled_reflection --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_name_canary --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_packed_binding_canary --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_packed_shader_batch --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_same_type_lod_dataflow --selftest
+          python3 -B -m tools.gt_volumetric_unity.compiled_serialized_binding_join --selftest
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_matrix_storage_join.py)" = d6c8a123766229cfc6d5b7d8a138b9a3bae57aad
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json)" = f13175f618bb7a0b7a8a353e994bb3ad2b221b9b
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json)" = de35a1ce0f0b5d0c1d8d8557cdeabd425895e908
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json)" = 8d7376bf247f70a8fde1f6dd98e25f6453bf797c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-output-actual-48346175854.json)" = 5f2b846e4df477783c65886ea6b42e4c35a3009e
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          def load(path,run):
+              r=json.loads(Path(path).read_text())
+              assert r["run"]==run and r["conclusion"]=="success" and r["private_cleanup_pass"]
+              assert not r["observed"]["runtime_parameter_semantics_verified"]
+              return r
+          j=load("clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json",48335584384)
+          v,f=j["observed"]["stage_rows"]
+          assert v["members"]["serialized_name_exact"]==v["members"]["matrix_or_other_unadmitted"]==2
+          assert f["members"]["complete_named_coordinate_candidate"] and f["resources"]["complete_named_coordinate_candidate"]
+          m=load("clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json",48342389633)
+          assert m["interpretation"]["vec4_array4"]==6 and m["observed"]["unique_matrix_layout_candidates"]==0
+          a=load("clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json",48344105888)
+          assert a["interpretation"]["raw_index_relation_rows"]==8 and a["observed"]["bounded_positive_accesses"]==3
+          c=load("clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-output-actual-48346175854.json",48346175854)
+          assert c["observed"]["named_storage_candidates"]==8 and c["observed"]["bounded_positive_accesses"]==6
+          assert c["interpretation"]["vertex_varying_positive"]==2 and c["interpretation"]["vertex_position_positive"]==0
+          assert not c["observed"]["general_matrix_decoder_proven"]
+          rows=[s for p in c["observed"]["pass_rows"] for s in p["stages"]]
+          assert len(rows)==8
+          for s in rows:
+              assert s["named_storage_candidate"] and s["serialized"]["matrix"] and s["serialized"]["dim"]==4 and s["serialized"]["array_size"]==0
+              assert s["serialized_coordinate_equal"] and s["storage_candidate_count"]==1
+              assert s["storage"][s["storage_member"]]["vec4_array4"]
+          print("GT_MATRIX_SQUARE_STORAGE_CALIBRATION_PASS=8")
+          PY
+          python3 -B -m tools.gt_volumetric_unity.compiled_matrix_storage_join --selftest
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_matrix_storage_reconciled.py)" = 391a0ec9b0b13e8a8258136927478adae13e26b7
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-join-actual-48348188234.json)" = 58cb1ecd044e0ba91398379d448fecbef1d7589c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-multi-matrix-ubo-actual-48350270664.json)" = 08b2f317dd95cd3180957c8cee1f8ae32559e16a
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.gt_volumetric_unity.compiled_matrix_storage_reconciled import observed_domain
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-join-actual-48348188234.json").read_text())
+          assert p["run"]==48348188234 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          v,f=p["observed"]["stage_rows"]
+          assert v["model"]==0 and v["matrix_storage"]["storage_candidates"]==1
+          assert len(v["matrix_storage"]["rows"])==2 and all(x["raw_vec4_array4"] and x["reflected_vec4_array4"] and x["typed_constant_load_path_count"]==4 for x in v["matrix_storage"]["rows"])
+          assert f["members"]["complete_named_coordinate_candidate"] and f["resources"]["complete_named_coordinate_candidate"]
+          d=observed_domain(json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-multi-matrix-ubo-actual-48350270664.json").read_text()))
+          assert d==frozenset({(0,1,1),(0,1,2),(0,1,3),(0,1,4),(4,1,0)})
+          print("GT_EMPIRICAL_MATRIX_UBO_DOMAIN_PASS=5")
+          PY
+          python3 -B -m tools.gt_volumetric_unity.compiled_matrix_storage_reconciled --selftest
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_matrix_output_dependency.py)" = 749f2b037457b3bf715372bc603b699255d869ae
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-reconciled-actual-48352306377.json)" = 690bab5788781490fdc34f79217f09bc44d06990
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-private-actual-48356650543.json)" = e085bbe4734da0d59fd616789f61867b4e1371da
+          test "$(git hash-object tools/gt_volumetric_unity/authored_matrix_vertex_private.py)" = 4878238bb5f51dfecb7700be184974a1e6d6716c
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-reconciled-actual-48352306377.json").read_text())
+          assert p["run"]==48352306377 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          v,f=p["observed"]["stage_rows"]
+          assert v["model"]==0 and v["matrix_storage"]["storage_candidates"]==2 and v["matrix_storage"]["identity_collisions"]==0
+          assert all(x["raw_vec4_array4"] and x["reflected_vec4_array4"] and x["typed_constant_load_path_count"]==4 and x["unresolved_member_load_count"]==0 for x in v["matrix_storage"]["rows"])
+          assert f["members"]["complete_named_coordinate_candidate"] and f["resources"]["complete_named_coordinate_candidate"]
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-private-actual-48356650543.json").read_text())
+          assert p["run"]==48356650543 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          q=p["observed"];i=p["interpretation"]
+          assert q["named_storage_candidates"]==q["bounded_positive_accesses"]==8
+          assert q["position_named_positive"]==2 and q["private_edge_count"]==16 and q["memory_edge_count"]==24
+          assert i["position_element_lanes"]==[[["position",0],["position",1],["position",2]]]*2
+          assert i["position_terminal_private_visits"]==0 and i["private_unadmitted_lanes"]==8
+          assert not q["runtime_parameter_semantics_verified"] and not q["original_binding_verified"]
+          print("GT_PRIVATE_POSITION_CALIBRATION_PASS=2")
+          PY
+          python3 -B -m tools.gt_volumetric_unity.authored_matrix_vertex_private --selftest
+          python3 -B -m tools.gt_volumetric_unity.compiled_matrix_output_dependency --selftest
+          bash -n tools/gt_volumetric_unity/diagnostic-editor.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Authenticate accepted calibration receipts before original acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-vector-boundary-census-actual-48412026489.json)" = 4413f9e8fc65faca3fcad958d2b8aadeb685a2f3
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-arithmetic-boundary-census-actual-48410219647.json)" = 1cf1ebf8a53546336f2bf15c889bfd51c4bbeb34
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          for path,run,dest in (
+              ("clients/GT/sessions/20261210-volumetric-original-private-vector-boundary-census-actual-48412026489.json",48412026489,"gt-private-vector-safe/calibration.json"),
+              ("clients/GT/sessions/20261210-volumetric-original-private-arithmetic-boundary-census-actual-48410219647.json",48410219647,"gt-private-arithmetic-safe/calibration.json")):
+              d=json.loads(Path(path).read_text())
+              assert d["run"]==run and d["conclusion"]=="success" and d["independent_aggregate_pass"] and d["authored_calibration_independent_pass"] and d["private_cleanup_pass"]
+              out=root/dest
+              out.parent.mkdir(parents=True,exist_ok=True)
+              out.write_text(json.dumps(d["calibration"],sort_keys=True,indent=2)+"\n")
+          print("GT_AUTHENTICATED_ACCEPTED_CALIBRATION_RECEIPTS")
+          PY
+      - name: Verify prior eight root scanner controls and isolated profile capture control before acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_root_writer_profile_census.py)" = 779c42b3615e15a138dd3ec1d1eabdfcf826af3f
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-root-writer-census-diagnostic-failure-48415656622.json)" = 9ba91f18e94d271a6cc61d0c9df5946f381300da
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_root_writer_census.py)" = 98e64d2263af98bd8ea3305fae4784eb57664838
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_root_writer_census_diagnostic.py)" = 4c4a1604bd9de63c9b4a1e70032b1bb197f87a4f
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_vector_boundary.py)" = 47934e3357d9c5440284ae97f934bf3d74230400
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_vector_boundary_census.py)" = c4a68c377489ff2965ae135f97938c62ff2baeea
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_typed_distinct_store_census.py)" = 82858affe3c671b375342f2bf00f851f09442e26
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null || ! command -v spirv-dis >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends spirv-tools
+          fi
+          python3 -B -m tools.gt_volumetric_unity.original_private_root_writer_profile_census --calibrate --output "$RUNNER_TEMP/gt-private-root-profile-safe/control.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-private-root-profile-safe/control.json").read_text())
+          f=json.loads(Path("clients/GT/sessions/20261210-volumetric-original-private-root-writer-census-diagnostic-failure-48415656622.json").read_text())
+          assert f["run"]==48415656622 and f["failed_phase"]=="exact_prior_replay" and f["failed_gate"]=="historical_globals"
+          assert f["authored_calibration_independent_pass"] and f["private_cleanup_pass"] and not f["original_scan_reached"]
+          assert f["calibration"]["validated_vulkan11"]==8 and f["calibration"]["unchanged_scanner"]
+          assert set(f["calibration"]["cases"])==set("direct_caller_writer initializer_only partial_store_after_load sibling_writer shared_root_two_loads same_function_before callee_writer distinct_private_roots".split())
+          assert d==dict(status="AUTHORED_ROOT_WRITER_PROFILE_CONTROL_PASS",validated_vulkan11=1,distinct_loads=2,paired_views=2,classifier_returns=8,exact_replay_unchanged=True,trace_and_profile_restored=True,duplicate_return_rejected=True,missing_return_rejected=True,exception_cleanup_pass=True,historical_globals_unchanged=True,original_read=False,original_edges_admitted=False,production=False,device=False,XAPK=False)
+          print("GT_AUTHORED_ROOT_WRITER_PROFILE_CONTROL_INDEPENDENT_PASS")
+          PY
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+      - name: Independently calibrate caller interval without original acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_caller_interval_census.py)" = 8f2085b379911ed84863fa8f7498adb911a9b820
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-root-writer-profile-census-actual-48417436918.json)" = b28344959b9ea6ef5e4b7acdf5f5c9c4689c1869
+          python3 -B -m tools.gt_volumetric_unity.original_private_caller_interval_census --calibrate --output "$RUNNER_TEMP/gt-private-caller-interval-safe/calibration.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-private-caller-interval-safe/calibration.json").read_text())
+          assert d["status"]=="AUTHORED_PRIVATE_CALLER_INTERVAL_PASS" and d["validated_vulkan11"]==5
+          cases=d["cases"]
+          expect={"empty":(0,{}, {},8),"distinct_store":(1,{"distinct_direct_store":1},{},8),"typed_arithmetic":(1,{"fmul":1},{},8),"opaque_call":(1,{},{"57":1},0),"derived_store":(2,{"pointer_chain":1},{"62":1},0)}
+          assert set(cases)==set(expect)
+          for name,(n,allowed,blocked,lanes) in expect.items():
+              c=cases[name]
+              assert c["caller_raw"]==c["caller_shadow"]
+              assert c["caller_raw"]==dict(instructions=n,allowed=allowed,blocked=blocked,no_write_interval_certified=not blocked),name
+              assert c["shadow_interval_candidate_lanes"]==lanes
+              assert c["removed_certified_calls_total"]==c["caller_removed_certified_calls"]==0
+              assert all(c[k] is True for k in ("shared_root","unique_direct_caller_store_pair","writer_whole_typed","load_owner_entry_block","reader_call_preserved","writer_value_float32_vec4"))
+              assert len(c["load_prefixes"])==2 and all(g["lanes"]==4 and g["raw"]==g["shadow"] and g["shadow"]["no_write_interval_certified"] and g["removed_certified_calls"]==0 for g in c["load_prefixes"])
+          assert all(d[k] is False for k in ("original_read","original_edges_admitted","production","device","XAPK"))
+          print("GT_AUTHORED_PRIVATE_CALLER_INTERVAL_INDEPENDENT_PASS")
+          PY
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+      - name: Independently calibrate typed uninitialized Function declarations without original acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_local_declaration_census.py)" = 0f137201298ef0684aa4ce8b145bdff8cc616096
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-caller-interval-census-actual-48419329157.json)" = 2eb9b77854e1fc00fad286567df9642392b05465
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_caller_interval_census.py)" = 8f2085b379911ed84863fa8f7498adb911a9b820
+          python3 -B -m tools.gt_volumetric_unity.original_private_local_declaration_census --calibrate --output "$RUNNER_TEMP/gt-private-local-declaration-safe/calibration.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-private-local-declaration-safe/calibration.json").read_text())
+          assert d["status"]=="AUTHORED_PRIVATE_LOCAL_DECLARATION_PASS" and d["validated_vulkan11"]==7
+          assert d["missing_type_blocked"] and d["wrong_type_blocked"]
+          expect={"uninitialized_local":(8,1),"two_uninitialized_locals":(8,2),"initialized_local_blocked":(0,0),"mixed_local_declarations":(0,1),"opaque_call_preserved":(4,1),"derived_store_preserved":(4,1),"caller_barrier_preserved":(0,1)}
+          assert set(d["cases"])==set(expect)
+          for k,(lanes,n) in expect.items():
+              v=d["cases"][k]
+              assert v["prior"]["shadow_interval_candidate_lanes"]==0
+              assert v["improved"]["shadow_interval_candidate_lanes"]==lanes
+              assert v["identity"]==dict(distinct_certified_entry_declarations=n,exact_candidate_lane_count=lanes,candidate_lane_identity_exact=True,common_whole_writer_value=True,local_declaration_view_identity=True)
+              assert v["prior"]["caller_raw"]==v["improved"]["caller_raw"] and v["prior"]["caller_shadow"]==v["improved"]["caller_shadow"]
+          assert all(d[k] is False for k in ("original_read","original_edges_admitted","production","device","XAPK"))
+          print("GT_AUTHORED_PRIVATE_LOCAL_DECLARATION_INDEPENDENT_PASS")
+          PY
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+      - name: Acquire only fourteen immutable original Shader-bearing owners
+        if: matrix.arm == 'hybrid'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2-volumetric
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Reconstruct original ordinal12 private standalone and hybrid boundary
+        if: matrix.arm == 'hybrid'
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/gt-volumetric-extra-pass-safe" "$RUNNER_TEMP/gt-volumetric-private"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2-volumetric \
+            --input-root "$RUNNER_TEMP/gt-volumetric-original" --profile selected \
+            --byte-budget 600000000 \
+            --path "Raft_Data/globalgamemanagers.assets" \
+            --path "Raft_Data/resources.assets" \
+            --path "Raft_Data/sharedassets0.assets" \
+            --path "Raft_Data/sharedassets1.assets" \
+            --path "Raft_Data/sharedassets24.assets" \
+            --path "Raft_Data/sharedassets25.assets" \
+            --path "Raft_Data/sharedassets29.assets" \
+            --path "Raft_Data/sharedassets30.assets" \
+            --path "Raft_Data/sharedassets34.assets" \
+            --path "Raft_Data/sharedassets35.assets" \
+            --path "Raft_Data/sharedassets36.assets" \
+            --path "Raft_Data/sharedassets6.assets" \
+            --path "Raft_Data/sharedassets8.assets" \
+            --path "Raft_Data/sharedassets9.assets" \
+            --report "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          python3 -B -m scripts.gt_volumetric_extra_pass_integration \
+            --source "$RUNNER_TEMP/gt-volumetric-original" --zip2 .gt-zip2-volumetric \
+            --prior clients/GT/sessions/20261209-volumetric-extra-pass-named-candidate-actual-48287712898.json --bindings clients/GT/sessions/20261209-volumetric-extra-pass-binding-join-actual-48285535506.json --layout clients/GT/sessions/20261209-volumetric-parameter-layout-actual-48278589821.json --vendor config/volumetric-shader-sources.json --private "$RUNNER_TEMP/gt-volumetric-private" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/result.json"
+      - name: Replay exact prior interval and census typed local declarations
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_volumetric_unity/original_pointer_call_structure.py)" = 381dc8e85ec91500c81d0f3949263d33a8176328
+          test "$(git hash-object tools/gt_volumetric_unity/original_direct_call_census.py)" = dcdfffa3f456c9af5493a25456327c97e8fb82ad
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          test "$(git hash-object tools/gt_volumetric_unity/authored_function_pointer_effect.py)" = ecc57fc8d29922f98fbbf966ce79061d4a8dd16e
+          test "$(git hash-object tools/gt_volumetric_unity/authored_function_pointer_branch_effect.py)" = 8f9bf6157569d14a2c3a9b6c9c7e96f104387c9c
+          test "$(git hash-object tools/gt_volumetric_unity/authored_matrix_vertex_private.py)" = 4878238bb5f51dfecb7700be184974a1e6d6716c
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_matrix_output_dependency.py)" = 749f2b037457b3bf715372bc603b699255d869ae
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-direct-call-boundary-actual-48366769788.json)" = eeb981c5be2894621cc87a550ba85a9c220abafe
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json)" = 48417a656047eca56ef7cdda68ae5cfb5daf0cde
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-direct-call-census-actual-48368735485.json)" = 2d0599cbe752736ea08853d3cc6c91e35cf64a0c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-function-pointer-effect-actual-48370867834.json)" = cb6ab311d5be68d2b892771301e362c9902e732f
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-function-pointer-branch-effect-actual-48373098740.json)" = 3a11619bf5daaf74a526e50215404e2144e1abb6
+          test "$(git hash-object tools/gt_volumetric_unity/original_switch_uniform_accessor.py)" = c564678282ab26bb26342a309854aebb549b2b41
+          test "$(git hash-object tools/gt_volumetric_unity/authored_switch_uniform_accessor.py)" = d0004bf1fbcc1e96d6ef74ea9fd6880e357deeed
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-pointer-call-structure-actual-48374771337.json)" = 9be1cf6995660a562071febd8d2eb11f2357499f
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json)" = c9889cf823a6c506d5f3589f1389035327c0a166
+          test "$(git hash-object tools/gt_volumetric_unity/original_switch_shadow_memory.py)" = 74c5c24c8b5acb8a8b9e457d8fe8a60a08aa2537
+          test "$(git hash-object tools/gt_volumetric_unity/authored_switch_shadow_memory.py)" = 20c4e2cd34c14e7d5c27f472fa5c724d9cd83f45
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-switch-uniform-accessor-actual-48382879109.json)" = c7aced9f6427382cd15095e2450ce505684c340b
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-switch-shadow-memory-actual-48385058227.json)" = dc20742234209822f1e5e3476d334970afe91a1a
+          test "$(git hash-object tools/gt_volumetric_unity/original_switch_shadow_frontier.py)" = 0af59d694413c10c30950f55a79ff717cbd198e7
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-switch-shadow-memory-actual-48386925765.json)" = 82aebb240a03d7e13ee9b7aa3a3818dafc6612fa
+          test "$(git hash-object tools/gt_volumetric_unity/original_switch_shadow_second.py)" = a91436882741548d871a64f1fa38732f4650e600
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-switch-shadow-frontier-actual-48388787649.json)" = c2a38721da1a5f66b06428078f794f36cebb39e0
+          test "$(git hash-object tools/gt_volumetric_unity/original_switch_shadow_second_diagnostic.py)" = 2a4efe154625e3189a0193fb14f398e1b63a7e1f
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-switch-shadow-second-failure-48390734274.json)" = 390901df0e9798151a0d5c1e71710115399868df
+          test "$(git hash-object tools/gt_volumetric_unity/original_switch_shadow_terminal_frontier.py)" = 54fa3e8687d9bbfe4c88ffd393ded22a7784d08b
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_reaching_definition_census.py)" = c9b464084fa4381bec3de1e02adf8f9e5e7bab30
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_reaching_definition.py)" = 2327dd207f9578a1c03408bd8d6b0854e820241d
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-switch-shadow-terminal-frontier-actual-48398527554.json)" = ec9c6e2c5d493dabd49e23b362800fc72c5c0438
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-private-reaching-definition-actual-48400657353.json)" = 1ee782626dd47e9861ab06f54c9b6fa07cca7184
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_store_predicate_census.py)" = 33ba285db09ba011f4539db0f0dda5e2b52ee915
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-private-reaching-definition-census-actual-48402323556.json)" = 190cc3cf075ccfb51077e4b341d135f9a07f18c0
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_typed_distinct_store_census.py)" = 82858affe3c671b375342f2bf00f851f09442e26
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_typed_distinct_store.py)" = 4f1a38994901105a47828f7d316a9233d7548afe
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-private-store-predicate-census-actual-48404217242.json)" = 541299ae1b84e052ba1396cf8489b98b4909f7ec
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-private-typed-distinct-store-actual-48406164186.json)" = 6568a0f870a289ed22086d9db32b8728d1dc4812
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_arithmetic_boundary_census.py)" = aae2475ff8de36393e2a971ea54d8b45d888af8a
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_typed_distinct_store_census.py)" = 82858affe3c671b375342f2bf00f851f09442e26
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_arithmetic_boundary.py)" = 2a892192dba70bbaceebd7dafa9ca7bfa220c62b
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-typed-distinct-store-census-actual-48408127707.json)" = cd39b7a54e6a3591985e90a83aa71df32ab23c08
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_vector_boundary_census.py)" = c4a68c377489ff2965ae135f97938c62ff2baeea
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_vector_boundary.py)" = 47934e3357d9c5440284ae97f934bf3d74230400
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-arithmetic-boundary-census-actual-48410219647.json)" = 1cf1ebf8a53546336f2bf15c889bfd51c4bbeb34
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_root_writer_census.py)" = 98e64d2263af98bd8ea3305fae4784eb57664838
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-vector-boundary-census-actual-48412026489.json)" = 4413f9e8fc65faca3fcad958d2b8aadeb685a2f3
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_root_writer_census_diagnostic.py)" = 4c4a1604bd9de63c9b4a1e70032b1bb197f87a4f
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-root-writer-census-failure-48413782717.json)" = f26fd1b40392c4da1e2c3daa2bb999e42f59bfe6
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_root_writer_profile_census.py)" = 779c42b3615e15a138dd3ec1d1eabdfcf826af3f
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-root-writer-census-diagnostic-failure-48415656622.json)" = 9ba91f18e94d271a6cc61d0c9df5946f381300da
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_caller_interval_census.py)" = 8f2085b379911ed84863fa8f7498adb911a9b820
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-root-writer-profile-census-actual-48417436918.json)" = b28344959b9ea6ef5e4b7acdf5f5c9c4689c1869
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_local_declaration_census.py)" = 0f137201298ef0684aa4ce8b145bdff8cc616096
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-private-caller-interval-census-actual-48419329157.json)" = 2eb9b77854e1fc00fad286567df9642392b05465
+          test "$(git hash-object tools/gt_volumetric_unity/original_private_caller_interval_census.py)" = 8f2085b379911ed84863fa8f7498adb911a9b820
+          python3 -B -m tools.gt_volumetric_unity.original_private_local_declaration_census \
+            --prior clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json \
+            --calibration clients/GT/sessions/20261209-volumetric-authored-direct-call-boundary-actual-48366769788.json \
+            --private "$RUNNER_TEMP/gt-volumetric-private" \
+            --integration "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/result.json" \
+            --integration-prior clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json \
+            --census-prior clients/GT/sessions/20261209-volumetric-original-direct-call-census-actual-48368735485.json \
+            --whole-prior clients/GT/sessions/20261209-volumetric-authored-function-pointer-effect-actual-48370867834.json \
+            --branch-prior clients/GT/sessions/20261209-volumetric-authored-function-pointer-branch-effect-actual-48373098740.json \
+            --structure-prior clients/GT/sessions/20261209-volumetric-original-pointer-call-structure-actual-48374771337.json \
+            --switch-prior clients/GT/sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json \
+            --original-switch-prior clients/GT/sessions/20261209-volumetric-original-switch-uniform-accessor-actual-48382879109.json \
+            --shadow-prior clients/GT/sessions/20261209-volumetric-authored-switch-shadow-memory-actual-48385058227.json \
+            --reference-shadow-prior clients/GT/sessions/20261209-volumetric-original-switch-shadow-memory-actual-48386925765.json \
+            --frontier-prior clients/GT/sessions/20261209-volumetric-original-switch-shadow-frontier-actual-48388787649.json \
+            --terminal-actual clients/GT/sessions/20261209-volumetric-original-switch-shadow-terminal-frontier-actual-48398527554.json \
+            --authored-actual clients/GT/sessions/20261209-volumetric-authored-private-reaching-definition-actual-48400657353.json \
+            --census-actual clients/GT/sessions/20261209-volumetric-original-private-reaching-definition-census-actual-48402323556.json \
+            --predicate-actual clients/GT/sessions/20261209-volumetric-original-private-store-predicate-census-actual-48404217242.json \
+            --typed-actual clients/GT/sessions/20261209-volumetric-authored-private-typed-distinct-store-actual-48406164186.json \
+            --typed-census-actual clients/GT/sessions/20261210-volumetric-original-private-typed-distinct-store-census-actual-48408127707.json \
+            --arithmetic-calibration "$RUNNER_TEMP/gt-private-arithmetic-safe/calibration.json" \
+            --arithmetic-actual clients/GT/sessions/20261210-volumetric-original-private-arithmetic-boundary-census-actual-48410219647.json \
+            --vector-calibration "$RUNNER_TEMP/gt-private-vector-safe/calibration.json" \
+            --vector-actual clients/GT/sessions/20261210-volumetric-original-private-vector-boundary-census-actual-48412026489.json \
+            --profile-control "$RUNNER_TEMP/gt-private-root-profile-safe/control.json" \
+            --diagnostic-failure clients/GT/sessions/20261210-volumetric-original-private-root-writer-census-diagnostic-failure-48415656622.json \
+            --root-actual clients/GT/sessions/20261210-volumetric-original-private-root-writer-profile-census-actual-48417436918.json \
+            --interval-calibration "$RUNNER_TEMP/gt-private-caller-interval-safe/calibration.json" \
+            --interval-actual clients/GT/sessions/20261210-volumetric-original-private-caller-interval-census-actual-48419329157.json \
+            --declaration-calibration "$RUNNER_TEMP/gt-private-local-declaration-safe/calibration.json" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/diagnosis.json"
+      - name: Independently verify exact local declaration partition and candidate lane identity
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/diagnosis.json").read_text())
+          assert d["status"]=="OBSERVED_ORIGINAL_PRIVATE_LOCAL_DECLARATION_CENSUS" and d["prior_run"]==48419329157
+          for k in ("prior_exact","original_shadow_recertified","validated_original_replayed","classifier_globals_unchanged","candidate_lane_identity_exact","common_whole_writer_value","local_declaration_view_identity","hypothetical_candidates_only"):assert d[k] is True,k
+          assert (d["distinct_loads"],d["terminal_lanes"],d["previous_shadow_edges"],d["opaque_wrapper_lanes"],d["additional_edges_applied"])==(2,8,40,6,0)
+          prior=json.loads(Path("clients/GT/sessions/20261210-volumetric-original-private-caller-interval-census-actual-48419329157.json").read_text())["observed"]
+          old,new=d["old_interval"],d["improved_interval"]
+          assert all(prior[k]==v for k,v in old.items())
+          assert set(old)==set(new)
+          assert all(old[k]==new[k] for k in old if k not in ("load_prefixes","shadow_interval_candidate_lanes"))
+          assert len(old["load_prefixes"])==len(new["load_prefixes"])==2
+          def compare(x,y):
+              assert set(x)==set(y)=={"instructions","allowed","blocked","no_write_interval_certified"}
+              assert x["instructions"]==y["instructions"]
+              n=y["allowed"].get("uninitialized_function_declaration",0)
+              assert type(n) is int and 0<=n<=10
+              assert x["allowed"]=={k:v for k,v in y["allowed"].items() if k!="uninitialized_function_declaration"}
+              assert x["blocked"].get("59",0)-y["blocked"].get("59",0)==n
+              assert {k:v for k,v in x["blocked"].items() if k!="59"}=={k:v for k,v in y["blocked"].items() if k!="59"}
+              assert sum(y["allowed"].values())+sum(y["blocked"].values())==y["instructions"]
+              assert y["no_write_interval_certified"] is (not y["blocked"])
+              return n
+          counts=[]
+          for a,b in zip(sorted(old["load_prefixes"],key=lambda g:g["raw"]["instructions"]),sorted(new["load_prefixes"],key=lambda g:g["raw"]["instructions"]),strict=True):
+              assert set(a)==set(b)=={"lanes","raw","shadow","removed_certified_calls"}
+              assert a["lanes"]==b["lanes"]==4 and a["removed_certified_calls"]==b["removed_certified_calls"]
+              assert a["shadow"]["blocked"]=={"59":10}
+              n=compare(a["raw"],b["raw"])
+              assert n==compare(a["shadow"],b["shadow"])
+              counts.append(n)
+          assert counts[0]==counts[1]==d["distinct_certified_entry_declarations"]
+          assert d["exact_candidate_lane_count"]==new["shadow_interval_candidate_lanes"]==sum(g["lanes"] for g in new["load_prefixes"] if new["caller_shadow"]["no_write_interval_certified"] and g["shadow"]["no_write_interval_certified"])
+          for k in ("complete_alias_analysis","original_edges_admitted","original_tracer_changed","executable_binary_changed","original_production_gate_changed","private_names_or_payload_exported","negative_nonuse_proven","numeric_equivalence_verified","final_output_verified","production","device","XAPK"):assert d[k] is False,k
+          print("GT_ORIGINAL_PRIVATE_LOCAL_DECLARATION_CENSUS_INDEPENDENT_PASS")
+          PY
+      - name: Scrub all private reference and original input bytes
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf -- .gt-zip2-volumetric "$RUNNER_TEMP/gt-volumetric-original" "$RUNNER_TEMP/gt-volumetric-private" "$RUNNER_TEMP/gt-volumetric-smolv"
+          rm -f -- "$RUNNER_TEMP/gt-volumetric-source-private.json" "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/result.json"
+          test ! -e .gt-zip2-volumetric && test ! -e "$RUNNER_TEMP/gt-volumetric-original" && test ! -e "$RUNNER_TEMP/gt-volumetric-private"
+          echo GT_REFERENCE_SWITCH_SHADOW_SECOND_CLEANUP_PASS
+      - name: Publish only safe aggregate after successful cleanup
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-volumetric-original-private-local-declaration-census
+          path: |
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/diagnosis.json
+            ${{ runner.temp }}/gt-private-root-profile-safe/control.json
+            ${{ runner.temp }}/gt-private-caller-interval-safe/calibration.json
+            ${{ runner.temp }}/gt-private-local-declaration-safe/calibration.json
+          if-no-files-found: error
+          retention-days: 14
