@@ -23,7 +23,8 @@ HASH=re.compile(r"[0-9a-f]{64}")
 def history():
     guest.history();previous.history();routes.history()
 
-def player_source():
+def player_source(*,view_index=0):
+    need(type(view_index) is int and view_index in (0,1))
     s=bridge.player_source()
     def r(a,b):
         nonlocal s
@@ -63,17 +64,19 @@ def player_source():
      Need(!Directory.Exists(traceDir));Directory.CreateDirectory(traceDir);markerPath=Path.Combine(traceDir,"marker");
      r.phase="input";Need(new FileInfo(inputPath).Length>0''')
     r('Observe(scene,q,x,a,stream);ok=true;','Observe(scene,q,x,a,stream,markerPath);ok=true;')
+    if view_index==1:r('if(v==0&&bg=="black"){','if(v==1&&bg=="black"){')
     return s
 
-def window_receipt(r,packet):
+def window_receipt(r,packet,*,view_index=0):
+    need(type(view_index) is int and view_index in (0,1))
     need(r["status"]=="OBSERVED" and r["phase"]=="complete" and r["run_id"]==packet["run_id"])
     need(r["backend"]=="Vulkan" and r["guest_api"]==30 and r["graphics_multi_threaded"] is False)
     need(r["device_family"]=="lavapipe" and r["all_bundles_unloaded"] is True)
     out=[]
     for marker,n,x,p in zip(MARKERS,NAMES,r["arms"],packet["arms"],strict=True):
-        guest.check_arm(x,p,packet["depth"]);need(x["name"]==n and x["route_marker"]==marker)
+        guest.check_arm(x,p,packet["depth"],batch=packet["case_index"]!=0);need(x["name"]==n and x["route_marker"]==marker)
         need(x["route_windows"]==1 and x["route_target_only"] is x["route_marker_removed"] is True)
-        frames=x["views"][0]["frames"];need(x["views"][0]["view"]==0 and frames[1]["label"]=="black_draw")
+        frames=x["views"][view_index]["frames"];need(x["views"][view_index]["view"]==view_index and frames[1]["label"]=="black_draw")
         h=x["route_frame_sha256"];need(type(h) is str and HASH.fullmatch(h) and h==frames[1]["sha256"])
         out.append(h)
     return out
@@ -108,10 +111,10 @@ def attribute(rows,total,packet,ref,actual,saved,source_registry):
     out["candidate_catalog_pair_matched"]=q["catalog_pair_matched"] and a==c and b!=a
     return out
 
-def compare_raster(packet,baseline,observed,a_raw,b_raw,input_digest):
+def compare_raster(packet,baseline,observed,a_raw,b_raw,input_digest,*,view_index=0):
     need(type(input_digest) is str and HASH.fullmatch(input_digest))
     need(baseline["input_sha256"]==observed["input_sha256"]==input_digest)
-    a=window_receipt(baseline,packet);b=window_receipt(observed,packet)
+    a=window_receipt(baseline,packet,view_index=view_index);b=window_receipt(observed,packet,view_index=view_index)
     coverage.measure(baseline["arms"],a_raw);coverage.measure(observed["arms"],b_raw)
     need(a==b and a_raw==b_raw)
     return dict(layer_off_on_frames_exact=True,exact_frames=48,marker_frame_digests_exact=True,isolated_target_windows=3)
