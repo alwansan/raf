@@ -12,35 +12,30 @@ finish() {
   printf 'RAFT_INDEPENDENT_MENU_TOOLS_END phase=%s exit=%s\n' "$phase" "$rc"
 }
 trap finish EXIT
-# Retain the runner's Ubuntu suites, components and signed-by keyring;
-# exclude unrelated repositories; never disable TLS or apt signatures.
+# Build a minimal, runner-local Ubuntu 24.04 (noble) configuration.
+# Do not parse or alter unrelated runner sources, keyrings or trust settings.
 python3 - "$d/ubuntu.sources" <<'PY'
 from pathlib import Path
-from urllib.parse import urlsplit,urlunsplit
-import sys
-p=Path('/etc/apt/sources.list.d/ubuntu.sources')
-assert p.is_file()
-blocks=[]
-for block in p.read_text().split('\n\n'):
-    if not block.strip():continue
-    rows=block.splitlines()
-    uris=[i for i,row in enumerate(rows) if row.startswith('URIs:')]
-    assert len(uris)==1
-    i=uris[0]
-    converted=[]
-    for raw in rows[i].split()[1:]:
-        u=urlsplit(raw)
-        assert u.scheme in ('http','https') and u.username is None and u.password is None
-        host=u.hostname
-        assert host in ('archive.ubuntu.com','security.ubuntu.com','azure.archive.ubuntu.com') or (host and host.endswith('.archive.ubuntu.com'))
-        assert u.path.rstrip('/')=='/ubuntu' and u.port is None and not u.query and not u.fragment
-        converted.append(urlunsplit(('https',u.netloc,u.path,'','')))
-    assert converted
-    assert 'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg' in rows
-    rows[i]='URIs: '+' '.join(converted)
-    blocks.append('\n'.join(rows))
-assert blocks
-Path(sys.argv[1]).write_text('\n\n'.join(blocks)+'\n')
+import shlex,sys
+values={}
+for line in Path('/etc/os-release').read_text().splitlines():
+    if '=' in line and not line.startswith('#'):
+        key,value=line.split('=',1)
+        parts=shlex.split(value)
+        if len(parts)==1:values[key]=parts[0]
+assert values.get('ID')=='ubuntu' and values.get('VERSION_CODENAME')=='noble'
+keyring=Path('/usr/share/keyrings/ubuntu-archive-keyring.gpg')
+assert keyring.is_file() and keyring.stat().st_size>0
+records=[]
+for uri,suites in (
+    ('https://archive.ubuntu.com/ubuntu/','noble noble-updates'),
+    ('https://security.ubuntu.com/ubuntu/','noble-security'),
+):
+    records.append('Types: deb\nURIs: '+uri+'\nSuites: '+suites+
+                   '\nComponents: main restricted universe multiverse\n'+
+                   'Signed-By: '+str(keyring)+'\n')
+Path(sys.argv[1]).write_text('\n'.join(records))
+print('RAFT_INDEPENDENT_MENU_TOOLS phase=source pass=true ubuntu_noble=true official_https=true')
 PY
 # The sources file contains only public URLs and must be readable by _apt.
 chmod 0755 "$d"
