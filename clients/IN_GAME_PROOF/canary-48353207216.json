@@ -1,0 +1,91 @@
+{
+  "run": 48353207216,
+  "job": 148479150559,
+  "head": "566f1bedb42c4ef670cb99b3e8dd4b4900d7586a",
+  "conclusion": "failure",
+  "successful_steps": 9,
+  "editor": {
+    "cause_confirmed": false,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exception_type_counts": {
+      "BuildFailedException": 2,
+      "InvalidOperationException": 2
+    },
+    "exit_code": 1,
+    "game_runtime": false,
+    "known_gate_failure_counts": {},
+    "last_expected_checkpoint": "ENTRY",
+    "observed_signal_counts": {
+      "asset_import_signal": 57,
+      "batch_abort_signal": 1,
+      "domain_reload_signal": 3,
+      "execute_method_failure": 3,
+      "script_compile_signal": 5
+    },
+    "oversized_line_count": 0,
+    "run_bound_checkpoint_counts": {
+      "ENTRY": 1
+    },
+    "run_id": "48353207216-1",
+    "scene_census": [],
+    "scene_failure_counts": {},
+    "sdk_transitions": [],
+    "unknown_gate_count": 0,
+    "white_mesh_repair_verified": false,
+    "wrong_run_marker_count": 0
+  },
+  "build": {
+    "apk_present": {
+      "GLES": false,
+      "VK": false,
+      "VKX64": false
+    },
+    "exit_code": 1,
+    "failures": [
+      {
+        "kind": "InvalidOperationException",
+        "phase": "BUILD_REPORT"
+      }
+    ],
+    "fixture_only": true,
+    "original_game": false,
+    "pass_marker_count": 0,
+    "phases": [
+      "NEW_SCENE",
+      "ADD_CAMERA",
+      "ADD_HOST",
+      "ADD_INACTIVE_OBSERVER",
+      "SAVE_SCENE",
+      "PLAYER_SETTINGS",
+      "GRAPHICS_SETTINGS",
+      "OUTPUT_PATH",
+      "BUILD_PLAYER",
+      "BUILD_REPORT"
+    ],
+    "reports": [
+      {
+        "arm": "GLES",
+        "errors": 4,
+        "result": "Failed",
+        "warnings": 0
+      }
+    ],
+    "run_id": "48353207216-1",
+    "signals": {
+      "gradle_failure": 2,
+      "package_dependency": 2
+    }
+  },
+  "backend_observed": false,
+  "artifact": {
+    "id": 16309211666,
+    "size_bytes": 1005,
+    "sha256": "39d7b0c528b0b8b1fe9d4711a47c0924ff58b44609c0aefbbb1f67108501adc6",
+    "archive_opened": false
+  },
+  "cleanup": true,
+  "original_game": false,
+  "white_mesh_repair_verified": false
+}
