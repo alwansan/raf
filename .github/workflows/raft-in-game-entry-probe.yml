@@ -65,6 +65,19 @@ jobs:
           namespace RaftIndependentProof {
               // Synthetic method-name fixture only; never part of the real game.
               public static class RaftProofBuildEntry {
+                  static void RunStage(string run,string stage,Action action) {
+                      Debug.Log("RAFT_ENTRY_FIXTURE_STAGE run="+run+" stage="+stage+" state=begin");
+                      try {
+                          action();
+                          Debug.Log("RAFT_ENTRY_FIXTURE_STAGE run="+run+" stage="+stage+" state=pass");
+                      } catch(Exception ex) {
+                          var kind=ex is InvalidOperationException?"InvalidOperationException":
+                              ex is ArgumentException?"ArgumentException":
+                              ex is NullReferenceException?"NullReferenceException":"OtherException";
+                          Debug.Log("RAFT_ENTRY_FIXTURE_STAGE run="+run+" stage="+stage+" state=failed kind="+kind);
+                          throw;
+                      }
+                  }
                   public static void Build() {
                       string run = Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_RUN");
                       if (String.IsNullOrEmpty(run)) throw new Exception("missing run binding");
@@ -86,10 +99,10 @@ jobs:
                           if (actual.Length!=1 || actual[0]!=GraphicsDeviceType.Vulkan)
                               throw new Exception("Vulkan API not selected");
                           Debug.Log("RAFT_PROOF_CHECKPOINT_VULKAN_SET run="+run);
-                          RaftProofSdkTransitionProbe.Run(run);
-                          RaftProofSceneProbe.Run(run);
-                          RaftProofSceneWatchProbe.Run(run);
-                          RaftProofMenuRouteProbe.Run(run);
+                          RunStage(run,"SDK",()=>RaftProofSdkTransitionProbe.Run(run));
+                          RunStage(run,"SCENE",()=>RaftProofSceneProbe.Run(run));
+                          RunStage(run,"WATCH",()=>RaftProofSceneWatchProbe.Run(run));
+                          RunStage(run,"MENU",()=>RaftProofMenuRouteProbe.Run(run));
                           Debug.Log("RAFT_ENTRY_FIXTURE_ONLY run="+run+" no_game_assets=true no_player=true");
                       } finally {
                           PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,old);
@@ -159,7 +172,9 @@ jobs:
           phases=r"SCENE_SETUP|CREATE|MISSING|VALID|CASE_TRIM|WRONG_LABEL|LISTENER_OFF|LISTENER_ON|MODE|RESTORE_MODE|DUPLICATE|REMOVE_DUPLICATE|CROSS_SCENE|RETURN_SCENE|NESTED_LABEL|TOP_HIT|DISABLED_HIT|NO_INVOKE"
           failures=re.findall(r'RAFT_MENU_ROUTE_FIXTURE_FAILURE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=('+phases+r') kind=(InvalidOperationException|ArgumentException|NullReferenceException|OtherException)\b',log)
           predicates=re.findall(r'RAFT_MENU_ROUTE_FIXTURE_PREDICATES phase=('+phases+r') flags=([01]{14})\b',log)
-          print('RAFT_MENU_ROUTE_FIXTURE_DIAGNOSTIC '+json.dumps(dict(failures=failures[:4],predicates=predicates[:24],fixture_only=True)))
+          stages=re.findall(r'RAFT_ENTRY_FIXTURE_STAGE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' stage=(SDK|SCENE|WATCH|MENU) state=(begin|pass|failed)(?: kind=(InvalidOperationException|ArgumentException|NullReferenceException|OtherException))?\b',log)
+          menu_steps=re.findall(r'RAFT_MENU_ROUTE_SETUP run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=(ENTER|FIRST_CREATED|SECOND_CREATED|CLOSE_SECOND|CLOSE_FIRST|RESTORE_PRIOR|DONE)\b',log)
+          print('RAFT_MENU_ROUTE_FIXTURE_DIAGNOSTIC '+json.dumps(dict(failures=failures[:4],predicates=predicates[:24],stages=stages[:12],menu_setup=menu_steps[:8],fixture_only=True)))
           assert q['exit_code']==0 and q['run_bound_checkpoint_counts'].get('ENTRY',0)>0 and q['run_bound_checkpoint_counts'].get('VULKAN_SET',0)>0 and marker in log
           run=os.environ['WM01_LAYOUT_RUN_ID']
           assert 'RAFT_SCENE_PROBE_SAVED_PASS run='+run+' target_helpers=true saved_restore=true' in log
