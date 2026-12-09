@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_ORIGINAL_VOLUMETRIC_EXTRA_PASS_NAMED_CANDIDATE",
+  "date": "2026-12-09",
+  "prior_actual_run": 48285535506,
+  "prior_actual_receipt": "clients/GT/sessions/20261209-volumetric-extra-pass-binding-join-actual-48285535506.json",
+  "prior_actual_blob": "d500975ae02dc28782befd1cff8f5a5627621160",
+  "probe": "scripts/gt_volumetric_extra_pass_named_candidate.py",
+  "probe_blob": "b52bbcd3340da56c2d890b859ff709d370a0c3ba",
+  "workflow": ".github/workflows/raft-gt-volumetric-extra-pass-named-candidate.yml",
+  "workflow_blob": "1d66a2261cf271021f965ec992e5dd031f047be4",
+  "retained_controls": 27,
+  "new_controls": 5,
+  "scope": "One private reconstruction justified by scrubbed previous program bytes. Exact binding replay, source-derived common CB named offsets and texture/sampler identities, no-optimization HLSL offsets compile and strict Vulkan1.1 validation, independent reflection and pair interface. Fixed failure categories; no optimization-based relaxation, no Unity or runtime claim.",
+  "actual_observed": false,
+  "private_names_or_payload_exported": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
