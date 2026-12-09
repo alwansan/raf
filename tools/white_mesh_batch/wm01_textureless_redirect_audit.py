@@ -38,7 +38,7 @@ def select(refs,cats,slots,exact):
     need(len(missing)==1 and missing<=groups[0] and sum(slots[k] for k in missing)==13)
     return empty,next(iter(missing))
 
-def read_redirects(raw,owner,requested,ptr):
+def read_redirects(raw,owner,requested,ptr,*,strict_physical_kind=False):
     need(raw.lstrip(b"\xef\xbb\xbf").startswith(b"%YAML"))
     text=raw.decode("utf-8-sig").replace("\r\n","\n")
     heads=list(re.finditer(r"(?m)^---[^\n]*$",text));need(0<len(heads)<=fanout.MAX_DOCS)
@@ -53,13 +53,20 @@ def read_redirects(raw,owner,requested,ptr):
         try:
             d=fanout.document(text[h.end():end],cls)
             a=d["m_Materials"];need(type(a) is list and len(a)<=fanout.MAX_SLOTS)
-            labels=[tx.join.compare_pointer(a[j],owner,ptr) if j<len(a) else "missing_position" for j in positions]
+            labels=[]
+            for j in positions:
+                label=tx.join.compare_pointer(a[j],owner,ptr) if j<len(a) else "missing_position"
+                if strict_physical_kind and label=="exact_physical_reference":
+                    kind,_=fanout.pointer(a[j],owner)
+                    wanted={"2":"native","3":"importer"}.get(str(ptr[2]))
+                    if kind!=wanted:label="physical_reference_mismatch"
+                labels.append(label)
             need(set(labels)<=LABELS|{"missing_position"})
             out[fid]=Counter(labels)
         except Exception:continue
     return out
 
-def renderer_audit(project,t,hits,missing,ptr):
+def renderer_audit(project,t,hits,missing,ptr,*,strict_physical_kind=False):
     targets={};out=Counter();total=0
     for k,(cls,row) in hits.items():
         positions=[j for j,mk in row if mk==missing]
@@ -96,7 +103,7 @@ def renderer_audit(project,t,hits,missing,ptr):
                 raw=reader(p,min(fanout.MAX_FILE,MAX_TOTAL-total))
             else:raw=fanout.snapshot(p,min(fanout.MAX_FILE,MAX_TOTAL-total))
             need(len(raw)==size);total+=size
-            observed=read_redirects(raw,owner,rows,ptr)
+            observed=read_redirects(raw,owner,rows,ptr,strict_physical_kind=strict_physical_kind)
         except Exception:out["file_unproved_slots"]+=count;continue
         out["renderer_files_read"]+=1
         for fid,(_,positions) in rows.items():
