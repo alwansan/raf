@@ -7,6 +7,8 @@ This does not launch Vulkan, verify process provenance, or validate Unity.
 import argparse
 import copy
 import json
+import os
+import stat
 import struct
 import tempfile
 import unittest
@@ -41,11 +43,35 @@ def unique_object(pairs):
     return obj
 
 
-def read_bounded(path, maximum):
-    require(path.is_file() and not path.is_symlink(), "missing_or_nonregular_file")
-    with path.open("rb") as f:
+def real_directory(path):
+    path = path.absolute()
+    require(".." not in path.parts, "noncanonical_directory")
+    for component in reversed((path, *path.parents)):
+        require(stat.S_ISDIR(component.lstat().st_mode), "nonregular_directory")
+    info = path.lstat()
+    return (info.st_dev, info.st_ino)
+
+
+def read_bounded(path, maximum, seen):
+    require(os.path.lexists(path), "missing_or_nonregular_file")
+    info = path.lstat()
+    require(stat.S_ISREG(info.st_mode), "missing_or_nonregular_file")
+    identity = (info.st_dev, info.st_ino)
+    require(info.st_nlink == 1 and identity not in seen, "aliased_file")
+    require(info.st_size <= maximum, "oversized_file")
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as f:
+        before = os.fstat(f.fileno())
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+                (before.st_dev, before.st_ino) == identity, "file_identity_changed")
         data = f.read(maximum + 1)
-    require(len(data) <= maximum, "oversized_file")
+        after = os.fstat(f.fileno())
+    current = path.lstat()
+    def fingerprint(x):
+        return (x.st_dev, x.st_ino, x.st_mode, x.st_nlink, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
+    require(fingerprint(info) == fingerprint(before) == fingerprint(after) == fingerprint(current),
+            "file_changed_during_read")
+    require(len(data) <= maximum and len(data) == info.st_size, "read_size")
+    seen.add(identity)
     return data
 
 
@@ -57,8 +83,8 @@ def expected_arm(on):
     return result
 
 
-def read_arm(path, on):
-    raw = read_bounded(path, 16384).decode("utf-8", errors="strict")
+def read_arm(path, on, seen):
+    raw = read_bounded(path, 16384, seen).decode("utf-8", errors="strict")
     lines = raw.splitlines()
     require(len(lines) == 1 and lines[0].startswith(PREFIX), "log_shape")
     value = json.loads(lines[0][len(PREFIX):], object_pairs_hook=unique_object)
@@ -77,12 +103,19 @@ def oracle():
 
 
 def verify(root):
-    require(not (root / "capture" / "capture-error").exists(), "layer_capture_error")
-    read_arm(root / "off.log", False)
-    read_arm(root / "on.log", True)
-    off = read_bounded(root / "off" / "gpu-readback.bin", 64)
-    on = read_bounded(root / "on" / "gpu-readback.bin", 64)
-    snap = read_bounded(root / "capture" / "snapshot.bin", 64)
+    dirs = [root, *(root / n for n in ("off", "on", "capture"))]
+    identities = [real_directory(d) for d in dirs]
+    require(len(set(identities)) == len(dirs), "aliased_directory")
+    marker = root / "capture" / "capture-error"
+    require(not os.path.lexists(marker), "layer_capture_error")
+    seen = set()
+    read_arm(root / "off.log", False, seen)
+    read_arm(root / "on.log", True, seen)
+    off = read_bounded(root / "off" / "gpu-readback.bin", 64, seen)
+    on = read_bounded(root / "on" / "gpu-readback.bin", 64, seen)
+    snap = read_bounded(root / "capture" / "snapshot.bin", 64, seen)
+    require([real_directory(d) for d in dirs] == identities, "directory_identity_changed")
+    require(not os.path.lexists(marker), "layer_capture_error")
     require(len(off) == len(on) == len(snap) == 64, "readback_size")
     require(off == on == snap, "readback_or_snapshot_mismatch")
     require(off == oracle(), "independent_integer_oracle_mismatch")
@@ -92,6 +125,7 @@ def verify(root):
                 exact_words=16, indexed_draws_reported=2, partial_binds_reported=3,
                 byte_equality=True, authored_integer_oracle_exact=True,
                 retained_set_rows_exact=True, validation_errors_reported=0,
+                file_identity_checks_passed=True,
                 execution_provenance_verified=False, actual_gpu_execution_verified=False,
                 actual_case2_values_verified=False, android_runtime=False,
                 game_runtime=False, white_mesh_repair_verified=False, XAPK=False)
@@ -166,6 +200,43 @@ class Controls(unittest.TestCase):
         f.unlink()
         f.symlink_to(self.root / "off/gpu-readback.bin")
         with self.assertRaisesRegex(ValueError, "nonregular"):
+            verify(self.root)
+
+    def test_hardlink_output(self):
+        f = self.root / "on/gpu-readback.bin"
+        f.unlink()
+        os.link(self.root / "off/gpu-readback.bin", f)
+        with self.assertRaisesRegex(ValueError, "aliased_file"):
+            verify(self.root)
+
+    def test_hardlink_log(self):
+        os.link(self.root / "on.log", self.root / "extra.log")
+        with self.assertRaisesRegex(ValueError, "aliased_file"):
+            verify(self.root)
+
+    def test_symlink_parent(self):
+        (self.root / "on/gpu-readback.bin").unlink()
+        (self.root / "on").rmdir()
+        (self.root / "on").symlink_to(self.root / "off", target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "nonregular_directory"):
+            verify(self.root)
+
+    def test_symlink_root(self):
+        alias = self.root / "alias"
+        alias.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "nonregular_directory"):
+            verify(alias)
+
+    def test_dangling_capture_error(self):
+        (self.root / "capture/capture-error").symlink_to(self.root / "missing")
+        with self.assertRaisesRegex(ValueError, "capture_error"):
+            verify(self.root)
+
+    def test_fifo_output(self):
+        f = self.root / "capture/snapshot.bin"
+        f.unlink()
+        os.mkfifo(f)
+        with self.assertRaisesRegex(ValueError, "nonregular_file"):
             verify(self.root)
 
     def test_false_mode(self):
