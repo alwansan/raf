@@ -39,12 +39,12 @@ def player_source():
     need('Need(r.astc4_texture_supported&&r.astc4_sample_supported);' not in s and 'NativeOn={false,false,false}' in s)
     return s
 
-def binding_plan(slots,signatures):
+def binding_plan(slots,signatures,*,batch=False):
     # Keys include file ID as well as GUID; a shared texture may be used by
     # several slots, but two distinct source identities may never alias.
     need(type(slots) is list and len(slots)==5 and len({v["name"] for v in slots})==5)
     keys=sorted({(x["guid"],x["file_id"]) for x in slots if x["file_id"]})
-    need(len(keys)==3 and set(keys)==set(signatures))
+    need((1<=len(keys)<=5 if batch else len(keys)==3) and set(keys)==set(signatures))
     rows=[]
     for x in slots:
         fid=x["file_id"];g=x["guid"]
@@ -58,24 +58,25 @@ def binding_plan(slots,signatures):
     specs=[factor.texture_spec(signatures[k][0]) for k in keys]
     return specs,rows
 
-def arm_plan(oracle,arms,digests):
+def arm_plan(oracle,arms,digests,*,case_index=0):
     admission=contract.compare_arms(arms)
     need(admission["shader_binding_changed_only_in_checked_scope"] and len(digests)==3 and all(type(x) is str and HEX.fullmatch(x) for x in digests))
-    p=oracle["packet"];need(p["depth"]==9 and p["retained_documents"]==20 and len(p["slots"])==5)
+    p=oracle["packet"];need(type(case_index) is int and 0<=case_index<=11 and len(p["slots"])==5)
+    need((1<=p["depth"]<=256 and p["retained_documents"]==2*p["depth"]+2) if case_index else (p["depth"]==9 and p["retained_documents"]==20))
     need(type(p["layer"]) is int and 0<=p["layer"]<=31 and len(p["world"])==16 and all(type(x) in (float,int) and math.isfinite(x) for x in p["world"]))
     need(type(p["vertex_count"]) is int and 0<p["vertex_count"]<=1000000 and type(p["index_count"]) is int and 0<p["index_count"]<=6000000)
     plan=[]
     for n,fn,z,h in zip(NAMES,FILES,arms,digests,strict=True):
         need(z["name"]==n and (z["shader"][0]==CANDIDATE)==(n=="B"))
         if n!="B":need(z["shader"][0]==oracle["shader_name"])
-        tex,slots=binding_plan(p["slots"],z["texture_signatures"])
+        tex,slots=binding_plan(p["slots"],z["texture_signatures"],batch=case_index!=0)
         need(z["texture_partition"]=={v["name"]:(v["guid"],v["file_id"]) if v["file_id"] else None for v in p["slots"]})
         need(z["keywords"]==oracle["keywords"])
         plan.append(dict(name=n,file=fn,sha256=h,shaders=[z["shader"][0]],
             materials=[dict(ordinal=0,keywords=sorted(z["keywords"]),slots=slots)],textures=tex,
             normal_native=False,shader_candidate=n=="B"))
     need(plan[0]["textures"]==plan[1]["textures"]==plan[2]["textures"] and plan[0]["materials"]==plan[1]["materials"]==plan[2]["materials"])
-    return dict(run_id=p["run_id"],case_index=0,scene=p["scene"],layer=p["layer"],world=p["world"],depth=p["depth"],
+    return dict(run_id=p["run_id"],case_index=case_index,scene=p["scene"],layer=p["layer"],world=p["world"],depth=p["depth"],
         vertex_count=p["vertex_count"],index_count=p["index_count"],arms=plan)
 
 def stage_player(out):
