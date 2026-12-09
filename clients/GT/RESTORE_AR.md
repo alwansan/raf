@@ -272,6 +272,9 @@
 
 - **G5/P08 vendor/hybrid13 ACTUAL diagnostic PASS / both unaccepted** [48292784373](https://github.com/alwansan/raf/actions/runs/48292784373)،headab05467،jobs148264315283/148266228996/148268330665،artifact16278933754،[الإيصال](sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json):both13 passes،0 compiler errors،manifest+bundle موجودان16851/16787B،private input digest exact،sourceUnchanged=false وexit1 لكليهما،3 not-supported log lines each،no decode/causal attribution؛independent compare/cleanup/guards48292784267/48292784245 PASS. التالي vendor-only private staged-byte snapshots،strict gate unchanged،لا ZIP2 أو إعادة hybrid/standalone،G0–G6 مفتوحة.
 
+
+- **G5/P08 vendor byte provenance PREPARED** [الإيصال](sessions/20261209-volumetric-vendor-byte-provenance-prepared.json):56 retained+10 new controls،6 private lifecycle snapshots،vendor فقط دون ZIP2 أو إعادة standalone/hybrid،exact/missing/BOM-EOL/text/nonUTF8 partition،private input exact وstrict gate unchanged؛لا إنتاج/game/device/XAPK،G0–G6 مفتوحة. commit `753a51aef550aa1821643f3bff615d59ba66ac9a`؛actual CI required.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
