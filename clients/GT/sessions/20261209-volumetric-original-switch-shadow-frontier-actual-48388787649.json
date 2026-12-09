@@ -1,0 +1,210 @@
+{
+  "status": "ACTUAL_REFERENCE_SWITCH_SHADOW_FRONTIER_DIAGNOSTIC_PASS",
+  "date": "2026-12-09",
+  "head": "46d491e7d22f29d40578ed751d18a7ede4dff5e2",
+  "run": 48388787649,
+  "job": 148606534585,
+  "artifact": 16327970440,
+  "runner_guard": 48388787785,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "0af59d694413c10c30950f55a79ff717cbd198e7",
+  "workflow_blob": "79ec768bdf36c2660bd26c497425b9bf1aeacdc5",
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "evidence": "Completed job aggregate and independent verification/cleanup markers, artifact metadata; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "additional_sites_applied": false,
+    "baseline_exact": true,
+    "call_return_edges_added": false,
+    "changed_site_events": 20,
+    "device": false,
+    "events_by_candidate_decision": {
+      "call_type_mismatch": 6,
+      "certified_known_uniform_case": 20
+    },
+    "events_by_prior_origin": {
+      "prior_switch_candidate": 20,
+      "prior_wrapper": 6
+    },
+    "events_by_storage": {
+      "6": 14,
+      "7": 12
+    },
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "frontier_exact": true,
+    "groups": [
+      {
+        "events": 6,
+        "events_by_prior_origin": {
+          "prior_wrapper": 6
+        },
+        "events_by_storage": {
+          "6": 6
+        },
+        "same_site_events": 6,
+        "sites": 1,
+        "structure": {
+          "potentially_certified": false,
+          "selected_kind": "not_classified",
+          "selected_lane_count": 0,
+          "selector_evidence": "not_classified",
+          "shadow_candidate_decision": "call_type_mismatch",
+          "site_origin": "historical_wrapper",
+          "strict_switch_classification": "call_type_mismatch",
+          "structure": {
+            "access_chains": 0,
+            "actual_pointer_origins": {},
+            "blocks": 1,
+            "bounded_effect_class_admitted": false,
+            "cfg": "single_block",
+            "diamond_classifier": "unsupported_return_or_bound",
+            "direct_memory_operations": {
+              "read:6:global_whole": 4,
+              "read:7:caller_local_whole": 10,
+              "write:6:global_whole": 2,
+              "write:7:caller_local_whole": 15
+            },
+            "merges": {},
+            "nested_calls": 8,
+            "nonpointer_parameter_shapes": {},
+            "phi": 0,
+            "pointer_parameter_shapes": {},
+            "return_shape": "void",
+            "terminators": {
+              "253": 1
+            },
+            "whole_classifier": "unsupported_opcode"
+          }
+        }
+      },
+      {
+        "events": 8,
+        "events_by_prior_origin": {
+          "prior_switch_candidate": 8
+        },
+        "events_by_storage": {
+          "6": 8
+        },
+        "same_site_events": 0,
+        "sites": 1,
+        "structure": {
+          "potentially_certified": true,
+          "selected_kind": "case",
+          "selected_lane_count": 4,
+          "selector_evidence": "literal_same_block_store",
+          "shadow_candidate_decision": "certified_known_uniform_case",
+          "site_origin": "newly_exposed_site",
+          "strict_switch_classification": "read_only_switch_structure",
+          "structure": {
+            "access_chains": 16,
+            "actual_pointer_origins": {
+              "caller_local_whole": 1
+            },
+            "blocks": 7,
+            "bounded_effect_class_admitted": false,
+            "cfg": "unsupported_terminator",
+            "diamond_classifier": "not_bounded_diamond",
+            "direct_memory_operations": {
+              "read:2:global_chain": 16,
+              "read:7:caller_formal_whole": 1
+            },
+            "merges": {
+              "247": 1
+            },
+            "nested_calls": 0,
+            "nonpointer_parameter_shapes": {},
+            "phi": 0,
+            "pointer_parameter_shapes": {
+              "7:integer_scalar": 1
+            },
+            "return_shape": "float32_vector",
+            "terminators": {
+              "251": 1,
+              "254": 5,
+              "255": 1
+            },
+            "whole_classifier": "control_flow_or_return"
+          }
+        }
+      },
+      {
+        "events": 12,
+        "events_by_prior_origin": {
+          "prior_switch_candidate": 12
+        },
+        "events_by_storage": {
+          "7": 12
+        },
+        "same_site_events": 0,
+        "sites": 1,
+        "structure": {
+          "potentially_certified": true,
+          "selected_kind": "case",
+          "selected_lane_count": 4,
+          "selector_evidence": "literal_same_block_store",
+          "shadow_candidate_decision": "certified_known_uniform_case",
+          "site_origin": "newly_exposed_site",
+          "strict_switch_classification": "read_only_switch_structure",
+          "structure": {
+            "access_chains": 84,
+            "actual_pointer_origins": {
+              "caller_local_whole": 1
+            },
+            "blocks": 24,
+            "bounded_effect_class_admitted": false,
+            "cfg": "unsupported_terminator",
+            "diamond_classifier": "not_bounded_diamond",
+            "direct_memory_operations": {
+              "read:2:global_chain": 84,
+              "read:7:caller_formal_whole": 1
+            },
+            "merges": {
+              "247": 1
+            },
+            "nested_calls": 0,
+            "nonpointer_parameter_shapes": {},
+            "phi": 0,
+            "pointer_parameter_shapes": {
+              "7:integer_scalar": 1
+            },
+            "return_shape": "float32_vector",
+            "terminators": {
+              "251": 1,
+              "254": 22,
+              "255": 1
+            },
+            "whole_classifier": "control_flow_or_return"
+          }
+        }
+      }
+    ],
+    "negative_nonuse_proven": false,
+    "newly_exposed_sites": 2,
+    "numeric_equivalence_verified": false,
+    "original_certified_sites": 6,
+    "original_production_gate_changed": false,
+    "original_tracer_changed": false,
+    "potential_certified_events": 20,
+    "potential_certified_sites": 2,
+    "prior_reference_shadow_run": 48386925765,
+    "prior_shadow_exact": true,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "remaining_events": 26,
+    "remaining_sites": 3,
+    "restored_events": 24,
+    "same_site_events": 6,
+    "selected_ordinal": 12,
+    "shadow_exact": true,
+    "status": "OBSERVED_REFERENCE_SWITCH_SHADOW_FRONTIER",
+    "unadmitted_remaining_events": 6
+  },
+  "next": "Extend the isolated memory scan to exactly the two newly exposed read-only known-case sites (eight certified sites total), preserving original and first-stage edges. Compare exact previous replay, count restored and residual candidate lanes, keep six wrapper lanes opaque. No new call-return edges or production changes.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
