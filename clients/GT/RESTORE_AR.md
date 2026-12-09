@@ -287,6 +287,9 @@
 
 - **G5/P08 exact pre-upgraded vendor bundle PREPARED** [الإيصال](sessions/20261209-volumetric-vendor-preupgraded-bundle-prepared.json)،head6e2384bc،77 retained+9 new controls،17364B input محفوظ منفصلًا و17445B exact derived candidate،6 snapshots exact to candidate+existing strict gate+independent decode،no ZIP2/Hybrid/standalone replay or production/player/device/XAPK. Actual CI required،G0–G6 مفتوحة. [أرشفة](sessions/20261209-ledger-proactive-archive-04-prepared.json) five raw-identical superseded rows،31/32 parts،guard revalidation pending.
 
+
+- **G5/P08 exact pre-upgraded vendor bundle ACTUAL PASS** [48306959548/job148313755888](https://github.com/alwansan/raf/actions/runs/48306959548)،head6e2384bc،artifact16287400767،[الإيصال](sessions/20261209-volumetric-vendor-preupgraded-bundle-actual-48306959548.json):9 new+77 retained controls،raw17364B محفوظ،candidate17445B 6/6 exact،Unity exit0/compiler errors0،bundle17121B،13/13 passes both stages،39VS+39FS routes،selected3+3 و2/2 SPIR-V Vulkan1.1 valid،cleanup/guards48306958938/48306959040 PASS. التالي exact Hybrid reconstructed only،3 upgrades confined to vendor bytes،original ordinal12 bytes unchanged،no vendor/standalone repeat or production/game/device/XAPK. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

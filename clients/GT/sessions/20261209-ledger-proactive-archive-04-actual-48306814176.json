@@ -1,0 +1,12 @@
+{
+  "status": "ACTUAL_PROACTIVE_LEDGER_ARCHIVE_REVALIDATED",
+  "run": 48306814176,
+  "job": 148313236557,
+  "head": "b52c8150e4aa0c59a2856aae1f89c2be08c57f7d",
+  "conclusion": "success",
+  "archive": "ledger/20261209-common-04.json",
+  "blob": "edadd7e6272e1a875ed7ce94b712433be063cc6a",
+  "parts": 31,
+  "plan_guard_and_entrypoint_pass": true,
+  "original_limits_unchanged": true
+}
