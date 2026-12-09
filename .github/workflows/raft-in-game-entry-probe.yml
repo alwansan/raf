@@ -30,6 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
+          python3 -B -m clients.IN_GAME_PROOF.full_scene_reader
+          python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
           bash -n clients/IN_GAME_PROOF/private_native_editor.sh
       - name: Create only a synthetic editor entry fixture
         run: |
@@ -38,6 +40,7 @@ jobs:
           mkdir -p proof-entry-probe/Assets/Editor proof-entry-probe/Packages proof-entry-probe/ProjectSettings proof-native-private
           printf 'm_EditorVersion: 2021.3.45f2\n' > proof-entry-probe/ProjectSettings/ProjectVersion.txt
           printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n' > proof-entry-probe/Packages/manifest.json
+          python3 -c 'import hashlib;print(hashlib.sha256(b"-9223372036854775808\n9223372036854775807\n").hexdigest())' > proof-entry-probe/Assets/AnchorDigestExpected.txt
           cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs proof-entry-probe/Assets/
           cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofSceneProbe.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs proof-entry-probe/Assets/Editor/
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
@@ -150,6 +153,14 @@ jobs:
           assert q['run_bound_checkpoint_counts'].get('SCENE_RESTORED',0)==4
           assert primary==[('InvalidOperationException','true','true','true','true','true','true')]
           assert q['scene_failure_counts']=={'SCENE_INSPECT:InvalidOperationException':1} and q['wrong_run_marker_count']==0
+          assert 'RAFT_SCENE_CONTEXT_DIGEST_PASS run='+run+' signed64=true python_parity=true' in log
+          context_receipt='RAFT_SCENE_CONTEXT_PROBE_PASS run='+run+' single_root=true all_anchors=true missing_rejected=true wrong_depth_rejected=true'
+          assert log.count(context_receipt)==5
+          census=q['scene_census']
+          assert len(census)==15 and sum(x['expected']==2 and x['matched']==2 and x['roots']==1 and x['depth']==x['expected_depth']==2 for x in census)==5
+          assert sum(x['matched']==1 and x['actual']==1 for x in census)==5
+          assert sum(x['depth']==2 and x['expected_depth']==3 for x in census)==5
+          print('RAFT_SCENE_CONTEXT_PROBE PASS single_root=true complete_anchor_census=true missing_rejected=true wrong_depth_rejected=true signed64_python_parity=true fixture_only=true')
           print('RAFT_SCENE_CORRECTION PASS actual_gate_helper=true original_exception_preserved=true loaded_target_preserved=true active_target_preserved=true cleanup_receipts=4 fixture_only=true')
           m=re.findall(r'RAFT_SCENE_PROBE_UNTITLED run='+re.escape(run)+r' setup_count=(\d+) restore=(success|wrong_setup|ArgumentException|NullReferenceException|InvalidOperationException|OtherException)\b',log)
           assert len(m)==1
