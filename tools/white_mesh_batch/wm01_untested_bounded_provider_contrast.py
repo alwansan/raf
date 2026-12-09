@@ -31,12 +31,21 @@ def plan(records,chosen,cap,summary):
     need(sum(p[1] for p in pins.values())==EXPECTED["overlap_best_batch_provider_bytes"]<=min(cap,overlap.CAP))
     return pins
 
-def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None,readiness_hook=None,residual_scope=False):
+def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None,readiness_hook=None,residual_scope=False,integrated_material=None,integrated_hook=None):
     # Default is the original immutable first-batch contract. A disjoint
     # caller independently reidentifies the first batch and passes its exact
     # remaining source identity partition and verified byte requirements.
-    need(sum((disjoint_plan is not None,combined_cross is not None,residual_scope))<=1)
-    if residual_scope:
+    integrated=integrated_material is not None
+    need(sum((disjoint_plan is not None,combined_cross is not None,residual_scope,integrated))<=1)
+    need((integrated_hook is not None)==integrated and (not integrated or readiness_hook is None))
+    if integrated:
+        need(rows==set(refs) and integrated_material in rows and not refs[integrated_material])
+        need(len(rows)==89 and sum(slots[k] for k in rows)==2247 and len(chosen)==7)
+        used_keys=set().union(*refs.values());need(len(used_keys)==188)
+        missing_keys={k for k,v in physical.items() if v=="no_registered_guid"}
+        need(missing_keys<=used_keys and len(missing_keys)==172)
+        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=89,2247,7,172,172
+    elif residual_scope:
         # Only the three historical no-candidate rows with nonnull textures.
         # Their eligibility is independently authenticated by the scoped caller.
         need(rows=={k for k in refs if refs[k] and cats[k]==dep.CATS[2]})
@@ -56,7 +65,7 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     else:
         expect_rows,expect_slots,expect_providers,expect_targets,expect_used=disjoint_plan
         need(0<=expect_rows<=22 and 0<=expect_slots<=304 and expect_providers==4 and expect_targets==60 and 0<=expect_used<=60)
-    eligible_cats=(dep.CATS[2],) if residual_scope else dep.CATS[:2]
+    eligible_cats=dep.CATS if integrated else (dep.CATS[2],) if residual_scope else dep.CATS[:2]
     need(len(rows)==expect_rows and sum(slots[k] for k in rows)==expect_slots and all(cats[k] in eligible_cats for k in rows))
     keys=set(physical);need(len(keys)==188 and set(states)==keys)
     selected={k for k in keys if physical[k]=="no_registered_guid" and states[k][0]=="stream_not_in_export_input" and states[k][1] in chosen}
@@ -67,14 +76,14 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     old_export=tx.transfer.inventory(project)
     free=shutil.disk_usage(project).free
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
-    cap=min(3858934672 if combined_cross is not None or residual_scope else overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+    cap=min(3858934672 if combined_cross is not None or residual_scope or integrated else overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
     if residual_scope:
         known={v[1] for v in states.values() if v[0]=="stream_not_in_export_input"}
         need(len(known)==7 and chosen<=known and all(audit.stream_name(n)==n for n in known))
         need(sum(source.records["Raft_Data/"+n][1] for n in known)==3858934672)
         pins={n:source.records["Raft_Data/"+n] for n in chosen}
         need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())<=cap)
-    elif combined_cross is not None:
+    elif combined_cross is not None or integrated:
         need(len(chosen)==7 and all(audit.stream_name(n)==n for n in chosen))
         pins={n:source.records["Raft_Data/"+n] for n in chosen}
         need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())==3858934672<=cap)
@@ -101,6 +110,12 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     progress["phase"]="untested_contrast_fresh_export"
     w2=ROOT/"w1.json";b2=ROOT/"b02.json";t2=ROOT/"renderer.json";export=ROOT/"export"
     env=os.environ.copy();env.update(DOTNET_PROCESSOR_COUNT="2",RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE="1",RAFT_PRIVATE_EXPORT_LINEAGE=str(w2.absolute()),RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE=str(b2.absolute()),RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE=str(t2.absolute()))
+    if integrated:
+        from tools.white_mesh_batch import wm01_redirect_exporter_patch as patch
+        need(patch.OWNER_ENV not in env and patch.PATH_ENV not in env)
+        owner,pid=integrated_material
+        need(type(owner) is str and bool(owner) and "\\0" not in owner and type(pid) is int and pid!=0)
+        env.update({patch.OWNER_ENV:owner,patch.PATH_ENV:str(pid)})
     with (ROOT/"export.log").open("xb") as log:
         rc=subprocess.run(["dotnet",str(a.tool),str(new_input),str(export)],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=2400).returncode
     need(rc==0)
@@ -145,7 +160,7 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     o.update(counts);need(counts["untested_material_edges_exact"]+counts["untested_material_edges_unproved"]==expect_rows)
     progress["phase"]="untested_contrast_bounded_top_pixels"
     tested={};passed=0;pixel_slots=0;counts=Counter()
-    pixel_rows=complete if combined_cross is None else complete&combined_cross
+    pixel_rows={k for k in complete if refs[k]} if integrated else complete if combined_cross is None else complete&combined_cross
     if combined_cross is not None:o.update(combined_cross_closed_materials=len(pixel_rows),combined_cross_closed_slots=sum(slots[k] for k in pixel_rows))
     samples,budget,n=single.select_pixel_materials(pixel_rows,refs,new_source,current,slots,selected) if pixel_rows else ([],0,0)
     for _,row in samples:
@@ -167,13 +182,15 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     if readiness_hook is not None:
         need(disjoint_plan is None and combined_cross is None and not residual_scope)
         readiness_hook(new_source,new_project,ww,bb,tt,key,matptr,complete,refs,slots,tested,samples,trace,ix,o)
+    if integrated:
+        integrated_hook(new_source,new_project,ww,bb,tt,key,matptr,complete,refs,slots,tested,samples,trace,ix,o,progress)
     progress["phase"]="untested_contrast_final_rehash"
     need(single.folder_inventory(folder,source.records)==before and single.folder_inventory(new_folder,source.records)==after)
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
     o.update(untested_input_exact_additions=True,untested_both_inputs_rehashed=True,untested_both_exports_unchanged=True,untested_distinct_export_instances=True,untested_source_identity_rejoined=True,untested_full_mip_sampler_import_verified=False,untested_installation_admitted=False,untested_provider_acquired=True)
 
-def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=None,program_hook=None,finalize_hook=None):
-    need(readiness_hook is None or partition_hook is None)
+def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=None,program_hook=None,finalize_hook=None,context_partition_hook=None,marker="WM01_UNTESTED_PROVIDER_CONTRAST"):
+    need(sum(x is not None for x in (readiness_hook,partition_hook,context_partition_hook))<=1)
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -185,7 +202,9 @@ def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=No
             def project(*p):
                 key=p[4]
                 def planning(*q):
-                    if partition_hook is None:
+                    if context_partition_hook is not None:
+                        planned.update(overlap.inspect(*q,partition_hook=lambda *z:context_partition_hook(a,actual,key,*z,context=p)))
+                    elif partition_hook is None:
                         ready=None if readiness_hook is None else lambda *z:readiness_hook(p[6],*z)
                         planned.update(overlap.inspect(*q,selection_hook=lambda *z:observe(a,actual,key,*z,readiness_hook=ready)))
                     else:planned.update(overlap.inspect(*q,partition_hook=lambda *z:partition_hook(a,actual,key,*z)))
@@ -204,7 +223,7 @@ def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=No
         o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:o.update(actual);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
-    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_UNTESTED_PROVIDER_CONTRAST "+json.dumps(o,sort_keys=True))
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print(marker+" "+json.dumps(o,sort_keys=True))
     return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
