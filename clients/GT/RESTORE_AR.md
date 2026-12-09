@@ -75,6 +75,9 @@
 - **Ledger ACTUAL PASS** [48213772887/job147996298616](https://github.com/alwansan/raf/actions/runs/48213772887)، head c3a95ee، [الإيصال](sessions/20261209-ledger-proactive-archive-02-actual-48213772887.json). 11/11، 29 جزءًا وحدود unchanged، لا تغيير بوابات.
 - **G4 source join PREPARED** [الإيصال](sessions/20261203-nonfft-compute-translation/scene-external-residual-source-join-prepared.json): 12 ضابطًا جديدًا قبل التصدير؛ exact prior residual replay، field9 original AssetsTools full byte roundtrip + independent read + known compute/script PPtrs، source target class، script additional source/path منفصلة. لا تطابق class كهوية أو compile/runtime/Unity جديد؛ تشغيل واحد.
 
+- **G4 source join RUNNING** [48215208427/job148001151648](https://github.com/alwansan/raf/actions/runs/48215208427)، head a671442،18 خطوة PASS بما فيها التصدير، step19 source join جارٍ، guard48215208223/48215208344 PASS. لا تكرار.
+- **G5/P08 PostFX original vendor topology PREPARED** [الإيصال](sessions/20261209-original-postfx-vendor-topology-prepared.json): 12 ضابطًا،14 source owners/488439356B و165 Shader48،14 public official shaders pinned؛ مقارنة exact unique name ثم ordered per-SubShader pass counts؛ حالات missing/ambiguous/unsupported/different مستقلة. لا اعتبار name/count proof لهوية البرنامج أو runtime؛ CPU فقط، لا Unity أو export جديد أو إنتاج.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

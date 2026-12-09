@@ -1,0 +1,128 @@
+name: GT original PostFX vendor pass topology comparison (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-postfx-vendor-topology.yml
+permissions:
+  contents: read
+jobs:
+  original-postfx-topology:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            config
+            clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json
+      - name: Admit prior official vendor evidence and authored controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json)" = 23d3379b7c9a0f6fd597d78317d84e34a44ec019
+          test "$(git hash-object config/postfx-v1-shader-sources.json)" = b5fbb035c537c94e6ddd80d17e1960587a5ebedc
+          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 27c2b01bf387a8c24b0b7f5fe9bf81bffb6b290a
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json").read_text())
+          assert r["status"]=="PASS_OFFICIAL_SOURCE_CI" and r["official_log_verified"]["postfx_official_shader_programs"]==14
+          assert any(x["run"]==46816876112 and x["conclusion"]=="success" for x in r["run_jobs"])
+          assert r["original_raft_export_verified"] is False
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          python3 -B -m scripts.gt_original_postfx_vendor_topology --selftest
+      - name: Acquire only fourteen immutable original Shader-bearing owners
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2-postfx
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Reassemble exact original owners and compare authenticated public vendor topology
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/gt-postfx-topology-safe"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2-postfx \
+            --input-root "$RUNNER_TEMP/gt-postfx-original" --profile selected \
+            --byte-budget 600000000 \
+            --path "Raft_Data/globalgamemanagers.assets" \
+            --path "Raft_Data/resources.assets" \
+            --path "Raft_Data/sharedassets0.assets" \
+            --path "Raft_Data/sharedassets1.assets" \
+            --path "Raft_Data/sharedassets24.assets" \
+            --path "Raft_Data/sharedassets25.assets" \
+            --path "Raft_Data/sharedassets29.assets" \
+            --path "Raft_Data/sharedassets30.assets" \
+            --path "Raft_Data/sharedassets34.assets" \
+            --path "Raft_Data/sharedassets35.assets" \
+            --path "Raft_Data/sharedassets36.assets" \
+            --path "Raft_Data/sharedassets6.assets" \
+            --path "Raft_Data/sharedassets8.assets" \
+            --path "Raft_Data/sharedassets9.assets" \
+            --report "$RUNNER_TEMP/gt-postfx-source-private.json"
+          python3 -B -m scripts.gt_original_postfx_vendor_topology \
+            --source "$RUNNER_TEMP/gt-postfx-original" --zip2 .gt-zip2-postfx \
+            --vendor-manifest config/postfx-v1-shader-sources.json \
+            --output "$RUNNER_TEMP/gt-postfx-topology-safe/result.json"
+      - name: Independently verify safe topology partitions and no identity claim
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-postfx-topology-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_POSTFX_VENDOR_TOPOLOGY"
+          assert q["original_shader_objects"]==165 and q["unreadable_original_shader_names"]==0
+          assert q["original_owners_rehashed"]==14 and q["original_owner_bytes"]==488439356
+          assert q["vendor_shader_count"]==q["vendor_include_count"]==14 and q["vendor_blob_hashes_verified"] and q["source_rehashed"]
+          assert q["category_columns"]==["original_name_absent","original_name_ambiguous","vendor_structure_unadmitted","original_structure_unadmitted","subshader_pass_counts_differ","exact_ordered_pass_counts_only"]
+          c=q["category_counts"];assert len(c)==6 and all(type(x) is int and 0<=x<=14 for x in c) and sum(c)==14
+          assert q["unique_exact_name_candidates"]==sum(c[2:]) and q["exact_ordered_subshader_pass_count_matches"]==c[5]
+          assert all(q[k] is False for k in ("original_program_identity_verified","original_pass_name_order_verified","runtime_subshader_selection_verified","original_export_verified","unity","production","device","XAPK"))
+          print("GT_ORIGINAL_POSTFX_VENDOR_TOPOLOGY_INDEPENDENT_PASS")
+          PY
+      - name: Remove original source and private staging
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- .gt-zip2-postfx "$RUNNER_TEMP/gt-postfx-original"
+          rm -f -- "$RUNNER_TEMP/gt-postfx-source-private.json"
+          test ! -e .gt-zip2-postfx && test ! -e "$RUNNER_TEMP/gt-postfx-original"
+          echo GT_ORIGINAL_POSTFX_VENDOR_TOPOLOGY_CLEANUP_PASS
+      - name: Publish only fixed aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-original-postfx-vendor-topology-safe
+          path: ${{ runner.temp }}/gt-postfx-topology-safe/result.json
+          if-no-files-found: error
+          retention-days: 14
