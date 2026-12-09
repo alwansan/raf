@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-09",
+  "status": "ACTUAL_AUTHORED_PRIVATE_TYPED_DISTINCT_STORE",
+  "run": 48406164186,
+  "job": 148668892028,
+  "head": "479588ffed5f35f7dba5326c14931925dbc9e0c1",
+  "artifact": 16334552982,
+  "conclusion": "success",
+  "runner_guard": 48406163809,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "prepared_blob": "ea8eefc8b70118a795f42ead101b000c1891e228",
+  "observed": {
+    "XAPK": false,
+    "call_return_edges_added": false,
+    "conflicting_complete_index_rejected": true,
+    "device": false,
+    "executable_binary_changed": false,
+    "missing_complete_index_rejected": true,
+    "new_cases": 8,
+    "new_nonadmitted_cases": 6,
+    "new_positive_cases": 2,
+    "new_positive_lanes": 5,
+    "new_results": {
+      "alias_not_relaxed": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "distinct_private_not_relaxed": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "no_target_store": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "unsupported_instruction",
+          "hops": 1,
+          "lanes": []
+        }
+      },
+      "opaque_call_preserved": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "opaque_call",
+          "hops": 1,
+          "lanes": []
+        }
+      },
+      "same_block_not_admitted": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "same_block_store",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "scalar_distinct_function": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              9,
+              0
+            ]
+          ]
+        }
+      },
+      "target_store_not_relaxed": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "vector_distinct_function": {
+        "restricted": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "typed": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      }
+    },
+    "original_edges_admitted": false,
+    "original_read": false,
+    "original_tracer_changed": false,
+    "prior_cases_exact": 18,
+    "prior_predicate_exact": true,
+    "prior_results": {
+      "aliased_load": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "conditional_arm": {
+        "decision": "non_unconditional_predecessor",
+        "hops": 0,
+        "lanes": []
+      },
+      "cross_function": {
+        "decision": "entry_without_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "distinct_root": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "function_target": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "hop_bound": {
+        "decision": "hop_bound",
+        "hops": 4,
+        "lanes": []
+      },
+      "initializer_only": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "join": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "latest_store": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            10,
+            0
+          ]
+        ]
+      },
+      "loop_header": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "no_store": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "opaque_call": {
+        "decision": "opaque_call",
+        "hops": 0,
+        "lanes": []
+      },
+      "partial_alias": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "same_block": {
+        "decision": "same_block_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "scalar": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "two_hops": {
+        "decision": "admitted_cross_block",
+        "hops": 2,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "unsupported_op": {
+        "decision": "unsupported_instruction",
+        "hops": 0,
+        "lanes": []
+      },
+      "vector": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    "production": false,
+    "runtime": false,
+    "status": "AUTHORED_PRIVATE_TYPED_DISTINCT_STORE_PASS",
+    "validated_vulkan11": 26
+  },
+  "next": "Replay the exact original predicate census; classify both original loads on validated raw and certified hypothetical shadow with the calibrated typed distinct-Function-store skip. No new edges applied.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
