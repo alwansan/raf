@@ -137,6 +137,11 @@ jobs:
           run=os.environ['WM01_LAYOUT_RUN_ID']
           assert 'RAFT_SCENE_PROBE_SAVED_PASS run='+run+' target_helpers=true saved_restore=true' in log
           assert 'RAFT_SCENE_PROBE_ADDITIVE_PASS run='+run+' untitled_preserved=true target_helpers=true' in log
+          assert 'RAFT_SCENE_PROBE_PRIMARY_PASS run='+run+' original_exception=true previous_preserved=true' in log
+          assert 'RAFT_SCENE_PROBE_EXISTING_PASS run='+run+' loaded_target_preserved=true active_restored=true' in log
+          assert q['run_bound_checkpoint_counts'].get('SCENE_RESTORED',0)==3
+          assert q['scene_failure_counts']=={'SCENE_INSPECT:InvalidOperationException':1} and q['wrong_run_marker_count']==0
+          print('RAFT_SCENE_CORRECTION PASS actual_gate_helper=true original_exception_preserved=true loaded_target_preserved=true cleanup_receipts=3 fixture_only=true')
           m=re.findall(r'RAFT_SCENE_PROBE_UNTITLED run='+re.escape(run)+r' setup_count=(\d+) restore=(success|wrong_setup|ArgumentException|NullReferenceException|InvalidOperationException|OtherException)\b',log)
           assert len(m)==1
           print('RAFT_SCENE_PROBE PASS saved_restore=true additive_preserved=true old_untitled_restore='+m[0][1]+' setup_count='+m[0][0]+' fixture_only=true game_runtime=false APK=false')
