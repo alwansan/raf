@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 independent shader batch ACTUAL PASS** [48329333644/job148393121503](https://github.com/alwansan/raf/actions/runs/48329333644)،head5533143e،artifact16299000549،[الإيصال](sessions/20261209-volumetric-authored-packed-shader-batch-actual-48329333644.json):10+48 controls،4 accepted shaders،24 snapshots/24 routes/5 unique Vulkan modules،6 independently anchored image+sampler pairs،12/12 packed word=0x08000000+binding within observed set0 (images1..3,samplers0..1)،2690/2996 surviving field hypotheses؛general decoder unproven،cleanup/runner48329333381 PASS. Next authored same-type sample dataflow/UBO stage context then strict bounded original common-name/coordinate reconciliation؛no original binding/runtime/production/game/device/XAPK،G0–G6 مفتوحة.
+
+
 - **G5/P08 serialized retry ACTUAL failure / independent shader batch PREPARED** [48327077433/job148385019116](https://github.com/alwansan/raf/actions/runs/48327077433)،artifact16295953209،[الإيصال](sessions/20261209-volumetric-authored-packed-binding-serialized-failure-48327077433.json): active1/serialized1 vs4،serialized subshader1،0 compiler errors/source unchanged،build not called/exit1،cleanup PASS،root cause unknown. Plan guard48327299065 PASS. [New run48329333644/job148393121503](https://github.com/alwansan/raf/actions/runs/48329333644)،head5533143e،[الإيصال](sessions/20261209-volumetric-authored-packed-shader-batch-prepared.json):10 new+48 replay controls،four independent one-pass shader/material assets،24 exact snapshots،per-asset identity/topology/compiler + independent bundle target identity/platform18/6 routes per shader،same graph/bit-field analysis،actual CI pending؛no original/production/game/device/XAPK،G0–G6 مفتوحة.
 
 
