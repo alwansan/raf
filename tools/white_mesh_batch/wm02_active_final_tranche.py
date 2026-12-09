@@ -23,6 +23,11 @@ def history():
     need(q["all_attempted_ordinals"]==sorted(EXCLUDED) and q["next_unattempted_ordinals"]==list(EXPECTED))
     need(q["frames_verified"]==144 and q["admitted_pairs"]==3)
     need(q["source_free_reconciliation"] and not q["game_runtime"] and not q["white_mesh_repair_verified"])
+    auth=load(Path("clients/WHITE_MESH/actual-48396360120.json"));a=auth["observation"]
+    need((auth["run_id"],auth["job_id"],auth["head_sha"],auth["conclusion"],auth["successful_steps"],auth["authored_controls"])==
+        (48396360120,148633719156,"00bf15663b30e3450bc9ed390f033de3e59c21be","success",7,6))
+    need(auth["cleanup_success"] and auth["artifact"]["log_api_match"] and auth["artifact"]["id"]==16331061356 and auth["artifact"]["sha256"]=="0222685afd721981107c66fcb2d5020a7fea5b6e77a55b2374f9cb2d05df2106")
+    need(a==dict(q,controls=6,errors=0,failures=0))
     return p["stage_observation"],q
 
 def choose(s,rows):
