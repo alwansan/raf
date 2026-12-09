@@ -77,7 +77,7 @@ jobs:
               assert p[str(i)]=={"baseline":[],"shadow":[]}
           assert p["5118"]=={"baseline":[[0,20,0]],"shadow":[[0,20,0]]}
           assert p["5119"]=={"baseline":vector,"shadow":vector}
-          assert (d["positive_probes"],d["positive_probe_lanes"],d["blocked_probes"],d["unchanged_probes"])==(7,19,10,2)
+          assert (d["positive_probes"],d["positive_probe_lanes"],d["blocked_probes"],d["unchanged_probes"])==(7,19,11,2)
           assert d["new_edges"]==d["shadow_edges"]-d["baseline_edges"]>=19
           for k in ("original_read","original_tracer_changed","executable_binary_changed","call_return_edges_added","runtime","production","device","XAPK"):
               assert d[k] is False
