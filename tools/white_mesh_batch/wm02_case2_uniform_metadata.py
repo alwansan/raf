@@ -14,6 +14,16 @@ from scripts.a12_shader_parameter_decode import parse_parameter_blob
 need=inventory.need;load=inventory.load;router=inventory.router
 MAX=4096
 STATUS="OBSERVED_WM02_CASE2_SELECTED_SERIALIZED_UNIFORM_METADATA"
+PHASES=("inventory_history","inventory_exact_census","base_inventory","property_registry","saved_material_numeric","vertex_reflection_census","fragment_reflection_census","vertex_selected_tables","fragment_selected_tables","vertex_table_census","fragment_table_census")
+class UniformAuditError(ValueError):
+    def __init__(self,phase):
+        if phase not in PHASES:raise ValueError("invalid_safe_phase")
+        self.phase=phase
+        super().__init__(phase)
+def checked(phase,fn,*args,**kwargs):
+    try:return fn(*args,**kwargs)
+    except UniformAuditError:raise
+    except Exception:raise UniformAuditError(phase) from None
 
 def history():
     inventory.actual_history()
@@ -42,13 +52,13 @@ def actual_history():
     return old
 
 def gate_inventory(current):
-    old=actual_history()
-    need(current==old)
+    old=checked("inventory_history",actual_history)
+    checked("inventory_exact_census",need,current==old)
     return old
 
 def audit(*args,**kwargs):
-    actual_history()
-    return inventory.audit(*args,**kwargs,uniform_audit=audit_selected)
+    checked("inventory_history",actual_history)
+    return checked("base_inventory",inventory.audit,*args,**kwargs,uniform_audit=audit_selected)
 
 def name(n):
     need(type(n) is str and 0<len(n)<=512 and not any(c in n for c in ("\0","\r","\n")))
@@ -56,6 +66,12 @@ def name(n):
 
 def index(i):
     need(type(i) is int and 0<=i<=2*1024**2)
+    return i
+
+def raw_binding_index(i):
+    # Serialized resource indices are not byte offsets. Preserve bounded
+    # integer identity, including tagged encodings; no decode claim.
+    need(type(i) is int and 0<=i<=0x7fffffff)
     return i
 
 def array(x):
@@ -81,7 +97,7 @@ def common_groups(common,registry):
     # No inference of Vk binding coordinates from Unity's serialized raw index.
     bindings=[]
     for row in array(common.get("m_ConstantBufferBindings",[])):
-        bindings.append((resolve(row),index(row["m_Index"])))
+        bindings.append((resolve(row),raw_binding_index(row["m_Index"])))
     return groups,bindings
 
 def blob_groups(layout):
@@ -95,7 +111,7 @@ def blob_groups(layout):
         for x in array(g["structs"]):
             members.append(member(x["name"],x["index"],"struct"));nested+=len(array(x["members"]))
         groups.append(dict(name=n,size=index(g["used_size"]),members=members,nested=nested,partial=False))
-    binds=[(name(r["name"]),index(r["index"])) for r in array(layout["resources"]) if r["kind"]==1]
+    binds=[(name(r["name"]),raw_binding_index(r["index"])) for r in array(layout["resources"]) if r["kind"]==1]
     return groups,binds
 
 def selected_tables(pas,lane,projected_key,names,entries,stage):
@@ -172,20 +188,25 @@ def census(ref,table,numeric,slots,declared):
     return dict(common_metadata=metadata(table["common"]),variant_metadata=metadata(table["variant"]),
         common_raw_binding_records=len(table["common_bindings"]),variant_raw_binding_records=len(table["variant_bindings"]),
         variant_parameter_blob_parsed=table["blob_parsed"],reflection_counts=dict(counts),
+        common_binding_index_above_offset_bound=sum(i>2*1024**2 for _,i in table["common_bindings"]),
+        variant_binding_index_above_offset_bound=sum(i>2*1024**2 for _,i in table["variant_bindings"]),
         raw_index_equals_offset_not_calibrated_mapping=True,descriptor_coordinates_calibrated=False,effective_override_resolved=False)
 
 def audit_selected(refs,packet,rp,parsed,entries,material,i,k):
-    old=history();need(packet["case_index"]==2 and len(refs)==2)
-    props=array(parsed["m_PropInfo"]["m_Props"]);need(len(props)==16)
-    declared={name(x["m_Name"]) for x in props};need(len(declared)==16)
+    old=checked("inventory_history",history);need(packet["case_index"]==2 and len(refs)==2)
+    def properties():
+        props=array(parsed["m_PropInfo"]["m_Props"]);need(len(props)==16)
+        declared={name(x["m_Name"]) for x in props};need(len(declared)==16)
+        return declared
+    declared=checked("property_registry",properties)
     lane=rp["lanes"][i];pas=parsed["m_SubShaders"][0]["m_Passes"][i]
-    slots=packet["arms"][1]["materials"][0]["slots"];numeric=inventory.contract.numeric_values(material,exported=False)
+    slots=packet["arms"][1]["materials"][0]["slots"];numeric=checked("saved_material_numeric",inventory.contract.numeric_values,material,exported=False)
     results=[]
     for j,stage in enumerate(("Vertex","Fragment")):
         ref=refs[j];prior=old["stages"][j]["uniforms"]
-        need(inventory.uniform_census(ref,numeric,slots)==prior)
-        tables,fallback=selected_tables(pas,lane,k,parsed["m_KeywordNames"],entries,stage)
-        rows=[census(ref,t,numeric,slots,declared) for t in tables]
+        checked(stage.lower()+"_reflection_census",lambda:need(inventory.uniform_census(ref,numeric,slots)==prior))
+        tables,fallback=checked(stage.lower()+"_selected_tables",selected_tables,pas,lane,k,parsed["m_KeywordNames"],entries,stage)
+        rows=[checked(stage.lower()+"_table_census",census,ref,t,numeric,slots,declared) for t in tables]
         results.append(dict(stage=stage,selected_metadata_tables=len(tables),opposite_stage_table_fallback=fallback,
             all_table_censuses_exact=all(x==rows[0] for x in rows),table_censuses=rows))
     return dict(status=STATUS,selected_pair_authenticated=True,declared_property_rows=16,stages=results,
@@ -193,6 +214,17 @@ def audit_selected(refs,packet,rp,parsed,entries,material,i,k):
         actual_uniform_values_verified=False,black_root_cause_verified=False,game_runtime=False)
 
 class Controls(unittest.TestCase):
+    def test_raw_binding_indices_not_byte_offsets(self):
+        self.assertEqual(raw_binding_index(0x08000007),0x08000007)
+        with self.assertRaises(ValueError):index(0x08000007)
+        with self.assertRaises(ValueError):raw_binding_index(-1)
+        with self.assertRaises(ValueError):raw_binding_index(0x80000000)
+    def test_safe_failure_phase_only(self):
+        def fail():raise ValueError("private source value")
+        with self.assertRaises(UniformAuditError) as c:checked("vertex_selected_tables",fail)
+        self.assertEqual(str(c.exception),"vertex_selected_tables")
+        self.assertEqual(c.exception.phase,"vertex_selected_tables")
+        with self.assertRaises(ValueError):UniformAuditError("private source value")
     def test_history(self):history()
     def fixture(self):
         common=dict(m_ConstantBuffers=[dict(m_NameIndex=0,m_Size=32,m_IsPartialCB=True,m_VectorParams=[dict(m_NameIndex=1,m_Index=16)],m_MatrixParams=[],m_StructParams=[])],
