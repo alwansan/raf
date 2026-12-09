@@ -25,6 +25,15 @@ def history():
     need((r["run_id"],r["job_id"],r["head_sha"],r["conclusion"],r["successful_steps"],r["authored_controls"])==
          (48331031221,148399240599,"6e53f940e04f7b44933cd24b069a1d0e0507b852","success",7,5))
     need(r["cleanup_success"] and q["status"]=="AUTHORED_WM02_ACTIVE_GUEST_RASTER_CONTROLS" and q["errors"]==q["failures"]==0 and not q["actual_guest_draw"])
+    b=load(Path("clients/WHITE_MESH/actual-48335382102.json"))
+    need((b["run_id"],b["job_id"],b["head_sha"],b["conclusion"],b["successful_steps"],b["authored_controls"])==
+         (48335382102,148414877827,"4f29ed16539d807d7f9236a33080748928ad74d7","success",24,17))
+    need(b["cleanup_success"] and b["stage_observation"]["source_rehash_gate_passed"] and b["router_observation"]["wm02_router_totals"]["metadata_exact"]==93)
+    admission(b["verify_observation"],"48335382102-1")
+    t=load(Path("clients/WHITE_MESH/actual-48337330548.json"));z=t["observation"]
+    need((t["run_id"],t["job_id"],t["head_sha"],t["conclusion"],t["successful_steps"],t["authored_controls"])==
+         (48337330548,148421856086,"3acf5e24c4eed65144de01bb5765f37c914909dd","success",7,4))
+    need(t["cleanup_success"] and z["status"]=="AUTHORED_WM02_GUEST_TRANSPORT_CONTROLS" and z["controls"]==4 and z["errors"]==z["failures"]==0 and not z["android_runtime_draw_verified"])
 
 def admission(q,run):
     need(q["status"]==aba.OBSERVED and q["phase"]=="complete" and q["run_id"]==run and q["admitted"] is True)
