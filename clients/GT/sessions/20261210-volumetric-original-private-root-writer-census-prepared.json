@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_PRIVATE_ROOT_WRITER_CENSUS",
+  "head": "22dddff8f8661d1c5c5f90983839bf2db9dab17e",
+  "source": "tools/gt_volumetric_unity/original_private_root_writer_census.py",
+  "source_blob": "98e64d2263af98bd8ea3305fae4784eb57664838",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-private-root-writer-census.yml",
+  "workflow_blob": "3273594fa3570a8085200d1e0ab1a107424111d2",
+  "prior_run": 48412026489,
+  "runs_observed": [
+    {
+      "id": 48413782592,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48413782717,
+      "name": "GT BilateralBlur Private root writer and call ancestry census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Exact accepted vector frontier replay using authenticated actual calibration receipts. Census both exact Private loads and roots, initializers, explicit direct/derived stores, typed whole stores, static caller/descendant relations, direct caller same-block earlier store pairs, pointer call arguments and unresolved origins. Independent core instruction disassembly identity and aggregate checks; no complete alias analysis or cross-call reaching-definition proof; no additional edges, 40 diagnostic edges/six wrapper lanes retained.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
