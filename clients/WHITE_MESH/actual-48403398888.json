@@ -1,0 +1,31 @@
+{
+  "run_id": 48403398888,
+  "job_id": 148658970257,
+  "attempt": 1,
+  "head_sha": "7cde8e75f1116df17ae246207030d0a0caee6374",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 18,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16334985631,
+    "size_bytes": 385,
+    "sha256": "eac93cca79fb9fbfe52a2c3aa52499aa4c890f4424de691cb1ee1a5e19e9a6aa",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "status": "AUTHORED_WM02_DESCRIPTOR_TRACKER_CONTROLS",
+    "controls": 18,
+    "failures": 0,
+    "generation_reuse_rejected": true,
+    "dynamic_array_order_verified": true,
+    "post_record_host_mutation_snapshot_verified": true,
+    "uninitialized_and_opaque_not_zero": true,
+    "noncoherent_rejected": true,
+    "vulkan_interception_verified": false,
+    "actual_gpu_values_verified": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
