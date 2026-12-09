@@ -130,15 +130,22 @@ def observe(source,new_source,project,w,t,ready,exact,refs,weights,o,run,chains,
         wm02_active_batch_input_sha256=sha((ROOT/"batch-input.json").read_bytes()),wm02_active_batch_actual_unity_bundles=0,
         wm02_active_batch_actual_guest_draws=0,wm02_active_batch_full_game_verified=False)
 
-def stage(run):
+def control_history():
     history()
+    p=load(Path("clients/WHITE_MESH/actual-48350031630.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48350031630,148467693788,"b78f430e227d81f2996f2097a5cb80b1c5c0c29d","success",7,4))
+    need(p["cleanup_success"] and q["status"]=="AUTHORED_WM02_ACTIVE_BATCH_SCOPE_CONTROLS" and q["errors"]==q["failures"]==0 and q["controls"]==4 and q["actual_new_scene_packets"]==0)
+
+def stage(run,*,baseline_hook=None,status=STATUS,marker="WM02_ACTIVE_BATCH_SCOPE"):
+    control_history()
     def packet(*args):
         old=(active.PRIVATE,active.PROJECT)
         try:
             active.PRIVATE,active.PROJECT=REFERENCE,REFERENCE_PROJECT
             active.seal_packet(*args,run,cohort_hook=observe)
         finally:active.PRIVATE,active.PROJECT=old
-    return active.joint.resources.main(integrated_hook=lambda *xs:active.joint.observe(*xs,packet_hook=packet),status=STATUS,marker="WM02_ACTIVE_BATCH_SCOPE")
+    return active.joint.resources.main(baseline_hook=baseline_hook,integrated_hook=lambda *xs:active.joint.observe(*xs,packet_hook=packet),status=status,marker=marker)
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
