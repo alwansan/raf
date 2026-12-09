@@ -27,6 +27,7 @@ jobs:
             tools/white_mesh_batch/wm01_sdkmanager_retry.sh
             clients/WHITE_MESH/actual-48406121036.json
             clients/WHITE_MESH/actual-48408451781.json
+            clients/WHITE_MESH/actual-48409859940.json
       - name: Authenticate actual host raster calibration and stage exact Android sources
         run: |
           set -euo pipefail
@@ -43,6 +44,11 @@ jobs:
           p=json.loads(Path("clients/WHITE_MESH/actual-48408451781.json").read_text())
           assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["failed_step"])==(48408451781,148677107472,"d85941ddcf75a472d2ea3efcd06f3b750120bd33","failure",4)
           assert p["cleanup_success"] and p["artifact"] is None and p["observation"]["phase"]=="wait_off" and not p["observation"]["layer_on_attempted"]
+          p=json.loads(Path("clients/WHITE_MESH/actual-48409859940.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["failed_step"])==(48409859940,148682187419,"d93c0d7e9d19c32eff77f4ccf0e163fa4285457d","failure",4)
+          q=p["observation"]
+          assert p["cleanup_success"] and p["artifact"] is None and (q["phase"],q["terminal"],q["java_stage"],q["jni_stage"])==("wait_off","MISSING_OR_INVALID","native_pass","run_pass")
+          assert not q["layer_on_attempted"] and not q["root_cause_verified"] and not q["authored_android_vulkan_raster_verified"]
           PY
           src=tools/white_mesh_batch/wm02_descriptor_calibration
           bash -n "$src/android_transport.sh"
@@ -50,7 +56,7 @@ jobs:
           python3 "$src/stage_android.py" --out "$tmp"
           test -s "$tmp/android_canary.cpp" && test -s "$tmp/android_observer.cpp"
           rm -rf "$tmp"
-      - name: Run Android x86_64 Vulkan raster with bounded Java and JNI diagnostics
+      - name: Run Android x86_64 Vulkan raster with exact bounded guest terminal polling
         run: |
           set -euo pipefail
           umask 077
