@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_AUTHORED_MULTI_MATRIX_UBO_COORDINATE_CALIBRATION",
+  "date": "2026-12-09",
+  "head": "68886a0dde088f8656259252cf3c798d8c1f2587",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-multi-matrix-ubo.yml",
+  "workflow_blob": "7b7148c566161ffb2dfc086a8bee8e2ab9b1d5c4",
+  "source": "tools/gt_volumetric_unity/authored_multi_matrix_ubo.py",
+  "source_blob": "418afd066dc4b4d19ea2708987571c995118ae8f",
+  "prior_run": 48348188234,
+  "prior_receipt_blob": "58cb1ecd044e0ba91398379d448fecbef1d7589c",
+  "new_controls": 13,
+  "replayed_controls": 147,
+  "scope": "Four independent authored single-pass shaders, VS 1/2/3/4 active independently sized square matrix blocks (80/96/112/128 bytes) and one FS block each, declaration order reversed in alternating arms. Independent block selection by authored size/member shape and count before reading serialized packed words; exact name and offset/size/member metadata, raw matrix/bias load and offset evidence, stage/set/binding equality, population and collision controls. Extend only actual measured coordinates. Strict 24 snapshots/routes and Vulkan1.1 validation. No source reacquisition, orientation, output/semantic or runtime proof, production/game/device/XAPK.",
+  "observed_runs": [
+    {
+      "id": 48350270491,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48350270664,
+      "name": "GT authored Vulkan multi-matrix UBO coordinate calibration (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
