@@ -42,7 +42,7 @@ def admission(q,run):
     need(q["actual_guest_draw"] is q["game_runtime"] is q["white_mesh_repair_verified"] is False)
     return q
 
-def expected_packet(a,*,case_index=0):
+def expected_packet(a,*,case_index=0,camera_mode=None):
     history();admission(load(a.bundle_verify),a.run_id)
     private=aba.active.PRIVATE;ref=aba.ROUTER_PRIVATE
     prep=load(a.aba_prepare);need(prep["status"]=="PREPARED_WM02_ACTIVE_BUNDLE_ABA" and prep["run_id"]==a.run_id)
@@ -59,10 +59,14 @@ def expected_packet(a,*,case_index=0):
         path=private/folder/"wm02-active"
         arms.append(contract.inspect_arm(path,z["sha256"],oracle,z["name"],route_packet=rp,reference_catalog=catalog,decoder=a.decoder))
         sources.append(path);digests.append(z["sha256"])
-    return bridge.arm_plan(oracle,arms,digests,case_index=case_index),sources
+    packet=bridge.arm_plan(oracle,arms,digests,case_index=case_index)
+    if camera_mode is not None:
+        need(case_index in (3,7) and type(camera_mode) is int and camera_mode in (0,1))
+        packet["diagnostic_camera_mode"]=camera_mode
+    return packet,sources
 
-def prepare(a,*,case_index=0):
-    p,sources=expected_packet(a,case_index=case_index);coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
+def prepare(a,*,case_index=0,camera_mode=None):
+    p,sources=expected_packet(a,case_index=case_index,camera_mode=camera_mode);coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
     need(not a.guest.exists());a.guest.mkdir(mode=0o700)
     for x,src in zip(p["arms"],sources,strict=True):
         dst=a.guest/x["file"];shutil.copyfile(src,dst);need(sha(dst.read_bytes())==x["sha256"])
@@ -82,8 +86,8 @@ def transport_gate(g,d,build,run):
     need(g["android_api"]==30 and g["requested_gpu"]=="lavapipe")
     need(all(g[k] is True for k in ("process_exit_observed","clean_exit","four_input_byte_comparisons","layer_disabled_exact","raster_pulled")))
 
-def verify(a,o,*,case_index=0):
-    p,sources=expected_packet(a,case_index=case_index);build=coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
+def verify(a,o,*,case_index=0,camera_mode=None):
+    p,sources=expected_packet(a,case_index=case_index,camera_mode=camera_mode);build=coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
     o["phase"]="same_run_private_input"
     need(p==load(a.guest/"input.json"))
     for x in p["arms"]:need(sha((a.guest/x["file"]).read_bytes())==x["sha256"])
@@ -99,6 +103,11 @@ def verify(a,o,*,case_index=0):
     need(r["status"]=="OBSERVED" and r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["guest_api"]==30 and r["backend"]=="Vulkan" and r["device_family"]=="lavapipe" and r["graphics_multi_threaded"] is False)
     need(r["android_player"] is r["linear"] is r["all_bundles_unloaded"] is True and r["width"]==r["height"]==coverage.SIZE and len(r["arms"])==3)
     for x,z in zip(r["arms"],p["arms"],strict=True):check_arm(x,z,p["depth"],batch=case_index!=0)
+    if camera_mode is not None:
+        need(r["diagnostic_camera_mode"]==camera_mode)
+        need(all(x["camera_bounds_inside_frustum_views"]==2 and x["camera_pose_exact_views"]==2 for x in r["arms"]))
+        o.update(diagnostic_camera_mode=camera_mode,camera_bounds_inside_frustum_views=6,camera_pose_exact_views=6)
+
     o["phase"]="private_raster"
     rows=raster.measure(r["arms"],(a.guest/"traced-raster.rgba").read_bytes())
     o.update(status=STATUS,phase="complete",backend="Vulkan",guest_api=30,device_family="lavapipe",actual_scene_loads=3,actual_exposed_slots_exact=15,
