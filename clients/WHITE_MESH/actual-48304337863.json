@@ -1,0 +1,781 @@
+{
+  "run_id": 48304337863,
+  "run_attempt": 1,
+  "job_id": 148304640393,
+  "head_sha": "409d2b7e7322e7dfa6044b8da51ea9ba983311e6",
+  "conclusion": "success",
+  "authored_controls": 4,
+  "successful_steps": 16,
+  "observation": {
+    "XAPK": false,
+    "additional_source_materials": 445,
+    "different_source_shader_materials": 707,
+    "exported_all_subshaders_programmed": true,
+    "exported_dummy_marker": true,
+    "exported_pass_braces_balanced": true,
+    "exported_pass_count": 1,
+    "exported_programmed_passes": 1,
+    "exported_shader_bytes": 1569,
+    "exported_subshader_pass_counts": "1",
+    "fifth_three_source_slots_recovered": true,
+    "game_runtime": false,
+    "inventory_unchanged": true,
+    "known_five_materials_recovered": true,
+    "known_source_materials": 5,
+    "matching_mesh_renderers": 31719,
+    "matching_other_renderers": 118,
+    "matching_renderer_slots": 34585,
+    "matching_renderers": 31837,
+    "matching_source_materials": 450,
+    "material_export_body_exact": 449,
+    "material_export_body_unproved": 0,
+    "material_export_trace_unproved": 1,
+    "material_owners_read": 16,
+    "material_scan_completed": true,
+    "material_shader_outside_staged": 16,
+    "material_unique_export_trace": 449,
+    "materials_scanned": 1173,
+    "mesh_renderer_trace_unproved": 0,
+    "mesh_renderer_unique_physical_trace": 31719,
+    "original_d3d11_platform_present": true,
+    "original_pass_count": 4,
+    "original_payload_exported": false,
+    "original_platform_count": 1,
+    "original_shader_raw_bytes": 45556,
+    "original_subshader_pass_counts": "4",
+    "original_vulkan_platform_present": false,
+    "other_renderer_slots": 20931,
+    "phase": "complete",
+    "physical_phone": false,
+    "production_modified": false,
+    "renderer_owners_read": 16,
+    "renderer_scan_completed": true,
+    "renderer_schema_unresolved": 1687,
+    "renderer_slot_null": 151,
+    "renderer_slots_scanned": 55667,
+    "renderer_slots_with_exact_material_export": 34572,
+    "renderer_slots_without_exact_material_export": 13,
+    "renderers_scanned": 48953,
+    "run_id": "48304337863-1",
+    "shader_name_exact": true,
+    "shader_topology_counts_equal": false,
+    "source_rehash_gate_passed": true,
+    "source_shader_exact_identity": true,
+    "staged_serialized_owner_candidates": 16,
+    "status": "OBSERVED_WM02_ORIGINAL_KEYWORD_COVER_AND_MATERIAL_PROJECTION",
+    "white_mesh_repair_verified": false,
+    "wm02_actual_white_defect_verified": 0,
+    "wm02_additional_provider_acquired": 0,
+    "wm02_candidate_rebuilt": false,
+    "wm02_distinct_texture2d_identities": 41,
+    "wm02_engine_route_selection_verified": false,
+    "wm02_gt_exact_identity_crosscheck_complete": 0,
+    "wm02_inventory_exact": 1,
+    "wm02_keyword_census": {
+      "actual_engine_route_selection_verified": false,
+      "cover_complete": true,
+      "cover_measured_passes": 4,
+      "cover_paired_keys": 31,
+      "distinct_saved_declared_sets": 1,
+      "exact_without_strip_passes": 3,
+      "extra_cover_total": 27,
+      "extra_fragment_only_total": 0,
+      "extra_neither_stage_total": 27,
+      "extra_vertex_only_total": 0,
+      "materials": 16,
+      "minimum_cover_total": 58,
+      "orphan_synthesis_count": 0,
+      "orphan_vertex_total": 8,
+      "paired_total": 31,
+      "passes": [
+        {
+          "material_projections": {
+            "all_source_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "pass_used_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 5,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "pass_used_saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 8,
+                  "paired": 8,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "raw_flag0": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "raw_flag1": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 8,
+                  "paired": 8,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 8,
+                  "paired": 8,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            }
+          },
+          "minimum_cover": {
+            "exact_without_strip": true,
+            "extra_fragment_only": 0,
+            "extra_keys": 0,
+            "extra_neither_stage": 0,
+            "extra_vertex_only": 0,
+            "fixed_axes": 1,
+            "fragment_only_total": 0,
+            "group_shape": [
+              {
+                "axes": 1,
+                "blank": true,
+                "choices": 2,
+                "raw_flag": 0
+              },
+              {
+                "axes": 1,
+                "blank": true,
+                "choices": 2,
+                "raw_flag": 0
+              },
+              {
+                "axes": 1,
+                "blank": true,
+                "choices": 2,
+                "raw_flag": 0
+              }
+            ],
+            "minimum_cartesian_superset": 8,
+            "missing_paired": 0,
+            "paired": 8,
+            "variable_axes": 3,
+            "vertex_only_total": 8
+          },
+          "minimum_cover_measured": true,
+          "orphan_fragment": 0,
+          "orphan_vertex": 8,
+          "paired": 8,
+          "pass_ordinal": 0,
+          "raw_flag_population": {
+            "0": 5
+          },
+          "source_fixed_paired_axes": 1,
+          "source_used_axes": 5
+        },
+        {
+          "material_projections": {
+            "all_source_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "pass_used_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 9,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "pass_used_saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 13,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "raw_flag0": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "raw_flag1": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 13,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 13,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            }
+          },
+          "minimum_cover": {
+            "exact_without_strip": false,
+            "extra_fragment_only": 0,
+            "extra_keys": 27,
+            "extra_neither_stage": 27,
+            "extra_vertex_only": 0,
+            "fixed_axes": 0,
+            "fragment_only_total": 0,
+            "group_shape": [
+              {
+                "axes": 5,
+                "blank": false,
+                "choices": 5,
+                "raw_flag": 0
+              },
+              {
+                "axes": 3,
+                "blank": true,
+                "choices": 4,
+                "raw_flag": 0
+              },
+              {
+                "axes": 1,
+                "blank": true,
+                "choices": 2,
+                "raw_flag": 0
+              }
+            ],
+            "minimum_cartesian_superset": 40,
+            "missing_paired": 0,
+            "paired": 13,
+            "variable_axes": 9,
+            "vertex_only_total": 0
+          },
+          "minimum_cover_measured": true,
+          "orphan_fragment": 0,
+          "orphan_vertex": 0,
+          "paired": 13,
+          "pass_ordinal": 1,
+          "raw_flag_population": {
+            "0": 9
+          },
+          "source_fixed_paired_axes": 0,
+          "source_used_axes": 9
+        },
+        {
+          "material_projections": {
+            "all_source_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 1,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_unique": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "paired_unique": 16718
+              }
+            },
+            "pass_used_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 1,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_unique": 16
+              },
+              "scope_axes": 3,
+              "source_slot_counts": {
+                "paired_unique": 16718
+              }
+            },
+            "pass_used_saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 8,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "raw_flag0": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 1,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_unique": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "paired_unique": 16718
+              }
+            },
+            "raw_flag1": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 8,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 8,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            }
+          },
+          "minimum_cover": {
+            "exact_without_strip": true,
+            "extra_fragment_only": 0,
+            "extra_keys": 0,
+            "extra_neither_stage": 0,
+            "extra_vertex_only": 0,
+            "fixed_axes": 0,
+            "fragment_only_total": 0,
+            "group_shape": [
+              {
+                "axes": 1,
+                "blank": true,
+                "choices": 2,
+                "raw_flag": 0
+              },
+              {
+                "axes": 1,
+                "blank": true,
+                "choices": 2,
+                "raw_flag": 0
+              },
+              {
+                "axes": 1,
+                "blank": true,
+                "choices": 2,
+                "raw_flag": 0
+              }
+            ],
+            "minimum_cartesian_superset": 8,
+            "missing_paired": 0,
+            "paired": 8,
+            "variable_axes": 3,
+            "vertex_only_total": 0
+          },
+          "minimum_cover_measured": true,
+          "orphan_fragment": 0,
+          "orphan_vertex": 0,
+          "paired": 8,
+          "pass_ordinal": 2,
+          "raw_flag_population": {
+            "0": 3
+          },
+          "source_fixed_paired_axes": 0,
+          "source_used_axes": 3
+        },
+        {
+          "material_projections": {
+            "all_source_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "pass_used_axes": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 3,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "pass_used_saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 2,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "raw_flag0": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 0,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "no_match": 16
+              },
+              "scope_axes": 27,
+              "source_slot_counts": {
+                "no_match": 16718
+              }
+            },
+            "raw_flag1": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 2,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            },
+            "saved_union": {
+              "actual_engine_route_selection_verified": false,
+              "candidate_histogram": [
+                {
+                  "materials": 16,
+                  "orphan_fragment": 0,
+                  "orphan_vertex": 0,
+                  "paired": 2,
+                  "source_slots": 16718
+                }
+              ],
+              "material_counts": {
+                "paired_multiple": 16
+              },
+              "scope_axes": 0,
+              "source_slot_counts": {
+                "paired_multiple": 16718
+              }
+            }
+          },
+          "minimum_cover": {
+            "exact_without_strip": true,
+            "extra_fragment_only": 0,
+            "extra_keys": 0,
+            "extra_neither_stage": 0,
+            "extra_vertex_only": 0,
+            "fixed_axes": 1,
+            "fragment_only_total": 0,
+            "group_shape": [
+              {
+                "axes": 2,
+                "blank": false,
+                "choices": 2,
+                "raw_flag": 0
+              }
+            ],
+            "minimum_cartesian_superset": 2,
+            "missing_paired": 0,
+            "paired": 2,
+            "variable_axes": 2,
+            "vertex_only_total": 0
+          },
+          "minimum_cover_measured": true,
+          "orphan_fragment": 0,
+          "orphan_vertex": 0,
+          "paired": 2,
+          "pass_ordinal": 3,
+          "raw_flag_population": {
+            "0": 3
+          },
+          "source_fixed_paired_axes": 1,
+          "source_used_axes": 3
+        }
+      ],
+      "raw_flag_scope_semantics_verified": false,
+      "saved_union_axes": 0,
+      "source_keyword_flag_counts": {
+        "0": 27
+      },
+      "source_keyword_registry_count": 27,
+      "source_slots": 16718
+    },
+    "wm02_keyword_projection_measurement_complete": true,
+    "wm02_material_descriptor_ready": 0,
+    "wm02_material_physical_closed": 0,
+    "wm02_material_saved_values_edges_exact": 16,
+    "wm02_new_provider_acquired": false,
+    "wm02_nontexture2d_or_unresolved_memberships": 0,
+    "wm02_original_shader_program_parity_verified": 0,
+    "wm02_provider_absent": 2,
+    "wm02_provider_pinned_bytes_absent": 2324867472,
+    "wm02_saved_material_keyword_count_histogram": {
+      "0": 3,
+      "2": 13
+    },
+    "wm02_saved_undeclared_keyword_count_histogram": {
+      "0": 3,
+      "2": 13
+    },
+    "wm02_selected_materials": 16,
+    "wm02_slots_descriptor_ready": 0,
+    "wm02_slots_physical_closed": 0,
+    "wm02_slots_saved_values_edges_exact": 16718,
+    "wm02_source_material_keywords_rejoined": 16,
+    "wm02_source_mesh_renderer_slots": 16718,
+    "wm02_source_shader_unique": 1,
+    "wm02_texenv_extra_slots": 0,
+    "wm02_texenv_missing_slots": 0,
+    "wm02_texenv_nonnull_pointer_uv_target_missing": 51,
+    "wm02_texenv_null_exact": 29,
+    "wm02_texenv_slots": 80,
+    "wm02_texenv_uv_exact": 80,
+    "wm02_texture2d_nonnull_memberships": 51,
+    "wm02_texture_descriptor_stream_not_in_export_input": 41,
+    "wm02_texture_physical_no_registered_guid": 41
+  },
+  "artifact": {
+    "id": 16284963705,
+    "bytes": 4074,
+    "sha256": "bca7162ac499b205fa94cf5c126f5235e054f00719ec4edfd210f9ec292beff3",
+    "digest_evidence": "upload_log_and_api_metadata",
+    "zip_independently_opened": false
+  },
+  "cleanup_success": true,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
