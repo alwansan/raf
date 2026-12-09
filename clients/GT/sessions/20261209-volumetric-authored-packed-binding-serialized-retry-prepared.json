@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_SERIALIZED_SUBSHADER_PASS_COUNT_RETRY",
+  "prior_failure_receipt": "clients/GT/sessions/20261209-volumetric-authored-packed-binding-failure-48325085467.json",
+  "prior_failure_blob": "dad5a33f961b0336051c16a5178dd3f80a497c38",
+  "head": "4945fd5722d5ca967199f0c3f6420f393e720301",
+  "workflow_blob": "bf0e825864b0f89df04e102be4564940b3e96bea",
+  "ledger_revalidation": {
+    "failed_guard": 48325484613,
+    "job": 148379292578,
+    "reason": "invalid_ledger_part",
+    "confirmed_defect": "manifest keys for common-05 were not sorted as required by existing validator",
+    "archive_blob_unchanged": "54ee77d6000eeffd15e8b264ad30f55efc1b08df",
+    "corrected_head": "e756c2d3e8fe8f57836d0bbab9680d6d139d6692",
+    "revalidation_run": 48326899450,
+    "revalidation_pending": false,
+    "revalidation_conclusion": "success",
+    "revalidation_job": 148384379740
+  },
+  "source_fixture_unchanged": true,
+  "active_count_retained_separately": true,
+  "serialized_count_required": 4,
+  "serialized_subshader_count_required": 1,
+  "independent_bundle_pass_count_required": 4,
+  "root_cause_confirmed": false,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
