@@ -183,7 +183,7 @@ def tables_by_key(p,names,entries,expected_count):
     return result
 
 def verify(stage_path,out,run,decoder):
-    o=dict(status="INCONCLUSIVE",phase="verify",game_runtime=False,original_payload_exported=False,physical_phone=False,XAPK=False,authored_shader_bodies=False,original_shader_programs_installed=False,engine_routes_verified=False)
+    o=dict(status="INCONCLUSIVE",phase="verify",run_id=run,game_runtime=False,original_payload_exported=False,physical_phone=False,XAPK=False,authored_shader_bodies=False,original_shader_programs_installed=False,engine_routes_verified=False)
     try:
         import UnityPy
         from tools.white_mesh_batch.d_android_native_bundle import serialized_container
