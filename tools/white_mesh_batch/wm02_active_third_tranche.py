@@ -54,7 +54,17 @@ def retained_receipt(p,case):
     need(v["run_id"]==g["run_id"]==q["run_id"]==run and v["case_index"]==g["case_index"]==q["case_index"]==case)
     need(v["admitted"] and v["instancing_axis_causal_discriminator"] and v["retention_keep_all_catalog_exact"] and v["graphics_file_bytes_restored"])
     need(v["keep_all_kept"]==[8,13,8,2] and v["recovered_keys_by_pass"]==[4,0,4,0])
-    e=second.detailed_evidence(run,case,p["prepare_observation"],v,g)
+    # Case6's pinned plain-guest wrapper omitted two non-claim flags.
+    # Do not rewrite the authenticated receipt; normalize only for this
+    # specific legacy schema, rejecting any affirmative flag.
+    projected=dict(g)
+    for k in ("original_lighting_verified","actual_route_capture"):
+        if case==6 and k not in projected:
+            projected[k]=False
+        else:
+            need(projected[k] is False)
+    need(g["actual_guest_draw"] is False and g["original_payload_exported"] is False)
+    e=second.detailed_evidence(run,case,p["prepare_observation"],v,projected)
     need(e["state"]=="stable_white_to_chromatic" and e["frames"]==48 and e["stable_views"]==2 and e["white_to_chromatic_positions"]==e["baseline_white_positions"]==732)
     need(q["views"]==g["views"] and q["stable_white_to_chromatic_views"]==2 and not q["game_runtime"] and not q["white_mesh_repair_verified"])
     return q["views"]
@@ -153,6 +163,14 @@ class Controls(unittest.TestCase):
     def test_retention_without_causal_evidence_rejected(self):
         p=load(ROOT/"actual-48376497648.json");p["retention_observation"]["instancing_axis_causal_discriminator"]=False
         with self.assertRaises(ValueError):retained_receipt(p,6)
+    def test_legacy_case6_nonclaim_projection(self):
+        p=load(ROOT/"actual-48376497648.json")
+        before=copy.deepcopy(p)
+        retained_receipt(p,6)
+        self.assertEqual(p,before)
+        for k in ("original_lighting_verified","actual_route_capture"):
+            q=copy.deepcopy(p);q["guest_observation"][k]=True
+            with self.assertRaises(ValueError):retained_receipt(q,6)
     def test_private_partition_and_alias_rejected(self):
         s=history()["wm02_active_batch_cases"]
         r=[dict(x,mesh=["mesh",i],renderer=["renderer",i],material=["material",x["material_rank"]]) for i,x in enumerate(s)]
