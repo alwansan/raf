@@ -293,6 +293,9 @@
 
 - **G5/P08 exact pre-upgraded original Hybrid bundle PREPARED** [الإيصال](sessions/20261209-volumetric-hybrid-preupgraded-bundle-prepared.json)،head d9b8b731،86 retained+10 new controls،14 pinned original owners + exact integration replay،3 legacy replacements confined to public vendor prefix/suffix،selected original-derived ordinal12 bytes unchanged،raw inputs separately preserved و6 snapshots/strict gate/independent Vulkan decoder. Hybrid only،no vendor/standalone repeat،no production/game/player/device/XAPK. Actual CI required،G0–G6 مفتوحة.
 
+
+- **G5/P08 exact pre-upgraded original Hybrid bundle ACTUAL PASS** [48307989250/job148317327108](https://github.com/alwansan/raf/actions/runs/48307989250)،head d9b8b731،artifact16287246712،[الإيصال](sessions/20261209-volumetric-hybrid-preupgraded-bundle-actual-48307989250.json):10 new+86 retained controls،raw26978B preserved/27059B derived6/6 exact،original-derived ordinal12 bytes unchanged،exit0/compiler errors0،bundle17051B،13/13 passes/39VS+39FS،selected2/2 Vulkan1.1،cleanup/guards48307988750/48307988707 PASS. Next paired fresh-project actual all-route module comparison with full validation; prior bundle bytes scrubbed،no private hash export or production/game/device/XAPK. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
