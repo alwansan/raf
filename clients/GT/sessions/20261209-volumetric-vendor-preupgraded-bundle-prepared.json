@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_VENDOR_PREUPGRADED_BUNDLE",
+  "date": "2026-12-09",
+  "prior_run": 48299220503,
+  "prior_receipt": "clients/GT/sessions/20261209-volumetric-vendor-import-upgrade-actual-48299220503.json",
+  "prior_blob": "6660e58c385da58603616c195ba653bc40dfa7ae",
+  "files": {
+    "tools/gt_volumetric_unity/vendor_preupgraded_bundle.py": "30ab11925112c1e7f7e45fd60b630bd64dfd5644",
+    ".github/workflows/raft-gt-volumetric-vendor-preupgraded-bundle.yml": "3db4420a6affb9bd3923651006ecc084eb86b43c",
+    "tools/gt_volumetric_unity/VolumetricVendorByteProvenance.cs": "68d463ead29ee24d72814dbaece8a72511f61565"
+  },
+  "retained_controls": 77,
+  "new_controls": 9,
+  "scope": "Vendor-only exact transformation proven in prior real import, raw source preserved separately outside Assets with authenticated private digest, derive 17445B candidate from 17364B original. Existing C# acceptance expression and independent decode unchanged; additionally require all six stage snapshots exact to candidate, original/candidate digest and transformation replay, separate candidate acceptance. No ZIP2, Hybrid, standalone replay, production, player, runtime or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
