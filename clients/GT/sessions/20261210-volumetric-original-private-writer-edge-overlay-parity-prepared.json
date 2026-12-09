@@ -8,7 +8,20 @@
   "workflow_blob": "b12d1fc45f9201891bebb5eab98a38f6f93fefed",
   "failed_run": 48424563791,
   "prior_accepted_run": 48421071547,
-  "runs_observed": [],
+  "runs_observed": [
+    {
+      "id": 48426212681,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48426212793,
+      "name": "GT BilateralBlur Private writer overlay compiled parity (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
   "scope": "Authenticate exact previous authored calibration; prove compiled traversal distinct from authored helper and already exactly equal to isolated corrected authored function. Re-run fixture under both and compare all original 4/40/48 diagnostic views for exact parity. Preserve historical compiled evidence, original bytes and both original function globals; six wrapper lanes remain opaque. No production/game/device claim.",
   "actual_observed": false,
   "production": false,
