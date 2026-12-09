@@ -1,0 +1,35 @@
+{
+  "run_id": 48379774865,
+  "job_id": 148574284954,
+  "attempt": 1,
+  "head_sha": "29313760724d6a4caa2f27953ef33b2add820836",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 5,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16322513130,
+    "size_bytes": 378,
+    "sha256": "a557972a8d8ed0f26c658ea1ca404faf50cef71964a2e84124748cd88445f551",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest_draw": false,
+    "actual_route_capture": false,
+    "android_runtime_draw_verified": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_WM02_CAMERA_CONTRAST_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
