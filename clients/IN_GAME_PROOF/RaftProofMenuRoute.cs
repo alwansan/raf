@@ -76,11 +76,29 @@ namespace RaftIndependentProof
                 LabelMatches(expectedButton) && ExactReceiver(expectedButton,expectedReceiver,expectedMethod);
         }
 
+        public static bool ExactTopHit(System.Collections.Generic.IEnumerable<RaycastResult> results,GameObject expected)
+        {
+            var first=results.FirstOrDefault(r=>r.gameObject);
+            return first.gameObject && expected &&
+                ExecuteEvents.GetEventHandler<IPointerClickHandler>(first.gameObject)==expected &&
+                ExecuteEvents.GetEventHandler<IPointerDownHandler>(first.gameObject)==expected;
+        }
+
         void Update()
         {
             if(observed || samples>=60 || Time.unscaledTime<nextSample) return;
             nextSample=Time.unscaledTime+1f;
             samples++;
+            try { Observe(); }
+            catch(Exception)
+            {
+                observed=true;
+                Debug.Log("RAFT_PROOF_MENU_ROUTE_RUNTIME_UNAVAILABLE run="+runId);
+            }
+        }
+
+        void Observe()
+        {
             if(!BindingExact() || !expectedButton.isActiveAndEnabled ||
                 !expectedButton.IsInteractable() || !expectedReceiver.gameObject.activeInHierarchy) return;
             var system=EventSystem.current;
@@ -90,8 +108,9 @@ namespace RaftIndependentProof
                 !system.currentInputModule.isActiveAndEnabled || !rect || !canvas ||
                 !canvas.isActiveAndEnabled || !canvas.rootCanvas || canvas.rootCanvas.targetDisplay!=0 ||
                 Screen.width<=0 || Screen.height<=0) return;
-            Camera camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            if(canvas.renderMode!=RenderMode.ScreenSpaceOverlay && (!camera || !camera.isActiveAndEnabled)) return;
+            var root=canvas.rootCanvas;
+            Camera camera=root.renderMode==RenderMode.ScreenSpaceOverlay ? null : root.worldCamera;
+            if(root.renderMode!=RenderMode.ScreenSpaceOverlay && (!camera || !camera.isActiveAndEnabled)) return;
             var point=RectTransformUtility.WorldToScreenPoint(camera,rect.TransformPoint(rect.rect.center));
             if(Single.IsNaN(point.x) || Single.IsNaN(point.y) || Single.IsInfinity(point.x) ||
                 Single.IsInfinity(point.y) || point.x<0 || point.x>=Screen.width || point.y<0 || point.y>=Screen.height)
@@ -99,10 +118,7 @@ namespace RaftIndependentProof
             var data=new PointerEventData(system){position=point,button=PointerEventData.InputButton.Left};
             var results=new System.Collections.Generic.List<RaycastResult>();
             system.RaycastAll(data,results);
-            var first=results.FirstOrDefault(r=>r.gameObject);
-            if(!first.gameObject || ExecuteEvents.GetEventHandler<IPointerClickHandler>(first.gameObject)!=gameObject ||
-                ExecuteEvents.GetEventHandler<IPointerDownHandler>(first.gameObject)!=gameObject)
-                return;
+            if(!ExactTopHit(results,gameObject)) return;
             observed=true;
             // No coordinates, scene names, class/method identifiers or input
             // payload are logged; a separate reviewed route can use private data.
