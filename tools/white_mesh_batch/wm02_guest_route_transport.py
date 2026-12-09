@@ -22,6 +22,32 @@ def history():
          (48341618812,148437326903,"3968fcdd653771da18be73cf05fc11fec559b84e","success",7,5))
     need(p["cleanup_success"] and q["status"]=="AUTHORED_WM02_GUEST_ROUTE_WINDOWS_CONTROLS" and q["controls"]==5 and q["errors"]==q["failures"]==0 and not q["actual_route_capture"])
 
+def actual_raster_history():
+    # This prior independent layer-off run proved a single original-derived
+    # reduced scene. It did not retain raw frames or establish route identity.
+    a=load(Path("clients/WHITE_MESH/actual-48339450856.json"))
+    need((a["run_id"],a["job_id"],a["head_sha"],a["conclusion"],a["successful_steps"],a["authored_controls"])==
+         (48339450856,148429506982,"221110c5640a3153f59ee8e57b3e259e2c16ff27","success",29,26))
+    need(a["cleanup_success"] and a["stage_observation"]["source_rehash_gate_passed"])
+    guest.admission(a["verify_observation"],"48339450856-1")
+    q=a["observation"];t=a["transport_observation"];b=a["thread_observation"]
+    need(q["status"]==guest.STATUS and q["run_id"]==t["run_id"]==b["run_id"]=="48339450856-1")
+    need(t["clean_exit"] and t["four_input_byte_comparisons"] and t["layer_disabled_exact"] and t["raster_pulled"])
+    need(b["requested"] is b["after"] is b["graphics_jobs"] is False)
+    need(q["android_runtime_draw_verified"] and q["exact_repeat_rollback"] and q["all_bindings_stable"] and q["candidate_no_magenta"])
+    need((q["actual_scene_loads"],q["actual_exposed_slots_exact"],q["private_frames"],q["stable_white_to_chromatic_views"])==(3,15,48,2))
+    need(q["actual_route_capture"] is q["game_runtime"] is q["white_mesh_repair_verified"] is False)
+    need([(x["baseline"]["exact_white"],x["coverage"]["baseline_white_to_candidate_chromatic_same_pixel"]) for x in q["views"]]==[(54,51),(45,27)])
+    need(all(x["coverage"]["dual_background_union_mask_equal"] and x["repeat_and_rollback_exact"] and not x["coverage"]["baseline_white_to_candidate_black_same_pixel"] and not x["coverage"]["baseline_white_to_candidate_unobserved"] for x in q["views"]))
+    return q
+
+def actual_history():
+    history();actual_raster_history()
+    t=load(Path("clients/WHITE_MESH/actual-48343725617.json"));q=t["observation"]
+    need((t["run_id"],t["job_id"],t["head_sha"],t["conclusion"],t["successful_steps"],t["authored_controls"])==
+         (48343725617,148444961746,"91db46216634be963db56661808e8c9cfabe5f7f","success",7,4))
+    need(t["cleanup_success"] and q["status"]=="AUTHORED_WM02_GUEST_ROUTE_TRANSPORT_CONTROLS" and q["controls"]==4 and q["errors"]==q["failures"]==0 and not q["actual_route_capture"])
+
 def registry(packet):
     rows=packet["original_keyword_registry"]
     need(type(rows) is list and len(rows)==27 and all(type(r) is dict and set(r)=={"name","flag"} and type(r["flag"]) is int and r["flag"]==0 for r in rows))
@@ -96,7 +122,7 @@ def stage(out):
     subprocess.run(["bash","-n",str(t)],check=True)
 
 def prepare(a):
-    guest.prepare(a)
+    actual_history();guest.prepare(a)
     need(not a.observed.exists());a.observed.mkdir(mode=0o700)
     for f in (*guest.bridge.FILES,"input.json"):
         shutil.copyfile(a.guest/f,a.observed/f)
@@ -110,7 +136,7 @@ def layer_gate(q,d,build,run,arm,digest):
     need(q["layer_disabled_exact"] is (arm=="baseline") and q["layer_observed_exact"] is (arm=="observed"))
 
 def verify(a,o):
-    history();packet,sources=guest.expected_packet(a);build=coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
+    actual_history();historical=actual_raster_history();packet,sources=guest.expected_packet(a);build=coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
     expected=load(a.guest/"input.json");need(expected==packet==load(a.observed/"input.json"))
     digest=sha(a.layer.read_bytes());o["phase"]="transport"
     for arm,folder in (("baseline",a.guest),("observed",a.observed)):
@@ -118,8 +144,14 @@ def verify(a,o):
         layer_gate(load(folder/"guest-safe.json"),load(folder/"boot-diagnostic-safe.json"),build,a.run_id,arm,digest)
     need((a.guest/"input.json").read_bytes()==(a.observed/"input.json").read_bytes())
     o["phase"]="layer_raster_comparison"
-    o.update(windows.compare_raster(packet,load(a.guest/"receipt.json"),load(a.observed/"receipt.json"),
-        (a.guest/"traced-raster.rgba").read_bytes(),(a.observed/"traced-raster.rgba").read_bytes(),sha((a.guest/"input.json").read_bytes())))
+    ar=load(a.guest/"receipt.json");br=load(a.observed/"receipt.json")
+    for r in (ar,br):need(r["android_player"] is r["linear"] is True and r["unity_version"]=="2021.3.45f2" and r["case_index"]==0 and r["width"]==r["height"]==coverage.SIZE)
+    ab=(a.guest/"traced-raster.rgba").read_bytes();bb=(a.observed/"traced-raster.rgba").read_bytes()
+    o.update(windows.compare_raster(packet,ar,br,ab,bb,sha((a.guest/"input.json").read_bytes())))
+    rows=guest.raster.measure(ar["arms"],ab)
+    o["historical_count_level_raster_exact"]=rows==historical["views"];o["historical_raw_frames_exact_claimed"]=False
+    need(o["historical_count_level_raster_exact"])
+    o["actual_guest_draw"]=True
     o["phase"]="capture_archive"
     a_files=previous.archive(a.guest/"trace.tar");b_files=previous.archive(a.observed/"trace.tar");need(not a_files)
     rows,total=windows.collect(b_files,packet["index_count"])
@@ -145,7 +177,7 @@ def verify(a,o):
         clean_exit_both=True,layer_configuration_exact_both=True,actual_guest_draw=True)
 
 class Controls(unittest.TestCase):
-    def test_history(self):history()
+    def test_history(self):actual_history()
     def test_stage_and_shell_syntax(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"out";stage(p)
@@ -172,7 +204,7 @@ def main():
     for k in ("out","guest","observed","bundle-verify","aba-prepare","build","thread","apk","decoder","player-stage","layer"):
         p.add_argument("--"+k,type=Path)
     p.add_argument("--run-id");a=p.parse_args()
-    if a.mode=="stage-player":stage(a.player_stage);return 0
+    if a.mode=="stage-player":actual_history();stage(a.player_stage);return 0
     if a.mode=="prepare":prepare(a);return 0
     q=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,actual_guest_draw=False,actual_route_capture=False,original_engine_selection_verified=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False,original_payload_exported=False)
     if a.mode=="controls":
