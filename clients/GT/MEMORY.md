@@ -1,5 +1,8 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 authored name canary ACTUAL failure / retry prepared** [48319202579/job148356781120](https://github.com/alwansan/raf/actions/runs/48319202579)،artifact16293422445،[الإيصال](sessions/20261209-volumetric-authored-name-canary-failure-48319202579.json)؛13+20 controls/staging/image/cleanup/runner48319202494 PASS،editor exit1 قبل reflection،log يثبت -gtVolumetricArm بلا قيمة من matrix.arm غير المعرّف،internal phase unknown. التصحيح head09a14417: explicit authored argument + workflow self-check + bounded editor failure diagnostics،strict gate unchanged،no original/production/game/device/XAPK. Actual CI required،G0–G6 مفتوحة.
+
+
 - **G5/P08 authored name/coordinate canary PREPARED** [الإيصال](sessions/20261209-volumetric-authored-name-canary-prepared.json)،head9e384f07،13 new+20 replay controls،one authored pass/3 members/2 textures+2 samplers،strict6 snapshots/Android Vulkan،raw debug names vs serialized common/parameter blob names and reflection offset/shape/slot candidates مع unknown/ambiguity؛no ZIP2 or original reacquisition،no production/game/device/XAPK،actual CI required،G0–G6 مفتوحة.
 
 
