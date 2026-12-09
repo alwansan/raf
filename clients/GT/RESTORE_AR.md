@@ -120,6 +120,10 @@
 - **G5/P08 native source wiring ACTUAL PASS** [48230425599/job148052577696](https://github.com/alwansan/raf/actions/runs/48230425599)، head4ec5ecd، [الإيصال](sessions/20261209-postfx-native-integration-actual-48230425599.json):39/39 (7+14+6+3+9)، كل17 guards PASS. لا actual retained native install أو بناء لعبة.
 - **G5/P08 retained export + histogram PREPARED** [الإيصال](sessions/20261209-postfx-retained-export-histogram-prepared.json): full original export واحد لهدف جديد، native strict retained command مع private root substitutions،14 shader retained/Meta/no fallback؛ ثم EyeHistogram exact class72 source/trace/type2/fileID7200000/meta/YAML،9 object digests/3 owners،official two kernels/name+order منفصل،exact includes/backup/GUID/Resources/snapshot delta. 8 ضوابط جديدة، aggregate shader محفوظ حتى فشل compute؛ لا Unity أو full native build/imported compute localID/runtime/device/XAPK. G0–G6 مفتوحة.
 
+
+- **G5/P08 retained export RUNNING** [48231639890/job148056668787](https://github.com/alwansan/raf/actions/runs/48231639890)،1–10 PASS (134 source/real export)،step11 retained install جارٍ عند الرصد؛ guards48231639832/48231639893 PASS. لا تكرار.
+- **G5/P08 histogram Android compute bundle PREPARED** [الإيصال](sessions/20261209-postfx-histogram-android-bundle-prepared.json): public exact EyeHistogram.compute 2516B/14 includes/17 immutable Assets files،8 ضوابط،editor Resources.Load identity و2 kernels/workgroups 16x16x1/16x1x1 قبل/بعد،serialized class72/2 routes،raw/SMOL-V decode وspirv-val Vulkan1.1. لا تنزيل أصل أو export جديد أو dispatch/original GUID/PC equivalence/game/device/XAPK. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
