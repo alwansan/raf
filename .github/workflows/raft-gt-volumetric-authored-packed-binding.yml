@@ -33,6 +33,7 @@ jobs:
             /.github/workflows/raft-gt-volumetric-authored-packed-binding.yml
             /clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json
             /clients/GT/sessions/20261209-volumetric-authored-name-canary-actual-48320811272.json
+            /clients/GT/sessions/20261209-volumetric-authored-packed-binding-failure-48325085467.json
       - name: Authenticate calibration inputs and run controls before editor
         run: |
           set -euo pipefail
@@ -50,6 +51,7 @@ jobs:
           test "$(git hash-object tools/gt_volumetric_unity/authored_name_canary.py)" = fe13f6f2df0c43880b9ff4308d32af820aa8eda4
           test "$(git hash-object tools/gt_volumetric_unity/authored_packed_binding_canary.py)" = 1b4ba75473d6cb4a1536e07ed8ba15900ff4b04d
           test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-name-canary-actual-48320811272.json)" = 59f6f83c602aa4d034acdfb0cb8e47a5bd3af153
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-packed-binding-failure-48325085467.json)" = dad5a33f961b0336051c16a5178dd3f80a497c38
           test "$(git hash-object tools/gt_volumetric_unity/VolumetricHybridByteProvenance.cs)" = d1cf5130fc66ea7fb50999d51a0e2c213ee2a7c0
           test "$(git hash-object tools/gt_volumetric_unity/diagnostic-editor.sh)" = 1c35c01f50973d16e1b1fb3893d53be6aa8dc60b
           test "$(git hash-object tools/gt_volumetric_unity/compiled_reflection.py)" = b66d85caf00333ae5e31abe9e3aca9e00c5b82cb
@@ -68,6 +70,11 @@ jobs:
           assert q["common_member_name_hits"]==9 and q["common_texture_name_hits"]==6
           assert q["unsupported_image_coordinate_candidates"]==6 and q["unsupported_sampler_coordinate_candidates"]==6
           assert not q["resource_slot_encoding_confirmed"]
+          failure=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-packed-binding-failure-48325085467.json").read_text())
+          assert failure["run"]==48325085467 and failure["conclusion"]=="failure" and failure["private_cleanup_pass"]
+          e=failure["editor"]
+          assert e["passCount"]==1 and e["compilerErrors"]==0 and e["sourceUnchanged"] and not e["buildCalled"]
+          assert not failure["interpretation"]["serialized_pass_count_observed"]
           PY
           python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
           sudo apt-get update -qq
@@ -88,6 +95,14 @@ jobs:
           src=Path("tools/gt_volumetric_unity/VolumetricHybridByteProvenance.cs").read_text()
           assert src.count('r.arm!="hybrid"')==1 and src.count('r.passCount==13')==2
           dst=src.replace('r.arm!="hybrid"','r.arm!="authored"').replace('r.passCount==13','r.passCount==4')
+          assert dst.count('public int passCount, compilerErrors')==1
+          dst=dst.replace('public int passCount, compilerErrors','public int activePassCount = -1, serializedSubshaderCount = -1, passCount, compilerErrors')
+          assert dst.count('r.passCount=shader.passCount;')==1
+          dst=dst.replace('r.passCount=shader.passCount;', '''r.activePassCount=shader.passCount;
+                var data=ShaderUtil.GetShaderData(shader);
+                r.serializedSubshaderCount=data.SerializedSubshaderCount;
+                if(r.serializedSubshaderCount!=1)throw new InvalidOperationException();
+                r.passCount=data.GetSerializedSubshader(0).PassCount;''')
           Path("gt-volumetric-unity-project/Assets/Editor/VolumetricHybridDiagnosis.cs").write_text(dst)
           PY
           printf '%s\n' '{"dependencies":{}}' > gt-volumetric-unity-project/Packages/manifest.json
@@ -175,7 +190,7 @@ jobs:
                   out["unity_version_matches"]=q.get("unityVersion")=="2021.3.45f2"
                   for k in ("guardVerified","androidVulkanOnly","assetsRemoved","sourceUnchanged","buildCalled","buildReturned","manifestPresent","bundleExists","bundleBuilt","shaderErrorChecked","shaderHasError","gamePlayerBuilt"):
                       if type(q.get(k)) is bool:out[k]=q[k]
-                  for k in ("passCount","initialCompilerErrors","compilerErrors","bundleBytes"):
+                  for k in ("passCount","activePassCount","serializedSubshaderCount","initialCompilerErrors","compilerErrors","bundleBytes"):
                       if type(q.get(k)) is int and -1<=q[k]<=134217728:out[k]=q[k]
                   if q.get("phase") in ("not_started","source","import","bundle","complete"):out["phase"]=q["phase"]
                   if q.get("exceptionCategory") in ("","io","invalid_operation","argument","build_failed","other"):out["exceptionCategory"]=q["exceptionCategory"]
