@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_RESET_FLOW",
+  "date": "2026-12-09",
+  "base": "6e8a57fc449093f624d27613bf75834909db5bce",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-reset-flow.yml",
+  "source": "tools/gt_postfx_histogram_reset_flow/Program.cs",
+  "prior_actual": "clients/GT/sessions/20261209-postfx-histogram-managed-consumer-actual-48234119071.json",
+  "prior_blob": "4bdcabbfd43e624530431d9779cde466abe9f4d8",
+  "scope": "Only original managed DLL, same exact baseline aggregate replay required. Bounded operand slices for six identified calls, exact typed load/store, named kernel returned storage, same explicit buffer/shader/kernel storage expressions, direct fresh 64 signed/unsigned array, exact three official property literals or PropertyToID, normal CFG reachability and reset/bind dominance including loops. 12 new authored controls +13 retained. Unknown expression/EH/control flow fails admission rather than guess. Static evidence only; no alias/real zero contents/runtime, original compute replacement, export, Unity, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
