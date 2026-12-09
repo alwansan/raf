@@ -19,16 +19,23 @@ candidate_import saved_texture_slots unique_texture_slots imported_texture_edges
 imported_keywords no_unsaved_scenes original_scene_anchors
 original_scene_unique_binding full_scene_context import_no_disk_drift
 full_scene_context_manifest full_scene_renderer_census full_scene_hierarchy_depth
-prepared_build_entry clone_outside_target_scene build_copy_target
+prepared_build_entry prepared_build_state prepared_build_platform prepared_build_scene_drift
+prepared_build_clone_drift prepared_build_shader_drift prepared_build_graphics_api
+sdk_transition_plan sdk_transition_clone_drift sdk_transition_shader_drift sdk_transition_original_drift
+sdk_transition_reentrant sdk_transition_unresolved_script sdk_transition_non_owner_edit
+sdk_transition_duplicate_edit sdk_transition_change_count sdk_transition_missing_receipt
+sdk_transition_receipt sdk_transition_output_drift
+clone_outside_target_scene build_copy_target
 no_prior_observer postbuild_gate
 inspection_prior_setup inspection_existing_target inspection_new_scene inspection_active_target
 inspection_target_dirty inspection_restore_active inspection_close_target inspection_restore_exact
 """.split())
 CHECKPOINTS = (
-    "ENTRY", "VULKAN_SET", "PREPARE_BEGIN", "PLAN_VALIDATED",
+    "ENTRY", "VULKAN_SET", "OWNER_INPUT_VALIDATED", "BUILDER_CALL", "SDK_REWRITE_PLANNED",
+    "PREPARE_BEGIN", "OWNER_OUTPUT_VALIDATED", "PLAN_VALIDATED",
     "ASSETS_VALIDATED", "SCENE_OPEN", "RENDERERS_ENUMERATED", "ANCHORS_VALIDATED",
     "BINDING_VALIDATED", "SCENE_VALIDATED", "SCENE_RESTORED", "PREBUILD",
-    "BUILDER_CALL", "BUILD_COPY_TARGET", "POSTBUILD",
+    "PREPROCESS_VALIDATED", "BUILD_COPY_TARGET", "POSTBUILD",
 )
 # These patterns indicate observations only, never independently a root cause.
 SIGNALS = {
@@ -68,6 +75,7 @@ def classify(lines, *, run_id, exit_code, editor_entered, log_present):
     codes, exceptions, gates, signals, checkpoints = (collections.Counter() for _ in range(5))
     scene_failures = collections.Counter()
     scene_census = []
+    sdk_transitions = []
     oversized = wrong_run = unknown_gate = 0
     for raw in lines:
         if len(raw) > MAX_LINE:
@@ -105,12 +113,18 @@ def classify(lines, *, run_id, exit_code, editor_entered, log_present):
                 wrong_run += 1
             elif len(scene_census)<32:
                 scene_census.append(dict(zip(("expected","actual","matched","duplicates","roots","depth","expected_depth"),map(int,values))))
+        for observed_run, changes, changed in re.findall(r"\bRAFT_PROOF_SDK_TRANSITION run=(\d+-\d+) changed_script_pointers=(\d{1,7}) scene_changed=(true|false)\b",raw):
+            if observed_run != run_id:
+                wrong_run += 1
+            elif len(sdk_transitions)<16:
+                sdk_transitions.append(dict(changed_script_pointers=int(changes),scene_changed=changed=="true"))
     reached = [x for x in CHECKPOINTS if checkpoints[x]]
     return dict(run_id=run_id, exit_code=exit_code, editor_entered=editor_entered,
                 editor_log_present=log_present, compiler_error_codes=dict(codes),
                 exception_type_counts=dict(exceptions), known_gate_failure_counts=dict(gates),
                 unknown_gate_count=unknown_gate, observed_signal_counts=dict(signals),
                 scene_failure_counts=dict(scene_failures), scene_census=scene_census,
+                sdk_transitions=sdk_transitions,
                 run_bound_checkpoint_counts=dict(checkpoints), last_expected_checkpoint=reached[-1] if reached else None,
                 wrong_run_marker_count=wrong_run, oversized_line_count=oversized,
                 cause_confirmed=False, game_runtime=False, white_mesh_repair_verified=False)
@@ -172,6 +186,14 @@ class Controls(unittest.TestCase):
                       "RAFT_PROOF_SCENE_CENSUS run=123-2 expected=2 actual=1 matched=1 duplicates=0 roots=1 depth=2 expected_depth=2")
         self.assertEqual(q["scene_census"],[dict(expected=44439,actual=44439,matched=44439,duplicates=0,roots=1,depth=8,expected_depth=8)])
         self.assertEqual(q["wrong_run_marker_count"],1)
+        self.assertNotIn("private/path",json.dumps(q))
+    def test_sdk_transition_allowlist(self):
+        q=self.result("RAFT_PROOF_SDK_TRANSITION run=123-1 changed_script_pointers=42 scene_changed=true private/path",
+                      "RAFT_PROOF_SDK_TRANSITION run=123-2 changed_script_pointers=0 scene_changed=false",
+                      "RAFT_PROOF_CHECKPOINT_OWNER_OUTPUT_VALIDATED run=123-1")
+        self.assertEqual(q["sdk_transitions"],[dict(changed_script_pointers=42,scene_changed=True)])
+        self.assertEqual(q["wrong_run_marker_count"],1)
+        self.assertEqual(q["last_expected_checkpoint"],"OWNER_OUTPUT_VALIDATED")
         self.assertNotIn("private/path",json.dumps(q))
     def test_unknown_failure(self):
         q=self.result("arbitrary unknown private cause")
