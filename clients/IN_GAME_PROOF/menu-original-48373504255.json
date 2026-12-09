@@ -1,0 +1,83 @@
+{
+  "run": 48373504255,
+  "job": 148551856598,
+  "head": "404b4c8de2125a4ec33f18163dcf327b6ae75467",
+  "conclusion": "success",
+  "successful_steps": 33,
+  "editor": {
+    "cause_confirmed": false,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exception_type_counts": {
+      "NullReferenceException": 3
+    },
+    "exit_code": 0,
+    "game_runtime": false,
+    "known_gate_failure_counts": {},
+    "last_expected_checkpoint": "VULKAN_SET",
+    "observed_signal_counts": {
+      "asset_import_signal": 25070,
+      "domain_reload_signal": 10,
+      "script_compile_signal": 5
+    },
+    "oversized_line_count": 0,
+    "run_bound_checkpoint_counts": {
+      "ENTRY": 1,
+      "VULKAN_SET": 1
+    },
+    "run_id": "48373504255-1",
+    "scene_census": [],
+    "scene_failure_counts": {},
+    "sdk_transitions": [],
+    "unknown_gate_count": 0,
+    "white_mesh_repair_verified": false,
+    "wrong_run_marker_count": 0
+  },
+  "audit": {
+    "admitted": true,
+    "build_copy_observed": false,
+    "build_player": false,
+    "editor_only": true,
+    "event_invoked": false,
+    "game_runtime": false,
+    "gate_counts": {
+      "METHOD_SIGNATURE": 1
+    },
+    "listener_count_histogram": {
+      "1": 1
+    },
+    "malformed": 0,
+    "original_project": true,
+    "owner_sdk_validation_markers": 1,
+    "run_id": "48373504255-1",
+    "summary": {
+      "admitted": 0,
+      "dirty": 0,
+      "matched": 1,
+      "preloaded": 0,
+      "scenes": 40,
+      "unavailable": 0
+    },
+    "white_mesh_repair_verified": false,
+    "wrong_run": 0
+  },
+  "tools": [
+    "RAFT_INDEPENDENT_MENU_TOOLS phase=source pass=true ubuntu_noble=true official_https=true",
+    "RAFT_INDEPENDENT_MENU_TOOLS phase=pip pass=true",
+    "RAFT_INDEPENDENT_MENU_TOOLS phase=apt_update pass=true https_only=true",
+    "RAFT_INDEPENDENT_MENU_TOOLS phase=apt_install pass=true",
+    "RAFT_INDEPENDENT_MENU_TOOLS phase=verify pass=true packages=8",
+    "RAFT_INDEPENDENT_MENU_TOOLS_END phase=complete exit=0"
+  ],
+  "artifact": {
+    "id": 16333191535,
+    "size_bytes": 2320,
+    "sha256": "bf8e6719097b9afd86905d344eee09de683aa8d39f22c59bd95e4ed2184909e4",
+    "archive_opened": false
+  },
+  "cleanup": true,
+  "game_runtime": false,
+  "build_player": false,
+  "white_mesh_repair_verified": false
+}
