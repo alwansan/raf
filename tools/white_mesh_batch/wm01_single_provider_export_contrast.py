@@ -93,7 +93,7 @@ def select_pixel_materials(rows,refs,source,physical,slots,selected):
         except Exception:continue
     return pre.select({0:group},slots,set())
 
-def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,states,eligible,selection,baseline,o,*,batch_plan=None,combined_plan=None):
+def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,states,eligible,selection,baseline,o,*,batch_plan=None,combined_plan=None,focus_plan=None,admission_hook=None):
     need(all(baseline.get(k)==v for k,v in EXPECTED.items()))
     name,first_rows=selection;first_rows=set(first_rows)
     need(len(first_rows)==86 and sum(slots[k] for k in first_rows)==14528 and audit.stream_name(name)==name)
@@ -106,8 +106,18 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
     free=shutil.disk_usage(project).free
     cap=min(audit.MAX_PROVIDER,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
-    need(batch_plan is None or combined_plan is None)
-    if combined_plan is not None:
+    need(sum(x is not None for x in (batch_plan,combined_plan,focus_plan))<=1)
+    need((focus_plan is None)==(admission_hook is None))
+    if focus_plan is not None:
+        batches,rows,selected=focus_plan(name,first_rows,first_targets,refs,slots,states,eligible,source.records)
+        batches=[set(x) for x in batches];names=set().union(*batches);rows=set(rows);selected=set(selected)
+        need(1<=len(batches)<=3 and len(names)==sum(map(len,batches))<=8 and len(rows)==4 and rows<=set(refs))
+        need(selected=={k for k,v in states.items() if v[0]=="stream_not_in_export_input" and v[1] in names} and all(eligible[k]=="no_registered_guid" for k in selected))
+        need(all(refs[k]&selected and all(eligible[t] in ("no_registered_guid","png_importer") and (states[t][0] in audit.READY or t in selected) for t in refs[k]) for k in rows))
+        need(all(0<sum(source.records["Raft_Data/"+n][1] for n in batch)<=audit.MAX_PROVIDER for batch in batches))
+        cap=min(3928964048,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+        o.update(contrast_high_use_focus=True,contrast_acquisition_batches=len(batches),contrast_total_scope_budget_bytes=cap)
+    elif combined_plan is not None:
         batches,rows,selected,pixel_rows=combined_plan(name,first_rows,first_targets,refs,slots,states,eligible,source.records)
         batches=[set(x) for x in batches];names=set().union(*batches);rows=set(rows);selected=set(selected);pixel_rows=set(pixel_rows)
         need(len(batches)==3 and len(names)==sum(map(len,batches))==8 and rows==set(refs) and len(rows)==356 and pixel_rows<=rows)
@@ -133,7 +143,7 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     new_input=ROOT/"input";shutil.copytree(original,new_input)
     new_folder=new_input/"Raft_Data";need(folder_inventory(new_folder,source.records)==before)
     o["phase"]="contrast_acquire_pinned_providers"
-    if combined_plan is None:batches=[names]
+    if combined_plan is None and focus_plan is None:batches=[names]
     authenticated=0
     for i,batch in enumerate(batches):
         work=ROOT/"acquire"/str(i);work.mkdir(mode=0o700)
@@ -219,6 +229,9 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     o.update(count,contrast_pixel_test_materials=len(chosen),contrast_pixel_test_distinct_targets=n,contrast_pixel_budget=budget,contrast_pixel_exact_materials=passed,contrast_pixel_newly_restored_targets=sum(k in selected and v in ("RAW_MATCH","SOURCE_DECLARED_UNPACK_MATCH") for k,v in tested.items()))
     if combined_plan is not None:
         o.update(contrast_combined_all_targets_present=all(v=="png_importer" for v in physical.values()),contrast_combined_all_materials_closed=complete==set(refs),contrast_cross_batch_materials_closed=len(complete&pixel_rows),contrast_cross_batch_pixel_materials_exact=passed)
+    if admission_hook is not None:
+        o["phase"]="contrast_high_use_scene_readiness"
+        admission_hook(new_source,new_project,ww,bb,tt,key,matptr,complete,refs,slots,tested,o)
     o["phase"]="contrast_final_rehash"
     need(folder_inventory(folder,source.records)==before and folder_inventory(new_folder,source.records)==after)
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
