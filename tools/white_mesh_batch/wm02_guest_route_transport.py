@@ -115,14 +115,14 @@ assert q["layer_disabled_exact"] is (q["arm"]=="baseline")
 assert q["layer_observed_exact"] is (q["arm"]=="observed")''')
     return s
 
-def stage(out):
+def stage(out,*,view_index=0):
     history();coverage.stage_runtime(out)
-    (out/prior.PLAYER).write_text(windows.player_source())
+    (out/prior.PLAYER).write_text(windows.player_source(view_index=view_index))
     t=out/prior.TRANSPORT;t.write_text(transport_source(t.read_text()))
     subprocess.run(["bash","-n",str(t)],check=True)
 
-def prepare(a):
-    actual_history();guest.prepare(a)
+def prepare(a,*,case_index=0):
+    actual_history();guest.prepare(a,case_index=case_index)
     need(not a.observed.exists());a.observed.mkdir(mode=0o700)
     for f in (*guest.bridge.FILES,"input.json"):
         shutil.copyfile(a.guest/f,a.observed/f)
@@ -135,8 +135,10 @@ def layer_gate(q,d,build,run,arm,digest):
     need(all(q[k] is True for k in ("process_exit_observed","clean_exit","four_input_byte_comparisons","raster_pulled","trace_pulled")))
     need(q["layer_disabled_exact"] is (arm=="baseline") and q["layer_observed_exact"] is (arm=="observed"))
 
-def verify(a,o):
-    actual_history();historical=actual_raster_history();packet,sources=guest.expected_packet(a);build=coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
+def verify(a,o,*,case_index=0,view_index=0,historical=None):
+    actual_history();need((case_index==0 and view_index==0 and historical is None) or (1<=case_index<=11 and view_index in (0,1) and historical is not None))
+    if historical is None:historical=actual_raster_history()
+    packet,sources=guest.expected_packet(a,case_index=case_index);build=coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
     expected=load(a.guest/"input.json");need(expected==packet==load(a.observed/"input.json"))
     digest=sha(a.layer.read_bytes());o["phase"]="transport"
     for arm,folder in (("baseline",a.guest),("observed",a.observed)):
@@ -145,12 +147,14 @@ def verify(a,o):
     need((a.guest/"input.json").read_bytes()==(a.observed/"input.json").read_bytes())
     o["phase"]="layer_raster_comparison"
     ar=load(a.guest/"receipt.json");br=load(a.observed/"receipt.json")
-    for r in (ar,br):need(r["android_player"] is r["linear"] is True and r["unity_version"]=="2021.3.45f2" and r["case_index"]==0 and r["width"]==r["height"]==coverage.SIZE)
+    for r in (ar,br):need(r["android_player"] is r["linear"] is True and r["unity_version"]=="2021.3.45f2" and r["case_index"]==case_index and r["width"]==r["height"]==coverage.SIZE)
     ab=(a.guest/"traced-raster.rgba").read_bytes();bb=(a.observed/"traced-raster.rgba").read_bytes()
-    o.update(windows.compare_raster(packet,ar,br,ab,bb,sha((a.guest/"input.json").read_bytes())))
+    o.update(windows.compare_raster(packet,ar,br,ab,bb,sha((a.guest/"input.json").read_bytes()),view_index=view_index))
     rows=guest.raster.measure(ar["arms"],ab)
     o["historical_count_level_raster_exact"]=rows==historical["views"];o["historical_raw_frames_exact_claimed"]=False
     need(o["historical_count_level_raster_exact"])
+    if case_index:
+        o.update(case_index=case_index,marked_view=view_index,baseline_white_positions=rows[view_index]["baseline"]["exact_white"],candidate_black_positions=rows[view_index]["coverage"]["baseline_white_to_candidate_black_same_pixel"],candidate_visible_both_views=all(x["coverage"]["candidate_union"]>0 for x in rows))
     o["actual_guest_draw"]=True
     o["phase"]="capture_archive"
     a_files=previous.archive(a.guest/"trace.tar");b_files=previous.archive(a.observed/"trace.tar");need(not a_files)
