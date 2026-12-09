@@ -1,0 +1,41 @@
+{
+  "status": "PREPARED_POSTFX_RETAINED_INSTALL_AUTHORED_CONTROLS",
+  "date": "2026-12-09",
+  "base": "62756007589268e679bcfb3dc95a3a030c11ae07",
+  "source": "scripts/gt_install_exact_postfx_shaders.py",
+  "transaction_source": "scripts/gt_original_postfx_same_export_transaction.py",
+  "prior_transaction_blob": "04f61b6070b67de039104fc5df2414dfe912f20d",
+  "tests": "tests/test_gt_install_exact_postfx_shaders.py",
+  "workflow": ".github/workflows/raft-gt-postfx-retained-install-controls.yml",
+  "planned_new_controls": 14,
+  "retained_controls": [
+    11,
+    8
+  ],
+  "scope": "Keep default transaction rollback behavior unchanged; explicit retained install only with complete source/trace selection, original 14 GUID-linked shaders, no fallbacks, exact planned whole-export delta, exact backup and metadata, source/trace rehash inside rollback-capable guard; separate entrypoint requires actual successful exact same-export Unity receipt of run48227913908 with 43 immutable payload files, 14 exact imported GUID/fileIDs before and after, all 14 Vulkan objects and 69 ordered passes, no errors. Authored controls only, no original or Unity repeat. Do not wire native workflow until actual proof and controls pass.",
+  "current_exact_export": {
+    "run": 48227913908,
+    "job": 148044149999,
+    "head": "62756007589268e679bcfb3dc95a3a030c11ae07",
+    "completed_steps": 13,
+    "active_step": 14,
+    "plan_guard": 48227913843,
+    "runner_guard": 48227913862,
+    "status": "in_progress_at_observation"
+  },
+  "native_workflow_audit": {
+    "path": ".github/workflows/raft-unity-editor-android-import.yml",
+    "blob": "2852478a8ade78ba30b9c6b849b4085479158519",
+    "existing": "restore_postfx_shaders + restore_postfx_compute; shader helper may generate vendor fallback when missing",
+    "source_root": "$RUNNER_TEMP/input/Raft_Data",
+    "trace": "$RUNNER_TEMP/private-export-lineage.json",
+    "project": "$RUNNER_TEMP/project/ExportedProject",
+    "zip2": "zip2-original",
+    "changed": false
+  },
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

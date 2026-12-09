@@ -68,7 +68,8 @@ def restore_candidates(project):
         if m is not None and m[1].startswith("Hidden/Post FX/"):helper[m[1]].append(p)
     return dict(result),dict(helper)
 
-def transaction(project,backup,paths,vendor,includes,license,observer=None):
+def transaction(project,backup,paths,vendor,includes,license,observer=None,retain_installed=False):
+    need(type(retain_installed) is bool and (not retain_installed or callable(observer)),"retained_commit_guard")
     need(project.is_absolute() and backup.is_absolute() and not backup.exists() and not backup.is_relative_to(project),"transaction_scope")
     need(set(paths)==set(vendor) and all(p.is_relative_to(project/"Assets") for p in paths.values()),"transaction_population")
     selected={k:[p] for k,p in paths.items()};actual,helper=restore_candidates(project)
@@ -114,28 +115,30 @@ def transaction(project,backup,paths,vendor,includes,license,observer=None):
             need(snapshot(project)==(expected,dirs|newdirs),"observer_mutated_export")
         success=True
     finally:
-        # Restore only bytes known to be ours or the exact original. Never
-        # erase an unrecognized conflict; preserve external backup on failure.
-        for p,b in originals.items():
-            safe(p);current=p.read_bytes()
-            need(current in (b,changed[p]),"rollback_conflict")
-            if current!=b:p.write_bytes(b)
-            need(p.read_bytes()==b and Path(str(p)+".meta").read_bytes()==meta[p],"rollback_meta")
-        for p,v in additions.items():
-            safe(p)
-            if p.exists():
-                need(p.is_file() and p.read_bytes()==v,"rollback_addition_conflict");p.unlink()
-        for r in sorted(newdirs,key=lambda x:(x.count("/"),x),reverse=True):
-            p=project/r;safe(p)
-            if p.exists():p.rmdir()
-        need(snapshot(project)==before,"rollback_snapshot")
+        if not (success and retain_installed):
+            # Restore only bytes known to be ours or the exact original. Never
+            # erase an unrecognized conflict; preserve external backup on failure.
+            for p,b in originals.items():
+                safe(p);current=p.read_bytes()
+                need(current in (b,changed[p]),"rollback_conflict")
+                if current!=b:p.write_bytes(b)
+                need(p.read_bytes()==b and Path(str(p)+".meta").read_bytes()==meta[p],"rollback_meta")
+            for p,v in additions.items():
+                safe(p)
+                if p.exists():
+                    need(p.is_file() and p.read_bytes()==v,"rollback_addition_conflict");p.unlink()
+            for r in sorted(newdirs,key=lambda x:(x.count("/"),x),reverse=True):
+                p=project/r;safe(p)
+                if p.exists():p.rmdir()
+            need(snapshot(project)==before,"rollback_snapshot")
     need(success,"transaction_incomplete")
     return dict(transaction_executed=True,original_shader_replacements=len(paths),exact_backup_pairs=backup_count,
                 original_meta_pairs_unchanged=len(meta),vendor_includes_added=len(includes),vendor_notices_added=1,
                 no_generated_fallbacks=True,full_project_snapshot_exact_except_planned=True,
-                full_project_byte_exact_rollback=True,original_shader_program_bytes_verified=False)
+                full_project_byte_exact_rollback=not retain_installed,original_shader_program_bytes_verified=False)
 
-def run(a,observer=None):
+def run(a,observer=None,retain_installed=False):
+    need(type(retain_installed) is bool,"retained_commit_guard")
     import UnityPy
     records=manifest(a.zip2);pins={};original=defaultdict(list);keys={};n=0
     vendors,includes,license=sources(json.loads(a.vendor_manifest.read_text(encoding="utf-8")),download)
@@ -178,9 +181,22 @@ def run(a,observer=None):
            original_shader_program_bytes_verified=False,unity=False,production=False,device=False,XAPK=False)
     actual,helper=restore_candidates(a.project)
     q["vendor_restore_selection_exact"]=actual==helper=={k:[p] for k,p in paths.items()} and set(paths)==set(vendors)
-    if counts[6]==14 and q["vendor_restore_selection_exact"]:
-        q.update(transaction(a.project,a.backup,paths,vendors,includes,license,observer=observer))
-    need(all(fingerprint(p)==pin for p,pin in pins.items()) and fingerprint(a.trace)==trace_pin,"source_rehash")
+    def source_rehash():
+        need(all(fingerprint(p)==pin for p,pin in pins.items()) and fingerprint(a.trace)==trace_pin,"source_rehash")
+    if retain_installed:
+        # A retained install is possible only after all original Shader48
+        # targets are admitted. Rehash the immutable sources INSIDE the
+        # rollback-capable transaction, before allowing it to commit.
+        need(counts==[0,0,0,0,0,0,14] and q["vendor_restore_selection_exact"],"retained_target_admission")
+        def confirm(*args):
+            if observer is not None:observer(*args)
+            source_rehash()
+        q.update(transaction(a.project,a.backup,paths,vendors,includes,license,observer=confirm,retain_installed=True))
+        q.update(status="INSTALLED_ORIGINAL_POSTFX_EXACT_EXPORT_VENDOR_PROGRAMS",installation_retained=True)
+    else:
+        if counts[6]==14 and q["vendor_restore_selection_exact"]:
+            q.update(transaction(a.project,a.backup,paths,vendors,includes,license,observer=observer))
+        source_rehash()
     q["source_and_trace_rehashed"]=True;return q
 
 class Controls(unittest.TestCase):

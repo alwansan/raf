@@ -1,0 +1,41 @@
+name: GT exact PostFX retained installation authored controls (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-retained-install-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_gt_install_exact_postfx_shaders.py
+            /tools/gt_postfx_exact_export_android_bundle/
+            /tools/gt_postfx_vendor_android_bundle/
+            /config/
+      - name: Verify exact retained transaction and evidence admission without original assets
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/restore_tmp_shaders.py)" = 2e7d4324320faf130559f4b23148fc0f4faa598c
+          test "$(git hash-object scripts/restore_postfx_shaders.py)" = 44f8b44be9e52e49eee0fd1b4840676a08c98f8f
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -B -m scripts.gt_original_postfx_same_export_transaction --selftest
+          python3 -B -m tools.gt_postfx_exact_export_android_bundle.audit selftest
+          python3 -B -m unittest discover -s tests -p test_gt_install_exact_postfx_shaders.py -v
+          echo GT_POSTFX_RETAINED_INSTALL_AUTHORED_CONTROLS_PASS=14
+          test ! -e Raft
