@@ -96,6 +96,7 @@ namespace RaftIndependentProof
 
         public static void Run(string run)
         {
+            EditorSettings.serializationMode=SerializationMode.ForceText;
             MakeFixtures();
             var prior=EditorSceneManager.OpenScene(Prior,OpenSceneMode.Single);
             var saved=EditorSceneManager.GetSceneManagerSetup();
