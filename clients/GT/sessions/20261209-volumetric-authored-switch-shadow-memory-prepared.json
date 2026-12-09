@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_AUTHORED_SWITCH_SHADOW_MEMORY",
+  "date": "2026-12-09",
+  "head": "3a2d1a7276b7e69a4c39225240e8d0381b557d36",
+  "run": 48385058227,
+  "source": "tools/gt_volumetric_unity/authored_switch_shadow_memory.py",
+  "source_blob": "20c4e2cd34c14e7d5c27f472fa5c724d9cd83f45",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-switch-shadow-memory.yml",
+  "workflow_blob": "541ff9057664d7c45eed1bac79a362df79a05822",
+  "superseded_prepared_run": 48385014048,
+  "superseded_head": "1ad7e720f3cb3641f62b15f5e320ac5f1e997f3e",
+  "correction": "Independent verifier expected 10 blocked probes instead of the actual eleven explicit negative probes; count corrected, no change to analyzer or acceptance rules. First run still in progress at observation, no result inferred.",
+  "prior_original_run": 48382879109,
+  "prior_authored_run": 48376951031,
+  "expected": {
+    "certified_sites": 3,
+    "positive_probes": 7,
+    "positive_probe_lanes": 19,
+    "blocked_probes": 11,
+    "unchanged_probes": 2
+  },
+  "scope": "Validate authored Vulkan1.1 fixtures, exact previous calibration replay, explicit certified-call site scope, only non-executable shadow instruction view; historical memory helper unchanged and no call-return edge added. Preserve baseline and independently verify positive and negative probes. No ZIP2 or Unity.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
