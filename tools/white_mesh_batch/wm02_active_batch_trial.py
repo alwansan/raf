@@ -79,40 +79,43 @@ def stage_player(out):
     s=prior.replace(s,'q.case_index==0','q.case_index>0&&q.case_index<=11')
     p.write_text(s);subprocess.run(["bash","-n",str(out/prior.TRANSPORT)],check=True)
 
-def select(a,o):
+def select(a,o,*,selection=None):
     s,rows=stage_gate(a);r=load(a.router_verify)
     need(r["status"]==aba.router.OBSERVED and r["run_id"]==a.run_id and r["wm02_exact_integrated_shader_admitted"])
     need(r["wm02_router_totals"]["decoded"]==r["wm02_router_totals"]["calibrated_graph"]==31 and r["wm02_router_totals"]["metadata_exact"]==93)
-    selected=choose(rows,s["wm02_active_batch_cases"])
+    selected=choose(rows,s["wm02_active_batch_cases"]) if selection is None else selection(s,rows)
+    need(type(selected) is list and 0<=len(selected)<=LIMIT and len(set(selected))==len(selected))
+    need(all(type(i) is int and 1<=i<=11 and rows[i]["status"]=="packet_ready" for i in selected))
     need(not aba.ROUTER_PRIVATE.exists() and not aba.ROUTER_PROJECT.exists())
     aba.router.PRIVATE.rename(aba.ROUTER_PRIVATE);aba.router.PROJECT.rename(aba.ROUTER_PROJECT)
     o.update(status="PREPARED_WM02_ACTIVE_BATCH_TRIAL_PLAN",phase="complete",selected_ordinals=selected,selected_new_pairs=len(selected),
         all_ready_new_pairs=s["wm02_active_batch_new_packets"],deferred_ready_new_pairs=s["wm02_active_batch_new_packets"]-len(selected),reference_catalog_pairs=31)
 
-def case_projection(a):
+def case_projection(a,*,selection=None):
     s,rows=stage_gate(a);plan=load(a.plan)
     need(plan["status"]=="PREPARED_WM02_ACTIVE_BATCH_TRIAL_PLAN" and plan["run_id"]==a.run_id)
-    selected=choose(rows,s["wm02_active_batch_cases"]);need(plan["selected_ordinals"]==selected)
+    selected=choose(rows,s["wm02_active_batch_cases"]) if selection is None else selection(s,rows)
+    need(plan["selected_ordinals"]==selected and type(selected) is list and len(set(selected))==len(selected))
     need(type(a.trial) is int and 1<=a.trial<=LIMIT and a.trial<=len(selected))
     i=selected[a.trial-1];row=rows[i];safe=s["wm02_active_batch_cases"][i]
     need(row["status"]==safe["status"]=="packet_ready")
     return dict(s,wm02_active_packet_input_sha256=row["input_sha256"],wm02_active_packet_depth=safe["depth"],
         wm02_active_packet_retained_documents=safe["documents"],wm02_active_packet_files=safe["files"],wm02_active_packet_texture_count=safe["textures"]),i
 
-def prepare_case(a,o):
-    s,i=case_projection(a);o["case_index"]=i
+def prepare_case(a,o,*,selection=None):
+    s,i=case_projection(a,selection=selection);o["case_index"]=i
     private=scope.ROOT/("case-%02d"%i);project=scope.ROOT/("project-%02d"%i)
     need(not aba.active.PRIVATE.exists() and not aba.active.PROJECT.exists())
     aba.prepare_case(a,o,s,private,project,aba.ROUTER_PRIVATE)
     private.rename(aba.active.PRIVATE);project.rename(aba.active.PROJECT)
 
-def verify_case(a,o):
-    s,i=case_projection(a);o["case_index"]=i
+def verify_case(a,o,*,selection=None):
+    s,i=case_projection(a,selection=selection);o["case_index"]=i
     need(load(a.prepare)["case_index"]==i)
     aba.verify_case(a,o,s)
 
-def guest_case(a,o,prepare):
-    s,i=case_projection(a);o["case_index"]=i
+def guest_case(a,o,prepare,*,selection=None):
+    s,i=case_projection(a,selection=selection);o["case_index"]=i
     need(load(a.bundle_verify)["case_index"]==load(a.aba_prepare)["case_index"]==i)
     if prepare:
         guest.prepare(a,case_index=i);o.update(status="PREPARED_WM02_BATCH_GUEST",phase="complete")
