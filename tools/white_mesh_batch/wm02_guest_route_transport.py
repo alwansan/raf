@@ -135,7 +135,7 @@ def layer_gate(q,d,build,run,arm,digest):
     need(all(q[k] is True for k in ("process_exit_observed","clean_exit","four_input_byte_comparisons","raster_pulled","trace_pulled")))
     need(q["layer_disabled_exact"] is (arm=="baseline") and q["layer_observed_exact"] is (arm=="observed"))
 
-def verify(a,o,*,case_index=0,view_index=0,historical=None):
+def verify(a,o,*,case_index=0,view_index=0,historical=None,audit=None):
     actual_history();need((case_index==0 and view_index==0 and historical is None) or (1<=case_index<=11 and view_index in (0,1) and historical is not None))
     if historical is None:historical=actual_raster_history()
     packet,sources=guest.expected_packet(a,case_index=case_index);build=coverage.build_gate(a.build,a.thread,a.run_id,a.apk)
@@ -174,9 +174,14 @@ def verify(a,o,*,case_index=0,view_index=0,historical=None):
     shader=res.ptr(mat,mat.read_typetree()["m_Shader"],"Shader")
     tree=shader.read_typetree();need(list(tree["platforms"])==[18])
     (platform,segment),=list(aba.router.decoded_platforms(tree));need(platform==18)
-    actual=routes.actual_catalog(rp,tree["m_ParsedForm"],aba.router.records(segment),a.decoder)
+    actual_entries=aba.router.records(segment)
+    actual=routes.actual_catalog(rp,tree["m_ParsedForm"],actual_entries,a.decoder)
     saved=set(packet["arms"][1]["materials"][0]["keywords"])
     o.update(windows.attribute(rows,total,rp,ref,actual,saved,reg))
+    if audit is not None:
+        need(case_index!=0 and callable(audit) and o["candidate_catalog_pair_matched"] and o["candidate_route"]["unique_projected_key"])
+        o["phase"]="selected_route_private_audit"
+        o["selected_route_audit"]=audit(packet,rp,actual,rows,b_files,tree["m_ParsedForm"],actual_entries,mat.read_typetree())
     o.update(status=STATUS,phase="complete",source_registry_count=len(reg),reference_catalog_pairs=len(ref),actual_scene_catalog_pairs=len(actual),
         clean_exit_both=True,layer_configuration_exact_both=True,actual_guest_draw=True)
 
