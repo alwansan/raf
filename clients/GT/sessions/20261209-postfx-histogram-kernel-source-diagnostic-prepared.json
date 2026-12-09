@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_KERNEL_SOURCE_DIAGNOSTIC",
+  "date": "2026-12-09",
+  "base": "81a18cafd32bed332978a0ff9f645a26a91f7e02",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-kernel-source-diagnostic.yml",
+  "source": "scripts/gt_postfx_histogram_kernel_source_diagnostic.py",
+  "prior_actual": "clients/GT/sessions/20261209-postfx-retained-export-histogram-actual-48231639890.json",
+  "prior_blob": "a36a7cc9be48edf123f0bc555102a57305b6ef3e",
+  "scope": "Prior retained shader install independently PASS 14/14, no replay. Diagnose actual source_kernels mismatch using only 3 pinned compute owners 236709884B/9 exact objects, unique EyeHistogram target. Report original kernel count/name exact/case-only/unknown aggregate, order and workgroup partition, valid DXBC count, never admit alias or migrate. 8 authored new controls + prior 9. No full export/Unity/device/XAPK.",
+  "planned_new_controls": 8,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

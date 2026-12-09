@@ -1,0 +1,114 @@
+name: GT original EyeHistogram kernel admission diagnosis (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-histogram-kernel-source-diagnostic.yml
+permissions:
+  contents: read
+jobs:
+  histogram-kernel-diagnostic:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_postfx_histogram_kernel_source_diagnostic.py
+            /clients/GT/sessions/20261209-postfx-retained-export-histogram-actual-48231639890.json
+            /scripts/__init__.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /tests/test_gt_compute_typed_program_census.py
+      - name: Verify exact authored files and source-free controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object tests/test_gt_compute_typed_program_census.py)" = 0edc4077b1623a451b69b4728cdcc8c54487b187
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-retained-export-histogram-actual-48231639890.json)" = a36a7cc9be48edf123f0bc555102a57305b6ef3e
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261209-postfx-retained-export-histogram-actual-48231639890.json"))
+          assert r["run"]==48231639890 and r["retained_shader_independent_pass"] and r["histogram_failure"]=="source_kernels" and not r["histogram_migration_executed"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_compute_typed_program_census.py -v
+          python3 -B -m scripts.gt_postfx_histogram_kernel_source_diagnostic --selftest
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+      - name: Obtain the exact three original compute owners (not full graphics)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-histogram-kernel-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+      - name: Authenticate exact original histogram kernel mismatch
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-histogram-kernel"
+          mkdir "$p" "$p/safe"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-histogram-kernel-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_SOURCE_ADMISSION_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_postfx_histogram_kernel_source_diagnostic --source "$p/source/Raft/Raft_Data" --zip2 gt-histogram-kernel-zip2 --out "$p/safe/result.json"
+      - name: Independently verify bounded mismatch population
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-histogram-kernel/safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_POSTFX_HISTOGRAM_ORIGINAL_KERNEL_DIAGNOSTIC"
+          assert (q["original_owners"],q["original_source_bytes"],q["original_objects_authenticated"],q["exact_named_source_objects"])==(3,236709884,9,1)
+          n=q["original_kernel_count"]
+          assert 1<=n<=64 and 1<=q["distinct_kernel_names"]<=n
+          assert len(q["exact_vendor_name_counts"])==len(q["case_only_vendor_name_counts"])==2
+          assert sum(q["exact_vendor_name_counts"])+sum(q["case_only_vendor_name_counts"])+q["unmatched_name_count"]==n
+          assert len(q["workgroup_counts"])==4 and sum(q["workgroup_counts"])==n
+          assert len(q["exact_named_workgroup_matches"])==2 and all(0<=x<=y for x,y in zip(q["exact_named_workgroup_matches"],q["exact_vendor_name_counts"]))
+          assert 0<=q["valid_direct_dxbc_entries"]<=n
+          assert not q["prior_strict_admission_would_pass"] and (n!=2 or not q["exact_vendor_name_set"])
+          assert q["source_rehashed"] and all(q[k] is False for k in ("original_identifiers_exported","kernel_alias_admitted","migration","unity","production","device","XAPK"))
+          print("GT_POSTFX_HISTOGRAM_KERNEL_DIAGNOSTIC_INDEPENDENT_PASS")
+          PY
+      - name: Scrub all original files
+        if: always()
+        run: |
+          rm -rf -- gt-histogram-kernel-zip2 "$RUNNER_TEMP/gt-histogram-kernel/source"
+          rm -f -- "$RUNNER_TEMP/gt-histogram-kernel/stage.log" "$RUNNER_TEMP/gt-histogram-kernel/stage.json"
+          test ! -e gt-histogram-kernel-zip2 && test ! -e "$RUNNER_TEMP/gt-histogram-kernel/source"
+          echo GT_POSTFX_HISTOGRAM_KERNEL_DIAGNOSTIC_CLEANUP_PASS
+      - name: Retain fixed aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-postfx-histogram-kernel-diagnostic-safe
+          path: ${{ runner.temp }}/gt-histogram-kernel/safe/result.json
+          if-no-files-found: error
+          retention-days: 14
