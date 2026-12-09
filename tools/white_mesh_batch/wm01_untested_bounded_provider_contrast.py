@@ -31,11 +31,19 @@ def plan(records,chosen,cap,summary):
     need(sum(p[1] for p in pins.values())==EXPECTED["overlap_best_batch_provider_bytes"]<=min(cap,overlap.CAP))
     return pins
 
-def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress):
-    need(len(rows)==48 and sum(slots[k] for k in rows)==1872 and all(cats[k] in dep.CATS[:2] for k in rows))
+def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None):
+    # Default is the original immutable first-batch contract. A disjoint
+    # caller independently reidentifies the first batch and passes its exact
+    # remaining source identity partition and verified byte requirements.
+    if disjoint_plan is None:
+        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=48,1872,3,112,109
+    else:
+        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=disjoint_plan
+        need(0<=expect_rows<=22 and 0<=expect_slots<=304 and expect_providers==4 and expect_targets==60 and 0<=expect_used<=60)
+    need(len(rows)==expect_rows and sum(slots[k] for k in rows)==expect_slots and all(cats[k] in dep.CATS[:2] for k in rows))
     keys=set(physical);need(len(keys)==188 and set(states)==keys)
     selected={k for k in keys if physical[k]=="no_registered_guid" and states[k][0]=="stream_not_in_export_input" and states[k][1] in chosen}
-    used=set().union(*(refs[k] for k in rows));need(len(used&selected)==109)
+    used=set().union(*(refs[k] for k in rows));need(len(selected)==expect_targets and len(used&selected)==expect_used)
     need(all(all(physical[k] in ("png_importer","no_registered_guid") and (states[k][0] in audit.READY or k in selected) for k in refs[mk]) for mk in rows))
     original=source.a.original;folder=original/"Raft_Data"
     before=single.folder_inventory(folder,source.records);need(set(p.name for p in original.iterdir())=={"Raft_Data"})
@@ -43,10 +51,15 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     free=shutil.disk_usage(project).free
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
     cap=min(overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
-    pins=plan(source.records,chosen,cap,summary)
+    if disjoint_plan is None:pins=plan(source.records,chosen,cap,summary)
+    else:
+        need(len(chosen)==4 and all(audit.stream_name(n)==n for n in chosen))
+        pins={n:source.records["Raft_Data/"+n] for n in chosen}
+        need(all(0<p[1]<=overlap.CAP for p in pins.values()))
+        need(sum(p[1] for p in pins.values())==1774031824<=min(cap,overlap.CAP))
     need(not set(pins)&set(before) and not ROOT.exists())
     progress["phase"]="untested_contrast_acquire"
-    o.update(untested_selected_materials=48,untested_selected_source_slots=1872,untested_selected_missing_targets=len(selected),untested_selected_used_missing_targets=109,untested_selected_provider_count=3,untested_selected_provider_bytes=sum(p[1] for p in pins.values()))
+    o.update(untested_selected_materials=expect_rows,untested_selected_source_slots=expect_slots,untested_selected_missing_targets=len(selected),untested_selected_used_missing_targets=expect_used,untested_selected_provider_count=expect_providers,untested_selected_provider_bytes=sum(p[1] for p in pins.values()))
     ROOT.mkdir(mode=0o700);(ROOT/"acquire").mkdir(mode=0o700)
     new_input=ROOT/"input";shutil.copytree(original,new_input);new_folder=new_input/"Raft_Data"
     need(single.folder_inventory(new_folder,source.records)==before)
@@ -102,10 +115,10 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
                 counts["untested_"+cats[mk]+"_closed_materials"]+=1
                 counts["untested_"+cats[mk]+"_closed_slots"]+=slots[mk]
         except Exception:counts["untested_material_edges_unproved"]+=1
-    o.update(counts);need(counts["untested_material_edges_exact"]+counts["untested_material_edges_unproved"]==48)
+    o.update(counts);need(counts["untested_material_edges_exact"]+counts["untested_material_edges_unproved"]==expect_rows)
     progress["phase"]="untested_contrast_bounded_top_pixels"
     tested={};passed=0;pixel_slots=0;counts=Counter()
-    samples,budget,n=single.select_pixel_materials(complete,refs,new_source,current,slots,selected)
+    samples,budget,n=single.select_pixel_materials(complete,refs,new_source,current,slots,selected) if complete else ([],0,0)
     for _,row in samples:
         mk=row["key"]
         for k in sorted(refs[mk]):
@@ -127,7 +140,7 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
     o.update(untested_input_exact_additions=True,untested_both_inputs_rehashed=True,untested_both_exports_unchanged=True,untested_distinct_export_instances=True,untested_source_identity_rejoined=True,untested_full_mip_sampler_import_verified=False,untested_installation_admitted=False,untested_provider_acquired=True)
 
-def main():
+def main(*,partition_hook=None,history_hook=None,status=STATUS):
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -139,20 +152,23 @@ def main():
             def project(*p):
                 key=p[4]
                 def planning(*q):
-                    planned.update(overlap.inspect(*q,selection_hook=lambda *z:observe(a,actual,key,*z)))
+                    if partition_hook is None:planned.update(overlap.inspect(*q,selection_hook=lambda *z:observe(a,actual,key,*z)))
+                    else:planned.update(overlap.inspect(*q,partition_hook=lambda *z:partition_hook(a,actual,key,*z)))
                 extra.update(dep.inspect(*p,planning_hook=planning))
             return domain.inspect(*args,projection_hook=project)
         captured.update(census.observe(src,chosen,o,measure));o["phase"]="inherited_source_rehash";return base
     try:
-        history();tx.identity_plan=hook
+        history()
+        if history_hook is not None:history_hook()
+        tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and actual["untested_both_inputs_rehashed"] and actual["untested_both_exports_unchanged"])
         need(not set(extra)&set(captured) and not set(planned)&(set(extra)|set(captured)) and not set(actual)&(set(extra)|set(captured)|set(planned)))
-        o.update(captured);o.update(extra);o.update(planned);o.update(actual);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
+        o.update(captured);o.update(extra);o.update(planned);o.update(actual);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:o.update(actual);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_UNTESTED_PROVIDER_CONTRAST "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"]==STATUS else 2
+    return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
