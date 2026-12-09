@@ -131,12 +131,27 @@ for arm in off on;do
   timeout 30 adb shell am start -S -W -n "$pkg/.MainActivity" --ez observed "$observed" >"$p/$arm/launch.log" 2>&1
   grep -qi '^Status: ok' "$p/$arm/launch.log"
   phase="wait_$arm"
+  # exec-out may report transport success before the guest cat has succeeded.
+  # Wait for the exact atomically published terminal bytes, not just adb status.
   deadline=$((SECONDS+90))
+  terminal_state=missing_or_invalid
+  : >"$p/$arm/terminal"
   while ((SECONDS<deadline));do
-    if timeout 5 adb exec-out run-as "$pkg" cat files/terminal >"$p/$arm/terminal" 2>/dev/null;then break;fi
+    if timeout 5 adb shell -T run-as "$pkg" cat files/terminal >"$p/$arm/terminal.tmp" 2>"$p/$arm/terminal-private.log";then
+      if cmp -s "$p/$arm/terminal.tmp" <(printf 'PASS\n');then
+        mv "$p/$arm/terminal.tmp" "$p/$arm/terminal"
+        terminal_state=pass
+        break
+      elif cmp -s "$p/$arm/terminal.tmp" <(printf 'FAIL\n');then
+        mv "$p/$arm/terminal.tmp" "$p/$arm/terminal"
+        terminal_state=fail
+        break
+      fi
+    fi
     sleep 1
   done
-  if [[ "$(cat "$p/$arm/terminal")" != PASS ]];then
+  printf 'WM02_ANDROID_TERMINAL_POLL arm=%s state=%s\n' "$arm" "$terminal_state"
+  if [[ "$terminal_state" != pass ]];then
     for stage in java-stage jni-stage failure-stage;do
       timeout 5 adb exec-out run-as "$pkg" cat "files/$stage" >"$p/$arm/$stage" 2>/dev/null || true
     done
