@@ -60,7 +60,7 @@ def material_gate(m,env):
     numeric=all(v=="MATCH" for v in m["numeric_container_status"].values()) and m["saved_keywords_exact"]
     return bool(complete and numeric),bool(complete and numeric and cc.get("nonnull_pointer_uv_target_missing",0)==0)
 
-def inspect(source,project,w,t,key,matches,hits,details,names,flags,passes,projection,progress):
+def inspect(source,project,w,t,key,matches,hits,details,names,flags,passes,projection,progress,*,planning_hook=None):
     known=details["known_ordered"];exact=details["exact"];sets={tuple(r[2]) for r in known};known_keys={r[0] for r in known}
     old={k for k,s in matches.items() if s in sets};new=set(matches)-old;old_novel=old-known_keys
     slots=Counter(k for _,row in hits.values() for _,k in row)
@@ -138,6 +138,7 @@ def inspect(source,project,w,t,key,matches,hits,details,names,flags,passes,proje
     absent={s[1] for s in storage.values() if s[0]=="stream_not_in_export_input"}
     novel_absent={storage[k][1] for k in novel if storage[k][0]=="stream_not_in_export_input"}
     progress["phase"]="untested_saved_set_exact_material_pointer_reconciliation"
+    planning=set()
     for mk in sorted(mats):
         prefix="new_"+cats[mk];tree,env=mats[mk];ts=refs[mk]
         if mk not in exact:
@@ -159,34 +160,38 @@ def inspect(source,project,w,t,key,matches,hits,details,names,flags,passes,proje
             out[prefix+"_material_physical_closure_exact_slots"]+=slots[mk]
         if edge and ts and all(physical[k] in ("png_importer","no_registered_guid") and storage[k][0] in audit.READY|{"stream_not_in_export_input"} for k in ts):
             out[prefix+"_descriptor_planning_materials"]+=1
-            out[prefix+"_descriptor_planning_slots"]+=slots[mk]
+            out[prefix+"_descriptor_planning_slots"]+=slots[mk];planning.add(mk)
+    if planning_hook is not None:planning_hook(source,project,w,b,prior,refs,cats,slots,physical,storage,planning,progress)
     need(tx.transfer.inventory(project)==snap)
     for part,n in (("shared",len(shared)),("novel",len(novel))):
         for metric in ("trace","physical","storage"):
             need(sum(v for k,v in out.items() if k.startswith("new_"+part+"_"+metric+"_"))==n)
     return dict(out,new_saved_set_scope_materials=89,new_saved_set_scope_slots=2247,new_saved_set_exact_export_materials=88,new_source_material_refs_readable=len(mats),prior_texture_identities_reidentified=len(prior),new_distinct_texture_identities=len(keys),new_shared_prior_texture_identities=len(shared),new_novel_texture_identities=len(novel),new_absent_descriptor_providers=len(absent),new_novel_absent_descriptor_providers=len(novel_absent),new_absent_descriptor_provider_pinned_bytes=sum(source.records["Raft_Data/"+p][1] for p in absent),new_descriptor_only=True,new_provider_history_overlap_verified=False,new_source_pixels_decoded=False,new_providers_acquired=False,new_production_admitted=False)
 
-def main():
+def main(*,planning_hook=None,extra_history=None,status=STATUS):
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
     o=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,physical_phone=False,production_modified=False,original_payload_exported=False,XAPK=False)
-    old=tx.identity_plan;captured={};extra={}
+    old=tx.identity_plan;captured={};extra={};planned={}
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
         def measure(*args):
-            return domain.inspect(*args,projection_hook=lambda *p:extra.update(inspect(*p)))
+            return domain.inspect(*args,projection_hook=lambda *p:extra.update(inspect(*p,planning_hook=None if planning_hook is None else lambda *q:planned.update(planning_hook(*q)))))
         captured.update(census.observe(src,chosen,o,measure));o["phase"]="inherited_source_rehash";return base
     try:
-        history();tx.identity_plan=hook
+        history()
+        if extra_history is not None:extra_history()
+        tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and extra["new_saved_set_scope_materials"]==89)
         need(not set(extra)&set(captured))
-        o.update(captured);o.update(extra);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
-    except Exception as e:o.update(extra);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
+        need(not set(planned)&(set(extra)|set(captured)))
+        o.update(captured);o.update(extra);o.update(planned);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
+    except Exception as e:o.update(extra);o.update(planned);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_UNTESTED_SAVED_SET_DEPENDENCIES "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"]==STATUS else 2
+    return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
