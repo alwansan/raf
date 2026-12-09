@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_ORIGINAL_VOLUMETRIC_EXTRA_PASS_BINDING_JOIN",
+  "date": "2026-12-09",
+  "prior_run": 48278589821,
+  "prior_receipt": "clients/GT/sessions/20261209-volumetric-parameter-layout-actual-48278589821.json",
+  "prior_receipt_blob": "a0114265dcfd37af6c7b999174999d473ef72bfb",
+  "prior_ledger_guard": 48283880559,
+  "prior_ledger_guard_pass": true,
+  "probe": "scripts/gt_volumetric_extra_pass_binding_join.py",
+  "probe_blob": "d6721f7641f44e9b2ef210c571b3bb56c5f59a7d",
+  "workflow": ".github/workflows/raft-gt-volumetric-extra-pass-binding-join.yml",
+  "workflow_blob": "57a94e03689bd48c2e21c2823253ff369c71902a",
+  "retained_controls": 14,
+  "new_controls": 13,
+  "scope": "14 immutable original owners, 165 Shader48, exact ordinal12 pair; replay prior layout without retranslation, common member arrays with strict candidate lanes, independent DXBC declaration identity and bounded arithmetic/SAMPLE operand categories, no claim of full opcode coverage or runtime binding.",
+  "actual_observed": false,
+  "private_names_or_payload_exported": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

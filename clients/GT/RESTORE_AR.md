@@ -251,6 +251,8 @@
 
 - **G5/P08 ordinal12 parameter layout ACTUAL PASS** [48278589821/job148214799626](https://github.com/alwansan/raf/actions/runs/48278589821/job/148214799626), head `3f250a05`, artifact `16269723277`، [الإيصال](sessions/20261209-volumetric-parameter-layout-actual-48278589821.json):14/14 controls،14 owners/488439356B/165 Shader48،2/2 full parameter decode و3/3 CB name/size/slot،compiled slots exact/spans contained لكل مرحلة،Vertex 544B allocations غير مطابقة تمامًا للـcompiled span،Fragment96B exact،16 render-state lines،independent/cleanup/guards48278589792/48278589889 PASS. التالي ربط member arrays الفعلية وtexture/sampler declarations/access spans قبل تركيب مرشح أصلي خاص؛ لا تكرار stage-only translation ولا claim runtime/production/game/device/XAPK؛ G0–G6 مفتوحة.
 
+- **G5/P08 ordinal12 binding join PREPARED** [الإيصال](sessions/20261209-volumetric-extra-pass-binding-join-prepared.json):14 retained+13 new controls،guard48283880559 PASS،exact prior layout replay،common members candidate byte lanes،DXBC SRV/sampler slot join وbounded arithmetic/SAMPLE69 access partition مع unknown/dynamic/unsupported؛لا stage retranslation أو full operand coverage أو runtime/production/game/device/XAPK. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
