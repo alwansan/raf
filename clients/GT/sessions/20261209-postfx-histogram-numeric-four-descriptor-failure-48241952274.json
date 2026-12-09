@@ -1,0 +1,60 @@
+{
+  "status": "ACTUAL_POSTFX_HISTOGRAM_FOUR_DESCRIPTOR_NUMERIC_INCONCLUSIVE",
+  "date": "2026-12-09",
+  "run": 48241952274,
+  "job": 148090914396,
+  "head": "687d5dcf083885adf53912422195bdf6ef6aa5d5",
+  "artifact": 16255720043,
+  "conclusion": "failure",
+  "controls_passed": [
+    12,
+    8
+  ],
+  "native_canary_cases": 2,
+  "native_canary_exact_bins": 128,
+  "plan_guard": 48241952333,
+  "runner_guard": 48241952372,
+  "guards_pass": true,
+  "failed_step": 11,
+  "reason": "vendor_inner_storage",
+  "exit_code": 2,
+  "original_strict_map_pass": true,
+  "public_four_descriptor_map_pass": false,
+  "comparison_dispatches": 0,
+  "unity_bundle_verified": true,
+  "observed_modules": [
+    {
+      "bytes": 6100,
+      "encoding": "raw_spirv",
+      "group": [
+        16,
+        16,
+        1
+      ],
+      "sha256": "9397bc6af24e1681335a5d76f4fce520a2fb964744c33be0930e76dccb85b9d7",
+      "validator_exit": 0
+    },
+    {
+      "bytes": 1408,
+      "encoding": "raw_spirv",
+      "group": [
+        16,
+        1,
+        1
+      ],
+      "sha256": "5b7ed66b5bc369ed60923c48963daa95cf19adf45f762431073268e5c45f0d81",
+      "validator_exit": 0
+    }
+  ],
+  "prior_module_hashes_exact": true,
+  "staged_files_unchanged": 17,
+  "bundle_bytes": 2894,
+  "independent_comparison_pass": false,
+  "private_cleanup_pass": true,
+  "scope_note": "Actual public nested storage member details not emitted; do not infer scalar type, offset, or member shape. Authored four-descriptor calibration passed; original strict map passed before public map rejected. No original/vendor dispatch.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

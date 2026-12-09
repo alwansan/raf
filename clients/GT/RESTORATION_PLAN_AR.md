@@ -1554,3 +1554,8 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 - **G5/P08 public histogram descriptor ACTUAL PASS** [48240652485/job148086592489](https://github.com/alwansan/raf/actions/runs/48240652485)، head e22ef206، artifact16254492953، [الإيصال](sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json):6+6+8 controls،exact prior gather hash،4 descriptors (UBO16,texture2D,sampler,SSBO nested stride4)،سبب descriptor_population مثبت،independent/cleanup/guards PASS. لا dispatch أو مصدر لعبة.
 - **G5/P08 histogram numeric four-descriptor PREPARED** [الإيصال](sessions/20261209-postfx-histogram-numeric-four-descriptor-prepared.json):6 ضوابط جديدة +2 native authored canary cases/128 bins،strict original gate unchanged،vendor exact nested uint+sampler nearest/clamp LOD0 مؤلف،4 workloads x3 arms،لا إنتاج/game/device/XAPK أو all-input equivalence. G0–G6 مفتوحة.
 
+
+
+- **G5/P08 histogram four-descriptor ACTUAL INCONCLUSIVE** [48241952274/job148090914396](https://github.com/alwansan/raf/actions/runs/48241952274)، head687d5dcf، artifact16255720043، [الإيصال](sessions/20261209-postfx-histogram-numeric-four-descriptor-failure-48241952274.json):12+8 controls،native2 cases/128 bins exact،Unity 2/2 exact hashes/17 unchanged،original strict map PASS،vendor_inner_storage exit2 قبل dispatch،cleanup/guards PASS. البنية الداخلية الفعلية غير مثبتة.
+- **G5/P08 raw storage-word ABI PREPARED** [الإيصال](sessions/20261209-postfx-histogram-word-abi-prepared.json):8 ضوابط parser،2 native modules ×2 cases/256 bins،raw SPIR-V SSBO identity + offsets + stride4 + terminal int32 signed/unsigned،gate public قبل تنزيل ZIP2،original strict map unchanged،لا production/game/device/XAPK. G0–G6 مفتوحة.
+

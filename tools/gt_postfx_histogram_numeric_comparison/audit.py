@@ -58,7 +58,7 @@ def reflected_map(j,path):
         need(len(mem)==1 and mem[0].get("type")=="uint" and mem[0].get("offset")==0 and mem[0].get("array_stride")==4 and mem[0].get("array") in ([0],[64]),"storage_shape")
     need(is_compute(module(path),GROUP),"module_group")
     return [ep[0]["name"],str(u["set"]),str(u["binding"]),str(t["set"]),str(t["binding"]),str(o["set"]),str(o["binding"]),"texel" if texel else "ssbo"]
-def vendor_shape(j):
+def vendor_outer_shape(j):
     # The prior actual public module has exactly these four descriptor classes.
     # Keep original three-class admission separate; no extra descriptors allowed.
     ep=j.get("entryPoints",[])
@@ -77,12 +77,28 @@ def vendor_shape(j):
     need(len(ms)==1 and ms[0].get("offset")==0 and ms[0].get("type")=="vec4" and ms[0].get("array",[]) in ([],[1]),"vendor_parameter_layout")
     outer=types.get(o.get("type"),{}).get("members",[])
     need(o.get("block_size")==0 and len(outer)==1 and outer[0].get("offset")==0 and outer[0].get("array")==[0] and outer[0].get("array_stride")==4,"vendor_outer_storage")
+    return [ep[0]["name"],str(u["set"]),str(u["binding"]),str(t["set"]),str(t["binding"]),str(o["set"]),str(o["binding"]),"ssbo",str(s["set"]),str(s["binding"])]
+def vendor_shape(j):
+    # Retained historical reflection-only control; not the actual module admission.
+    args=vendor_outer_shape(j)
+    types=j.get("types",{});o=j["ssbos"][0]
+    outer=types[o["type"]]["members"]
     inner=types.get(outer[0].get("type"),{}).get("members",[])
     need(len(inner)==1 and inner[0].get("offset")==0 and inner[0].get("type")=="uint" and not inner[0].get("array"),"vendor_inner_storage")
-    return [ep[0]["name"],str(u["set"]),str(u["binding"]),str(t["set"]),str(t["binding"]),str(o["set"]),str(o["binding"]),"ssbo",str(s["set"]),str(s["binding"])]
+    return args
+def public_word_abi(path,args):
+    from tools.gt_postfx_histogram_numeric_comparison.storage_abi import AbiError,word_layout
+    try:
+        q=word_layout(path.read_bytes(),int(args[5]),int(args[6]))
+    except AbiError as e:
+        print("GT_HISTOGRAM_PUBLIC_WORD_ABI_REJECT="+str(e),flush=True)
+        raise ValueError("vendor_word_abi") from None
+    print("GT_HISTOGRAM_PUBLIC_WORD_ABI "+json.dumps(q,sort_keys=True),flush=True)
+    return q
 def vendor_map(j,path):
-    args=vendor_shape(j)
+    args=vendor_outer_shape(j)
     need(is_compute(module(path),GROUP),"module_group")
+    public_word_abi(path,args)
     return args
 def original(raw,k,helper,compiler,work):
     e=k["variantMap"][0][1];d=scan(raw,helper);need(d is not None and len(d)==3,"source_descriptor_population")
@@ -138,12 +154,19 @@ def run(a):
         print("GT_HISTOGRAM_ORIGINAL_STRICT_MAP_PASS",flush=True)
         pv,mv=vendor(a.project,work,r,mapper=vendor_map)
         print("GT_HISTOGRAM_PUBLIC_FOUR_DESCRIPTOR_MAP_PASS",flush=True)
+        word=public_word_abi(pv,mv)
         rows=[]
         for i,c in enumerate(CASES):
-            aa,ad=dispatch(a.runner,pa,ma,c);bb,bd=dispatch(a.runner,pb,mb,c);vv,vd=dispatch(a.runner,pv,mv,c)
+            arms=[]
+            for label,path,args in (("original",pa,ma),("roundtrip",pb,mb),("public",pv,mv)):
+                print("GT_HISTOGRAM_DISPATCH_START case="+str(i)+" arm="+label,flush=True)
+                bins,delta=dispatch(a.runner,path,args,c)
+                print("GT_HISTOGRAM_DISPATCH_PASS case="+str(i)+" arm="+label+" delta="+str(delta),flush=True)
+                arms.append((bins,delta))
+            (aa,ad),(bb,bd),(vv,vd)=arms
             rows.append(dict(case=i,width=c[0],height=c[1],seed=c[2],initial=c[3],original_delta=ad,roundtrip_delta=bd,vendor_delta=vd,original_vs_roundtrip=compare_bins(aa,bb),original_vs_vendor=compare_bins(aa,vv)))
     need(all(fingerprint(a.source/n)==p for n,p in OWNERS.items()),"source_rehash")
-    return dict(status="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON",original_objects_authenticated=9,source_owners=3,exact_original_kernel=1,explicit_original_binding_join=True,official_prior_module_sha_verified=True,public_four_descriptor_map=True,public_sampler_bound=True,public_nested_uint_stride4=True,source_rehashed=True,cpu_vulkan=True,dispatches=12,comparison_cases=rows,original_roundtrip_exact_cases=sum(x["original_vs_roundtrip"]["different_bins"]==0 for x in rows),original_vendor_exact_cases=sum(x["original_vs_vendor"]["different_bins"]==0 for x in rows),whole_program_equivalence=False,original_runtime_verified=False,android_device=False,production=False,XAPK=False)
+    return dict(status="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON",original_objects_authenticated=9,source_owners=3,exact_original_kernel=1,explicit_original_binding_join=True,official_prior_module_sha_verified=True,public_four_descriptor_map=True,public_sampler_bound=True,public_word_stride4=True,public_word_layout=word,source_rehashed=True,cpu_vulkan=True,dispatches=12,comparison_cases=rows,original_roundtrip_exact_cases=sum(x["original_vs_roundtrip"]["different_bins"]==0 for x in rows),original_vendor_exact_cases=sum(x["original_vs_vendor"]["different_bins"]==0 for x in rows),whole_program_equivalence=False,original_runtime_verified=False,android_device=False,production=False,XAPK=False)
 class Controls(unittest.TestCase):
     def test_compare_exact(self):self.assertEqual(compare_bins([0]*64,[0]*64)["different_bins"],0)
     def test_compare_different(self):self.assertEqual(compare_bins([1]*64,[2]*64),dict(different_bins=64,max_absolute_difference=1,sum_absolute_difference=64))
@@ -194,6 +217,6 @@ def main():
         with a.out.open("x") as o:json.dump(q,o,sort_keys=True)
         print("GT_POSTFX_HISTOGRAM_NUMERIC "+json.dumps(q,sort_keys=True));return 0
     except Exception as e:
-        allowed={"owner_pin","source_population","object_digest","source_kernel","source_program","source_group","owner_rehash","source_target","entry_point","vendor_entry","vendor_population","vendor_descriptor_shape","vendor_overlap","vendor_parameter_texture_sampler","vendor_parameter_layout","vendor_outer_storage","vendor_inner_storage","descriptor_population","descriptor_shape","descriptor_overlap","parameter_or_texture_shape","parameter_layout","texel_shape","storage_shape","module_group","source_descriptor_population","source_descriptor_join","source_resource_names","explicit_binding_join","roundtrip_layout","vendor_population","prior_module","vendor_module_pin","dispatch_failed","dispatch_output","dispatch_bounds","dispatch_nontrivial","comparison_count","prior","flow","source_rehash","output_scope","contract"}
+        allowed={"owner_pin","source_population","object_digest","source_kernel","source_program","source_group","owner_rehash","source_target","entry_point","vendor_entry","vendor_population","vendor_descriptor_shape","vendor_overlap","vendor_parameter_texture_sampler","vendor_parameter_layout","vendor_outer_storage","vendor_inner_storage","vendor_word_abi","descriptor_population","descriptor_shape","descriptor_overlap","parameter_or_texture_shape","parameter_layout","texel_shape","storage_shape","module_group","source_descriptor_population","source_descriptor_join","source_resource_names","explicit_binding_join","roundtrip_layout","vendor_population","prior_module","vendor_module_pin","dispatch_failed","dispatch_output","dispatch_bounds","dispatch_nontrivial","comparison_count","prior","flow","source_rehash","output_scope","contract"}
         print("GT_POSTFX_HISTOGRAM_NUMERIC_INCONCLUSIVE="+(str(e) if type(e) is ValueError and str(e) in allowed else type(e).__name__));return 2
 if __name__=="__main__":raise SystemExit(main())

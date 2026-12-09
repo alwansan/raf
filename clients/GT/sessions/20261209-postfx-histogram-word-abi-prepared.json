@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_RAW_STORAGE_WORD_ABI_NUMERIC",
+  "date": "2026-12-09",
+  "base": "687d5dcf083885adf53912422195bdf6ef6aa5d5",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-numeric-comparison.yml",
+  "failed_receipt": "clients/GT/sessions/20261209-postfx-histogram-numeric-four-descriptor-failure-48241952274.json",
+  "failed_receipt_blob": "9a75bf52961a677cf81a6ceb690fbd15b2f361af",
+  "scope": "Original strict map unchanged. The previous native 4-descriptor canary and original strict map passed; public inner storage shape remains unknown. New bounded raw SPIR-V metadata parser checks exact reflected SSBO descriptor coordinates, storage pointer, block decoration, root offset0, runtime stride4, nested one-member offset0 structs and optional fixed singleton stride4 array, terminal signed/unsigned 32-bit integer only. No admission based on names or assumed public source type. Eight authored parser controls; two native canary modules (uint scalar and int singleton) x2 cases = 256 bins; preflight exact public pinned module before ZIP2 retrieval, original comparison only if raw ABI passes; per-arm safe progress. Authored nearest/clamp sampler is not game setting. No original game runtime, production, device, XAPK or all-input equivalence.",
+  "planned_parser_controls": 8,
+  "planned_native_canary_cases": 4,
+  "planned_native_exact_bins": 256,
+  "planned_dispatches": 12,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

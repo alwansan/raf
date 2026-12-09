@@ -30,6 +30,7 @@ jobs:
             /tools/gt_postfx_histogram_android_bundle/
             /tools/gt_postfx_histogram_numeric_comparison/
             /clients/GT/sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json
+            /clients/GT/sessions/20261209-postfx-histogram-numeric-four-descriptor-failure-48241952274.json
             /clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json
             /clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json
             /tools/gt_postfx_vendor_android_bundle/
@@ -43,6 +44,8 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-numeric-four-descriptor-failure-48241952274.json)" = 9a75bf52961a677cf81a6ceb690fbd15b2f361af
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.storage_abi --selftest
           test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json)" = bdff7af73d7bff7b643bc132fe98ee1299140772
           python3 - <<'PY'
           import json
@@ -93,6 +96,9 @@ jobs:
           glslangValidator -V --target-env vulkan1.1 -S comp -o "$RUNNER_TEMP/gt-histogram-four-canary.spv" tools/gt_postfx_histogram_numeric_comparison/four_descriptor_canary.comp
           spirv-val --target-env vulkan1.1 "$RUNNER_TEMP/gt-histogram-four-canary.spv"
           python3 -B -m tools.gt_postfx_histogram_numeric_comparison.four_descriptor_canary --module "$RUNNER_TEMP/gt-histogram-four-canary.spv" --runner "$RUNNER_TEMP/gt-histogram-dispatch"
+          glslangValidator -V --target-env vulkan1.1 -DSIGNED_SINGLETON=1 -S comp -o "$RUNNER_TEMP/gt-histogram-signed-canary.spv" tools/gt_postfx_histogram_numeric_comparison/four_descriptor_canary.comp
+          spirv-val --target-env vulkan1.1 "$RUNNER_TEMP/gt-histogram-signed-canary.spv"
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.four_descriptor_canary --module "$RUNNER_TEMP/gt-histogram-signed-canary.spv" --runner "$RUNNER_TEMP/gt-histogram-dispatch"
       - name: Require existing scoped Unity activation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -158,6 +164,12 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" gt-postfx-histogram-project gt-postfx-histogram-private
           python3 -B -m tools.gt_postfx_histogram_android_bundle.audit verify --project gt-postfx-histogram-project --private gt-postfx-histogram-private --run-id "$GT_POSTFX_RUN_ID" --decoder "$RUNNER_TEMP/gt-postfx-histogram-smolv/decode" --out "$RUNNER_TEMP/postfx-histogram-bundle-safe.json"
           test '${{ steps.unity.outcome }}' = success
+      - name: Gate exact public module raw storage ABI before original source retrieval
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/gt-histogram-public-word"
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.public_preflight --project "$PWD/gt-histogram-project" --scratch "$RUNNER_TEMP/gt-histogram-public-word" --prior "clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json" --out "$RUNNER_TEMP/gt-histogram-public-word-safe.json"
       - name: Obtain exact original compute owners for private numerical comparison only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -200,7 +212,13 @@ jobs:
           q=json.loads((Path(os.environ["RUNNER_TEMP"])/"postfx-histogram-numeric-safe.json").read_text())
           assert q["status"]=="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON" and q["dispatches"]==12
           assert q["original_objects_authenticated"]==9 and q["exact_original_kernel"]==1 and q["source_owners"]==3
-          assert all(q[k] is True for k in ("explicit_original_binding_join","official_prior_module_sha_verified","public_four_descriptor_map","public_sampler_bound","public_nested_uint_stride4","source_rehashed","cpu_vulkan"))
+          assert all(q[k] is True for k in ("explicit_original_binding_join","official_prior_module_sha_verified","public_four_descriptor_map","public_sampler_bound","public_word_stride4","source_rehashed","cpu_vulkan"))
+          preflight=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-histogram-public-word-safe.json").read_text())
+          assert preflight["exact_prior_module_sha_verified"] and not preflight["original_source_read"] and preflight["dispatches"]==0
+          assert q["public_word_layout"]==preflight["layout"]
+          word=q["public_word_layout"]
+          assert word["word_bits"]==32 and word["runtime_stride"]==4 and word["root_member_offset"]==0 and word["all_nested_offsets_zero"]
+          assert isinstance(word["signed"],bool) and word["wrappers"][0]=="struct" and all(x in ("struct","array1") for x in word["wrappers"])
           rows=q["comparison_cases"]
           assert len(rows)==4
           for i,r in enumerate(rows):
@@ -219,8 +237,9 @@ jobs:
         run: |
           sudo rm -rf gt-postfx-histogram-project gt-postfx-histogram-private
           rm -rf "$RUNNER_TEMP/postfx-docker" "$RUNNER_TEMP/gt-postfx-histogram-smolv" gt-histogram-numeric-zip2 "$RUNNER_TEMP/gt-histogram-numeric"
-          rm -f "$RUNNER_TEMP/gt-histogram-four-canary.spv" "$RUNNER_TEMP/gt-histogram-dispatch" "$RUNNER_TEMP/gt-histogram-dxbc-scan" "$RUNNER_TEMP/gt-histogram-explicit"
-          test ! -e gt-histogram-numeric-zip2 && test ! -e "$RUNNER_TEMP/gt-histogram-numeric"
+          rm -rf "$RUNNER_TEMP/gt-histogram-public-word"
+          rm -f "$RUNNER_TEMP/gt-histogram-signed-canary.spv" "$RUNNER_TEMP/gt-histogram-four-canary.spv" "$RUNNER_TEMP/gt-histogram-dispatch" "$RUNNER_TEMP/gt-histogram-dxbc-scan" "$RUNNER_TEMP/gt-histogram-explicit"
+          test ! -e gt-histogram-numeric-zip2 && test ! -e "$RUNNER_TEMP/gt-histogram-numeric" && test ! -e "$RUNNER_TEMP/gt-histogram-public-word"
           rm -f "$RUNNER_TEMP/postfx-image-pull.log" "$RUNNER_TEMP/postfx-image-build.log"
           docker image rm raft-gt-postfx-histogram-bundle:local >/dev/null 2>&1 || true
           test ! -e gt-postfx-histogram-project && test ! -e gt-postfx-histogram-private
@@ -232,6 +251,7 @@ jobs:
           name: gt-postfx-histogram-numeric-safe
           path: |
             ${{ runner.temp }}/postfx-histogram-bundle-safe.json
+            ${{ runner.temp }}/gt-histogram-public-word-safe.json
             ${{ runner.temp }}/postfx-histogram-numeric-safe.json
           if-no-files-found: warn
           retention-days: 14
