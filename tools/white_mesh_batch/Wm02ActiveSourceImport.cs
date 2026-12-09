@@ -104,8 +104,9 @@ public static class Wm02ActiveSourceImport {
      var manifest=BuildPipeline.BuildAssetBundles(dir,new[]{new AssetBundleBuild{assetBundleName="wm02-active",assetNames=new[]{p.scene}}},BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle,BuildTarget.Android);
      r.shader_errors=ShaderUtil.GetShaderMessages(shader).Count(m=>m.severity.ToString()=="Error");
      Need(manifest!=null&&manifest.GetAllAssetBundles().SequenceEqual(new[]{"wm02-active"})&&manifest.GetAllDependencies("wm02-active").Length==0&&r.shader_errors==0);
-     r.bundle_sha256=Hash(Path.Combine(dir,"wm02-active"));r.built=true;r.phase="complete";
-     Need(Hash(input)==r.input_sha256&&p.files.All(f=>Hash(AssetPath(Path.Combine(root,"payload"),f.path))==f.sha256));
+     r.bundle_sha256=Hash(Path.Combine(dir,"wm02-active"));
+     Need(Hash(input)==r.input_sha256&&p.files.All(f=>Hash(AssetPath(Path.Combine(root,"payload"),f.path))==f.sha256)&&r.shader_pass_count==1);
+     r.built=true;r.phase="complete";
    }catch(Exception e){r.failure_category=e.GetType().Name;}
    // Private input/logs remain unexported. Host verifies the aggregate receipt.
    try{File.WriteAllText(Path.Combine(root,"build.json"),JsonUtility.ToJson(r)+"\n");exit=0;}catch{}
