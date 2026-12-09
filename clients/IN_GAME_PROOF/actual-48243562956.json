@@ -1,0 +1,105 @@
+{
+  "run": 48243562956,
+  "job": 148096343689,
+  "head": "3dedac869de47fbb5e2f6098540ab20038888cd4",
+  "conclusion": "success",
+  "successful_steps": 36,
+  "source": "official bounded Actions receipts and artifact metadata; archive unopened",
+  "owner_hooks": {
+    "exact_owner_blobs": 3,
+    "callbacks": 2,
+    "owner_checks_unchanged": true
+  },
+  "join": {
+    "original_inputs_verified": 134,
+    "enabled_original_scenes": 40,
+    "full_scene_documents": 253310,
+    "full_scene_explicit_renderer_count": 44439,
+    "full_scene_script_headers": 5189,
+    "full_scene_lights": 107,
+    "export_instance_exact": true,
+    "full_export_geometry_exact": true,
+    "full_export_renderer_graph_exact": true,
+    "global_trace_census_pass": false,
+    "global_trace_failure_code": "trace_row_shape"
+  },
+  "install": {
+    "candidate_keys": 564,
+    "exactly_one_renderer_slot_changed": true,
+    "full_scene_census_exact": true,
+    "original_scene_other_bytes_unchanged": true,
+    "source_material_unchanged": true
+  },
+  "editor": {
+    "exit_code": 0,
+    "compiler_error_codes": {},
+    "known_gate_failure_counts": {},
+    "observed_signal_counts": {
+      "shader_error": 5
+    },
+    "exception_type_counts": {
+      "NullReferenceException": 3
+    },
+    "sdk_transitions": [
+      {
+        "changed_script_pointers": 218,
+        "scene_changed": true
+      }
+    ],
+    "scene_census": [
+      {
+        "actual": 44439,
+        "expected": 44439,
+        "matched": 44439,
+        "duplicates": 0,
+        "roots": 1,
+        "depth": 8,
+        "expected_depth": 8
+      }
+    ],
+    "sdk_validation": true,
+    "prebuild": true,
+    "preprocess_validated": true,
+    "build_copy_target": true,
+    "postbuild": true,
+    "android_native_result_success": true
+  },
+  "package": {
+    "private_package": true,
+    "signature_verified": true,
+    "arm64_unity_il2cpp_present": true,
+    "apk_bytes": 671008137,
+    "obb_bytes": 2328136268,
+    "apk_sha256": "a3ebc607653dbf58f83a47eb12bda57d04113d5e467b6d2c21769a7085dfd258",
+    "obb_sha256": "b6921410f8a174ad01a5576d71909888d0f42abac794a79835912be704a13aba",
+    "delivery_authorized": false,
+    "retained_for_delivery": false
+  },
+  "guest": {
+    "android_guest": true,
+    "arm64_translated_guest": true,
+    "launcher_command_succeeded": true,
+    "unity_process_log_observed": true,
+    "package_pid_stable_across_snapshot": true,
+    "process_fatal_log_count": 0,
+    "target_ready_count": 0,
+    "target_submission_count": 0,
+    "target_stable_count": 0,
+    "target_rejection_count": 0,
+    "status": "NO_ADMITTED_STABLE_CALLBACKS",
+    "actual_gpu_draw_verified": false,
+    "pixel_proof": false,
+    "white_mesh_repair_verified": false,
+    "world_entry_verified": false,
+    "vulkan_runtime_verified": false
+  },
+  "artifact": {
+    "id": 16273842479,
+    "size_bytes": 4124,
+    "sha256": "cdba4448aff07cd889a337da18ce89c1e8fc2067b0bb00fc9e5368169e35bae6",
+    "archive_opened": false
+  },
+  "cleanup": true,
+  "APK_delivered": false,
+  "XAPK": false
+}
