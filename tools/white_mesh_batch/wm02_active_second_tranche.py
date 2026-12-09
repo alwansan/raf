@@ -25,6 +25,19 @@ def history():
     need(r["outcome_counts"]=={"stable_white_to_chromatic":1,"bundle_unproved":1,"not_visible_both_views":1})
     return p["stage_observation"],r
 
+def actual_history():
+    history()
+    p=load(Path("clients/WHITE_MESH/actual-48362558676.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48362558676,148512770440,"c6880bf069bf7f99881a1e61124c1eb49a1173bc","success",7,5))
+    need(p["cleanup_success"] and q["status"]=="AUTHORED_WM02_SECOND_TRANCHE_CONTROLS" and q["controls"]==5 and q["errors"]==q["failures"]==0 and not q["actual_guest_draw"])
+    p=load(Path("clients/WHITE_MESH/actual-48359109523.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48359109523,148500408284,"f5ddd273b535fc28df847920c3af7bd3d27369e0","success",33,39))
+    need(p["cleanup_success"] and q["case_index"]==2 and q["marked_view"]==1 and q["actual_route_capture"] and q["historical_white_to_black_reproduced"])
+    need(q["layer_off_on_frames_exact"] and q["candidate_route"]["unique_projected_key"] and q["baseline_white_positions"]==q["candidate_black_positions"]==440)
+    need(not q["original_engine_selection_verified"] and not q["game_runtime"])
+
 def choose(s,rows):
     old,r=history()
     safe=ledger.compare_scope(old,s,HISTORY,s["wm02_active_batch_run_id"])
@@ -116,6 +129,7 @@ def main():
     else:
         try:
             with a.out.with_suffix(".private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
+                actual_history()
                 if a.mode=="select":select(a,o)
                 elif a.mode=="prepare-case":trial.prepare_case(a,o,selection=choose)
                 elif a.mode=="verify-case":trial.verify_case(a,o,selection=choose)
