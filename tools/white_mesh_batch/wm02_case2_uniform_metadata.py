@@ -51,6 +51,24 @@ def actual_history():
     need(all(q[k] is False for k in ("actual_selected_metadata_audited","actual_uniform_values_verified","black_root_cause_verified","game_runtime","XAPK")))
     return old
 
+def revised_history():
+    old=actual_history()
+    p=load(Path("clients/WHITE_MESH/actual-48390610826.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"],p["failed_step"])==
+        (48390610826,148625349890,"c14279a38a922e1124bd04f451217ddd2971a73d","failure",31,51,25))
+    need(p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16332361809 and p["artifact"]["sha256"]=="10753f72bbbd752e62fa8e421e018309307bdb160c3f34c3e3f2ab57a2298fcd")
+    need(q["status"]=="INCONCLUSIVE" and q["phase"]=="selected_route_private_audit" and q["failure_type"]=="ValueError")
+    need(q["actual_guest_draw"] and q["actual_candidate_pair_observed"] and q["candidate_catalog_pair_matched"] and q["candidate_route"]["unique_projected_key"])
+    need(q["historical_count_level_raster_exact"] and q["layer_off_on_frames_exact"] and q["exact_frames"]==48 and q["baseline_white_positions"]==q["candidate_black_positions"]==440)
+    need(not q["actual_route_capture"] and not q["game_runtime"] and not q["white_mesh_repair_verified"])
+    p=load(Path("clients/WHITE_MESH/actual-48398858310.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+        (48398858310,148642676964,"0bc14412929293d9b5f31ccfc5b612eb5bcd359e","success",7,9))
+    need(p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16332327177 and p["artifact"]["sha256"]=="845e7e313c233c9579ace466b9e085f6a6657bab287a2b6bc801a3deaffbfc43")
+    need(q["status"]=="AUTHORED_WM02_CASE2_UNIFORM_METADATA_CONTROLS" and q["controls"]==9 and q["errors"]==q["failures"]==0)
+    need(all(q[k] is False for k in ("actual_selected_metadata_audited","actual_uniform_values_verified","black_root_cause_verified","game_runtime","XAPK")))
+    return old
+
 def gate_inventory(current):
     old=checked("inventory_history",actual_history)
     checked("inventory_exact_census",need,current==old)
