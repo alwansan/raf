@@ -79,30 +79,57 @@ namespace RaftIndependentProof
             Need(!File.Exists(ReceiptPath()),"sdk_transition_reentrant");
             Debug.Log("RAFT_PROOF_CHECKPOINT_OWNER_INPUT_VALIDATED run="+p.run_id);
         }
-        // Check each logical line against the exact owner mapping/core, not a
-        // wildcard that would accept arbitrary script-pointer changes.
-        // The resulting complete text hash additionally binds exact line endings
-        // and UTF8 bytes of the owner's planned output. No new writes by us.
+        // Keep line endings exactly, including the final line without LF.
+        // This uses bounded read buffers rather than another full scene copy.
+        static IEnumerable<string> ExactLines(TextReader reader)
+        {
+            var buffer=new char[65536];
+            var tail=new StringBuilder();
+            int n;
+            while((n=reader.Read(buffer,0,buffer.Length))>0)
+            {
+                int start=0;
+                for(int i=0;i<n;i++)
+                {
+                    if(buffer[i]!='\n') continue;
+                    tail.Append(buffer,start,i-start+1);
+                    yield return tail.ToString();
+                    tail.Length=0;
+                    start=i+1;
+                }
+                tail.Append(buffer,start,n-start);
+            }
+            if(tail.Length>0) yield return tail.ToString();
+        }
+        // Check each exact line against the owner mapping/core, never a
+        // wildcard accepting arbitrary script-pointer or non-script changes.
         static int VerifyRewrite(TextReader before,TextReader after,
             IEnumerable<string> sourceGuids,IReadOnlyDictionary<string,ScriptBindingTarget> targets)
         {
             var sources=sourceGuids.ToArray();
             int count=0;
-            string line;
-            while((line=before.ReadLine())!=null)
+            using(var lines=after==null ? null : ExactLines(after).GetEnumerator())
             {
-                string expected=line;
-                if(line.IndexOf("m_Script:",StringComparison.Ordinal)>=0)
+                foreach(var line in ExactLines(before))
                 {
-                    var result=SdkScriptBindingCore.Rewrite(line,sources,targets);
-                    Need(result.MissingTargets.Count==0,"sdk_transition_unresolved_script");
-                    expected=result.Text;
-                    count=checked(count+result.Changes);
+                    string expected=line;
+                    if(line.IndexOf("m_Script:",StringComparison.Ordinal)>=0)
+                    {
+                        var result=SdkScriptBindingCore.Rewrite(line,sources,targets);
+                        Need(result.MissingTargets.Count==0,"sdk_transition_unresolved_script");
+                        expected=result.Text;
+                        count=checked(count+result.Changes);
+                    }
+                    string observed=line;
+                    if(lines!=null)
+                    {
+                        Need(lines.MoveNext(),"sdk_transition_non_owner_edit");
+                        observed=lines.Current;
+                    }
+                    Need(observed==expected,"sdk_transition_non_owner_edit");
                 }
-                var observed=after==null ? line : after.ReadLine();
-                Need(observed==expected,"sdk_transition_non_owner_edit");
+                Need(lines==null || !lines.MoveNext(),"sdk_transition_non_owner_edit");
             }
-            Need(after==null || after.ReadLine()==null,"sdk_transition_non_owner_edit");
             return count;
         }
         public static void Record(IEnumerable<KeyValuePair<string,string>> edits,
