@@ -155,6 +155,11 @@ jobs:
           existing_failure=re.findall(r'RAFT_SCENE_PROBE_EXISTING_FAILURE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=(OPEN_PRIOR|OPEN_TARGET|ACTIVATE_PRIOR|INSPECT_EXISTING|VERIFY_PRESERVED|ACTIVATE_TARGET|INSPECT_ACTIVE_TARGET|VERIFY_ACTIVE_TARGET) kind=(ArgumentException|NullReferenceException|InvalidOperationException|OtherException)\b',log)
           print('RAFT_SCENE_ACTIVATION_CONTROL '+json.dumps(activation))
           print('RAFT_SCENE_EXISTING_FAILURE_CONTROL '+json.dumps(existing_failure))
+          # Bounded authored fixture receipts are safe even on execute-method failure.
+          phases=r"SCENE_SETUP|CREATE|MISSING|VALID|CASE_TRIM|WRONG_LABEL|LISTENER_OFF|LISTENER_ON|MODE|RESTORE_MODE|DUPLICATE|REMOVE_DUPLICATE|CROSS_SCENE|RETURN_SCENE|NESTED_LABEL|TOP_HIT|DISABLED_HIT|NO_INVOKE"
+          failures=re.findall(r'RAFT_MENU_ROUTE_FIXTURE_FAILURE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=('+phases+r') kind=(InvalidOperationException|ArgumentException|NullReferenceException|OtherException)\b',log)
+          predicates=re.findall(r'RAFT_MENU_ROUTE_FIXTURE_PREDICATES phase=('+phases+r') flags=([01]{14})\b',log)
+          print('RAFT_MENU_ROUTE_FIXTURE_DIAGNOSTIC '+json.dumps(dict(failures=failures[:4],predicates=predicates[:24],fixture_only=True)))
           assert q['exit_code']==0 and q['run_bound_checkpoint_counts'].get('ENTRY',0)>0 and q['run_bound_checkpoint_counts'].get('VULKAN_SET',0)>0 and marker in log
           run=os.environ['WM01_LAYOUT_RUN_ID']
           assert 'RAFT_SCENE_PROBE_SAVED_PASS run='+run+' target_helpers=true saved_restore=true' in log
