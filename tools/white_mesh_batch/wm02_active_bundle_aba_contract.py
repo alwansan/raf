@@ -118,7 +118,9 @@ RENDERER_STATE=("m_Enabled","m_CastShadows","m_ReceiveShadows","m_DynamicOcclude
     "m_LightProbeUsage","m_ReflectionProbeUsage","m_RayTracingMode","m_RayTraceProcedural","m_RenderingLayerMask",
     "m_RendererPriority","m_LightmapIndex","m_LightmapIndexDynamic","m_LightmapTilingOffset","m_LightmapTilingOffsetDynamic",
     "m_StaticBatchInfo","m_SortingLayerID","m_SortingLayer","m_SortingOrder","m_AdditionalVertexStreams","m_EnlightenVertexStream")
-def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=None,decoder=None):
+def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=None,decoder=None,progress=None):
+    progress={} if progress is None else progress
+    progress['check']='bundle_digest_and_scene_container'
     import UnityPy
     need(name in NAMES and type(digest) is str and HASH.fullmatch(digest) and path.is_file() and not path.is_symlink())
     raw=path.read_bytes();need(0<len(raw)<=MAX_BUNDLE and sha(raw)==digest)
@@ -128,14 +130,20 @@ def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=No
     need(any(type(x) is str and x.casefold()==p["scene"].casefold() for x in containers))
     rr=[x for x in objects if x.type.name=="MeshRenderer"];ff=[x for x in objects if x.type.name=="MeshFilter"]
     need(len(rr)==len(ff)==1)
+    progress["check"]="binary_hierarchy"
     mr,mf=rr[0],ff[0];chain=hierarchy(res,mr,mf,objects,oracle)
     rd=mr.read_typetree();fd=mf.read_typetree()
+    progress["check"]="binary_mesh_geometry"
     mesh=res.ptr(mf,fd["m_Mesh"],"Mesh");actual=binary.mesh_geometry(mesh);diff,zeros=geo.compare_geometry(oracle["mesh"],actual)
+    progress.update(geometry_differing_fields=sorted(diff),bind_pose_signed_zero_components=zeros)
     need(not diff and zeros==0 and actual==oracle["mesh"])
+    progress["check"]="binary_material_values"
     need(len(rd["m_Materials"])==1);mat=res.ptr(mr,rd["m_Materials"][0],"Material");t=mat.read_typetree()
     numeric=numeric_values(t,exported=False);keywords=graph.keywords(t)
     need(numeric==oracle["numeric"] and keywords==oracle["keywords"])
+    progress["check"]="binary_texture_slots_and_payload"
     sig,partition=textures(res,mat,t,p["slots"])
+    progress["check"]="binary_shader_catalog"
     s=res.ptr(mat,t["m_Shader"],"Shader");tree=s.read_typetree();parsed=tree["m_ParsedForm"];sn=parsed["m_Name"]
     need(list(tree["platforms"])==[18])
     count=sum(len(x["m_Passes"]) for x in parsed["m_SubShaders"])
@@ -146,6 +154,7 @@ def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=No
         routes.compare_catalogs(route_packet,reference_catalog,catalog)
     else:
         need(sn==oracle["shader_name"] and count==1)
+    progress["check"]="complete"
     return dict(name=name,mesh=actual,chain=chain,numeric=numeric,keywords=keywords,texture_signatures=sig,texture_partition=partition,
         material_render_state=state_signature(t,MATERIAL_STATE),renderer_state=state_signature(rd,RENDERER_STATE),
         shader=(sn,count,sha(s.get_raw_data())),candidate_catalog_exact=name=="B",geometry_exact=True,all_packet_checks_exact=True)
