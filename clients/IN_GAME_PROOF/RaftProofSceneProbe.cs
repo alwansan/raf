@@ -123,18 +123,34 @@ namespace RaftIndependentProof
             catch(Exception e) { result=Kind(e); }
             Debug.Log("RAFT_SCENE_PROBE_UNTITLED run="+run+" setup_count="+unsaved.Length+" restore="+result);
 
-            // Check non-destructive alternative without reopening any existing scene.
+            // Exercise the actual corrected gate helper, not a duplicate.
             empty=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             Require(!empty.isDirty && String.IsNullOrEmpty(empty.path));
             int previousHandle=empty.handle;
-            opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Additive);
-            Require(SceneManager.SetActiveScene(opened));
-            Verify(opened);
-            Require(SceneManager.SetActiveScene(empty));
-            Require(EditorSceneManager.CloseScene(opened,true));
+            Call("InspectScene",Fixture,run,(Action<Scene>)Verify);
             Require(SceneManager.sceneCount==1 && SceneManager.GetActiveScene().handle==previousHandle &&
                     !SceneManager.GetActiveScene().isDirty && String.IsNullOrEmpty(SceneManager.GetActiveScene().path));
             Debug.Log("RAFT_SCENE_PROBE_ADDITIVE_PASS run="+run+" untitled_preserved=true target_helpers=true");
+
+            // Inject an inspection failure: the same exception must escape,
+            // and the exact prior untitled scene must still be restored.
+            var sentinel=new InvalidOperationException("synthetic primary failure");
+            bool originalException=false;
+            try { Call("InspectScene",Fixture,run,(Action<Scene>)(s=>{ throw sentinel; })); }
+            catch(TargetInvocationException e) { originalException=System.Object.ReferenceEquals(e.InnerException,sentinel); }
+            Require(originalException && SceneManager.sceneCount==1 &&
+                    SceneManager.GetActiveScene().handle==previousHandle && !empty.isDirty);
+            Debug.Log("RAFT_SCENE_PROBE_PRIMARY_PASS run="+run+" original_exception=true previous_preserved=true");
+
+            // A target already loaded must not be closed or replaced.
+            prior=EditorSceneManager.OpenScene(Prior,OpenSceneMode.Single);
+            opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Additive);
+            Require(SceneManager.SetActiveScene(prior));
+            int savedHandle=prior.handle, targetHandle=opened.handle;
+            Call("InspectScene",Fixture,run,(Action<Scene>)Verify);
+            Require(SceneManager.sceneCount==2 && SceneManager.GetActiveScene().handle==savedHandle &&
+                    opened.IsValid() && opened.isLoaded && opened.handle==targetHandle);
+            Debug.Log("RAFT_SCENE_PROBE_EXISTING_PASS run="+run+" loaded_target_preserved=true active_restored=true");
         }
     }
 }
