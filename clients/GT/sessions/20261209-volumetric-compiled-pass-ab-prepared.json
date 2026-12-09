@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_COMPILED_PASS_AB",
+  "date": "2026-12-09",
+  "prior_hybrid_run": 48307989250,
+  "prior_vendor_run": 48306959548,
+  "prior_hybrid_receipt": "clients/GT/sessions/20261209-volumetric-hybrid-preupgraded-bundle-actual-48307989250.json",
+  "prior_hybrid_blob": "7e10f45efaf9619ac66ead24a48bbbf69e4595aa",
+  "files": {
+    "tools/gt_volumetric_unity/compiled_pass_ab.py": "fca8c7ee2e682238e497867aeadca2e1a9020d8d",
+    ".github/workflows/raft-gt-volumetric-compiled-pass-ab.yml": "b7f66f9adc08f1278db74d7e21d4fb31bb47fe43"
+  },
+  "retained_controls": 96,
+  "new_controls": 11,
+  "scope": "Same-run fresh separate Hybrid and Vendor projects, one pinned original acquisition; prior accepted artifacts scrubbed, paired recompile required for new exact module comparison. Existing strict gates and six snapshots, validate every decoded referenced unique SPIR-V module Vulkan1.1, compare 13 ordinals x 2 stages x 3 routes by bucket, index, keyword vectors and raw module identities; report counts only, no private hashes, no numeric or visual inference. Cleanup private manifests, both bundles and raw source before safe artifact. No production/player/game/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
