@@ -1,0 +1,195 @@
+"""Stage original WM02 router and active scene from one pinned acquisition.
+Then build and independently verify private Android Vulkan A/B/A bundles.
+No guest draw, production installation or game repair claim.
+"""
+import argparse,contextlib,json,re,shutil,unittest
+from pathlib import Path
+from types import SimpleNamespace
+from tools.white_mesh_batch import wm02_active_source_import as active
+from tools.white_mesh_batch import wm02_integrated_router as router
+from tools.white_mesh_batch import wm02_active_bundle_aba_contract as contract
+from tools.white_mesh_batch import wm02_route_capture_contract as routes
+from tools.white_mesh_batch import wm01_scene_shader_transaction as patcher
+from scripts.verify_exported_material_texture_links import RESERVED_META_GUIDS
+
+need=active.need;load=active.load;sha=active.sha
+SCENE_PRIVATE=Path("wm02-scene-private");SCENE_PROJECT=Path("wm02-scene-project")
+ROUTER_PRIVATE=Path("wm02-router-private");ROUTER_PROJECT=Path("wm02-router-project")
+STAGED="PREPARED_WM02_ACTIVE_SCENE_AND_ROUTER"
+OBSERVED="OBSERVED_WM02_ACTIVE_SCENE_BUNDLE_ABA"
+
+def history():
+    contract.history()
+    a=load(Path("clients/WHITE_MESH/actual-48322781427.json"));s=a["stage_observation"];v=a["verify_observation"]
+    need((a["run_id"],a["job_id"],a["head_sha"],a["conclusion"],a["successful_steps"],a["authored_controls"])==
+         (48322781427,148369557222,"8e25eeb6ee6062ff5a13a162869e678fd60c8aad","success",20,19))
+    need(a["cleanup_success"] and s["source_rehash_gate_passed"] and s["wm02_same_export_signed_zero_hierarchy_exact_matrices"] and v["wm02_active_baseline_bundle_admitted"])
+    need((s["wm02_active_packet_depth"],s["wm02_active_packet_files"],s["wm02_active_packet_texture_count"],s["wm02_active_packet_retained_documents"])==(9,14,3,20))
+    q=v["wm02_active_unity_import"];need(q["saved_slot_matches"]==q["saved_slot_count"]==5 and q["shader_errors"]==0 and q["shader_pass_count"]==1)
+    b=load(Path("clients/WHITE_MESH/actual-48325003475.json"));r=b["observation"]
+    need((b["run_id"],b["job_id"],b["head_sha"],b["conclusion"],b["successful_steps"],b["authored_controls"])==
+         (48325003475,148377571775,"3cf268e25e38a751f1b568cff3edb8df986ccc6a","success",7,7))
+    need(b["cleanup_success"] and r["status"]=="AUTHORED_WM02_ACTIVE_BUNDLE_ABA_CONTROLS" and r["controls"]==7 and r["failures"]==r["errors"]==0 and not r["actual_bundle_decoded"])
+    return s,v
+
+def stage():
+    import sys
+    history();run=sys.argv[sys.argv.index("--run-id")+1]
+    def baseline(a,o,*xs):
+        # Exact same baseline Shader48 used by the texture contrast, rather
+        # than a second acquisition or choosing a shader by its display name.
+        def compose(*ys):
+            router.sample4.prior.observe_composition(*ys);router.prepare(*ys,run)
+        router.sample4.prior.prior.observe(a,*xs,o,composition_hook=compose)
+        need(o["wm02_router_stage_ready"])
+    def packet(*xs):
+        old=(active.PRIVATE,active.PROJECT)
+        try:
+            active.PRIVATE,active.PROJECT=SCENE_PRIVATE,SCENE_PROJECT
+            active.seal_packet(*xs,run)
+        finally:active.PRIVATE,active.PROJECT=old
+    return active.joint.resources.main(baseline_hook=baseline,
+        integrated_hook=lambda *xs:active.joint.observe(*xs,packet_hook=packet),
+        status=STAGED,marker="WM02_ACTIVE_SCENE_AND_ROUTER_STAGE")
+
+def stage_gate(a):
+    s=load(a.stage);prior,_=history()
+    need(s["status"]==STAGED and s["source_rehash_gate_passed"] and s["wm02_both_export_inventories_unchanged"])
+    need(s["wm02_router_stage_ready"] and s["wm02_router_stage_run"]==a.run_id and s["wm02_active_scene_packet_staged"])
+    need(s["wm02_same_export_signed_zero_hierarchy_exact_matrices"] and s["wm02_full_texture_closure_verified"])
+    for k in ("wm02_active_packet_depth","wm02_active_packet_files","wm02_active_packet_texture_count","wm02_active_packet_retained_documents","wm02_active_pixel_selection","wm02_active_ancestry_census"):
+        need(s[k]==prior[k])
+    return s
+
+def project_receipt(s,status,path):
+    path.write_text(json.dumps(dict(s,status=status),sort_keys=True)+"\n")
+
+def patch_material(raw,p,guid):
+    need(re.fullmatch(r"[0-9a-f]{32}",guid) and guid!=p["shader_guid"])
+    fid,before=active.tx.selective.material_body(raw);need(fid==p["material_id"])
+    need(active.tx.join.compare_pointer(before["m_Shader"],p["material_guid"],(p["shader_id"],p["shader_guid"],"3"))=="exact_physical_reference")
+    matches=list(re.finditer(rb"(?m)^  m_Shader:[ \t]*\{[^\r\n]*\}[ \t]*(?=\r?$)",raw));need(len(matches)==1)
+    m=matches[0];line=("  m_Shader: {fileID: 4800000, guid: "+guid+", type: 3}").encode()
+    result=raw[:m.start()]+line+raw[m.end():]
+    fid2,after=active.tx.selective.material_body(result);need(fid2==fid)
+    need(active.tx.join.compare_pointer(after["m_Shader"],p["material_guid"],(4800000,guid,"3"))=="exact_physical_reference")
+    need({k:v for k,v in before.items() if k!="m_Shader"}=={k:v for k,v in after.items() if k!="m_Shader"})
+    return result
+
+def editor_source():
+    s=Path(__file__).with_name("Wm02ActiveSourceImport.cs").read_text()
+    def replace(a,b):
+        nonlocal s
+        need(s.count(a)==1);s=s.replace(a,b)
+    replace("public static class Wm02ActiveSourceImport {","public static class Wm02ActiveBundleAba {")
+    replace('r.built=true;r.phase="complete";','r.built=true;r.phase="complete";\n     RunAba(root,project,p,run);')
+    helper=Path(__file__).with_name("Wm02ActiveBundleAbaMethods.cs.inc").read_text()
+    need(s.rstrip().endswith("}") and helper.count("RunAba(")==1)
+    return s.rstrip()[:-1]+helper+"\n}\n"
+
+def prepare(a,o):
+    s=stage_gate(a)
+    r=load(a.router_verify);need(r["status"]==router.OBSERVED and r["run_id"]==a.run_id and r["wm02_exact_integrated_shader_admitted"])
+    need(r["wm02_router_totals"]["decoded"]==r["wm02_router_totals"]["calibrated_graph"]==31)
+    rp=load(router.PRIVATE/"input.json");routes.specs(rp)
+    candidate=(router.PRIVATE/"candidate.shader").read_bytes();need(sha(candidate)==rp["sha256"])
+    o["phase"]="actual_reference_catalog"
+    br=load(router.PRIVATE/"build.json");raw=(router.PRIVATE/"bundle"/"wm02-integrated-original").read_bytes()
+    need(sha(raw)==br["bundle_sha256"])
+    z,entries=router.load_shader(raw,rp["name"]);reference=routes.actual_catalog(rp,z,entries,a.decoder)
+    need(len(reference)==31)
+    oracle=contract.packet_oracle(SCENE_PRIVATE,s["wm02_active_packet_input_sha256"]);p=oracle["packet"]
+    need(p["run_id"]==a.run_id and len(p["slots"])==5)
+    o["phase"]="exact_shader_pointer_patch"
+    guid=sha(("wm02-scene-router:"+rp["sha256"]+":"+a.run_id).encode())[:32]
+    metas=[(SCENE_PRIVATE/"payload"/f["path"]).read_text(encoding="utf-8-sig") for f in p["files"] if f["path"].endswith(".meta")]
+    need(guid not in RESERVED_META_GUIDS and not any(guid in m for m in metas))
+    original=(SCENE_PRIVATE/"payload"/p["material"]).read_bytes();b=patch_material(original,p,guid)
+    need(original!=b)
+    rawmeta=patcher.meta(guid);rel="Assets/Wm02Candidate.shader"
+    need(all(f["path"].casefold() not in (rel.casefold(),(rel+".meta").casefold()) for f in p["files"]))
+    for n,data in (("candidate.shader",candidate),("candidate.shader.meta",rawmeta),("arm-b.mat",b)):
+        dest=SCENE_PRIVATE/n;need(not dest.exists());dest.write_bytes(data)
+    plan=dict(run_id=a.run_id,input_sha256=s["wm02_active_packet_input_sha256"],candidate_name=rp["name"],
+        candidate_path=rel,candidate_guid=guid,candidate_sha256=sha(candidate),meta_sha256=sha(rawmeta),
+        a_sha256=sha(original),b_sha256=sha(b),lanes=rp["lanes"])
+    (SCENE_PRIVATE/"aba-input.json").write_text(json.dumps(plan,sort_keys=True)+"\n")
+    editor=SCENE_PROJECT/"Assets/Editor";need((editor/"Wm02ActiveSourceImport.cs").is_file())
+    (editor/"Wm02ActiveSourceImport.cs").unlink()
+    (editor/"Wm02ActiveBundleAba.cs").write_text(editor_source())
+    shutil.copyfile(Path(__file__).with_name("Wm02IntegratedOriginalBuild.cs"),editor/"Wm02IntegratedOriginalBuild.cs")
+    need(not ROUTER_PRIVATE.exists() and not ROUTER_PROJECT.exists())
+    router.PRIVATE.rename(ROUTER_PRIVATE);router.PROJECT.rename(ROUTER_PROJECT)
+    SCENE_PRIVATE.rename(active.PRIVATE);SCENE_PROJECT.rename(active.PROJECT)
+    o.update(status="PREPARED_WM02_ACTIVE_BUNDLE_ABA",phase="complete",reference_catalog_pairs=31,
+        material_pointer_only_patch=True,aba_input_sha256=sha((active.PRIVATE/"aba-input.json").read_bytes()))
+
+def verify(a,o):
+    s=stage_gate(a);prep=load(a.prepare);need(prep["status"]=="PREPARED_WM02_ACTIVE_BUNDLE_ABA" and prep["run_id"]==a.run_id)
+    plan_path=active.PRIVATE/"aba-input.json";need(sha(plan_path.read_bytes())==prep["aba_input_sha256"])
+    plan=load(plan_path);need(plan["run_id"]==a.run_id)
+    project_receipt(s,active.STAGED,a.out.with_name("wm02-aba-active-stage-projection.json"))
+    base=active.verify(SimpleNamespace(stage=a.out.with_name("wm02-aba-active-stage-projection.json"),run_id=a.run_id))
+    o["baseline_import"]=base["wm02_active_unity_import"]
+    need(base["wm02_active_baseline_bundle_admitted"])
+    q=load(active.PRIVATE/"aba-build.json");need(q["run_id"]==a.run_id and q["input_sha256"]==prep["aba_input_sha256"])
+    o.update(editor_aba_phase=q["phase"],editor_aba_failure_category=q.get("failure_category",""),editor_aba_arms_built=len(q.get("arms") or []),editor_aba_original_files_restored=q["restored"])
+    if not q["complete"]:
+        o.update(status=OBSERVED,phase="editor_aba_not_complete",admitted=False);return
+    need(q["restored"] and tuple(z["name"] for z in q["arms"])==contract.NAMES)
+    o["phase"]="private_packet_oracle";oracle=contract.packet_oracle(active.PRIVATE,plan["input_sha256"])
+    p=oracle["packet"];original=(active.PRIVATE/"payload"/p["material"]).read_bytes()
+    need(sha(original)==plan["a_sha256"] and patch_material(original,p,plan["candidate_guid"])==(active.PRIVATE/"arm-b.mat").read_bytes())
+    need(sha((active.PRIVATE/"arm-b.mat").read_bytes())==plan["b_sha256"])
+    rp=load(ROUTER_PRIVATE/"input.json");br=load(ROUTER_PRIVATE/"build.json");raw=(ROUTER_PRIVATE/"bundle"/"wm02-integrated-original").read_bytes()
+    need(sha(raw)==br["bundle_sha256"] and sha((ROUTER_PRIVATE/"candidate.shader").read_bytes())==rp["sha256"]==plan["candidate_sha256"])
+    z,e=router.load_shader(raw,rp["name"]);ref=routes.actual_catalog(rp,z,e,a.decoder)
+    callbacks=q.get("compiler_rows") or [];need(all(type(x["ordinal"]) is int and 0<=x["ordinal"]<4 for x in callbacks))
+    o["candidate_scene_compiler_callbacks"]=[dict(pass_ordinal=i,rows=router.strip.census(l,[x for x in callbacks if x["ordinal"]==i])) for i,l in enumerate(rp["lanes"])]
+    rows=[];progress=[];o["binary_checks"]=progress
+    for arm in q["arms"]:
+        n=arm["name"];folder="bundle" if n=="A" else ("bundle-b" if n=="B" else "bundle-rollback")
+        phase={"name":n};progress.append(phase);o["phase"]="binary_arm_"+n
+        try:
+            row=contract.inspect_arm(active.PRIVATE/folder/"wm02-active",arm["sha256"],oracle,n,
+                route_packet=rp,reference_catalog=ref,decoder=a.decoder,progress=phase)
+            rows.append(row)
+        except Exception as ex:phase["failure_type"]=type(ex).__name__;rows.append(None)
+    if any(r is None for r in rows):
+        o.update(status=OBSERVED,phase="serialized_arm_discrepancy",admitted=False);return
+    o["phase"]="compare_all_arms"
+    try:result=contract.compare_arms(rows)
+    except ValueError:
+        o.update(status=OBSERVED,phase="serialized_cross_arm_discrepancy",admitted=False);return
+    o.update(result,status=OBSERVED,phase="complete",admitted=True)
+
+class Controls(unittest.TestCase):
+    def test_history(self):history()
+    def test_editor_source(self):
+        s=editor_source();self.assertEqual(s.count("public static class Wm02ActiveBundleAba"),1)
+        self.assertIn("RunAba(root,project,p,run);",s);self.assertIn("Wm02IntegratedOriginalFilter.Begin",s)
+    def test_pointer_patch(self):
+        g="1"*32;ng="2"*32;p=dict(material_id=2100000,material_guid="3"*32,shader_id=4800000,shader_guid=g)
+        raw=("%YAML 1.1\n--- !u!21 &2100000\nMaterial:\n  m_Shader: {fileID: 4800000, guid: "+g+", type: 3}\n  m_Name: test\n").encode()
+        self.assertEqual(patch_material(raw,p,ng),raw.replace(g.encode(),ng.encode()))
+        with self.assertRaises(ValueError):patch_material(raw,p,g)
+        with self.assertRaises(ValueError):patch_material(raw.replace(g.encode(),b"4"*32),p,ng)
+
+def main():
+    import sys
+    if len(sys.argv)>1 and sys.argv[1]=="stage":
+        del sys.argv[1];return stage()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("router-stage-projection","prepare","verify"))
+    for k in ("stage","router-verify","prepare","decoder","out"):p.add_argument("--"+k,type=Path,required=k in ("stage","out"))
+    p.add_argument("--run-id",required=True);a=p.parse_args()
+    o=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,white_mesh_repair_verified=False,actual_guest_draw=False,production_modified=False,original_payload_exported=False,XAPK=False)
+    try:
+        if a.mode=="router-stage-projection":project_receipt(stage_gate(a),router.STAGED,a.out);return 0
+        with a.out.with_suffix(".private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
+            if a.mode=="prepare":prepare(a,o)
+            else:verify(a,o)
+    except Exception as ex:o.update(failure_type=type(ex).__name__,failure_reason="private_failure")
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM02_ACTIVE_BUNDLE_ABA_"+a.mode.upper()+" "+json.dumps(o,sort_keys=True))
+    return 0 if o["status"] in ("PREPARED_WM02_ACTIVE_BUNDLE_ABA",OBSERVED) else 2
+
+if __name__=="__main__":raise SystemExit(main())
