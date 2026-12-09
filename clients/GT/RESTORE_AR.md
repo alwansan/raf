@@ -226,6 +226,10 @@
 - **G2/G6 candidate ACTUAL FAILURE / receipt corrected** [48267329350/job148175976938](https://github.com/alwansan/raf/actions/runs/48267329350)،head05ee143،step4 KeyError: source_selection_index_categories،controls skipped،guards48267329228/48267329181 PASS. [إيصال التصحيح](sessions/20261209-quality-default-candidate-receipt-failure-48267329350.json):استعادة observed حرفيًا من log48262315777؛حقل وحيد [1,0,0] سقط من الإيصال،38 حقلًا آخر unchanged؛old/new blob pinned. إعادة CI source-free مع تشغيل controls قبل audit؛لا إعادة full export أو تعديل quality/production/game/device/XAPK. G0–G6 مفتوحة.
 
 
+- **G2/G6 generated-default candidates ACTUAL PASS** [48268122091/job148178649296](https://github.com/alwansan/raf/actions/runs/48268122091)،head75be531،[الإيصال](sessions/20261209-quality-default-candidate-actual-48268122091.json):14/14 authored controls،public table 5 Simple/1 Good/8 Fantastic consistent with actual6 valid/8 invalid؛guards48268121869/48268121874 PASS. لا exact enum أو private row values أو policy أو Unity.
+- **G2/G6 authored Unity editor comparison PREPARED** [الإيصال](sessions/20261209-quality-default-unity-editor-prepared.json):10 controls،3 separate authored projects (generated-invalid/drop-invalid/empty-map)،Unity2021.3.45f2 Android-target startup+ordinary SaveAssets،API index/3 sentinels and serialized current/map/tier delta،لا SetQualityLevel/forced save/reopen/player،لا ZIP2 أو اختيار policy أو إنتاج/game/device/XAPK؛G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

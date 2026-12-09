@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_AUTHORED_QUALITY_DEFAULT_UNITY_EDITOR_COMPARISON",
+  "date": "2026-12-09",
+  "base": "75be5313bef5a35894afaef4457124bfac0780b9",
+  "prior_run": 48268122091,
+  "prior_receipt": "clients/GT/sessions/20261209-quality-default-candidate-actual-48268122091.json",
+  "prior_receipt_blob": "2b66d4a0c5c4e4a4dbb5271f48b983eb1725e40d",
+  "workflow": ".github/workflows/raft-gt-quality-default-unity-editor.yml",
+  "controls": 10,
+  "arms": [
+    "generated-invalid",
+    "drop-invalid",
+    "empty-map"
+  ],
+  "pre_map_counts": [
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "scope": "Three independent authored projects, Unity 2021.3.45f2 pinned image, Android editor target. Observe startup and ordinary SaveAssets only; compare named tier index, 3 sentinel fields per observation, serialized map/current and full tier field delta. No SetQualityLevel, forced dirty, player or reopen. No original source acquisition, no inference about private exact enum values or runtime default, no production policy. Matrix serial shared runner concurrency; no cancellation.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_QUALITY_DEFAULT_GENERATION_PUBLIC_SOURCE_AND_CANDIDATES_PASS",
+  "date": "2026-12-09",
+  "run": 48268122091,
+  "job": 148178649296,
+  "head": "75be5313bef5a35894afaef4457124bfac0780b9",
+  "conclusion": "success",
+  "authored_controls_passed": 14,
+  "observed": {
+    "XAPK": false,
+    "actual_out_of_range": 8,
+    "actual_valid": 6,
+    "device": false,
+    "exact_enum_values_verified": false,
+    "exact_private_row_values_verified": false,
+    "original_default_inferred": false,
+    "policy_selected": false,
+    "prior_run": 48262315777,
+    "production": false,
+    "public_label_counts": {
+      "Fantastic": 8,
+      "Good": 1,
+      "Simple": 5
+    },
+    "status": "PUBLIC_EXPORTER_DEFAULT_TABLE_AGGREGATE_MATCH",
+    "unity": false
+  },
+  "prior_actual_run": 48262315777,
+  "prior_receipt_corrected_blob": "7f6fa90f332f5eba25e6b20e0189dda8497ff3e2",
+  "plan_guard": 48268121869,
+  "runner_guard": 48268121874,
+  "guards_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Isolated authored Unity 2021.3.45f2 Android-target editor startup and save/reopen comparison: generated-invalid, drop-invalid, empty-map. Observe actual named tier selection, editor normalization, non-map sentinel fields, no player build or selected production policy."
+}

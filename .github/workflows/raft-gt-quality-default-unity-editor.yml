@@ -1,0 +1,153 @@
+name: GT authored quality-default Unity editor comparison (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-quality-default-unity-editor.yml
+permissions:
+  contents: read
+jobs:
+  quality-editor:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        arm: [generated-invalid, drop-invalid, empty-map]
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_QUALITY_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_quality_editor/
+            /scripts/gt_quality_default_candidate.py
+            /clients/GT/sessions/20261209-quality-default-candidate-actual-48268122091.json
+      - name: Authenticate prior controls and stage authored input
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-quality-default-candidate-actual-48268122091.json)" = 2b66d4a0c5c4e4a4dbb5271f48b983eb1725e40d
+          python3 -m pip install --disable-pip-version-check -q PyYAML==6.0.3
+          python3 -B -m tools.gt_quality_editor.audit selftest
+          python3 -B -m tools.gt_quality_editor.audit stage --arm '${{ matrix.arm }}' --run-id "$GT_QUALITY_RUN_ID" --project gt-quality-editor-project --private gt-quality-editor-private
+      - name: Require existing scoped Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_QUALITY_EDITOR_ACTIVATION_INPUTS_MISSING
+            exit 2
+          fi
+      - name: Prepare pinned editor image and private log wrapper
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/quality-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/quality-docker"
+          cp tools/gt_quality_editor/private-editor.sh "$RUNNER_TEMP/quality-docker/"
+          cat > "$RUNNER_TEMP/quality-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 180s docker build --pull=false --tag raft-gt-quality-editor:local "$RUNNER_TEMP/quality-docker" > "$RUNNER_TEMP/quality-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-gt-quality-editor:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+      - name: Observe Android-target editor startup and ordinary SaveAssets only
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-quality-editor:local
+          projectPath: gt-quality-editor-project
+          targetPlatform: Android
+          buildMethod: RaftGT.QualityEditorProbe.Validate
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtQualityRunId ${{ env.GT_QUALITY_RUN_ID }}
+      - name: Independently compare serialized result and API observations
+        if: always() && steps.unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-quality-editor-project gt-quality-editor-private
+          mkdir -p "$RUNNER_TEMP/gt-quality-safe"
+          python3 -B -m tools.gt_quality_editor.audit verify --arm '${{ matrix.arm }}' --run-id "$GT_QUALITY_RUN_ID" --project gt-quality-editor-project --private gt-quality-editor-private --output "$RUNNER_TEMP/gt-quality-safe/result.json"
+          test '${{ steps.unity.outcome }}' = success
+      - name: Remove disposable project, wrapper logs and image
+        if: always()
+        run: |
+          sudo rm -rf gt-quality-editor-project gt-quality-editor-private
+          rm -rf "$RUNNER_TEMP/quality-docker"
+          rm -f "$RUNNER_TEMP/quality-image-pull.log" "$RUNNER_TEMP/quality-image-build.log"
+          docker image rm raft-gt-quality-editor:local >/dev/null 2>&1 || true
+          test ! -e gt-quality-editor-project && test ! -e gt-quality-editor-private
+          echo GT_QUALITY_EDITOR_CLEANUP_PASS
+      - name: Publish only authored comparison counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-quality-editor-safe-${{ matrix.arm }}
+          path: ${{ runner.temp }}/gt-quality-safe/result.json
+          if-no-files-found: warn
+          retention-days: 14
+  compare:
+    if: always() && needs.quality-editor.result == 'success'
+    needs: quality-editor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_quality_editor/
+            /scripts/gt_quality_default_candidate.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gt-quality-editor-safe-*
+          path: gt-quality-results
+          merge-multiple: false
+      - name: Check all three same-run arms without assuming a preferred policy
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check -q PyYAML==6.0.3
+          python3 -B -m tools.gt_quality_editor.audit compare --artifacts gt-quality-results --run-id "${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}" --output "$RUNNER_TEMP/gt-quality-editor-comparison.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-quality-editor-comparison
+          path: ${{ runner.temp }}/gt-quality-editor-comparison.json
+          if-no-files-found: error
+          retention-days: 14
