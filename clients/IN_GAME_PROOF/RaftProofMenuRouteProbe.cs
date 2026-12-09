@@ -13,7 +13,12 @@ namespace RaftIndependentProof
 {
     public static class RaftProofMenuRouteProbe
     {
+        static string phase;
         static void Need(bool ok) { if(!ok) throw new InvalidOperationException("synthetic menu route assertion"); }
+        static string Kind(Exception ex) =>
+            ex is InvalidOperationException?"InvalidOperationException":
+            ex is ArgumentException?"ArgumentException":
+            ex is NullReferenceException?"NullReferenceException":"OtherException";
         static Button Create(Scene scene,string label,out Text text)
         {
             var g=new GameObject("SyntheticButton",typeof(RectTransform),typeof(Button));
@@ -35,46 +40,61 @@ namespace RaftIndependentProof
         }
         public static void Run(string run)
         {
+            phase="SCENE_SETUP";
             var before=SceneManager.GetActiveScene();
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
             var other=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
             try
             {
+                phase="CREATE";
                 Text label;
                 var button=Create(scene,"New World",out label);
                 var g=new GameObject("SyntheticOriginalReceiver");
                 SceneManager.MoveGameObjectToScene(g,scene);
                 var receiver=g.AddComponent<RaftProofMenuRouteFixtureReceiver>();
+                phase="MISSING";
                 Need(RaftProofMenuRoute.LabelMatches(button) && !Admitted(button,receiver));
+                phase="VALID";
                 UnityEventTools.AddPersistentListener(button.onClick,receiver.NewWorld);
                 Need(Admitted(button,receiver));
+                phase="CASE_TRIM";
                 label.text="  NEW WORLD  ";
                 Need(Admitted(button,receiver));
+                phase="WRONG_LABEL";
                 label.text="Load World";
                 Need(!Admitted(button,receiver));
                 label.text="New World";
+                phase="LISTENER_OFF";
                 button.onClick.SetPersistentListenerState(0,UnityEventCallState.Off);
                 Need(!Admitted(button,receiver));
+                phase="LISTENER_ON";
                 button.onClick.SetPersistentListenerState(0,UnityEventCallState.RuntimeOnly);
                 Need(Admitted(button,receiver));
+                phase="MODE";
                 var serialized=new SerializedObject(button);
                 var mode=serialized.FindProperty("m_OnClick.m_PersistentCalls.m_Calls").GetArrayElementAtIndex(0).FindPropertyRelative("m_Mode");
                 int previous=mode.intValue;
                 mode.intValue=(int)PersistentListenerMode.Int;
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 Need(!Admitted(button,receiver));
+                phase="RESTORE_MODE";
                 serialized.Update();
                 serialized.FindProperty("m_OnClick.m_PersistentCalls.m_Calls").GetArrayElementAtIndex(0).FindPropertyRelative("m_Mode").intValue=previous;
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 Need(Admitted(button,receiver));
+                phase="DUPLICATE";
                 UnityEventTools.AddPersistentListener(button.onClick,receiver.NewWorld);
                 Need(!Admitted(button,receiver));
+                phase="REMOVE_DUPLICATE";
                 UnityEventTools.RemovePersistentListener(button.onClick,1);
                 Need(Admitted(button,receiver));
+                phase="CROSS_SCENE";
                 SceneManager.MoveGameObjectToScene(g,other);
                 Need(!Admitted(button,receiver));
+                phase="RETURN_SCENE";
                 SceneManager.MoveGameObjectToScene(g,scene);
                 Need(Admitted(button,receiver));
+                phase="NESTED_LABEL";
                 Text nestedLabel;
                 var nested=Create(scene,"New World",out nestedLabel);
                 nested.transform.SetParent(button.transform,false);
@@ -82,22 +102,33 @@ namespace RaftIndependentProof
                 Need(!RaftProofMenuRoute.LabelMatches(button) && RaftProofMenuRoute.LabelMatches(nested));
                 label.text="New World";
                 Need(Admitted(button,receiver));
+                phase="TOP_HIT";
                 var top=new RaycastResult{gameObject=label.gameObject};
                 var blocked=new RaycastResult{gameObject=nestedLabel.gameObject};
                 Need(RaftProofMenuRoute.ExactTopHit(new[]{top,blocked},button.gameObject));
                 Need(!RaftProofMenuRoute.ExactTopHit(new[]{blocked,top},button.gameObject));
                 Need(!RaftProofMenuRoute.ExactTopHit(new RaycastResult[0],button.gameObject));
+                phase="DISABLED_HIT";
                 button.enabled=false;
                 Need(!RaftProofMenuRoute.ExactTopHit(new[]{top},button.gameObject));
+                phase="NO_INVOKE";
                 Need(receiver.Calls==0);
                 Debug.Log("RAFT_MENU_ROUTE_PROBE_PASS run="+run+" exact_serialized_receiver=true disabled_duplicate_cross_scene_rejected=true nested_label_excluded=true exact_top_hit=true no_event_invoked=true fixture_only=true");
+            }
+            catch(Exception ex)
+            {
+                Debug.Log("RAFT_MENU_ROUTE_FIXTURE_FAILURE run="+run+" phase="+phase+" kind="+Kind(ex));
+                throw;
             }
             finally
             {
                 Need(EditorSceneManager.CloseScene(other,true));
                 Need(EditorSceneManager.CloseScene(scene,true));
                 if(before.IsValid() && before.isLoaded && SceneManager.GetActiveScene().handle!=before.handle)
-                    Need(SceneManager.SetActiveScene(before));
+                {
+                    SceneManager.SetActiveScene(before);
+                    Need(SceneManager.GetActiveScene().handle==before.handle);
+                }
             }
         }
     }
