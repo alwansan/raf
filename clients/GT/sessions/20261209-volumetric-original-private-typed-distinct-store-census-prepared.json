@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-09",
+  "status": "PREPARED_ORIGINAL_PRIVATE_TYPED_DISTINCT_STORE_CENSUS",
+  "head": "7ceb99a26ee74b6038ea59a934ece593ea67f114",
+  "source": "tools/gt_volumetric_unity/original_private_typed_distinct_store_census.py",
+  "source_blob": "82858affe3c671b375342f2bf00f851f09442e26",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-private-typed-distinct-store-census.yml",
+  "workflow_blob": "5a2c39c3f8dcad5401f6c410d35389e0a7b3308e",
+  "prior_predicate_run": 48404217242,
+  "authored_calibration_run": 48406164186,
+  "prior_census_run": 48402323556,
+  "runs_observed": [
+    {
+      "id": 48408127836,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48408127707,
+      "name": "GT BilateralBlur original typed distinct Function store census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Exact prior census and rejected predicate replay. Two original Private loads/eight lanes, separately classify validated raw and certified non-executable shadow; require exact first rejected store skip, verify each skipped direct distinct Function variable and matched complete type, report next terminal reason/opcode without original identifiers. No edges applied, 40 prior diagnostic edges and six wrapper lanes retained.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
