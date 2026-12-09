@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_VOLUMETRIC_HYBRID_AB_DIAGNOSIS",
+  "date": "2026-12-09",
+  "prior_actual_run": 48291113479,
+  "prior_actual_receipt": "clients/GT/sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json",
+  "prior_actual_blob": "51e5a8aecf5bc384a65d3c9662eebfd59869750c",
+  "files": {
+    ".github/workflows/raft-gt-volumetric-hybrid-diagnosis.yml": "1accf5239b7e99cd1f3f203bc47391a933921769",
+    "tools/gt_volumetric_unity/VolumetricHybridDiagnosis.cs": "ab9fb6f4d9f043f46743d09a3ba08ba63e37bf92",
+    "tools/gt_volumetric_unity/diagnostic-editor.sh": "1c35c01f50973d16e1b1fb3893d53be6aa8dc60b",
+    "tools/gt_volumetric_unity/diagnose.py": "da0dcb6ffbfede7b54fea528812e32fafc410c8b"
+  },
+  "retained_controls": 48,
+  "new_controls": 8,
+  "scope": "Two fresh disposable Unity Android Vulkan projects, authentic vendor-derived 13-pass baseline and exact source-reconstructed hybrid13 separately. Vendor arm no original payload acquisition. No repeat standalone shader compilation. Record build called/returned, manifest, file, bytes, ShaderHasError, compiler counts, fixed exception and private log vocabulary, independent bundle decoding if available; compare only authenticated same-run observations. A successful diagnostic job is not necessarily successful compilation or confirmed cause.",
+  "actual_observed": false,
+  "causal_failure_confirmed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -267,6 +267,8 @@
 
 - **G5/P08 ordinal12 Unity ACTUAL partial PASS / hybrid FAILURE** [48291113479/job148258519586](https://github.com/alwansan/raf/actions/runs/48291113479/job/148258519586)،headbc67f07،artifact16279090475،[الإيصال](sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json):48 controls/source replay/cleanup/guards PASS؛standalone1 actual Unity2021.3.45f2 Android Vulkan bundle PASS،0 compiler errors،VS/FS zero-keyword rows3/3،2/2 unique SPIR-V valid؛hybrid13 imported passCount13،0 ShaderUtil errors لكن bundle failed/editor exit1،cause unconfirmed. التالي independent disposable projects vendor-derived13 vs exact hybrid13،fixed log/manifest/file/shader-error classification،لا repeat standalone أو production/runtime/game/device/XAPK،G0–G6 مفتوحة.
 
+- **G5/P08 vendor/hybrid13 fresh Unity A/B PREPARED** [الإيصال](sessions/20261209-volumetric-hybrid-diagnosis-prepared.json):48 retained+8 controls،fresh independent vendor13/hybrid13 projects،original acquisition hybrid only،لا repeat standalone،manifest/file/ShaderHasError/exception/fixed private log counts وdecode bundle إذا توفر،same-run comparison؛لا claim cause/runtime/production/player/device/XAPK،G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
