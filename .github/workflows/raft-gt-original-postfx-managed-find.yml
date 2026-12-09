@@ -1,0 +1,119 @@
+name: GT original PostFX managed Shader.Find boundary (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-postfx-managed-find.yml
+permissions:
+  contents: read
+jobs:
+  postfx-managed-find:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_original_postfx_managed_find/
+            /scripts/
+            /config/postfx-v1-shader-sources.json
+            /clients/GT/sessions/20261209-original-postfx-same-export-transaction-actual-48220426484.json
+      - name: Admit actual prior and exact authenticated public vendor names
+        run: |
+          set -euo pipefail
+          umask 077
+          test ! -e Raft
+          test "$(git hash-object scripts/restore_postfx_shaders.py)" = 44f8b44be9e52e49eee0fd1b4840676a08c98f8f
+          test "$(git hash-object scripts/restore_tmp_shaders.py)" = 2e7d4324320faf130559f4b23148fc0f4faa598c
+          test "$(git hash-object config/postfx-v1-shader-sources.json)" = b5fbb035c537c94e6ddd80d17e1960587a5ebedc
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from scripts.restore_postfx_shaders import sources,download
+          r=json.loads(Path("clients/GT/sessions/20261209-original-postfx-same-export-transaction-actual-48220426484.json").read_text())
+          assert r["run"]==48220426484 and r["head"]=="b126609407ab50e930a940c71bf57fce66726dd3" and r["conclusion"]=="success" and r["independent_aggregate_pass"] and r["private_cleanup_pass"]
+          q=r["observed"]
+          assert q["target_counts"]==[0,0,0,0,0,0,14] and q["transaction_executed"] and q["full_project_byte_exact_rollback"] and q["exact_target_material_references"]==0
+          v,inc,_=sources(json.loads(Path("config/postfx-v1-shader-sources.json").read_text()),download)
+          assert len(v)==len(inc)==14 and all(k.startswith("Hidden/Post FX/") for k in v)
+          with (Path(os.environ["RUNNER_TEMP"])/"gt-postfx-vendor-names.json").open("x") as f:json.dump(sorted(v),f)
+          print("GT_POSTFX_PRIOR_AND_VENDOR_ADMISSION_PASS")
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile scanner and exercise authored controls before original
+        run: |
+          set -euo pipefail
+          timeout 240s dotnet publish tools/gt_original_postfx_managed_find/PostfxManagedFind.csproj -c Release --self-contained false -o "$RUNNER_TEMP/gt-postfx-find-tool"
+          dotnet "$RUNNER_TEMP/gt-postfx-find-tool/PostfxManagedFind.dll" --selftest
+      - name: Obtain only authenticated original managed assembly
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-postfx-find-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Inspect original static calls without assembly execution
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-postfx-find-zip2 rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-postfx-find-zip2 hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          p=gt-postfx-find-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll
+          test "$(stat -c '%s' "$p")" = 3211776
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+          mkdir "$RUNNER_TEMP/gt-postfx-find-safe"
+          timeout 120s dotnet "$RUNNER_TEMP/gt-postfx-find-tool/PostfxManagedFind.dll" "$p" "$RUNNER_TEMP/gt-postfx-vendor-names.json" "$RUNNER_TEMP/gt-postfx-find-safe/result.json"
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+      - name: Independently verify census partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-postfx-find-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_POSTFX_MANAGED_FIND_BOUNDARY" and q["source_rehashed"] is True and q["source_bytes"]==3211776
+          assert q["vendor_names_from_pinned_public_blobs"] is True and q["vendor_targets"]==14
+          assert (q["method_bodies"],q["instruction_count"])==(19118,491490)
+          assert q["site_columns"]==["direct_static_call","function_reference","other_reference","invalid_instance_opcode","unadmitted_api_shape"]
+          assert q["argument_columns"]==["exact_vendor_literal","other_literal","unknown"]
+          c,a=q["site_counts"],q["argument_counts"]
+          assert len(c)==5 and len(a)==3 and all(type(v) is int and 0<=v<=491490 for v in c+a)
+          assert sum(c)==q["candidate_sites"] and sum(a)==c[0] and sum(c)<=491490
+          assert 0<=q["distinct_vendor_targets_called"]<=min(14,a[0],q["distinct_vendor_targets_literal_any_context"])
+          assert a[0]<=q["target_literal_sites_any_context"]<=491490
+          assert 0<=q["distinct_vendor_targets_literal_any_context"]<=min(14,q["target_literal_sites_any_context"])
+          assert all(q[k] is False for k in ("original_assembly_executed","runtime_reachability_verified","runtime_shader_binding_verified","other_assemblies_or_native_excluded","original_identifiers_exported","production","device","XAPK"))
+          print("GT_POSTFX_MANAGED_FIND_INDEPENDENT_PASS")
+          PY
+      - name: Scrub private original and tool inputs
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-postfx-find-zip2 "$RUNNER_TEMP/gt-postfx-find-tool"
+          rm -f -- "$RUNNER_TEMP/gt-postfx-vendor-names.json"
+          test ! -e gt-postfx-find-zip2 && test ! -e "$RUNNER_TEMP/gt-postfx-find-tool" && test ! -e "$RUNNER_TEMP/gt-postfx-vendor-names.json"
+          echo GT_POSTFX_MANAGED_FIND_PRIVATE_CLEANUP_PASS
+      - name: Publish only aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-original-postfx-managed-find-safe
+          path: ${{ runner.temp }}/gt-postfx-find-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

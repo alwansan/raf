@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_ORIGINAL_POSTFX_MANAGED_FIND_BOUNDARY",
+  "date": "2026-12-09",
+  "base": "b126609407ab50e930a940c71bf57fce66726dd3",
+  "prior_run": 48220426484,
+  "prior_receipt": "clients/GT/sessions/20261209-original-postfx-same-export-transaction-actual-48220426484.json",
+  "source": "tools/gt_original_postfx_managed_find/Program.cs",
+  "workflow": ".github/workflows/raft-gt-original-postfx-managed-find.yml",
+  "planned_controls": 12,
+  "source_bytes": 3211776,
+  "scope": "Static exact Shader.Find(string) API and adjacent literal matching 14 authenticated vendor names; wrong scope/signature, alternate branch entry and EH unknown, separate literal-any-context count. No execution, whole program reachability, binding, or production. Unity isolated compile remains required.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
