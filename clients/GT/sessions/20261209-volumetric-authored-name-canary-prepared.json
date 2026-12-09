@@ -8,7 +8,7 @@
     "tools/gt_volumetric_unity/authored_name_canary.py": "fe13f6f2df0c43880b9ff4308d32af820aa8eda4",
     ".github/workflows/raft-gt-volumetric-authored-name-canary.yml": "570ed0d6019e5072cbe5a361cd905498d21d29a9"
   },
-  "new_controls": 12,
+  "new_controls": 13,
   "replayed_controls": 20,
   "scope": "One authored pass, two vertex vec4 members, one fragment vec4 member, two images and two samplers. Fixed Android Vulkan Unity2021.3.45f2; strict source snapshots and bundle gate; raw OpName/OpMemberName, reflected names and exact per-route common/parameter blob names separately; shape/offset and set-zero slot candidates with explicit ambiguity, no inferred identity. Combined vertex-table fallback explicitly scoped. No original ZIP2 acquisition, no existing production shader or game changes. Actual CI pending observation.",
   "actual_observed": false,
