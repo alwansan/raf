@@ -1,0 +1,95 @@
+{
+  "status": "ACTUAL_ORIGINAL_VOLUMETRIC_EXTRA_PASS_RECOVERY_PASS",
+  "date": "2026-12-09",
+  "run": 48261992137,
+  "job": 148157907399,
+  "head": "ad9d889239ed4fdd58efe83951d9b9aefbbd0766",
+  "artifact": 16263212487,
+  "conclusion": "success",
+  "authored_controls_passed": 12,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48261991945,
+  "runner_guard": 48261991895,
+  "observed": {
+    "XAPK": false,
+    "all_stage_translations_valid": true,
+    "device": false,
+    "distinct_fragment_programs": 1,
+    "distinct_resource_slot_equal": 2,
+    "distinct_stage_interface_equal": 2,
+    "distinct_vertex_programs": 1,
+    "exact_paired_routes": 1,
+    "fragment_routes": 1,
+    "keyword_route_counts": [
+      0,
+      0
+    ],
+    "legacy_route_counts": [
+      0,
+      0
+    ],
+    "original_d3d11_table_count": 1,
+    "original_export_verified": false,
+    "original_extra_pass_candidate_equivalence_verified": false,
+    "original_extra_pass_not_vendor_derived": true,
+    "original_identifiers_exported": false,
+    "original_numeric_or_visual_equivalence_verified": false,
+    "original_owner_bytes": 488439356,
+    "original_owners_rehashed": 14,
+    "original_pair_interface_matches": 1,
+    "original_parameter_semantics_verified": false,
+    "original_pass_count": 13,
+    "original_pass_ordinal": 12,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_shader_objects": 165,
+    "paired_routes_both_reflected": 1,
+    "parameter_index_admitted": [
+      1,
+      1
+    ],
+    "prior_topology_admitted": true,
+    "production": false,
+    "roundtrip_pair_interface_matches": 1,
+    "source_rehashed": true,
+    "stage_columns": [
+      "vertex",
+      "fragment"
+    ],
+    "status": "OBSERVED_ORIGINAL_VOLUMETRIC_EXTRA_PASS_PROGRAMS",
+    "translation_columns": [
+      "distinct_attempted",
+      "vulkan11_valid",
+      "hlsl_recovered",
+      "roundtrip_vulkan11_valid",
+      "both_reflections_admitted"
+    ],
+    "translation_counts": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "unity": false,
+    "unmatched_fragment_routes": 0,
+    "unmatched_vertex_routes": 0,
+    "vertex_routes": 1
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Reconstruct a source-authenticated ordinal12 candidate with exact original parameter mapping and render states; compare actual source-derived original program against public compatibility candidate before native installation. Original single pair with both translated interfaces/resource slots equal is not runtime/numeric equivalence. Retained prior original owner and topology evidence; no repeated stage-only probe."
+}
