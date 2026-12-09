@@ -1,0 +1,321 @@
+{
+  "status": "ACTUAL_AUTHORED_FUNCTION_POINTER_BRANCH_EFFECT_PASS",
+  "date": "2026-12-09",
+  "head": "a5e3b7d9dce1319ca13dd1b07e0b820314d96c76",
+  "run": 48373098740,
+  "job": 148550404203,
+  "artifact": 16315874020,
+  "runner_guard": 48373098350,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "8f9bf6157569d14a2c3a9b6c9c7e96f104387c9c",
+  "workflow_blob": "4ad051888b9326a1e17af20d08702fd9fe405a80",
+  "independent_aggregate_pass": true,
+  "prior_36_controls_replayed": true,
+  "evidence": "Exact completed job aggregate and artifact metadata verified; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "admitted": 5,
+    "barrier_relaxation": false,
+    "device": false,
+    "malformed_controls": 4,
+    "observations": {
+      "400": {
+        "classification": "equal_diamond_effect",
+        "effect": {
+          "alias_count": 0,
+          "alternatives_checked": 2,
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                20,
+                0
+              ]
+            ]
+          },
+          "path_events": [
+            [
+              [
+                "write",
+                202
+              ],
+              [
+                "read",
+                202
+              ]
+            ],
+            [
+              [
+                "write",
+                202
+              ],
+              [
+                "read",
+                202
+              ]
+            ]
+          ],
+          "return_lanes": [
+            [
+              "argument",
+              20,
+              0
+            ]
+          ]
+        }
+      },
+      "401": {
+        "classification": "divergent_merge_effect",
+        "effect": null
+      },
+      "402": {
+        "classification": "divergent_merge_effect",
+        "effect": null
+      },
+      "403": {
+        "classification": "equal_diamond_effect",
+        "effect": {
+          "alias_count": 0,
+          "alternatives_checked": 2,
+          "final_written_roots": {},
+          "path_events": [
+            [
+              [
+                "read",
+                202
+              ],
+              [
+                "read",
+                202
+              ]
+            ],
+            [
+              [
+                "read",
+                202
+              ]
+            ]
+          ],
+          "return_lanes": [
+            [
+              "initial",
+              202,
+              0
+            ]
+          ]
+        }
+      },
+      "404": {
+        "classification": "equal_diamond_effect",
+        "effect": {
+          "alias_count": 1,
+          "alternatives_checked": 2,
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                20,
+                0
+              ]
+            ]
+          },
+          "path_events": [
+            [
+              [
+                "write",
+                202
+              ],
+              [
+                "read",
+                202
+              ]
+            ],
+            [
+              [
+                "write",
+                202
+              ],
+              [
+                "read",
+                202
+              ]
+            ]
+          ],
+          "return_lanes": [
+            [
+              "argument",
+              20,
+              0
+            ]
+          ]
+        }
+      },
+      "405": {
+        "classification": "divergent_merge_effect",
+        "effect": null
+      },
+      "406": {
+        "classification": "equal_diamond_effect",
+        "effect": {
+          "alias_count": 0,
+          "alternatives_checked": 2,
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                20,
+                0
+              ]
+            ]
+          },
+          "path_events": [
+            [
+              [
+                "write",
+                202
+              ],
+              [
+                "write",
+                202
+              ],
+              [
+                "read",
+                202
+              ]
+            ],
+            [
+              [
+                "write",
+                202
+              ],
+              [
+                "write",
+                202
+              ],
+              [
+                "read",
+                202
+              ]
+            ]
+          ],
+          "return_lanes": [
+            [
+              "argument",
+              20,
+              0
+            ]
+          ]
+        }
+      },
+      "407": {
+        "classification": "nested_call",
+        "effect": null
+      },
+      "408": {
+        "classification": "unknown_or_global_store",
+        "effect": null
+      },
+      "409": {
+        "classification": "not_bounded_diamond",
+        "effect": null
+      },
+      "410": {
+        "classification": "unsupported_phi",
+        "effect": null
+      },
+      "411": {
+        "classification": "equal_diamond_effect",
+        "effect": {
+          "alias_count": 0,
+          "alternatives_checked": 2,
+          "final_written_roots": {
+            "204": [
+              [
+                "argument",
+                23,
+                0
+              ],
+              [
+                "argument",
+                23,
+                1
+              ],
+              [
+                "argument",
+                23,
+                2
+              ],
+              [
+                "argument",
+                23,
+                3
+              ]
+            ]
+          },
+          "path_events": [
+            [
+              [
+                "write",
+                204
+              ],
+              [
+                "read",
+                204
+              ]
+            ],
+            [
+              [
+                "write",
+                204
+              ],
+              [
+                "read",
+                204
+              ]
+            ]
+          ],
+          "return_lanes": [
+            [
+              "argument",
+              23,
+              0
+            ],
+            [
+              "argument",
+              23,
+              1
+            ],
+            [
+              "argument",
+              23,
+              2
+            ],
+            [
+              "argument",
+              23,
+              3
+            ]
+          ]
+        }
+      },
+      "412": {
+        "classification": "divergent_merge_effect",
+        "effect": null
+      }
+    },
+    "original_read": false,
+    "original_tracer_changed": false,
+    "production": false,
+    "rejected": 8,
+    "runtime": false,
+    "status": "AUTHORED_FUNCTION_POINTER_BRANCH_EFFECT_PASS",
+    "target": "vulkan1.1",
+    "valid_calls": 13
+  },
+  "next": "Reference-only bounded structural census of the seven barrier call sites: exact argument roots, callee block/terminator/merge structure, pointer storage and global/nested/aggregate effects, classify only against admitted whole-root single-block or diamond classes. No original barrier relaxation; if shapes differ, select the largest actual uncovered structural class for authored calibration; no repeated Unity build.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
