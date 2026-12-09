@@ -153,6 +153,10 @@
 - **G5/P08 histogram four-descriptor ACTUAL INCONCLUSIVE** [48241952274/job148090914396](https://github.com/alwansan/raf/actions/runs/48241952274)، head687d5dcf، artifact16255720043، [الإيصال](sessions/20261209-postfx-histogram-numeric-four-descriptor-failure-48241952274.json):12+8 controls،native2 cases/128 bins exact،Unity 2/2 exact hashes/17 unchanged،original strict map PASS،vendor_inner_storage exit2 قبل dispatch،cleanup/guards PASS. البنية الداخلية الفعلية غير مثبتة.
 - **G5/P08 raw storage-word ABI PREPARED** [الإيصال](sessions/20261209-postfx-histogram-word-abi-prepared.json):8 ضوابط parser،2 native modules ×2 cases/256 bins،raw SPIR-V SSBO identity + offsets + stride4 + terminal int32 signed/unsigned،gate public قبل تنزيل ZIP2،original strict map unchanged،لا production/game/device/XAPK. G0–G6 مفتوحة.
 
+
+- **G5/P08 raw word ABI RUNNING** [48243342584/job148095589389](https://github.com/alwansan/raf/actions/runs/48243342584)، head f61af95،steps1–5 PASS منها native calibration،step6 جارٍ عند الرصد،guards48243342511/48243342653 PASS؛ لا نتيجة dispatch أو تكرار.
+- **G5/P08 independent public histogram reference PREPARED** [الإيصال](sessions/20261209-postfx-histogram-public-oracle-prepared.json):8 controls،4 cases/256 authored bins،exact rational/float32 expected sums11428/14396/22846/14396،near-integer boundary count،public source/include pins. CPU only،لا ZIP2/Unity/dispatch أو original/device/XAPK. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

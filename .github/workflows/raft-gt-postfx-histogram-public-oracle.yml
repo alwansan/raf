@@ -1,0 +1,61 @@
+name: GT public EyeHistogram independent authored numeric oracle (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-histogram-public-oracle.yml
+permissions:
+  contents: read
+jobs:
+  public-histogram-oracle:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_postfx_histogram_numeric_comparison/public_oracle.py
+            /scripts/
+      - name: Verify eight authored controls before public source retrieval
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/restore_postfx_compute.py)" = c1736a6810389c783e9cfc5adb8027c968a032d1
+          test "$(git hash-object scripts/restore_postfx_shaders.py)" = 44f8b44be9e52e49eee0fd1b4840676a08c98f8f
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.public_oracle --selftest
+      - name: Authenticate public source and compare exact rational versus sequential float32 references
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.public_oracle --out "$RUNNER_TEMP/gt-public-histogram-oracle-safe.json"
+      - name: Independently verify aggregate and scope
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-public-histogram-oracle-safe.json").read_text())
+          assert q["status"]=="OBSERVED_AUTHORED_PUBLIC_HISTOGRAM_REFERENCE"
+          assert q["authored_cases"]==4 and q["authored_bins"]==256 and q["source_pins_verified"]
+          assert [x["exact_delta"] for x in q["case_rows"]]==[11428,14396,22846,14396]
+          assert [x["sequential_float32_delta"] for x in q["case_rows"]]==[11428,14396,22846,14396]
+          assert [x["nonzero_bins"] for x in q["case_rows"]]==[1,9,9,9]
+          assert [x["near_integer_pixels"] for x in q["case_rows"]]==[8,5,8,5]
+          assert all(x["weight_truncation_differences"]==0 and x["exact_and_sequential_f32_bins_equal"] for x in q["case_rows"])
+          assert q["initial_offset_preserved"] and q["vulkan_dispatches"]==0
+          assert all(q[k] is False for k in ("original_source_read","original_program_equivalence","runtime_verified","production","device","XAPK"))
+          print("GT_HISTOGRAM_PUBLIC_ORACLE_INDEPENDENT_PASS")
+          PY
+      - name: Publish only authored aggregate
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-public-histogram-oracle-safe
+          path: ${{ runner.temp }}/gt-public-histogram-oracle-safe.json
+          if-no-files-found: error
+          retention-days: 14
