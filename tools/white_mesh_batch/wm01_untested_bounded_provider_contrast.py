@@ -31,12 +31,22 @@ def plan(records,chosen,cap,summary):
     need(sum(p[1] for p in pins.values())==EXPECTED["overlap_best_batch_provider_bytes"]<=min(cap,overlap.CAP))
     return pins
 
-def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None,readiness_hook=None):
+def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None,readiness_hook=None,residual_scope=False):
     # Default is the original immutable first-batch contract. A disjoint
     # caller independently reidentifies the first batch and passes its exact
     # remaining source identity partition and verified byte requirements.
-    need(disjoint_plan is None or combined_cross is None)
-    if combined_cross is not None:
+    need(sum((disjoint_plan is not None,combined_cross is not None,residual_scope))<=1)
+    if residual_scope:
+        # Only the three historical no-candidate rows with nonnull textures.
+        # Their eligibility is independently authenticated by the scoped caller.
+        need(rows=={k for k in refs if refs[k] and cats[k]==dep.CATS[2]})
+        used_keys=set().union(*(refs[k] for k in rows))
+        required={states[k][1] for k in used_keys if states[k][0]=="stream_not_in_export_input"}
+        need(chosen==required and 1<=len(chosen)<=7)
+        selected_keys={k for k,v in physical.items() if v=="no_registered_guid" and states[k][0]=="stream_not_in_export_input" and states[k][1] in chosen}
+        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=3,18,len(chosen),len(selected_keys),len(used_keys&selected_keys)
+        need(0<expect_used<=expect_targets<=172)
+    elif combined_cross is not None:
         need(combined_cross<=rows and len(combined_cross)==4 and sum(slots[k] for k in combined_cross)==56)
         used_keys=set().union(*(refs[k] for k in rows))
         missing_keys={k for k,v in physical.items() if v=="no_registered_guid"}
@@ -46,7 +56,8 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     else:
         expect_rows,expect_slots,expect_providers,expect_targets,expect_used=disjoint_plan
         need(0<=expect_rows<=22 and 0<=expect_slots<=304 and expect_providers==4 and expect_targets==60 and 0<=expect_used<=60)
-    need(len(rows)==expect_rows and sum(slots[k] for k in rows)==expect_slots and all(cats[k] in dep.CATS[:2] for k in rows))
+    eligible_cats=(dep.CATS[2],) if residual_scope else dep.CATS[:2]
+    need(len(rows)==expect_rows and sum(slots[k] for k in rows)==expect_slots and all(cats[k] in eligible_cats for k in rows))
     keys=set(physical);need(len(keys)==188 and set(states)==keys)
     selected={k for k in keys if physical[k]=="no_registered_guid" and states[k][0]=="stream_not_in_export_input" and states[k][1] in chosen}
     used=set().union(*(refs[k] for k in rows));need(len(selected)==expect_targets and len(used&selected)==expect_used)
@@ -56,8 +67,14 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     old_export=tx.transfer.inventory(project)
     free=shutil.disk_usage(project).free
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
-    cap=min(3858934672 if combined_cross is not None else overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
-    if combined_cross is not None:
+    cap=min(3858934672 if combined_cross is not None or residual_scope else overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+    if residual_scope:
+        known={v[1] for v in states.values() if v[0]=="stream_not_in_export_input"}
+        need(len(known)==7 and chosen<=known and all(audit.stream_name(n)==n for n in known))
+        need(sum(source.records["Raft_Data/"+n][1] for n in known)==3858934672)
+        pins={n:source.records["Raft_Data/"+n] for n in chosen}
+        need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())<=cap)
+    elif combined_cross is not None:
         need(len(chosen)==7 and all(audit.stream_name(n)==n for n in chosen))
         pins={n:source.records["Raft_Data/"+n] for n in chosen}
         need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())==3858934672<=cap)
@@ -148,7 +165,7 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     need(len(tested)==n==sum(counts.values()))
     o.update(counts,untested_pixel_test_materials=len(samples),untested_pixel_test_textures=n,untested_pixel_budget=budget,untested_pixel_exact_materials=passed,untested_pixel_exact_source_slots=pixel_slots)
     if readiness_hook is not None:
-        need(disjoint_plan is None and combined_cross is None)
+        need(disjoint_plan is None and combined_cross is None and not residual_scope)
         readiness_hook(new_source,new_project,ww,bb,tt,key,matptr,complete,refs,slots,tested,samples,trace,ix,o)
     progress["phase"]="untested_contrast_final_rehash"
     need(single.folder_inventory(folder,source.records)==before and single.folder_inventory(new_folder,source.records)==after)
