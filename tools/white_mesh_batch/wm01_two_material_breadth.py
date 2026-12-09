@@ -204,8 +204,8 @@ def prepare(a,o):
     packet_shape(load(aba.ROOT/"input.json"),a.sample_index,True)
 
 def private_layout(p,q,z,arm):
-    path=aba.ROOT/"arms"/arm["name"]/"scenes"/"case0"/"wm01-fifth-scene"
-    need(q["case_index"]==z["case_index"]==0 and z["mesh_exact"] and z["anchors_exact"] and z["geometry_counts_exact"] and z["built"] and z["phase"]=="complete")
+    path=aba.ROOT/"arms"/arm["name"]/"scenes"/f'case{q["case_index"]}'/"wm01-fifth-scene"
+    need(q["case_index"]==z["case_index"] and q["case_index"] in range(3) and z["mesh_exact"] and z["anchors_exact"] and z["geometry_counts_exact"] and z["built"] and z["phase"]=="complete")
     objects,res=baseline.open_bundle(path,z)
     ff=[x for x in objects if x.type.name=="MeshFilter"];need(len(ff)==1)
     mf=ff[0];mesh=res.ptr(mf,mf.read_typetree()["m_Mesh"],"Mesh")
