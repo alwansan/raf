@@ -1,0 +1,149 @@
+name: WHITE MESH residual three material closure
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-residual-three-material-closure.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-residual-three-material-closure-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Verify exact historical expanded projection and residual closure controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
+          python3 -m py_compile tools/white_mesh_batch/wm01_residual_three_material_closure.py tools/white_mesh_batch/wm01_untested_combined_provider_contrast.py tools/white_mesh_batch/wm01_untested_remaining_provider_contrast.py tools/white_mesh_batch/wm01_untested_bounded_provider_contrast.py tools/white_mesh_batch/wm01_untested_provider_overlap.py tools/white_mesh_batch/wm01_untested_saved_set_dependencies.py tools/white_mesh_batch/wm01_exact_source_shader_consumers.py tools/white_mesh_batch/wm01_cohort_keyword_domain.py
+          python3 -B -m unittest tools.white_mesh_batch.wm01_residual_three_material_closure tools.white_mesh_batch.wm01_untested_combined_provider_contrast tools.white_mesh_batch.wm01_untested_remaining_provider_contrast tools.white_mesh_batch.wm01_untested_bounded_provider_contrast tools.white_mesh_batch.wm01_untested_provider_overlap tools.white_mesh_batch.wm01_untested_saved_set_dependencies tools.white_mesh_batch.wm01_cohort_keyword_domain tools.white_mesh_batch.wm01_exact_source_shader_consumers tools.white_mesh_batch.wm01_preserved_consumer_source_bridge tools.white_mesh_batch.wm01_preserved_normal_consumer tools.white_mesh_batch.wm01_astc_normal_export_transaction tools.white_mesh_batch.wm01_astc_selective_binding tools.white_mesh_batch.wm01_astc_normal_bundle tools.white_mesh_batch.wm01_astc_normal_mip tools.white_mesh_batch.wm01_native_normal_chain tools.white_mesh_batch.wm01_first_cohort_native_normal_stage tools.white_mesh_batch.wm01_scene_export_join -v
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 15 * 1024**3"
+      - name: Require recorded actual original Vulkan census and corrected scope controls before source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-47981811057.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"]) == (47981811057,147192656268,"12c4a47e58d80412f07a7a169e060bdf7055ddf0","success",39)
+          q=p["observation"]
+          assert q["status"] == "OBSERVED_FOUR_CASE_FACTORIAL_COLOR_CONTRIBUTION_CENSUS"
+          assert (q["case_count"],q["private_frames"],q["actual_scene_loads"],q["actual_exposed_slots_exact"]) == (4,448,28,252)
+          assert q["exact_repeat_rollback"] and q["game_runtime"] is False and q["white_mesh_repair_verified"] is False
+          c=p["related_controls"]["preserved_consumer"]
+          assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_rank2_b46_provenance.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Acquire only the exact residual provider union and verify three material closures
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-scope-safe"
+          timeout 8100s python3 -B -m tools.white_mesh_batch.wm01_residual_three_material_closure --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/residual-three-material-closure.json"
+      - name: Publish only bounded aggregate receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-residual-three-material-closure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wm01-scope-safe/scope.json
+            ${{ runner.temp }}/wm01-scope-safe/residual-three-material-closure.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove private source and export staging
+        if: always()
+        run: |
+          sudo rm -rf wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original ar-host "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log"
