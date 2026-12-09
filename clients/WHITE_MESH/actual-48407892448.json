@@ -1,0 +1,384 @@
+{
+  "run_id": 48407892448,
+  "job_id": 148685973469,
+  "attempt": 1,
+  "head_sha": "b198f6446bdad1e7aaedaaac1b9920de5f8b7912",
+  "conclusion": "success",
+  "successful_steps": 33,
+  "authored_controls": 53,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16339112789,
+    "size_bytes": 17163,
+    "sha256": "944506ebe620c08ad8d2ebbe46fdb52b21f127be1c4ac14a20186f71cd91b8c0",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "a_rollback_module_pair_exact": true,
+    "actual_candidate_pair_observed": true,
+    "actual_guest_draw": true,
+    "actual_route_capture": true,
+    "actual_scene_catalog_pairs": 31,
+    "actual_selected_metadata_audited": true,
+    "actual_selected_route_audited": true,
+    "all_markers_single_target_draw": true,
+    "baseline_white_positions": 440,
+    "candidate_black_positions": 440,
+    "candidate_catalog_pair_matched": true,
+    "candidate_pair_distinct": true,
+    "candidate_route": {
+      "any_projected_fixed_axis": true,
+      "catalog_pair_matched": true,
+      "full_source_saved_equal_keys": 0,
+      "matching_passes": 1,
+      "matching_projected_keys": 1,
+      "original_engine_selection_verified": false,
+      "original_numeric_or_runtime_binding_verified": false,
+      "pass_saved_equal_keys": 0,
+      "pass_saved_subset_compatible_keys": 1,
+      "saved_outside_source_registry": 0,
+      "unique_projected_key": true
+    },
+    "candidate_visible_both_views": false,
+    "case_index": 2,
+    "clean_exit_both": true,
+    "exact_frames": 48,
+    "game_runtime": false,
+    "historical_count_level_raster_exact": true,
+    "historical_raw_frames_exact_claimed": false,
+    "historical_route_count_signature_exact": true,
+    "historical_white_to_black_reproduced": true,
+    "independent_cross_run_module_identity_verified": false,
+    "isolated_target_windows": 3,
+    "layer_configuration_exact_both": true,
+    "layer_off_on_frames_exact": true,
+    "marked_view": 1,
+    "marker_draw_counts": [
+      1,
+      1,
+      1
+    ],
+    "marker_frame_digests_exact": true,
+    "original_engine_selection_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "reference_catalog_pairs": 31,
+    "run_id": "48407892448-1",
+    "selected_route_audit": {
+      "actual_gpu_descriptor_values_verified": false,
+      "actual_uniform_values_verified": false,
+      "black_root_cause_verified": false,
+      "fragment_exact_static_name_mapping": true,
+      "fragment_metadata_tables": 3,
+      "original_runtime_parity_verified": false,
+      "saved_nonnull_slots": 2,
+      "saved_null_slots": 3,
+      "saved_slots": 5,
+      "selected_pair_authenticated": true,
+      "stages": [
+        {
+          "images": {
+            "actual_bound_descriptors_verified": false,
+            "all_saved_nonnull_slots_referenced": false,
+            "image_descriptors": 0,
+            "no_exact_saved_slot_name": 0,
+            "saved_slot_nonnull": 0,
+            "saved_slot_null": 0,
+            "statically_required_null_slots": false
+          },
+          "operations": {
+            "direct_image_ops": {},
+            "sampled_image_edges": {},
+            "static_edges_not_executed_path_proof": true,
+            "unknown_direct_ops": 0,
+            "unknown_sampled_edges": 0
+          },
+          "stage": "Vertex",
+          "uniforms": {
+            "actual_uploaded_numeric_values_verified": false,
+            "member_name_classes": {
+              "other_or_unresolved_name": 155
+            },
+            "nested_member_mapping_verified": false,
+            "shader_property_default_values_verified": false,
+            "top_level_members": 155,
+            "uniform_buffer_count": 7
+          }
+        },
+        {
+          "images": {
+            "actual_bound_descriptors_verified": false,
+            "all_saved_nonnull_slots_referenced": true,
+            "image_descriptors": 7,
+            "no_exact_saved_slot_name": 3,
+            "saved_slot_nonnull": 2,
+            "saved_slot_null": 2,
+            "statically_required_null_slots": true
+          },
+          "operations": {
+            "direct_image_ops": {},
+            "sampled_image_edges": {
+              "not_saved_exact_name": 6,
+              "saved_nonnull": 6,
+              "saved_null": 4
+            },
+            "static_edges_not_executed_path_proof": true,
+            "unknown_direct_ops": 0,
+            "unknown_sampled_edges": 0
+          },
+          "stage": "Fragment",
+          "uniforms": {
+            "actual_uploaded_numeric_values_verified": false,
+            "member_name_classes": {
+              "other_or_unresolved_name": 247
+            },
+            "nested_member_mapping_verified": false,
+            "shader_property_default_values_verified": false,
+            "top_level_members": 247,
+            "uniform_buffer_count": 7
+          }
+        }
+      ],
+      "status": "OBSERVED_WM02_CASE2_STATIC_SELECTED_BINDING_INVENTORY",
+      "uniform_metadata_audit": {
+        "actual_gpu_descriptor_values_verified": false,
+        "actual_uniform_values_verified": false,
+        "black_root_cause_verified": false,
+        "declared_property_rows": 16,
+        "game_runtime": false,
+        "original_source_numeric_metadata_compared": false,
+        "selected_pair_authenticated": true,
+        "stages": [
+          {
+            "all_table_censuses_exact": true,
+            "opposite_stage_table_fallback": false,
+            "selected_metadata_tables": 3,
+            "stage": "Vertex",
+            "table_censuses": [
+              {
+                "common_binding_index_above_offset_bound": 0,
+                "common_metadata": {
+                  "groups": 8,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 18,
+                    "saved_numeric_name": 10,
+                    "saved_texture_st_name": 2
+                  },
+                  "nested_records": 0,
+                  "partial_groups": 8,
+                  "top_level_records": 30
+                },
+                "common_raw_binding_records": 0,
+                "descriptor_coordinates_calibrated": false,
+                "effective_override_resolved": false,
+                "raw_index_equals_offset_not_calibrated_mapping": true,
+                "reflection_counts": {
+                  "buffer_name_unresolved": 7,
+                  "member_name_absent_from_metadata": 155
+                },
+                "variant_binding_index_above_offset_bound": 12,
+                "variant_metadata": {
+                  "groups": 13,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 4
+                  },
+                  "nested_records": 9,
+                  "partial_groups": 0,
+                  "top_level_records": 4
+                },
+                "variant_parameter_blob_parsed": true,
+                "variant_raw_binding_records": 12
+              },
+              {
+                "common_binding_index_above_offset_bound": 0,
+                "common_metadata": {
+                  "groups": 8,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 18,
+                    "saved_numeric_name": 10,
+                    "saved_texture_st_name": 2
+                  },
+                  "nested_records": 0,
+                  "partial_groups": 8,
+                  "top_level_records": 30
+                },
+                "common_raw_binding_records": 0,
+                "descriptor_coordinates_calibrated": false,
+                "effective_override_resolved": false,
+                "raw_index_equals_offset_not_calibrated_mapping": true,
+                "reflection_counts": {
+                  "buffer_name_unresolved": 7,
+                  "member_name_absent_from_metadata": 155
+                },
+                "variant_binding_index_above_offset_bound": 12,
+                "variant_metadata": {
+                  "groups": 13,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 4
+                  },
+                  "nested_records": 9,
+                  "partial_groups": 0,
+                  "top_level_records": 4
+                },
+                "variant_parameter_blob_parsed": true,
+                "variant_raw_binding_records": 12
+              },
+              {
+                "common_binding_index_above_offset_bound": 0,
+                "common_metadata": {
+                  "groups": 8,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 18,
+                    "saved_numeric_name": 10,
+                    "saved_texture_st_name": 2
+                  },
+                  "nested_records": 0,
+                  "partial_groups": 8,
+                  "top_level_records": 30
+                },
+                "common_raw_binding_records": 0,
+                "descriptor_coordinates_calibrated": false,
+                "effective_override_resolved": false,
+                "raw_index_equals_offset_not_calibrated_mapping": true,
+                "reflection_counts": {
+                  "buffer_name_unresolved": 7,
+                  "member_name_absent_from_metadata": 155
+                },
+                "variant_binding_index_above_offset_bound": 12,
+                "variant_metadata": {
+                  "groups": 13,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 4
+                  },
+                  "nested_records": 9,
+                  "partial_groups": 0,
+                  "top_level_records": 4
+                },
+                "variant_parameter_blob_parsed": true,
+                "variant_raw_binding_records": 12
+              }
+            ]
+          },
+          {
+            "all_table_censuses_exact": true,
+            "opposite_stage_table_fallback": true,
+            "selected_metadata_tables": 3,
+            "stage": "Fragment",
+            "table_censuses": [
+              {
+                "common_binding_index_above_offset_bound": 0,
+                "common_metadata": {
+                  "groups": 8,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 18,
+                    "saved_numeric_name": 10,
+                    "saved_texture_st_name": 2
+                  },
+                  "nested_records": 0,
+                  "partial_groups": 8,
+                  "top_level_records": 30
+                },
+                "common_raw_binding_records": 0,
+                "descriptor_coordinates_calibrated": false,
+                "effective_override_resolved": false,
+                "raw_index_equals_offset_not_calibrated_mapping": true,
+                "reflection_counts": {
+                  "buffer_name_unresolved": 7,
+                  "member_name_absent_from_metadata": 247
+                },
+                "variant_binding_index_above_offset_bound": 12,
+                "variant_metadata": {
+                  "groups": 13,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 4
+                  },
+                  "nested_records": 9,
+                  "partial_groups": 0,
+                  "top_level_records": 4
+                },
+                "variant_parameter_blob_parsed": true,
+                "variant_raw_binding_records": 12
+              },
+              {
+                "common_binding_index_above_offset_bound": 0,
+                "common_metadata": {
+                  "groups": 8,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 18,
+                    "saved_numeric_name": 10,
+                    "saved_texture_st_name": 2
+                  },
+                  "nested_records": 0,
+                  "partial_groups": 8,
+                  "top_level_records": 30
+                },
+                "common_raw_binding_records": 0,
+                "descriptor_coordinates_calibrated": false,
+                "effective_override_resolved": false,
+                "raw_index_equals_offset_not_calibrated_mapping": true,
+                "reflection_counts": {
+                  "buffer_name_unresolved": 7,
+                  "member_name_absent_from_metadata": 247
+                },
+                "variant_binding_index_above_offset_bound": 12,
+                "variant_metadata": {
+                  "groups": 13,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 4
+                  },
+                  "nested_records": 9,
+                  "partial_groups": 0,
+                  "top_level_records": 4
+                },
+                "variant_parameter_blob_parsed": true,
+                "variant_raw_binding_records": 12
+              },
+              {
+                "common_binding_index_above_offset_bound": 0,
+                "common_metadata": {
+                  "groups": 8,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 18,
+                    "saved_numeric_name": 10,
+                    "saved_texture_st_name": 2
+                  },
+                  "nested_records": 0,
+                  "partial_groups": 8,
+                  "top_level_records": 30
+                },
+                "common_raw_binding_records": 0,
+                "descriptor_coordinates_calibrated": false,
+                "effective_override_resolved": false,
+                "raw_index_equals_offset_not_calibrated_mapping": true,
+                "reflection_counts": {
+                  "buffer_name_unresolved": 7,
+                  "member_name_absent_from_metadata": 247
+                },
+                "variant_binding_index_above_offset_bound": 12,
+                "variant_metadata": {
+                  "groups": 13,
+                  "member_name_classes": {
+                    "other_or_unresolved_name": 4
+                  },
+                  "nested_records": 9,
+                  "partial_groups": 0,
+                  "top_level_records": 4
+                },
+                "variant_parameter_blob_parsed": true,
+                "variant_raw_binding_records": 12
+              }
+            ]
+          }
+        ],
+        "status": "OBSERVED_WM02_CASE2_SELECTED_SERIALIZED_UNIFORM_METADATA"
+      },
+      "vertex_exact_static_name_mapping": true
+    },
+    "source_registry_count": 27,
+    "status": "OBSERVED_WM02_GUEST_ROUTE_WINDOWS",
+    "total_observed_draws": 3,
+    "white_mesh_repair_verified": false
+  }
+}
