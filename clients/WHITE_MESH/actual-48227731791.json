@@ -1,0 +1,22 @@
+{
+  "run_id": 48227731791,
+  "attempt": 1,
+  "job_id": 148043539744,
+  "head_sha": "699e16258f92941db2ff7cc284f8f2e537e3cc0e",
+  "conclusion": "failure",
+  "successful_steps": 6,
+  "failed_steps": [
+    3
+  ],
+  "observation": {
+    "status": "INCONCLUSIVE",
+    "phase": "source_free_compile",
+    "failure_type": "SyntaxError",
+    "file": "tools/white_mesh_batch/wm01_untested_bounded_provider_contrast.py",
+    "line": 41,
+    "source_acquisition_started": false
+  },
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
