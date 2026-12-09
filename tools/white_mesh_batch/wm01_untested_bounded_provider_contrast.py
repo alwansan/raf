@@ -31,20 +31,28 @@ def plan(records,chosen,cap,summary):
     need(sum(p[1] for p in pins.values())==EXPECTED["overlap_best_batch_provider_bytes"]<=min(cap,overlap.CAP))
     return pins
 
-def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None,readiness_hook=None,residual_scope=False,integrated_material=None,integrated_hook=None):
+def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None,readiness_hook=None,residual_scope=False,integrated_material=None,integrated_hook=None,integrated_full_scope=False):
     # Default is the original immutable first-batch contract. A disjoint
     # caller independently reidentifies the first batch and passes its exact
     # remaining source identity partition and verified byte requirements.
     integrated=integrated_material is not None
     need(sum((disjoint_plan is not None,combined_cross is not None,residual_scope,integrated))<=1)
     need((integrated_hook is not None)==integrated and (not integrated or readiness_hook is None))
+    need(type(integrated_full_scope) is bool and (not integrated_full_scope or integrated))
     if integrated:
         need(rows==set(refs) and integrated_material in rows and not refs[integrated_material])
-        need(len(rows)==89 and sum(slots[k] for k in rows)==2247 and len(chosen)==7)
-        used_keys=set().union(*refs.values());need(len(used_keys)==188)
+        used_keys=set().union(*refs.values())
         missing_keys={k for k,v in physical.items() if v=="no_registered_guid"}
-        need(missing_keys<=used_keys and len(missing_keys)==172)
-        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=89,2247,7,172,172
+        if integrated_full_scope:
+            need(len(rows)==450 and sum(slots[k] for k in rows)==34585 and len(chosen)==9)
+            # The five historical reference materials can add at most 120
+            # distinct targets. Never enlarge the nine-provider union.
+            need(1209<=len(used_keys)<=1329 and 1052<=len(missing_keys)<=1172 and set(physical)==used_keys)
+            expect_rows,expect_slots,expect_providers,expect_targets,expect_used=450,34585,9,len(missing_keys),len(missing_keys)
+        else:
+            need(len(rows)==89 and sum(slots[k] for k in rows)==2247 and len(chosen)==7)
+            need(len(used_keys)==188 and missing_keys<=used_keys and len(missing_keys)==172)
+            expect_rows,expect_slots,expect_providers,expect_targets,expect_used=89,2247,7,172,172
     elif residual_scope:
         # Only the three historical no-candidate rows with nonnull textures.
         # Their eligibility is independently authenticated by the scoped caller.
@@ -67,16 +75,16 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
         need(0<=expect_rows<=22 and 0<=expect_slots<=304 and expect_providers==4 and expect_targets==60 and 0<=expect_used<=60)
     eligible_cats=dep.CATS if integrated else (dep.CATS[2],) if residual_scope else dep.CATS[:2]
     need(len(rows)==expect_rows and sum(slots[k] for k in rows)==expect_slots and all(cats[k] in eligible_cats for k in rows))
-    keys=set(physical);need(len(keys)==188 and set(states)==keys)
+    keys=set(physical);need(len(keys)==(len(used_keys) if integrated_full_scope else 188) and set(states)==keys)
     selected={k for k in keys if physical[k]=="no_registered_guid" and states[k][0]=="stream_not_in_export_input" and states[k][1] in chosen}
     used=set().union(*(refs[k] for k in rows));need(len(selected)==expect_targets and len(used&selected)==expect_used)
-    need(all(all(physical[k] in ("png_importer","no_registered_guid") and (states[k][0] in audit.READY or k in selected) for k in refs[mk]) for mk in rows))
+    need(all(all(physical[k] in ("png_importer","no_registered_guid") and (states[k][0] in audit.READY or k in selected or (integrated_full_scope and states[k][0]=="stream_not_in_export_input" and states[k][1] in chosen)) for k in refs[mk]) for mk in rows))
     original=source.a.original;folder=original/"Raft_Data"
     before=single.folder_inventory(folder,source.records);need(set(p.name for p in original.iterdir())=={"Raft_Data"})
     old_export=tx.transfer.inventory(project)
     free=shutil.disk_usage(project).free
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
-    cap=min(3858934672 if combined_cross is not None or residual_scope or integrated else overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+    cap=min(3938953056 if integrated_full_scope else 3858934672 if combined_cross is not None or residual_scope or integrated else overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
     if residual_scope:
         known={v[1] for v in states.values() if v[0]=="stream_not_in_export_input"}
         need(len(known)==7 and chosen<=known and all(audit.stream_name(n)==n for n in known))
@@ -84,9 +92,9 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
         pins={n:source.records["Raft_Data/"+n] for n in chosen}
         need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())<=cap)
     elif combined_cross is not None or integrated:
-        need(len(chosen)==7 and all(audit.stream_name(n)==n for n in chosen))
+        need(len(chosen)==(9 if integrated_full_scope else 7) and all(audit.stream_name(n)==n for n in chosen))
         pins={n:source.records["Raft_Data/"+n] for n in chosen}
-        need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())==3858934672<=cap)
+        need(all(0<p[1]<=overlap.CAP for p in pins.values()) and sum(p[1] for p in pins.values())==(3938953056 if integrated_full_scope else 3858934672)<=cap)
     elif disjoint_plan is None:pins=plan(source.records,chosen,cap,summary)
     else:
         need(len(chosen)==4 and all(audit.stream_name(n)==n for n in chosen))
@@ -125,7 +133,7 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     new_project=export/"ExportedProject";snap=tx.transfer.inventory(new_project);idx=tx.transfer.meta_index(new_project,*snap)
     staged={k for k in before if not k.endswith((".resS",".resource"))}
     trace,rejected=single.trace_map(ww,bb,keys,staged)
-    need(not rejected and len(trace)==188)
+    need(not rejected and len(trace)==len(keys))
     mt=tx.join.inspect_targets(ww,{(48,*key)}|{(21,*k) for k in rows})
     st=mt[(48,*key)];need(st[0]["classification"] in ("engine_redirect","exportable_physical_candidate") and st[1] is not None)
     rev=defaultdict(set)
