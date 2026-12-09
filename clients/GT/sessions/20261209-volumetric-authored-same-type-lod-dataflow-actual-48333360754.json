@@ -1,0 +1,1010 @@
+{
+  "status": "ACTUAL_AUTHORED_SAME_TYPE_LOD_DATAFLOW_PASS_BOUNDED_STAGE_SET_BINDING_RELATION",
+  "date": "2026-12-09",
+  "head": "0ae77d79ebf4f479d6402691c1978c40f6122724",
+  "run": 48333360754,
+  "job": 148407598615,
+  "artifact": 16300603239,
+  "runner_guard": 48333360041,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "new_controls": 15,
+  "replayed_controls": 58,
+  "private_cleanup_pass": true,
+  "editor": {
+    "androidVulkanOnly": true,
+    "assetsRemoved": true,
+    "buildCalled": true,
+    "buildReturned": true,
+    "bundleBuilt": true,
+    "bundleExists": true,
+    "editor_exit": 0,
+    "exceptionCategory": "",
+    "gamePlayerBuilt": false,
+    "guardVerified": true,
+    "manifestPresent": true,
+    "marker_matched": true,
+    "phase": "complete",
+    "receipt_admitted": true,
+    "rows": [
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 0,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 1,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 2,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 3,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      }
+    ]
+  },
+  "observed": {
+    "XAPK": false,
+    "accepted_shaders": 4,
+    "device": false,
+    "fragment": {
+      "image_bindings": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "image_literal_matches": 8,
+      "sampler_bindings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sampler_literal_matches": 8,
+      "texture_pairs": 8
+    },
+    "general_decoder_proven": false,
+    "original_binding_verified": false,
+    "pass_rows": [
+      {
+        "ordinal": 0,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stage_routes": 6,
+        "stages": [
+          {
+            "model": 0,
+            "resources": [],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage",
+            "ubo": {
+              "block": "GTDataVertex",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                1
+              ],
+              "literal_relation": false,
+              "member": "_GTDataVShift",
+              "model": 0,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "04010001",
+                "serialized": 67174401,
+                "signed": 67174401,
+                "unsigned": 67174401
+              }
+            }
+          },
+          {
+            "model": 4,
+            "resources": [
+              {
+                "image_coordinate": [
+                  0,
+                  2
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000002",
+                  "serialized": 134217730,
+                  "signed": 134217730,
+                  "unsigned": 134217730
+                },
+                "lod": 0.25,
+                "model": 4,
+                "name": "_GTDataFA",
+                "sampler_coordinate": [
+                  0,
+                  0
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000000",
+                  "serialized": 134217728,
+                  "signed": 134217728,
+                  "unsigned": 134217728
+                }
+              },
+              {
+                "image_coordinate": [
+                  0,
+                  3
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000003",
+                  "serialized": 134217731,
+                  "signed": 134217731,
+                  "unsigned": 134217731
+                },
+                "lod": 1.25,
+                "model": 4,
+                "name": "_GTDataFB",
+                "sampler_coordinate": [
+                  0,
+                  1
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000001",
+                  "serialized": 134217729,
+                  "signed": 134217729,
+                  "unsigned": 134217729
+                }
+              }
+            ],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "ubo": {
+              "block": "GTDataFragment",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                0
+              ],
+              "literal_relation": false,
+              "member": "_GTDataFTint",
+              "model": 4,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "08010000",
+                "serialized": 134283264,
+                "signed": 134283264,
+                "unsigned": 134283264
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ordinal": 1,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stage_routes": 6,
+        "stages": [
+          {
+            "model": 0,
+            "resources": [],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage",
+            "ubo": {
+              "block": "GTDataVertex",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                1
+              ],
+              "literal_relation": false,
+              "member": "_GTDataVShift",
+              "model": 0,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "04010001",
+                "serialized": 67174401,
+                "signed": 67174401,
+                "unsigned": 67174401
+              }
+            }
+          },
+          {
+            "model": 4,
+            "resources": [
+              {
+                "image_coordinate": [
+                  0,
+                  3
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000003",
+                  "serialized": 134217731,
+                  "signed": 134217731,
+                  "unsigned": 134217731
+                },
+                "lod": 1.25,
+                "model": 4,
+                "name": "_GTDataFA",
+                "sampler_coordinate": [
+                  0,
+                  1
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000001",
+                  "serialized": 134217729,
+                  "signed": 134217729,
+                  "unsigned": 134217729
+                }
+              },
+              {
+                "image_coordinate": [
+                  0,
+                  2
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000002",
+                  "serialized": 134217730,
+                  "signed": 134217730,
+                  "unsigned": 134217730
+                },
+                "lod": 0.25,
+                "model": 4,
+                "name": "_GTDataFB",
+                "sampler_coordinate": [
+                  0,
+                  0
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000000",
+                  "serialized": 134217728,
+                  "signed": 134217728,
+                  "unsigned": 134217728
+                }
+              }
+            ],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "ubo": {
+              "block": "GTDataFragment",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                0
+              ],
+              "literal_relation": false,
+              "member": "_GTDataFTint",
+              "model": 4,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "08010000",
+                "serialized": 134283264,
+                "signed": 134283264,
+                "unsigned": 134283264
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ordinal": 2,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stage_routes": 6,
+        "stages": [
+          {
+            "model": 0,
+            "resources": [
+              {
+                "image_coordinate": [
+                  0,
+                  7
+                ],
+                "image_literal_relation": false,
+                "image_word": {
+                  "hex": "04000007",
+                  "serialized": 67108871,
+                  "signed": 67108871,
+                  "unsigned": 67108871
+                },
+                "lod": 0.25,
+                "model": 0,
+                "name": "_GTDataVA",
+                "sampler_coordinate": [
+                  0,
+                  5
+                ],
+                "sampler_literal_relation": false,
+                "sampler_word": {
+                  "hex": "04000005",
+                  "serialized": 67108869,
+                  "signed": 67108869,
+                  "unsigned": 67108869
+                }
+              },
+              {
+                "image_coordinate": [
+                  0,
+                  6
+                ],
+                "image_literal_relation": false,
+                "image_word": {
+                  "hex": "04000006",
+                  "serialized": 67108870,
+                  "signed": 67108870,
+                  "unsigned": 67108870
+                },
+                "lod": 1.25,
+                "model": 0,
+                "name": "_GTDataVB",
+                "sampler_coordinate": [
+                  0,
+                  4
+                ],
+                "sampler_literal_relation": false,
+                "sampler_word": {
+                  "hex": "04000004",
+                  "serialized": 67108868,
+                  "signed": 67108868,
+                  "unsigned": 67108868
+                }
+              }
+            ],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage",
+            "ubo": {
+              "block": "GTDataVertex",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                1
+              ],
+              "literal_relation": false,
+              "member": "_GTDataVShift",
+              "model": 0,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "04010001",
+                "serialized": 67174401,
+                "signed": 67174401,
+                "unsigned": 67174401
+              }
+            }
+          },
+          {
+            "model": 4,
+            "resources": [
+              {
+                "image_coordinate": [
+                  0,
+                  3
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000003",
+                  "serialized": 134217731,
+                  "signed": 134217731,
+                  "unsigned": 134217731
+                },
+                "lod": 0.25,
+                "model": 4,
+                "name": "_GTDataFA",
+                "sampler_coordinate": [
+                  0,
+                  1
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000001",
+                  "serialized": 134217729,
+                  "signed": 134217729,
+                  "unsigned": 134217729
+                }
+              },
+              {
+                "image_coordinate": [
+                  0,
+                  2
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000002",
+                  "serialized": 134217730,
+                  "signed": 134217730,
+                  "unsigned": 134217730
+                },
+                "lod": 1.25,
+                "model": 4,
+                "name": "_GTDataFB",
+                "sampler_coordinate": [
+                  0,
+                  0
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000000",
+                  "serialized": 134217728,
+                  "signed": 134217728,
+                  "unsigned": 134217728
+                }
+              }
+            ],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "ubo": {
+              "block": "GTDataFragment",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                0
+              ],
+              "literal_relation": false,
+              "member": "_GTDataFTint",
+              "model": 4,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "08010000",
+                "serialized": 134283264,
+                "signed": 134283264,
+                "unsigned": 134283264
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ordinal": 3,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stage_routes": 6,
+        "stages": [
+          {
+            "model": 0,
+            "resources": [
+              {
+                "image_coordinate": [
+                  0,
+                  6
+                ],
+                "image_literal_relation": false,
+                "image_word": {
+                  "hex": "04000006",
+                  "serialized": 67108870,
+                  "signed": 67108870,
+                  "unsigned": 67108870
+                },
+                "lod": 1.25,
+                "model": 0,
+                "name": "_GTDataVA",
+                "sampler_coordinate": [
+                  0,
+                  4
+                ],
+                "sampler_literal_relation": false,
+                "sampler_word": {
+                  "hex": "04000004",
+                  "serialized": 67108868,
+                  "signed": 67108868,
+                  "unsigned": 67108868
+                }
+              },
+              {
+                "image_coordinate": [
+                  0,
+                  7
+                ],
+                "image_literal_relation": false,
+                "image_word": {
+                  "hex": "04000007",
+                  "serialized": 67108871,
+                  "signed": 67108871,
+                  "unsigned": 67108871
+                },
+                "lod": 0.25,
+                "model": 0,
+                "name": "_GTDataVB",
+                "sampler_coordinate": [
+                  0,
+                  5
+                ],
+                "sampler_literal_relation": false,
+                "sampler_word": {
+                  "hex": "04000005",
+                  "serialized": 67108869,
+                  "signed": 67108869,
+                  "unsigned": 67108869
+                }
+              }
+            ],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage",
+            "ubo": {
+              "block": "GTDataVertex",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                1
+              ],
+              "literal_relation": false,
+              "member": "_GTDataVShift",
+              "model": 0,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "04010001",
+                "serialized": 67174401,
+                "signed": 67174401,
+                "unsigned": 67174401
+              }
+            }
+          },
+          {
+            "model": 4,
+            "resources": [
+              {
+                "image_coordinate": [
+                  0,
+                  2
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000002",
+                  "serialized": 134217730,
+                  "signed": 134217730,
+                  "unsigned": 134217730
+                },
+                "lod": 1.25,
+                "model": 4,
+                "name": "_GTDataFA",
+                "sampler_coordinate": [
+                  0,
+                  0
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000000",
+                  "serialized": 134217728,
+                  "signed": 134217728,
+                  "unsigned": 134217728
+                }
+              },
+              {
+                "image_coordinate": [
+                  0,
+                  3
+                ],
+                "image_literal_relation": true,
+                "image_word": {
+                  "hex": "08000003",
+                  "serialized": 134217731,
+                  "signed": 134217731,
+                  "unsigned": 134217731
+                },
+                "lod": 0.25,
+                "model": 4,
+                "name": "_GTDataFB",
+                "sampler_coordinate": [
+                  0,
+                  1
+                ],
+                "sampler_literal_relation": true,
+                "sampler_word": {
+                  "hex": "08000001",
+                  "serialized": 134217729,
+                  "signed": 134217729,
+                  "unsigned": 134217729
+                }
+              }
+            ],
+            "routes": [
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_records": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "ubo": {
+              "block": "GTDataFragment",
+              "block_size": 16,
+              "coordinate": [
+                1,
+                0
+              ],
+              "literal_relation": false,
+              "member": "_GTDataFTint",
+              "model": 4,
+              "offset": 0,
+              "type": "vec4",
+              "word": {
+                "hex": "08010000",
+                "serialized": 134283264,
+                "signed": 134283264,
+                "unsigned": 134283264
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "production": false,
+    "run": "48333360754-1-0ae77d79ebf4f479d6402691c1978c40f6122724",
+    "runtime_parameter_semantics_verified": false,
+    "source_free": true,
+    "source_snapshots_exact": 24,
+    "stage_routes": 24,
+    "status": "OBSERVED_AUTHORED_SAME_TYPE_LOD_DATAFLOW",
+    "ubo_literal_matches": 0,
+    "ubo_rows": 8,
+    "validated_unique_modules": 7,
+    "vertex": {
+      "image_bindings": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "image_literal_matches": 0,
+      "sampler_bindings": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "sampler_literal_matches": 0,
+      "texture_pairs": 4
+    }
+  },
+  "interpretation": {
+    "same_type_pairs": 12,
+    "fragment_pairs": 8,
+    "vertex_pairs": 4,
+    "stage_set_binding_relation_images": 12,
+    "stage_set_binding_relation_samplers": 12,
+    "stage_set_binding_relation_ubos": 8,
+    "ubo_rows": 8,
+    "stage_routes": 24,
+    "source_snapshots": 24,
+    "unique_modules": 7,
+    "observed_stage_prefixes": {
+      "vertex": "0x04000000",
+      "fragment": "0x08000000"
+    },
+    "observed_sets_by_family": {
+      "image": [
+        0
+      ],
+      "sampler": [
+        0
+      ],
+      "ubo": [
+        1
+      ]
+    },
+    "observed_binding_domain": {
+      "vertex_images": [
+        6,
+        7
+      ],
+      "vertex_samplers": [
+        4,
+        5
+      ],
+      "fragment_images": [
+        2,
+        3
+      ],
+      "fragment_samplers": [
+        0,
+        1
+      ],
+      "vertex_ubo": [
+        1
+      ],
+      "fragment_ubo": [
+        0
+      ]
+    },
+    "general_decoder_proven": false,
+    "original_binding_verified": false
+  },
+  "next": "Private original selected ordinal12 hybrid replay: compare named original-derived reference to actual Unity serialized common members and textures, stage-aware coordinate relation, reflected type/shape/offset and direct sample graph where supported; exact name/coordinate/cardinality and ambiguity tracked separately. Treat relation as calibrated candidate, not general decoder or semantic proof. Reject unknown prefix, set, shape, duplicates and mismatched resource family; no production/game/device/XAPK.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
