@@ -1,0 +1,2229 @@
+{
+  "status": "ACTUAL_AUTHORED_SWITCH_UNIFORM_ACCESSOR_PASS",
+  "date": "2026-12-09",
+  "head": "54cf3ccf061a44955f6352297abb424aa7a7c539",
+  "run": 48376951031,
+  "job": 148564176532,
+  "artifact": 16322641673,
+  "runner_guard": 48376951152,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "d0004bf1fbcc1e96d6ef74ea9fd6880e357deeed",
+  "workflow_blob": "d82599269095610ea49dd534a060ea8071ccddbb",
+  "independent_aggregate_pass": true,
+  "evidence": "Exact completed job aggregate and artifact metadata verified; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "barrier_relaxation": false,
+    "device": false,
+    "malformed_controls": 5,
+    "observations": {
+      "920": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": true,
+          "block_count": 7,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 4,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  3
+                ]
+              ]
+            ],
+            "2": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "3": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": [
+            [
+              "constant",
+              23,
+              0
+            ],
+            [
+              "constant",
+              23,
+              1
+            ],
+            [
+              "constant",
+              23,
+              2
+            ],
+            [
+              "constant",
+              23,
+              3
+            ]
+          ],
+          "selected_kind": "case",
+          "selected_return_lanes": [
+            [
+              "uniform",
+              30,
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          ],
+          "selected_return_provenance_admitted": true,
+          "selector_bits": 2,
+          "selector_evidence": "literal_same_block_store",
+          "uniform_load_count": 16
+        }
+      },
+      "921": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": true,
+          "block_count": 24,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 21,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  3
+                ]
+              ]
+            ],
+            "2": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  2,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "3": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  3,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  3,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  3,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "4": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  4,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  4,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  4,
+                  3
+                ]
+              ]
+            ],
+            "5": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  5,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  5,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  5,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  5,
+                  3
+                ]
+              ]
+            ],
+            "6": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  6,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  6,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  6,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  6,
+                  3
+                ]
+              ]
+            ],
+            "7": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  7,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  7,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  7,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  7,
+                  3
+                ]
+              ]
+            ],
+            "8": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  8,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  8,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  8,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  8,
+                  3
+                ]
+              ]
+            ],
+            "9": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  9,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  9,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  9,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  9,
+                  3
+                ]
+              ]
+            ],
+            "10": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  10,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  10,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  10,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  10,
+                  3
+                ]
+              ]
+            ],
+            "11": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  11,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  11,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  11,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  11,
+                  3
+                ]
+              ]
+            ],
+            "12": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  12,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  12,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  12,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  12,
+                  3
+                ]
+              ]
+            ],
+            "13": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  13,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  13,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  13,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  13,
+                  3
+                ]
+              ]
+            ],
+            "14": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  14,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  14,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  14,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  14,
+                  3
+                ]
+              ]
+            ],
+            "15": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  15,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  15,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  15,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  15,
+                  3
+                ]
+              ]
+            ],
+            "16": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  16,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  16,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  16,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  16,
+                  3
+                ]
+              ]
+            ],
+            "17": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  17,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  17,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  17,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  17,
+                  3
+                ]
+              ]
+            ],
+            "18": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  18,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  18,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  18,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  18,
+                  3
+                ]
+              ]
+            ],
+            "19": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  19,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  19,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  19,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  19,
+                  3
+                ]
+              ]
+            ],
+            "20": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  20,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  20,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  20,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  20,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": [
+            [
+              "constant",
+              23,
+              0
+            ],
+            [
+              "constant",
+              23,
+              1
+            ],
+            [
+              "constant",
+              23,
+              2
+            ],
+            [
+              "constant",
+              23,
+              3
+            ]
+          ],
+          "selected_kind": "case",
+          "selected_return_lanes": [
+            [
+              "uniform",
+              30,
+              [
+                0,
+                20,
+                0
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                20,
+                1
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                20,
+                2
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                20,
+                3
+              ]
+            ]
+          ],
+          "selected_return_provenance_admitted": true,
+          "selector_bits": 20,
+          "selector_evidence": "literal_same_block_store",
+          "uniform_load_count": 84
+        }
+      },
+      "922": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": true,
+          "block_count": 7,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 4,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  3
+                ]
+              ]
+            ],
+            "2": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "3": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": [
+            [
+              "constant",
+              23,
+              0
+            ],
+            [
+              "constant",
+              23,
+              1
+            ],
+            [
+              "constant",
+              23,
+              2
+            ],
+            [
+              "constant",
+              23,
+              3
+            ]
+          ],
+          "selected_kind": "default",
+          "selected_return_lanes": [
+            [
+              "constant",
+              23,
+              0
+            ],
+            [
+              "constant",
+              23,
+              1
+            ],
+            [
+              "constant",
+              23,
+              2
+            ],
+            [
+              "constant",
+              23,
+              3
+            ]
+          ],
+          "selected_return_provenance_admitted": true,
+          "selector_bits": 99,
+          "selector_evidence": "literal_same_block_store",
+          "uniform_load_count": 16
+        }
+      },
+      "923": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": true,
+          "block_count": 7,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 4,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  3
+                ]
+              ]
+            ],
+            "2": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "3": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": [
+            [
+              "constant",
+              23,
+              0
+            ],
+            [
+              "constant",
+              23,
+              1
+            ],
+            [
+              "constant",
+              23,
+              2
+            ],
+            [
+              "constant",
+              23,
+              3
+            ]
+          ],
+          "selected_kind": "unknown_selector",
+          "selected_return_lanes": null,
+          "selected_return_provenance_admitted": false,
+          "selector_bits": null,
+          "selector_evidence": "unknown_prior_effect",
+          "uniform_load_count": 16
+        }
+      },
+      "924": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": true,
+          "block_count": 7,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 4,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  1,
+                  3
+                ]
+              ]
+            ],
+            "2": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "3": [
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  1,
+                  3,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": [
+            [
+              "constant",
+              23,
+              0
+            ],
+            [
+              "constant",
+              23,
+              1
+            ],
+            [
+              "constant",
+              23,
+              2
+            ],
+            [
+              "constant",
+              23,
+              3
+            ]
+          ],
+          "selected_kind": "unknown_selector",
+          "selected_return_lanes": null,
+          "selected_return_provenance_admitted": false,
+          "selector_bits": null,
+          "selector_evidence": "nonliteral_store",
+          "uniform_load_count": 16
+        }
+      },
+      "925": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": false,
+          "block_count": 5,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 2,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": null,
+          "selected_kind": "case",
+          "selected_return_lanes": [
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                3
+              ]
+            ]
+          ],
+          "selected_return_provenance_admitted": true,
+          "selector_bits": 1,
+          "selector_evidence": "literal_same_block_store",
+          "uniform_load_count": 2
+        }
+      },
+      "926": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": false,
+          "block_count": 5,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 2,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": null,
+          "selected_kind": "unreachable_default",
+          "selected_return_lanes": null,
+          "selected_return_provenance_admitted": false,
+          "selector_bits": 99,
+          "selector_evidence": "literal_same_block_store",
+          "uniform_load_count": 2
+        }
+      },
+      "927": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": false,
+          "block_count": 5,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 2,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "1": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": null,
+          "selected_kind": "unknown_selector",
+          "selected_return_lanes": null,
+          "selected_return_provenance_admitted": false,
+          "selector_bits": null,
+          "selector_evidence": "unknown_prior_effect",
+          "uniform_load_count": 2
+        }
+      },
+      "928": {
+        "classification": "dynamic_access_index",
+        "observation": null
+      },
+      "929": {
+        "classification": "memory_write",
+        "observation": null
+      },
+      "930": {
+        "classification": "memory_write",
+        "observation": null
+      },
+      "931": {
+        "classification": "nested_call",
+        "observation": null
+      },
+      "932": {
+        "classification": "unsupported_opcode",
+        "observation": null
+      },
+      "933": {
+        "classification": "memory_operand",
+        "observation": null
+      },
+      "934": {
+        "classification": "read_only_switch_structure",
+        "observation": {
+          "all_switch_targets_return": true,
+          "block_count": 5,
+          "callee_memory_write_free_in_whitelist": true,
+          "case_count": 2,
+          "case_lanes": {
+            "0": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "4294967295": [
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "uniform",
+                30,
+                [
+                  0,
+                  1,
+                  3
+                ]
+              ]
+            ]
+          },
+          "default_lanes": [
+            [
+              "constant",
+              23,
+              0
+            ],
+            [
+              "constant",
+              23,
+              1
+            ],
+            [
+              "constant",
+              23,
+              2
+            ],
+            [
+              "constant",
+              23,
+              3
+            ]
+          ],
+          "selected_kind": "case",
+          "selected_return_lanes": [
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            [
+              "uniform",
+              30,
+              [
+                0,
+                1,
+                3
+              ]
+            ]
+          ],
+          "selected_return_provenance_admitted": true,
+          "selector_bits": 4294967295,
+          "selector_evidence": "literal_same_block_store",
+          "uniform_load_count": 2
+        }
+      }
+    },
+    "original_read": false,
+    "original_tracer_changed": false,
+    "production": false,
+    "read_only_structure_admitted": 9,
+    "rejected": 6,
+    "runtime": false,
+    "selected_provenance_admitted": 5,
+    "status": "AUTHORED_SWITCH_UNIFORM_ACCESSOR_PASS",
+    "target": "vulkan1.1",
+    "valid_calls": 15
+  },
+  "next": "Replay the six exact original switch-accessor barrier sites using the calibrated parser without editing original tracer or admitting new edges. Compare exact historical seven-site census and 44-event population. Classify all arms, root/type/constant paths, selected literal stores, return shapes and unknowns privately. If original shape differs, report first strict rejection and anonymous frontier; never relax whitelist blindly. Remaining six wrapper events remain opaque. No Unity rebuild or game proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
