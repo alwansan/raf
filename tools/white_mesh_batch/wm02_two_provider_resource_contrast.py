@@ -41,7 +41,7 @@ def verify_material_population(rows,weights,refs):
     need(len(rows)==16 and set(rows)==set(refs) and all(m in weights or not refs[m] for m in rows))
     need(sum(weights.get(m,0) for m in rows)==16718 and len(set().union(*refs.values()))==41)
 
-def contrast(a,o,source,project,w,b,t,key,rows,refs,weights,physical,states,old_trace,baseline):
+def contrast(a,o,source,project,w,b,t,key,rows,refs,weights,physical,states,old_trace,baseline,*,integrated_hook=None):
     h=history();verify_material_population(rows,weights,refs)
     for f in ("wm02_selected_materials","wm02_source_mesh_renderer_slots","wm02_material_saved_values_edges_exact","wm02_material_physical_closed",
               "wm02_distinct_texture2d_identities","wm02_texture_physical_no_registered_guid","wm02_texture_descriptor_stream_not_in_export_input","wm02_provider_absent",
@@ -138,6 +138,8 @@ def contrast(a,o,source,project,w,b,t,key,rows,refs,weights,physical,states,old_
         if all(tested[k] in ("RAW_MATCH","SOURCE_DECLARED_UNPACK_MATCH") for k in refs[m]):passed+=1
     need(len(tested)==n and sum(pix.values())==n)
     o.update(wm02_pixel_sample_materials=len(chosen),wm02_pixel_sample_textures=n,wm02_pixel_sample_coordinates=budget,wm02_pixel_exact_materials=passed,wm02_pixel_result_counts=dict(pix))
+    if integrated_hook is not None:
+        integrated_hook(source,new_source,new_project,ww,tt,rows,refs,weights,complete,physical2,o)
     o["phase"]="wm02_final_source_and_export_rehash"
     need(single.folder_inventory(folder,source.records)==before and single.folder_inventory(new_folder,source.records)==after)
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
@@ -145,7 +147,7 @@ def contrast(a,o,source,project,w,b,t,key,rows,refs,weights,physical,states,old_
              wm02_full_texture_closure_verified=complete==set(rows) and o["wm02_restored_png_textures"]==41,
              wm02_original_shader_restored=False,wm02_gt_exact_identity_crosscheck_complete=False,wm02_full_mip_sampler_verified=False)
 
-def main():
+def main(*,integrated_hook=None,status=STATUS,marker="WM02_TWO_PROVIDER_RESOURCE_CONTRAST"):
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -153,17 +155,17 @@ def main():
     old=tx.identity_plan;captured={};extra={};base_extra={}
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
-        def audit(*args):return prior.inspect(*args,extra=base_extra,contrast_hook=lambda *xs:contrast(a,extra,*xs))
+        def audit(*args):return prior.inspect(*args,extra=base_extra,contrast_hook=lambda *xs:contrast(a,extra,*xs,integrated_hook=integrated_hook))
         captured.update(prior.prior.census.observe(src,chosen,o,audit));o["phase"]="inherited_source_rehash";return base
     try:
         history();tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and extra["wm02_both_export_inventories_unchanged"] and extra["wm02_augmented_input_rehashed"])
-        o.update(captured);o.update(extra);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
+        o.update(captured);o.update(extra);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:o.update(base_extra);o.update(extra);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
-    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM02_TWO_PROVIDER_RESOURCE_CONTRAST "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"]==STATUS else 2
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print(marker+" "+json.dumps(o,sort_keys=True))
+    return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):self.assertEqual(history()["wm02_distinct_texture2d_identities"],41)
