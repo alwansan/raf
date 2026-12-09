@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_PRIVATE_ARITHMETIC_BOUNDARY_CENSUS",
+  "head": "4cdcbe933f394d5bfbf743e224a5f915248fec04",
+  "source": "tools/gt_volumetric_unity/original_private_arithmetic_boundary_census.py",
+  "source_blob": "aae2475ff8de36393e2a971ea54d8b45d888af8a",
+  "authored": "tools/gt_volumetric_unity/authored_private_arithmetic_boundary.py",
+  "authored_blob": "2a892192dba70bbaceebd7dafa9ca7bfa220c62b",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-private-arithmetic-boundary-census.yml",
+  "workflow_blob": "c321d204bab84cffb0b949fe7bbb1b87fe59b801",
+  "prior_run": 48408127707,
+  "runs_observed": [],
+  "expected_calibration": {
+    "prior_exact": 26,
+    "validated_modules": 37,
+    "new_cases": 11,
+    "new_positive_cases": 5,
+    "new_positive_lanes": 14,
+    "new_nonadmitted_cases": 6
+  },
+  "scope": "Separate independently verified authored calibration BEFORE original acquisition; only validated typed float32 FMul or GLSL.std.450 Fma may cross arithmetic no-write boundary. Original exact prior replay, two loads/eight lanes, report certified first barrier and next reason; unknown extended operations remain rejected. No new edges applied, original tracer/binary unchanged, 40 existing diagnostic edges and six opaque wrapper lanes retained.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
