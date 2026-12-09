@@ -23,7 +23,7 @@ namespace RaftIndependentProof
                 PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
                 PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
                 UnityEngine.Debug.Log("RAFT_PROOF_CHECKPOINT_VULKAN_SET run=" + run);
-                RaftProofBuildGate.Prepare();
+                RaftProofSdkTransition.Begin();
                 UnityEngine.Debug.Log("RAFT_PROOF_CHECKPOINT_BUILDER_CALL run=" + run);
                 RaftAndroid.Editor.AndroidNativeBuild.Build();
             }
