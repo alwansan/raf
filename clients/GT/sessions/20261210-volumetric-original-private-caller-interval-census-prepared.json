@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_PRIVATE_CALLER_INTERVAL_CENSUS",
+  "head": "87a8ac45b9df2706ec4d7143e2c7445b2411914b",
+  "source": "tools/gt_volumetric_unity/original_private_caller_interval_census.py",
+  "source_blob": "8f2085b379911ed84863fa8f7498adb911a9b820",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-private-caller-interval-census.yml",
+  "workflow_blob": "6ace6f3fb829d29e8058a697351b5ce64818d7ee",
+  "prior_run": 48417436918,
+  "runs_observed": [
+    {
+      "id": 48419328491,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48419329157,
+      "name": "GT BilateralBlur Private caller interval census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Five authored Vulkan1.1 interval controls before original acquisition. Exact prior shared-root census replay and eight shadow call sites recertified; classify unique caller store-to-call interval and both entry-to-load prefixes against bounded no-write whitelist. Candidate lanes are hypothetical only; unresolved call/memory/alias gates preserved. No new edges or production claim.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
