@@ -238,6 +238,10 @@
 - **G2/G6 exact public exporter map ACTUAL COMPILE FAILURE / alias repair PREPARED** [48271875965](https://github.com/alwansan/raf/actions/runs/48271875965)،head5982e08،job148191517393،[الإيصال](sessions/20261209-quality-exporter-exact-map-compile-failure-48271875965.json):source auth PASS،step5 CS0104 فقط (BuildTargetGroup enum/extension ambiguity)،guards48271875804/48271875833 PASS؛explicit aliases في probe فقط،إعادة CI دون تعديل upstream أو controls. لا إثبات exact public values بعد،لا ZIP2/production/game/device/XAPK،G0–G6 مفتوحة.
 
 
+- **G2/G6 exact public exporter map ACTUAL PASS** [48273385856/job148196729635](https://github.com/alwansan/raf/actions/runs/48273385856)،head8e65936،artifact16266874213،[الإيصال](sessions/20261209-quality-exporter-exact-map-actual-48273385856.json):4 clear/rebuild controls،Simple=2×5،Good=3×1،Fantastic=5×8،14 exact public rows (Android2/Standalone5/WebGL3)،independent source join + guards48273385674/48273385648 PASS؛مطابق للـactual aggregate6/8 وليس private row equality أو original runtime default.
+- **G2/G6 exact original export public-map join PREPARED** [الإيصال](sessions/20261209-quality-exact-export-map-join-prepared.json):11 new controls،one new authenticated full export فقط لإثبات14/14 actual key/value identity (previous private export scrubbed)،prior aggregate replay،مرشحان in-memory فقط مع حفظ nonmap/current و80 scalar،رفض same-count wrong key/value؛لا policy أو production/game/device/XAPK،G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
