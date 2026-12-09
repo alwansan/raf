@@ -1,4 +1,4 @@
-name: RAFT independent source-free Android editor entry probe
+name: RAFT independent source-free Android editor entry and scene lifecycle probe
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -25,6 +25,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             clients/IN_GAME_PROOF
+            tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs
       - name: Run source-free diagnostic tests
         run: |
           set -euo pipefail
@@ -36,7 +37,9 @@ jobs:
           umask 077
           mkdir -p proof-entry-probe/Assets/Editor proof-entry-probe/Packages proof-entry-probe/ProjectSettings proof-native-private
           printf 'm_EditorVersion: 2021.3.45f2\n' > proof-entry-probe/ProjectSettings/ProjectVersion.txt
-          printf '{"dependencies":{}}\n' > proof-entry-probe/Packages/manifest.json
+          printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n' > proof-entry-probe/Packages/manifest.json
+          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs proof-entry-probe/Assets/
+          cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofSceneProbe.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs proof-entry-probe/Assets/Editor/
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
           printf '{"fixture_only":true}\n' > proof-native-private/installed.json
           printf '{"fixture_only":true}\n' > proof-native-private/packet.json
@@ -70,6 +73,7 @@ jobs:
                           if (actual.Length!=1 || actual[0]!=GraphicsDeviceType.Vulkan)
                               throw new Exception("Vulkan API not selected");
                           Debug.Log("RAFT_PROOF_CHECKPOINT_VULKAN_SET run="+run);
+                          RaftProofSceneProbe.Run(run);
                           Debug.Log("RAFT_ENTRY_FIXTURE_ONLY run="+run+" no_game_assets=true no_player=true");
                       } finally {
                           PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,old);
@@ -123,13 +127,19 @@ jobs:
           sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-entry-probe
           python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/entry-probe-safe.json"
           python3 - <<'PY'
-          import json,os
+          import json,os,re
           from pathlib import Path
           q=json.loads((Path(os.environ['RUNNER_TEMP'])/'entry-probe-safe.json').read_text())
           p=Path('proof-native-private/editor.log')
           log=p.read_text(errors='replace') if p.is_file() else ''
           marker='RAFT_ENTRY_FIXTURE_ONLY run='+os.environ['WM01_LAYOUT_RUN_ID']+' no_game_assets=true no_player=true'
           assert q['exit_code']==0 and q['run_bound_checkpoint_counts'].get('ENTRY',0)>0 and q['run_bound_checkpoint_counts'].get('VULKAN_SET',0)>0 and marker in log
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          assert 'RAFT_SCENE_PROBE_SAVED_PASS run='+run+' target_helpers=true saved_restore=true' in log
+          assert 'RAFT_SCENE_PROBE_ADDITIVE_PASS run='+run+' untitled_preserved=true target_helpers=true' in log
+          m=re.findall(r'RAFT_SCENE_PROBE_UNTITLED run='+re.escape(run)+r' setup_count=(\d+) restore=(success|wrong_setup|ArgumentException|NullReferenceException|InvalidOperationException|OtherException)\b',log)
+          assert len(m)==1
+          print('RAFT_SCENE_PROBE PASS saved_restore=true additive_preserved=true old_untitled_restore='+m[0][1]+' setup_count='+m[0][0]+' fixture_only=true game_runtime=false APK=false')
           print('RAFT_ENTRY_PROBE PASS fixture_only=true game_runtime=false APK=false')
           PY
           test '${{ steps.editor_probe.outcome }}' = success
