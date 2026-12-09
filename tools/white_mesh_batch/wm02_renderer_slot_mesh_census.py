@@ -187,7 +187,7 @@ def candidate_population(hits,links,descriptors,admitted):
         metadata_candidate_distinct_materials=len(mats),metadata_candidate_distinct_meshes=len({m for _,m in pairs}),
         candidate_export_filter_mesh_edge_verified=False,candidate_geometry_bytes_exact=False,candidate_hierarchy_exact=False,candidate_runtime_ready=False)
 
-def observe(a,source,project,w,b,t,key,rows,refs,weights,physical,states,trace,baseline,o):
+def observe(a,source,project,w,b,t,key,rows,refs,weights,physical,states,trace,baseline,o,*,candidate_hook=None):
     history()
     need(baseline["wm02_selected_materials"]==baseline["wm02_material_saved_values_edges_exact"]==16 and baseline["wm02_source_mesh_renderer_slots"]==SLOTS)
     need(set(rows)==set(refs) and len(rows)==16)
@@ -201,12 +201,14 @@ def observe(a,source,project,w,b,t,key,rows,refs,weights,physical,states,trace,b
     o["phase"]="wm02_exact_export_slot_projection"
     admitted=export_projection(project,t,hits,exact,o)
     o["wm02_metadata_candidate_population"]=candidate_population(hits,links,descriptors,admitted)
+    if candidate_hook is not None:
+        candidate_hook(source,project,w,t,hits,links,descriptors,admitted,exact,o)
     need(tx.transfer.inventory(project)==snap)
     o.update(wm02_projection_measurement_complete=True,wm02_source_material_trace_exact=16,wm02_cohort_slot_projection_only=True,
              wm02_full_renderer_order_verified=False,wm02_new_provider_acquired=False,wm02_mesh_payload_parity_verified=False,
              wm02_candidate_shader_installed=False,wm02_geometry_or_visual_repair_verified=False)
 
-def main():
+def main(*,candidate_hook=None,status=STATUS,marker="WM02_RENDERER_SLOT_MESH_CENSUS"):
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -214,17 +216,17 @@ def main():
     old=tx.identity_plan;captured={};extra={};base_extra={}
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
-        def audit(*args):return pre.inspect(*args,extra=base_extra,contrast_hook=lambda *xs:observe(a,*xs,extra))
+        def audit(*args):return pre.inspect(*args,extra=base_extra,contrast_hook=lambda *xs:observe(a,*xs,extra,candidate_hook=candidate_hook))
         captured.update(pre.prior.census.observe(src,chosen,o,audit));o["phase"]="inherited_source_rehash";return base
     try:
         history();tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and captured["wm02_inventory_exact"] and extra["wm02_projection_measurement_complete"])
-        o.update(captured);o.update(extra);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
+        o.update(captured);o.update(extra);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:o.update(base_extra);o.update(extra);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
-    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM02_RENDERER_SLOT_MESH_CENSUS "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"]==STATUS else 2
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print(marker+" "+json.dumps(o,sort_keys=True))
+    return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
