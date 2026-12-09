@@ -147,7 +147,7 @@ def contrast(a,o,source,project,w,b,t,key,rows,refs,weights,physical,states,old_
              wm02_full_texture_closure_verified=complete==set(rows) and o["wm02_restored_png_textures"]==41,
              wm02_original_shader_restored=False,wm02_gt_exact_identity_crosscheck_complete=False,wm02_full_mip_sampler_verified=False)
 
-def main(*,integrated_hook=None,status=STATUS,marker="WM02_TWO_PROVIDER_RESOURCE_CONTRAST"):
+def main(*,integrated_hook=None,baseline_hook=None,status=STATUS,marker="WM02_TWO_PROVIDER_RESOURCE_CONTRAST"):
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -155,7 +155,10 @@ def main(*,integrated_hook=None,status=STATUS,marker="WM02_TWO_PROVIDER_RESOURCE
     old=tx.identity_plan;captured={};extra={};base_extra={}
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
-        def audit(*args):return prior.inspect(*args,extra=base_extra,contrast_hook=lambda *xs:contrast(a,extra,*xs,integrated_hook=integrated_hook))
+        def combined(*xs):
+            if baseline_hook is not None:baseline_hook(a,extra,*xs)
+            contrast(a,extra,*xs,integrated_hook=integrated_hook)
+        def audit(*args):return prior.inspect(*args,extra=base_extra,contrast_hook=combined)
         captured.update(prior.prior.census.observe(src,chosen,o,audit));o["phase"]="inherited_source_rehash";return base
     try:
         history();tx.identity_plan=hook
