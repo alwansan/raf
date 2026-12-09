@@ -4,6 +4,7 @@
 #include <vulkan/vulkan.h>
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <cstring>
 #include <fstream>
@@ -13,6 +14,11 @@
 #include <vector>
 
 using Word=std::array<uint32_t,4>;
+std::atomic<uint32_t> validation_errors{0};
+VKAPI_ATTR VkBool32 VKAPI_CALL validation(VkDebugUtilsMessageSeverityFlagBitsEXT severity,VkDebugUtilsMessageTypeFlagsEXT,const VkDebugUtilsMessengerCallbackDataEXT*,void*){
+    if(severity&VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT)++validation_errors;
+    return VK_FALSE;
+}
 void need(bool b,const char* stage){if(!b)throw std::runtime_error(stage);}
 void vk(VkResult r,const char* stage){need(r==VK_SUCCESS,stage);}
 VkDeviceSize alignup(VkDeviceSize n,VkDeviceSize a){need(a>0&&n<1048576&&a<1048576,"alignment");return ((n+a-1)/a)*a;}
@@ -65,8 +71,17 @@ int main(int argc,char** argv){
 try{
     need(argc==2,"arguments");
     VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};app.pApplicationName="WM02 authored descriptor canary";app.apiVersion=VK_API_VERSION_1_1;
-    VkInstanceCreateInfo ii{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};ii.pApplicationInfo=&app;VkInstance instance;
-    vk(vkCreateInstance(&ii,nullptr,&instance),"instance");
+    const char* layers[]={"VK_LAYER_KHRONOS_validation"};const char* extensions[]={VK_EXT_DEBUG_UTILS_EXTENSION_NAME};
+    VkDebugUtilsMessengerCreateInfoEXT debug{VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT};
+    debug.messageSeverity=VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
+    debug.messageType=VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT|VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT|VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
+    debug.pfnUserCallback=validation;
+    VkInstanceCreateInfo ii{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};ii.pApplicationInfo=&app;ii.enabledLayerCount=1;ii.ppEnabledLayerNames=layers;ii.enabledExtensionCount=1;ii.ppEnabledExtensionNames=extensions;ii.pNext=&debug;VkInstance instance;
+    vk(vkCreateInstance(&ii,nullptr,&instance),"instance_validation_enabled");
+    auto create_debug=reinterpret_cast<PFN_vkCreateDebugUtilsMessengerEXT>(vkGetInstanceProcAddr(instance,"vkCreateDebugUtilsMessengerEXT"));
+    auto destroy_debug=reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT>(vkGetInstanceProcAddr(instance,"vkDestroyDebugUtilsMessengerEXT"));
+    need(create_debug&&destroy_debug,"debug_utils");
+    VkDebugUtilsMessengerEXT messenger;vk(create_debug(instance,&debug,nullptr,&messenger),"debug_messenger");
     uint32_t count=0;vk(vkEnumeratePhysicalDevices(instance,&count,nullptr),"enumerate_count");need(count==1,"single_icd");
     VkPhysicalDevice physical;vk(vkEnumeratePhysicalDevices(instance,&count,&physical),"enumerate_device");
     VkPhysicalDeviceProperties props{};vkGetPhysicalDeviceProperties(physical,&props);
@@ -144,8 +159,10 @@ try{
     bool uc=u.coherent,oc=out.coherent;
     vkDestroyFence(device,fence,nullptr);vkDestroyCommandPool(device,cp,nullptr);vkDestroyDescriptorPool(device,pool,nullptr);
     vkDestroyPipeline(device,pipe,nullptr);vkDestroyShaderModule(device,sm,nullptr);vkDestroyPipelineLayout(device,pl,nullptr);vkDestroyDescriptorSetLayout(device,layout,nullptr);
-    destroy(device,out);destroy(device,u);vkDestroyDevice(device,nullptr);vkDestroyInstance(instance,nullptr);
-    std::cout<<"WM02_DESCRIPTOR_CALIBRATION {\"status\":\"OBSERVED_AUTHORED_VULKAN_DYNAMIC_UBO_CALIBRATION\",\"dispatches\":2,\"exact_gpu_readback_words\":8,\"descriptor_copies\":2,\"copied_set_base_retained\":true,\"updated_original_base_observed\":true,\"nonzero_buffer_memory_binding\":true,\"base_plus_dynamic_offset_verified\":true,\"post_record_pre_submit_host_write_observed\":true,\"record_time_values_rejected\":true,\"input_host_coherent\":"<<(uc?"true":"false")<<",\"output_host_coherent\":"<<(oc?"true":"false")<<",\"explicit_input_flush\":"<<(uc?"false":"true")<<",\"explicit_output_invalidate\":"<<(oc?"false":"true")<<",\"lavapipe\":true,\"layer_interception_verified\":false,\"android_runtime\":false,\"actual_case2_values_verified\":false,\"game_runtime\":false,\"XAPK\":false}\n";
+    destroy(device,out);destroy(device,u);vkDestroyDevice(device,nullptr);
+    destroy_debug(instance,messenger,nullptr);vkDestroyInstance(instance,nullptr);
+    need(validation_errors.load()==0,"validation_errors");
+    std::cout<<"WM02_DESCRIPTOR_CALIBRATION {\"status\":\"OBSERVED_AUTHORED_VULKAN_DYNAMIC_UBO_CALIBRATION\",\"dispatches\":2,\"exact_gpu_readback_words\":8,\"descriptor_copies\":2,\"copied_set_base_retained\":true,\"updated_original_base_observed\":true,\"nonzero_buffer_memory_binding\":true,\"base_plus_dynamic_offset_verified\":true,\"post_record_pre_submit_host_write_observed\":true,\"record_time_values_rejected\":true,\"input_host_coherent\":"<<(uc?"true":"false")<<",\"output_host_coherent\":"<<(oc?"true":"false")<<",\"explicit_input_flush\":"<<(uc?"false":"true")<<",\"explicit_output_invalidate\":"<<(oc?"false":"true")<<",\"lavapipe\":true,\"khronos_validation_enabled\":true,\"validation_errors\":0,\"layer_interception_verified\":false,\"android_runtime\":false,\"actual_case2_values_verified\":false,\"game_runtime\":false,\"XAPK\":false}\n";
     return 0;
 }catch(const std::exception& e){std::cerr<<"WM02_DESCRIPTOR_CALIBRATION_FAILURE="<<e.what()<<"\n";return 2;}
 }
