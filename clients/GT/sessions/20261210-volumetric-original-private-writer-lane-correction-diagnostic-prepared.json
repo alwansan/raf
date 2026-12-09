@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_PRIVATE_WRITER_LANE_CORRECTION_DIAGNOSTIC",
+  "head": "d2d8f8b98eeeb650a091f433490ba79e820b66a2",
+  "source": "tools/gt_volumetric_unity/original_private_writer_edge_overlay_lane_diagnostic.py",
+  "source_blob": "0f0ed89ef1b542ba0176451d4266d2d90b3d7793",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-private-writer-edge-overlay-lane-diagnostic.yml",
+  "workflow_blob": "dbf93dd6211e2ed8f20b117f44f86dff4e485f59",
+  "failed_run": 48422960679,
+  "prior_accepted_run": 48421071547,
+  "runs_observed": [
+    {
+      "id": 48424563737,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Reproduce exact authored_output failure, verify isolated two-line tuple-key correction, exact lane/permute/extract/undef/negative controls and original overlay authored controls. Preserve historical tracer and executable. Exact prior declaration/terminal partition, compare legacy and corrected component traversals with 4,40,48 edge views; no graph change outside diagnostic overlay. Prior negative reachability is not nonuse proof.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
