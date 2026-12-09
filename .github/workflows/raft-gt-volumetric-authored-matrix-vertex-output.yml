@@ -1,0 +1,271 @@
+name: GT authored Vulkan matrix vertex output component dependency (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-matrix-vertex-output.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 55
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_VOLUMETRIC_ARM: authored
+      GT_VOLUMETRIC_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tools/gt_volumetric_unity/
+            /.github/workflows/raft-gt-volumetric-authored-matrix-vertex-output.yml
+            /clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json
+            /clients/GT/sessions/20261209-volumetric-authored-name-canary-actual-48320811272.json
+            /clients/GT/sessions/20261209-volumetric-authored-packed-binding-failure-48325085467.json
+            /clients/GT/sessions/20261209-volumetric-authored-packed-binding-serialized-failure-48327077433.json
+            /clients/GT/sessions/20261209-volumetric-authored-packed-shader-batch-actual-48329333644.json
+            /clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json
+            /clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json
+      - name: Authenticate calibration inputs and run controls before editor
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          w=Path(".github/workflows/raft-gt-volumetric-authored-matrix-vertex-output.yml").read_text()
+          line=[x.strip() for x in w.splitlines() if x.strip().startswith("customParameters:")]
+          assert len(line)==1 and line[0].endswith("-gtVolumetricArm authored")
+          assert "matrix." not in line[0] and os.environ["GT_VOLUMETRIC_ARM"]=="authored"
+          print("GT_AUTHORED_ARGUMENT_CONTRACT_PASS")
+          PY
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json)" = c08c0bb91d7190daada265725748bb576536e488
+          test "$(git hash-object tools/gt_volumetric_unity/authored_name_canary.py)" = fe13f6f2df0c43880b9ff4308d32af820aa8eda4
+          test "$(git hash-object tools/gt_volumetric_unity/authored_packed_binding_canary.py)" = 1b4ba75473d6cb4a1536e07ed8ba15900ff4b04d
+          test "$(git hash-object tools/gt_volumetric_unity/AuthoredPackedShaderBatch.cs)" = 7afd5cf7258ad693552dfaedc4f7bb3768266543
+          test "$(git hash-object tools/gt_volumetric_unity/authored_packed_shader_batch.py)" = 9701d9cad73975a916f3e382ad027a68f06bcd49
+          test "$(git hash-object tools/gt_volumetric_unity/authored_same_type_lod_dataflow.py)" = d31df8b7cb367fd3c48e34ebab9f8b89930f0a70
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-packed-shader-batch-actual-48329333644.json)" = 40ff7046e1acc0394b79d6d4c53845901848e761
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-packed-binding-serialized-failure-48327077433.json)" = 6b89405aac5d7ff699f814c4367e3579deb83149
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-name-canary-actual-48320811272.json)" = 59f6f83c602aa4d034acdfb0cb8e47a5bd3af153
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-packed-binding-failure-48325085467.json)" = dad5a33f961b0336051c16a5178dd3f80a497c38
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricHybridByteProvenance.cs)" = d1cf5130fc66ea7fb50999d51a0e2c213ee2a7c0
+          test "$(git hash-object tools/gt_volumetric_unity/diagnostic-editor.sh)" = 1c35c01f50973d16e1b1fb3893d53be6aa8dc60b
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_reflection.py)" = b66d85caf00333ae5e31abe9e3aca9e00c5b82cb
+          test "$(git hash-object tools/gt_volumetric_unity/audit.py)" = e22e95cc574d6fdf2365f57dd75969542d220b9a
+          test "$(git hash-object scripts/a12_shader_parameter_decode.py)" = c057b630bfcab8d093ac77601b6e20d91215b20c
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json").read_text())
+          assert r["run"]==48311778224 and r["conclusion"]=="success" and r["private_cleanup_pass"]
+          assert r["interpretation"]["source_named_members_matched"]==0 and r["interpretation"]["source_named_resources_matched"]==0
+          assert not r["interpretation"]["missing_name_cause_confirmed"]
+          c=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-name-canary-actual-48320811272.json").read_text())
+          assert c["run"]==48320811272 and c["conclusion"]=="success" and c["private_cleanup_pass"]
+          q=c["interpretation"]
+          assert q["common_member_name_hits"]==9 and q["common_texture_name_hits"]==6
+          assert q["unsupported_image_coordinate_candidates"]==6 and q["unsupported_sampler_coordinate_candidates"]==6
+          assert not q["resource_slot_encoding_confirmed"]
+          failure=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-packed-binding-failure-48325085467.json").read_text())
+          assert failure["run"]==48325085467 and failure["conclusion"]=="failure" and failure["private_cleanup_pass"]
+          e=failure["editor"]
+          assert e["passCount"]==1 and e["compilerErrors"]==0 and e["sourceUnchanged"] and not e["buildCalled"]
+          assert not failure["interpretation"]["serialized_pass_count_observed"]
+          retry=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-packed-binding-serialized-failure-48327077433.json").read_text())
+          assert retry["run"]==48327077433 and retry["conclusion"]=="failure" and retry["private_cleanup_pass"]
+          e=retry["editor"]
+          assert e["activePassCount"]==e["passCount"]==e["serializedSubshaderCount"]==1
+          assert e["compilerErrors"]==0 and e["sourceUnchanged"] and not e["buildCalled"]
+          actual=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-packed-shader-batch-actual-48329333644.json").read_text())
+          assert actual["run"]==48329333644 and actual["conclusion"]=="success" and actual["private_cleanup_pass"]
+          a=actual["interpretation"]
+          assert a["resource_pairs"]==6 and a["stage_routes"]==24 and a["source_snapshots"]==24
+          assert a["image_exact_0x08000000_plus_binding"]==a["sampler_exact_0x08000000_plus_binding"]==6
+          assert a["all_set_zero"] and not a["general_decoder_proven"] and not a["original_binding_verified"]
+          PY
+          test "$(git hash-object tools/gt_volumetric_unity/authored_matrix_layout_canary.py)" = aa507b407cc2c6acca248ad072bfa147ee046ac8
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json)" = f13175f618bb7a0b7a8a353e994bb3ad2b221b9b
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json)" = c70dd8948ec3d3a966a8c0c6543087d1d393f3a4
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_serialized_binding_join.py)" = 821a0d0795f28896e077450a221ca6ac3716338b
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json").read_text())
+          assert r["run"]==48335584384 and r["conclusion"]=="success" and r["private_cleanup_pass"]
+          q=r["observed"];v,f=q["stage_rows"]
+          assert v["model"]==0 and f["model"]==4
+          assert v["members"]["serialized_name_exact"]==v["members"]["matrix_or_other_unadmitted"]==2
+          assert f["members"]["complete_named_coordinate_candidate"] and f["resources"]["complete_named_coordinate_candidate"]
+          assert not q["runtime_parameter_semantics_verified"] and not q["general_decoder_proven"]
+          prev=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json").read_text())
+          assert prev["run"]==48333360754 and prev["conclusion"]=="success" and prev["private_cleanup_pass"]
+          obs=prev["observed"]
+          assert obs["ubo_literal_matches"]==0 and obs["ubo_rows"]==8
+          assert prev["interpretation"]["stage_set_binding_relation_ubos"]==8
+          rows=[s["ubo"] for p in obs["pass_rows"] for s in p["stages"]]
+          assert len(rows)==8 and sorted(r["model"] for r in rows)==[0]*4+[4]*4
+          for r in rows:
+              model=r["model"]; group,binding=r["coordinate"]
+              assert group==1 and binding=={0:1,4:0}[model]
+              assert r["word"]["unsigned"]=={0:0x04000000,4:0x08000000}[model]+group*65536+binding
+          print("GT_PREDECESSOR_UBO_STAGE_SET_BINDING_PASS=8")
+          PY
+          test "$(git hash-object tools/gt_volumetric_unity/authored_matrix_element_access.py)" = dcef68b710fb0a4e728cd348acc7da52b496384c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json)" = de35a1ce0f0b5d0c1d8d8557cdeabd425895e908
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json").read_text())
+          assert r["run"]==48342389633 and r["conclusion"]=="success" and r["private_cleanup_pass"]
+          q=r["observed"];i=r["interpretation"]
+          assert q["matrix_rows"]==q["vector_controls_equal"]==8 and q["unique_matrix_layout_candidates"]==0
+          rows=[x for p in q["pass_rows"] for st in p["stages"] for x in st["rows"] if x["role"]=="matrix"]
+          assert len(rows)==8 and sum(x["serialized_population"]==1 for x in rows)==6
+          assert sum(x.get("reflection",{}).get("type")=="vec4" and x["reflection"]["array"]==[4] and x["reflection"]["array_stride"]==16 for x in rows)==6
+          assert i["missing"]==2 and not q["general_matrix_decoder_proven"] and not q["runtime_parameter_semantics_verified"]
+          print("GT_PRIOR_MATRIX_LOWERING_OBSERVED=6")
+          PY
+          test "$(git hash-object tools/gt_volumetric_unity/authored_matrix_vertex_output.py)" = c5317f19c385635e6e7a5af8d42679a89ce301b8
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json)" = 8d7376bf247f70a8fde1f6dd98e25f6453bf797c
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json").read_text())
+          assert r["run"]==48344105888 and r["conclusion"]=="success" and r["private_cleanup_pass"]
+          q=r["observed"];i=r["interpretation"]
+          rows=[s for p in q["pass_rows"] for s in p["stages"]]
+          assert len(rows)==8 and all(s["relation"] in ("direct","transposed") for s in rows)
+          assert sum(s["named_storage_candidate"] for s in rows)==6
+          assert sum(s["bounded_positive_access"] for s in rows)==3
+          assert sum(bool(s["output_element_paths"]) for s in rows if s["model"]==0)==0
+          assert sum(bool(s["output_element_paths"]) for s in rows if s["model"]==4)==4
+          assert i["missing_serialized_rectangular"]==2
+          assert not q["general_matrix_decoder_proven"] and not q["runtime_parameter_semantics_verified"]
+          print("GT_PREDECESSOR_VERTEX_OUTPUT_UNADMITTED=4")
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends spirv-tools spirv-cross
+          python3 -B -m tools.gt_volumetric_unity.compiled_reflection --selftest
+          python3 -B -m tools.gt_volumetric_unity.byte_provenance --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_name_canary --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_packed_binding_canary --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_packed_shader_batch --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_same_type_lod_dataflow --selftest
+          python3 -B -m tools.gt_volumetric_unity.compiled_serialized_binding_join --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_matrix_layout_canary --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_matrix_element_access --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_matrix_vertex_output --selftest
+      - name: Stage only authored fixture and adapt isolated editor harness
+        run: |
+          set -euo pipefail
+          test ! -e gt-volumetric-unity-project && test ! -e gt-volumetric-unity-private
+          mkdir -m 700 gt-volumetric-unity-private "$RUNNER_TEMP/gt-volumetric-matrix-vertex-output-safe"
+          mkdir -p gt-volumetric-unity-project/Assets/Editor gt-volumetric-unity-project/Packages gt-volumetric-unity-project/ProjectSettings
+          python3 -B -m tools.gt_volumetric_unity.authored_matrix_vertex_output --emit-shaders gt-volumetric-unity-private
+          cp tools/gt_volumetric_unity/AuthoredPackedShaderBatch.cs gt-volumetric-unity-project/Assets/Editor/VolumetricHybridDiagnosis.cs
+          printf '%s\n' '{"dependencies":{}}' > gt-volumetric-unity-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-volumetric-unity-project/ProjectSettings/ProjectVersion.txt
+          smolv="$RUNNER_TEMP/gt-volumetric-smolv"
+          mkdir "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+      - name: Require existing scoped Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_VOLUMETRIC_EDITOR_ACTIVATION_INPUTS_MISSING
+            exit 2
+          fi
+      - name: Prepare pinned editor image and private log wrapper
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/volumetric-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/volumetric-docker"
+          cp tools/gt_volumetric_unity/diagnostic-editor.sh "$RUNNER_TEMP/volumetric-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/volumetric-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 180s docker build --pull=false --tag raft-gt-volumetric-editor:local "$RUNNER_TEMP/volumetric-docker" > "$RUNNER_TEMP/volumetric-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-gt-volumetric-editor:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+      - name: Observe square matrix position and direct varying interventions
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-volumetric-editor:local
+          projectPath: gt-volumetric-unity-project
+          targetPlatform: Android
+          buildMethod: RaftGT.VolumetricHybridDiagnosis.Validate
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtVolumetricRunId ${{ env.GT_VOLUMETRIC_RUN_ID }} -gtVolumetricArm authored
+      - name: Independently decode serialized routes and Vulkan reflection
+        if: always() && steps.unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-volumetric-unity-project gt-volumetric-unity-private
+          python3 -B -m tools.gt_volumetric_unity.authored_matrix_vertex_output \
+            --private gt-volumetric-unity-private --project gt-volumetric-unity-project \
+            --decoder "$RUNNER_TEMP/gt-volumetric-smolv/decode" --run "$GT_VOLUMETRIC_RUN_ID" \
+            --output "$RUNNER_TEMP/gt-volumetric-matrix-vertex-output-safe/diagnosis.json"
+      - name: Scrub all authored project, logs and bundle bytes
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-volumetric-unity-project gt-volumetric-unity-private
+          rm -rf -- "$RUNNER_TEMP/gt-volumetric-smolv" "$RUNNER_TEMP/volumetric-docker"
+          rm -f -- "$RUNNER_TEMP/volumetric-image-pull.log" "$RUNNER_TEMP/volumetric-image-build.log"
+          docker image rm raft-gt-volumetric-editor:local >/dev/null 2>&1 || true
+          test ! -e gt-volumetric-unity-project && test ! -e gt-volumetric-unity-private
+          test ! -e Raft && test ! -e .gt-zip2-volumetric
+          echo GT_MATRIX_VERTEX_OUTPUT_CLEANUP_PASS
+      - name: Publish only bounded observations after cleanup
+        if: always() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-volumetric-authored-matrix-vertex-output
+          path: ${{ runner.temp }}/gt-volumetric-matrix-vertex-output-safe/diagnosis.json
+          if-no-files-found: warn
+          retention-days: 14
