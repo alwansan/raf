@@ -1,0 +1,1114 @@
+{
+  "status": "ACTUAL_AUTHORED_MULTI_MATRIX_UBO_DIAGNOSTIC_PASS",
+  "date": "2026-12-09",
+  "head": "68886a0dde088f8656259252cf3c798d8c1f2587",
+  "run": 48350270664,
+  "job": 148468555615,
+  "artifact": 16306853565,
+  "conclusion": "success",
+  "runner_guard": 48350270491,
+  "runner_guard_conclusion": "success",
+  "new_controls": 13,
+  "replayed_controls": 147,
+  "private_cleanup_pass": true,
+  "source_blob": "418afd066dc4b4d19ea2708987571c995118ae8f",
+  "workflow_blob": "7b7148c566161ffb2dfc086a8bee8e2ab9b1d5c4",
+  "editor": {
+    "androidVulkanOnly": true,
+    "assetsRemoved": true,
+    "buildCalled": true,
+    "buildReturned": true,
+    "bundleBuilt": true,
+    "bundleExists": true,
+    "editor_exit": 0,
+    "exceptionCategory": "",
+    "gamePlayerBuilt": false,
+    "guardVerified": true,
+    "manifestPresent": true,
+    "marker_matched": true,
+    "phase": "complete",
+    "receipt_admitted": true,
+    "rows": [
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 0,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 1,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 2,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 3,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      }
+    ]
+  },
+  "observed": {
+    "XAPK": false,
+    "accepted_shaders": 4,
+    "all_expected_blocks_calibrated": true,
+    "calibrated_blocks": 14,
+    "device": false,
+    "expected_blocks": 14,
+    "general_decoder_proven": false,
+    "observed_stage_set_binding": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        4,
+        1,
+        0
+      ]
+    ],
+    "original_binding_verified": false,
+    "pass_rows": [
+      {
+        "ordinal": 0,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "actual_ubo_population": 1,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiV0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  1
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              }
+            ],
+            "expected_ubo_population": 1,
+            "identity_collisions": 0,
+            "model": 0,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "actual_ubo_population": 1,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiF0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  0
+                ],
+                "independent_block_matches": 1,
+                "model": 4,
+                "packed_words": [
+                  [
+                    134283264
+                  ],
+                  [
+                    134283264
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              }
+            ],
+            "expected_ubo_population": 1,
+            "identity_collisions": 0,
+            "model": 4,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      },
+      {
+        "ordinal": 1,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "actual_ubo_population": 2,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiV0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  2
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174402
+                  ],
+                  [
+                    67174402
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": false
+              },
+              {
+                "authored_bias_count": 2,
+                "authored_block": "GTMultiV1",
+                "authored_size": 96,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  1
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 2,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64,
+                  80
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1,
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              }
+            ],
+            "expected_ubo_population": 2,
+            "identity_collisions": 0,
+            "model": 0,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "actual_ubo_population": 1,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiF0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  0
+                ],
+                "independent_block_matches": 1,
+                "model": 4,
+                "packed_words": [
+                  [
+                    134283264
+                  ],
+                  [
+                    134283264
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              }
+            ],
+            "expected_ubo_population": 1,
+            "identity_collisions": 0,
+            "model": 4,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      },
+      {
+        "ordinal": 2,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "actual_ubo_population": 3,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiV0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  1
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              },
+              {
+                "authored_bias_count": 2,
+                "authored_block": "GTMultiV1",
+                "authored_size": 96,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  2
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174402
+                  ],
+                  [
+                    67174402
+                  ],
+                  [
+                    67174402
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 2,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64,
+                  80
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1,
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": false
+              },
+              {
+                "authored_bias_count": 3,
+                "authored_block": "GTMultiV2",
+                "authored_size": 112,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  3
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174403
+                  ],
+                  [
+                    67174403
+                  ],
+                  [
+                    67174403
+                  ],
+                  [
+                    67174403
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 3,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64,
+                  80,
+                  96
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1,
+                  1,
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": false
+              }
+            ],
+            "expected_ubo_population": 3,
+            "identity_collisions": 0,
+            "model": 0,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "actual_ubo_population": 1,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiF0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  0
+                ],
+                "independent_block_matches": 1,
+                "model": 4,
+                "packed_words": [
+                  [
+                    134283264
+                  ],
+                  [
+                    134283264
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              }
+            ],
+            "expected_ubo_population": 1,
+            "identity_collisions": 0,
+            "model": 4,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      },
+      {
+        "ordinal": 3,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "actual_ubo_population": 4,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiV0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  4
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174404
+                  ],
+                  [
+                    67174404
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": false
+              },
+              {
+                "authored_bias_count": 2,
+                "authored_block": "GTMultiV1",
+                "authored_size": 96,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  3
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174403
+                  ],
+                  [
+                    67174403
+                  ],
+                  [
+                    67174403
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 2,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64,
+                  80
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1,
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": false
+              },
+              {
+                "authored_bias_count": 3,
+                "authored_block": "GTMultiV2",
+                "authored_size": 112,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  2
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174402
+                  ],
+                  [
+                    67174402
+                  ],
+                  [
+                    67174402
+                  ],
+                  [
+                    67174402
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 3,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64,
+                  80,
+                  96
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1,
+                  1,
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": false
+              },
+              {
+                "authored_bias_count": 4,
+                "authored_block": "GTMultiV3",
+                "authored_size": 128,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  1
+                ],
+                "independent_block_matches": 1,
+                "model": 0,
+                "packed_words": [
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ],
+                  [
+                    67174401
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 4,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64,
+                  80,
+                  96,
+                  112
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              }
+            ],
+            "expected_ubo_population": 4,
+            "identity_collisions": 0,
+            "model": 0,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "actual_ubo_population": 1,
+            "blocks": [
+              {
+                "authored_bias_count": 1,
+                "authored_block": "GTMultiF0",
+                "authored_size": 80,
+                "calibrated": true,
+                "coordinate": [
+                  1,
+                  0
+                ],
+                "independent_block_matches": 1,
+                "model": 4,
+                "packed_words": [
+                  [
+                    134283264
+                  ],
+                  [
+                    134283264
+                  ]
+                ],
+                "raw_bias_storage_and_loads": 1,
+                "raw_matrix_load_count": 1,
+                "raw_matrix_storage_equal": true,
+                "raw_matrix_unresolved_load_count": 0,
+                "raw_offset_population_equal": true,
+                "reflected_bias_offsets": [
+                  64
+                ],
+                "reflected_matrix_offset": 0,
+                "serialized_bias_layout_equal": true,
+                "serialized_bias_population": [
+                  1
+                ],
+                "serialized_block_size_name_equal": true,
+                "serialized_matrix_layout_equal": true,
+                "serialized_matrix_population": 1,
+                "stage_set_binding_relation_equal": true,
+                "status": "calibrated_authored_block",
+                "within_prior_domain": true
+              }
+            ],
+            "expected_ubo_population": 1,
+            "identity_collisions": 0,
+            "model": 4,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      }
+    ],
+    "production": false,
+    "run": "48350270664-1-68886a0dde088f8656259252cf3c798d8c1f2587",
+    "runtime_parameter_semantics_verified": false,
+    "source_free": true,
+    "source_snapshots_exact": 24,
+    "stage_routes": 24,
+    "status": "OBSERVED_AUTHORED_MULTI_MATRIX_UBO",
+    "validated_unique_modules": 5
+  },
+  "interpretation": {
+    "calibrated": 14,
+    "vertex": 10,
+    "fragment": 4,
+    "domain": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        4,
+        1,
+        0
+      ]
+    ],
+    "packed_words": 38,
+    "independent_layout_matches": 14,
+    "scope": "Authored stage/set/binding only, independently anchored square matrix storage and distinct UBO sizes/member counts; declaration order changed. VS set1 bindings1..4, FS set1 binding0; no universal decoder or original numeric/output/runtime proof."
+  },
+  "actual_observed": true,
+  "next": "Original ordinal12 bounded square matrix storage replay with authenticated empirical stage/set/binding domain; preserve prior member/resource gates and reject all unmeasured coordinates, collisions, unsupported shapes; no orientation or output semantics claim.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
