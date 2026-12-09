@@ -72,19 +72,47 @@ def cell(a,b,field):
     if aa!=bb:return 2
     return 1 if field in FLOAT_FIELDS and av!=bv else 0
 
-def selected(data,names,key,platform=None):
-    if key not in data:return False,None
-    if platform is None:v=index(data[key],len(names))
-    else:
-        d=map_entries(data[key],len(names))
-        if platform not in d:return False,None
-        v=d[platform]
-    return True,names[v] if v>=0 else None
+INDEX_COLUMNS=("absent","valid_named_tier","explicit_unknown_minus_one","invalid_noninteger","invalid_out_of_range")
+SELECTION_COLUMNS=("both_absent","source_absent","export_absent","explicit_unknown",
+    "same_named_tier","different_named_tier","source_invalid","export_invalid","both_invalid")
 
-def selection(a,b,an,bn,key,platform=None):
-    ap,av=selected(a,an,key,platform);bp,bv=selected(b,bn,key,platform)
+def index_observation(value,names):
+    # Keep malformed values separate, never coerce/clamp or choose defaults.
+    if type(value) is not int:return 3,None
+    if value==-1:return 2,None
+    if not 0<=value<len(names):return 4,None
+    return 1,names[value]
+
+def raw_default_map(data):
+    if "m_PerPlatformDefaultQuality" not in data:return {}
+    value=data["m_PerPlatformDefaultQuality"]
+    if type(value) is dict:seq=list(value.items())
+    elif type(value) is list:
+        seq=[]
+        for r in value:
+            if type(r) in (list,tuple) and len(r)==2:seq.append(tuple(r))
+            elif type(r) is dict and set(r)=={"first","second"}:seq.append((r["first"],r["second"]))
+            else:raise ValueError("platform_map_shape")
+    else:raise ValueError("platform_map_shape")
+    need(len(seq)<=128,"platform_bound")
+    out={}
+    for key,v in seq:
+        need(type(key) is str and 0<len(key)<=128 and key not in out,"platform_key")
+        out[key]=v
+    return out
+
+def index_summary(data,names):
+    defaults=raw_default_map(data)
+    values=[index_observation(v,names)[0] for v in defaults.values()]
+    chosen=[index_observation(data["m_CurrentQuality"],names) if "m_CurrentQuality" in data else (0,None)]
+    chosen.extend(index_observation(defaults[p],names) if p in defaults else (0,None) for p in ("Standalone","Android"))
+    return chosen,[values.count(i) for i in range(1,5)],len(defaults)
+
+def selection(a,b):
+    ac,av=a;bc,bv=b
+    if ac>=3 or bc>=3:return 8 if ac>=3 and bc>=3 else 6 if ac>=3 else 7
     # Absent source defaults must never be interpreted as a runtime default.
-    return 0 if not ap and not bp else 1 if not ap else 2 if not bp else 3 if av is None or bv is None else 4 if av==bv else 5
+    return 0 if ac==bc==0 else 1 if ac==0 else 2 if bc==0 else 3 if ac==2 or bc==2 else 4 if av==bv else 5
 
 def compare(a,b):
     an,aa=levels(a);bn,bb=levels(b)
@@ -94,16 +122,24 @@ def compare(a,b):
         c=[0]*len(CATEGORIES)
         for n in joined:c[cell(aa[n],bb[n],field)]+=1
         rows.append(c)
+    ax,am,ac=index_summary(a,an);bx,bm,bc=index_summary(b,bn)
     return dict(status="OBSERVED_SOURCE_EXPORT_QUALITY_SETTINGS_COMPARISON",
         field_columns=list(FIELDS),category_columns=list(CATEGORIES),field_counts=rows,
         original_levels=len(an),exported_levels=len(bn),exact_name_pairs=len(joined),
         source_only_levels=len(an)-len(joined),export_only_levels=len(bn)-len(joined),
         exact_ordered_tier_names=an==bn,
         selection_columns=["serialized_current","Standalone","Android"],
-        selection_category_columns=["both_absent","source_absent","export_absent","explicit_unknown","same_named_tier","different_named_tier"],
-        selection_categories=[selection(a,b,an,bn,"m_CurrentQuality")]+[selection(a,b,an,bn,"m_PerPlatformDefaultQuality",p) for p in ("Standalone","Android")],
+        selection_category_columns=list(SELECTION_COLUMNS),
+        selection_categories=[selection(x,y) for x,y in zip(ax,bx,strict=True)],
+        selection_index_category_columns=list(INDEX_COLUMNS),
+        source_selection_index_categories=[x[0] for x in ax],export_selection_index_categories=[x[0] for x in bx],
+        default_map_index_category_columns=list(INDEX_COLUMNS[1:]),
+        source_default_map_index_counts=am,export_default_map_index_counts=bm,
+        source_default_map_entries=ac,export_default_map_entries=bc,
         source_default_map_present="m_PerPlatformDefaultQuality" in a,
         export_default_map_present="m_PerPlatformDefaultQuality" in b,
+        invalid_selection_indices_detected=any(x[0]>=3 for x in ax+bx) or sum(am[2:]+bm[2:])>0,
+        invalid_indices_coerced_or_repaired=False,
         comparison_is_serialized_not_runtime=True,**FLAGS)
 
 STAGES=("args","source_pin","manifest_owner","source_class47","prior_source_replay","source_tier_schema",
@@ -241,6 +277,38 @@ class Controls(unittest.TestCase):
         self.assertEqual(diagnostic("export_yaml",ValueError("private")),"export_yaml:unclassified")
     def test_safe_diagnostic_exception(self):
         self.assertEqual(diagnostic("source_class47",RuntimeError("private")),"source_class47:unclassified")
+
+
+    def test_export_current_out_of_range(self):
+        b=self.sample();b["m_CurrentQuality"]=2
+        q=compare(self.sample(),b);self.assertEqual(q["selection_categories"],[7,0,0]);self.assertEqual(q["export_selection_index_categories"],[4,0,0]);self.assertTrue(q["invalid_selection_indices_detected"]);self.assertFalse(q["invalid_indices_coerced_or_repaired"])
+    def test_export_current_wrong_type(self):
+        b=self.sample();b["m_CurrentQuality"]=True
+        self.assertEqual(compare(self.sample(),b)["export_selection_index_categories"][0],3)
+    def test_export_negative_invalid_not_unknown(self):
+        b=self.sample();b["m_CurrentQuality"]=-2
+        self.assertEqual(compare(self.sample(),b)["export_selection_index_categories"][0],4)
+    def test_invalid_platform_when_source_absent(self):
+        b=self.sample();b["m_PerPlatformDefaultQuality"]={"Android":99}
+        q=compare(self.sample(),b);self.assertEqual(q["selection_categories"][2],7);self.assertEqual(q["export_default_map_index_counts"],[0,0,0,1])
+    def test_invalid_unrelated_platform_counted(self):
+        b=self.sample();b["m_PerPlatformDefaultQuality"]={"private_platform":False,"Android":1}
+        q=compare(self.sample(),b);self.assertEqual(q["selection_categories"],[4,0,1]);self.assertEqual(q["export_default_map_index_counts"],[1,0,1,0]);self.assertTrue(q["invalid_selection_indices_detected"]);self.assertNotIn("private_platform",json.dumps(q))
+    def test_map_duplicates_remain_rejected(self):
+        b=self.sample();b["m_PerPlatformDefaultQuality"]=[("Android",0),("Android",1)]
+        with self.assertRaisesRegex(ValueError,"platform_key"):compare(self.sample(),b)
+    def test_map_bad_shape_remains_rejected(self):
+        b=self.sample();b["m_PerPlatformDefaultQuality"]=[{"Android":0}]
+        with self.assertRaisesRegex(ValueError,"platform_map_shape"):compare(self.sample(),b)
+    def test_both_invalid(self):
+        a=self.sample();b=self.sample();a["m_CurrentQuality"]="private";b["m_CurrentQuality"]=2
+        q=compare(a,b);self.assertEqual(q["selection_categories"][0],8);self.assertNotIn("private",json.dumps(q))
+    def test_source_invalid(self):
+        a=self.sample();a["m_CurrentQuality"]=-2
+        self.assertEqual(compare(a,self.sample())["selection_categories"][0],6)
+    def test_invalid_does_not_drop_scalar_comparison(self):
+        b=self.sample();b["m_CurrentQuality"]=4;b["m_QualitySettings"][0]["anisotropicTextures"]=1
+        q=compare(self.sample(),b);self.assertEqual(q["field_counts"][0],[1,0,1,0,0,0,0])
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--source-preflight",action="store_true")

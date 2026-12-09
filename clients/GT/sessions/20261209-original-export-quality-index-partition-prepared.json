@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_ORIGINAL_EXPORT_QUALITY_INDEX_PARTITION",
+  "date": "2026-12-09",
+  "base": "ad9d889239ed4fdd58efe83951d9b9aefbbd0766",
+  "prior_failed_run": 48260777344,
+  "prior_failed_receipt": "clients/GT/sessions/20261209-original-export-quality-settings-index-inconclusive-48260777344.json",
+  "prior_failed_blob": "a7188572d67718065a9f9d177d59711daa28cc31",
+  "source": "scripts/gt_original_export_quality_settings.py",
+  "source_blob": "881cd40c7e3b198e652dc285ec9a3948a8d13f4f",
+  "workflow": ".github/workflows/raft-gt-export-quality-index-partition.yml",
+  "planned_retained_controls": 38,
+  "planned_new_controls": 10,
+  "scope": "One full original export because actual replay identified comparison:quality_index. Retain exact prior source replay, strict YAML and tier name joins, strict default map shape/key bounds and 16 scalar comparison. Classify absent/valid/-1/noninteger/out-of-range indices individually; preserve invalid selections and count unrelated invalid platform entries without emitting names/values. Independent guard requires an actually observed exported invalid index and no coercion/repair. No production change; no Unity or game.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

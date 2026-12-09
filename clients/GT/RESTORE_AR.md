@@ -209,6 +209,10 @@
 - **G5/P08 original BilateralBlur ordinal12 PREPARED** [الإيصال](sessions/20261209-original-volumetric-extra-pass-prepared.json):12 authored controls،14 owners/165 Shader48 وexact unique original [13]،D3D11 table،all VS/FS links & exact bucket/keyword pair partition،parameter index shape،dedup original DXBC→SPIR-V→HLSL→Vulkan1.1،reflected interfaces/resource slots counts،لا derived candidate parity أو export/Unity/game/device/XAPK. G0–G6 مفتوحة.
 
 
+- **G2/G6 diagnostic replay INCONCLUSIVE — index boundary** [48260777344/job148153803426](https://github.com/alwansan/raf/actions/runs/48260777344)، head355e257، [الإيصال](sessions/20261209-original-export-quality-settings-index-inconclusive-48260777344.json):13+25 controls،134/7532909297B،genuine export step10 PASS،step11 `comparison:quality_index`؛source prior replay وsource/export tier schema+YAML اجتازت،exact field/value غير مثبت،cleanup/guards PASS. لا نتيجة مقارنة كاملة.
+- **G2/G6 invalid-index partition PREPARED** [الإيصال](sessions/20261209-original-export-quality-index-partition-prepared.json):38 retained+10 new controls،تمييز absent/valid/-1/noninteger/out-of-range لكل current/platform مع جرد كل default entries،لا coercion/clamp/اختيار default،strict YAML/names/map keys/16 scalar rules unchanged؛independent gate يطلب invalid export index فعلي،one new full export بسبب diagnostic الجديد فقط. لا تعديل quality أو Unity/game/device/XAPK. G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
