@@ -136,7 +136,7 @@ def aggregate(a,o):
             p=a.out.parent/f"wm02-batch-{n}-{k}.json"
             return load(p) if p.is_file() else {}
         p,v,g=(read(k) for k in ("prepare","verify","guest-verify"))
-        q=second.detailed_evidence(a.run_id,i,p,v,g)
+        q=second.detailed_evidence(a.run_id,i,p,v,g,allow_mixed=True)
         q.update(represented_renderers=s["wm02_active_batch_cases"][i]["represented_renderers"],
             prepared=p.get("status")=="PREPARED_WM02_ACTIVE_BUNDLE_ABA",bundle_admitted=v.get("admitted") is True)
         results.append(q)
