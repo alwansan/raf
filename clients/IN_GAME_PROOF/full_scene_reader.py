@@ -70,6 +70,20 @@ class SceneText:
     def __getitem__(self,key):
         return self.raw_slice(key).decode("utf-8").replace("\r\n","\n")
 
+def context_manifest(text):
+    # Exact full scene census; a single hierarchy root is not a reduced scene.
+    # Explicit anchors exclude stripped prefab proxy documents; imported prefab
+    # renderers may add objects but every explicit renderer must survive.
+    ids=sorted(fid for fid,row in text.rows.items() if row[:2]==[23,False])
+    renderer_headers=sum(row[0]==23 for row in text.rows.values())
+    script_headers=sum(row[0]==114 for row in text.rows.values())
+    need(1<len(ids)<=200_000 and renderer_headers>=len(ids) and script_headers>0
+         and len(text.rows)>18,"full_scene_context")
+    digest=hashlib.sha256("".join(str(i)+"\n" for i in ids).encode("ascii")).hexdigest()
+    return dict(scene_documents=len(text.rows),scene_renderer_headers=renderer_headers,
+                scene_explicit_renderer_count=len(ids),scene_renderer_anchor_sha=digest,
+                scene_script_headers=script_headers),ids
+
 def read_docs(path,scene_docs_class):
     text=SceneText(path)
     # Preserve the existing methods and root/type/ancestry validation exactly;
@@ -89,6 +103,18 @@ class Controls(unittest.TestCase):
             self.assertEqual((a[0],a[1],b[0],b[1]),(1,False,23,True))
             self.assertEqual(t[a[2]:a[3]],"GameObject:\n  m_Name: 世界\n")
             self.assertEqual(t[b[2]:b[3]],"MeshRenderer: {}\n")
+    def test_context_manifest(self):
+        from types import SimpleNamespace
+        rows={i:[1,False,0,1] for i in range(1,20)}
+        rows.update({-9223372036854775808:[23,False,0,1],9223372036854775807:[23,False,0,1],
+                     30:[23,True,0,1],31:[114,False,0,1]})
+        m,ids=context_manifest(SimpleNamespace(rows=rows))
+        self.assertEqual(ids,[-9223372036854775808,9223372036854775807])
+        self.assertEqual(m["scene_renderer_headers"],3)
+        self.assertEqual(m["scene_explicit_renderer_count"],2)
+        self.assertEqual(m["scene_renderer_anchor_sha"],hashlib.sha256(b"-9223372036854775808\n9223372036854775807\n").hexdigest())
+        del rows[31]
+        with self.assertRaisesRegex(ValueError,"full_scene_context"):context_manifest(SimpleNamespace(rows=rows))
     def test_duplicate_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p=self.fixture(d,b"%YAML 1.1\n--- !u!1 &1\nGameObject: {}\n--- !u!23 &1\nMeshRenderer: {}\n")
