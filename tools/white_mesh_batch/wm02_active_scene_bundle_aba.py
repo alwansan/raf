@@ -32,9 +32,20 @@ def history():
     need(b["cleanup_success"] and r["status"]=="AUTHORED_WM02_ACTIVE_BUNDLE_ABA_CONTROLS" and r["controls"]==7 and r["failures"]==r["errors"]==0 and not r["actual_bundle_decoded"])
     return s,v
 
+def editor_pass_history():
+    p=load(Path("clients/WHITE_MESH/actual-48333336423.json"))
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48333336423,148407509335,"720bbea63271f5bc50df240636114af40494e0df","success",23,8))
+    s=p["stage_observation"];r=p["router_observation"];q=p["observation"]
+    need(p["cleanup_success"] and s["source_rehash_gate_passed"] and r["wm02_exact_integrated_shader_admitted"] and r["wm02_router_totals"]["metadata_exact"]==93)
+    need(q["status"]=="OBSERVED_WM02_CANDIDATE_EDITOR_IMPORT_DISCRIMINATOR" and q["actual_editor_entry"] and q["actual_candidate_import_observed"])
+    need(q["failed_checks"]==["editor_pass_count_four"] and q["editor_pass_count"]==q["after_bundle_pass_count"]==6 and q["editor_shader_supported"] and q["after_bundle_supported"] and q["editor_shader_errors"]==0)
+    need(q["reference_router_admitted"] and q["serialized_candidate_passes"]==4 and q["serialized_candidate_pairs"]==31 and not q["actual_scene_context_reproduced"])
+    return q
+
 def stage():
     import sys
-    history();run=sys.argv[sys.argv.index("--run-id")+1]
+    history();editor_pass_history();run=sys.argv[sys.argv.index("--run-id")+1]
     def baseline(a,o,*xs):
         # Exact same baseline Shader48 used by the texture contrast, rather
         # than a second acquisition or choosing a shader by its display name.
@@ -53,7 +64,7 @@ def stage():
         status=STAGED,marker="WM02_ACTIVE_SCENE_AND_ROUTER_STAGE")
 
 def stage_gate(a):
-    s=load(a.stage);prior,_=history()
+    s=load(a.stage);prior,_=history();editor_pass_history()
     need(s["status"]==STAGED and s["source_rehash_gate_passed"] and s["wm02_both_export_inventories_unchanged"])
     need(s["wm02_router_stage_ready"] and s["wm02_router_stage_run"]==a.run_id and s["wm02_active_scene_packet_staged"])
     need(s["wm02_same_export_signed_zero_hierarchy_exact_matrices"] and s["wm02_full_texture_closure_verified"])
@@ -167,9 +178,12 @@ def verify(a,o):
     q=load(active.PRIVATE/"aba-build.json");need(q["run_id"]==a.run_id and q["input_sha256"]==prep["aba_input_sha256"])
     o.update(editor_aba_phase=q["phase"],editor_aba_failure_category=q.get("failure_category",""),editor_aba_arms_built=len(q.get("arms") or []),editor_aba_original_files_restored=q["restored"])
     o.update(editor_checks(q))
+    o["editor_pass_count_is_target_topology"]=False
     if not q["complete"]:
         o.update(status=OBSERVED,phase="editor_aba_not_complete",admitted=False);return
     need(q["restored"] and tuple(z["name"] for z in q["arms"])==contract.NAMES)
+    ic=q["import_checks"];need(all(ic[k] is True for k in IMPORT_CHECKS) and ic["editor_pass_count"] in (4,6) and ic["editor_shader_errors"]==0)
+    need([r["arm"] for r in q["scene_checks"]]==["B","A_rollback"] and all(r["check"]=="complete" and all(r[k] is True for k in SCENE_CHECKS) for r in q["scene_checks"]))
     o["phase"]="private_packet_oracle";oracle=contract.packet_oracle(active.PRIVATE,plan["input_sha256"])
     p=oracle["packet"];original=(active.PRIVATE/"payload"/p["material"]).read_bytes()
     need(sha(original)==plan["a_sha256"] and patch_material(original,p,plan["candidate_guid"])==(active.PRIVATE/"arm-b.mat").read_bytes())
@@ -197,7 +211,7 @@ def verify(a,o):
     o.update(result,status=OBSERVED,phase="complete",admitted=True)
 
 class Controls(unittest.TestCase):
-    def test_history(self):history()
+    def test_history(self):history();editor_pass_history()
     def test_editor_source(self):
         s=editor_source();self.assertEqual(s.count("public static class Wm02ActiveBundleAba"),1)
         self.assertIn("RunAba(root,project,p,run);",s);self.assertIn("Wm02IntegratedOriginalFilter.Begin",s)
