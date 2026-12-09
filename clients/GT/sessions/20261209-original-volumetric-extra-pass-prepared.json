@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_ORIGINAL_VOLUMETRIC_EXTRA_PASS_RECOVERY",
+  "date": "2026-12-09",
+  "base": "355e25789498b052a8f7e0f3920847e9fee3e9e0",
+  "source": "scripts/gt_original_volumetric_extra_pass.py",
+  "source_blob": "2903c987717fc4394225d6e7089649de0d2d1b89",
+  "workflow": ".github/workflows/raft-gt-original-volumetric-extra-pass.yml",
+  "prior_topology_run": 48260227661,
+  "prior_topology_blob": "a4b82a7862a9c0a2ed5cd85f4ca4f13ff3d0ea0f",
+  "planned_controls": 12,
+  "scope": "Authenticate all 165 Shader48 original names across 14 pinned owners, exact unique BilateralBlur shape [13], ordinal12 exact original D3D11 table, all VS/FS routes paired by exact bucket+keyword metadata, separate parameter index structural admission, deduplicated original stage programs translated and HLSL roundtrip validated Vulkan1.1, reflect interfaces and resource slots (observed counts only). No derived vendor candidate translation or equivalence claim. Private temporary source deleted. No export/Unity/game/installation.",
+  "quality_replay": {
+    "run": 48260777344,
+    "job": 148153803426,
+    "status": "in_progress",
+    "successful_steps": 9,
+    "active_step": 10,
+    "plan_guard": 48260777159,
+    "runner_guard": 48260777095
+  },
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

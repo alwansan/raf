@@ -205,6 +205,10 @@
 - **G2/G6 fixed diagnostic replay PREPARED** [الإيصال](sessions/20261209-original-export-quality-settings-diagnostic-replay-prepared.json):source preflight actual pin + failed receipt،38 controls،one same full export with bounded stage/code،no changed admission or production setting،لا تكرار بعده دون سبب جديد. G0–G6 مفتوحة،لا game/device/XAPK.
 
 
+- **G2/G6 fixed diagnostic replay RUNNING** [48260777344/job148153803426](https://github.com/alwansan/raf/actions/runs/48260777344)، head355e257،steps1–9 PASS (38 controls +134 source files/7532909297B)،step10 genuine export جارٍ عند الرصد،guards48260777159/48260777095 PASS؛ لا تكرار.
+- **G5/P08 original BilateralBlur ordinal12 PREPARED** [الإيصال](sessions/20261209-original-volumetric-extra-pass-prepared.json):12 authored controls،14 owners/165 Shader48 وexact unique original [13]،D3D11 table،all VS/FS links & exact bucket/keyword pair partition،parameter index shape،dedup original DXBC→SPIR-V→HLSL→Vulkan1.1،reflected interfaces/resource slots counts،لا derived candidate parity أو export/Unity/game/device/XAPK. G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

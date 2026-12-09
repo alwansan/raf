@@ -1,0 +1,139 @@
+name: GT original BilateralBlur extra pass D3D11 recovery (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-volumetric-extra-pass.yml
+permissions:
+  contents: read
+jobs:
+  original-volumetric-extra-pass:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/
+            /clients/GT/sessions/20261209-original-volumetric-topology-actual-48260227661.json
+      - name: Admit actual original topology and authenticate recovery tools
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-original-volumetric-topology-actual-48260227661.json)" = a4b82a7862a9c0a2ed5cd85f4ca4f13ff3d0ea0f
+          test "$(git hash-object scripts/gt_original_volumetric_extra_pass.py)" = 2903c987717fc4394225d6e7089649de0d2d1b89
+          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 62a850c1f71e5aba12461ad64ec8027dd9987c1a
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          test "$(git hash-object scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          test "$(git hash-object scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          python3 -B -m scripts.gt_original_volumetric_extra_pass --selftest
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Acquire only fourteen immutable original Shader-bearing owners
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2-volumetric
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Reassemble exact original owners and recover actual original ordinal12 stages privately
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/gt-volumetric-extra-pass-safe" "$RUNNER_TEMP/gt-volumetric-private"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2-volumetric \
+            --input-root "$RUNNER_TEMP/gt-volumetric-original" --profile selected \
+            --byte-budget 600000000 \
+            --path "Raft_Data/globalgamemanagers.assets" \
+            --path "Raft_Data/resources.assets" \
+            --path "Raft_Data/sharedassets0.assets" \
+            --path "Raft_Data/sharedassets1.assets" \
+            --path "Raft_Data/sharedassets24.assets" \
+            --path "Raft_Data/sharedassets25.assets" \
+            --path "Raft_Data/sharedassets29.assets" \
+            --path "Raft_Data/sharedassets30.assets" \
+            --path "Raft_Data/sharedassets34.assets" \
+            --path "Raft_Data/sharedassets35.assets" \
+            --path "Raft_Data/sharedassets36.assets" \
+            --path "Raft_Data/sharedassets6.assets" \
+            --path "Raft_Data/sharedassets8.assets" \
+            --path "Raft_Data/sharedassets9.assets" \
+            --report "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          python3 -B -m scripts.gt_original_volumetric_extra_pass \
+            --source "$RUNNER_TEMP/gt-volumetric-original" --zip2 .gt-zip2-volumetric \
+            --prior clients/GT/sessions/20261209-original-volumetric-topology-actual-48260227661.json --private "$RUNNER_TEMP/gt-volumetric-private" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/result.json"
+      - name: Independently verify original stage links, route partitions and translation scope
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_VOLUMETRIC_EXTRA_PASS_PROGRAMS"
+          assert q["original_shader_objects"]==165 and q["original_owners_rehashed"]==14 and q["original_owner_bytes"]==488439356
+          assert q["original_pass_count"]==13 and q["original_pass_ordinal"]==12 and q["original_d3d11_table_count"]==1
+          assert q["prior_topology_admitted"] and q["source_rehashed"] and q["original_extra_pass_not_vendor_derived"]
+          v,f,p=[q[k] for k in ("vertex_routes","fragment_routes","exact_paired_routes")]
+          assert 1<=v<=96 and 1<=f<=96 and 1<=p<=min(v,f)
+          assert q["unmatched_vertex_routes"]==v-p and q["unmatched_fragment_routes"]==f-p
+          n=[q["distinct_vertex_programs"],q["distinct_fragment_programs"]]
+          assert all(1<=a<=b for a,b in zip(n,[v,f],strict=True))
+          assert q["stage_columns"]==["vertex","fragment"]
+          assert q["translation_columns"]==["distinct_attempted","vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid","both_reflections_admitted"]
+          rows=q["translation_counts"];assert len(rows)==2
+          for row,distinct,total,pi,leg,kw in zip(rows,n,[v,f],q["parameter_index_admitted"],q["legacy_route_counts"],q["keyword_route_counts"],strict=True):
+              assert len(row)==5 and row[:4]==[distinct]*4 and 0<=row[4]<=distinct
+              assert pi+leg==total and 0<=kw<=total
+          assert q["all_stage_translations_valid"] is True
+          both=q["paired_routes_both_reflected"];assert 0<=both<=p
+          assert 0<=q["original_pair_interface_matches"]<=both and 0<=q["roundtrip_pair_interface_matches"]<=both
+          assert 0<=q["distinct_resource_slot_equal"]<=sum(r[4] for r in rows) and 0<=q["distinct_stage_interface_equal"]<=sum(r[4] for r in rows)
+          assert all(q[k] is False for k in ("original_extra_pass_candidate_equivalence_verified","original_runtime_keyword_selection_verified","original_parameter_semantics_verified","original_numeric_or_visual_equivalence_verified","original_export_verified","original_identifiers_exported","original_payload_exported","unity","production","device","XAPK"))
+          print("GT_ORIGINAL_VOLUMETRIC_EXTRA_PASS_INDEPENDENT_PASS")
+          PY
+      - name: Remove original source and private staging
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- .gt-zip2-volumetric "$RUNNER_TEMP/gt-volumetric-original" "$RUNNER_TEMP/gt-volumetric-private"
+          rm -f -- "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          test ! -e .gt-zip2-volumetric && test ! -e "$RUNNER_TEMP/gt-volumetric-original" && test ! -e "$RUNNER_TEMP/gt-volumetric-private"
+          echo GT_ORIGINAL_VOLUMETRIC_EXTRA_PASS_CLEANUP_PASS
+      - name: Publish only fixed aggregate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-original-volumetric-extra-pass-safe
+          path: ${{ runner.temp }}/gt-volumetric-extra-pass-safe/result.json
+          if-no-files-found: warn
+          retention-days: 14
