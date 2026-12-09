@@ -8,6 +8,7 @@ predicates; no new memory or call-return edge is admitted.
 import argparse
 import inspect
 import json
+import re
 import sys
 import subprocess
 import tempfile
@@ -30,7 +31,21 @@ from tools.gt_volumetric_unity.original_private_root_writer_census_diagnostic im
 phase="setup"
 
 
-def predicates(types,ops,variables,ptr,complete,m,load,lane,target,store,stored_type,store_lanes):
+def definitions(path,complete):
+    p=subprocess.run(["spirv-dis","--raw-id",str(path)],capture_output=True,timeout=30)
+    need(p.returncode==0 and 0<len(p.stdout)<=8*1024*1024,"definition_disassembly")
+    found={}
+    for line in p.stdout.decode("utf-8").splitlines():
+        r=re.match(r"^\s*%(\d+)\s*=\s*(Op\w+)\s+%(\d+)(?:\s|$)",line)
+        if r and int(r[1]) in complete:
+            i,t=int(r[1]),int(r[3])
+            need(i not in found and complete[i]==t,"definition_identity")
+            found[i]=r[2]
+    need(set(found)==set(complete),"definition_population")
+    return found
+
+
+def predicates(types,ops,variables,ptr,complete,defs,m,load,lane,target,store,stored_type,store_lanes):
     root,path=ptr(ops[load][2][0])
     dest,val=store[:2]
     y=ptr(dest)
@@ -46,12 +61,13 @@ def predicates(types,ops,variables,ptr,complete,m,load,lane,target,store,stored_
                 full_value_type_known=full_value is not None,full_pointer_type_known=full_pointee is not None,
                 full_value_pointee_match=full_value is not None and full_value==full_pointee,
                 full_value_shape=shape(m,full_value),full_pointee_shape=shape(m,full_pointee),
+                full_value_definition=defs.get(val,"unknown"),
                 full_value_scalar_vector_width=value_width(types,full_value) or 0,
                 store_operand_count=len(store),store_destination_direct=dest==root,
                 load_storage=variables[root][1])
 
 
-def capture_store_rejections(ins,types,ops,variables,ptr,imports,keys,complete,m):
+def capture_store_rejections(ins,types,ops,variables,ptr,imports,keys,complete,defs,m):
     lines,start=inspect.getsourcelines(same_block_memory_edges)
     reject=[start+i for i,s in enumerate(lines) if 'if overlap(target,y[1]):reason="unsupported_overlapping_store";break' in s]
     terminal=[start+i for i,s in enumerate(lines) if 'if not admitted:bump(reason);' in s]
@@ -88,7 +104,7 @@ def capture_store_rejections(ins,types,ops,variables,ptr,imports,keys,complete,m
     for key,(sc,reason,_) in reasons.items():
         if key in candidates:
             store,st,sp,target=candidates[key]
-            result[key]=dict(reason=reason,**predicates(types,ops,variables,ptr,complete,m,*key,target,store,st,sp))
+            result[key]=dict(reason=reason,**predicates(types,ops,variables,ptr,complete,defs,m,*key,target,store,st,sp))
         else:result[key]=dict(reason=reason,load_storage=sc)
     return traced,result
 
@@ -109,17 +125,17 @@ def calibrate(output):
         tmp=Path(d);asm=tmp/"control.spvasm";bin=tmp/"control.spv"
         asm.write_text(source,encoding="ascii")
         subprocess.run(["spirv-as","--target-env","vulkan1.1","--preserve-numeric-ids",str(asm),"-o",str(bin)],check=True)
-        rows=instructions(bin.read_bytes());complete=validated_index(bin,rows)
+        rows=instructions(bin.read_bytes());complete=validated_index(bin,rows);defs=definitions(bin,complete)
         m=SwitchModule(rows)
         types=m.types
         ops={a[1]:(op,a[0],tuple(a[2:])) for op,a in rows if op in (43,44,61)}
         variables={a[1]:(a[0],a[2]) for op,a in rows if op==59}
         def ptr(i):return (i,()) if i in variables else None
-        (edges,counts),result=capture_store_rejections(rows,types,ops,variables,ptr,{}, {(300,0)},complete,m)
+        (edges,counts),result=capture_store_rejections(rows,types,ops,variables,ptr,{}, {(300,0)},complete,defs,m)
         expected=dict(reason="unsupported_overlapping_store",load_shape="float32_scalar",root_shape="float32_scalar",
             load_path_depth=0,store_path_depth=0,store_path_relation="equal",store_value_indexed=False,
             restricted_store_type_known=False,full_value_type_known=True,full_pointer_type_known=True,
-            full_value_pointee_match=True,full_value_shape="float32_scalar",full_pointee_shape="float32_scalar",
+            full_value_pointee_match=True,full_value_shape="float32_scalar",full_pointee_shape="float32_scalar",full_value_definition="OpFRem",
             full_value_scalar_vector_width=1,store_operand_count=2,store_destination_direct=True,load_storage=7)
         need(result=={(300,0):expected} and not edges and counts.get("storage_7_unsupported_overlapping_store")==1,"authored_frontier_exact")
         # FRem is itself an opaque memory barrier to earlier stores, but the
@@ -201,10 +217,10 @@ def observe(a):
     need(all(terminals.get(k)==(7,"unsupported_overlapping_store") for k in keys),"output_terminal_identity")
     p=a.private/"1/named.spv";raw=read(p,1024*1024)
     need(instructions(raw)==rows,"output_binary_identity")
-    complete=typed_disassembly(p,rows);m=SwitchModule(rows)
+    complete=typed_disassembly(p,rows);defs=definitions(p,complete);m=SwitchModule(rows)
     need(all(complete.get(i)==t for i,t in m.values.items()),"output_complete_index")
     m.values.update(complete)
-    (old,counts),r=capture_store_rejections(view,types,ops,variables,ptr,imports,set(keys),complete,m)
+    (old,counts),r=capture_store_rejections(view,types,ops,variables,ptr,imports,set(keys),complete,defs,m)
     need(old==second[2] and counts==second[4] and len(old)==40,"output_shadow_identity")
     groups=Counter()
     for key,o in r.items():
@@ -235,7 +251,7 @@ def main():
               "parity-failure","overlay-actual","output-calibration","output"):
         p.add_argument("--"+k,type=Path)
     a=p.parse_args()
-    labels=set("frontier_overlap frontier_trace_lines frontier_duplicate_store frontier_duplicate_terminal frontier_trace_available frontier_trace_identity frontier_terminal_scope frontier_store_partition authored_frontier_exact authored_index_control overlay_actual overlay_exact output_calibration capture_component capture_memory capture_unique capture_terminal_unique copy_identity parity_replay capture_identity component_identity output_seed output_seed_width output_seed_disjoint output_population output_terminal_identity output_binary_identity output_complete_index output_shadow_identity output_partition".split())
+    labels=set("definition_disassembly definition_identity definition_population frontier_overlap frontier_trace_lines frontier_duplicate_store frontier_duplicate_terminal frontier_trace_available frontier_trace_identity frontier_terminal_scope frontier_store_partition authored_frontier_exact authored_index_control overlay_actual overlay_exact output_calibration capture_component capture_memory capture_unique capture_terminal_unique copy_identity parity_replay capture_identity component_identity output_seed output_seed_width output_seed_disjoint output_population output_terminal_identity output_binary_identity output_complete_index output_shadow_identity output_partition".split())
     try:
         if a.calibrate:calibrate(a.output);return
         need(all(v is not None for k,v in vars(a).items() if k!="calibrate"),"output_calibration")
