@@ -1204,3 +1204,50 @@ int main(){
 }
 ```
 
+
+
+## Independent exact GT overlay target-contract reproduction and indexed raster oracle — 10 December 2026 (Baghdad)
+
+- GT [48422960679/job148728895230](https://github.com/alwansan/raf/actions/runs/48422960679/job/148728895230) FAILURE head`6299fe4b419f5c2e3b10eb1ae4d5606faff65dae`, ten successful steps/one failure in independent authored overlay calibration, no artifact, cleanup PASS. Previous root-profile/caller-interval/local-declaration independent gates passed. Actual failure `phase=authored_overlay gate=authored_output` before original acquisition; not an original shader or GPU failure. No 48-edge overlay admitted; prior40 shadow edges, eight hypothetical candidates and six opaque wrapper lanes unchanged.
+- Exact source audit: overlay helper blob`61b7d468e1d2a6a017fd27d9e8cde6664fa14a1d` at above head calibrate() supplies `leaves={(11,i):("authored",i) for i in range(4)}` to component_trace, then expects per-(ID,lane) target output. Actual component_trace in authored_matrix_vertex_private.py blob`4878238bb5f51dfecb7700be184974a1e6d6716c` initializes reached by target keys, tests `if x in targets` with scalar SSA ID x, and stores reached[x] as set of sink label/lane. Thus tuple keys never match integer11, even when all eight correct memory edges are followed. Proposed calibration-only repair: targets={11:("authored",)}; assert before=={11:set()} and after=={11:{("position",i) for i in range(4)}}; retain exact eight endpoint identity, per-lane validation and terminal/followed event gates. Prefer distinct labels for each authored seed to expose per-load loss independently; don't claim aggregate sink reach proves source-lane identity. Do not change canonical tracer or weaken overlay wrong-lane negative, private scope or original replay.
+- Independent ACTUAL Python execution reproduced precise failing authored_output predicate using copied exact component_trace function (81 lines/4258 bytes, remote and local FNV1a b21e1b36 match; local function SHA256 0cc8dc996d278123acc18ad44dc6da88d363a55796721c745814ca573299d5ef). Source-free integer-ID fixture models the relevant typed instructions, exact eight edges and two vec4 loads, not full assembled/validated SPIR-V. Output `GT_OVERLAY_AUTHORED_TARGET_CONTRACT_LOCAL PASS 5/5; no SPIR-V validation or original data`: tuple keys reproduce failure; corrected scalar target contract gives four reached sink lanes and exact8 terminal->8 followed events; intentionally wrong valid source lane still produces identical aggregate reach/counts (separate edge identity guard essential); separate sink labels detect missing first-load lane despite second load; out-of-range source lane yields invalid frontier and no reach. No new GT CI or original acquisition, no source edits to GT. Owner should rerun full Vulkan1.1 authored calibration with corrected target contract, then exact original replay only after gate passes.
+- WM indexed host Vulkan canary staged at`3ca85ffeaecca0856a2d97dd8691ef59655d50ea`, blob`b244dc60394975cccee5faeeb270d9da66cbb3ca`; observer`0de2c21a99124a6f58ea70729f514cef877ed5e2`, blob`9c7c5a8f65c202729af75dd0dc956a2ecf9f81c0`; fragment`9f0e2b7c2159c2dac56969ebc62346000eb549c9`, blob`11bc2df392c55631f8cf5726c4fb3dfa349b55a8`; owner restore`03de8194d62a0886c17fba94f5220dda3e92c122`. Additive [48422705794/job148728251588](https://github.com/alwansan/raf/actions/runs/48422705794) SUCCESS5/5, eight Python tests, no compiled indexed canary or GPU marker/artifact. Exact static audit confirms set1 bound first, set0 copied then source updated before recording, second set0 rebind while set1 retained, indices{65535,2,0,1} with nonzero two-byte index offset, two indexed draws with disjoint two-pixel scissor and fragment parity, four independent integer pixels and expected row order3,7,5,7; exact64-byte snapshot design and fence-completed readback gate. Observer still deliberately single primary command/fence/submit, strict three partial binds and two indexed draws, dynamic UBOs only, no image/sampler support, no actual route marker, no shader module identity capture, no texture values, no general Unity admission. Host-only lavapipe CPU/Khronos-validation fixture, NOT Android run.
+- Independent ACTUAL Python arithmetic-oracle execution for this staged canary: 27 alignment/buffer-memory-offset cases (a=16,32,64,128,256,512,1024,2048,4096; bind=0,16,4096), 270 deliberately wrong four-pixel patterns distinguished. Observed `WM02_INDEXED_ORACLE_MODEL_PASS alignment_binding_cases=27 wrong_pattern_rejected=270 vulkan_executed=false`. Includes missing base/dynamic offsets, copy incorrectly following source update, stale copy base/rebind, retained-set offset errors, record-time snapshot, reversed parity and disturbed retained value. These are numerical model controls, not compiled C++ or real GPU. Local command probe confirms no adb, KVM, Vulkan headers, glslangValidator or spirv-val in current environment. Owner reported incompatible local ICD; new workflow creation remains blocked per owner, not bypassed. No new case10 raster or actual original UBO values.
+- IN_GAME_PROOF [48421731584/job148724515578](https://github.com/alwansan/raf/actions/runs/48421731584) in_progress18 successes, active19 staging guarded gameplay/native array/SDK/water/FMOD prerequisites, head`7878255da7d74ad7f45691a69a82680664fb1f14`; no admitted original Object-mode receiver or world result. Preserve active run.
+- Lab-only README update. Official jobs/logs and exact source inspected, actual local Python controls executed, no new CI/guest, original acquisition, cross-branch edits, production changes, native ARM64 or XAPK.
+
+### Reproduce GT target-contract controls
+Extract exact component_trace from pinned authored_matrix_vertex_private.py (do not modify function; define need(ok,code) raising ValueError(code)). Then execute the following with component_trace in scope. Authored IDs only.
+
+```python
+types={3:(22,(32,)),4:(23,(3,4))}
+ops={11:(44,4,(9,9,9,9)),300:(61,4,(22,)),301:(61,4,(22,))}
+seeds=[("position",300,0),("position",301,0)]
+classes={300:6,301:6}
+edges={(i,l):(11,l) for i in (300,301) for l in range(4)}
+def run(targets,edges,seeds=seeds):
+    return component_trace(types,ops,{},{},seeds,targets,edges,classes)
+old_targets={(11,i):("authored",i) for i in range(4)}
+b,bc=run(old_targets,{})
+a,ac=run(old_targets,edges)
+assert all(not v for v in b.values()) and all(not v for v in a.values())
+assert not (all(not v for v in b.values()) and all(v=={("position",i)} for (_,i),v in a.items()))
+targets={11:("authored",)}
+b,bc=run(targets,{})
+a,ac=run(targets,edges)
+assert b=={11:set()} and a=={11:{("position",i) for i in range(4)}}
+assert bc["terminal_loads"]=={"position:storage:6":8}
+assert ac["followed_loads"]=={"position:storage:6":8} and not ac["terminal_loads"]
+wrong=dict(edges);wrong[300,0]=(11,1)
+assert run(targets,wrong)==(a,ac)
+distinct=[("position_a",300,0),("position_b",301,0)]
+full,fc=run(targets,edges,distinct)
+missing=dict(edges);del missing[300,0]
+partial,pc=run(targets,missing,distinct)
+assert full[11]-partial[11]=={("position_a",0)}
+assert pc["terminal_loads"]=={"position_a:storage:6":1}
+wrong=dict(edges);wrong[300,0]=(11,4)
+x,xc=run(targets,wrong,distinct)
+assert ("position_a",0) not in x[11] and xc["frontier_opcodes"]=={"unknown_or_invalid_lane":1}
+```
+
