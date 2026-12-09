@@ -12,6 +12,12 @@
     {
       "id": 48406163809,
       "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48406164186,
+      "name": "GT authored Private typed distinct Function store (NO ORIGINAL NO PLAYER)",
       "status": "in_progress",
       "conclusion": null
     }
