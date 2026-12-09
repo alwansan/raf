@@ -31,14 +31,15 @@ def choose(choices,first,first_rows,first_targets,refs,slots,states,physical,rec
     batches,targets=high.provider_subset({mk},refs,states,physical,groups,records)
     return batches,{mk},targets
 
-def packet(cfg,source,project,w,key,mk,material,expected_keywords,selected):
+def packet(cfg,source,project,w,key,mk,material,expected_keywords,selected,*,sample_index=1):
     q,orig,h,c,raw,ego,rr,ff,mm,ix,matptr=selected
-    i=SAMPLE;snap=tx.transfer.inventory(project);idx=tx.transfer.meta_index(project,*snap);occupied=set(idx);fresh=set()
-    need(not ROOT.exists() and not aba.ROOT.exists() and not aba.P.exists())
+    need(type(sample_index) is int and sample_index in (1,4))
+    i=sample_index;root=breadth.ROOT/f"sample{i}";snap=tx.transfer.inventory(project);idx=tx.transfer.meta_index(project,*snap);occupied=set(idx);fresh=set()
+    need(not root.exists() and not aba.ROOT.exists() and not aba.P.exists())
     need(len(matptr)==1 and mk in matptr and baseline.zero_only(ready.hierarchy.classify(orig,h,c)) and ready.packet_ready(q,"signed_zero_only"))
-    ROOT.parent.mkdir(mode=0o700)
+    root.parent.mkdir(mode=0o700)
     fid,g,k=matptr[mk];need(fid==2100000 and g in ix)
-    root=ROOT;root.mkdir(mode=0o700);payload=root/"payload";payload.mkdir(mode=0o700)
+    root.mkdir(mode=0o700);payload=root/"payload";payload.mkdir(mode=0o700)
     files={};textures={}
     path=ix[g][0];rel=scope.scene.stage.copy_asset(project,payload,path,g,files)
     raw_mat=path.read_bytes();n,typed=tx.selective.material_body(raw_mat);need(n==fid)
@@ -65,7 +66,8 @@ def packet(cfg,source,project,w,key,mk,material,expected_keywords,selected):
         dst=payload/name;need(not dst.exists() and name not in files);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(data);files[name]=sha(data)
     world=scope.hier.draw.world([(True,"",v) for v in orig["chain"]])
     row=dict(case_index=0,scene=scene,scene_guid=sg,renderer_id=rr[1],filter_id=ff[1],go_id=ego[1],layer=orig["layer"],chain=baseline.prior.chain_spec([(True,v) for v in orig["chain"]]),world=world,mesh=dict(path=mesh,guid=mm[0],file_id=mm[1]),vertex_count=geometry["vertex_count"],index_count=geometry["submesh_ranges"][0][1],retained_documents=q["reduced_document_count"])
-    data=dict(run_id=cfg.run_id,export_instance=w["export_instance"],breadth_sample_index=i,high_use_restored_scene=True,high_use_source_slots=5695,high_use_history_run=48202610021,files=[dict(path=k,sha256=v) for k,v in sorted(files.items())],material=m,textures=list(textures.values()),scenes=[row])
+    data=dict(run_id=cfg.run_id,export_instance=w["export_instance"],breadth_sample_index=i,high_use_restored_scene=True,high_use_source_slots=5695 if i==1 else 5994,high_use_history_run=48202610021 if i==1 else 48216467913,files=[dict(path=k,sha256=v) for k,v in sorted(files.items())],material=m,textures=list(textures.values()),scenes=[row])
+    if i==4:data["high_use_mesh_resource_restored"]=True
     breadth.packet_shape(data,i);need(sum((payload/f["path"]).stat().st_size for f in data["files"])<=512*1024**2)
     (root/"input.json").write_text(json.dumps(data,sort_keys=True)+"\n")
     need(tx.transfer.inventory(project)==snap)
