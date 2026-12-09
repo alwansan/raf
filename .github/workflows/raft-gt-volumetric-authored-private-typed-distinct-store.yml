@@ -1,0 +1,81 @@
+name: GT authored Private typed distinct Function store (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-private-typed-distinct-store.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/
+            /clients/GT/sessions/20261209-volumetric-authored-private-reaching-definition-actual-48400657353.json
+            /clients/GT/sessions/20261209-volumetric-original-private-store-predicate-census-actual-48404217242.json
+      - name: Authenticate exact controls and prior rejection receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_typed_distinct_store.py)" = 4f1a38994901105a47828f7d316a9233d7548afe
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-private-reaching-definition-actual-48400657353.json)" = 1ee782626dd47e9861ab06f54c9b6fa07cca7184
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-private-store-predicate-census-actual-48404217242.json)" = 541299ae1b84e052ba1396cf8489b98b4909f7ec
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_reaching_definition.py)" = 2327dd207f9578a1c03408bd8d6b0854e820241d
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null || ! command -v spirv-dis >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends spirv-tools
+          fi
+      - name: Validate twenty-six authored Vulkan modules and exact type index controls
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_private_typed_distinct_store --prior clients/GT/sessions/20261209-volumetric-authored-private-reaching-definition-actual-48400657353.json --predicate clients/GT/sessions/20261209-volumetric-original-private-store-predicate-census-actual-48404217242.json --output "$RUNNER_TEMP/gt-private-typed-store-safe/diagnosis.json"
+      - name: Independently verify narrow skip domain and unchanged conservative gates
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-private-typed-store-safe/diagnosis.json").read_text())
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-private-reaching-definition-actual-48400657353.json").read_text())
+          assert d["status"]=="AUTHORED_PRIVATE_TYPED_DISTINCT_STORE_PASS"
+          assert (d["prior_cases_exact"],d["validated_vulkan11"],d["new_cases"],d["new_positive_cases"],d["new_positive_lanes"],d["new_nonadmitted_cases"])==(18,26,8,2,5,6)
+          assert d["prior_results"]==p["observed"]["cases"]
+          assert all(d[k] is True for k in ("missing_complete_index_rejected","conflicting_complete_index_rejected","prior_predicate_exact"))
+          def r(decision,hops=0,lanes=None):
+              return dict(decision=decision,hops=hops,lanes=[] if lanes is None else lanes)
+          expected={
+              "scalar_distinct_function":r("admitted_cross_block",1,[[0,9,0]]),
+              "vector_distinct_function":r("admitted_cross_block",1,[[i,11,i] for i in range(4)]),
+              "distinct_private_not_relaxed":r("unknown_store_pointer_or_type"),
+              "target_store_not_relaxed":r("unknown_store_pointer_or_type"),
+              "alias_not_relaxed":r("unknown_store_pointer_or_type"),
+              "no_target_store":r("unsupported_instruction",1),
+              "opaque_call_preserved":r("opaque_call",1),
+              "same_block_not_admitted":r("same_block_store")
+          }
+          assert set(d["new_results"])==set(expected)
+          for k,v in expected.items():
+              assert d["new_results"][k]==dict(restricted=r("unknown_store_pointer_or_type"),typed=v),k
+          for k in ("original_read","original_tracer_changed","original_edges_admitted","executable_binary_changed","call_return_edges_added","runtime","production","device","XAPK"):
+              assert d[k] is False
+          print("GT_AUTHORED_PRIVATE_TYPED_DISTINCT_STORE_INDEPENDENT_PASS")
+          PY
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-authored-private-typed-distinct-store
+          path: ${{ runner.temp }}/gt-private-typed-store-safe/diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
