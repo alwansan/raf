@@ -1,0 +1,440 @@
+name: WHITE MESH WM02 case6 retained exact variants Android Vulkan raster
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-case6-retention-raster.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm02-active-scene-bundle-aba-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 350
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Verify actual editor six-pass discriminator and strict four-pass target envelope controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
+          python3 -m py_compile tools/white_mesh_batch/wm02_integrated_router.py tools/white_mesh_batch/wm02_active_scene_bundle_aba.py tools/white_mesh_batch/wm02_active_bundle_aba_contract.py
+          python3 -B -m unittest tools.white_mesh_batch.wm02_integrated_router tools.white_mesh_batch.wm02_active_bundle_aba_contract tools.white_mesh_batch.wm02_active_scene_bundle_aba tools.white_mesh_batch.wm02_active_guest_raster_contract tools.white_mesh_batch.wm02_active_guest_transport tools.white_mesh_batch.wm02_active_batch_scope tools.white_mesh_batch.wm02_active_batch_trial tools.white_mesh_batch.wm02_case5_retention tools.white_mesh_batch.wm02_case6_retention -v
+          python3 -B -c "from tools.white_mesh_batch.wm02_case6_retention import history; history()"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.white_mesh_batch.wm02_case6_retention import need
+          p=json.loads(Path("clients/WHITE_MESH/actual-48374570236.json").read_text())
+          q=p["observation"]
+          need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==(48374570236,148555700362,"1dd294352dd535601745c5c1e44625c3a4229aa7","success",7,6))
+          need(p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16318474528)
+          need(p["artifact"]["sha256"]=="f193495afa5622689792e5cc7104abff6f76f41ebb8c8459b739afcb8110e351")
+          need(q["status"]=="AUTHORED_WM02_CASE6_RETENTION_CONTROLS" and q["controls"]==6 and q["errors"]==q["failures"]==0)
+          need(not q["actual_case6_retention_observed"] and not q["actual_guest_draw"] and not q["game_runtime"])
+          print("WM02_CASE6_RETENTION_HISTORY_AUTHENTICATED=true")
+          PY
+          python3 -B -m tools.white_mesh_batch.wm02_active_batch_trial stage-player --player-stage "$RUNNER_TEMP/wm01-route-stage"
+          bash -n "$RUNNER_TEMP/wm01-route-stage/wm01_integrated_raster_transport.sh"
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 15 * 1024**3"
+      - name: Require recorded actual original Vulkan census and corrected scope controls before source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-47981811057.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"]) == (47981811057,147192656268,"12c4a47e58d80412f07a7a169e060bdf7055ddf0","success",39)
+          q=p["observation"]
+          assert q["status"] == "OBSERVED_FOUR_CASE_FACTORIAL_COLOR_CONTRIBUTION_CENSUS"
+          assert (q["case_count"],q["private_frames"],q["actual_scene_loads"],q["actual_exposed_slots_exact"]) == (4,448,28,252)
+          assert q["exact_repeat_rollback"] and q["game_runtime"] is False and q["white_mesh_repair_verified"] is False
+          c=p["related_controls"]["preserved_consumer"]
+          assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
+          PY
+      - name: Build source-free player project before acquiring any original assets
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir -m 700 wm01-runtime-private
+          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
+          cp "$RUNNER_TEMP/wm01-route-stage/Wm01IntegratedRaster.cs" wm01-runtime-project/Assets/Wm01AndroidNativeRuntime.cs
+          cp "$RUNNER_TEMP/wm01-route-stage/Wm01RuntimePlayerBuild.cs" wm01-runtime-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" >"$RUNNER_TEMP/wm01-runtime-base-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/wm01-runtime-docker"
+          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
+      - name: Bound public Maven connectivity census inside the exact build image
+        run: |
+          set -euo pipefail
+          # No user-provided URLs, credentials, response content or proxy details are emitted.
+          docker run --rm --entrypoint /bin/bash raft-wm01-android-runtime:local -c '
+            set -u
+            if ! command -v curl >/dev/null;then echo WM01_MAVEN_PROBE=UNAVAILABLE;exit 0;fi
+            probe(){
+              local label="$1" url="$2" code rc
+              code=$(curl -s -L --max-redirs 3 --proto "=https" --proto-redir "=https" --connect-timeout 8 --max-time 20 -o /dev/null -w "%{http_code}" "$url" 2>/dev/null)
+              rc=$?
+              [[ "$code" =~ ^[0-9]{3}$ ]] || code=000
+              printf "WM01_MAVEN_PROBE repository=%s curl_exit=%s http_status=%s\n" "$label" "$rc" "$code"
+            }
+            probe google_maven https://dl.google.com/dl/android/maven2/master-index.xml
+            probe maven_central https://repo.maven.apache.org/maven2/
+            probe gradle_plugin_portal https://plugins.gradle.org/m2/
+          '
+      - name: Build source-free Vulkan-only player for actual bundle
+        id: runtime_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-android-runtime:local
+          projectPath: wm01-runtime-project
+          targetPlatform: Android
+          buildMethod: Wm01RuntimePlayerBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }} -wm01GraphicsApi Vulkan -wm01ProbeMode bundle
+      - name: Verify private player build and explicit bundle mode
+        if: always() && (steps.runtime_unity.outcome == 'success' || steps.runtime_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 -B -m tools.white_mesh_batch.wm01_gradle_network_census --private wm01-runtime-private --run-id "$WM01_LAYOUT_RUN_ID"
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$WM01_LAYOUT_RUN_ID" --graphics-api Vulkan --probe-mode bundle
+          test '${{ steps.runtime_unity.outcome }}' = success
+          python3 - "$WM01_LAYOUT_RUN_ID" <<'PY'
+          import json,sys
+          from pathlib import Path
+          r=json.loads(Path("wm01-runtime-project/ProbeResults/threading-build.json").read_text())
+          assert set(r)=={"run_id","requested","before","after","graphics_jobs"}
+          assert r["run_id"]==sys.argv[1] and type(r["before"]) is bool
+          assert r["requested"] is False and r["after"] is False and r["graphics_jobs"] is False
+          Path("wm01-runtime-private/threading-build-safe.json").write_text(json.dumps(r,sort_keys=True)+"\n")
+          print("WM01_LAYER_MT_OFF_BUILD "+json.dumps(r,sort_keys=True))
+          PY
+          # Keep only the verified APK and its bounded receipt, not Gradle or Unity caches.
+          find wm01-runtime-project -mindepth 1 -maxdepth 1 ! -name ProbeResults -exec rm -rf -- {} +
+          find wm01-runtime-project/ProbeResults -mindepth 1 -maxdepth 1 ! -name diagnostic.apk ! -name build-safe.json ! -name method-entered -exec rm -rf -- {} +
+          rm -f wm01-runtime-private/editor.log wm01-runtime-private/editor-stdout.log
+          docker image rm raft-wm01-integrated-layout:local raft-wm01-android-runtime:local unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482 >/dev/null 2>&1 || true
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.white_mesh_batch.wm01_renderer_trace_extension \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m tools.white_mesh_batch.wm01_redirect_exporter_patch --tool-source ar-host
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Install Vulkan validation and DXBC translation tools before original input
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross
+          dpkg-query -W vkd3d-compiler glslang-tools spirv-tools spirv-cross
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Require configured Unity activation inputs without revealing values
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          license_present=bool(os.environ.get("UNITY_LICENSE","").strip())
+          serial_present=all(bool(os.environ.get(k,"").strip()) for k in ("UNITY_SERIAL","UNITY_EMAIL","UNITY_PASSWORD"))
+          assert license_present or serial_present, "WM02 Unity activation configuration unavailable"
+          print("WM02_UNITY_ACTIVATION_INPUT_CONFIGURED=true")
+          PY
+      - name: Prepare pinned private Unity Android editor and SMOL-V decoder
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/wm02-image-pull.log" 2>&1
+          pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
+          test "$pinned" = "$base"
+          mkdir "$RUNNER_TEMP/wm02-editor" "$RUNNER_TEMP/wm02-smolv"
+          sed -e 's/Wm01MultiSampleDiagnostics.Build ]]/Wm02IntegratedOriginalBuild.Build || ${args[i+1]:-} == Wm02ActiveBundleAba.Build ]]/g' -e 's/wm01-multi-layout-private/wm02-unity-private/g' tools/white_mesh_batch/wm01_multi_sample_private_editor.sh > "$RUNNER_TEMP/wm02-editor/private-editor.sh"
+          cat > "$RUNNER_TEMP/wm02-editor/Dockerfile" <<EOF
+          FROM $pinned
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "\$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:\$PATH
+          EOF
+          timeout 180s docker build --pull=false --tag raft-wm02-private-editor:local "$RUNNER_TEMP/wm02-editor" > "$RUNNER_TEMP/wm02-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-wm02-private-editor:local -c '
+            set -euo pipefail
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+          '
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$RUNNER_TEMP/wm02-smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$RUNNER_TEMP/wm02-smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$RUNNER_TEMP/wm02-smolv" scripts/gt_decode_smolv.cpp "$RUNNER_TEMP/wm02-smolv/smolv.cpp" -o "$RUNNER_TEMP/wm02-smolv/decode"
+      - name: Stage exact 31-pair router and active scene in one source acquisition
+        id: wm02_stage
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-scope-safe"
+          timeout 8100s python3 -B -m tools.white_mesh_batch.wm02_active_batch_trial stage --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/wm02-active-batch-router-stage.json"
+          python3 -B -m tools.white_mesh_batch.wm02_active_batch_trial router-stage-projection --stage "$RUNNER_TEMP/wm01-scope-safe/wm02-active-batch-router-stage.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/wm02-integrated-router-stage.json"
+      - name: Build one private four-pass shader and two authored DXC calibration controls
+        id: wm02_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm02-private-editor:local
+          projectPath: wm02-unity-project
+          targetPlatform: Android
+          buildMethod: Wm02IntegratedOriginalBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+      - name: Verify actual compiler allowlist and serialized per-key module/metadata population
+        if: always() && steps.wm02_stage.outcome == 'success' && (steps.wm02_unity.outcome == 'success' || steps.wm02_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm02-unity-project wm02-unity-private
+          python3 -B -m tools.white_mesh_batch.wm02_integrated_router verify --decoder "$RUNNER_TEMP/wm02-smolv/decode" --stage "$RUNNER_TEMP/wm01-scope-safe/wm02-integrated-router-stage.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/wm02-integrated-router-verify.json"
+      - name: Select only independently authenticated ordinal6
+        id: wm02_plan
+        run: |
+          set -euo pipefail
+          umask 077
+          safe="$RUNNER_TEMP/wm01-scope-safe"
+          python3 -B -m tools.white_mesh_batch.wm02_case6_retention select --stage "$safe/wm02-active-batch-router-stage.json" --router-verify "$safe/wm02-integrated-router-verify.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$safe/wm02-active-batch-trial-plan.json"
+          python3 - "$safe/wm02-active-batch-trial-plan.json" "$GITHUB_OUTPUT" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          n=p["selected_new_pairs"]
+          assert type(n) is int and n==1 and p["selected_ordinals"]==[6]
+          with open(sys.argv[2],"a") as f:f.write(f"count={n}\n")
+          PY
+      - name: Prepare exact ordinal6 setting-only compiler contrast
+        id: wm02_p1
+        if: steps.wm02_plan.outcome == 'success'
+        continue-on-error: false
+        run: |
+          set -euo pipefail
+          umask 077
+          safe="$RUNNER_TEMP/wm01-scope-safe"
+          python3 -B -m tools.white_mesh_batch.wm02_case6_retention prepare --trial 1 --stage "$safe/wm02-active-batch-router-stage.json" --plan "$safe/wm02-active-batch-trial-plan.json" --router-verify "$safe/wm02-integrated-router-verify.json" --decoder "$RUNNER_TEMP/wm02-smolv/decode" --run-id "$WM01_LAYOUT_RUN_ID" --out "$safe/wm02-batch-1-prepare.json"
+      - name: Build actual case6 default Keep All restored contrast with original material
+        id: wm02_u1
+        if: always() && steps.wm02_p1.outcome == 'success'
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm02-private-editor:local
+          projectPath: wm02-unity-project
+          targetPlatform: Android
+          buildMethod: Wm02ActiveBundleAba.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+      - name: Verify actual case6 projected key sets and all three candidate catalogs
+        id: wm02_v1
+        if: always() && steps.wm02_p1.outcome == 'success' && (steps.wm02_u1.outcome == 'success' || steps.wm02_u1.outcome == 'failure')
+        continue-on-error: false
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm02-unity-project wm02-unity-private
+          safe="$RUNNER_TEMP/wm01-scope-safe"
+          python3 -B -m tools.white_mesh_batch.wm02_case6_retention verify --trial 1 --stage "$safe/wm02-active-batch-router-stage.json" --plan "$safe/wm02-active-batch-trial-plan.json" --prepare "$safe/wm02-batch-1-prepare.json" --decoder "$RUNNER_TEMP/wm02-smolv/decode" --run-id "$WM01_LAYOUT_RUN_ID" --out "$safe/wm02-batch-1-verify.json"
+      - name: Observe exact ordinal6 Android Vulkan raster after retention admission
+        id: wm02_g1
+        if: always() && steps.wm02_v1.outcome == 'success'
+        continue-on-error: false
+        run: |
+          set -euo pipefail
+          umask 077
+          safe="$RUNNER_TEMP/wm01-scope-safe"
+          if ! python3 - "$safe/wm02-batch-1-verify.json" <<'PY'
+          import json,sys
+          q=json.load(open(sys.argv[1]))
+          sys.exit(0 if q.get("admitted") is True and q.get("instancing_axis_causal_discriminator") is True and q.get("retention_keep_all_catalog_exact") is True and q.get("case_index")==6 and q.get("actual_case6_retention_observed") is True else 1)
+          PY
+          then
+            echo WM02_CASE6_RETENTION_GUEST_REJECTED=true
+            exit 2
+          fi
+          apk=wm01-runtime-project/ProbeResults/diagnostic.apk
+          build=wm01-runtime-private/build-diagnostic-safe.json
+          thread=wm01-runtime-private/threading-build-safe.json
+          private=wm01-runtime-private/wm02-batch-1-guest
+          common=(--trial 1 --stage "$safe/wm02-active-batch-router-stage.json" --plan "$safe/wm02-active-batch-trial-plan.json" --bundle-verify "$safe/wm02-batch-1-verify.json" --aba-prepare "$safe/wm02-batch-1-prepare.json" --build "$build" --thread "$thread" --apk "$apk" --guest "$private" --run-id "$WM01_LAYOUT_RUN_ID" --decoder "$RUNNER_TEMP/wm02-smolv/decode")
+          python3 -B -m tools.white_mesh_batch.wm02_case6_retention prepare-guest "${common[@]}" --out "$safe/wm02-batch-1-guest-prepare.json"
+          trc=0
+          bash "$RUNNER_TEMP/wm01-route-stage/wm01_integrated_raster_transport.sh" "$apk" "$private" "$WM01_LAYOUT_RUN_ID" "$build" actual || trc=$?
+          python3 -B -m tools.white_mesh_batch.wm02_case6_retention verify-guest "${common[@]}" --out "$safe/wm02-batch-1-guest-verify.json"
+          test "$trc" = 0
+      - name: Reconcile only ordinal6 retained raster without promoting game proof
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/wm01-scope-safe" "$WM01_LAYOUT_RUN_ID" <<'PY'
+          import json,sys
+          from pathlib import Path
+          from tools.white_mesh_batch.wm02_case6_retention import need
+          d=Path(sys.argv[1]); run=sys.argv[2]
+          v=json.loads((d/"wm02-batch-1-verify.json").read_text())
+          g=json.loads((d/"wm02-batch-1-guest-verify.json").read_text())
+          need(v["run_id"]==g["run_id"]==run and v["case_index"]==g["case_index"]==6)
+          need(v["admitted"] and v["actual_case6_retention_observed"] and v["instancing_axis_causal_discriminator"] and v["retention_keep_all_catalog_exact"])
+          need(g["status"]=="OBSERVED_WM02_ACTIVE_SCENE_ANDROID_RASTER_ABA" and g["private_frames"]==48 and g["exact_repeat_rollback"] and g["transport_clean_exit"] and g["transport_four_input_byte_comparisons"])
+          need(g["backend"]=="Vulkan" and g["guest_api"]==30 and len(g["views"])==2)
+          need(all(not z["game_runtime"] and not z["white_mesh_repair_verified"] and not z["XAPK"] for z in (v,g)))
+          q=dict(status="OBSERVED_WM02_CASE6_RETENTION_RASTER",run_id=run,case_index=6,retention_admitted=True,private_frames=48,baseline_visible_views=g["baseline_visible_views"],candidate_visible_views=g["candidate_visible_views"],stable_white_to_chromatic_views=g["stable_white_to_chromatic_views"],views=g["views"],physical_phone=False,game_runtime=False,white_mesh_repair_verified=False,production_modified=False,XAPK=False)
+          (d/"wm02-case6-retention-raster-summary.json").write_text(json.dumps(q,sort_keys=True)+"\n")
+          print("WM02_CASE6_RETENTION_RASTER "+json.dumps(q,sort_keys=True))
+          PY
+      - name: Publish only bounded aggregate receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm02-case6-retention-raster-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wm01-scope-safe/scope.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-integrated-router-stage.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-integrated-router-verify.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-active-batch-router-stage.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-active-batch-trial-plan.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-batch-1-prepare.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-batch-1-verify.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-batch-1-guest-prepare.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-batch-1-guest-verify.json
+            ${{ runner.temp }}/wm01-scope-safe/wm02-case6-retention-raster-summary.json
+            wm01-runtime-private/build-diagnostic-safe.json
+            wm01-runtime-private/threading-build-safe.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove private source and export staging
+        if: always()
+        run: |
+          sudo rm -rf wm02-active-batch-private wm02-active-batch-reference wm02-active-batch-reference-project wm01-runtime-private wm01-runtime-project "$RUNNER_TEMP/wm01-route-stage" "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-base-pull.log" "$RUNNER_TEMP/wm01-runtime-docker-build.log" wm02-unity-project wm02-unity-private wm02-scene-private wm02-scene-project wm02-router-private wm02-router-project "$RUNNER_TEMP/wm02-editor" "$RUNNER_TEMP/wm02-smolv" "$RUNNER_TEMP/wm02-image-pull.log" "$RUNNER_TEMP/wm02-image-build.log" wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original ar-host "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log"
+          docker image rm raft-wm01-android-runtime:local raft-wm02-private-editor:local >/dev/null 2>&1 || true
