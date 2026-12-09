@@ -125,7 +125,7 @@ def rank_materials(selected,ready,refs,weights,source):
         except Exception:over+=1
     return sorted(ranked,key=lambda x:(-len(x[1]),-weights[x[0]],x[2],x[0])),over
 
-def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
+def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run,*,cohort_hook=None):
     previous=history();prior_hierarchy=signed_zero_history()
     need(o["wm02_same_export_candidate_resource_geometry_exact"] and o["wm02_candidate_source_activity"]==previous["wm02_candidate_source_activity"])
     o["phase"]="wm02_active_source_and_export_transform_join"
@@ -167,7 +167,14 @@ def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
     o["wm02_active_pixel_selection"]=dict(material_candidates=len(ranked),material_budget_or_schema_rejected=over,
          top_coordinate_budget_charged=budget,textures_measured=len(tested),results=dict(pixel_counts),selected=chosen is not None)
     need(chosen is not None)
-    mat,rk=chosen;rr,ff,mm,go,subset,external,cut=selected[rk]
+    seal_selected(source,project,w,exact,refs,chains,selected,ix,all_trace,texture_ix,chosen,o,run,private=PRIVATE,editor_project=PROJECT)
+    if cohort_hook is not None:
+        cohort_hook(source,new_source,project,w,t,ready,exact,refs,weights,o,run,chains,selected,ix,ranked,all_trace,texture_ix,tested,chosen)
+
+def seal_selected(source,project,w,exact,refs,chains,selected,ix,all_trace,texture_ix,chosen,o,run,*,private,editor_project):
+    """Seal one already authenticated active renderer; caller owns admission and pixel budget."""
+    mat,rk=chosen;need(rk in selected and rk in chains and mat in exact and mat in refs)
+    rr,ff,mm,go,subset,external,cut=selected[rk]
     fid,g,kind=exact[mat];need(fid==2100000 and str(kind) in ("2","3"))
     sk=source.resolve(mat[0],source.obj(mat,"Material").read_typetree(check_read=False)["m_Shader"])
     info,sp,_=tx.join.inspect_targets(w,{(48,*sk)})[(48,*sk)]
@@ -185,8 +192,8 @@ def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
     need({(s["file_id"],s["guid"]) for s in slots if s["file_id"]}==tex_ptrs)
     need({x[:2] for x in external}=={(g,fid),mm} and all(x[2] in (2,3) for x in external))
     o["phase"]="wm02_seal_private_source_scene_packet"
-    need(not PRIVATE.exists() and not PROJECT.exists())
-    PRIVATE.mkdir(mode=0o700);payload=PRIVATE/"payload";payload.mkdir(mode=0o700);files={}
+    need(not private.exists() and not editor_project.exists())
+    private.mkdir(mode=0o700);payload=private/"payload";payload.mkdir(mode=0o700);files={}
     material=stage.copy_asset(project,payload,matpath,g,files)
     shader=stage.copy_asset(project,payload,shaderpath,sp[1],files)
     mesh=stage.copy_asset(project,payload,ix[mm[0]][0],mm[0],files)
@@ -206,14 +213,14 @@ def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
          vertex_count=geometry["vertex_count"],index_count=geometry["submesh_ranges"][0][1],slots=slots,
          files=[dict(path=k,sha256=v) for k,v in sorted(files.items())])
     need(sum((payload/f["path"]).stat().st_size for f in packet["files"])<=MAX_FILES)
-    (PRIVATE/"input.json").write_text(json.dumps(packet,sort_keys=True)+"\n")
-    editor=PROJECT/"Assets/Editor";editor.mkdir(parents=True)
+    (private/"input.json").write_text(json.dumps(packet,sort_keys=True)+"\n")
+    editor=editor_project/"Assets/Editor";editor.mkdir(parents=True)
     shutil.copyfile(Path(__file__).with_name("Wm02ActiveSourceImport.cs"),editor/"Wm02ActiveSourceImport.cs")
-    (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n')
-    (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
+    (editor_project/"Packages").mkdir();(editor_project/"Packages/manifest.json").write_text('{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n')
+    (editor_project/"ProjectSettings").mkdir();(editor_project/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
     o.update(wm02_active_scene_packet_staged=True,wm02_active_packet_files=len(files),wm02_active_packet_texture_count=len(refs[mat]),
              wm02_active_packet_depth=len(chain),wm02_active_packet_retained_documents=cut["scene_documents"],
-             wm02_active_packet_input_sha256=sha((PRIVATE/"input.json").read_bytes()),wm02_active_packet_original_shader_dummy=True,
+             wm02_active_packet_input_sha256=sha((private/"input.json").read_bytes()),wm02_active_packet_original_shader_dummy=True,
              wm02_active_packet_original_full_scene=False,wm02_active_packet_candidate_shader_installed=False)
 
 def verify(args):
