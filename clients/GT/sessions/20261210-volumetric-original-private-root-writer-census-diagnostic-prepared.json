@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_PRIVATE_ROOT_WRITER_CENSUS_DIAGNOSTIC",
+  "head": "680d6bb20619fc190bced64a65384dd28f8b7",
+  "source": "tools/gt_volumetric_unity/original_private_root_writer_census_diagnostic.py",
+  "source_blob": "4c4a1604bd9de63c9b4a1e70032b1bb197f87a4f",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-private-root-writer-census-diagnostic.yml",
+  "workflow_blob": "1cf3d3e474b5e4a3b94e8aa60f2dd6612fb459c9",
+  "failed_run": 48413782717,
+  "prior_accepted_run": 48412026489,
+  "runs_observed": [],
+  "scope": "Calibrate unchanged root scanner on eight Vulkan1.1 modules with independent exact checks before original acquisition. Replay original frontier and preserve all original census checks; report only fixed authored phase and allowlisted gate labels if it fails. No new edges, no cross-call reaching-definition claim, no production or device proof.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
