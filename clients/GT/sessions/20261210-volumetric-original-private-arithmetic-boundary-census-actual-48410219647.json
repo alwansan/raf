@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_PRIVATE_ARITHMETIC_BOUNDARY_CENSUS",
+  "run": 48410219647,
+  "job": 148683442883,
+  "head": "4cdcbe933f394d5bfbf743e224a5f915248fec04",
+  "artifact": 16338380592,
+  "conclusion": "success",
+  "runner_guard": 48410219449,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "127c0b7e2f0ea55ba6721ff460cbd649b4c8170a",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "arithmetic_value_edges_added": false,
+    "authored_calibration_same_job": true,
+    "call_return_edges_added": false,
+    "classifier_globals_unchanged": true,
+    "device": false,
+    "distinct_loads": 2,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "first_arithmetic_certified_lanes": 8,
+    "groups": [
+      {
+        "arithmetic_skips": {
+          "glsl_fma": 1
+        },
+        "decision": "unsupported_instruction",
+        "extended_instruction_kind": "glsl_fma",
+        "first_arithmetic_certified": true,
+        "hops": 0,
+        "lanes": 4,
+        "prior_opcode": 12,
+        "terminal_opcode": 79
+      },
+      {
+        "arithmetic_skips": {
+          "fmul": 1
+        },
+        "decision": "unsupported_instruction",
+        "extended_instruction_kind": "not_extended",
+        "first_arithmetic_certified": true,
+        "hops": 0,
+        "lanes": 4,
+        "prior_opcode": 133,
+        "terminal_opcode": 79
+      }
+    ],
+    "hypothetical_candidates": 0,
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_replay_unchanged": true,
+    "original_tracer_changed": false,
+    "previous_shadow_edges": 40,
+    "prior_exact": true,
+    "prior_run": 48408127707,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "raw_unchanged": true,
+    "shadow_validated_or_executable": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_ARITHMETIC_BOUNDARY_CENSUS",
+    "terminal_lanes": 8,
+    "validated_original_replayed": true
+  },
+  "calibration": {
+    "XAPK": false,
+    "allowed_arithmetic": [
+      "float32_fmul",
+      "float32_glsl_fma"
+    ],
+    "arithmetic_value_edges_added": false,
+    "call_return_edges_added": false,
+    "device": false,
+    "executable_binary_changed": false,
+    "frontier_exact": true,
+    "negative_index_controls": {
+      "fma_vector": {
+        "missing_result_type_rejected": true,
+        "wrong_result_type_rejected": true
+      },
+      "fmul_vector": {
+        "missing_result_type_rejected": true,
+        "wrong_result_type_rejected": true
+      }
+    },
+    "new_cases": 11,
+    "new_nonadmitted_cases": 6,
+    "new_positive_cases": 5,
+    "new_positive_lanes": 14,
+    "new_results": {
+      "combined_distinct_store": {
+        "arithmetic": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "fma_scalar": {
+        "arithmetic": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              9,
+              0
+            ]
+          ]
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "fma_vector": {
+        "arithmetic": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "fmul_scalar": {
+        "arithmetic": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              9,
+              0
+            ]
+          ]
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "fmul_vector": {
+        "arithmetic": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "merge_preserved": {
+        "arithmetic": {
+          "decision": "multiple_predecessors",
+          "hops": 0,
+          "lanes": []
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "no_target_store": {
+        "arithmetic": {
+          "decision": "entry_without_store",
+          "hops": 1,
+          "lanes": []
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "opaque_call_preserved": {
+        "arithmetic": {
+          "decision": "opaque_call",
+          "hops": 1,
+          "lanes": []
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "other_extended_instruction": {
+        "arithmetic": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "pointer_writing_extended_instruction": {
+        "arithmetic": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "target_store_not_relaxed": {
+        "arithmetic": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "prior": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        }
+      }
+    },
+    "old_results": {
+      "aliased_load": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "conditional_arm": {
+        "decision": "non_unconditional_predecessor",
+        "hops": 0,
+        "lanes": []
+      },
+      "cross_function": {
+        "decision": "entry_without_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "distinct_root": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "function_target": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "hop_bound": {
+        "decision": "hop_bound",
+        "hops": 4,
+        "lanes": []
+      },
+      "initializer_only": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "join": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "latest_store": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            10,
+            0
+          ]
+        ]
+      },
+      "loop_header": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "no_store": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "opaque_call": {
+        "decision": "opaque_call",
+        "hops": 0,
+        "lanes": []
+      },
+      "partial_alias": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "same_block": {
+        "decision": "same_block_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "scalar": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "two_hops": {
+        "decision": "admitted_cross_block",
+        "hops": 2,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "unsupported_op": {
+        "decision": "unsupported_instruction",
+        "hops": 0,
+        "lanes": []
+      },
+      "vector": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    "original_edges_admitted": false,
+    "original_read": false,
+    "original_tracer_changed": false,
+    "prior_cases_exact": 26,
+    "production": false,
+    "runtime": false,
+    "status": "AUTHORED_PRIVATE_ARITHMETIC_BOUNDARY_PASS",
+    "typed_results": {
+      "alias_not_relaxed": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "distinct_private_not_relaxed": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "no_target_store": {
+        "decision": "unsupported_instruction",
+        "hops": 1,
+        "lanes": []
+      },
+      "opaque_call_preserved": {
+        "decision": "opaque_call",
+        "hops": 1,
+        "lanes": []
+      },
+      "same_block_not_admitted": {
+        "decision": "same_block_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "scalar_distinct_function": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "target_store_not_relaxed": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "vector_distinct_function": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    "validated_vulkan11": 37
+  },
+  "next": "Calibrate typed float32 vector shuffle and exact vector construct/extract/insert no-write domain with all prior 37 controls preserved; then original replay separately, no new edges applied.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
