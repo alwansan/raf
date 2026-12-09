@@ -1,0 +1,127 @@
+name: RAFT independent source-free Android startup canary
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-startup-canary.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-startup-canary
+  cancel-in-progress: false
+jobs:
+  canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 65
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+            android-port/Runtime/Platform
+      - name: Source-free controls and actual evidence-gap gate
+        run: |
+          set -euo pipefail
+          bash -n clients/IN_GAME_PROOF/private_canary_guest.sh
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
+          test "$(git hash-object android-port/Runtime/Platform/AndroidRuntimeLog.cs)" = 8c295eac252322ab7c974a475053ec614b472ef4
+          test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
+          python3 -B -m clients.IN_GAME_PROOF.canary_receipt --self-test
+          python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-48295027132.json').read_text())
+          assert q['editor']['android_native_result_success'] is True
+          assert q['guest']['package_pid_stable_across_snapshot'] and q['guest']['unity_process_log_observed']
+          assert q['scene_watch']['ready_count']==0 and q['owner_startup']['single_startup_file'] is False
+          print('RAFT_INDEPENDENT_CANARY_NEED confirmedNativeStartupEvidenceGap=true noOriginalGameSource=true')
+          PY
+      - name: Prepare only authored canary and pinned private editor
+        run: |
+          set -euo pipefail
+          umask 077
+          p=proof-canary
+          mkdir -p "$p/Assets/Editor" "$p/ProjectSettings" "$p/Packages" proof-native-private "$RUNNER_TEMP/canary-safe"
+          printf 'm_EditorVersion: 2021.3.45f2\n' > "$p/ProjectSettings/ProjectVersion.txt"
+          printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.androidjni":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.physics":"1.0.0"}}\n' > "$p/Packages/manifest.json"
+          cp clients/IN_GAME_PROOF/RaftProofSceneWatch.cs clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofStartupCanary.cs android-port/Runtime/Platform/AndroidRuntimeLog.cs android-port/Runtime/Platform/PersistentDiagnosticLog.cs "$p/Assets/"
+          cp clients/IN_GAME_PROOF/RaftProofStartupCanaryBuild.cs "$p/Assets/Editor/"
+          printf '{"run_id":"%s","scene_build_index":0,"fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
+          cp proof-native-private/installed.json proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --plan proof-native-private/installed.json --run-id "$WM01_LAYOUT_RUN_ID" --out "$p/Assets/RaftProofSceneWatchConfig.cs"
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/canary-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/canary-docker"
+          cp clients/IN_GAME_PROOF/private_native_editor.sh "$RUNNER_TEMP/canary-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/canary-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-canary:local "$RUNNER_TEMP/canary-docker" > "$RUNNER_TEMP/canary-image-build.log" 2>&1
+      - name: Build authored ARM64 Vulkan canary only
+        id: build
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-canary:local
+          projectPath: proof-canary
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          androidExportType: androidPackage
+          buildName: Canary
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Admit only successful authored fixture build
+        if: always() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/canary-safe/editor.json"
+          python3 -B - <<'PY'
+          import json,os,zipfile
+          from pathlib import Path
+          d=Path('proof-native-private')
+          q=json.loads((Path(os.environ['RUNNER_TEMP'])/'canary-safe/editor.json').read_text())
+          apk=d/'builds/Canary.apk'
+          mark='RAFT_PROOF_CANARY_BUILD_PASS run='+os.environ['WM01_LAYOUT_RUN_ID']+' fixture_only=true original_game=false'
+          assert q['exit_code']==0 and mark in (d/'editor.log').read_text(errors='replace') and apk.is_file()
+          with zipfile.ZipFile(apk) as z:
+              names=set(z.namelist())
+              assert 'lib/arm64-v8a/libil2cpp.so' in names and 'lib/arm64-v8a/libunity.so' in names
+          print('RAFT_INDEPENDENT_CANARY_BUILD PASS fixture_only=true arm64_il2cpp=true original_game=false')
+          PY
+          test '${{ steps.build.outcome }}' = success
+      - name: Observe authored Android canary continuously and compare late snapshot
+        run: bash clients/IN_GAME_PROOF/private_canary_guest.sh
+      - name: Publish only safe authored fixture aggregates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-startup-canary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/canary-safe/*.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Remove authored fixture APK, guest and all logs
+        if: always()
+        run: |
+          sudo rm -rf proof-canary proof-native-private "$RUNNER_TEMP/canary-safe" "$RUNNER_TEMP/canary-docker" "$RUNNER_TEMP/canary-image-pull.log" "$RUNNER_TEMP/canary-image-build.log"
