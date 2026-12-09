@@ -9,7 +9,20 @@
   "workflow": ".github/workflows/raft-gt-volumetric-original-private-arithmetic-boundary-census.yml",
   "workflow_blob": "c321d204bab84cffb0b949fe7bbb1b87fe59b801",
   "prior_run": 48408127707,
-  "runs_observed": [],
+  "runs_observed": [
+    {
+      "id": 48410219449,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48410219647,
+      "name": "GT BilateralBlur calibrated arithmetic boundary census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
   "expected_calibration": {
     "prior_exact": 26,
     "validated_modules": 37,
