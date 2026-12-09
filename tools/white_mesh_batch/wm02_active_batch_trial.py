@@ -18,8 +18,21 @@ LIMIT=3
 def history():
     scope.control_history();guest.history()
 
-def stage(run):
+def trial_history():
     history()
+    p=load(Path("clients/WHITE_MESH/actual-48351420250.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"],p["inherited_control_runs"])==
+        (48351420250,148472730941,"6aeffc05dc22b8e42bae39a22ef6a82a99575083","success",7,5,[26]))
+    need(p["cleanup_success"] and q["status"]=="AUTHORED_WM02_BATCH_TRIAL_CONTROLS" and q["controls"]==5 and q["errors"]==q["failures"]==0 and not q["actual_guest_draw"])
+    p=load(Path("clients/WHITE_MESH/actual-48345753477-attempt2.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["attempt"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+        (48345753477,148459834059,2,"29ebd28f85d60ad228145fbbe2b8bc70860f5c1d","success",32,35))
+    need(p["cleanup_success"] and q["run_id"]=="48345753477-2" and q["status"]=="OBSERVED_WM02_GUEST_ROUTE_WINDOWS")
+    need(q["actual_route_capture"] and q["candidate_catalog_pair_matched"] and q["candidate_route"]["unique_projected_key"] and q["layer_off_on_frames_exact"] and q["exact_frames"]==48)
+    need(not q["original_engine_selection_verified"] and not q["game_runtime"])
+
+def stage(run):
+    trial_history()
     def baseline(a,o,*xs):
         def compose(*ys):
             aba.router.sample4.prior.observe_composition(*ys)
@@ -29,7 +42,7 @@ def stage(run):
     return scope.stage(run,baseline_hook=baseline,status=STATUS,marker="WM02_ACTIVE_BATCH_ROUTER_STAGE")
 
 def stage_gate(a):
-    history();s=load(a.stage)
+    trial_history();s=load(a.stage)
     need(s["status"]==STATUS and s["source_rehash_gate_passed"] and s["wm02_both_export_inventories_unchanged"])
     need(s["wm02_router_stage_ready"] and s["wm02_router_stage_run"]==s["wm02_active_batch_run_id"]==a.run_id)
     need(s["wm02_same_export_signed_zero_hierarchy_exact_matrices"] and s["wm02_full_texture_closure_verified"] and s["wm02_active_batch_staged"])
@@ -138,7 +151,7 @@ def main():
     for k in ("out","stage","router-verify","plan","prepare","decoder","bundle-verify","aba-prepare","guest","build","thread","apk","player-stage"):
         p.add_argument("--"+k,type=Path)
     p.add_argument("--trial",type=int);p.add_argument("--run-id");a=p.parse_args()
-    if a.mode=="stage-player":stage_player(a.player_stage);return 0
+    if a.mode=="stage-player":trial_history();stage_player(a.player_stage);return 0
     if a.mode=="router-stage-projection":aba.project_receipt(stage_gate(a)[0],aba.router.STAGED,a.out);return 0
     o=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,white_mesh_repair_verified=False,actual_guest_draw=False,android_runtime_draw_verified=False,production_modified=False,original_payload_exported=False,physical_phone=False,original_lighting_verified=False,actual_route_capture=False,XAPK=False)
     if a.mode=="controls":
