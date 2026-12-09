@@ -67,11 +67,13 @@ def project_receipt(s,status,path):
 def patch_material(raw,p,guid):
     need(re.fullmatch(r"[0-9a-f]{32}",guid) and guid!=p["shader_guid"])
     fid,before=active.tx.selective.material_body(raw);need(fid==p["material_id"])
+    need(before["m_Shader"]==dict(fileID=p["shader_id"],guid=p["shader_guid"],type=3))
     need(active.tx.join.compare_pointer(before["m_Shader"],p["material_guid"],(p["shader_id"],p["shader_guid"],"3"))=="exact_physical_reference")
     matches=list(re.finditer(rb"(?m)^  m_Shader:[ \t]*\{[^\r\n]*\}[ \t]*(?=\r?$)",raw));need(len(matches)==1)
     m=matches[0];line=("  m_Shader: {fileID: 4800000, guid: "+guid+", type: 3}").encode()
     result=raw[:m.start()]+line+raw[m.end():]
     fid2,after=active.tx.selective.material_body(result);need(fid2==fid)
+    need(after["m_Shader"]==dict(fileID=4800000,guid=guid,type=3))
     need(active.tx.join.compare_pointer(after["m_Shader"],p["material_guid"],(4800000,guid,"3"))=="exact_physical_reference")
     need({k:v for k,v in before.items() if k!="m_Shader"}=={k:v for k,v in after.items() if k!="m_Shader"})
     return result
@@ -169,11 +171,13 @@ class Controls(unittest.TestCase):
         s=editor_source();self.assertEqual(s.count("public static class Wm02ActiveBundleAba"),1)
         self.assertIn("RunAba(root,project,p,run);",s);self.assertIn("Wm02IntegratedOriginalFilter.Begin",s)
     def test_pointer_patch(self):
-        g="1"*32;ng="2"*32;p=dict(material_id=2100000,material_guid="3"*32,shader_id=4800000,shader_guid=g)
+        g="a1"*16;ng="b2"*16;p=dict(material_id=2100000,material_guid="c3"*16,shader_id=4800000,shader_guid=g)
         raw=("%YAML 1.1\n--- !u!21 &2100000\nMaterial:\n  m_Shader: {fileID: 4800000, guid: "+g+", type: 3}\n  m_Name: test\n").encode()
         self.assertEqual(patch_material(raw,p,ng),raw.replace(g.encode(),ng.encode()))
         with self.assertRaises(ValueError):patch_material(raw,p,g)
-        with self.assertRaises(ValueError):patch_material(raw.replace(g.encode(),b"4"*32),p,ng)
+        with self.assertRaises(ValueError):patch_material(raw.replace(g.encode(),b"d4"*16),p,ng)
+        with self.assertRaises(ValueError):patch_material(raw.replace(b"type: 3",b"type: 2"),p,ng)
+        with self.assertRaises(ValueError):patch_material(raw.replace(g.encode(),b"1"*32),p,ng)
 
 def main():
     import sys
