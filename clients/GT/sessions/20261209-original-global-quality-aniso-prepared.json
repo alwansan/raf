@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_ORIGINAL_SERIALIZED_GLOBAL_QUALITY_ANISO",
+  "date": "2026-12-09",
+  "base": "8d012a4d80ab58c8e832ef2df394002ba01c92a8",
+  "prior_sh_run": 48199864400,
+  "prior_sh_receipt": "clients/GT/sessions/20261209-sh-original-resource-aniso-actual-48199864400.json",
+  "prior_sh_blob": "44c320d3cb657163d95b4d67bb2e2486abdd7f44",
+  "planned_controls": 13,
+  "source": "scripts/gt_original_global_quality_aniso.py",
+  "workflow": ".github/workflows/raft-gt-original-global-quality-aniso.yml",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "original_owner": "Raft_Data/globalgamemanagers",
+  "source_bytes": 1914356,
+  "source_sha256": "6d1288cd08b91d8c321ed2526503404b64b978819985b9b7fa5a9a146c29a8f5",
+  "scope": "Exact class47 native serialized QualitySettings, one typed object, mode histogram and serialized current/platform default fields if present; explicit unknowns, no guesses or raw names. Compare later with isolated ForceEnable/Enable evidence; no actual PC/Android runtime selection or project setting edit. Independent CPU-only, no Unity queue.",
+  "g4_run": 48202578051,
+  "g4_job": 147958378399,
+  "g4_last_observed": "steps1-30 successful, genuine exporter running",
+  "g4_guards": [
+    48202577930,
+    48202577828
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe actual typed source census and independent cleanup; if schema/owner unavailable record inconclusive. Do not repeat isolated texture discrimination or alter production quality based on this static result."
+}

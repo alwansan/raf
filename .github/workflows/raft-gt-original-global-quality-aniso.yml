@@ -1,0 +1,109 @@
+name: GT original serialized global QualitySettings anisotropy (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-global-quality-aniso.yml
+permissions:
+  contents: read
+jobs:
+  source-quality:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_original_global_quality_aniso.py
+            /clients/GT/sessions/20261209-sh-original-resource-aniso-actual-48199864400.json
+      - name: Authenticate isolated diagnostic and run authored controls before original acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-sh-original-resource-aniso-actual-48199864400.json)" = 44c320d3cb657163d95b4d67bb2e2486abdd7f44
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-sh-original-resource-aniso-actual-48199864400.json").read_text())
+          q=r["observed"]
+          assert r["run"]==48199864400 and r["conclusion"]=="success" and r["independent_aggregate_pass"] and r["private_cleanup_pass"]
+          assert q["positive_resource_trials"]==q["distinct_resource_trials"]==16 and q["all_high_equals_force_frames"]==q["enable_equals_disable_frames"]==6
+          assert q["single_matches_force_trials"]==0 and q["exact_repeat_vectors"]==q["exact_restore_vectors"]==114688
+          assert not q["game_render_verified"] and not q["production"]
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          python3 -B scripts/gt_original_global_quality_aniso.py --selftest
+      - name: Obtain only immutable original globalgamemanagers and manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-global-quality-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers
+      - name: Classify original serialized anisotropy only
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-global-quality-zip2 rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-global-quality-zip2 hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          p=gt-global-quality-zip2/Raft/Raft_Data/globalgamemanagers
+          test "$(stat -c '%s' "$p")" = 1914356
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 6d1288cd08b91d8c321ed2526503404b64b978819985b9b7fa5a9a146c29a8f5
+          mkdir "$RUNNER_TEMP/gt-global-quality-safe"
+          python3 -B scripts/gt_original_global_quality_aniso.py --source "$p" --output "$RUNNER_TEMP/gt-global-quality-safe/result.json"
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 6d1288cd08b91d8c321ed2526503404b64b978819985b9b7fa5a9a146c29a8f5
+      - name: Independently verify aggregate and reject runtime claims
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-global-quality-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_SERIALIZED_GLOBAL_QUALITY_ANISO"
+          assert q["source_rehashed"] is True and q["source_bytes"]==1914356 and q["quality_objects"]==1
+          n=q["quality_levels"];assert type(n) is int and 1<=n<=64
+          assert q["anisotropic_mode_columns"]==["Disable","Enable","ForceEnable"]
+          c=q["level_mode_counts"];assert len(c)==3 and all(type(x) is int and 0<=x<=n for x in c) and sum(c)==n
+          assert q["platform_columns"]==["Standalone","Android"] and len(q["platform_default_present"])==2
+          indices=[q["serialized_current_index"]]+q["platform_default_indices"]
+          modes=[q["serialized_current_mode"]]+q["platform_default_modes"]
+          present=[q["serialized_current_field_present"]]+q["platform_default_present"]
+          assert len(indices)==len(modes)==len(present)==3
+          for i,m,p in zip(indices,modes,present,strict=True):
+              assert type(i) is int and -1<=i<n and type(m) is int and -1<=m<=2 and type(p) is bool
+              assert (i==-1)==(m==-1) and (p or i==-1)
+              assert m==-1 or c[m]>0
+          assert type(q["serialized_default_map_present"]) is bool and 0<=q["serialized_default_entries"]<=128
+          assert sum(q["platform_default_present"])<=q["serialized_default_entries"]
+          assert q["serialized_default_map_present"] or q["serialized_default_entries"]==0
+          assert all(q[k] is False for k in ("runtime_quality_selection_verified","original_runtime_sampler_verified","production_setting_changed","original_identifiers_exported","original_payload_exported","production","device","XAPK"))
+          print("GT_ORIGINAL_GLOBAL_QUALITY_ANISO_INDEPENDENT_PASS")
+          PY
+      - name: Scrub original owner
+        if: always()
+        run: |
+          rm -rf -- gt-global-quality-zip2
+          test ! -e gt-global-quality-zip2
+          echo GT_ORIGINAL_GLOBAL_QUALITY_PRIVATE_CLEANUP_PASS
+      - name: Publish only safe aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-original-global-quality-aniso-aggregate
+          path: ${{ runner.temp }}/gt-global-quality-safe/result.json
+          if-no-files-found: error
+          retention-days: 14
