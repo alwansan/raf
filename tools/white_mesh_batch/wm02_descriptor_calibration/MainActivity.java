@@ -8,7 +8,6 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 public final class MainActivity extends Activity {
-    static { System.loadLibrary("wm02_calibration"); }
     private static native int runNative(String path, boolean observed);
     private void copyAsset(String name) throws Exception {
         File target = new File(getFilesDir(), name);
@@ -23,6 +22,11 @@ public final class MainActivity extends Activity {
             if (total < 20 || total % 4 != 0) throw new IllegalStateException("asset_extent");
         }
     }
+    private void stage(String name) {
+        try (FileOutputStream f = new FileOutputStream(new File(getFilesDir(), "java-stage"))) {
+            f.write((name + "\n").getBytes(StandardCharsets.US_ASCII));
+        } catch (Throwable ignored) { }
+    }
     private void terminal(int rc) throws Exception {
         File pending = new File(getFilesDir(), "terminal.tmp");
         File done = new File(getFilesDir(), "terminal");
@@ -36,11 +40,21 @@ public final class MainActivity extends Activity {
         final boolean observed = getIntent().getBooleanExtra("observed", false);
         new Thread(() -> {
             int rc = 2;
+            String current = "load_library";
             try {
+                stage(current);
+                System.loadLibrary("wm02_calibration");
+                current = "copy_vertex"; stage(current);
                 copyAsset("read.vert.spv");
+                current = "copy_fragment"; stage(current);
                 copyAsset("read.frag.spv");
-                rc = runNative(getFilesDir().getCanonicalPath(), observed);
-            } catch (Throwable ignored) {
+                current = "canonical_directory"; stage(current);
+                String path = getFilesDir().getCanonicalPath();
+                current = "native_call"; stage(current);
+                rc = runNative(path, observed);
+                stage(rc == 0 ? "native_pass" : "native_return_failure");
+            } catch (Throwable ex) {
+                stage(current + (ex instanceof UnsatisfiedLinkError ? "_link_error" : "_exception"));
                 rc = 2;
             }
             try { terminal(rc); } catch (Throwable ignored) { }
