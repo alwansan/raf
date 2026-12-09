@@ -158,10 +158,18 @@ class Controls(unittest.TestCase):
     def test_history(self):history()
     def test_exact_batch_budget(self):
         names={"a.resS","b.resS","c.resS"}
-        pins={n:("x",v,"a"*64) for n,v in zip(sorted(names),(9989008,1000000000,1075013840))}
+        # Derive the synthetic remainder from the fixed independently measured
+        # total, then explicitly test a wrong-total pin set.
+        total=2084902848
+        values=(9989008,1000000000,total-9989008-1000000000)
+        self.assertEqual(sum(values),total)
+        pins={n:("x",v,"a"*64) for n,v in zip(sorted(names),values)}
         records={"Raft_Data/"+n:p for n,p in pins.items()}
         self.assertEqual(plan(records,names,overlap.CAP,EXPECTED),pins)
         with self.assertRaises(ValueError):plan(records,names,2000000000,EXPECTED)
+        wrong=dict(records)
+        wrong["Raft_Data/c.resS"]=("x",values[2]+100000,"a"*64)
+        with self.assertRaises(ValueError):plan(wrong,names,overlap.CAP,EXPECTED)
     def test_no_plan_without_exact_history_summary(self):
         with self.assertRaises(ValueError):plan({},set(),overlap.CAP,dict(EXPECTED,overlap_best_batch_slots=1871))
 
