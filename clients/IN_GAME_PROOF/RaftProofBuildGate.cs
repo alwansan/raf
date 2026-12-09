@@ -43,6 +43,7 @@ namespace RaftIndependentProof
             public Vector2 scale, offset;
         }
         static Plan plan;
+        static string acceptedSceneSha;
         static Material clone;
         static Mesh mesh;
         static Shader shader;
@@ -270,7 +271,8 @@ namespace RaftIndependentProof
             Require(scenes.Length == 40 && scenes.Distinct(StringComparer.OrdinalIgnoreCase).Count() == 40 &&
                 plan.scene_build_index >= 0 && plan.scene_build_index < scenes.Length &&
                 scenes[plan.scene_build_index] == plan.scene_path && scenes.All(File.Exists), "original_build_scene_order");
-            Require(Hash(plan.scene_path) == plan.scene_sha && Hash(plan.clone_path) == plan.clone_sha &&
+            acceptedSceneSha=RaftProofSdkTransition.Accept();
+            Require(Hash(plan.scene_path) == acceptedSceneSha && Hash(plan.clone_path) == plan.clone_sha &&
                 Hash(plan.shader_path) == plan.candidate_shader_sha, "private_file_preimage");
             Debug.Log("RAFT_PROOF_CHECKPOINT_PLAN_VALIDATED run=" + run);
             clone = AssetDatabase.LoadAssetAtPath<Material>(plan.clone_path);
@@ -318,7 +320,8 @@ namespace RaftIndependentProof
                     throw;
                 }
             });
-            Require(Hash(plan.scene_path) == plan.scene_sha && Hash(plan.clone_path) == plan.clone_sha, "import_no_disk_drift");
+            Require(Hash(plan.scene_path) == acceptedSceneSha && Hash(plan.clone_path) == plan.clone_sha &&
+                    Hash(plan.shader_path) == plan.candidate_shader_sha, "import_no_disk_drift");
             marked = 0;
             Wm01IntegratedOriginalFilter.Begin(shader,packet.lanes);
             filtering = true;
@@ -328,14 +331,18 @@ namespace RaftIndependentProof
         public void OnPreprocessBuild(BuildReport report)
         {
             if (String.IsNullOrEmpty(Environment.GetEnvironmentVariable("RAFT_INDEPENDENT_PROOF_PLAN"))) return;
-            Require(plan != null && filtering && report.summary.platform == BuildTarget.Android &&
-                Hash(plan.scene_path) == plan.scene_sha && Hash(plan.clone_path) == plan.clone_sha &&
-                PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{GraphicsDeviceType.Vulkan}), "prepared_build_entry");
+            Require(plan != null && filtering && !String.IsNullOrEmpty(acceptedSceneSha), "prepared_build_state");
+            Require(report != null && report.summary.platform == BuildTarget.Android, "prepared_build_platform");
+            Require(Hash(plan.scene_path) == acceptedSceneSha, "prepared_build_scene_drift");
+            Require(Hash(plan.clone_path) == plan.clone_sha, "prepared_build_clone_drift");
+            Require(Hash(plan.shader_path) == plan.candidate_shader_sha, "prepared_build_shader_drift");
+            Require(PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{GraphicsDeviceType.Vulkan}), "prepared_build_graphics_api");
+            Debug.Log("RAFT_PROOF_CHECKPOINT_PREPROCESS_VALIDATED run="+plan.run_id);
         }
         public static void Abort()
         {
             if (filtering) Wm01IntegratedOriginalFilter.End();
-            filtering=false;plan=null;clone=null;mesh=null;shader=null;hierarchy=null;slots=null;keywords=null;
+            filtering=false;plan=null;acceptedSceneSha=null;clone=null;mesh=null;shader=null;hierarchy=null;slots=null;keywords=null;
         }
         public void OnProcessScene(Scene scene, BuildReport report)
         {
@@ -370,11 +377,12 @@ namespace RaftIndependentProof
                 filtering = false;
                 Require(marked == 1 && rows.Any(x=>x.kept) &&
                     rows.Where(x=>x.kept).All(x=>x.platform=="Vulkan") &&
-                    !ShaderUtil.ShaderHasError(shader) && Hash(plan.scene_path)==plan.scene_sha, "postbuild_gate");
+                    !ShaderUtil.ShaderHasError(shader) && Hash(plan.scene_path)==acceptedSceneSha &&
+                    Hash(plan.clone_path)==plan.clone_sha && Hash(plan.shader_path)==plan.candidate_shader_sha, "postbuild_gate");
                 Debug.Log("RAFT_PROOF_GATE_POSTBUILD run="+plan.run_id+" marked=1 keptCompilerRows="+
                     rows.Count(x=>x.kept)+" candidateOnlyFilter=true gpuProof=false");
             }
-            finally {plan=null;clone=null;mesh=null;shader=null;hierarchy=null;slots=null;keywords=null;}
+            finally {plan=null;acceptedSceneSha=null;clone=null;mesh=null;shader=null;hierarchy=null;slots=null;keywords=null;}
         }
     }
 
