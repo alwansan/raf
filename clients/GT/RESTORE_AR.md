@@ -98,6 +98,10 @@
 - **G5/P08 managed Find ACTUAL PASS** [48224251159/job148031856988](https://github.com/alwansan/raf/actions/runs/48224251159)، head 2df2d05d، artifact16245948889، [الإيصال](sessions/20261209-original-postfx-managed-find-actual-48224251159.json): 12 ضابطًا،19118 دالة/491490 IL،81 direct calls [0 vendor literal,77 other,4 unknown]،20 literal loads تتضمن14/14 أسماء vendor. independent/cleanup/guards48224250937/48224250936 PASS. لا runtime أو absence claim.
 - **G5/P08 isolated vendor Android Vulkan bundle PREPARED** [الإيصال](sessions/20261209-postfx-vendor-android-bundle-prepared.json): 8 ضوابط،14 shader/14 include/69 source passes، Unity2021.3.45f2 isolated Android Vulkan asset bundle، editor child/log/errors وsource bytes ثم 14 unique serialized Shader/platform18/nonempty blob مع partition topology. لا original GUID أو كل variants/semantic parity أو إعادة ZIP2 أو Player أو device/XAPK. التالي بعد النتيجة integration exact GUID مع نفس التصدير. G0–G6 مفتوحة.
 
+
+- **G5/P08 Unity RUNNING** [48225373576/job148035638695](https://github.com/alwansan/raf/actions/runs/48225373576)، 1–6 PASS، step7 Unity جارٍ عند الرصد، guard48225373493/48225373492 PASS. لا تكرار.
+- **G5/P08 literal consumers PREPARED** [الإيصال](sessions/20261209-original-postfx-literal-consumers-prepared.json): 12+11 ضابطًا، exact prior 81 calls و20 literal loads/14 أسماء؛ immediate consumer وآخر string argument، exact same-module direct nonvirtual parameter-forward candidate فقط، unknown للـEH والفرع والأنواع غير المقبولة. لا تنفيذ DLL أو reachability/runtime أو تكرار Unity أو إنتاج/device/XAPK. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
