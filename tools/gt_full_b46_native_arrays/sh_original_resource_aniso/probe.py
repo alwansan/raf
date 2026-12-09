@@ -11,7 +11,7 @@ def once(s,a,b):
 def patch(s,inc):
     need("SHResourceAnisoProbe(" not in s and inc.count("static void SHResourceAnisoProbe(")==1,"patch_identity")
     s=once(s,"    static int SHQualityWitness=-1;",inc+"\n    static int SHQualityWitness=-1;")
-    s=once(s,"bool Stable()=>","bool Stable(bool ignoreAniso=false)=>")
+    s=once(s,"bool Stable()=>cam.targetTexture==rt&&","bool Stable(bool ignoreAniso=false)=>cam.targetTexture==rt&&")
     s=once(s,"SHQualityTexState(textures[i])==states[i]","(ignoreAniso?SHResourceOtherState(textures[i])==string.Join(\"|\",states[i].Split('|').Where((v,j)=>j!=1).ToArray()):SHQualityTexState(textures[i])==states[i])")
     a='                f.Write(string.Join(" ",new[]{(int)original,(int)alternate,names.Length,bound,point,linear,trilinear,other,aniso0,aniso1,anisoHigh}.Select(x=>x.ToString(System.Globalization.CultureInfo.InvariantCulture))));'
     return once(s,a,a+"\n            SHResourceAnisoProbe(cam,a,b,native,read,band,arm,step,textures,()=>Stable(),()=>Stable(true));")
@@ -114,6 +114,27 @@ class Controls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             a,b=self.make(t);(b/"0-1-0-0-done.txt").write_text("2 0 2 2 0 2 0 0 0 1 1")
             with self.assertRaises(ValueError):read_frame(a,b,0,0)
+    def test_composed_patch(self):
+        from tools.gt_full_b46_native_arrays.sh_original_quality_aba.probe import patch as quality_patch, BASE
+        tools=Path(BASE).parent
+        src=Path(BASE).read_text()
+        quality=(tools/"sh_original_quality_aba/quality.inc").read_text()
+        resource=(tools/"sh_original_resource_aniso/resource.inc").read_text()
+        composed=quality_patch(src,quality)
+        self.assertEqual(composed.count("bool Stable()=>"),2)
+        result=patch(composed,resource)
+        self.assertEqual(result.count("bool Stable()=>RenderSettings.sun==sun"),1)
+        self.assertEqual(result.count("bool Stable(bool ignoreAniso=false)=>cam.targetTexture==rt&&"),1)
+        call="SHResourceAnisoProbe(cam,a,b,native,read,band,arm,step,textures,()=>Stable(),()=>Stable(true));"
+        self.assertEqual(result.count(call),1)
+        self.assertIn(call+"\n        }finally{",result)
+    def test_patch_duplicate_exact_anchor(self):
+        from tools.gt_full_b46_native_arrays.sh_original_quality_aba.probe import patch as quality_patch, BASE
+        tools=Path(BASE).parent
+        composed=quality_patch(Path(BASE).read_text(),(tools/"sh_original_quality_aba/quality.inc").read_text())
+        resource=(tools/"sh_original_resource_aniso/resource.inc").read_text()
+        with self.assertRaisesRegex(ValueError,"patch_anchor"):
+            patch(composed+"\nbool Stable()=>cam.targetTexture==rt&&",resource)
     def test_patch_reject(self):
         with self.assertRaises(ValueError):patch("","static void SHResourceAnisoProbe(")
 def main():

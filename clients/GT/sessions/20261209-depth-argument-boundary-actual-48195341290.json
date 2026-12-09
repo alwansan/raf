@@ -1,0 +1,32 @@
+{
+  "status": "ACTUAL_DEPTH_ORIGINAL_WIDENED_ARGUMENT_BOUNDARY_PASS",
+  "date": "2026-12-09",
+  "run": 48195341290,
+  "job": 147933534905,
+  "head": "92ecfe47e4082fe9eca631882101d3f495514686",
+  "artifact": 16234375683,
+  "prior_run": 47101535169,
+  "controls_passed": [
+    10,
+    15
+  ],
+  "argument_observations": 3,
+  "direct_exact_unity_object": 1,
+  "unity_object_inequality": 2,
+  "unresolved": 0,
+  "unity_object_parameter_loads": 1,
+  "widened_immediate_material_casts": 0,
+  "parameter_sites_traced": 0,
+  "blit_observations": 0,
+  "setpass_observations": 0,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48195341241,
+  "runner_guard": 48195341181,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Stop narrow widened-argument lane: no admitted Material cast or pass candidate. This does not establish absence elsewhere; continue independent G4 resource restoration."
+}
