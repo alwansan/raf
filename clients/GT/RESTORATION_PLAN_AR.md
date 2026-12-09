@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 authored direct call boundary ACTUAL PASS** [48366769788/job148527735337](https://github.com/alwansan/raf/actions/runs/48366769788)،head57526c3e،artifact16313724443،[الإيصال](sessions/20261209-volumetric-authored-direct-call-boundary-actual-48366769788.json):13 validated Vulkan1.1 calls+6 malformed controls،7 pure admitted/6 rejected as expected،exact scalar/vector lanes and per-site substitution،independent aggregate/runner guard48366769634 PASS. Next bounded original ordinal12 call census and exact barrier association only; no tracer relaxation or original dataflow/non-use/production/game/device/XAPK proof،G0–G6 مفتوحة.
+
+
 - **G5/P08 authored direct call boundary PREPARED** [48366769788](https://github.com/alwansan/raf/actions/runs/48366769788)،head57526c3e،[الإيصال](sessions/20261209-volumetric-authored-direct-call-boundary-prepared.json):13 valid authored call controls+6 malformed input controls،Vulkan1.1 assembly/validation،7 expected pure single-block float32 scalar/vector return lane maps and6 strict rejections(pointer/global read/write/nested/CFG/unsupported)،exact signature and per-call substitution،independent aggregate required؛actual CI pending،no original acquisition/tracer change/production/game/device/XAPK،G0–G6 مفتوحة.
 
 
