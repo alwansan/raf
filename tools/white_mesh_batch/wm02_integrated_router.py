@@ -102,7 +102,8 @@ def prepare(parsed,pairs,orphans,tasks,pt,ot,results,dirs,temp,root,o,run):
     for i,kind,data,name in ((0,"calibration",cal.authored_shader("dxc"),"Hidden/WM01/BindingCalibration/dxc"),(1,"shared",shared.source("dxc"),"Hidden/WM01/SharedSampler/dxc")):
         (PRIVATE/f"control{i}.shader").write_bytes(data)
         controls.append(dict(ordinal=i,kind=kind,name=name,compiler="dxc",sha256=layout.digest(data)))
-    packet=dict(schema=1,run_id=run,name=NAME,sha256=layout.digest(raw),lanes=lanes,controls=controls,expected=layout.layout_snapshot(p))
+    packet=dict(schema=1,run_id=run,name=NAME,sha256=layout.digest(raw),lanes=lanes,controls=controls,expected=layout.layout_snapshot(p),
+        original_keyword_registry=[dict(name=n,flag=f) for n,f in zip(names,flags,strict=True)])
     (PRIVATE/"input.json").write_bytes(layout.packed(packet))
     editor=PROJECT/"Assets/Editor";editor.mkdir(parents=True)
     (editor/"Wm02IntegratedOriginalBuild.cs").write_bytes(Path(__file__).with_name("Wm02IntegratedOriginalBuild.cs").read_bytes())
