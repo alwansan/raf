@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
-using AssetRipper.SourceGenerated.Enums;
+using QualityLevel = AssetRipper.SourceGenerated.Enums.QualityLevel;
+using BuildTargetGroup = AssetRipper.SourceGenerated.Extensions.BuildTargetGroup;
 using AssetRipper.SourceGenerated.Extensions;
 
 static void Need(bool ok, string code) {

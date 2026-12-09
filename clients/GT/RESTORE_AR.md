@@ -234,6 +234,10 @@
 - **G2/G6 exact public exporter map PREPARED** [الإيصال](sessions/20261209-quality-exporter-exact-map-prepared.json):compile pinned public extension + SourceGenerated1.3.2،execute actual default generator on authored dictionaries (4 rebuild controls)،exact numeric enums/platform key join + previous 6/8 aggregate؛Unity fixture authored not exact map (Wii U vs public WiiU). لا original rows أو ZIP2 أو Unity إضافي أو production/game/device/XAPK؛G0–G6 مفتوحة.
 
 
+- **G2/G6 Unity editor FULL ACTUAL PASS** [48270299646](https://github.com/alwansan/raf/actions/runs/48270299646)،head4d6898c،[الإيصال](sessions/20261209-quality-default-unity-editor-actual-48270299646.json):3/3 authored Android-target projects،10 controls each،empty-map job148190301135 artifact16266793788،independent compare job148192194010 artifact16266977984؛initial/saved index[2,2,2]،API sentinels3/3 pre/post each،serialized15/15 each،tier-field delta0،exact bytes all،post-map[6,8]/[6,0]/[0,0] unchanged،cleanup3/3 وguards PASS. ordinary SaveAssets only؛لا reopen أو player أو actual original default أو policy.
+- **G2/G6 exact public exporter map ACTUAL COMPILE FAILURE / alias repair PREPARED** [48271875965](https://github.com/alwansan/raf/actions/runs/48271875965)،head5982e08،job148191517393،[الإيصال](sessions/20261209-quality-exporter-exact-map-compile-failure-48271875965.json):source auth PASS،step5 CS0104 فقط (BuildTargetGroup enum/extension ambiguity)،guards48271875804/48271875833 PASS؛explicit aliases في probe فقط،إعادة CI دون تعديل upstream أو controls. لا إثبات exact public values بعد،لا ZIP2/production/game/device/XAPK،G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

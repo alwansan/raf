@@ -44,7 +44,7 @@ jobs:
           test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AssetDictionary.cs)" = ac94c7967876c210c50802db73dd554a0d8168db
           test "$(git -C ar-host hash-object Source/Directory.Build.props)" = 47acbe8427a0eaa53802c5451660ed9dc18c3cc3
           dotnet --list-sdks
-      - name: Execute unmodified public exporter default generator on authored dictionaries
+      - name: Execute unmodified public exporter default generator on authored dictionaries (explicit probe aliases)
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/gt-quality-public-safe"
