@@ -1,0 +1,40 @@
+{
+  "status": "ACTUAL_AUTHORED_NAME_CANARY_PRE_EDITOR_GATE_FAILURE",
+  "date": "2026-12-09",
+  "run": 48319202579,
+  "job": 148356781120,
+  "head": "9e384f074bc0bff05af7f3670d453e8e9c582ef8",
+  "artifact": 16293422445,
+  "runner_guard": 48319202494,
+  "runner_guard_conclusion": "success",
+  "conclusion": "failure",
+  "new_controls_passed": 13,
+  "replayed_controls_passed": 20,
+  "fixture_staged": true,
+  "pinned_editor_image_prepared": true,
+  "editor_exit": 1,
+  "independent_observation": {
+    "status": "INCONCLUSIVE_AUTHORED_NAME_CANARY",
+    "category": "ValueError",
+    "reason": "editor_exit"
+  },
+  "confirmed_configuration_defect": {
+    "workflow": ".github/workflows/raft-gt-volumetric-authored-name-canary.yml",
+    "undefined_expression": "matrix.arm",
+    "matrix_defined": false,
+    "actual_command_suffix": "-gtVolumetricArm",
+    "required_value": "authored",
+    "harness_requires_exact_arm": true,
+    "editor_internal_phase_observed": false
+  },
+  "cause_scope": "Observed empty arm violates the harness contract; internal editor phase was not retained, so no shader/compiler failure or actual parameter metadata finding admitted.",
+  "private_cleanup_pass": true,
+  "original_acquired": false,
+  "bundle_accepted": false,
+  "actual_reflection_observed": false,
+  "next": "Correct explicit authored argument, preflight workflow argument contract, preserve bounded editor failure fields and source snapshot status without loosening gate; retry one source-free authored test.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
