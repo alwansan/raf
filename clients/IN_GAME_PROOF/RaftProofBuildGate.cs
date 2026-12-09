@@ -124,6 +124,15 @@ namespace RaftIndependentProof
         {
             Debug.Log("RAFT_PROOF_SCENE_FAILURE run="+run+" phase="+phase+" kind="+ExceptionKind(e));
         }
+        // The postcondition is the active scene's identity, not the return
+        // value of a redundant activation of an already active scene.
+        static bool ActivateExact(Scene scene)
+        {
+            if(!scene.IsValid() || !scene.isLoaded) return false;
+            if(SceneManager.GetActiveScene().handle!=scene.handle &&
+               !SceneManager.SetActiveScene(scene)) return false;
+            return SceneManager.GetActiveScene().handle==scene.handle;
+        }
         // Preserve the actual loaded scenes, including a clean untitled scene
         // which is absent from GetSceneManagerSetup(). Never save or reopen it.
         static void InspectScene(string path, string run, Action<Scene> inspect)
@@ -147,7 +156,7 @@ namespace RaftIndependentProof
                     Require(ownsScene, "inspection_new_scene");
                 }
                 Require(scene.IsValid() && scene.isLoaded && scene.path==path &&
-                        SceneManager.SetActiveScene(scene), "inspection_active_target");
+                        ActivateExact(scene), "inspection_active_target");
                 Debug.Log("RAFT_PROOF_CHECKPOINT_SCENE_OPEN run="+run);
                 phase="SCENE_INSPECT";
                 inspect(scene);
@@ -165,7 +174,7 @@ namespace RaftIndependentProof
                 {
                     // Close only the newly opened inspection scene. Leave any
                     // pre-existing target scene loaded, and restore active handle.
-                    Require(active.IsValid() && active.isLoaded && SceneManager.SetActiveScene(active),
+                    Require(ActivateExact(active),
                             "inspection_restore_active");
                     if(ownsScene)
                         Require(scene.IsValid() && scene.isLoaded && EditorSceneManager.CloseScene(scene,true),
