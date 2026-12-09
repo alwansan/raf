@@ -1,0 +1,102 @@
+{
+  "status": "ACTUAL_REFERENCE_SWITCH_UNIFORM_ACCESSOR_DIAGNOSTIC_PASS",
+  "date": "2026-12-09",
+  "head": "fcaae49df1cb616573d8a2f95028fb730239c33a",
+  "run": 48382879109,
+  "job": 148585383145,
+  "artifact": 16323857012,
+  "runner_guard": 48382879113,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "c564678282ab26bb26342a309854aebb549b2b41",
+  "workflow_blob": "c6403f6181be289e53a33e2a6c4778b2958b888f",
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "evidence": "Completed job, exact aggregate log, independent verification and cleanup markers, artifact metadata; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "barrier_events": 50,
+    "barrier_relaxation_applied": false,
+    "barrier_sites": 7,
+    "device": false,
+    "events_by_block_count": {
+      "7": 20,
+      "24": 24
+    },
+    "events_by_classification": {
+      "read_only_switch_structure": 44
+    },
+    "events_by_selector_evidence": {
+      "literal_same_block_store": 44
+    },
+    "groups": [
+      {
+        "barrier_events": 24,
+        "barrier_events_by_storage": {
+          "7": 24
+        },
+        "sites": 3,
+        "structure": {
+          "all_switch_targets_return": true,
+          "blocks": 24,
+          "case_count": 21,
+          "classification": "read_only_switch_structure",
+          "selected_constant_lane_count": 0,
+          "selected_kind": "case",
+          "selected_lane_count": 4,
+          "selected_provenance_admitted": true,
+          "selected_uniform_lane_count": 4,
+          "selector_evidence": "literal_same_block_store",
+          "structural_admitted": true,
+          "structural_uniform_reads": 84
+        }
+      },
+      {
+        "barrier_events": 20,
+        "barrier_events_by_storage": {
+          "6": 8,
+          "7": 12
+        },
+        "sites": 3,
+        "structure": {
+          "all_switch_targets_return": true,
+          "blocks": 7,
+          "case_count": 4,
+          "classification": "read_only_switch_structure",
+          "selected_constant_lane_count": 0,
+          "selected_kind": "case",
+          "selected_lane_count": 4,
+          "selected_provenance_admitted": true,
+          "selected_uniform_lane_count": 4,
+          "selector_evidence": "literal_same_block_store",
+          "structural_admitted": true,
+          "structural_uniform_reads": 16
+        }
+      }
+    ],
+    "negative_nonuse_proven": false,
+    "opaque_wrapper_events": 6,
+    "opaque_wrapper_sites": 1,
+    "original_dataflow_verified": false,
+    "original_numeric_visual_verified": false,
+    "original_tracer_changed": false,
+    "prior_structure_exact": true,
+    "prior_structure_run": 48374771337,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "selected_ordinal": 12,
+    "selected_provenance_events": 44,
+    "status": "OBSERVED_REFERENCE_SWITCH_UNIFORM_ACCESSOR",
+    "structural_admitted_events": 44,
+    "switch_calibration_run": 48376951031,
+    "switch_events": 44,
+    "switch_sites": 6,
+    "unadmitted_switch_events": 0,
+    "validated_reference_modules": 2
+  },
+  "next": "Calibrate a separate source-free shadow same-block memory replay using only the exact known returning read-only switch call class. Keep original tracer unchanged, preserve baseline edges, reject unknown/default/writing/unsupported calls, independently verify positive new edges and negative controls. Then consider bounded original shadow replay, not production.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
