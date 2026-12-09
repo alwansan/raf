@@ -1,0 +1,97 @@
+{
+  "run": 48401238367,
+  "job": 148651227986,
+  "head": "2738125899e74f121f11f44edd21c32af9514936",
+  "conclusion": "success",
+  "successful_steps": 33,
+  "editor": {
+    "cause_confirmed": false,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exception_type_counts": {
+      "NullReferenceException": 3
+    },
+    "exit_code": 0,
+    "game_runtime": false,
+    "known_gate_failure_counts": {},
+    "last_expected_checkpoint": "VULKAN_SET",
+    "observed_signal_counts": {
+      "asset_import_signal": 25071,
+      "domain_reload_signal": 9,
+      "script_compile_signal": 5
+    },
+    "oversized_line_count": 0,
+    "run_bound_checkpoint_counts": {
+      "ENTRY": 1,
+      "VULKAN_SET": 1
+    },
+    "run_id": "48401238367-1",
+    "scene_census": [],
+    "scene_failure_counts": {},
+    "sdk_transitions": [],
+    "unknown_gate_count": 0,
+    "white_mesh_repair_verified": false,
+    "wrong_run_marker_count": 0
+  },
+  "audit": {
+    "admitted": true,
+    "build_copy_observed": false,
+    "build_player": false,
+    "editor_only": true,
+    "event_invoked": false,
+    "game_runtime": false,
+    "gate_counts": {
+      "METHOD_SIGNATURE": 1
+    },
+    "listener_count_histogram": {
+      "1": 1
+    },
+    "malformed": 0,
+    "original_project": true,
+    "owner_sdk_validation_markers": 1,
+    "run_id": "48401238367-1",
+    "summary": {
+      "admitted": 0,
+      "dirty": 0,
+      "matched": 1,
+      "preloaded": 0,
+      "scenes": 40,
+      "unavailable": 0
+    },
+    "white_mesh_repair_verified": false,
+    "wrong_run": 0
+  },
+  "signature": {
+    "admitted": true,
+    "build_player": false,
+    "editor_only": true,
+    "event_invoked": false,
+    "game_runtime": false,
+    "old_gate_reproduced": true,
+    "original_project": true,
+    "run_id": "48401238367-1",
+    "signature": [
+      {
+        "compatible": -1,
+        "gate": "OBJECT_MODE_UNSUPPORTED",
+        "legacy": 0,
+        "mode": "OBJECT",
+        "named": 1,
+        "original_script": false,
+        "unity_exact": false
+      }
+    ],
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16341124156,
+    "size_bytes": 2727,
+    "sha256": "6a227d94cfe4ad09a1037f13af387568bd8fae3aa8077447d9d85a9e11f26704",
+    "archive_opened": false
+  },
+  "cleanup": true,
+  "game_runtime": false,
+  "build_player": false,
+  "white_mesh_repair_verified": false
+}
