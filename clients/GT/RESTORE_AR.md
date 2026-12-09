@@ -259,6 +259,8 @@
 
 - **G5/P08 ordinal12 named candidate ACTUAL PASS** [48287712898/job148246729351](https://github.com/alwansan/raf/actions/runs/48287712898/job/148246729351)،head7b03816،artifact16275456924،[الإيصال](sessions/20261209-volumetric-extra-pass-named-candidate-actual-48287712898.json):32 controls،14 owners/165 shaders،2/2 exact named stages compiled+Vulkan1.1 valid،3/3 member offsets،4/4 original texture/sampler names+slots،2/2 interfaces/resource slots وpaired interface exact؛independent/cleanup/guards48287712746/48287712711 PASS. التالي original render state/mesh semantics/private integration boundary مع vendor ordinal12،لا visual/runtime/production/game/device/XAPK،G0–G6 مفتوحة.
 
+- **G5/P08 ordinal12 private integration PREPARED** [الإيصال](sessions/20261209-volumetric-extra-pass-integration-prepared.json):32 retained+7 controls،exact named candidate replay،original16 state lines/vertex semantics،2 original textures vs4 explicit derived refs name partition،private standalone وhybrid only ordinal12 (بقية vendor bytes محفوظة)،لا Unity/import/runtime/production/game/device/XAPK،G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
