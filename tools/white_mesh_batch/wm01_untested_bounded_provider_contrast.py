@@ -1,0 +1,168 @@
+"""One authenticated bounded fresh export of the actual optimal new-set batch.
+Rejoin private selected identities, add exactly three manifest-pinned providers,
+measure all selected material closures and bounded top-pixel equality. No
+candidate installation, Unity build, Android runtime, or original data upload.
+"""
+import argparse,json,os,shutil,subprocess,unittest
+from collections import Counter,defaultdict
+from pathlib import Path
+from types import SimpleNamespace
+from tools.white_mesh_batch import wm01_untested_provider_overlap as overlap
+from scripts.gt_zip2_payloads import fingerprint
+
+dep=overlap.dep;domain=dep.domain;census=dep.census;tx=dep.tx;single=overlap.single
+audit=dep.audit;pre=dep.pre;need=dep.need;load=dep.load
+STATUS="OBSERVED_WM01_UNTESTED_BOUNDED_PROVIDER_CONTRAST"
+ROOT=tx.ROOT/"untested-provider-contrast"
+EXPECTED={"overlap_shared_provider_count":6,"overlap_novel_provider_count":1,"overlap_novel_provider_bytes":9989008,"overlap_strict_planning_materials":70,"overlap_strict_planning_slots":2176,"overlap_best_batch_provider_count":3,"overlap_best_batch_provider_bytes":2084902848,"overlap_best_batch_novel_provider_count":1,"overlap_best_batch_novel_provider_bytes":9989008,"overlap_best_batch_materials":48,"overlap_best_batch_slots":1872,"overlap_best_batch_added_materials":42,"overlap_best_batch_added_slots":1872,"overlap_best_batch_missing_physical_targets":109}
+
+def history():
+    overlap.history()
+    p=load(Path("clients/WHITE_MESH/actual-48222581157.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["authored_controls"],p["successful_steps"])==(48222581157,148026230528,"112e8255fee9761f5e330217ec5448d9395d8471","success",59,16))
+    need(q["status"]==overlap.STATUS and q["source_rehash_gate_passed"] and q["inventory_unchanged"])
+    need(all(q[k]==v for k,v in EXPECTED.items()) and q["overlap_historical_provider_identity_rejoined"] and q["overlap_provider_acquired"] is False)
+
+def plan(records,chosen,cap,summary):
+    need(all(summary.get(k)==v for k,v in EXPECTED.items()))
+    need(len(chosen)==3 and all(audit.stream_name(n)==n for n in chosen))
+    pins={n:records["Raft_Data/"+n] for n in chosen}
+    need(all(0<p[1]<=overlap.CAP for p in pins.values()))
+    need(sum(p[1] for p in pins.values())==EXPECTED["overlap_best_batch_provider_bytes"]<=min(cap,overlap.CAP))
+    return pins
+
+def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress):
+    need(len(rows)==48 and sum(slots[k] for k in rows)==1872 and all(cats[k] in dep.CATS[:2] for k in rows))
+    keys=set(physical);need(len(keys)==188 and set(states)==keys)
+    selected={k for k in keys if physical[k]=="no_registered_guid" and states[k][0]=="stream_not_in_export_input" and states[k][1] in chosen}
+    used=set().union(*(refs[k] for k in rows));need(len(used&selected)==109)
+    need(all(all(physical[k] in ("png_importer","no_registered_guid") and (states[k][0] in audit.READY or k in selected) for k in refs[mk]) for mk in rows))
+    original=source.a.original;folder=original/"Raft_Data"
+    before=single.folder_inventory(folder,source.records);need(set(p.name for p in original.iterdir())=={"Raft_Data"})
+    old_export=tx.transfer.inventory(project)
+    free=shutil.disk_usage(project).free
+    cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
+    cap=min(overlap.CAP,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+    pins=plan(source.records,chosen,cap,summary)
+    need(not set(pins)&set(before) and not ROOT.exists())
+    progress["phase"]="untested_contrast_acquire"
+    o.update(untested_selected_materials=48,untested_selected_source_slots=1872,untested_selected_missing_targets=len(selected),untested_selected_used_missing_targets=109,untested_selected_provider_count=3,untested_selected_provider_bytes=sum(p[1] for p in pins.values()))
+    ROOT.mkdir(mode=0o700);(ROOT/"acquire").mkdir(mode=0o700)
+    new_input=ROOT/"input";shutil.copytree(original,new_input);new_folder=new_input/"Raft_Data"
+    need(single.folder_inventory(new_folder,source.records)==before)
+    for i,n in enumerate(sorted(pins)):
+        work=ROOT/"acquire"/str(i);work.mkdir(mode=0o700);p={}
+        provider=audit.direct.acquire_streams(a,work,source.records,{n},p)
+        need(p["stream_provider_bytes_authenticated"]==pins[n][1] and p["stream_providers_authenticated"]==1)
+        need(fingerprint(provider/n)==tuple(pins[n][1:]) and not (new_folder/n).exists())
+        shutil.move(str(provider/n),str(new_folder/n));shutil.rmtree(work)
+        o["untested_provider_batches_authenticated"]=i+1
+    after=single.folder_inventory(new_folder,source.records);need(single.verify_additions(before,after,pins))
+    progress["phase"]="untested_contrast_fresh_export"
+    w2=ROOT/"w1.json";b2=ROOT/"b02.json";t2=ROOT/"renderer.json";export=ROOT/"export"
+    env=os.environ.copy();env.update(DOTNET_PROCESSOR_COUNT="2",RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE="1",RAFT_PRIVATE_EXPORT_LINEAGE=str(w2.absolute()),RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE=str(b2.absolute()),RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE=str(t2.absolute()))
+    with (ROOT/"export.log").open("xb") as log:
+        rc=subprocess.run(["dotnet",str(a.tool),str(new_input),str(export)],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=2400).returncode
+    need(rc==0)
+    ww,bb,tt=(load(p) for p in (w2,b2,t2))
+    need(ww["export_instance"]==bb["export_instance"]==tt["export_instance"] and ww["export_instance"]!=w["export_instance"])
+    tx.traces.trace_indexes(ww,bb)
+    new_project=export/"ExportedProject";snap=tx.transfer.inventory(new_project);idx=tx.transfer.meta_index(new_project,*snap)
+    staged={k for k in before if not k.endswith((".resS",".resource"))}
+    trace,rejected=single.trace_map(ww,bb,keys,staged)
+    need(not rejected and len(trace)==188)
+    mt=tx.join.inspect_targets(ww,{(48,*key)}|{(21,*k) for k in rows})
+    st=mt[(48,*key)];need(st[0]["classification"] in ("engine_redirect","exportable_physical_candidate") and st[1] is not None)
+    rev=defaultdict(set)
+    for r in ww["objects"]:
+        if r["class_id"]==21 and r["exportable"]:rev[tx.traces.row_pointer(r)[:2]].add(tx.traces.row_source(r))
+    matptr={}
+    for mk in rows:
+        info,p,_=mt[(21,*mk)]
+        if info["classification"]=="exportable_physical_candidate" and p is not None and p[0]==2100000 and p[2] in ("2","3") and rev[p[:2]]=={mk}:matptr[mk]=p
+    ix=tx.resources.file_index(new_project,{p[1] for p in trace.values()}|{p[1] for p in matptr.values()})
+    current={k[1:]:audit.physical_state(p[1],p,idx,ix,tx.transfer.reg) for k,p in trace.items()}
+    o.update(single.transition(physical,current,states,chosen,selected))
+    need(all(current[k]=="png_importer" for k in selected) and all(current[k]=="png_importer" for k in keys if physical[k]=="png_importer"))
+    progress["phase"]="untested_contrast_exact_material_closures"
+    new_source=tx.candidate.Frozen(SimpleNamespace(original=new_input,manifest=a.manifest,out=a.out))
+    complete=set();counts=Counter()
+    for mk in sorted(rows):
+        try:
+            fid,g,_=matptr[mk];tree,env,ts=dep.source_refs(new_source,mk);need(ts==refs[mk])
+            need(new_source.resolve(mk[0],tree["m_Shader"])==key)
+            body=tx.resources.document(ix[g][0],fid,21)
+            exp=pre.scope.scene.raw_document(body,"Material");typed=tx.candidate.typed_material(body)
+            need(tx.join.compare_pointer(exp["m_Shader"],g,st[1]) in ("exact_engine_reference","exact_physical_reference"))
+            m=tx.join.material_measure(tree,exp,typed,mk[0],g,new_source.resolve,trace,ix)
+            edge,closed=dep.material_gate(m,env)
+            need(edge);counts["untested_material_edges_exact"]+=1
+            if closed and all(current[k]=="png_importer" for k in ts):
+                complete.add(mk);counts["untested_material_physical_closure"]+=1;counts["untested_material_closed_source_slots"]+=slots[mk]
+                counts["untested_"+cats[mk]+"_closed_materials"]+=1
+                counts["untested_"+cats[mk]+"_closed_slots"]+=slots[mk]
+        except Exception:counts["untested_material_edges_unproved"]+=1
+    o.update(counts);need(counts["untested_material_edges_exact"]+counts["untested_material_edges_unproved"]==48)
+    progress["phase"]="untested_contrast_bounded_top_pixels"
+    tested={};passed=0;pixel_slots=0;counts=Counter()
+    samples,budget,n=single.select_pixel_materials(complete,refs,new_source,current,slots,selected)
+    for _,row in samples:
+        mk=row["key"]
+        for k in sorted(refs[mk]):
+            if k in tested:continue
+            fid,g,kind=trace[(28,*k)]
+            try:
+                path,meta=ix[g]
+                q=tx.resources.texture_check(new_source,k,path,meta,fid,int(kind),semantic_observation=True)
+                label=q["source_declared_export_semantics"]["status"]
+                if label not in ("RAW_MATCH","SOURCE_DECLARED_UNPACK_MATCH","RAW_MISMATCH_TRANSFORM_NOT_ADMITTED","SOURCE_DECLARED_UNPACK_MISMATCH","UNPROVEN"):label="other"
+            except Exception:label="UNPROVEN"
+            tested[k]=label;counts["untested_pixel_"+label]+=1
+        if all(tested[k] in ("RAW_MATCH","SOURCE_DECLARED_UNPACK_MATCH") for k in refs[mk]):
+            passed+=1;pixel_slots+=slots[mk]
+    need(len(tested)==n==sum(counts.values()))
+    o.update(counts,untested_pixel_test_materials=len(samples),untested_pixel_test_textures=n,untested_pixel_budget=budget,untested_pixel_exact_materials=passed,untested_pixel_exact_source_slots=pixel_slots)
+    progress["phase"]="untested_contrast_final_rehash"
+    need(single.folder_inventory(folder,source.records)==before and single.folder_inventory(new_folder,source.records)==after)
+    need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
+    o.update(untested_input_exact_additions=True,untested_both_inputs_rehashed=True,untested_both_exports_unchanged=True,untested_distinct_export_instances=True,untested_source_identity_rejoined=True,untested_full_mip_sampler_import_verified=False,untested_installation_admitted=False,untested_provider_acquired=True)
+
+def main():
+    p=argparse.ArgumentParser()
+    for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--run-id",required=True);a=p.parse_args()
+    o=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,game_runtime=False,physical_phone=False,production_modified=False,original_payload_exported=False,XAPK=False)
+    old=tx.identity_plan;captured={};extra={};planned={};actual={}
+    def hook(cfg,src,chosen):
+        base=old(cfg,src,chosen)
+        def measure(*args):
+            def project(*p):
+                key=p[4]
+                def planning(*q):
+                    planned.update(overlap.inspect(*q,selection_hook=lambda *z:observe(a,actual,key,*z)))
+                extra.update(dep.inspect(*p,planning_hook=planning))
+            return domain.inspect(*args,projection_hook=project)
+        captured.update(census.observe(src,chosen,o,measure));o["phase"]="inherited_source_rehash";return base
+    try:
+        history();tx.identity_plan=hook
+        rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
+        need(rc==0 and captured["inventory_unchanged"] and actual["untested_both_inputs_rehashed"] and actual["untested_both_exports_unchanged"])
+        need(not set(extra)&set(captured) and not set(planned)&(set(extra)|set(captured)) and not set(actual)&(set(extra)|set(captured)|set(planned)))
+        o.update(captured);o.update(extra);o.update(planned);o.update(actual);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
+    except Exception as e:o.update(actual);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
+    finally:tx.identity_plan=old
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_UNTESTED_PROVIDER_CONTRAST "+json.dumps(o,sort_keys=True))
+    return 0 if o["status"]==STATUS else 2
+
+class Controls(unittest.TestCase):
+    def test_history(self):history()
+    def test_exact_batch_budget(self):
+        names={"a.resS","b.resS","c.resS"}
+        pins={n:("x",v,"a"*64) for n,v in zip(sorted(names),(9989008,1000000000,1075013840))}
+        records={"Raft_Data/"+n:p for n,p in pins.items()}
+        self.assertEqual(plan(records,names,overlap.CAP,EXPECTED),pins)
+        with self.assertRaises(ValueError):plan(records,names,2000000000,EXPECTED)
+    def test_no_plan_without_exact_history_summary(self):
+        with self.assertRaises(ValueError):plan({},set(),overlap.CAP,dict(EXPECTED,overlap_best_batch_slots=1871))
+
+if __name__=="__main__":raise SystemExit(main())
