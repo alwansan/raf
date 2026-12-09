@@ -1,0 +1,62 @@
+{
+  "status": "PREPARED_ORIGINAL_ORDINAL12_EMPIRICAL_MATRIX_STORAGE_RECONCILIATION",
+  "date": "2026-12-09",
+  "head": "5aa64bb5953593e41df46dc62626209d60babdc3",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-matrix-storage-reconciled.yml",
+  "workflow_blob": "4d804a4f0cdbadfe09d62654ccbb2ebd81e513ff",
+  "source": "tools/gt_volumetric_unity/compiled_matrix_storage_reconciled.py",
+  "source_blob": "391a0ec9b0b13e8a8258136927478adae13e26b7",
+  "prior_runs": [
+    48348188234,
+    48350270664
+  ],
+  "new_controls": 5,
+  "carried_module_controls": 13,
+  "empirical_domain": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      4,
+      1,
+      0
+    ]
+  ],
+  "scope": "Authenticate actual calibration receipt and independently recompute all 38 packed words across 14 authored blocks, derive exact measured tuples (not a presumed range), replay original ordinal12 with strict reference block name/offset, unique reflected offset, exact raw vec4[4] stride16/block size, positive typed constant loads and no unresolved member load, preserve old fragment joins and strict hybrid/identity gates. No orientation, output dependency, runtime, numeric or visual proof; no production/game/device/XAPK.",
+  "observed_runs": [
+    {
+      "id": 48352306377,
+      "name": "GT BilateralBlur original ordinal12 empirical matrix storage reconciliation (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48352306099,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
