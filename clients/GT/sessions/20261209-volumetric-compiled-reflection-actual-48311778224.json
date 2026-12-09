@@ -1,0 +1,233 @@
+{
+  "status": "ACTUAL_COMPILED_REFLECTION_DIAGNOSTIC_PASS_NAME_JOIN_UNRESOLVED",
+  "date": "2026-12-09",
+  "run": 48311778224,
+  "job": 148330547840,
+  "head": "4209283b5c670e5217dde944043acd6c57645599",
+  "artifact": 16290496110,
+  "runner_guard": 48311777820,
+  "conclusion": "success",
+  "new_controls": 10,
+  "retained_controls": 107,
+  "private_cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "actual_pair": {
+      "fragment_inputs": 1,
+      "matched": true,
+      "matching_vertex_outputs": 1
+    },
+    "device": false,
+    "hybrid_candidate_accepted": true,
+    "original_numeric_visual_verified": false,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "reference_digests_preserved": true,
+    "reference_pair": {
+      "fragment_inputs": 1,
+      "matched": true,
+      "matching_vertex_outputs": 1
+    },
+    "run": "48311778224-1-4209283b5c670e5217dde944043acd6c57645599",
+    "runtime_parameter_semantics_verified": false,
+    "selected_modules_validated": 2,
+    "selected_ordinal": 12,
+    "stage_rows": [
+      {
+        "inputs": {
+          "actual": 2,
+          "exact": true,
+          "expected": 2,
+          "location_type_equal": 2
+        },
+        "outputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "resources": [
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "separate_images",
+            "missing": 0,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "separate_samplers",
+            "missing": 0,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "textures",
+            "missing": 0,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "images",
+            "missing": 0,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "ssbos",
+            "missing": 0,
+            "type_and_array_equal": 0
+          }
+        ],
+        "selected_routes": 3,
+        "source_named_members": {
+          "actual_unmatched_names": 69,
+          "all_fields_equal": 0,
+          "ambiguous": 0,
+          "block_name_equal": 0,
+          "descriptor_equal": 0,
+          "exact_name": 0,
+          "expected": 2,
+          "missing": 2,
+          "offset_equal": 0,
+          "reference_generated_members_excluded": 68,
+          "stride_and_shape_equal": 0,
+          "type_equal": 0
+        },
+        "stage": 1
+      },
+      {
+        "inputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "outputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "resources": [
+          {
+            "actual": 2,
+            "actual_unmatched_names": 2,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 2,
+            "family": "separate_images",
+            "missing": 2,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 2,
+            "actual_unmatched_names": 2,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 2,
+            "family": "separate_samplers",
+            "missing": 2,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "textures",
+            "missing": 0,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "images",
+            "missing": 0,
+            "type_and_array_equal": 0
+          },
+          {
+            "actual": 0,
+            "actual_unmatched_names": 0,
+            "ambiguous": 0,
+            "descriptor_equal": 0,
+            "exact_name": 0,
+            "expected": 0,
+            "family": "ssbos",
+            "missing": 0,
+            "type_and_array_equal": 0
+          }
+        ],
+        "selected_routes": 3,
+        "source_named_members": {
+          "actual_unmatched_names": 21,
+          "all_fields_equal": 0,
+          "ambiguous": 0,
+          "block_name_equal": 0,
+          "descriptor_equal": 0,
+          "exact_name": 0,
+          "expected": 1,
+          "missing": 1,
+          "offset_equal": 0,
+          "reference_generated_members_excluded": 20,
+          "stride_and_shape_equal": 0,
+          "type_equal": 0
+        },
+        "stage": 0
+      }
+    ],
+    "status": "OBSERVED_COMPILED_REFLECTION_JOIN"
+  },
+  "interpretation": {
+    "stage_interfaces_exact": true,
+    "source_named_members_matched": 0,
+    "source_named_members_expected": 3,
+    "source_named_resources_matched": 0,
+    "source_named_resources_expected": 4,
+    "source_named_join_admitted": false,
+    "actual_unmatched_member_names": [
+      69,
+      21
+    ],
+    "actual_resource_population_matches_counts_only": true,
+    "missing_name_cause_confirmed": false
+  },
+  "next": "Source-free authored Unity Android Vulkan metadata canary: distinguish compiled name loss/remapping from missing resource and layout identity using unique author names, serialized parameter and resource binding records, per-stage reflected shape/offset/type and exact ambiguity/negative controls. Do not accept matching counts as binding identity; no original bundle reacquisition before calibration; no production/game/device/XAPK.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
