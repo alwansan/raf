@@ -89,7 +89,7 @@ def physical_state(g,ptr,idx,ix,reg):
     if p.suffix.lower()==".png" and kind=="3":return "png_importer"
     return "other_typed_storage"
 
-def summarize_closures(materials,states,physical,slots,records):
+def summarize_closures(materials,states,physical,slots,records,*,selection_hook=None):
     # Descriptor-level planning only. No codec/mip/sampler/pixel admission.
     groups=defaultdict(list);local=[];blocked=0
     for mk,refs in materials.items():
@@ -115,9 +115,10 @@ def summarize_closures(materials,states,physical,slots,records):
         best=min(groups,key=lambda p:(-metrics(groups[p])[1],records["Raft_Data/"+p][1],p))
         c,s,t,b=metrics(groups[best])
         result.update(audit_best_provider_pinned_bytes=records["Raft_Data/"+best][1],audit_best_provider_descriptor_materials=c,audit_best_provider_source_slots=s,audit_best_provider_missing_targets=t,audit_best_provider_payload_bytes=b)
+        if selection_hook is not None:selection_hook(best,tuple(groups[best]))
     return result
 
-def inspect(project,w,t,key,matches,hits,stats,details,progress):
+def inspect(project,w,t,key,matches,hits,stats,details,progress,*,contrast_hook=None):
     history();source=details["source"];known=details["known_ordered"];exact=details["exact"]
     sets={tuple(r[2]) for r in known};need(len(sets)==2)
     known_keys={r[0] for r in known}
@@ -202,7 +203,11 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
         p=trace[(28,*k)]
         if physical[k]=="no_registered_guid" and (p[0]!=2800000 or p[2]!="3" or any(r["class_id"]!=28 or tx.traces.row_source(r)!=k for r in by_guid[p[1]])):
             eligible[k]="ambiguous_missing_target"
-    out.update(summarize_closures(refs,source_states,eligible,slots,source.records))
+    selected=[]
+    out.update(summarize_closures(refs,source_states,eligible,slots,source.records,selection_hook=lambda name,rows:selected.append((name,rows))))
+    if contrast_hook is not None:
+        need(len(selected)==1)
+        contrast_hook(source,project,w,b,t,key,mats,refs,slots,trace,physical,source_states,eligible,selected[0],dict(out),progress)
     need(tx.transfer.inventory(project)==snap)
     return dict(out,audit_materials=356,audit_texture_targets=1027,audit_all_guid_traces_reconciled=True,audit_namespace_valid=True,audit_provider_states_rechecked=True,audit_trace_precedes_actual_file_write=True,audit_exporter_skip_cause_confirmed=False,audit_source_payload_decoded=False,audit_repair_admitted=False,audit_new_providers_acquired=False)
 
