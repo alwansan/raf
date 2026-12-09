@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_REFERENCE_SWITCH_UNIFORM_ACCESSOR",
+  "date": "2026-12-09",
+  "head": "fcaae49df1cb616573d8a2f95028fb730239c33a",
+  "source": "tools/gt_volumetric_unity/original_switch_uniform_accessor.py",
+  "source_blob": "c564678282ab26bb26342a309854aebb549b2b41",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-switch-uniform-accessor.yml",
+  "workflow_blob": "c6403f6181be289e53a33e2a6c4778b2958b888f",
+  "prior_structure_run": 48374771337,
+  "switch_calibration_run": 48376951031,
+  "expected_switch_sites": 6,
+  "expected_switch_events": 44,
+  "expected_opaque_wrapper_events": 6,
+  "scope": "Reconstruct only pinned original reference, exact prior structural census and unchanged historical memory tracer. Apply calibrated switch parser to six sites and export anonymous classifications, selector evidence category and lane counts only; no new tracer edges. Independent aggregate and private cleanup required.",
+  "observed_runs": [
+    {
+      "id": 48382879109,
+      "name": "GT BilateralBlur reference switch Uniform accessor (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
