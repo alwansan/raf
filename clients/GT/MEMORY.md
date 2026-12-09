@@ -1,5 +1,8 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 authored name canary ACTUAL PASS** [48320811272/job148362492881](https://github.com/alwansan/raf/actions/runs/48320811272)،head09a14417،artifact16292059429،[الإيصال](sessions/20261209-volumetric-authored-name-canary-actual-48320811272.json):13+20 controls،6 snapshots،6 routes/2 Vulkan modules،9/9 common member names و6/6 texture names،0 raw debug/reflection/parameter-blob name hits،9 unique offset/shape candidates؛6 image+6 sampler coordinates unsupported. Unity exit0/7198B/0 errors،cleanup/runner48320811210 PASS. التالي authored-only packed-index calibration مع تغيير هويات الموارد وضبط فرضيات bit fields؛لا original reacquisition قبل المعايرة ولا إثبات binding أصلي/runtime/production/game/device/XAPK،G0–G6 مفتوحة.
+
+
 - **G5/P08 authored name canary ACTUAL failure / retry prepared** [48319202579/job148356781120](https://github.com/alwansan/raf/actions/runs/48319202579)،artifact16293422445،[الإيصال](sessions/20261209-volumetric-authored-name-canary-failure-48319202579.json)؛13+20 controls/staging/image/cleanup/runner48319202494 PASS،editor exit1 قبل reflection،log يثبت -gtVolumetricArm بلا قيمة من matrix.arm غير المعرّف،internal phase unknown. التصحيح head09a14417: explicit authored argument + workflow self-check + bounded editor failure diagnostics،strict gate unchanged،no original/production/game/device/XAPK. Actual CI required،G0–G6 مفتوحة.
 
 
