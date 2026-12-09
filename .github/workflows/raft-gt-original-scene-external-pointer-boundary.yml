@@ -100,6 +100,19 @@ jobs:
           PY
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-closure-actual-47615118116.json)" = 2e681ba6ccf87c5f66a32132ce7cbea3bd2420f0
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-stream-owner-actual-47648827119.json)" = 47338d01cd3213f2d8973a0be4ab0c6e494dd91e
+          # Admit the actual source-free regression on the exact corrected classifier.
+          test "$(git hash-object scripts/gt_original_scene_external_pointer_boundary.py)" = 32568077a19d32fbe82f2ada6b1649a62e2fad16
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/external-pointer-classifier-preflight-actual-48201228942.json)" = 496cdd51ab1613e093140bb8d5390e384e5d02fe
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/external-pointer-classifier-preflight-actual-48201228942.json").read_text())
+          assert r["run"]==48201228942 and r["job"]==147953756368 and r["head"]=="9865c1480336e6d474811e0bddfa03a8eeb92c82"
+          assert r["conclusion"]=="success" and r["actual_observed"] is True and r["controls_passed"]==24
+          assert r["classifier_blob"]=="32568077a19d32fbe82f2ada6b1649a62e2fad16"
+          assert all(r[k] is True for k in ("single_bom_exact","bom_crlf_exact","double_bom_rejected","known_partition_positive_and_negative_pass","private_failure_no_leak_test_pass"))
+          assert all(r[k] is False for k in ("original_root_cause_verified","original_acquisition","unity","production","device","XAPK"))
+          PY
           python3 -B -m scripts.gt_original_scene_external_pointer_boundary --selftest
           mkdir -m 700 "$RUNNER_TEMP/gt-full-compute-safe"
       - name: Require actual private transaction and verify structural regression controls
