@@ -13,11 +13,13 @@ from scripts.gt_original_scene_dependency_closure import (
 from scripts.gt_original_scene_consumer_admission import HEADER,LIMIT,safe
 from scripts.gt_full_nonfft_scene_script_lineage import lineage_index
 from scripts.gt_compute_same_export_identity import metas
+from scripts.gt_nonfft_nonexportable_script import examine
+from scripts.gt_original_script_compute_import_join import script_receipt,prior as prior_script_receipt
 
 TRACE=("absent","ambiguous","not_exportable","invalid_source","exact")
 META=("absent","ambiguous","asset_missing_or_directory","unique_asset")
 DEST=("not_unique_asset","type3_importer_opaque","type2_header_unavailable","type2_local_id_absent","type2_header_ambiguous_or_stripped","type2_class_unproven","type2_class_mismatch","type2_header_and_trace_class_exact")
-PRIOR=("other","known_compute_exact","known_script_exact")
+PRIOR=("other","known_compute_exact","known_script_exact_exportable","known_script_authenticated_nonexportable")
 MAX_ASSET=32*1024*1024
 MAX_META=1024*1024
 MAX_HEADERS=65536
@@ -74,7 +76,7 @@ def header_match(path,local,cls):
         if cls is None:return 5
         return 7 if hits[0][0]==cls else 6
 
-def classify(key,index,metadata,known,project):
+def classify(key,index,metadata,known,project,authenticated_nonexportable=frozenset()):
     g,local,t=key
     tr,c=trace_match(index.get(key,()))
     meta,asset=meta_match(metadata.get(g,()))
@@ -83,10 +85,54 @@ def classify(key,index,metadata,known,project):
     candidate=known.get(key)
     # A known tuple must also be the exact previously pinned path and class.
     role=0
-    if candidate is not None and tr==4 and asset==project/candidate[1] and c==candidate[2]:
-        if candidate[0]==1 and dst==7:role=1
-        elif candidate[0]==2 and t==3:role=2
+    if candidate is not None and asset==project/candidate[1]:
+        if tr==4 and c==candidate[2]:
+            if candidate[0]==1 and dst==7:role=1
+            elif candidate[0]==2 and t==3:role=2
+        elif (candidate[0]==2 and candidate[2]==115 and t==3 and local==11500000
+              and tr==2 and key in authenticated_nonexportable and nonexportable_row(index.get(key,()))):
+            role=3
     return tr,meta,dst,role
+
+def nonexportable_row(rows):
+    if len(rows)!=1:return False
+    r=rows[0];s=r.get("source")
+    return (r.get("exportable") is False and type(r.get("class_id")) is int and r["class_id"]==115
+            and type(s) is dict and set(s)=={"owner","path_id"} and type(s["owner"]) is str
+            and 0<len(s["owner"])<=1024 and not any(c in s["owner"] for c in "\0\r\n")
+            and type(s["path_id"]) is int and -2**63<=s["path_id"]<2**63 and s["path_id"]!=0)
+
+def admit_projection(q):
+    # Actual same-run original source proof: nonexportable was intentional.
+    need(q.get("status")=="COMPLETE_ORIGINAL_SCRIPT_EDITOR_PROJECTION"
+         and q.get("reference_rows")==9 and q.get("script_trace_categories")==[0,0,0,9,0,0]
+         and q.get("nonexportable_detail_counts")==[0,0,9]
+         and q.get("diagnostic_source_auth_categories")==[0,0,0,0,0,9]
+         and q.get("diagnostic_original_monoscript_bytes_authenticated") is True
+         and q.get("distinct_script_pointers")==q.get("distinct_diagnostic_sources")==1
+         and q.get("diagnostic_source_providers_rehashed")==q.get("diagnostic_distinct_exact_script_metadata")==1
+         and q.get("diagnostic_original_monoscript_metadata_rows")==9
+         and q.get("original_consumer_join_categories")==[0,0,0,0,9]
+         and q.get("tools_full_exact_named_pointer_rows")==9
+         and q.get("tools_full_phase_counts")==[0]*11+[9]
+         and q.get("source_rehash_verified") is True and q.get("full_export_unchanged") is True,
+         "nonexportable_projection")
+
+def authenticated_script_keys(p,trace,projection,compiled,prior_compiled):
+    # Call only after same-run capture_pins authenticates all 19 files and trace.
+    admit_projection(projection)
+    script_receipt(compiled)
+    need(compiled==prior_compiled,"nonexportable_compiled_replay")
+    rows=p["rows"];query=p["query"]
+    need(len(pairs(rows,query,p["targets"]))==9,"nonexportable_capture")
+    exact=(query["guid"],11500000,3)
+    normalized=[dict(r,script_pointer=tuple(r["script_pointer"])) for r in rows]
+    resolved,diag=examine(normalized,trace)
+    need(len(resolved)==9 and diag["nonexportable_detail_counts"]==[0,0,9]
+         and diag["distinct_diagnostic_sources"]==1
+         and all(r["script_pointer"]==exact for r in resolved)
+         and nonexportable_row(lineage_index(trace).get(exact,())),"nonexportable_trace")
+    return frozenset((exact,))
 
 def collect(headers,seeds,load):
     refs=Counter()
@@ -141,6 +187,7 @@ FAILURE_CODES=frozenset((
     "trace_bound","trace_row","assets_root","meta_population_bound","meta_total_bound",
     "ambiguous_meta_guid","selected_file_bound","meta_file","edge_count","category",
     "partition","prior_known_occurrences","scene_partition","selected_rehash",
+    "nonexportable_projection","nonexportable_compiled_replay","nonexportable_capture","nonexportable_trace",
     "meta_replay","capture_replay","symlinked_original_or_stage",
     "hardlinked_original_or_stage","unexpected_source_or_stage_kind",
 ))
@@ -156,7 +203,8 @@ def failure_code(exc):
     return "other_private_error"
 
 def known_boundary(total):
-    need(total["occurrence_partitions"][3][1]>=9 and total["occurrence_partitions"][3][2]>=9,"prior_known_occurrences")
+    roles=total["occurrence_partitions"][3]
+    need(roles[1]>=9 and roles[2]+roles[3]>=9,"prior_known_occurrences")
 
 def failure_report(stage,exc,total=None):
     r=dict(status="INCONCLUSIVE_G4_BOUNDED_EXTERNAL_POINTER_BOUNDARY",
@@ -190,6 +238,10 @@ def observe(a):
         stage="trace_and_meta"
         safe(a.trace);need(0<a.trace.stat().st_size<=MAX_TRACE,"trace_size")
         trace=json.loads(a.trace.read_bytes());index=lineage_index(trace)
+        stage="nonexportable_provenance"
+        projection=read_json(a.projection_receipt,65536);compiled=read_json(a.script_result,65536)
+        authenticated=authenticated_script_keys(p,trace,projection,compiled,prior_script_receipt())
+        stage="trace_and_meta"
         selected={g for g,_,_ in all_refs};metadata=metas(a.project/"Assets",selected)
         known={(g,7200000,2):(1,relative(v),72) for g,v in p["targets"].items()}
         q=p["query"];known[(q["guid"],11500000,3)]=(2,relative(q["path"]),115)
@@ -203,7 +255,7 @@ def observe(a):
         need(len(selected_files)<=64 and sum(f.stat().st_size for f in selected_files)<=512*1024*1024,"selected_file_bound")
         pins={f:fingerprint(f) for f in selected_files}
         stage="classify_tuple"
-        classified={k:classify(k,index,metadata,known,a.project) for k in all_refs}
+        classified={k:classify(k,index,metadata,known,a.project,authenticated) for k in all_refs}
         stage="classify_partition"
         total=partition(all_refs,classified)
         rows=[partition(r,classified) for _,r in results]
@@ -215,6 +267,7 @@ def observe(a):
         need({f:fingerprint(f) for f in selected_files}==pins,"selected_rehash")
         need(metas(a.project/"Assets",selected)==metadata,"meta_replay")
         need(capture_pins(a,p)==wanted and pairs(p["rows"],p["query"],p["targets"])==wanted,"capture_replay")
+        need(read_json(a.projection_receipt,65536)==projection and read_json(a.script_result,65536)==compiled,"capture_replay")
         return dict(status="OBSERVED_G4_BOUNDED_EXTERNAL_POINTER_BOUNDARY",scene_count=3,prior_frontier_reciprocal=6520,prior_closure_replayed=True,visited_documents=192,global_aggregate=total,scene_aggregates=sorted(rows,key=lambda q:json.dumps(q,sort_keys=True)),partition_columns=[list(x) for x in (TRACE,META,DEST,PRIOR)],type_rows=[2,3],original_export_unchanged=True,physical_selected_files_rehashed=len(pins),complete_scene_closure_verified=False,external_runtime_resolution_verified=False,all_external_dependencies_verified=False,projection_authorized=False,original_scene_loaded=False,dispatch_executed=False,production=False,device=False,XAPK=False)
     except Exception as exc:
         return failure_report(stage,exc,total)
@@ -258,7 +311,7 @@ class Controls(unittest.TestCase):
             self.assertEqual(classify(k,{(k[0],k[1]+1,2):[self.row()]},{k[0]:[m]},{},r),(0,3,5,0))
     def test_partition(self):
         a=("a"*32,1,2);b=("b"*32,2,3);q=partition(Counter({a:6,b:3}),{a:(4,3,7,1),b:(4,3,1,2)})
-        self.assertEqual((q["distinct_tuples"],q["occurrences"]),(2,9));self.assertEqual(q["occurrence_partitions"][3],[0,6,3])
+        self.assertEqual((q["distinct_tuples"],q["occurrences"]),(2,9));self.assertEqual(q["occurrence_partitions"][3],[0,6,3,0])
     def test_non_yaml(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"binary.asset";p.write_bytes(b"\x00\x01");self.assertEqual(header_match(p,1,72),2)
@@ -284,7 +337,7 @@ class Controls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"prior_known_occurrences") as caught:known_boundary(q)
         failure=failure_report("classify_prior_known",caught.exception,q)
         self.assertEqual(failure["failure_code"],"prior_known_occurrences")
-        self.assertEqual(failure["diagnostic_global_aggregate"]["occurrence_partitions"][3],[9,0,9])
+        self.assertEqual(failure["diagnostic_global_aggregate"]["occurrence_partitions"][3],[9,0,9,0])
         self.assertFalse(failure["original_export_unchanged"])
         self.assertTrue(failure["diagnostic_only"])
         self.assertFalse(failure["status"].startswith("OBSERVED_"))
@@ -299,17 +352,72 @@ class Controls(unittest.TestCase):
             self.assertNotIn("private_guid",json.dumps(result))
             self.assertNotIn("private_path",json.dumps(result))
 
+    def provenance_fixture(self):
+        from scripts.gt_original_script_compute_import_join import COUNTS,YES,NO
+        g="a"*32;gs=[str(i)*32 for i in range(1,8)];key=(g,11500000,3)
+        targets={x:"Assets/Compute/c"+str(i)+".asset" for i,x in enumerate(gs)}
+        rows=[dict(scene_rel="Assets/Scene"+str(i//3)+".unity",scene_local_id=i+1,
+                   field="f"+str(i%3),field_path=["MonoBehaviour","f"+str(i%3)],
+                   target_guid=gs[0],script_pointer=list(key),field_shape="direct") for i in range(9)]
+        p=dict(rows=rows,query=dict(guid=g,fields=[r["field"] for r in rows]),targets=targets)
+        tr=dict(schema_version=1,export_instance="b"*32,objects=[dict(self.row(class_id=115,exportable=False),
+                    export=dict(guid=g,file_id=11500000,type=3))])
+        q=dict(status="COMPLETE_ORIGINAL_SCRIPT_EDITOR_PROJECTION",reference_rows=9,
+               script_trace_categories=[0,0,0,9,0,0],nonexportable_detail_counts=[0,0,9],
+               diagnostic_source_auth_categories=[0,0,0,0,0,9],diagnostic_original_monoscript_bytes_authenticated=True,
+               distinct_script_pointers=1,distinct_diagnostic_sources=1,diagnostic_source_providers_rehashed=1,
+               diagnostic_distinct_exact_script_metadata=1,diagnostic_original_monoscript_metadata_rows=9,
+               original_consumer_join_categories=[0,0,0,0,9],tools_full_exact_named_pointer_rows=9,
+               tools_full_phase_counts=[0]*11+[9],source_rehash_verified=True,full_export_unchanged=True)
+        c=dict(status="OBSERVED_SAME_EXPORT_SCENE_DESTINATION_SCRIPT_TUPLE_JOIN",**COUNTS,**dict.fromkeys(YES,True),**dict.fromkeys(NO,False))
+        return p,tr,q,c,key
+    def test_authenticated_nonexportable_exact_tuple(self):
+        p,tr,q,c,k=self.provenance_fixture()
+        self.assertEqual(authenticated_script_keys(p,tr,q,c,c),frozenset((k,)))
+    def test_nonexportable_projection_missing_auth(self):
+        p,tr,q,c,k=self.provenance_fixture();q["diagnostic_original_monoscript_bytes_authenticated"]=False
+        with self.assertRaisesRegex(ValueError,"nonexportable_projection"):authenticated_script_keys(p,tr,q,c,c)
+    def test_nonexportable_compiled_receipt_rejects_runtime(self):
+        p,tr,q,c,k=self.provenance_fixture()
+        with self.assertRaises(ValueError):authenticated_script_keys(p,tr,q,dict(c,original_runtime_binding_verified=True),c)
+    def test_nonexportable_wrong_trace_type(self):
+        p,tr,q,c,k=self.provenance_fixture();tr["objects"][0]["class_id"]=72
+        with self.assertRaises(ValueError):authenticated_script_keys(p,tr,q,c,c)
+    def test_nonexportable_duplicate_trace_rejected(self):
+        p,tr,q,c,k=self.provenance_fixture();tr["objects"].append(tr["objects"][0])
+        with self.assertRaises(ValueError):authenticated_script_keys(p,tr,q,c,c)
+    def test_nonexportable_flag_not_exact_false(self):
+        p,tr,q,c,k=self.provenance_fixture();tr["objects"][0]["exportable"]=None
+        with self.assertRaises(ValueError):authenticated_script_keys(p,tr,q,c,c)
+    def test_nonexportable_unrelated_row_stays_opaque(self):
+        p,tr,q,c,k=self.provenance_fixture();auth=authenticated_script_keys(p,tr,q,c,c)
+        with tempfile.TemporaryDirectory() as d:
+            r=Path(d);a=r/"fixture.cs";a.write_text("class Fixture {}");m=r/"fixture.cs.meta";m.write_text("guid: authored\n")
+            index=lineage_index(tr);meta={k[0]:[m]};known={k:(2,"fixture.cs",115)}
+            self.assertEqual(classify(k,index,meta,known,r),(2,3,1,0))
+            self.assertEqual(classify(k,index,meta,known,r,auth),(2,3,1,3))
+            self.assertEqual(classify(k,index,meta,{k:(2,"other.cs",115)},r,auth),(2,3,1,0))
+            other=("b"*32,k[1],3)
+            self.assertEqual(classify(other,{other:index[k]},{other[0]:[m]},{other:(2,"fixture.cs",115)},r,auth),(2,3,1,0))
+    def test_nonexportable_known_boundary_keeps_trace_opaque(self):
+        k=("a"*32,7200000,2);r=("b"*32,11500000,3);o=("c"*32,11500000,3)
+        q=partition(Counter({k:9,r:9,o:4}),{k:(4,3,7,1),r:(2,3,1,3),o:(2,3,1,0)})
+        known_boundary(q)
+        self.assertEqual(q["occurrence_partitions"][0],[0,0,13,0,9])
+        self.assertEqual(q["occurrence_partitions"][3],[4,9,0,9])
+        self.assertEqual(q["type_destination_occurrence_matrix"][1][1],13)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--selftest",action="store_true")
-    for k in ("project","scratch","trace","prior-receipt","frontier-receipt","replay","output"):
+    for k in ("project","scratch","trace","prior-receipt","frontier-receipt","replay","projection-receipt","script-result","output"):
         p.add_argument("--"+k,type=Path)
     p.add_argument("--run");a=p.parse_args()
     if a.selftest:
         r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
         if r.wasSuccessful():print("GT_G4_EXTERNAL_POINTER_CONTROLS_PASS="+str(r.testsRun))
         return 0 if r.wasSuccessful() else 2
-    need(all(getattr(a,k.replace("-","_")) is not None for k in ("project","scratch","trace","prior-receipt","frontier-receipt","replay","output","run")),"args")
+    need(all(getattr(a,k.replace("-","_")) is not None for k in ("project","scratch","trace","prior-receipt","frontier-receipt","replay","projection-receipt","script-result","output","run")),"args")
     q=observe(a)
     with a.output.open("x",encoding="utf-8") as f:json.dump(q,f,sort_keys=True)
     print("GT_G4_ORIGINAL_EXTERNAL_POINTER_BOUNDARY "+json.dumps(q,sort_keys=True))
