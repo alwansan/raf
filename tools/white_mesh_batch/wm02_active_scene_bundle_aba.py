@@ -136,6 +136,26 @@ def prepare(a,o):
     o.update(status="PREPARED_WM02_ACTIVE_BUNDLE_ABA",phase="complete",reference_catalog_pairs=31,
         material_pointer_only_patch=True,aba_input_sha256=sha((active.PRIVATE/"aba-input.json").read_bytes()))
 
+IMPORT_CHECKS=("input_hash_exact","meta_hash_exact","import_returned","shader_loaded","asset_guid_exact","local_id_exact","shader_name_exact","property_count_exact","editor_supported")
+SCENE_CHECKS=("scene_loaded","renderer_filter_exact","material_shader_exact","material_id_exact","mesh_id_exact","geometry_counts_exact","hierarchy_layer_exact","world_within_tolerance","saved_slots_exact")
+SCENE_PHASES=("scene_open","material_mesh_identity","geometry_counts","hierarchy_world","saved_material_slots","complete")
+
+def editor_checks(q):
+    # Copy only bounded counters and booleans; no private asset names,
+    # GUIDs, shader error text or actual material values enter receipts.
+    ic=q["import_checks"];need(all(type(ic[k]) is bool for k in IMPORT_CHECKS))
+    need(type(ic["editor_pass_count"]) is int and -1<=ic["editor_pass_count"]<=64)
+    need(type(ic["editor_shader_errors"]) is int and -1<=ic["editor_shader_errors"]<=32768)
+    rows=q["scene_checks"];need(type(rows) is list and [r["arm"] for r in rows] in ([],["B"],["B","A_rollback"]))
+    result=[]
+    for r in rows:
+        need(r["check"] in SCENE_PHASES and all(type(r[k]) is bool for k in SCENE_CHECKS))
+        need(r["expected_slots"]==5 and type(r["saved_slot_count"]) is int and -1<=r["saved_slot_count"]<=4096)
+        need(all(type(r[k]) is int and 0<=r[k]<=5 for k in ("saved_slot_matches","exposed_slot_count")))
+        need(r["saved_slots_exact"]==(r["saved_slot_matches"]==r["saved_slot_count"]==5))
+        result.append({k:r[k] for k in ("arm","check",*SCENE_CHECKS,"expected_slots","saved_slot_count","saved_slot_matches","exposed_slot_count")})
+    return dict(candidate_import_checks={k:ic[k] for k in (*IMPORT_CHECKS,"editor_pass_count","editor_shader_errors")},candidate_scene_checks=result)
+
 def verify(a,o):
     s=stage_gate(a);prep=load(a.prepare);need(prep["status"]=="PREPARED_WM02_ACTIVE_BUNDLE_ABA" and prep["run_id"]==a.run_id)
     plan_path=active.PRIVATE/"aba-input.json";need(sha(plan_path.read_bytes())==prep["aba_input_sha256"])
@@ -146,6 +166,7 @@ def verify(a,o):
     need(base["wm02_active_baseline_bundle_admitted"])
     q=load(active.PRIVATE/"aba-build.json");need(q["run_id"]==a.run_id and q["input_sha256"]==prep["aba_input_sha256"])
     o.update(editor_aba_phase=q["phase"],editor_aba_failure_category=q.get("failure_category",""),editor_aba_arms_built=len(q.get("arms") or []),editor_aba_original_files_restored=q["restored"])
+    o.update(editor_checks(q))
     if not q["complete"]:
         o.update(status=OBSERVED,phase="editor_aba_not_complete",admitted=False);return
     need(q["restored"] and tuple(z["name"] for z in q["arms"])==contract.NAMES)
@@ -187,6 +208,13 @@ class Controls(unittest.TestCase):
         self.assertTrue(exact_shader_pointer(p,owner,4800000,g))
         for bad in (dict(p,fileID="4800000"),dict(p,type="3"),dict(p,type=2),dict(p,fileID=True),dict(p,guid=1),dict(p,extra=1),dict(p,guid="b2"*16)):
             with self.assertRaises(ValueError):exact_shader_pointer(bad,owner,4800000,g)
+    def test_bounded_editor_checks(self):
+        ic={k:True for k in IMPORT_CHECKS}|dict(editor_pass_count=4,editor_shader_errors=0)
+        row={k:True for k in SCENE_CHECKS}|dict(arm="B",check="complete",expected_slots=5,saved_slot_count=5,saved_slot_matches=5,exposed_slot_count=5)
+        q=dict(import_checks=ic,scene_checks=[row])
+        self.assertEqual(editor_checks(q)["candidate_scene_checks"][0]["saved_slot_matches"],5)
+        q["scene_checks"][0]["saved_slot_count"]=6
+        with self.assertRaises(ValueError):editor_checks(q)
     def test_pointer_patch(self):
         g="a1"*16;ng="b2"*16;p=dict(material_id=2100000,material_guid="c3"*16,shader_id=4800000,shader_guid=g)
         raw=("%YAML 1.1\n--- !u!21 &2100000\nMaterial:\n  m_Shader: {fileID: 4800000, guid: "+g+", type: 3}\n  m_Name: test\n").encode()
