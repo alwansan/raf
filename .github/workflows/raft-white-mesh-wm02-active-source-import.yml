@@ -70,8 +70,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
-          python3 -m py_compile tools/white_mesh_batch/wm02_two_provider_resource_contrast.py tools/white_mesh_batch/wm02_candidate_geometry_gate.py tools/white_mesh_batch/wm02_augmented_candidate_resource_geometry.py tools/white_mesh_batch/wm02_active_source_import.py tools/white_mesh_batch/wm01_scene_import_stage.py
-          python3 -B -m unittest tools.white_mesh_batch.wm02_two_provider_resource_contrast tools.white_mesh_batch.wm02_candidate_geometry_gate tools.white_mesh_batch.wm02_augmented_candidate_resource_geometry tools.white_mesh_batch.wm02_active_source_import -v
+          python3 -m py_compile tools/white_mesh_batch/wm02_two_provider_resource_contrast.py tools/white_mesh_batch/wm02_candidate_geometry_gate.py tools/white_mesh_batch/wm02_augmented_candidate_resource_geometry.py tools/white_mesh_batch/wm02_active_source_import.py tools/white_mesh_batch/wm01_scene_import_stage.py tools/white_mesh_batch/wm02_active_hierarchy_drift_census.py
+          python3 -B -m unittest tools.white_mesh_batch.wm02_two_provider_resource_contrast tools.white_mesh_batch.wm02_candidate_geometry_gate tools.white_mesh_batch.wm02_augmented_candidate_resource_geometry tools.white_mesh_batch.wm02_active_source_import tools.white_mesh_batch.wm02_active_hierarchy_drift_census -v
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 15 * 1024**3"
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
@@ -169,7 +169,7 @@ jobs:
             test -x "$(cat /opt/gt-real-unity-editor)"
             test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
           '
-      - name: Stage bounded original-derived active scene after exact source/export ancestry and texture checks
+      - name: Stage active scene with proven signed-zero-only exact matrices and texture checks
         id: wm02_stage
         run: |
           set -euo pipefail
