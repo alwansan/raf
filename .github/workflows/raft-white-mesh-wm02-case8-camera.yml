@@ -1,6 +1,9 @@
 name: WHITE MESH WM02 case8 opposite camera direction actual contrast
 on:
-  # Manual-only until the final untouched tranche starts; preserve pending slot.
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-case8-camera.yml
   workflow_dispatch:
 permissions:
   contents: read
