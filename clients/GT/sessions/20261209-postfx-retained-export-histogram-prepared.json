@@ -1,0 +1,25 @@
+{
+  "status": "PREPARED_POSTFX_RETAINED_EXPORT_HISTOGRAM",
+  "date": "2026-12-09",
+  "base": "4ec5ecda342479ab29be617dea35ffd38f887f9c",
+  "workflow": ".github/workflows/raft-gt-postfx-retained-export-histogram.yml",
+  "source": "scripts/gt_postfx_histogram_same_export.py",
+  "actual_wiring_receipt": "clients/GT/sessions/20261209-postfx-native-integration-actual-48230425599.json",
+  "actual_wiring_receipt_blob": "567aa4d509d3f3d62e8e6a5d1833c4b5000631f1",
+  "actual_editor_receipt": "clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json",
+  "scope": "One fresh authentic 134-file export, same native strict retained shader command with disposable root substitutions, 14 shader exact retention/metadata/no fallback, then independently authenticate 9 original ComputeShader object digests in three owners and one exact EyeHistogram class72 source→same-instance type2/fileID7200000/meta/YAML. Verify official two kernel names and order separately, exact includes, existing compute restore helper, whole-project planned delta, old/backup/importer GUID, unique resource path. No new Unity compile or full native build; not actual game/semantic parity or imported compute local file ID. Preserve safe partial retained aggregate if subsequent migration fails. No original data published.",
+  "planned_new_controls": 8,
+  "retained_controls": [
+    12,
+    16,
+    11,
+    7,
+    14,
+    9
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

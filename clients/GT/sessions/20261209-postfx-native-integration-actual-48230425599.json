@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_NATIVE_EXACT_POSTFX_SOURCE_WIRING_GUARD_PASS",
+  "date": "2026-12-09",
+  "run": 48230425599,
+  "job": 148052577696,
+  "head": "4ec5ecda342479ab29be617dea35ffd38f887f9c",
+  "conclusion": "success",
+  "controls_passed": [
+    7,
+    14,
+    6,
+    3,
+    9
+  ],
+  "total_passed": 39,
+  "plan_guard": 48230425613,
+  "runner_guard": 48230425383,
+  "zip2_guard": 48230425414,
+  "all_commit_workflows_success": 17,
+  "native_workflow_blob": "090a428bd1b9db6157e5729c239632567cc2acad",
+  "installer_blob": "7bf7fe5dd8a2015ea6684f1449e0eda7387870c1",
+  "transaction_blob": "f2fd789f4823dc4f28db142d2f863f690f8572b3",
+  "actual_observed": true,
+  "native_source_wired": true,
+  "actual_retained_original_install": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
