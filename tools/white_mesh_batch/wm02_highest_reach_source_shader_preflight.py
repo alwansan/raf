@@ -55,7 +55,7 @@ def classify_material(row,env,refs,physical,states):
     ready=bool(complete and all(states[k][0] in storage.READY for k in refs))
     return exact,complete,ready
 
-def inspect(project,w,t,target,matches,hits,stats,details,progress,*,extra):
+def inspect(project,w,t,target,matches,hits,stats,details,progress,*,extra,contrast_hook=None):
     old=history();src=details["source"];folder=src.a.original/"Raft_Data"
     staged={p.name for p in folder.iterdir() if p.is_file() and not p.is_symlink() and "Raft_Data/"+p.name in src.records and not p.name.endswith((".resS",".resource"))}
     snap=tx.transfer.inventory(project)
@@ -163,6 +163,10 @@ def inspect(project,w,t,target,matches,hits,stats,details,progress,*,extra):
                wm02_texture2d_nonnull_memberships=types["texture2d"],wm02_nontexture2d_or_unresolved_memberships=sum(v for key,v in types.items() if key!="texture2d"),
                wm02_source_shader_unique=True,wm02_inventory_exact=True,wm02_additional_provider_acquired=False,
                wm02_actual_white_defect_verified=False,wm02_original_shader_program_parity_verified=False,wm02_gt_exact_identity_crosscheck_complete=False)
+    if contrast_hook is not None:
+        need(callable(contrast_hook))
+        contrast_hook(src,project,w,b,t,k,selected,refs,weights,physical,states,trace,dict(out)|profile)
+        need(tx.transfer.inventory(project)==snap and path.read_bytes()==raw)
     return dict(out)|profile
 
 def main():
