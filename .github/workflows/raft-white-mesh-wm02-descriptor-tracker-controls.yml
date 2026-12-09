@@ -1,0 +1,67 @@
+name: WHITE MESH WM02 descriptor reference tracker controls
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-descriptor-tracker-controls.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm02-descriptor-tracker-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch/wm02_descriptor_calibration
+            clients/WHITE_MESH/actual-48402400759.json
+      - name: Authenticate actual authored Vulkan timing receipt and run tracker controls
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-48402400759.json").read_text())
+          q=p["observation"]
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"])==(48402400759,148655371763,"8ddc0950d62c4d0a7521886f3ec7d70a630218df","success",7)
+          assert p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16333827601 and p["artifact"]["sha256"]=="85c0cb0683dd019aab1420e7365626098cde3e1d8c475580d41d44eb311b870e"
+          assert q["status"]=="OBSERVED_AUTHORED_VULKAN_DYNAMIC_UBO_CALIBRATION" and q["exact_gpu_readback_words"]==8 and q["validation_errors"]==0
+          assert q["post_record_pre_submit_host_write_observed"] and q["input_host_coherent"] and not q["layer_interception_verified"] and not q["actual_case2_values_verified"]
+          PY
+          tmp="$RUNNER_TEMP/wm02-descriptor-tracker-controls"
+          mkdir -m 700 "$tmp"
+          g++ -std=c++17 -O1 -g -Wall -Wextra -Wno-missing-field-initializers -Werror -fsanitize=address,undefined -fno-omit-frame-pointer tools/white_mesh_batch/wm02_descriptor_calibration/tracker_controls.cpp -o "$tmp/controls"
+          ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 timeout 30s "$tmp/controls" | tee "$tmp/log"
+          python3 - "$tmp" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);lines=(p/"log").read_text().splitlines()
+          assert len(lines)==1 and lines[0].startswith("WM02_DESCRIPTOR_TRACKER_CONTROLS ")
+          q=json.loads(lines[0].split(" ",1)[1])
+          assert q["status"]=="AUTHORED_WM02_DESCRIPTOR_TRACKER_CONTROLS" and q["controls"]==18 and q["failures"]==0
+          assert all(q[k] is True for k in ("generation_reuse_rejected","dynamic_array_order_verified","post_record_host_mutation_snapshot_verified","uninitialized_and_opaque_not_zero","noncoherent_rejected"))
+          assert all(q[k] is False for k in ("vulkan_interception_verified","actual_gpu_values_verified","game_runtime","XAPK"))
+          (p/"receipt.json").write_text(json.dumps(q,sort_keys=True)+"\n")
+          PY
+      - name: Publish only authored control receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm02-descriptor-tracker-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm02-descriptor-tracker-controls/receipt.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wm02-descriptor-tracker-controls"
