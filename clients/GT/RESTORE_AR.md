@@ -275,6 +275,9 @@
 
 - **G5/P08 vendor byte provenance PREPARED** [الإيصال](sessions/20261209-volumetric-vendor-byte-provenance-prepared.json):56 retained+10 new controls،6 private lifecycle snapshots،vendor فقط دون ZIP2 أو إعادة standalone/hybrid،exact/missing/BOM-EOL/text/nonUTF8 partition،private input exact وstrict gate unchanged؛لا إنتاج/game/device/XAPK،G0–G6 مفتوحة. commit `753a51aef550aa1821643f3bff615d59ba66ac9a`؛actual CI required.
 
+
+- **G5/P08 vendor byte provenance ACTUAL PASS** [48297896131/job148282057342](https://github.com/alwansan/raf/actions/runs/48297896131)،head753a51ae،artifact16281331912،[الإيصال](sessions/20261209-volumetric-vendor-byte-provenance-actual-48297896131.json):10 controls+6 snapshots،private inputs6/6 exact،first divergence ImportAsset (17364→17445B،+81 text_changed لا BOM/EOL فقط)،remaining sizes same لا exact identity،manifest+17127B bundle/0 compiler errors لكن source gate rejects/exit1،cleanup+runner48297895652 PASS. التالي import-only vendor hypothesis exact 3 legacy MVP replacements+upgrade note،no bundle/ZIP2/hybrid repeat or gate relaxation. G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
