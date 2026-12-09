@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_NUMERIC_COMPARISON",
+  "date": "2026-12-09",
+  "base": "e434ecf7704d941d83d68d64ee570e454b245815",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-numeric-comparison.yml",
+  "source": "tools/gt_postfx_histogram_numeric_comparison/audit.py",
+  "runner": "tools/gt_postfx_histogram_numeric_comparison/dispatch.cpp",
+  "reset_receipt": "clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json",
+  "original_kernel_receipt_blob": "82eecbfefe91db38e3f8431d2db1edb511fb310a",
+  "official_receipt_blob": "8eaad09157dfc8a9d305820fb84a565da153fee3",
+  "scope": "New numerical goal, not another static census. Rebuild only official compute Android bundle in pinned Unity to retrieve prior exact gather SPIR-V hash (private artifact scrubbed); reauthenticate 3 original compute owners and 9 objects, one original gather DXBC; explicit original descriptor mapping and direct/roundtrip validated, strict three-resource reflection, bounded CPU Vulkan ICD dispatch 4 input/seed/initial workloads x 3 modules. Compare 64 uint bins privately, aggregate differences incl nonzero initial; report mismatch without claiming pass parity. Six authored controls; no runtime alias/zero proof, device or game build, no XAPK. Exact original/vendor parameter member semantics not claimed; inject known 16-byte test constants, fail closed on unsupported layout.",
+  "planned_controls": 6,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
