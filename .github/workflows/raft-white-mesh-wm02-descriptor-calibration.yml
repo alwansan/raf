@@ -1,0 +1,73 @@
+name: WHITE MESH WM02 authored Vulkan dynamic UBO descriptor calibration
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-descriptor-calibration.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm02-descriptor-calibration-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  calibration:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch/wm02_descriptor_calibration
+      - name: Build authored shader and run real Vulkan UBO calibration
+        run: |
+          set -euo pipefail
+          umask 077
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers glslang-tools spirv-tools
+          root=tools/white_mesh_batch/wm02_descriptor_calibration
+          tmp="$RUNNER_TEMP/wm02-descriptor-calibration"
+          mkdir -m 700 "$tmp"
+          glslangValidator -V --target-env vulkan1.1 "$root/read.comp" -o "$tmp/read.spv"
+          spirv-val --target-env vulkan1.1 "$tmp/read.spv"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$root/canary.cpp" -lvulkan -o "$tmp/canary"
+          shopt -s nullglob
+          icds=(/usr/share/vulkan/icd.d/lvp_icd*.json)
+          test "${#icds[@]}" -eq 1
+          export VK_ICD_FILENAMES="${icds[0]}"
+          unset VK_DRIVER_FILES VK_INSTANCE_LAYERS VK_LAYER_PATH VK_ADD_LAYER_PATH
+          timeout 60s "$tmp/canary" "$tmp/read.spv" | tee "$tmp/result.log"
+          python3 - "$tmp" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);lines=(p/"result.log").read_text().splitlines()
+          assert len(lines)==1 and lines[0].startswith("WM02_DESCRIPTOR_CALIBRATION ")
+          q=json.loads(lines[0].split(" ",1)[1])
+          assert q["status"]=="OBSERVED_AUTHORED_VULKAN_DYNAMIC_UBO_CALIBRATION"
+          assert (q["dispatches"],q["exact_gpu_readback_words"],q["descriptor_copies"])==(2,8,2)
+          assert all(q[k] is True for k in ("copied_set_base_retained","updated_original_base_observed","nonzero_buffer_memory_binding","base_plus_dynamic_offset_verified","post_record_pre_submit_host_write_observed","record_time_values_rejected","lavapipe","khronos_validation_enabled"))
+          assert q["validation_errors"]==0
+          assert q["explicit_input_flush"] is not q["input_host_coherent"]
+          assert q["explicit_output_invalidate"] is not q["output_host_coherent"]
+          assert all(q[k] is False for k in ("layer_interception_verified","android_runtime","actual_case2_values_verified","game_runtime","XAPK"))
+          (p/"receipt.json").write_text(json.dumps(q,sort_keys=True)+"\n")
+          PY
+      - name: Publish only authored calibration counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm02-descriptor-calibration-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm02-descriptor-calibration/receipt.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wm02-descriptor-calibration"
