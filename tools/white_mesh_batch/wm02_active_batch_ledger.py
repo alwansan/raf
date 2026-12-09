@@ -40,7 +40,8 @@ def next_selection(rows,excluded,limit=3):
     allowed=[dict(r,status="packet_unproved") if r["ordinal"] in excluded else r for r in rows]
     return trial.choose(allowed,allowed,limit)
 
-def case_evidence(run,index,prepared,verified,observed):
+def case_evidence(run,index,prepared,verified,observed,*,allow_mixed=False):
+    need(type(allow_mixed) is bool)
     for r in (prepared,verified,observed):
         if r:need(r["run_id"]==run and r["case_index"]==index)
     p=prepared.get("status")=="PREPARED_WM02_ACTIVE_BUNDLE_ABA" and prepared.get("phase")=="complete"
@@ -56,7 +57,7 @@ def case_evidence(run,index,prepared,verified,observed):
     need(all(observed[k] is True for k in ("all_bindings_stable","exact_repeat_rollback","transport_clean_exit","transport_four_input_byte_comparisons")))
     need(all(observed[k] is False for k in ("game_runtime","white_mesh_repair_verified","physical_phone","original_lighting_verified","actual_route_capture","XAPK")))
     rows=observed["views"];need([r["view"] for r in rows]==[0,1])
-    changed=white=0;stable=0
+    changed=white=0;stable=reported_stable=black=0
     for r in rows:
         a,b,c=r["baseline"],r["candidate"],r["coverage"]
         count=c["baseline_white_to_candidate_chromatic_same_pixel"]
@@ -67,16 +68,26 @@ def case_evidence(run,index,prepared,verified,observed):
         need(type(c["baseline_union"]) is int and type(c["candidate_union"]) is int and 0<=c["baseline_union"]<=16384 and 0<=c["candidate_union"]<=16384)
         need(r["repeat_and_rollback_exact"] is True)
         if r["classification"]=="WHITE_TO_CHROMATIC_WITH_STABLE_COLOR_CONTRIBUTION":
-            need(count>0 and c["dual_background_union_mask_equal"] is True and c["baseline_union"]==c["candidate_union"] and not c["baseline_white_to_candidate_black_same_pixel"] and not c["baseline_white_to_candidate_unobserved"])
-            stable+=1
-        white+=total;changed+=count
-    need(observed["stable_white_to_chromatic_views"]==stable)
+            need(count>0 and c["dual_background_union_mask_equal"] is True and c["baseline_union"]==c["candidate_union"] and not c["baseline_white_to_candidate_unobserved"])
+            reported_stable+=1
+            if c["baseline_white_to_candidate_black_same_pixel"]:
+                # Legacy label uses the black-background raster and does not
+                # exclude exact-black contribution recovered on white.
+                # Preserve the reported label; never count it as strict color.
+                need(allow_mixed)
+            else:stable+=1
+        white+=total;changed+=count;black+=c["baseline_white_to_candidate_black_same_pixel"]
+    need(observed["stable_white_to_chromatic_views"]==reported_stable)
     need(observed["candidate_no_magenta"]==all(r["candidate"]["magenta_like"]==0 for r in rows))
     visible=all(r["coverage"]["candidate_union"]>0 for r in rows)
     need(observed["android_runtime_draw_verified"] is visible)
     state=("stable_white_to_chromatic" if visible and stable>0 and observed["candidate_no_magenta"] else
            "draw_observed_other" if visible else "not_visible_both_views")
-    return dict(ordinal=index,state=state,frames=48,white_to_chromatic_positions=changed,baseline_white_positions=white,stable_views=stable,visible_both_views=visible)
+    if allow_mixed and black:
+        state="mixed_chromatic_and_black" if changed else "white_to_black_observed"
+    result=dict(ordinal=index,state=state,frames=48,white_to_chromatic_positions=changed,baseline_white_positions=white,stable_views=stable,visible_both_views=visible)
+    if allow_mixed:result.update(reported_color_label_views=reported_stable,strict_no_black_color_views=stable)
+    return result
 
 def reconcile(s,plan,summary,receipts,run):
     rows=scope_projection(s,run)
