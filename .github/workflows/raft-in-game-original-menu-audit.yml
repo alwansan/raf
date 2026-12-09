@@ -214,7 +214,8 @@ jobs:
           set -euo pipefail
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs)" = 7f2cd3850f154f1269a1e97dd5a7f3cacb077db1
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuReceiverAuditProbe.cs)" = e80ce4de664d252405195bb8704847f8e1769e55
-          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofOriginalMenuAuditEntry.cs)" = 80671480abb3758ae65a96d29eac2ec8d6812413
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofOriginalMenuSignatureEntry.cs)" = 0f0771b549300ff3b9f368d9825f7171b5bfea76
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs)" = d06e87ac683a59b7aa83e52e280ae90588f0fe66
           python3 -B - <<'PY'
           import json
           from pathlib import Path
@@ -227,7 +228,17 @@ jobs:
           assert previous['conclusion']=='success'
           prior=previous['menu_build']
           assert prior['matching_buttons']==1 and prior['admitted_receivers']==0 and prior['annotations']==0
-          print('RAFT_INDEPENDENT_ORIGINAL_MENU_AUDIT_NEED fixture12=true previousOriginalMenuRejected=true noPlayerBuild=true')
+          original=json.loads((p/'menu-original-48373504255.json').read_text())
+          assert original['run']==48373504255 and original['job']==148551856598 and original['conclusion']=='success'
+          a=original['audit']
+          assert a['admitted'] and a['gate_counts']=={'METHOD_SIGNATURE':1} and a['listener_count_histogram']=={'1':1}
+          assert a['summary']=={'scenes':40,'matched':1,'admitted':0,'unavailable':0,'preloaded':0,'dirty':0}
+          s=json.loads((p/'menu-signature-48399562107.json').read_text())
+          assert s['run']==48399562107 and s['job']==148645193017 and s['conclusion']=='success' and s['host_tests']==58 and s['editor']['exit_code']==0
+          assert s['signature']['malformed']==0 and len(s['signature']['rows'])==13 and s['signature']['fixture_only']
+          assert [x[0] for x in s['signature']['rows']]==['MISSING','VOID','EVENT','INT','WRONG_MODE','OBJECT','FLOAT','STRING','BOOL','OVERLOAD','OFF','CROSS_SCENE','DUPLICATE']
+          assert sum(x[1]=='EXACT_MODE_SIGNATURE' and x[3]=='1' and x[-2:]==['1','1'] for x in s['signature']['rows'])==7
+          print('RAFT_INDEPENDENT_ORIGINAL_MENU_SIGNATURE_NEED fixture13=true originalSignatureRejected=true noPlayerBuild=true')
           PY
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
@@ -405,7 +416,7 @@ jobs:
           test ! -e "$root/Assets/RaftIndependentProof"
           mkdir -p "$root/Assets/RaftIndependentProof/Editor"
           cp clients/IN_GAME_PROOF/RaftProofMenuRoute.cs "$root/Assets/RaftIndependentProof/"
-          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs clients/IN_GAME_PROOF/RaftProofOriginalMenuAuditEntry.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs clients/IN_GAME_PROOF/RaftProofOriginalMenuSignatureEntry.cs "$root/Assets/RaftIndependentProof/Editor/"
           test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofBuildEntry.cs"
           test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuReceiverAuditProbe.cs"
           test ! -e proof-native-project && test ! -e proof-native-private
@@ -474,10 +485,21 @@ jobs:
           kinds=set('PASS LABEL CLICK_MISSING LISTENER_COUNT TARGET_MONOBEHAVIOUR METHOD_NAME RECEIVER_ASSEMBLY LISTENER_IDENTITY LISTENER_OFF METHOD_SIGNATURE RECEIVER_SCENE PERSISTENT_ASSET SERIALIZED_CALL_ARRAY SERIALIZED_FIELDS SERIALIZED_TARGET SERIALIZED_METHOD SERIALIZED_MODE MONOSCRIPT_CLASS SCRIPT_PATH SCRIPT_FILE SCRIPT_IDENTITY UNAVAILABLE PARITY_MISMATCH'.split())
           row=re.compile(r'RAFT_MENU_ORIGINAL_AUDIT_ROW run=([0-9]+-[0-9]+) gate=([A-Z_]+) listeners=(-1|[0-9]{1,6})')
           summary=re.compile(r'RAFT_MENU_ORIGINAL_AUDIT_SUMMARY run=([0-9]+-[0-9]+) scenes=([0-9]{1,2}) matched=([0-9]{1,3}) admitted=([0-9]{1,3}) unavailable=([0-9]{1,3}) preloaded=([0-9]{1,2}) dirty=([0-9]{1,2}) scene_bytes_unchanged=true build_player=false event_invoked=false')
-          sdk=bad=wrong=0;rows=[];sums=[]
+          signature=re.compile(r'RAFT_MENU_ORIGINAL_SIGNATURE_ROW run=([0-9]+-[0-9]+) gate=([A-Z_]+) mode=([A-Z_]+) compatible=(-1|[0-9]{1,4}) legacy=(-1|[0-9]{1,4}) named=(-1|[0-9]{1,4}) unity=([01]) script=([01])')
+          sig_gates=set('UNAVAILABLE LABEL LISTENER_COUNT TARGET METHOD_NAME LISTENER_STATE RECEIVER_SCENE RECEIVER_ASSEMBLY SERIALIZED_CALL SERIALIZED_MODE OBJECT_MODE_UNSUPPORTED SERIALIZED_ARGUMENT NO_EXACT_SIGNATURE AMBIGUOUS_SIGNATURE UNITY_RESOLUTION SCRIPT_IDENTITY EXACT_MODE_SIGNATURE'.split())
+          sig_modes=set('UNOBSERVED EVENT_DEFINED VOID INT FLOAT STRING BOOL OBJECT UNKNOWN'.split())
+          sdk=bad=wrong=0;rows=[];sums=[];sig=[]
           log=d/'editor.log'
           for line in bounded_lines(log) if log.is_file() else ():
               line=line.strip()
+              if line.startswith('RAFT_MENU_ORIGINAL_SIGNATURE_ROW'):
+                  m=signature.fullmatch(line)
+                  if not m or m[2] not in sig_gates or m[3] not in sig_modes or len(sig)>=128:
+                      bad+=1;continue
+                  if m[1]!=run:
+                      wrong+=1;continue
+                  sig.append(dict(gate=m[2],mode=m[3],compatible=int(m[4]),legacy=int(m[5]),named=int(m[6]),unity_exact=m[7]=='1',original_script=m[8]=='1'))
+                  continue
               if not line.startswith('RAFT_MENU_ORIGINAL_AUDIT_'):continue
               if line=='RAFT_MENU_ORIGINAL_AUDIT_SDK run='+run+' validated=true':
                   sdk+=1;continue
@@ -497,9 +519,13 @@ jobs:
           result=sums[0] if len(sums)==1 else None
           ok=bool(q['exit_code']==0 and sdk==1 and not(bad or wrong) and result and result['scenes']==40 and result['matched']==len(rows) and result['admitted']==counts['PASS'] and result['unavailable']==counts['UNAVAILABLE']+counts['PARITY_MISMATCH'] and result['preloaded']<=40 and result['dirty']<=40)
           receipt=dict(run_id=run,original_project=True,editor_only=True,owner_sdk_validation_markers=sdk,summary=result,gate_counts=dict(counts),listener_count_histogram=dict(collections.Counter(str(x['listener_count']) for x in rows)),malformed=bad,wrong_run=wrong,admitted=ok,build_copy_observed=False,game_runtime=False,build_player=False,event_invoked=False,white_mesh_repair_verified=False)
+          sig_ok=bool(ok and len(sig)==len(rows)==1 and counts=={'METHOD_SIGNATURE':1} and rows[0]['listener_count']==1 and result['dirty']==result['preloaded']==0 and sig[0]['gate']!='UNAVAILABLE')
+          signature_receipt=dict(run_id=run,original_project=True,editor_only=True,admitted=sig_ok,signature=sig if sig_ok else [],old_gate_reproduced=counts=={'METHOD_SIGNATURE':1},game_runtime=False,build_player=False,event_invoked=False,white_mesh_repair_verified=False)
+          (out/'original-menu-signature-safe.json').write_text(json.dumps(signature_receipt,sort_keys=True)+'\n')
+          print('RAFT_INDEPENDENT_ORIGINAL_MENU_SIGNATURE '+json.dumps(signature_receipt,sort_keys=True))
           (out/'original-menu-audit-safe.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
           print('RAFT_INDEPENDENT_ORIGINAL_MENU_AUDIT '+json.dumps(receipt,sort_keys=True))
-          assert ok
+          assert ok and sig_ok
           assert not any(d.rglob('*.apk')) and not any(d.rglob('*.obb'))
           PY
           test '${{ steps.unity_native.outcome }}' = success
@@ -513,6 +539,7 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/full-project-join.json
             ${{ runner.temp }}/wm01-scope-safe/editor-diagnostics-safe.json
             ${{ runner.temp }}/wm01-scope-safe/original-menu-audit-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/original-menu-signature-safe.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Remove all original inputs, private locator, full project and logs
