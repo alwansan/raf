@@ -1,0 +1,33 @@
+{
+  "run_id": 48337330548,
+  "job_id": 148421856086,
+  "attempt": 1,
+  "head_sha": "3acf5e24c4eed65144de01bb5765f37c914909dd",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 4,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16302407111,
+    "size_bytes": 366,
+    "sha256": "9cc2b69a8e7cfb2c76dcfe68b33718dfc5875730abe0d79b451eae5fb20f6062",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_route_capture": false,
+    "android_runtime_draw_verified": false,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "run_id": null,
+    "status": "AUTHORED_WM02_GUEST_TRANSPORT_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
