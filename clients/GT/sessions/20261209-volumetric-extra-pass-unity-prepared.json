@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_ORIGINAL_VOLUMETRIC_EXTRA_PASS_UNITY_SHADER_BUNDLES",
+  "date": "2026-12-09",
+  "prior_actual_run": 48289326016,
+  "prior_actual_receipt": "clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json",
+  "prior_actual_blob": "917898a6c5765bf1aa783ed6435f01451a3c24f5",
+  "files": {
+    ".github/workflows/raft-gt-volumetric-extra-pass-unity.yml": "29035e103edc371538e8c5c4ae685da5bc1f7697",
+    "tools/gt_volumetric_unity/VolumetricOrdinal12Probe.cs": "3ed875c463f813d3be10dfeeb5b45bd88ec73835",
+    "tools/gt_volumetric_unity/private-editor.sh": "c123874efa0437a39537b90ffd8fa030469811aa",
+    "tools/gt_volumetric_unity/audit.py": "e22e95cc574d6fdf2365f57dd75969542d220b9a"
+  },
+  "retained_controls": 39,
+  "new_controls": 9,
+  "scope": "One exact private integration replay; scoped Unity 2021.3.45f2 Android Vulkan shader-only bundle on standalone1 and hybrid13 arms separately. Original bytes admitted only inside guarded editor method, private log wrapper, source and bundle digest verification, independently decode Vulkan stages per pass and selected zero-keyword ordinal12 SPIR-V validation; fixed diagnostic categories and cleanup. No full player/production/device/runtime visual claim.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

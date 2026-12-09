@@ -263,6 +263,8 @@
 
 - **G5/P08 ordinal12 private integration ACTUAL PASS** [48289326016/job148252324135](https://github.com/alwansan/raf/actions/runs/48289326016/job/148252324135)،head43ed957،artifact16274173930،[الإيصال](sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json):39 controls،14 owners/165 shaders،state16 lines،2 vertex inputs/1 varying،1 original property،standalone1/hybrid13،outside PASS12 unchanged؛original2 textures both in derived4 refs (2 derived-only،0 original-only)،لا runtime binding/pixel proof. Independent/cleanup/guards48289325749/48289325877 PASS؛التالي isolated Unity Android Vulkan shader-only bundle standalone/hybrid مع private logs وserialized stage verification،لا production/player/device/XAPK،G0–G6 مفتوحة.
 
+- **G5/P08 ordinal12 isolated Unity Vulkan shader bundles PREPARED** [الإيصال](sessions/20261209-volumetric-extra-pass-unity-prepared.json):39 retained+9 controls،exact integration replay،Unity2021.3.45f2 Android Vulkan standalone1/hybrid13 arms،private guard/logs،source/bundle SHA،independent serialized VS/FS coverage وselected zero-keyword SPIR-V validation؛لا full player/runtime visual/production/game/device/XAPK،G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
