@@ -1,0 +1,37 @@
+{
+  "status": "PREPARED_G4_ORIGINAL_EXTERNAL_POINTER_BOUNDARY",
+  "date": "2026-12-09",
+  "base": "0d51bd00c3ebdf034085d34c6138f6425d2025c8",
+  "source": "scripts/gt_original_scene_external_pointer_boundary.py",
+  "workflow": ".github/workflows/raft-gt-original-scene-external-pointer-boundary.yml",
+  "prior_closure_run": 47615118116,
+  "prior_closure_blob": "2e681ba6ccf87c5f66a32132ce7cbea3bd2420f0",
+  "prior_frontier_run": 47648827119,
+  "prior_frontier_blob": "47338d01cd3213f2d8973a0be4ab0c6e494dd91e",
+  "parallel_sh_run": 48190996394,
+  "parallel_sh_state": "in_progress; exact authored native window preflight and first original export PASS",
+  "planned_controls": 18,
+  "planned_population": {
+    "scene_count": 3,
+    "visited_documents": 192,
+    "external_occurrences": 31,
+    "type2": 18,
+    "type3": 13,
+    "distinct_per_scene": [
+      3,
+      3,
+      4
+    ]
+  },
+  "scope": "Repeat only the authenticated prior local closure to reconstruct its existing external tuples. Join exact GUID/fileID/type to same export trace and selected meta files; type2 native YAML header/class exact, type3 importer opaque except known script identity already proved by prior exact isolated join. Explicit unknown/ambiguous/missing categories; no new frontier expansion or full-scene dependency/runtime admission, no source identifiers or payload export. Prior 6520 explicit reciprocal frontier pairs remain proved. Existing pinned recovery workflow with independent verification, cleanup, no production edit.",
+  "actual_observed": false,
+  "complete_scene_closure_verified": false,
+  "external_runtime_resolution_verified": false,
+  "projection_authorized": false,
+  "original_scene_loaded": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Check controls and same-export external partition, keep unsupported type3 unresolved, avoid repeated full hierarchy proof. Continue original SH temporal windows independently."
+}
