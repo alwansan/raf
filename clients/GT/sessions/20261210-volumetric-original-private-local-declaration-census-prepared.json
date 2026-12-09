@@ -7,7 +7,20 @@
   "workflow": ".github/workflows/raft-gt-volumetric-original-private-local-declaration-census.yml",
   "workflow_blob": "ae6ced4f4927a7b8083d3a31b9aa0a6e7e20438d",
   "prior_run": 48419329157,
-  "runs_observed": [],
+  "runs_observed": [
+    {
+      "id": 48421071547,
+      "name": "GT BilateralBlur Private local declaration census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48421071340,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
   "scope": "Seven source-free authored Vulkan1.1 controls and two negative type-index controls before original acquisition; exact prior caller interval and shadow replay. Admit only independently typed uninitialized distinct Function variables in entry declaration prologue. Preserve initializer, alias, unknown call, and malformed type blockers. Reconcile hypothetical lane endpoints privately; no actual graph edges applied or production claim.",
   "actual_observed": false,
   "production": false,
