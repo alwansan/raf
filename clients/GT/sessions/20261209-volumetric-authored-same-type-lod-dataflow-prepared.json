@@ -1,0 +1,99 @@
+{
+  "status": "PREPARED_AUTHORED_SAME_TYPE_LOD_DATAFLOW_UBO",
+  "date": "2026-12-09",
+  "head": "0ae77d79ebf4f479d6402691c1978c40f6122724",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-same-type-lod-dataflow.yml",
+  "workflow_blob": "150061e33ba436b6931cd021650c7ea27ff8465f",
+  "source": "tools/gt_volumetric_unity/authored_same_type_lod_dataflow.py",
+  "source_blob": "d31df8b7cb367fd3c48e34ebab9f8b89930f0a70",
+  "editor": "tools/gt_volumetric_unity/AuthoredPackedShaderBatch.cs",
+  "editor_blob": "7afd5cf7258ad693552dfaedc4f7bb3768266543",
+  "prior_run": 48329333644,
+  "prior_receipt_blob": "40ff7046e1acc0394b79d6d4c53845901848e761",
+  "new_controls": 15,
+  "replayed_controls": 58,
+  "scope": "Four independent authored one-pass shader assets, same type 2D, explicit float LOD 0.25/1.25 independently identifies samples via direct SPIR-V graph, declaration and LOD assignment interventions, 12 expected texture/sampler pairs (8 FS+4 VS), 8 expected stage-local single-member UBOs, 24 exact source snapshots and 24 validated routes required. Strict reflection coordinates, exact serialized named common rows, 0x08000000+binding compared without generalization. Unsupported graph/layout rejected. No original acquisition or production modifications.",
+  "observed_runs": [
+    {
+      "id": 48333360041,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48333360754,
+      "name": "GT authored Vulkan same-type LOD dataflow and UBO context (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "observed_jobs": [
+    {
+      "id": 148407598615,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Authenticate calibration inputs and run controls before editor",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Stage only authored fixture and adapt isolated editor harness",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Require existing scoped Unity activation",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Prepare pinned editor image and private log wrapper",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Observe four independent same-type LOD shaders",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Independently decode serialized routes and Vulkan reflection",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Scrub all authored project, logs and bundle bytes",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Publish only bounded observations after cleanup",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
