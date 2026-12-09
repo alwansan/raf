@@ -54,8 +54,8 @@ def select(a,o):
         untouched_ready_pairs_after_selection=5,previous_run_id=HISTORY,
         independently_verified_cross_run_renderer_id=False)
 
-def detailed_evidence(run,index,p,v,g):
-    q=ledger.case_evidence(run,index,p,v,g)
+def detailed_evidence(run,index,p,v,g,*,allow_mixed=False):
+    q=ledger.case_evidence(run,index,p,v,g,allow_mixed=allow_mixed)
     if q["frames"]==0:return q
     rows=g["views"]
     q.update(white_to_black_positions=sum(x["coverage"]["baseline_white_to_candidate_black_same_pixel"] for x in rows),
