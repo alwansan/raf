@@ -49,7 +49,7 @@ def scalar_gate(source,export):
     need("m_Name" in source and all(k in export and source[k]==export[k] for k in fields if k in source))
     return sum(k in source for k in fields)
 
-def inspect(a,o,source,project,w,t,key,matches,hits,details,names,flags,passes,projection,progress):
+def inspect(a,o,source,project,w,t,key,matches,hits,details,names,flags,passes,projection,progress,*,recovered_hook=None):
     base=audit.inspect(source,project,w,t,key,matches,hits,details,names,flags,passes,projection,progress)
     need(base["textureless_physical_closure_exact"]==15 and base["redirect_distinct_source_material_aliases"]==2 and base["redirect_renderer"]["exact_engine_reference_slots"]==13)
     o.update(redirect_contrast_baseline_authenticated=True,redirect_contrast_baseline_exact_slots=13)
@@ -103,10 +103,13 @@ def inspect(a,o,source,project,w,t,key,matches,hits,details,names,flags,passes,p
     progress["phase"]="verify_thirteen_exact_new_external_renderer_pointers"
     rr=audit.renderer_audit(new_project,tt,hits,missing,mp,strict_physical_kind=True)
     need(rr.get("exact_physical_reference_slots",0)==13 and rr.get("renderer_documents_read",0)==13)
+    if recovered_hook is not None:
+        extra=recovered_hook(new_project,ww,tt,matches,hits,new_details,progress)
+        need(type(extra) is dict and not set(extra)&set(o));o.update(extra)
     need(tx.transfer.inventory(project)==snap and tx.transfer.inventory(new_project)==new_snap and single.folder_inventory(source.a.original/"Raft_Data",source.records)==before)
     o.update(redirect_contrast_renderer=rr,redirect_contrast_distinct_export_instances=True,redirect_contrast_both_exports_unchanged=True,redirect_contrast_same_input_rehashed=True,redirect_contrast_additional_providers_acquired=False,redirect_contrast_actual_game_verified=False,redirect_contrast_production_admitted=False)
 
-def main():
+def main(*,extra_history=None,recovered_hook=None,status=STATUS,marker="WM01_TEXTURELESS_REDIRECT_CONTRAST"):
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -114,18 +117,20 @@ def main():
     old=tx.identity_plan;captured={};extra={}
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
-        captured.update(census.observe(src,chosen,o,lambda *args:domain.inspect(*args,projection_hook=lambda *q:inspect(a,extra,*q))))
+        captured.update(census.observe(src,chosen,o,lambda *args:domain.inspect(*args,projection_hook=lambda *q:inspect(a,extra,*q,recovered_hook=recovered_hook))))
         o["phase"]="inherited_source_rehash";return base
     try:
-        history();need(patch.OWNER_ENV not in os.environ and patch.PATH_ENV not in os.environ);tx.identity_plan=hook
+        history()
+        if extra_history is not None:extra_history()
+        need(patch.OWNER_ENV not in os.environ and patch.PATH_ENV not in os.environ);tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and extra["redirect_contrast_same_input_rehashed"])
         need(not set(extra)&set(captured))
-        o.update(captured);o.update(extra);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
+        o.update(captured);o.update(extra);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:o.update(extra);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
-    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_TEXTURELESS_REDIRECT_CONTRAST "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"]==STATUS else 2
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print(marker+" "+json.dumps(o,sort_keys=True))
+    return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
