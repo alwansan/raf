@@ -46,7 +46,7 @@ def reverse_trace(t):
         except Exception:continue
     return rev
 
-def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior):
+def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior,*,ready_packet_hook=None):
     need(len(selected)==3 and len({rk for rk,_ in selected})==3 and 0<len(tex)<=24)
     original=source.a.original;folder=original/"Raft_Data"
     before=single.folder_inventory(folder,source.records)
@@ -106,7 +106,7 @@ def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior):
     rev=reverse_trace(tt)
     rt,_=tx.prior.trace_targets(tt,{rk for rk,_ in selected})
     need(set(rt)=={rk for rk,_ in selected} and all(rev[p]=={k} for k,p in rt.items()))
-    seen={};compared=set();matched=set();ready_rows=set();states=Counter();mismatch=Counter()
+    seen={};compared=set();matched=set();ready_rows=set();states=Counter();mismatch=Counter();ready_packets=[]
     def mesh_hook(q,k,n,size,m):
         ident=id(q)
         if m is None:
@@ -121,7 +121,9 @@ def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior):
     def packet(q,orig,h,c,raw,ego,rr,ff,mm,ix,matptrs,k,project):
         state=ready.hierarchy_state(ready.hierarchy.classify(orig,h,c));states[state]+=1
         alias=all(len(rev[p])==1 and next(iter(rev[p]))[0]==cls for p,cls in ((rr,23),(ff,33),(mm,43)))
-        if ready.packet_ready(q,state) and alias and len(matptrs)==1 and matptrs.get(k)==mp and k==mk:ready_rows.add(id(q))
+        if ready.packet_ready(q,state) and alias and len(matptrs)==1 and matptrs.get(k)==mp and k==mk:
+            ready_rows.add(id(q))
+            if ready_packet_hook is not None:ready_packets.append((q,orig,h,c,raw,ego,rr,ff,mm,ix,matptrs))
     o["phase"]="sample0_exact_original_mesh_and_scene"
     old_stream=new_source.stream;new_source.stream=lambda n:scope.staged_stream(new_source,n)
     try:
@@ -132,10 +134,14 @@ def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior):
     need(q["mesh_geometry_exact"]==len(matched) and ready_rows<=matched)
     material_ok=m["material_saved_values_and_texture_edges_exact"] and m["texture_top_exact"]==m["distinct_nonnull_textures"]==m["same_instance_texture_traces"]==len(tex)
     o.update(sample0_original_provider_descriptors_authenticated=len(seen),sample0_original_geometry_compared=len(compared),sample0_geometry_exact=len(matched),sample0_geometry_mismatch_fields=dict(mismatch),sample0_original_graphs_exact=q["original_renderer_filter_mesh_graphs_exact"],sample0_ordered_material_edges_exact=q["ordered_material_graphs_exact"],sample0_reduced_scene_closure_exact=q["reduced_scene_closure_exact"],sample0_hierarchy_states=dict(states),sample0_texture_top_status=m["texture_top_status"],sample0_texture_top_exact=m["texture_top_exact"],sample0_material_closure_exact=material_ok,sample0_geometry_only_ready=len(ready_rows),sample0_full_source_scene_ready=len(ready_rows) if material_ok else 0,sample0_missing_mesh_providers=q["mesh_missing_provider_count"])
+    if ready_packet_hook is not None:
+        need(material_ok and len(ready_packets)==len(ready_rows)==len(matched)==len(compared)==3 and o["sample0_total_provider_bytes"]==519844496 and o["sample0_texture_count"]==3 and o["sample0_pixel_budget"]==786432)
+        o["phase"]="sample0_materialize_exact_private_packet"
+        ready_packet_hook(new_source,new_project,ww,key,mk,m,ready_packets[0])
     o["phase"]="sample0_final_rehash"
     need(single.folder_inventory(folder,source.records)==before and single.folder_inventory(new_folder,source.records)==after)
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
-    o.update(sample0_original_input_unchanged=True,sample0_augmented_input_rehashed=True,sample0_both_export_inventories_unchanged=True,sample0_distinct_export_instances=True,sample0_private_packet_materialized=False,sample0_runtime_verified=False)
+    o.update(sample0_original_input_unchanged=True,sample0_augmented_input_rehashed=True,sample0_both_export_inventories_unchanged=True,sample0_distinct_export_instances=True,sample0_private_packet_materialized=ready_packet_hook is not None,sample0_runtime_verified=False)
 
 def main():
     p=argparse.ArgumentParser()
