@@ -96,16 +96,22 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
     need(len(choices)==4 and [slots[k] for _,k in choices]==[5994,5695,355,219])
     selected={}
     def history_scope(src,p,ww,b,tt,k,mats,refs,slots2,trace,physical,states,eligible,selection,baseline,out):
+        progress["phase"]="blocker_reidentify_previous_export_scope"
         need(src is source and p==project and ww==w and tt==t and k==key)
         first,first_rows=selection;first_rows=set(first_rows)
         first_targets={x for m in first_rows for x in refs[m] if physical[x]=="no_registered_guid"}
+        progress["phase"]="blocker_reidentify_previous_provider_partition"
         batches,rows,targets=high.focus(choices,first,first_rows,first_targets,refs,slots2,states,eligible,src.records)
         augmented=set().union(*batches)
+        progress.update(phase="blocker_verify_previous_provider_counts",blocker_prior_provider_count=len(augmented),blocker_prior_target_count=len(targets),blocker_prior_provider_bytes=sum(src.records["Raft_Data/"+n][1] for n in augmented))
         need(len(augmented)==4 and len(targets)==665 and sum(src.records["Raft_Data/"+n][1] for n in augmented)==3014665520)
         selected.update(augmented=augmented)
+        progress["phase"]="blocker_previous_provider_partition_verified"
     baseline=audit.inspect(project,w,t,key,matches,hits,stats,details,progress,contrast_hook=history_scope)
-    need(len(selected)==1 and baseline["audit_missing_guid_count"]==886)
+    progress["phase"]="blocker_validate_returned_baseline"
+    need(len(selected)==1 and baseline["audit_physical_no_registered_guid"]==886 and baseline["audit_texture_targets"]==1027)
     augmented=selected["augmented"]
+    progress["phase"]="blocker_join_baseline_scene_lineage"
     b=load(tx.ROOT/"b02.json");need(w["export_instance"]==b["export_instance"]==t["export_instance"])
     rev=defaultdict(set)
     for r in t["objects"]:
@@ -128,6 +134,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
     missing=set();out=Counter();old_stream=source.stream;source.stream=lambda n:scope.staged_stream(source,n)
     try:
         for i in SAMPLES:
+            progress.update(phase="blocker_select_original_candidates",blocker_sample_index=i)
             mk=choices[i][1];original=pre.prior.select_renderers(rows[mk],rt,ix,source);need(len(original)==3)
             alternate=alternatives(rows[mk],original,rt,ix,source)
             out[f"blocker_sample{i}_source_slots"]=slots[mk]
