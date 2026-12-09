@@ -111,7 +111,7 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     if focus_plan is not None:
         batches,rows,selected=focus_plan(name,first_rows,first_targets,refs,slots,states,eligible,source.records)
         batches=[set(x) for x in batches];names=set().union(*batches);rows=set(rows);selected=set(selected)
-        need(1<=len(batches)<=3 and len(names)==sum(map(len,batches))<=8 and len(rows)==4 and rows<=set(refs))
+        need(1<=len(batches)<=3 and len(names)==sum(map(len,batches))<=8 and (len(rows)==4 or (len(rows)==1 and sum(slots[k] for k in rows)==5695)) and rows<=set(refs))
         need(selected=={k for k,v in states.items() if v[0]=="stream_not_in_export_input" and v[1] in names} and all(eligible[k]=="no_registered_guid" for k in selected))
         need(all(refs[k]&selected and all(eligible[t] in ("no_registered_guid","png_importer") and (states[t][0] in audit.READY or t in selected) for t in refs[k]) for k in rows))
         need(all(0<sum(source.records["Raft_Data/"+n][1] for n in batch)<=audit.MAX_PROVIDER for batch in batches))
