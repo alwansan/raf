@@ -336,7 +336,7 @@ jobs:
             ${{ runner.temp }}/wm01-multi-safe/sample1-source.json
             ${{ runner.temp }}/wm01-multi-safe/sample1-prepare.json
             ${{ runner.temp }}/wm01-multi-safe/sample1-verify.json
-          ${{ runner.temp }}/wm01-multi-safe/high-use-mip-census.json
+            ${{ runner.temp }}/wm01-multi-safe/high-use-mip-census.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Remove private source and editor staging
