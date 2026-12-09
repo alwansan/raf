@@ -23,6 +23,7 @@ namespace RaftIndependentProof
             var buffer=new List<RaftProofTargetObserver>();
             foreach(var root in scene.GetRootGameObjects())
             {
+                buffer.Clear();
                 root.GetComponentsInChildren(true,buffer);
                 result.AddRange(buffer);
             }
