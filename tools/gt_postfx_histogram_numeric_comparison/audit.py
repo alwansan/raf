@@ -71,7 +71,7 @@ def original(raw,k,helper,compiler,work):
     need(ma[2:7:2]==mb[2:7:2]==want and ma[1:6:2]==mb[1:6:2]==["0"]*3,"explicit_binding_join")
     need(signature(ja,int(want[0]))==signature(jb,int(want[0])),"roundtrip_layout")
     return pa,ma,pb,mb
-def vendor(project,work,prior):
+def vendor(project,work,prior,mapper=reflected_map):
     import UnityPy
     p=project/"ProbeResults/Private/histogram";safe(p)
     objs=[o for o in UnityPy.load(str(p)).objects if o.type.name=="ComputeShader"];need(len(objs)==1,"vendor_population")
@@ -91,7 +91,7 @@ def vendor(project,work,prior):
     j=reflect_raw(p)
     # Public shader source has exactly one uniform, one sampled texture and one
     # histogram UAV. Unique compiled classes, no reliance on debug names.
-    return p,reflected_map(j,p)
+    return p,mapper(j,p)
 def dispatch(runner,path,args,case):
     p=subprocess.run([str(runner),str(path),*args,*map(str,case)],capture_output=True,timeout=60)
     need(p.returncode==0 and len(p.stdout)<=4096,"dispatch_failed")

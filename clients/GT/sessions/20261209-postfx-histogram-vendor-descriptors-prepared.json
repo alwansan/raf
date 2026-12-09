@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_PUBLIC_DESCRIPTOR_BOUNDARY",
+  "date": "2026-12-09",
+  "base": "10df8ffd440fd8508280974e699c681b37d21cd8",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-vendor-descriptors.yml",
+  "source": "tools/gt_postfx_histogram_numeric_comparison/descriptor_diagnostic.py",
+  "failed_receipt": "clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-failure-48236904881.json",
+  "scope": "Target exact already-proven public Android gather SPIR-V hash. Rebuild public bundle solely to retrieve scrubbed binary and reflect its descriptor/resource classes and bounded block/member layout metadata. Observe unchanged strict numerical admission gate, no weakening. No ZIP2/source owners downloaded, no dispatch or new original identity claim; independent aggregate and cleanup. Six new controls plus six retained numeric and eight retained bundle controls.",
+  "planned_controls": [
+    6,
+    6,
+    8
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

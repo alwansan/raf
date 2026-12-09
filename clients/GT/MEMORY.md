@@ -1556,3 +1556,8 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 
 ## G4 — عزل NaN ومقارنة المسار الأصلي خارج Unity
 [Actual 46163015087](https://github.com/alwansan/raf/actions/runs/46163015087/job/141034314743)، [الإيصال](sessions/20261128-fft-bank-numeric/actual-46163015087.json)، guard 46163015051 وlint 46163015055 PASS. 12/12 cases و262144 class calibration؛ المصدر يربط bank1 مباشرة بـtwoChannels وARGB، لا اختيار runtime. 6/7 finite؛ 16/17 NaN في كلا البرنامجين حتى zero/positive، لا Inf؛ 5649408 nonfinite observations، 1506304 class mismatches؛ العدد نفسه لا يعني الموضع نفسه. الجديد: مقارنة مستقلة native DXBC/SPIRV مع HLSL/glslang في CPU Vulkan، نفس جدول eff308e6...، 512×8 و512×512، signed/zero seed19، تكراران لكل حالة (8 captures)، raw/class/finite ومقارنة التكرار، canary موجب وسالب قبل المصدر. لا إصلاح أو جهاز أو إنتاج/XAPK، G0–G6 مفتوحة.
+
+
+- **G5/P08 histogram numeric ACTUAL INCONCLUSIVE** [48236904881/job148074133530](https://github.com/alwansan/raf/actions/runs/48236904881)، head10df8ffd، artifact16251419834، [الإيصال](sessions/20261209-postfx-histogram-numeric-comparison-failure-48236904881.json):6+8 controls،17 staged unchanged،Unity Vulkan 2/2 exact prior module hashes PASS،step10 `descriptor_population` exit2 قبل dispatch،independent comparison skipped،cleanup/guards PASS. الاستدلال يضيّق الرفض إلى vendor لكن لا reflection فعلي بعد.
+- **G5/P08 public gather descriptor diagnostic PREPARED** [الإيصال](sessions/20261209-postfx-histogram-vendor-descriptors-prepared.json):6 ضوابط جديدة،استرجاع binary العام المثبت فقط لفحص descriptor classes/layout،strict gate دون تغيير،لا ZIP2 أو dispatch أو game/device/XAPK. G0–G6 مفتوحة.
+
