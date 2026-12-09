@@ -1,12 +1,12 @@
 """WM02 private serialized scene A/B/A proof contract.
 
 Use the immutable active packet and independently decoded Android scene bundles.
-Only the shader binding may change. Compiled module-pair identity is validated
+Only the shader binding may change within the checked scope. Compiled module-pair identity is validated
 against the full 31-route reference; no original engine-selection claim.
 Source-free controls are not an actual bundle or runtime result.
 """
 import argparse,json,re,unittest
-from pathlib import Path,PurePosixPath
+from pathlib import Path
 from tools.white_mesh_batch import wm02_active_source_import as active
 from tools.white_mesh_batch import wm02_route_capture_contract as routes
 from tools.white_mesh_batch import wm01_sample_scene_bundle as binary
@@ -107,6 +107,17 @@ def textures(res,mat,tree,want):
     need(1<=len(sig)<=41 and len(sig)==len(target_by_source)==len(source_by_target))
     return sig,partition
 
+def state_signature(tree,fields):
+    # Preserve missing-vs-present fields, including separate valid/invalid
+    # keyword lists, not just their union. No object IDs enter this signature.
+    return json.dumps({k:tree[k] for k in fields if k in tree},sort_keys=True,separators=(",",":"),allow_nan=False)
+
+MATERIAL_STATE=("m_ValidKeywords","m_InvalidKeywords","m_ShaderKeywords","m_LightmapFlags","m_EnableInstancingVariants",
+    "m_DoubleSidedGI","m_CustomRenderQueue","stringTagMap","disabledShaderPasses","m_BuildTextureStacks")
+RENDERER_STATE=("m_Enabled","m_CastShadows","m_ReceiveShadows","m_DynamicOccludee","m_StaticShadowCaster","m_MotionVectors",
+    "m_LightProbeUsage","m_ReflectionProbeUsage","m_RayTracingMode","m_RayTraceProcedural","m_RenderingLayerMask",
+    "m_RendererPriority","m_LightmapIndex","m_LightmapIndexDynamic","m_LightmapTilingOffset","m_LightmapTilingOffsetDynamic",
+    "m_StaticBatchInfo","m_SortingLayerID","m_SortingLayer","m_SortingOrder","m_AdditionalVertexStreams","m_EnlightenVertexStream")
 def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=None,decoder=None):
     import UnityPy
     need(name in NAMES and type(digest) is str and HASH.fullmatch(digest) and path.is_file() and not path.is_symlink())
@@ -136,27 +147,28 @@ def inspect_arm(path,digest,oracle,name,*,route_packet=None,reference_catalog=No
     else:
         need(sn==oracle["shader_name"] and count==1)
     return dict(name=name,mesh=actual,chain=chain,numeric=numeric,keywords=keywords,texture_signatures=sig,texture_partition=partition,
+        material_render_state=state_signature(t,MATERIAL_STATE),renderer_state=state_signature(rd,RENDERER_STATE),
         shader=(sn,count,sha(s.get_raw_data())),candidate_catalog_exact=name=="B",geometry_exact=True,all_packet_checks_exact=True)
 
 def compare_arms(arms):
     need(type(arms) is list and tuple(x["name"] for x in arms)==NAMES)
-    a,b,c=arms;fields=("mesh","chain","numeric","keywords","texture_signatures","texture_partition")
+    a,b,c=arms;fields=("mesh","chain","numeric","keywords","texture_signatures","texture_partition","material_render_state","renderer_state")
     need(all(x["geometry_exact"] is True and x["all_packet_checks_exact"] is True for x in arms))
     need(a["candidate_catalog_exact"] is False and b["candidate_catalog_exact"] is True and c["candidate_catalog_exact"] is False)
     need(a["shader"]==c["shader"] and a["shader"]!=b["shader"] and a["shader"][1]==1 and b["shader"][1]==4)
     need(all(a[k]==b[k]==c[k] for k in fields))
     return dict(rollback_serialized_shader_exact=True,mesh_geometry_exact_across_arms=True,hierarchy_exact_across_arms=True,
         numeric_material_and_saved_keywords_exact_across_arms=True,texture_payload_sampler_and_slot_partition_exact_across_arms=True,
-        candidate_catalog_exact=True,shader_binding_changed_only=True,actual_guest_draw=False,white_mesh_repair_verified=False)
+        candidate_catalog_exact=True,checked_renderer_and_material_state_exact=True,shader_binding_changed_only_in_checked_scope=True,full_scene_equivalence_verified=False,actual_guest_draw=False,white_mesh_repair_verified=False)
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
     def fixture(self):
-        base=dict(mesh=("mesh",),chain=("chain",),numeric={"float":1},keywords=frozenset(),texture_signatures={("g",1):("hash","settings")},texture_partition={"_MainTex":("g",1)},geometry_exact=True,all_packet_checks_exact=True)
+        base=dict(mesh=("mesh",),chain=("chain",),numeric={"float":1},keywords=frozenset(),texture_signatures={("g",1):("hash","settings")},texture_partition={"_MainTex":("g",1)},material_render_state="same-mat",renderer_state="same-renderer",geometry_exact=True,all_packet_checks_exact=True)
         return [dict(base,name=n,shader=("candidate",4,"b") if n=="B" else ("dummy",1,"a"),candidate_catalog_exact=n=="B") for n in NAMES]
-    def test_aba_exact(self):self.assertTrue(compare_arms(self.fixture())["shader_binding_changed_only"])
+    def test_aba_exact(self):self.assertTrue(compare_arms(self.fixture())["shader_binding_changed_only_in_checked_scope"])
     def test_all_nonshader_invariants_required(self):
-        for k in ("mesh","chain","numeric","keywords","texture_signatures","texture_partition"):
+        for k in ("mesh","chain","numeric","keywords","texture_signatures","texture_partition","material_render_state","renderer_state"):
             a=self.fixture();a[1][k]=None
             with self.assertRaises(ValueError):compare_arms(a)
     def test_rollback_and_catalog_required(self):
@@ -167,6 +179,10 @@ class Controls(unittest.TestCase):
     def test_no_geometry_relaxation(self):
         a=self.fixture();a[1]["geometry_exact"]=False
         with self.assertRaises(ValueError):compare_arms(a)
+    def test_separate_keyword_classes(self):
+        a={"m_ValidKeywords":["K"],"m_InvalidKeywords":[]};b={"m_ValidKeywords":[],"m_InvalidKeywords":["K"]}
+        self.assertEqual(graph.keywords(a),graph.keywords(b))
+        self.assertNotEqual(state_signature(a,MATERIAL_STATE),state_signature(b,MATERIAL_STATE))
     def test_private_path(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
