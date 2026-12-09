@@ -1,0 +1,539 @@
+{
+  "status": "ACTUAL_AUTHORED_NAME_CANARY_PASS_SERIALIZED_NAMES_PRESERVED_RESOURCE_COORDINATES_UNADMITTED",
+  "date": "2026-12-09",
+  "run": 48320811272,
+  "job": 148362492881,
+  "head": "09a14417dcc60ed0d5063aaa86ab07e2aa0bae0e",
+  "artifact": 16292059429,
+  "runner_guard": 48320811210,
+  "conclusion": "success",
+  "new_controls": 13,
+  "replayed_controls": 20,
+  "argument_contract_pass": true,
+  "private_cleanup_pass": true,
+  "editor": {
+    "androidVulkanOnly": true,
+    "arm_matches": true,
+    "assetsRemoved": true,
+    "buildCalled": true,
+    "buildReturned": true,
+    "bundleBuilt": true,
+    "bundleBytes": 7198,
+    "bundleExists": true,
+    "compilerErrors": 0,
+    "editor_exit": 0,
+    "errorCounts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "exceptionCategory": "",
+    "gamePlayerBuilt": false,
+    "guardVerified": true,
+    "initialCompilerErrors": 0,
+    "manifestPresent": true,
+    "marker_matched": true,
+    "passCount": 1,
+    "phase": "complete",
+    "receipt_admitted": true,
+    "shaderErrorChecked": true,
+    "shaderHasError": false,
+    "sourceUnchanged": true,
+    "unity_version_matches": true
+  },
+  "observed": {
+    "XAPK": false,
+    "coordinate_candidates_are_not_identity": true,
+    "device": false,
+    "original_binding_verified": false,
+    "paired_interface": {
+      "fragment_inputs": 1,
+      "matched": true,
+      "matching_vertex_outputs": 1
+    },
+    "production": false,
+    "run": "48320811272-1-09a14417dcc60ed0d5063aaa86ab07e2aa0bae0e",
+    "runtime_parameter_semantics_verified": false,
+    "selected_modules_validated": 2,
+    "source_free": true,
+    "source_snapshots_exact": 6,
+    "stage_rows": [
+      {
+        "blob_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "blob_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "blob_status": "decoded",
+        "blob_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "bucket": 0,
+        "common_members": {
+          "ambiguous": 0,
+          "exact": 2,
+          "expected": 2,
+          "missing": 0
+        },
+        "common_status": "decoded",
+        "common_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "image_coordinate_candidates": [],
+        "index": 0,
+        "member_layout_candidates": [
+          "unique_candidate",
+          "unique_candidate"
+        ],
+        "model": 0,
+        "name_table_hits": 2,
+        "raw_debug_member_hits": 0,
+        "raw_debug_member_name_count": 0,
+        "raw_debug_object_name_count": 1,
+        "raw_debug_resource_hits": 0,
+        "reflected_image_population": 0,
+        "reflected_images": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "reflected_member_population": 2,
+        "reflected_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "reflected_sampler_population": 0,
+        "reflected_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "sampler_coordinate_candidates": [],
+        "scope": "vertex"
+      },
+      {
+        "blob_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "blob_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "blob_status": "decoded",
+        "blob_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "bucket": 1,
+        "common_members": {
+          "ambiguous": 0,
+          "exact": 2,
+          "expected": 2,
+          "missing": 0
+        },
+        "common_status": "decoded",
+        "common_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "image_coordinate_candidates": [],
+        "index": 0,
+        "member_layout_candidates": [
+          "unique_candidate",
+          "unique_candidate"
+        ],
+        "model": 0,
+        "name_table_hits": 2,
+        "raw_debug_member_hits": 0,
+        "raw_debug_member_name_count": 0,
+        "raw_debug_object_name_count": 1,
+        "raw_debug_resource_hits": 0,
+        "reflected_image_population": 0,
+        "reflected_images": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "reflected_member_population": 2,
+        "reflected_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "reflected_sampler_population": 0,
+        "reflected_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "sampler_coordinate_candidates": [],
+        "scope": "vertex"
+      },
+      {
+        "blob_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "blob_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "blob_status": "decoded",
+        "blob_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "bucket": 2,
+        "common_members": {
+          "ambiguous": 0,
+          "exact": 2,
+          "expected": 2,
+          "missing": 0
+        },
+        "common_status": "decoded",
+        "common_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "image_coordinate_candidates": [],
+        "index": 0,
+        "member_layout_candidates": [
+          "unique_candidate",
+          "unique_candidate"
+        ],
+        "model": 0,
+        "name_table_hits": 2,
+        "raw_debug_member_hits": 0,
+        "raw_debug_member_name_count": 0,
+        "raw_debug_object_name_count": 1,
+        "raw_debug_resource_hits": 0,
+        "reflected_image_population": 0,
+        "reflected_images": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "reflected_member_population": 2,
+        "reflected_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "reflected_sampler_population": 0,
+        "reflected_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 0,
+          "missing": 0
+        },
+        "sampler_coordinate_candidates": [],
+        "scope": "vertex"
+      },
+      {
+        "blob_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 1,
+          "missing": 1
+        },
+        "blob_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "blob_status": "decoded",
+        "blob_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "bucket": 0,
+        "common_members": {
+          "ambiguous": 0,
+          "exact": 1,
+          "expected": 1,
+          "missing": 0
+        },
+        "common_status": "decoded",
+        "common_textures": {
+          "ambiguous": 0,
+          "exact": 2,
+          "expected": 2,
+          "missing": 0
+        },
+        "image_coordinate_candidates": [
+          "unsupported_slot",
+          "unsupported_slot"
+        ],
+        "index": 0,
+        "member_layout_candidates": [
+          "unique_candidate"
+        ],
+        "model": 4,
+        "name_table_hits": 3,
+        "raw_debug_member_hits": 0,
+        "raw_debug_member_name_count": 0,
+        "raw_debug_object_name_count": 1,
+        "raw_debug_resource_hits": 0,
+        "reflected_image_population": 2,
+        "reflected_images": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "reflected_member_population": 1,
+        "reflected_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 1,
+          "missing": 1
+        },
+        "reflected_sampler_population": 2,
+        "reflected_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "sampler_coordinate_candidates": [
+          "unsupported_slot",
+          "unsupported_slot"
+        ],
+        "scope": "combined_vertex_table"
+      },
+      {
+        "blob_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 1,
+          "missing": 1
+        },
+        "blob_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "blob_status": "decoded",
+        "blob_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "bucket": 1,
+        "common_members": {
+          "ambiguous": 0,
+          "exact": 1,
+          "expected": 1,
+          "missing": 0
+        },
+        "common_status": "decoded",
+        "common_textures": {
+          "ambiguous": 0,
+          "exact": 2,
+          "expected": 2,
+          "missing": 0
+        },
+        "image_coordinate_candidates": [
+          "unsupported_slot",
+          "unsupported_slot"
+        ],
+        "index": 0,
+        "member_layout_candidates": [
+          "unique_candidate"
+        ],
+        "model": 4,
+        "name_table_hits": 3,
+        "raw_debug_member_hits": 0,
+        "raw_debug_member_name_count": 0,
+        "raw_debug_object_name_count": 1,
+        "raw_debug_resource_hits": 0,
+        "reflected_image_population": 2,
+        "reflected_images": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "reflected_member_population": 1,
+        "reflected_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 1,
+          "missing": 1
+        },
+        "reflected_sampler_population": 2,
+        "reflected_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "sampler_coordinate_candidates": [
+          "unsupported_slot",
+          "unsupported_slot"
+        ],
+        "scope": "combined_vertex_table"
+      },
+      {
+        "blob_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 1,
+          "missing": 1
+        },
+        "blob_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "blob_status": "decoded",
+        "blob_textures": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "bucket": 2,
+        "common_members": {
+          "ambiguous": 0,
+          "exact": 1,
+          "expected": 1,
+          "missing": 0
+        },
+        "common_status": "decoded",
+        "common_textures": {
+          "ambiguous": 0,
+          "exact": 2,
+          "expected": 2,
+          "missing": 0
+        },
+        "image_coordinate_candidates": [
+          "unsupported_slot",
+          "unsupported_slot"
+        ],
+        "index": 0,
+        "member_layout_candidates": [
+          "unique_candidate"
+        ],
+        "model": 4,
+        "name_table_hits": 3,
+        "raw_debug_member_hits": 0,
+        "raw_debug_member_name_count": 0,
+        "raw_debug_object_name_count": 1,
+        "raw_debug_resource_hits": 0,
+        "reflected_image_population": 2,
+        "reflected_images": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "reflected_member_population": 1,
+        "reflected_members": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 1,
+          "missing": 1
+        },
+        "reflected_sampler_population": 2,
+        "reflected_samplers": {
+          "ambiguous": 0,
+          "exact": 0,
+          "expected": 2,
+          "missing": 2
+        },
+        "sampler_coordinate_candidates": [
+          "unsupported_slot",
+          "unsupported_slot"
+        ],
+        "scope": "combined_vertex_table"
+      }
+    ],
+    "status": "OBSERVED_AUTHORED_NAME_CANARY"
+  },
+  "interpretation": {
+    "stage_routes": 6,
+    "unique_modules": 2,
+    "common_member_name_hits": 9,
+    "common_member_name_expected": 9,
+    "common_texture_name_hits": 6,
+    "common_texture_name_expected": 6,
+    "parameter_blob_member_name_hits": 0,
+    "parameter_blob_texture_name_hits": 0,
+    "raw_debug_member_hits": 0,
+    "raw_debug_resource_hits": 0,
+    "reflected_member_name_hits": 0,
+    "reflected_resource_name_hits": 0,
+    "unique_member_offset_shape_candidates": 9,
+    "unsupported_image_coordinate_candidates": 6,
+    "unsupported_sampler_coordinate_candidates": 6,
+    "authored_debug_name_loss_observed": true,
+    "original_debug_name_loss_confirmed": false,
+    "resource_slot_encoding_confirmed": false
+  },
+  "next": "Source-free controlled serialized texture/sampler packed-index calibration; retain signed and unsigned representations for authored-only records, compare exact bit/field hypotheses and SPIR-V descriptor set/binding through independently varied resource identities, reject collisions and same-count mismatches. Do not infer original binding from name-loss alone or reacquire original before resource-coordinate calibration. No production/game/device/XAPK.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
