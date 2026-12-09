@@ -1,7 +1,9 @@
 name: WHITE MESH WM02 final untouched representative Android Vulkan tranche
 on:
-  # Deliberately manual-only while another actual run occupies the pending slot.
-  # Add exact push path only after the case7 actual run starts or completes.
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-active-final-tranche.yml
   workflow_dispatch:
 permissions:
   contents: read
