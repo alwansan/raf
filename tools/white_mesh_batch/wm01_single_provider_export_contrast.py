@@ -34,9 +34,12 @@ def folder_inventory(folder,records):
         v=fingerprint(p);need(v==tuple(pin[1:]));out[p.name]=v
     need(bool(out));return out
 
+def verify_additions(before,after,pins):
+    need(bool(pins) and not set(pins)&set(before) and set(after)==set(before)|set(pins) and all(after[k]==v for k,v in before.items()))
+    need(all(after[k]==tuple(pin[1:]) for k,pin in pins.items()));return True
+
 def verify_one_addition(before,after,name,pin):
-    need(name not in before and set(after)==set(before)|{name} and all(after[k]==v for k,v in before.items()))
-    need(after[name]==tuple(pin[1:]));return True
+    return verify_additions(before,after,{name:pin})
 
 def trace_map(w,b,keys,staged):
     by_ptr,by_guid,_=tx.traces.trace_indexes(w,b)
@@ -57,12 +60,13 @@ def trace_map(w,b,keys,staged):
     return trace,rejected
 
 def transition(before,after,source_states,name,selected):
+    names={name} if type(name) is str else set(name);need(bool(names))
     counts=Counter()
     need(set(before)==set(after)==set(source_states) and selected<=set(before))
     for k,old in before.items():
         state,provider,_=source_states[k]
         if old=="png_importer":group="present_control"
-        elif old=="no_registered_guid" and state=="stream_not_in_export_input":group="added_provider" if provider==name else "absent_control"
+        elif old=="no_registered_guid" and state=="stream_not_in_export_input":group="added_provider" if provider in names else "absent_control"
         else:raise ValueError("unexpected_baseline_state")
         label=after[k];need(label in ("png_importer","no_registered_guid","trace_unproved","folder_guid","unsupported_pointer","unverified_target_type","other_typed_storage"))
         counts["contrast_"+group+"_targets"]+=1
@@ -89,29 +93,44 @@ def select_pixel_materials(rows,refs,source,physical,slots,selected):
         except Exception:continue
     return pre.select({0:group},slots,set())
 
-def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,states,eligible,selection,baseline,o):
+def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,states,eligible,selection,baseline,o,*,batch_plan=None):
     need(all(baseline.get(k)==v for k,v in EXPECTED.items()))
-    name,rows=selection;rows=set(rows)
-    need(len(rows)==86 and sum(slots[k] for k in rows)==14528 and audit.stream_name(name)==name)
-    selected={k for mk in rows for k in refs[mk] if old_physical[k]=="no_registered_guid"}
-    need(len(selected)==263 and sum(states[k][2] for k in selected)==372424936 and all(states[k][:2]==("stream_not_in_export_input",name) and eligible[k]=="no_registered_guid" for k in selected))
-    pin=source.records["Raft_Data/"+name];need(pin[1]==545736336)
-    o.update(phase="contrast_authenticate_original_input",contrast_selected_materials=86,contrast_selected_source_slots=14528,contrast_selected_missing_targets=263)
+    name,first_rows=selection;first_rows=set(first_rows)
+    need(len(first_rows)==86 and sum(slots[k] for k in first_rows)==14528 and audit.stream_name(name)==name)
+    first_targets={k for mk in first_rows for k in refs[mk] if old_physical[k]=="no_registered_guid"}
+    need(len(first_targets)==263 and sum(states[k][2] for k in first_targets)==372424936 and all(states[k][:2]==("stream_not_in_export_input",name) and eligible[k]=="no_registered_guid" for k in first_targets))
+    need(source.records["Raft_Data/"+name][1]==545736336)
     original=source.a.original;folder=original/"Raft_Data"
     before=folder_inventory(folder,source.records);need(name not in before and set(p.name for p in original.iterdir())=={"Raft_Data"})
     old_export=tx.transfer.inventory(project)
     cost=sum(v[0] for v in before.values())+sum(v[0] for v in old_export[0].values())
-    need(shutil.disk_usage(project).free>cost+3*pin[1]+4*1024**3 and not ROOT.exists())
+    free=shutil.disk_usage(project).free
+    cap=min(audit.MAX_PROVIDER,(free-cost-4*1024**3-1)//3,(free-3*1024**3)//2)
+    if batch_plan is None:
+        names={name};rows=first_rows;selected=first_targets
+    else:
+        names,rows,selected=batch_plan(name,refs,slots,states,eligible,source.records,cap)
+        names=set(names);rows=set(rows);selected=set(selected)
+        need(names and name not in names and not first_targets&selected and not first_rows&rows)
+        need(selected=={k for k,v in states.items() if v[0]=="stream_not_in_export_input" and v[1] in names})
+        need(all(eligible[k]=="no_registered_guid" for k in selected))
+        need(rows and all(refs[k]&selected and all(eligible[t] in ("no_registered_guid","png_importer") and (states[t][0] in audit.READY or (states[t][0]=="stream_not_in_export_input" and states[t][1] in names)) for t in refs[k]) for k in rows))
+        o.update(contrast_prior_provider_excluded=True,contrast_prior_targets_excluded=263,contrast_batch_budget_bytes=cap)
+    pins={n:source.records["Raft_Data/"+n] for n in names}
+    total=sum(p[1] for p in pins.values())
+    need(not names&set(before) and all(audit.stream_name(n)==n for n in names) and 0<total<=cap and not ROOT.exists())
+    o.update(phase="contrast_authenticate_original_input",contrast_selected_materials=len(rows),contrast_selected_source_slots=sum(slots[k] for k in rows),contrast_selected_missing_targets=len(selected),contrast_selected_payload_bytes=sum(states[k][2] for k in selected),contrast_selected_provider_count=len(names))
     ROOT.mkdir(mode=0o700);(ROOT/"acquire").mkdir(mode=0o700)
     new_input=ROOT/"input";shutil.copytree(original,new_input)
     new_folder=new_input/"Raft_Data";need(folder_inventory(new_folder,source.records)==before)
-    o["phase"]="contrast_acquire_one_pinned_provider"
-    progress={};provider=audit.direct.acquire_streams(a,ROOT/"acquire",source.records,{name},progress)
-    need(progress["stream_provider_bytes_authenticated"]==pin[1] and progress["stream_providers_authenticated"]==1)
-    need(fingerprint(provider/name)==tuple(pin[1:]))
-    shutil.move(str(provider/name),str(new_folder/name))
-    after=folder_inventory(new_folder,source.records);verify_one_addition(before,after,name,pin)
-    o.update(contrast_provider_authenticated=True,contrast_provider_bytes=pin[1],contrast_input_single_addition=True)
+    o["phase"]="contrast_acquire_pinned_providers"
+    progress={};provider=audit.direct.acquire_streams(a,ROOT/"acquire",source.records,names,progress)
+    need(progress["stream_provider_bytes_authenticated"]==total and progress["stream_providers_authenticated"]==len(names))
+    for n,pin in pins.items():
+        need(fingerprint(provider/n)==tuple(pin[1:]))
+        shutil.move(str(provider/n),str(new_folder/n))
+    after=folder_inventory(new_folder,source.records);verify_additions(before,after,pins)
+    o.update(contrast_provider_authenticated=True,contrast_provider_bytes=total,contrast_input_single_addition=len(names)==1,contrast_input_exact_additions=True)
     o["phase"]="contrast_second_export"
     w2=ROOT/"w1.json";b2=ROOT/"b02.json";t2=ROOT/"renderer.json";export=ROOT/"export"
     env=os.environ.copy();env.update(DOTNET_PROCESSOR_COUNT="2",RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE="1",RAFT_PRIVATE_EXPORT_LINEAGE=str(w2.absolute()),RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE=str(b2.absolute()),RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE=str(t2.absolute()))
@@ -140,7 +159,7 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     physical={k:"trace_unproved" for k in rejected}
     for k in keys-rejected:
         p=trace[(28,*k)];physical[k]=audit.physical_state(p[1],p,idx,ix,tx.transfer.reg)
-    o.update(transition(old_physical,physical,states,name,selected))
+    o.update(transition(old_physical,physical,states,names,selected))
     o["phase"]="contrast_exact_material_edges"
     new_source=tx.candidate.Frozen(SimpleNamespace(original=new_input,manifest=a.manifest,out=a.out))
     complete=set();material_counts=Counter()
@@ -161,7 +180,7 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
             if cc.get("nonnull_pointer_uv_target_missing",0)==0 and all(physical[k]=="png_importer" for k in refs[mk]):
                 complete.add(mk);material_counts["contrast_material_physical_closure"]+=1;material_counts["contrast_material_closed_source_slots"]+=slots[mk]
         except Exception:material_counts["contrast_material_edges_unproved"]+=1
-    need(material_counts["contrast_material_edges_exact"]+material_counts["contrast_material_edges_unproved"]==86)
+    need(material_counts["contrast_material_edges_exact"]+material_counts["contrast_material_edges_unproved"]==len(rows))
     o.update(material_counts)
     o["phase"]="contrast_bounded_source_pixel_semantics"
     chosen,budget,n=select_pixel_materials(complete,refs,new_source,physical,slots,selected)
