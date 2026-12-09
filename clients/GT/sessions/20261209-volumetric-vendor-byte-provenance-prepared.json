@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_VENDOR_ONLY_BYTE_PROVENANCE",
+  "date": "2026-12-09",
+  "prior_run": 48292784373,
+  "prior_actual_receipt": "clients/GT/sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json",
+  "prior_actual_blob": "ecbe16b2d32cefe3237604bd83891b8e5afe017a",
+  "files": {
+    "tools/gt_volumetric_unity/VolumetricVendorByteProvenance.cs": "68d463ead29ee24d72814dbaece8a72511f61565",
+    "tools/gt_volumetric_unity/byte_provenance.py": "a92c6bff491ff3cad41dd1c89d8db773056f4e45",
+    ".github/workflows/raft-gt-volumetric-vendor-byte-provenance.yml": "75ddc50d5d3ece9798a9bb559c16bac74cf729ff"
+  },
+  "retained_controls": 56,
+  "new_controls": 10,
+  "stages": [
+    "01-copy",
+    "02-import",
+    "03-load",
+    "04-save",
+    "05-build-return",
+    "06-final"
+  ],
+  "scope": "Authenticated vendor only; independently classify private snapshots exact/missing/BOM-or-line-ending-only/text-changed/non-UTF8; require initial copy exact and all private inputs exact; crosscheck final strict gate. Capture bounded byte copies outside Assets, scrub before safe aggregate artifact. No original ZIP2 acquisition, no standalone or hybrid replay, no relaxed acceptance, no causal inference from text or log class alone.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
