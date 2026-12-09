@@ -1,0 +1,111 @@
+name: GT original managed quality API call boundary (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-managed-quality-calls.yml
+permissions:
+  contents: read
+jobs:
+  managed-quality:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_original_managed_quality_calls/Program.cs
+            /tools/gt_original_managed_quality_calls/QualityCalls.csproj
+            /clients/GT/sessions/20261209-original-global-quality-aniso-actual-48204153247.json
+      - name: Admit actual source quality receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-original-global-quality-aniso-actual-48204153247.json)" = 17a81262e7aec9136af46caae518fec4ee55fcc4
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-original-global-quality-aniso-actual-48204153247.json").read_text())
+          q=r["observed"]
+          assert r["run"]==48204153247 and r["conclusion"]=="success" and r["independent_aggregate_pass"] and r["private_cleanup_pass"]
+          assert q["quality_levels"]==5 and q["level_mode_counts"]==[2,1,2] and q["serialized_current_index"]==4 and q["serialized_current_mode"]==2
+          assert not q["runtime_quality_selection_verified"] and not q["production"]
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile scanner and exercise authored controls
+        run: |
+          set -euo pipefail
+          timeout 240s dotnet publish tools/gt_original_managed_quality_calls/QualityCalls.csproj -c Release --self-contained false -o "$RUNNER_TEMP/gt-managed-quality-tool" > "$RUNNER_TEMP/gt-managed-quality-build.log" 2>&1 || {
+            echo GT_MANAGED_QUALITY_COMPILE_INCONCLUSIVE
+            exit 2
+          }
+          dotnet "$RUNNER_TEMP/gt-managed-quality-tool/QualityCalls.dll" --selftest
+      - name: Obtain only authenticated original managed assembly
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-managed-quality-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Census static exact API calls and immediate literal boundaries
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-managed-quality-zip2 rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-managed-quality-zip2 hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          p=gt-managed-quality-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll
+          test "$(stat -c '%s' "$p")" = 3211776
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+          mkdir "$RUNNER_TEMP/gt-managed-quality-safe"
+          timeout 120s dotnet "$RUNNER_TEMP/gt-managed-quality-tool/QualityCalls.dll" "$p" "$RUNNER_TEMP/gt-managed-quality-safe/result.json"
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+      - name: Independently verify safe count partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-managed-quality-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_MANAGED_QUALITY_CALL_BOUNDARY" and q["source_rehashed"] is True and q["source_bytes"]==3211776
+          assert 0<q["method_bodies"]<=200000 and 0<q["instruction_count"]<=10000000
+          assert q["category_columns"]==["get_quality_level","set_quality_level","increase_quality_level","decrease_quality_level","get_global_anisotropy","set_global_anisotropy","get_texture_aniso_level","set_texture_aniso_level","set_texture_global_aniso_limits","unadmitted_quality_member_shape"]
+          assert q["literal_columns"]==["0","1","2","3","4","5_to_16","outside_0_to_16","not_exact_adjacent"]
+          def counts(k,n):
+              a=q[k];assert len(a)==n and all(type(x) is int and 0<=x<=q["instruction_count"] for x in a);return a
+          c=counts("call_counts",10);r=counts("function_reference_counts",10);o=counts("other_reference_counts",10)
+          assert sum(c+r+o)==q["candidate_reference_sites"]<=q["instruction_count"]
+          for k,j in (("quality_level_argument_counts",1),("global_aniso_argument_counts",5),("texture_aniso_argument_counts",7)):
+              assert sum(counts(k,8))==c[j]
+          assert all(q[k] is False for k in ("runtime_quality_selection_verified","control_flow_reachability_verified","reflection_native_other_assemblies_excluded","original_assembly_executed","original_identifiers_exported","original_payload_exported","production","device","XAPK"))
+          print("GT_ORIGINAL_MANAGED_QUALITY_INDEPENDENT_PASS")
+          PY
+      - name: Scrub original assembly and tool
+        if: always()
+        run: |
+          rm -rf -- gt-managed-quality-zip2 "$RUNNER_TEMP/gt-managed-quality-tool"
+          rm -f -- "$RUNNER_TEMP/gt-managed-quality-build.log"
+          test ! -e gt-managed-quality-zip2 && test ! -e "$RUNNER_TEMP/gt-managed-quality-tool"
+          echo GT_ORIGINAL_MANAGED_QUALITY_PRIVATE_CLEANUP_PASS
+      - name: Publish only safe aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-original-managed-quality-calls-aggregate
+          path: ${{ runner.temp }}/gt-managed-quality-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

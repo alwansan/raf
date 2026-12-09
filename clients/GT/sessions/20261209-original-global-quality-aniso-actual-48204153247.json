@@ -1,0 +1,66 @@
+{
+  "status": "ACTUAL_ORIGINAL_SERIALIZED_GLOBAL_QUALITY_ANISO_PASS",
+  "date": "2026-12-09",
+  "run": 48204153247,
+  "job": 147963675422,
+  "head": "c6cbbcd079db85cbdd48f99916bf9253f2b4bf57",
+  "artifact": 16237299133,
+  "conclusion": "success",
+  "controls_passed": 13,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48204152276,
+  "runner_guard": 48204153005,
+  "observed": {
+    "XAPK": false,
+    "anisotropic_mode_columns": [
+      "Disable",
+      "Enable",
+      "ForceEnable"
+    ],
+    "device": false,
+    "level_mode_counts": [
+      2,
+      1,
+      2
+    ],
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_sampler_verified": false,
+    "platform_columns": [
+      "Standalone",
+      "Android"
+    ],
+    "platform_default_indices": [
+      -1,
+      -1
+    ],
+    "platform_default_modes": [
+      -1,
+      -1
+    ],
+    "platform_default_present": [
+      false,
+      false
+    ],
+    "production": false,
+    "production_setting_changed": false,
+    "quality_levels": 5,
+    "quality_objects": 1,
+    "runtime_quality_selection_verified": false,
+    "serialized_current_field_present": true,
+    "serialized_current_index": 4,
+    "serialized_current_mode": 2,
+    "serialized_default_entries": 0,
+    "serialized_default_map_present": false,
+    "source_bytes": 1914356,
+    "source_rehashed": true,
+    "status": "OBSERVED_ORIGINAL_SERIALIZED_GLOBAL_QUALITY_ANISO"
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Read exact original managed quality API call/reference boundary, including level or global anisotropy changes and literal arguments where directly evidenced. The serialized current index 4 mode ForceEnable is not a runtime selection proof. No platform default fields present in decoded object. No production changes."
+}
