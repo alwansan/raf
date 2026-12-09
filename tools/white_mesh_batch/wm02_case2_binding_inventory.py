@@ -115,7 +115,7 @@ def uniform_census(reflection,numeric,slots):
     return dict(uniform_buffer_count=len(rows),top_level_members=sum(counts.values()),member_name_classes=dict(counts),
         nested_member_mapping_verified=False,shader_property_default_values_verified=False,actual_uploaded_numeric_values_verified=False)
 
-def audit(packet,rp,actual,rows,files,parsed,entries,material):
+def audit(packet,rp,actual,rows,files,parsed,entries,material,*,uniform_audit=None):
     history();need(packet["case_index"]==2)
     need([len(rows[m]) for m in ("a0","b0","a1")]==[1,1,1])
     pair=rows["b0"][0];i,k,original=unique_route(rp,actual,pair)
@@ -142,10 +142,19 @@ def audit(packet,rp,actual,rows,files,parsed,entries,material):
     for j,m in enumerate((vm,fm)):
         stages.append(dict(stage="Vertex" if j==0 else "Fragment",images=image_census(m,slots),
             operations=access_census(sig[j],m,slots),uniforms=uniform_census(ref[j],numeric,slots)))
-    return dict(status="OBSERVED_WM02_CASE2_STATIC_SELECTED_BINDING_INVENTORY",selected_pair_authenticated=True,
+    result=dict(status="OBSERVED_WM02_CASE2_STATIC_SELECTED_BINDING_INVENTORY",selected_pair_authenticated=True,
         fragment_metadata_tables=len(selected),fragment_exact_static_name_mapping=True,vertex_exact_static_name_mapping=True,
         saved_slots=5,saved_nonnull_slots=2,saved_null_slots=3,stages=stages,actual_gpu_descriptor_values_verified=False,
         actual_uniform_values_verified=False,black_root_cause_verified=False,original_runtime_parity_verified=False)
+    if uniform_audit is not None:
+        from tools.white_mesh_batch import wm02_case2_uniform_metadata as metadata
+        metadata.gate_inventory(result)
+        q=uniform_audit(ref,packet,rp,parsed,entries,material,i,k)
+        need(q["status"]==metadata.STATUS and q["selected_pair_authenticated"])
+        need(q["declared_property_rows"]==16 and [x["stage"] for x in q["stages"]]==["Vertex","Fragment"])
+        need(all(q[k] is False for k in ("actual_gpu_descriptor_values_verified","actual_uniform_values_verified","black_root_cause_verified","game_runtime","original_source_numeric_metadata_compared")))
+        result["uniform_metadata_audit"]=q
+    return result
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
