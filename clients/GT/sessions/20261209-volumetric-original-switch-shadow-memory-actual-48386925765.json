@@ -1,0 +1,217 @@
+{
+  "status": "ACTUAL_REFERENCE_SWITCH_SHADOW_MEMORY_DIAGNOSTIC_PASS",
+  "date": "2026-12-09",
+  "head": "c7e12b847d3dc68ff77bc599cb776ad2ca25f623",
+  "run": 48386925765,
+  "job": 148599825090,
+  "artifact": 16325138792,
+  "runner_guard": 48386925772,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "74c5c24c8b5acb8a8b9e457d8fe8a60a08aa2537",
+  "workflow_blob": "5f5e094911ddde5d045286ece238407ed202f6a1",
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "evidence": "Completed job aggregate and independent verification/cleanup markers, artifact metadata; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "baseline": {
+      "component": {
+        "followed_loads": {},
+        "frontier_opcodes": {},
+        "sinks": [
+          {
+            "base_lane": 0,
+            "lanes": 2,
+            "sink": "varying",
+            "unadmitted": false
+          },
+          {
+            "base_lane": 0,
+            "lanes": 4,
+            "sink": "position",
+            "unadmitted": false
+          }
+        ],
+        "terminal_loads": {
+          "position:storage:7": 4,
+          "varying:storage:7": 2
+        },
+        "traversed_opcodes": {}
+      },
+      "memory_diagnostics": {
+        "admitted_storage_7": 4,
+        "load_storage_1": 2,
+        "load_storage_2": 100,
+        "load_storage_6": 6,
+        "load_storage_7": 14,
+        "no_prior_same_block_store": 6,
+        "opaque_barrier_57": 50,
+        "storage_6_no_prior_same_block_store": 6,
+        "storage_6_opaque_barrier_57": 14,
+        "storage_7_opaque_barrier_57": 36,
+        "storage_7_unsupported_overlapping_store": 6,
+        "unadmitted_local_or_output_load": 2,
+        "unadmitted_storage_6": 20,
+        "unadmitted_storage_7": 44,
+        "unresolved_load_pointer": 4,
+        "unsupported_overlapping_store": 6
+      },
+      "position_store_events": 0,
+      "positive_store_events": 0,
+      "rows": [
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        },
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        }
+      ],
+      "typed_memory_edges": 4
+    },
+    "baseline_edge_count": 4,
+    "baseline_edges_exact": true,
+    "baseline_preserved": true,
+    "call_return_edges_added": false,
+    "candidate_by_storage": {
+      "6": 8,
+      "7": 36
+    },
+    "candidate_events": 44,
+    "certified_sites": 6,
+    "device": false,
+    "empty_shadow_identity": true,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "opaque_by_storage": {
+      "6": 6
+    },
+    "opaque_wrapper_events": 6,
+    "opaque_wrapper_sites": 1,
+    "original_production_gate_changed": false,
+    "original_replay_unchanged": true,
+    "original_switch_run": 48382879109,
+    "original_tracer_changed": false,
+    "prior_reference_exact": true,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "restored_by_storage": {
+      "7": 24
+    },
+    "restored_candidate_events": 24,
+    "selected_ordinal": 12,
+    "shadow": {
+      "component": {
+        "followed_loads": {},
+        "frontier_opcodes": {},
+        "sinks": [
+          {
+            "base_lane": 0,
+            "lanes": 2,
+            "sink": "varying",
+            "unadmitted": false
+          },
+          {
+            "base_lane": 0,
+            "lanes": 4,
+            "sink": "position",
+            "unadmitted": false
+          }
+        ],
+        "terminal_loads": {
+          "position:storage:7": 4,
+          "varying:storage:7": 2
+        },
+        "traversed_opcodes": {}
+      },
+      "memory_diagnostics": {
+        "admitted_storage_7": 28,
+        "load_storage_1": 2,
+        "load_storage_2": 100,
+        "load_storage_6": 6,
+        "load_storage_7": 14,
+        "no_prior_same_block_store": 6,
+        "opaque_barrier_57": 26,
+        "storage_6_no_prior_same_block_store": 6,
+        "storage_6_opaque_barrier_57": 14,
+        "storage_7_opaque_barrier_57": 12,
+        "storage_7_unsupported_overlapping_store": 6,
+        "unadmitted_local_or_output_load": 2,
+        "unadmitted_storage_6": 20,
+        "unadmitted_storage_7": 20,
+        "unresolved_load_pointer": 4,
+        "unsupported_overlapping_store": 6
+      },
+      "position_store_events": 0,
+      "positive_store_events": 0,
+      "rows": [
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        },
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        }
+      ],
+      "typed_memory_edges": 28
+    },
+    "shadow_calibration_run": 48385058227,
+    "shadow_edge_count": 28,
+    "status": "OBSERVED_REFERENCE_SWITCH_SHADOW_MEMORY",
+    "unresolved_by_storage": {
+      "6": 8,
+      "7": 12
+    },
+    "unresolved_candidate_events": 20
+  },
+  "next": "Instrument the unchanged shadow memory scan at the exact opaque barrier line. Classify the 26 remaining events by actual blocking call site, storage class, prior certified-site membership, strict switch-classifier result and wrapper shape. Determine if any newly exposed sites are certified read-only, without changing the admitted set. Preserve baseline/shadow exact and report anonymous counts; no runtime or call-return-edge claim.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
