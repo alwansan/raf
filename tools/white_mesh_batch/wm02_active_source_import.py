@@ -32,6 +32,20 @@ def history():
     need(tuple(a[k] for k in ("active","inactive","unproved","active_distinct_pairs","active_distinct_materials","active_distinct_meshes"))==(56,124,0,12,7,12))
     return q
 
+def signed_zero_history():
+    from tools.white_mesh_batch import wm02_active_hierarchy_drift_census as census
+    census.history()
+    p=load(Path("clients/WHITE_MESH/actual-48320861446.json"));q=p["observation"];h=q["wm02_active_hierarchy_drift_census"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48320861446,148362672706,"1eb21458cf9cc08912a7af31cc509db18b17cab5","success",16,9))
+    need(p["cleanup_success"] and q["status"]==census.STATUS and q["source_rehash_gate_passed"] and q["wm02_active_hierarchy_drift_measurement_complete"])
+    need(q["wm02_additional_texture_providers_acquired"]==0 and h["results"]=={"signed_zero_only_exact_matrices":56} and h["reduction_results"]=={"closed":56})
+    need((h["eligible_reduced_renderers"],h["eligible_reduced_pairs"],h["eligible_reduced_materials"],h["eligible_reduced_meshes"])==(56,12,7,12))
+    need(h["matrix_results"]["all_local_numeric_exact"]==h["matrix_results"]["world_numeric_exact"]==56)
+    need(h["local_vector_classes"]=={"position":{"bit_exact":555,"signed_zero_only":9},"rotation":{"bit_exact":383,"signed_zero_only":181},"scale":{"bit_exact":564}})
+    need(not h["nonzero_difference_admitted"] and not h["actual_unity_import"])
+    return h
+
 def active_source_chains(source,ready):
     result={};groups=defaultdict(list);count=Counter()
     for rk in ready:groups[rk[1]].append(rk)
@@ -55,13 +69,14 @@ def active_source_chains(source,ready):
         source.cache.pop(owner,None);del f,g;gc.collect()
     return result,count
 
-def export_ancestry(project,t,ready,chains):
+def export_ancestry(project,t,ready,exact,chains):
+    from tools.white_mesh_batch import wm02_active_hierarchy_drift_census as census
     keys=set(chains)|{ready[k][1] for k in chains}|{(43,*ready[k][0]) for k in chains}
     traced=geom.unique_traces(t,keys);need(set(traced)==keys)
     ix=tx.resources.file_index(project,{v[0] for v in traced.values()})
     groups=defaultdict(list)
     for rk in chains:groups[traced[rk][0]].append(rk)
-    counts=Counter();selected={};total=0
+    counts=Counter();vectors=defaultdict(Counter);matrices=Counter();selected={};total=0
     for owner,ks in sorted(groups.items()):
         try:
             path=ix[owner][0];need(path.suffix.lower() in (".unity",".prefab",".asset"))
@@ -74,17 +89,25 @@ def export_ancestry(project,t,ready,chains):
                 cls,strip,lo,hi=d.rows[rr[1]];need(cls==23 and not strip and hi-lo<=4*1024**2)
                 r=strict_mapping(d.text[lo:hi]);need(set(r)=={"MeshRenderer"})
                 go=hier.local_id(r["MeshRenderer"]["m_GameObject"])
-                ancestry=d.ancestry(go,rr[1],ff[1]);q=hier.compare(chains[rk],ancestry)
-                if not q["exported_world_transform_verified"]:
-                    counts["transform_drift"]+=1;continue
+                ancestry=d.ancestry(go,rr[1],ff[1]);label,q=census.classify(chains[rk],ancestry)
+                if q is not None:
+                    for field,classes in q["vector_classes"].items():vectors[field].update(classes)
+                    matrices["all_local_numeric_exact"]+=all(x["local_matrix_max_absolute_error"]==0 for x in q["levels"])
+                    world=q["world_matrix"]
+                    matrices["world_numeric_exact"]+=world is not None and world["exact_components"]==16 and world["max_absolute_error"]==0
+                if label not in ("bit_exact","signed_zero_only_exact_matrices"):
+                    counts[label]+=1;continue
                 # Reduction is an additional gate, not assumed from hierarchy.
-                try:subset,observed,external,cut=stage.reduce_scene(raw,go,rr[1],ff[1],expected_depth=len(chains[rk]["chain"]),documents=d)
+                try:
+                    subset,observed,external,cut=stage.reduce_scene(raw,go,rr[1],ff[1],expected_depth=len(chains[rk]["chain"]),documents=d)
+                    need(observed==ancestry and census.external_exact(external,exact[ready[rk][2]],mm))
+                    need(cut["scene_documents"]==2*len(chains[rk]["chain"])+2 and cut["renderer_filter_yaml_exact"])
                 except Exception:counts["reduction_unproved"]+=1;continue
-                selected[rk]=(rr,ff,mm,go,subset,external,cut);counts["exact_reduced"]+=1
+                selected[rk]=(rr,ff,mm,go,subset,external,cut);counts[label]+=1
             except Exception:counts["hierarchy_unproved"]+=1
         del raw,d;gc.collect()
     need(sum(counts.values())==len(chains) and total<=MAX_YAML)
-    return selected,counts,ix,total
+    return selected,counts,ix,total,{k:dict(v) for k,v in sorted(vectors.items())},dict(matrices)
 
 def rank_materials(selected,ready,refs,weights,source):
     groups=defaultdict(list)
@@ -103,14 +126,19 @@ def rank_materials(selected,ready,refs,weights,source):
     return sorted(ranked,key=lambda x:(-len(x[1]),-weights[x[0]],x[2],x[0])),over
 
 def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
-    previous=history()
+    previous=history();prior_hierarchy=signed_zero_history()
     need(o["wm02_same_export_candidate_resource_geometry_exact"] and o["wm02_candidate_source_activity"]==previous["wm02_candidate_source_activity"])
     o["phase"]="wm02_active_source_and_export_transform_join"
     chains,c=active_source_chains(source,ready)
     need((c["active"],c["inactive"],c["unproved"])==(56,124,0) and len(chains)+c["active_trs_unproved"]==56)
-    selected,counts,ix,used=export_ancestry(project,t,ready,chains)
+    selected,counts,ix,used,vectors,matrices=export_ancestry(project,t,ready,exact,chains)
     o["wm02_active_ancestry_census"]=dict(source_active=56,source_trs_unproved=c["active_trs_unproved"],results=dict(counts),yaml_bytes_read=used,
-        exact_reduced_pairs=len({(ready[k][0],ready[k][2]) for k in selected}),independent_ancestor_source_id_trace=False)
+        exact_reduced_pairs=len({(ready[k][0],ready[k][2]) for k in selected}),local_vector_classes=vectors,
+        matrix_results=matrices,independent_ancestor_source_id_trace=False,nonzero_difference_admitted=False)
+    need(dict(counts)==prior_hierarchy["results"] and len(selected)==56 and vectors==prior_hierarchy["local_vector_classes"])
+    need(matrices=={"all_local_numeric_exact":56,"world_numeric_exact":56})
+    need(o["wm02_active_ancestry_census"]["exact_reduced_pairs"]==12)
+    o["wm02_same_export_signed_zero_hierarchy_exact_matrices"]=True
     ranked,over=rank_materials(selected,ready,refs,weights,new_source)
     o["phase"]="wm02_active_candidate_top_texture_semantics"
     tested={};pixel_counts=Counter();budget=0;chosen=None
@@ -189,7 +217,8 @@ def seal_packet(source,new_source,project,w,t,ready,exact,refs,weights,o,run):
              wm02_active_packet_original_full_scene=False,wm02_active_packet_candidate_shader_installed=False)
 
 def verify(args):
-    q=load(args.stage);history()
+    q=load(args.stage);history();signed_zero_history()
+    need(q["wm02_same_export_signed_zero_hierarchy_exact_matrices"])
     need(q["status"]==STAGED and q["source_rehash_gate_passed"] and q["wm02_active_scene_packet_staged"])
     need((PRIVATE/"editor-output-private").read_text().strip()==args.run_id and (PRIVATE/"editor-exit-code").read_text().strip()=="0")
     p=load(PRIVATE/"input.json");r=load(PRIVATE/"build.json")
@@ -213,7 +242,7 @@ def verify(args):
          physical_phone=False,production_modified=False,original_payload_exported=False,XAPK=False,white_mesh_repair_verified=False)
 
 class Controls(unittest.TestCase):
-    def test_history(self):history()
+    def test_history(self):history();signed_zero_history()
     def test_variable_depth_reducer(self):
         a,raw=hier.Controls().fixture();subset,obs,external,cut=stage.reduce_scene(raw,1,3,4,expected_depth=2)
         self.assertEqual(cut["scene_documents"],6);self.assertEqual(len(obs["chain"]),2);self.assertFalse(external)
@@ -231,6 +260,6 @@ if __name__=="__main__":
         try:r=verify(a)
         except Exception as e:r=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason="private_failure",run_id=a.run_id)
         a.out.write_text(json.dumps(r,sort_keys=True)+"\n");print("WM02_ACTIVE_SOURCE_IMPORT_VERIFY "+json.dumps(r,sort_keys=True));raise SystemExit(0 if r["status"]==OBSERVED else 2)
-    history()
+    history();signed_zero_history()
     run=sys.argv[sys.argv.index("--run-id")+1]
     raise SystemExit(joint.resources.main(integrated_hook=lambda *xs:joint.observe(*xs,packet_hook=lambda *ys:seal_packet(*ys,run)),status=STAGED,marker="WM02_ACTIVE_SOURCE_IMPORT_STAGE"))
