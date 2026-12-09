@@ -1,5 +1,8 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 same-type LOD dataflow/UBO PREPARED** [48333360754/job148407598615](https://github.com/alwansan/raf/actions/runs/48333360754)،head0ae77d79،[الإيصال](sessions/20261209-volumetric-authored-same-type-lod-dataflow-prepared.json):15 new+58 replay controls،four independent 2D shader fixtures،explicit LOD0.25/1.25 with assignment/declaration interventions،12 expected texture/sampler pairs(8FS+4VS) و8 single-member stage UBOs،24 snapshots/routes required،direct SPIR-V sample/load/LOD identity + reflected coordinates vs serialized named common rows،literal 0x08000000+binding comparison only،unsupported graph/layout rejected؛actual CI pending،no original/production/game/device/XAPK،G0–G6 مفتوحة.
+
+
 - **G5/P08 independent shader batch ACTUAL PASS** [48329333644/job148393121503](https://github.com/alwansan/raf/actions/runs/48329333644)،head5533143e،artifact16299000549،[الإيصال](sessions/20261209-volumetric-authored-packed-shader-batch-actual-48329333644.json):10+48 controls،4 accepted shaders،24 snapshots/24 routes/5 unique Vulkan modules،6 independently anchored image+sampler pairs،12/12 packed word=0x08000000+binding within observed set0 (images1..3,samplers0..1)،2690/2996 surviving field hypotheses؛general decoder unproven،cleanup/runner48329333381 PASS. Next authored same-type sample dataflow/UBO stage context then strict bounded original common-name/coordinate reconciliation؛no original binding/runtime/production/game/device/XAPK،G0–G6 مفتوحة.
 
 
