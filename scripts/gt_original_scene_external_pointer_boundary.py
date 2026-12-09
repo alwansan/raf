@@ -49,6 +49,9 @@ def header_match(path,local,cls):
     if not path.is_file() or not 0<path.stat().st_size<=MAX_ASSET:return 2
     with path.open("rb") as f:
         first=f.readline(1025);second=f.readline(1025)
+        # Prior native ComputeShader text admission uses utf-8-sig. Permit only
+        # a single leading UTF-8 BOM, retaining exact header and tuple checks.
+        if first.startswith(b"\xef\xbb\xbf"):first=first[3:]
         if not re.fullmatch(rb"%YAML 1\.1\r?\n",first) or not re.fullmatch(rb"%TAG !u! tag:unity3d\.com,2011:\r?\n",second):return 2
         seen=set();hits=[];n=0
         while True:
@@ -130,8 +133,43 @@ def partition(refs,classified):
     need(all(sum(x)==len(refs) for x in distinct) and all(sum(x)==sum(refs.values()) for x in occurrences),"partition")
     return dict(distinct_tuples=len(refs),occurrences=sum(refs.values()),distinct_partitions=distinct,occurrence_partitions=occurrences,type_destination_occurrence_matrix=cross)
 
+# Fixed authored codes only; never stringify private exceptions or export paths.
+FAILURE_CODES=frozenset((
+    "prior","frontier","prior_replay","capture","capture_partition","scene_pin",
+    "consumer_identity","header_replay","external_occurrences","external_distinct",
+    "scene_rehash","exact_closure","population","types","trace_size","trace_shape",
+    "trace_bound","trace_row","assets_root","meta_population_bound","meta_total_bound",
+    "ambiguous_meta_guid","selected_file_bound","meta_file","edge_count","category",
+    "partition","prior_known_occurrences","scene_partition","selected_rehash",
+    "meta_replay","capture_replay","symlinked_original_or_stage",
+    "hardlinked_original_or_stage","unexpected_source_or_stage_kind",
+))
+def failure_code(exc):
+    if type(exc) is ValueError and len(exc.args)==1 and type(exc.args[0]) is str and exc.args[0] in FAILURE_CODES:
+        return exc.args[0]
+    if isinstance(exc,json.JSONDecodeError):return "private_json_error"
+    if isinstance(exc,UnicodeError):return "private_unicode_error"
+    if isinstance(exc,OSError):return "private_os_error"
+    if isinstance(exc,KeyError):return "private_key_error"
+    if isinstance(exc,TypeError):return "private_type_error"
+    if isinstance(exc,ValueError):return "other_private_value_error"
+    return "other_private_error"
+
+def known_boundary(total):
+    need(total["occurrence_partitions"][3][1]>=9 and total["occurrence_partitions"][3][2]>=9,"prior_known_occurrences")
+
+def failure_report(stage,exc,total=None):
+    r=dict(status="INCONCLUSIVE_G4_BOUNDED_EXTERNAL_POINTER_BOUNDARY",
+           failure_stage=stage,failure_code=failure_code(exc),production=False,device=False,XAPK=False)
+    # Only validated count partitions, never coordinates/paths/identifiers.
+    if stage in ("classify_prior_known","classify_scene_partition") and total is not None:
+        r["diagnostic_global_aggregate"]=total
+        r["diagnostic_only"]=True
+        r["original_export_unchanged"]=False # final rehash was not reached
+    return r
+
 def observe(a):
-    stage="prior"
+    stage="prior";total=None
     try:
         old=read_json(a.prior_receipt,65536);end=read_json(a.frontier_receipt,65536)
         need(old["run"]==47615118116 and old["conclusion"]=="success" and old["cleanup_pass"] is True and old["independent_aggregate_pass"] is True,"prior")
@@ -164,19 +202,22 @@ def observe(a):
                 if f.is_file():selected_files.add(f)
         need(len(selected_files)<=64 and sum(f.stat().st_size for f in selected_files)<=512*1024*1024,"selected_file_bound")
         pins={f:fingerprint(f) for f in selected_files}
-        stage="classify"
+        stage="classify_tuple"
         classified={k:classify(k,index,metadata,known,a.project) for k in all_refs}
+        stage="classify_partition"
         total=partition(all_refs,classified)
         rows=[partition(r,classified) for _,r in results]
-        need(total["occurrence_partitions"][3][1]>=9 and total["occurrence_partitions"][3][2]>=9,"prior_known_occurrences")
+        stage="classify_prior_known"
+        known_boundary(total)
+        stage="classify_scene_partition"
         need(sum(x["distinct_tuples"] for x in rows)==10 and sum(x["occurrences"] for x in rows)==31,"scene_partition")
         stage="rehash"
         need({f:fingerprint(f) for f in selected_files}==pins,"selected_rehash")
         need(metas(a.project/"Assets",selected)==metadata,"meta_replay")
         need(capture_pins(a,p)==wanted and pairs(p["rows"],p["query"],p["targets"])==wanted,"capture_replay")
         return dict(status="OBSERVED_G4_BOUNDED_EXTERNAL_POINTER_BOUNDARY",scene_count=3,prior_frontier_reciprocal=6520,prior_closure_replayed=True,visited_documents=192,global_aggregate=total,scene_aggregates=sorted(rows,key=lambda q:json.dumps(q,sort_keys=True)),partition_columns=[list(x) for x in (TRACE,META,DEST,PRIOR)],type_rows=[2,3],original_export_unchanged=True,physical_selected_files_rehashed=len(pins),complete_scene_closure_verified=False,external_runtime_resolution_verified=False,all_external_dependencies_verified=False,projection_authorized=False,original_scene_loaded=False,dispatch_executed=False,production=False,device=False,XAPK=False)
-    except Exception:
-        return dict(status="INCONCLUSIVE_G4_BOUNDED_EXTERNAL_POINTER_BOUNDARY",failure_stage=stage,production=False,device=False,XAPK=False)
+    except Exception as exc:
+        return failure_report(stage,exc,total)
 
 class Controls(unittest.TestCase):
     def row(self,**kwargs):
@@ -221,6 +262,42 @@ class Controls(unittest.TestCase):
     def test_non_yaml(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"binary.asset";p.write_bytes(b"\x00\x01");self.assertEqual(header_match(p,1,72),2)
+
+    def test_utf8_bom_native_exact(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=self.file(Path(d),b"--- !u!72 &7200000\nComputeShader:\n")
+            p.write_bytes(b"\xef\xbb\xbf"+p.read_bytes())
+            self.assertEqual(header_match(p,7200000,72),7)
+    def test_utf8_bom_crlf_exact(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=self.file(Path(d),b"--- !u!72 &7200000\nComputeShader:\n")
+            p.write_bytes(b"\xef\xbb\xbf"+p.read_bytes().replace(b"\n",b"\r\n"))
+            self.assertEqual(header_match(p,7200000,72),7)
+    def test_double_bom_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=self.file(Path(d),b"--- !u!72 &7200000\nComputeShader:\n")
+            p.write_bytes(b"\xef\xbb\xbf\xef\xbb\xbf"+p.read_bytes())
+            self.assertEqual(header_match(p,7200000,72),2)
+    def test_known_partition_shortfall_diagnostic(self):
+        k=("a"*32,7200000,2);r=("b"*32,11500000,3)
+        q=partition(Counter({k:9,r:9}),{k:(4,3,2,0),r:(4,3,1,2)})
+        with self.assertRaisesRegex(ValueError,"prior_known_occurrences") as caught:known_boundary(q)
+        failure=failure_report("classify_prior_known",caught.exception,q)
+        self.assertEqual(failure["failure_code"],"prior_known_occurrences")
+        self.assertEqual(failure["diagnostic_global_aggregate"]["occurrence_partitions"][3],[9,0,9])
+        self.assertFalse(failure["original_export_unchanged"])
+        self.assertTrue(failure["diagnostic_only"])
+        self.assertFalse(failure["status"].startswith("OBSERVED_"))
+    def test_known_partition_pass(self):
+        k=("a"*32,7200000,2);r=("b"*32,11500000,3)
+        known_boundary(partition(Counter({k:9,r:9}),{k:(4,3,7,1),r:(4,3,1,2)}))
+    def test_private_failure_no_leak(self):
+        for exc in (ValueError("/private/source/identifier"),KeyError("private_guid"),OSError("private_path")):
+            result=failure_report("classify_tuple",exc,{"private":"must not leak"})
+            self.assertNotIn("diagnostic_global_aggregate",result)
+            self.assertNotIn("identifier",json.dumps(result))
+            self.assertNotIn("private_guid",json.dumps(result))
+            self.assertNotIn("private_path",json.dumps(result))
 
 def main():
     p=argparse.ArgumentParser()
