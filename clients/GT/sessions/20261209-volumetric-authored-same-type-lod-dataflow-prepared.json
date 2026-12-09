@@ -40,27 +40,27 @@
         },
         {
           "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Authenticate calibration inputs and run controls before editor",
-          "status": "pending",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Stage only authored fixture and adapt isolated editor harness",
-          "status": "pending",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Require existing scoped Unity activation",
-          "status": "pending",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Prepare pinned editor image and private log wrapper",
-          "status": "pending",
+          "status": "in_progress",
           "conclusion": null
         },
         {
@@ -95,5 +95,15 @@
   "production": false,
   "device": false,
   "XAPK": false,
-  "all_gates_open": true
+  "all_gates_open": true,
+  "runner_guard_observed": {
+    "run": 48333360041,
+    "jobs": [
+      {
+        "id": 148407593439,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
 }
