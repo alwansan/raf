@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_NATIVE_EXACT_POSTFX_SOURCE_INTEGRATION_GUARD",
+  "date": "2026-12-09",
+  "base": "78edc0316d18e2865e68320211bb095c91fe59ee",
+  "prior_native_workflow_blob": "2852478a8ade78ba30b9c6b849b4085479158519",
+  "source": "scripts/gt_install_exact_postfx_shaders.py",
+  "native_workflow": ".github/workflows/raft-unity-editor-android-import.yml",
+  "workflow": ".github/workflows/raft-gt-native-exact-postfx-integration-guard.yml",
+  "tests": "tests/test_gt_native_exact_postfx_integration.py",
+  "new_controls": 7,
+  "exact_editor_receipt": "clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json",
+  "exact_editor_receipt_blob": "b5fc029cbd6ebacb8f4984e2903e6b7813fc83fb",
+  "retained_controls_receipt": "clients/GT/sessions/20261209-postfx-retained-install-controls-actual-48229218721.json",
+  "retained_controls_receipt_blob": "2989e4cdfed1c4bc3a3b2813dcf8e798dae66b6f",
+  "scope": "Replace exactly one old native PostFX shader invocation with admitted strict retained installer and independent aggregate, keep compute invocation and TMP/Volumetric order. Use existing pristine 14 owner w1-original and same-export trace; receipt blobs pinned. No fallback allowed, no native request file or trigger modification. Guard CPU only, no original checkout, no game build. Native source wiring changed; actual retained installation inside native export not executed, no game/device/semantic equivalence.",
+  "actual_observed": false,
+  "native_source_wired": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

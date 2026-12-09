@@ -1,0 +1,52 @@
+name: GT native exact PostFX source integration guard (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-native-exact-postfx-integration-guard.yml
+      - .github/workflows/raft-unity-editor-android-import.yml
+      - tests/test_gt_native_exact_postfx_integration.py
+      - scripts/gt_install_exact_postfx_shaders.py
+      - scripts/gt_original_postfx_same_export_transaction.py
+      - clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json
+      - clients/GT/sessions/20261209-postfx-retained-install-controls-actual-48229218721.json
+permissions:
+  contents: read
+jobs:
+  source-wiring:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_gt_install_exact_postfx_shaders.py
+            /tests/test_gt_native_exact_postfx_integration.py
+            /tests/test_gt_native_zip2_integration.py
+            /tests/test_restore_postfx_shaders.py
+            /tests/test_restore_postfx_compute.py
+            /.github/workflows/raft-unity-editor-android-import.yml
+            /clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json
+            /clients/GT/sessions/20261209-postfx-retained-install-controls-actual-48229218721.json
+            /clients/GT/sessions/20261209-original-postfx-vendor-pass-states-actual-48219032551.json
+            /config/
+      - name: Validate exact actual receipt, narrow production wiring and retained controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -B -m unittest discover -s tests -p test_gt_native_exact_postfx_integration.py -v
+          python3 -B -m unittest discover -s tests -p test_gt_install_exact_postfx_shaders.py -v
+          python3 -B -m unittest discover -s tests -p test_gt_native_zip2_integration.py -v
+          python3 -B -m unittest discover -s tests -p test_restore_postfx_shaders.py -v
+          python3 -B -m unittest discover -s tests -p test_restore_postfx_compute.py -v
+          test ! -e Raft
+          echo GT_NATIVE_EXACT_POSTFX_SOURCE_WIRING_GUARD_PASS

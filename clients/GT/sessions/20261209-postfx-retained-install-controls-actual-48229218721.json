@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL_POSTFX_RETAINED_INSTALL_AUTHORED_CONTROLS_PASS",
+  "date": "2026-12-09",
+  "run": 48229218721,
+  "job": 148048486831,
+  "head": "78edc0316d18e2865e68320211bb095c91fe59ee",
+  "conclusion": "success",
+  "controls_passed": [
+    11,
+    8,
+    14
+  ],
+  "total_passed": 33,
+  "plan_guard": 48229218617,
+  "runner_guard": 48229218575,
+  "authored_only": true,
+  "actual_observed": true,
+  "actual_retained_original_install": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

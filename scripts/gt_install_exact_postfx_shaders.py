@@ -1,5 +1,5 @@
 """Retain an exact original PostFX export transaction only after prior GUID proof.
-This entrypoint is intentionally not wired into the native build yet.
+Wired into the native export restoration stage; never requests a Player.
 No Player, runtime/semantic parity, or device acceptance is implied.
 """
 import argparse,json

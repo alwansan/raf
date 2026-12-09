@@ -599,11 +599,50 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m scripts.restore_tmp_shaders --project "$RUNNER_TEMP/project/ExportedProject" --backup "$RUNNER_TEMP/original-tmp-shaders"
-      - name: Restore authenticated Unity PostFX v1 shader programs with original exported GUIDs
+      - name: Restore exact original PostFX Shader48 identities with admitted Android Vulkan evidence
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m scripts.restore_postfx_shaders --project "$RUNNER_TEMP/project/ExportedProject" --backup "$RUNNER_TEMP/original-postfx-shaders"
+          umask 077
+          # Read pristine authenticated owners, not possibly modified exporter inputs.
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json)" = b5fc029cbd6ebacb8f4984e2903e6b7813fc83fb
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-retained-install-controls-actual-48229218721.json)" = 2989e4cdfed1c4bc3a3b2813dcf8e798dae66b6f
+          test "$(git hash-object clients/GT/sessions/20261209-original-postfx-vendor-pass-states-actual-48219032551.json)" = 6f591a1c87a5a3a5b27a38faa72820b2b8b0bd6a
+          python3 -B -m unittest discover -s tests -p test_gt_install_exact_postfx_shaders.py -v
+          python3 -B -m scripts.gt_install_exact_postfx_shaders \
+            --source "$RUNNER_TEMP/w1-original/Raft_Data" --zip2 zip2-original \
+            --project "$RUNNER_TEMP/project/ExportedProject" \
+            --trace "$RUNNER_TEMP/private-export-lineage.json" \
+            --prior clients/GT/sessions/20261209-original-postfx-vendor-pass-states-actual-48219032551.json \
+            --vendor-manifest config/postfx-v1-shader-sources.json \
+            --backup "$RUNNER_TEMP/original-postfx-shaders" \
+            --exact-editor-receipt clients/GT/sessions/20261209-postfx-exact-export-android-bundle-actual-48227913908.json \
+            --output "$RUNNER_TEMP/gt-native-exact-postfx-install.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-native-exact-postfx-install.json").read_text())
+          assert q["status"]=="INSTALLED_ORIGINAL_POSTFX_EXACT_EXPORT_VENDOR_PROGRAMS"
+          assert q["target_counts"]==[0,0,0,0,0,0,14]
+          assert q["installation_retained"] and q["exact_editor_guid_admitted"] and q["exact_editor_run"]==48227913908
+          assert q["original_shader_replacements"]==q["exact_backup_pairs"]==q["original_meta_pairs_unchanged"]==14
+          assert q["vendor_includes_added"]==14 and q["vendor_notices_added"]==1
+          assert q["full_project_snapshot_exact_except_planned"] and q["source_and_trace_rehashed"] and q["no_generated_fallbacks"]
+          assert not q["full_project_byte_exact_rollback"] and all(q[k] is False for k in ("original_shader_program_bytes_verified","unity","production","device","XAPK"))
+          print("GT_NATIVE_EXACT_POSTFX_INSTALL_INDEPENDENT_PASS")
+          PY
+      - name: Retain only admitted exact PostFX native installation aggregate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-native-exact-postfx-install-${{ github.run_id }}
+          path: ${{ runner.temp }}/gt-native-exact-postfx-install.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Restore authenticated PostFX histogram compute resource after shader includes
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 -m scripts.restore_postfx_compute --project "$RUNNER_TEMP/project/ExportedProject" --backup "$RUNNER_TEMP/original-postfx-compute"
       - name: Restore authenticated volumetric programs and Raft half-resolution composition with original GUIDs
         shell: bash
