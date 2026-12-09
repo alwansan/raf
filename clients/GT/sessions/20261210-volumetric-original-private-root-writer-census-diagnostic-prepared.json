@@ -8,7 +8,20 @@
   "workflow_blob": "1cf3d3e474b5e4a3b94e8aa60f2dd6612fb459c9",
   "failed_run": 48413782717,
   "prior_accepted_run": 48412026489,
-  "runs_observed": [],
+  "runs_observed": [
+    {
+      "id": 48415656251,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48415656622,
+      "name": "GT BilateralBlur calibrated Private root writer diagnostic (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
   "scope": "Calibrate unchanged root scanner on eight Vulkan1.1 modules with independent exact checks before original acquisition. Replay original frontier and preserve all original census checks; report only fixed authored phase and allowlisted gate labels if it fails. No new edges, no cross-call reaching-definition claim, no production or device proof.",
   "actual_observed": false,
   "production": false,
