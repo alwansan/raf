@@ -31,7 +31,7 @@ def index(raw,count):
 def nonkeywords(k):
     return k[0],tuple((n,x) for n,x in k[1] if n!="m_KeywordIndices")
 
-def discriminate(want,scope,v,f,original,diagnostic):
+def discriminate(want,scope,v,f,original,diagnostic,*,witness_hook=None):
     # Each stage can ignore axes not present in any serialized variant for
     # that stage. Pairing still requires identical shared axes (including
     # non-saved axes), raw bucket and every non-keyword metadata field.
@@ -53,6 +53,7 @@ def discriminate(want,scope,v,f,original,diagnostic):
             out["shared_axes_context_matches"]+=1
             if nonkeywords(v[a])!=nonkeywords(f[b]):continue
             out["same_raw_metadata_witnesses"]+=1
+            if witness_hook is not None:witness_hook(v[a],f[b])
             if a==b:out["identical_keyword_pair_witnesses"]+=1
             if b in diagnostic and a|b==b:out["existing_diagnostic_fragment_witnesses"]+=1
     need(not (any(k&scope==want&scope for k in original|diagnostic)))
@@ -64,7 +65,7 @@ def discriminate(want,scope,v,f,original,diagnostic):
         else:out["both_stages_same_context_witness_available"]=1
     return dict(out)
 
-def inspect(matches,hits,details,names,flags,passes,routes,projection,progress):
+def inspect(matches,hits,details,names,flags,passes,routes,projection,progress,*,witness_hook=None):
     known={tuple(r[2]) for r in details["known_ordered"]};exact=details["exact"]
     cats=dep.categories(matches,names,passes);slots=Counter(k for _,row in hits.values() for _,k in row)
     blocked={k for k in cats if cats[k]==dep.CATS[2]}
@@ -88,7 +89,7 @@ def inspect(matches,hits,details,names,flags,passes,routes,projection,progress):
             out[prefix+"positive_subset_original_materials"]+=bool(a)
             out[prefix+"positive_subset_diagnostic_only_materials"]+=not a and bool(b)
             out[prefix+"positive_subset_no_candidate_materials"]+=not(a+b)
-            q=discriminate(want,scope,v,f,original,diagnostic)
+            q=discriminate(want,scope,v,f,original,diagnostic,witness_hook=None if witness_hook is None else lambda vk,fk:witness_hook(pi,mk,vk,fk))
             for k,n in q.items():
                 out[prefix+k]+=n
                 if k in ("neither_stage_exact","vertex_stage_missing","fragment_stage_missing","both_stages_independently_match","both_stages_no_union_match","both_stages_no_shared_axis_context","both_stages_no_raw_metadata_context","both_stages_same_context_witness_available"):
