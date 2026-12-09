@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_REFERENCE_SWITCH_SHADOW_FRONTIER",
+  "date": "2026-12-09",
+  "head": "46d491e7d22f29d40578ed751d18a7ede4dff5e2",
+  "run": 48388787649,
+  "runner_guard": 48388787785,
+  "source": "tools/gt_volumetric_unity/original_switch_shadow_frontier.py",
+  "source_blob": "0af59d694413c10c30950f55a79ff717cbd198e7",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-switch-shadow-frontier.yml",
+  "workflow_blob": "79ec768bdf36c2660bd26c497425b9bf1aeacdc5",
+  "prior_reference_shadow_run": 48386925765,
+  "expected_scope": {
+    "restored": 24,
+    "remaining": 26,
+    "prior_switch_candidate": 20,
+    "prior_wrapper": 6,
+    "private": 14,
+    "function": 12
+  },
+  "scope": "Exact historical and shadow replay with private trace instrumentation. Classify remaining call sites and strict candidate decisions, without applying newly classified sites or changing historical analyzer. Only anonymous groups and counts exported, independent check and cleanup required.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
