@@ -61,7 +61,7 @@ def expected_packet(a,*,case_index=0,camera_mode=None):
         sources.append(path);digests.append(z["sha256"])
     packet=bridge.arm_plan(oracle,arms,digests,case_index=case_index)
     if camera_mode is not None:
-        need(case_index in (3,7,8) and type(camera_mode) is int and camera_mode in (0,1))
+        need(case_index in (3,7,8,10) and type(camera_mode) is int and camera_mode in (0,1))
         packet["diagnostic_camera_mode"]=camera_mode
     return packet,sources
 
