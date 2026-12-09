@@ -42,7 +42,7 @@ def focus(choices,first,first_rows,first_targets,refs,slots,states,physical,reco
     batches,targets=provider_subset(rows,refs,states,physical,groups,records)
     return batches,rows,targets
 
-def inspect_scenes(choices,hits,source,project,w,b,t,key,matptr,complete,refs,slots,tested,o):
+def inspect_scenes(choices,hits,source,project,w,b,t,key,matptr,complete,refs,slots,tested,o,*,ready_hook=None):
     chosen={mk for _,mk in choices}
     need(len(chosen)==4 and complete<=chosen)
     eligible={mk for mk in complete if all(tested.get(k) in ("RAW_MATCH","SOURCE_DECLARED_UNPACK_MATCH") for k in refs[mk])}
@@ -82,6 +82,7 @@ def inspect_scenes(choices,hits,source,project,w,b,t,key,matptr,complete,refs,sl
                 alias_ok=all(len(rev[p])==1 and next(iter(rev[p]))[0]==cls for p,cls in ((rr,23),(ff,33),(mm,43)))
                 good=ready.packet_ready(q,state) and alias_ok and len(matptrs)==1 and matptrs.get(k)==matptr[mk] and k==mk
                 outcomes.append((state,good,alias_ok))
+                if good and ready_hook is not None:ready_hook(i,mk,(q,orig,h,c,raw,ego,rr,ff,mm,ix,matptrs))
             try:
                 q=ready.scope.renderer_scope(source,t,mk,project,selected,{rk:rt[rk] for rk,_ in selected},matptr[mk],w,b,packet_hook=packet,expected_count=len(selected))
                 m=q["fifth_material"]
