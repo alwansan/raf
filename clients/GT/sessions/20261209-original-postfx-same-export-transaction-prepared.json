@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_ORIGINAL_POSTFX_SAME_EXPORT_TRANSACTION",
+  "date": "2026-12-09",
+  "base": "39f96b4e2fe7bf19fe596588de024dd05b82ad8f",
+  "prior_run": 48219032551,
+  "prior_receipt": "clients/GT/sessions/20261209-original-postfx-vendor-pass-states-actual-48219032551.json",
+  "prior_blob": "6f591a1c87a5a3a5b27a38faa72820b2b8b0bd6a",
+  "source": "scripts/gt_original_postfx_same_export_transaction.py",
+  "workflow": ".github/workflows/raft-gt-original-postfx-same-export-transaction.yml",
+  "planned_new_controls": 11,
+  "source_owners": 14,
+  "expected_original_shader_objects": 165,
+  "expected_vendor_targets": 14,
+  "scope": "Fresh actual full 134 SHA-authenticated originals, same-instance Shader48 trace. Match original owner/pathID to unique exact GUID/fileID/type and ShaderImporter/name. No name-only migration or generated fallback. If all14 exact and helper selection agrees, run existing official vendor helper on disposable actual export; verify all expected rewritten programs/includes/license, byte-exact shader/meta backups, complete project snapshot delta, exact rollback, no material or unrelated edits. Otherwise report fixed rejection partition without mutation. No Unity compilation, original bytecode equivalence, production, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Read actual selection and transaction gates before next Unity import decision. Do not repeat completed GameObject identity; additional script compiled identity still unresolved."
+}

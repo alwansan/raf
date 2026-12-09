@@ -1,0 +1,212 @@
+{
+  "status": "ACTUAL_ORIGINAL_POSTFX_VENDOR_PASS_STATES_PASS",
+  "date": "2026-12-09",
+  "run": 48219032551,
+  "job": 148014157367,
+  "head": "39f96b4e2fe7bf19fe596588de024dd05b82ad8f",
+  "artifact": 16244537016,
+  "conclusion": "success",
+  "new_controls_passed": 16,
+  "retained_controls_passed": 12,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48219032332,
+  "runner_guard": 48219032380,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "pass_states": {
+      "XAPK": false,
+      "default_values_inferred": false,
+      "device": false,
+      "full_render_state_parity_verified": false,
+      "name_columns": [
+        "both_unnamed",
+        "exact_explicit",
+        "case_only",
+        "vendor_named_original_unnamed",
+        "vendor_unnamed_original_named",
+        "different",
+        "unadmitted"
+      ],
+      "name_counts": [
+        53,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_export_verified": false,
+      "original_program_identity_verified": false,
+      "pass_count": 69,
+      "pass_scope_columns": [
+        "unadmitted",
+        "exact_ordered_scope_counts"
+      ],
+      "pass_scope_counts": [
+        0,
+        69
+      ],
+      "production": false,
+      "provenance_columns": [
+        "omitted",
+        "subshader_explicit",
+        "pass_explicit",
+        "unadmitted"
+      ],
+      "provenance_counts": [
+        [
+          0,
+          69,
+          0,
+          0
+        ],
+        [
+          0,
+          69,
+          0,
+          0
+        ],
+        [
+          0,
+          69,
+          0,
+          0
+        ],
+        [
+          69,
+          0,
+          0,
+          0
+        ],
+        [
+          69,
+          0,
+          0,
+          0
+        ]
+      ],
+      "runtime_subshader_selection_verified": false,
+      "state_columns": [
+        "vendor_omitted",
+        "vendor_unadmitted",
+        "original_unadmitted",
+        "literal_exact",
+        "literal_different",
+        "property_exact",
+        "property_different",
+        "literal_property_mismatch"
+      ],
+      "state_counts": [
+        [
+          0,
+          0,
+          0,
+          69,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          69,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          69,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          69,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          69,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "state_rows": [
+        "ZWrite",
+        "ZTest",
+        "Cull",
+        "ZClip",
+        "AlphaToMask"
+      ],
+      "subshader_count": 16,
+      "unity": false,
+      "vendor_parser_unadmitted_shaders": 0
+    },
+    "prior_topology": {
+      "XAPK": false,
+      "category_columns": [
+        "original_name_absent",
+        "original_name_ambiguous",
+        "vendor_structure_unadmitted",
+        "original_structure_unadmitted",
+        "subshader_pass_counts_differ",
+        "exact_ordered_pass_counts_only"
+      ],
+      "category_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        14
+      ],
+      "device": false,
+      "exact_ordered_subshader_pass_count_matches": 14,
+      "original_export_verified": false,
+      "original_owner_bytes": 488439356,
+      "original_owners_rehashed": 14,
+      "original_pass_name_order_verified": false,
+      "original_program_identity_verified": false,
+      "original_shader_objects": 165,
+      "production": false,
+      "runtime_subshader_selection_verified": false,
+      "source_rehashed": true,
+      "status": "OBSERVED_ORIGINAL_POSTFX_VENDOR_TOPOLOGY",
+      "unique_exact_name_candidates": 14,
+      "unity": false,
+      "unreadable_original_shader_names": 0,
+      "vendor_blob_hashes_verified": true,
+      "vendor_include_count": 14,
+      "vendor_shader_count": 14
+    },
+    "production": false,
+    "source_rehashed": true,
+    "status": "OBSERVED_ORIGINAL_POSTFX_VENDOR_PASS_STATES"
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "69 normal passes across 16 SubShaders and 14 original exact unique names. 53 both unnamed/16 explicit names exact. 207/207 explicit inherited ZWrite/ZTest/Cull literal matches. ZClip and AlphaToMask each omitted69, not inferred. Advance to exact same-export original Shader48 target joins and temporary vendor transaction, not program identity."
+}
