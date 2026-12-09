@@ -1,0 +1,299 @@
+{
+  "status": "ACTUAL_ORIGINAL_EXPORT_QUALITY_INDEX_PARTITION_PASS",
+  "date": "2026-12-09",
+  "run": 48262315777,
+  "job": 148158998194,
+  "head": "2b2ca9c74c70207d622a7b3931e52be2f23574ab",
+  "artifact": 16264550685,
+  "conclusion": "success",
+  "authored_controls_passed": [
+    13,
+    35
+  ],
+  "original_files": 134,
+  "original_bytes": 7532909297,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48262315740,
+  "runner_guard": 48262315735,
+  "observed": {
+    "XAPK": false,
+    "category_columns": [
+      "exact_scalar",
+      "float32_equivalent",
+      "different",
+      "source_missing",
+      "export_missing",
+      "both_missing",
+      "unadmitted_scalar"
+    ],
+    "comparison_is_serialized_not_runtime": true,
+    "default_map_index_category_columns": [
+      "valid_named_tier",
+      "explicit_unknown_minus_one",
+      "invalid_noninteger",
+      "invalid_out_of_range"
+    ],
+    "device": false,
+    "exact_name_pairs": 5,
+    "exact_ordered_tier_names": true,
+    "export_default_map_entries": 14,
+    "export_default_map_index_counts": [
+      6,
+      0,
+      0,
+      8
+    ],
+    "export_default_map_present": true,
+    "export_only_levels": 0,
+    "export_quality_file_rehashed": true,
+    "export_quality_file_unchanged": true,
+    "export_selection_index_categories": [
+      1,
+      4,
+      1
+    ],
+    "exported_levels": 5,
+    "field_columns": [
+      "anisotropicTextures",
+      "textureQuality",
+      "pixelLightCount",
+      "antiAliasing",
+      "shadows",
+      "shadowResolution",
+      "shadowDistance",
+      "shadowCascades",
+      "lodBias",
+      "maximumLODLevel",
+      "vSyncCount",
+      "softParticles",
+      "softVegetation",
+      "realtimeReflectionProbes",
+      "shadowProjection",
+      "shadowNearPlaneOffset"
+    ],
+    "field_counts": [
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "invalid_indices_coerced_or_repaired": false,
+    "invalid_selection_indices_detected": true,
+    "original_identifiers_exported": false,
+    "original_levels": 5,
+    "original_payload_exported": false,
+    "original_runtime_sampler_verified": false,
+    "production": false,
+    "production_setting_changed": false,
+    "runtime_quality_selection_verified": false,
+    "selection_categories": [
+      4,
+      7,
+      1
+    ],
+    "selection_category_columns": [
+      "both_absent",
+      "source_absent",
+      "export_absent",
+      "explicit_unknown",
+      "same_named_tier",
+      "different_named_tier",
+      "source_invalid",
+      "export_invalid",
+      "both_invalid"
+    ],
+    "selection_columns": [
+      "serialized_current",
+      "Standalone",
+      "Android"
+    ],
+    "selection_index_category_columns": [
+      "absent",
+      "valid_named_tier",
+      "explicit_unknown_minus_one",
+      "invalid_noninteger",
+      "invalid_out_of_range"
+    ],
+    "source_default_map_entries": 0,
+    "source_default_map_index_counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_default_map_present": false,
+    "source_only_levels": 0,
+    "source_prior_replayed": true,
+    "source_rehashed": true,
+    "status": "OBSERVED_SOURCE_EXPORT_QUALITY_SETTINGS_COMPARISON",
+    "unity": false
+  },
+  "actual_observed": true,
+  "exporter_source_inspection": {
+    "repository": "nowl-it/AssetRipperCLI",
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "extension_path": "Source/AssetRipper.SourceGenerated.Extensions/QualitySettingsExtensions.cs",
+    "extension_blob": "94897cdbd41e718567df3b0ebda0a2437ff34580",
+    "processor_path": "Source/AssetRipper.Processing/Editor/EditorFormatProcessor.cs",
+    "processor_blob": "d3e5c2af3a58fb6301c8b9c1982516b55c5be525",
+    "editor_dispatch_confirmed": true,
+    "default_map_cleared_and_recreated": true,
+    "hardcoded_platform_entries": 14,
+    "hardcoded_quality_label_counts": {
+      "Simple": 5,
+      "Good": 1,
+      "Fantastic": 8
+    },
+    "hardcoded_enum_cast_confirmed": true,
+    "aggregate_pattern_matches": true,
+    "exact_underlying_enum_values_verified": false,
+    "original_runtime_defaults_verified": false,
+    "scope": "Pinned public source inspection plus actual aggregate. The eight invalid rows are consistent with the eight Fantastic entries, but individual enum values/rows and runtime fallback are not yet verified."
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Calibrate isolated authored candidates for generated platform defaults: remove invalid rows only versus emptying synthesized map when original lacks a map. Preserve all other fields/current, never clamp or infer original defaults. No policy selection before editor import/serialization and observed selection; no new full export until a new gate."
+}

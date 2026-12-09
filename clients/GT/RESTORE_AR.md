@@ -217,6 +217,9 @@
 - **G2/G6 invalid index partition RUNNING** [48262315777](https://github.com/alwansan/raf/actions/runs/48262315777)،head2b2ca9c،plan48262315740/runner48262315735 جاريان عند الرصد،لا مقارنة أو تعديل جديد مثبت. G0–G6 مفتوحة.
 
 
+- **G2/G6 invalid index partition ACTUAL PASS** [48262315777/job148158998194](https://github.com/alwansan/raf/actions/runs/48262315777)، head2b2ca9c،artifact16264550685، [الإيصال](sessions/20261209-original-export-quality-index-partition-actual-48262315777.json):13+35 controls،134/7532909297B،5/5 tier names و80/80 scalars (78 exact+2 float32)،source map absent،export14 (6 valid/8 out-of-range)،current same named tier،Standalone invalid وAndroid generated valid؛independent/cleanup/guards48262315740/48262315735 PASS. Public pinned AssetRipper editor dispatch clears/recreates14 defaults (5 Simple/1 Good/8 Fantastic)،counts consistent؛individual enum values/runtime fallback not proved. التالي معايرة مرشحين مؤلفين drop-invalid vs empty generated map مع حفظ current وtier fields بلا clamp أو افتراض default؛لا اختيار policy قبل Unity المعزول. لا تكرار full export أو تعديل production/game/device/XAPK؛G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
