@@ -14,6 +14,12 @@
       "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
       "status": "in_progress",
       "conclusion": null
+    },
+    {
+      "id": 48424563791,
+      "name": "GT BilateralBlur Private writer overlay lane-key diagnostic (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
     }
   ],
   "scope": "Reproduce exact authored_output failure, verify isolated two-line tuple-key correction, exact lane/permute/extract/undef/negative controls and original overlay authored controls. Preserve historical tracer and executable. Exact prior declaration/terminal partition, compare legacy and corrected component traversals with 4,40,48 edge views; no graph change outside diagnostic overlay. Prior negative reachability is not nonuse proof.",
