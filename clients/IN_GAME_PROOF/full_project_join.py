@@ -152,7 +152,9 @@ def run(a,o):
     rel=path.relative_to(a.project).as_posix()
     enabled,scene_index=build_membership(input_file(a.project/"ProjectSettings/EditorBuildSettings.asset",4*1024**2).read_text(encoding="utf-8-sig"),rel,with_index=True)
     c=Counter(r[0] for r in d.rows.values())
-    need(c[23]>1 and c[114]>0 and len(d.rows)>18,"full_scene_context")
+    context,explicit_ids=full_reader.context_manifest(d.text)
+    need(rr[1] in explicit_ids,"full_scene_context")
+    context["target_hierarchy_depth"]=len(h["chain"])
     if a.private_joined_plan is not None:
         import os
         target=a.private_joined_plan.absolute();temp=Path(os.environ["RUNNER_TEMP"]).resolve()
@@ -161,14 +163,14 @@ def run(a,o):
             material_numeric_keyword_slots_exact=True,enabled_original_scenes=enabled,vertices=12,source_shader_sha=plan["shader_sha"],
             scene_path=rel,scene_build_index=scene_index,scene_sha=d.text.sha256,renderer_id=rr[1],game_object_id=ego[1],
             mesh_guid=mm[0],mesh_id=mm[1],material_path=mpath.relative_to(a.project).as_posix(),material_sha=sha256(raw).hexdigest(),
-            material_pointer=list(mp),shader_pointer=list(sp))
+            material_pointer=list(mp),shader_pointer=list(sp),**context)
         with target.open("x",encoding="utf8") as f:json.dump(private,f,sort_keys=True)
         target.chmod(0o600)
     o.update(status="OBSERVED_CASE0_FULL_PROJECT_JOIN",phase="complete",
              original_inputs_verified=134,export_instance_exact=True,enabled_original_scenes=enabled,
              target_in_enabled_build_scenes=True,full_scene_documents=len(d.rows),
              full_scene_renderers=c[23],full_scene_cameras=c[20],full_scene_lights=c[108],
-             full_scene_script_headers=c[114],source_shader_export_class=mats[(48,*sh)][0]["classification"],
+             full_scene_script_headers=c[114],full_scene_explicit_renderer_count=context["scene_explicit_renderer_count"],source_shader_export_class=mats[(48,*sh)][0]["classification"],
              material_numeric_keyword_slots_exact=True,texture_edges_exact=9,
              actual_scene_loaded=False,game_runtime=False)
 
