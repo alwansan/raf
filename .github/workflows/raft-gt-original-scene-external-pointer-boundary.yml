@@ -101,7 +101,7 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-closure-actual-47615118116.json)" = 2e681ba6ccf87c5f66a32132ce7cbea3bd2420f0
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-stream-owner-actual-47648827119.json)" = 47338d01cd3213f2d8973a0be4ab0c6e494dd91e
           # Admit the actual source-free regression on the exact corrected classifier.
-          test "$(git hash-object scripts/gt_original_scene_external_pointer_boundary.py)" = 32568077a19d32fbe82f2ada6b1649a62e2fad16
+          test "$(git hash-object scripts/gt_original_scene_external_pointer_boundary.py)" = c8d50dfa0b4698c9adb0f19f8c20f77557227c26
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/external-pointer-classifier-preflight-actual-48201228942.json)" = 496cdd51ab1613e093140bb8d5390e384e5d02fe
           python3 -B - <<'PY'
           import json
@@ -112,6 +112,23 @@ jobs:
           assert r["classifier_blob"]=="32568077a19d32fbe82f2ada6b1649a62e2fad16"
           assert all(r[k] is True for k in ("single_bom_exact","bom_crlf_exact","double_bom_rejected","known_partition_positive_and_negative_pass","private_failure_no_leak_test_pass"))
           assert all(r[k] is False for k in ("original_root_cause_verified","original_acquisition","unity","production","device","XAPK"))
+          PY
+          # Pin the new proven provenance classifier and the exact failed original partition.
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-nonexportable-preflight-actual-48206997735.json)" = bd95fda7447bba77c6d039b76e05fa655526e28a
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-failure-48202578051.json)" = f146460769c3e85fdc3d9b347db692eb83e249ae
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-nonexportable-preflight-actual-48206997735.json").read_text())
+          assert r["run"]==48206997735 and r["job"]==147973295171 and r["head"]=="cade371ab0c7f4b8e269f573253088b3ab1b6445"
+          assert r["conclusion"]=="success" and r["actual_observed"] is True and r["controls_passed"]==32
+          assert r["classifier_blob"]=="c8d50dfa0b4698c9adb0f19f8c20f77557227c26"
+          assert all(r[k] is True for k in ("authenticated_exact_tuple_positive_control_pass","unauthenticated_and_unrelated_tuple_controls_pass","wrong_class_duplicate_nonexplicit_false_controls_pass","compiled_runtime_claim_rejection_pass","nonexportable_trace_and_opaque_destination_preserved"))
+          assert all(r[k] is False for k in ("original_acquisition","unity","original_scene_loaded","external_runtime_resolution_verified","production","device","XAPK"))
+          f=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-failure-48202578051.json").read_text())
+          assert f["run"]==48202578051 and f["conclusion"]=="failure" and f["failure_code"]=="prior_known_occurrences"
+          assert f["diagnostic_only"] is True and f["private_cleanup_pass"] is True and f["final_rehash_reached"] is False
+          assert f["diagnostic_global_aggregate"]["occurrences"]==31
           PY
           python3 -B -m scripts.gt_original_scene_external_pointer_boundary --selftest
           mkdir -m 700 "$RUNNER_TEMP/gt-full-compute-safe"
@@ -1526,6 +1543,8 @@ jobs:
             --prior-receipt "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-closure-actual-47615118116.json" \
             --frontier-receipt "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-stream-owner-actual-47648827119.json" \
             --replay "$p/scene-dependency-closure.json" \
+            --projection-receipt "$p/projection.json" \
+            --script-result "$p/scene-destination-join.json" \
             --run "$GT_MIP_RUN_ID" \
             --output "$p/scene-external-pointer-boundary.json"
           python3 -B - <<'PY'
@@ -1537,7 +1556,8 @@ jobs:
           assert (q["scene_count"],q["prior_frontier_reciprocal"],q["visited_documents"])==(3,6520,192)
           assert q["prior_closure_replayed"] is True and q["original_export_unchanged"] is True
           assert all(q[k] is False for k in ("complete_scene_closure_verified","external_runtime_resolution_verified","all_external_dependencies_verified","projection_authorized","original_scene_loaded","dispatch_executed","production","device","XAPK"))
-          assert q["type_rows"]==[2,3] and len(q["partition_columns"])==4 and [len(x) for x in q["partition_columns"]]==[5,4,8,3]
+          assert q["type_rows"]==[2,3] and len(q["partition_columns"])==4 and [len(x) for x in q["partition_columns"]]==[5,4,8,4]
+          assert q["partition_columns"][3]==["other","known_compute_exact","known_script_exact_exportable","known_script_authenticated_nonexportable"]
           rows=q["scene_aggregates"];g=q["global_aggregate"]
           assert len(rows)==3 and sorted(x["distinct_tuples"] for x in rows)==[3,3,4]
           assert sorted(x["occurrences"] for x in rows)==[9,9,13]
@@ -1551,7 +1571,20 @@ jobs:
               assert len(m)==2 and all(len(x)==8 and all(type(v) is int and v>=0 for v in x) for x in m)
               assert [sum(m[i][j] for i in range(2)) for j in range(8)]==r["occurrence_partitions"][2]
           assert [sum(x) for x in g["type_destination_occurrence_matrix"]]==[18,13]
-          assert g["occurrence_partitions"][3][1]>=9 and g["occurrence_partitions"][3][2]>=9
+          # Isolate the intended change: retain every previous raw trace/meta/header
+          # category and the prior compute count. Only the known provenance role changes.
+          old=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-failure-48202578051.json").read_text())["diagnostic_global_aggregate"]
+          for key in ("distinct_tuples","occurrences","type_destination_occurrence_matrix"):
+              assert g[key]==old[key]
+          for key in ("distinct_partitions","occurrence_partitions"):
+              assert g[key][:3]==old[key][:3]
+              assert g[key][3][1]==old[key][3][1]
+          d=g["distinct_partitions"][3];a=g["occurrence_partitions"][3]
+          assert d[3]==1 and d[2]==a[2]==0 and a[1]>=9 and 9<=a[3]<=13
+          assert d[0]+d[3]==old["distinct_partitions"][3][0]
+          assert a[0]+a[3]==old["occurrence_partitions"][3][0]
+          assert a[3]<=g["occurrence_partitions"][0][2] and a[3]<=g["occurrence_partitions"][2][1]
+          assert all(r["occurrence_partitions"][3][3]>=3 for r in rows)
           for i in range(4):
               assert [sum(r["occurrence_partitions"][i][j] for r in rows) for j in range(len(q["partition_columns"][i]))]==g["occurrence_partitions"][i]
           assert 0<q["physical_selected_files_rehashed"]<=64
