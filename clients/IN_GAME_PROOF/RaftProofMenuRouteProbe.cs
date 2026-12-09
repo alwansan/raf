@@ -65,11 +65,15 @@ namespace RaftIndependentProof
         public static void Run(string run)
         {
             phase="SCENE_SETUP";
+            Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=ENTER");
             var before=SceneManager.GetActiveScene();
-            var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
-            var other=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+            Scene scene=default(Scene),other=default(Scene);
             try
             {
+                scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+                Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=FIRST_CREATED");
+                other=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+                Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=SECOND_CREATED");
                 phase="CREATE";
                 Text label;
                 var button=Create(scene,"New World",out label);
@@ -146,13 +150,17 @@ namespace RaftIndependentProof
             }
             finally
             {
-                Need(EditorSceneManager.CloseScene(other,true));
-                Need(EditorSceneManager.CloseScene(scene,true));
+                Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=CLOSE_SECOND");
+                if(other.IsValid() && other.isLoaded) Need(EditorSceneManager.CloseScene(other,true));
+                Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=CLOSE_FIRST");
+                if(scene.IsValid() && scene.isLoaded) Need(EditorSceneManager.CloseScene(scene,true));
+                Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=RESTORE_PRIOR");
                 if(before.IsValid() && before.isLoaded && SceneManager.GetActiveScene().handle!=before.handle)
                 {
                     SceneManager.SetActiveScene(before);
                     Need(SceneManager.GetActiveScene().handle==before.handle);
                 }
+                Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=DONE");
             }
         }
     }
