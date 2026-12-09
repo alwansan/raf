@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-09",
+  "status": "PREPARED_AUTHORED_PRIVATE_REACHING_DEFINITION",
+  "head": "ba77a5db8648ffdf88a027b68ffc93bb3f301626",
+  "source": "tools/gt_volumetric_unity/authored_private_reaching_definition.py",
+  "source_blob": "2327dd207f9578a1c03408bd8d6b0854e820241d",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-private-reaching-definition.yml",
+  "workflow_blob": "5e6cd337363b817fc2b7b74db36c75cfb5ff0b74",
+  "prior_run": 48398527554,
+  "prior_actual_blob": "ec9c6e2c5d493dabd49e23b362800fc72c5c0438",
+  "runs_observed": [
+    {
+      "id": 48400657353,
+      "name": "GT authored Private reaching-definition boundary (NO ORIGINAL NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48400657129,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "expected": {
+    "vulkan11_modules": 18,
+    "positive_cases": 5,
+    "positive_lanes": 8,
+    "blocked_cases": 13,
+    "max_predecessor_hops": 4
+  },
+  "scope": "Authored only; direct typed whole Private root in the same function, unique unconditional predecessor chain, no inferred initializer/cross-function/alias/call/merge/loop effects. Independent exact control verification required.",
+  "actual_observed": false,
+  "original_read": false,
+  "original_edges_admitted": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
