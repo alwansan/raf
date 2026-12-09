@@ -1,0 +1,821 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_PRIVATE_VECTOR_BOUNDARY_CENSUS",
+  "run": 48412026489,
+  "job": 148689942832,
+  "head": "5cf628a5e4da231ddedd45dd0370ba091b1dfd47",
+  "artifact": 16336714102,
+  "conclusion": "success",
+  "runner_guard": 48412026221,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "3cd626fb613794519794335926cefec1ba35cb3a",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "arithmetic_value_edges_added": false,
+    "authored_calibration_same_job": true,
+    "call_return_edges_added": false,
+    "classifier_globals_unchanged": true,
+    "device": false,
+    "distinct_loads": 2,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "first_shuffle_certified_lanes": 8,
+    "groups": [
+      {
+        "decision": "entry_without_store",
+        "first_shuffle_certified": true,
+        "hops": 0,
+        "lanes": 4,
+        "prior_arithmetic_opcode": 12,
+        "terminal_opcode": null,
+        "vector_skips": {
+          "vector_shuffle": 2
+        }
+      },
+      {
+        "decision": "entry_without_store",
+        "first_shuffle_certified": true,
+        "hops": 0,
+        "lanes": 4,
+        "prior_arithmetic_opcode": 133,
+        "terminal_opcode": null,
+        "vector_skips": {
+          "vector_shuffle": 1
+        }
+      }
+    ],
+    "hypothetical_candidates": 0,
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_replay_unchanged": true,
+    "original_tracer_changed": false,
+    "previous_shadow_edges": 40,
+    "prior_exact": true,
+    "prior_run": 48410219647,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "raw_unchanged": true,
+    "shadow_validated_or_executable": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_VECTOR_BOUNDARY_CENSUS",
+    "terminal_lanes": 8,
+    "validated_original_replayed": true,
+    "vector_value_edges_added": false
+  },
+  "calibration": {
+    "XAPK": false,
+    "allowed_vector_ops": [
+      "vector_shuffle",
+      "vector_construct",
+      "vector_extract",
+      "vector_insert"
+    ],
+    "arithmetic_results": {
+      "combined_distinct_store": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      },
+      "fma_scalar": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "fma_vector": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      },
+      "fmul_scalar": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "fmul_vector": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      },
+      "merge_preserved": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "no_target_store": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "opaque_call_preserved": {
+        "decision": "opaque_call",
+        "hops": 1,
+        "lanes": []
+      },
+      "other_extended_instruction": {
+        "decision": "unsupported_instruction",
+        "hops": 0,
+        "lanes": []
+      },
+      "pointer_writing_extended_instruction": {
+        "decision": "unsupported_instruction",
+        "hops": 0,
+        "lanes": []
+      },
+      "target_store_not_relaxed": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      }
+    },
+    "arithmetic_value_edges_added": false,
+    "call_return_edges_added": false,
+    "device": false,
+    "executable_binary_changed": false,
+    "frontier_exact": true,
+    "negative_index_controls": {
+      "construct_scalars": {
+        "missing_result_type_rejected": true,
+        "wrong_result_type_rejected": true
+      },
+      "extract_vector_scalar": {
+        "missing_result_type_rejected": true,
+        "wrong_result_type_rejected": true
+      },
+      "insert_scalar_vector": {
+        "missing_result_type_rejected": true,
+        "wrong_result_type_rejected": true
+      },
+      "shuffle_vector": {
+        "missing_result_type_rejected": true,
+        "wrong_result_type_rejected": true
+      }
+    },
+    "new_cases": 16,
+    "new_nonadmitted_cases": 8,
+    "new_positive_cases": 8,
+    "new_positive_lanes": 32,
+    "new_results": {
+      "aliased_store_preserved": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "combined_vector_and_arithmetic": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "construct_mixed": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "construct_scalars": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "extract_vector_scalar": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "insert_scalar_vector": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "integer_shuffle_blocked": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "merge_preserved": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "multiple_predecessors",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "no_target_store": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "entry_without_store",
+          "hops": 1,
+          "lanes": []
+        }
+      },
+      "opaque_call_preserved": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "opaque_call",
+          "hops": 1,
+          "lanes": []
+        }
+      },
+      "pointer_write_preserved": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "shuffle_mixed_width": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "shuffle_undef": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "shuffle_vector": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "admitted_cross_block",
+          "hops": 1,
+          "lanes": [
+            [
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              2,
+              11,
+              2
+            ],
+            [
+              3,
+              11,
+              3
+            ]
+          ]
+        }
+      },
+      "target_store_not_relaxed": {
+        "prior": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "unknown_store_pointer_or_type",
+          "hops": 0,
+          "lanes": []
+        }
+      },
+      "unrelated_opcode_preserved": {
+        "prior": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        },
+        "vector": {
+          "decision": "unsupported_instruction",
+          "hops": 0,
+          "lanes": []
+        }
+      }
+    },
+    "old_results": {
+      "aliased_load": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "conditional_arm": {
+        "decision": "non_unconditional_predecessor",
+        "hops": 0,
+        "lanes": []
+      },
+      "cross_function": {
+        "decision": "entry_without_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "distinct_root": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "function_target": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "hop_bound": {
+        "decision": "hop_bound",
+        "hops": 4,
+        "lanes": []
+      },
+      "initializer_only": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "join": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "latest_store": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            10,
+            0
+          ]
+        ]
+      },
+      "loop_header": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "no_store": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "opaque_call": {
+        "decision": "opaque_call",
+        "hops": 0,
+        "lanes": []
+      },
+      "partial_alias": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "same_block": {
+        "decision": "same_block_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "scalar": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "two_hops": {
+        "decision": "admitted_cross_block",
+        "hops": 2,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "unsupported_op": {
+        "decision": "unsupported_instruction",
+        "hops": 0,
+        "lanes": []
+      },
+      "vector": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    "original_edges_admitted": false,
+    "original_read": false,
+    "original_tracer_changed": false,
+    "prior_cases_exact": 37,
+    "production": false,
+    "runtime": false,
+    "status": "AUTHORED_PRIVATE_VECTOR_BOUNDARY_PASS",
+    "typed_results": {
+      "alias_not_relaxed": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "distinct_private_not_relaxed": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "no_target_store": {
+        "decision": "unsupported_instruction",
+        "hops": 1,
+        "lanes": []
+      },
+      "opaque_call_preserved": {
+        "decision": "opaque_call",
+        "hops": 1,
+        "lanes": []
+      },
+      "same_block_not_admitted": {
+        "decision": "same_block_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "scalar_distinct_function": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "target_store_not_relaxed": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "vector_distinct_function": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    "validated_vulkan11": 53,
+    "vector_value_edges_added": false
+  },
+  "next": "Exact census of both Private roots: initializer, explicit stores and derived pointer stores, function ownership and static call ancestry, no reaching-definition or nonuse claim.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
