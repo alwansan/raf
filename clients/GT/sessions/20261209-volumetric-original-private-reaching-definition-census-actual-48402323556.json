@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "status": "ACTUAL_ORIGINAL_PRIVATE_REACHING_DEFINITION_CENSUS",
+  "run": 48402323556,
+  "job": 148655118700,
+  "head": "5b576576a496deaac4f4a10994648e42a04adebc",
+  "artifact": 16334007389,
+  "conclusion": "success",
+  "runner_guard": 48402323402,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "0e91c9e160f04a91b5cd51a42f1b4795f419286c",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "authored_actual_run": 48400657353,
+    "authored_calibration_authenticated": true,
+    "baseline_edges": 4,
+    "call_return_edges_added": false,
+    "certified_shadow_sites": 8,
+    "device": false,
+    "distinct_loads": 2,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_replay_unchanged": true,
+    "original_second_gate_passed": false,
+    "original_tracer_changed": false,
+    "paired_decisions": [
+      {
+        "lanes": 8,
+        "raw_decision": "opaque_call",
+        "raw_hops": 0,
+        "shadow_decision": "unknown_store_pointer_or_type",
+        "shadow_hops": 0
+      }
+    ],
+    "previous_shadow_edges": 40,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "raw_admitted_candidates": 0,
+    "raw_decisions": {
+      "opaque_call": 8
+    },
+    "selected_ordinal": 12,
+    "shadow_hypothetical_candidates": 0,
+    "shadow_hypothetical_decisions": {
+      "unknown_store_pointer_or_type": 8
+    },
+    "shadow_validated_or_executable": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_REACHING_DEFINITION_CENSUS",
+    "terminal_actual_exact": true,
+    "terminal_actual_run": 48398527554,
+    "terminal_lanes": 8,
+    "validated_original_vulkan11": true
+  },
+  "next": "Exact rejected store predicate split with typed original index and pointer-root provenance, without admitting any new edge. Do not assume pointer alias or missing value type until classified.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
