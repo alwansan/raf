@@ -14,6 +14,12 @@
   "scope": "Vulkan1.1 validated authored binary, exact caller local Function roots and typed callee formal parameters, ordered direct scalar/vector read/write, symbolic call-entry lanes, same-root versus distinct-root aliases and overwrite. Reject subobjects, global reads, nested calls, multiblock and unsupported opcodes; replay previous 19 controls and independent aggregate. No original inputs or change to original tracer.",
   "observed_runs": [
     {
+      "id": 48370867834,
+      "name": "GT authored Function pointer effects (NO ORIGINAL NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
       "id": 48370867709,
       "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
       "status": "in_progress",
