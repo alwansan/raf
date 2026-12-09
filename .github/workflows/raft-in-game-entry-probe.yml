@@ -34,6 +34,8 @@ jobs:
           python3 -B -m clients.IN_GAME_PROOF.full_scene_reader
           python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
           python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --self-test
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --self-test
+          python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --self-test
           bash -n clients/IN_GAME_PROOF/private_native_editor.sh
       - name: Create only a synthetic editor entry fixture
         run: |
@@ -43,7 +45,10 @@ jobs:
           printf 'm_EditorVersion: 2021.3.45f2\n' > proof-entry-probe/ProjectSettings/ProjectVersion.txt
           printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n' > proof-entry-probe/Packages/manifest.json
           python3 -c 'import hashlib;print(hashlib.sha256(b"-9223372036854775808\n9223372036854775807\n").hexdigest())' > proof-entry-probe/Assets/AnchorDigestExpected.txt
-          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs proof-entry-probe/Assets/
+          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs proof-entry-probe/Assets/
+          cp clients/IN_GAME_PROOF/RaftProofSceneWatchProbe.cs proof-entry-probe/Assets/Editor/
+          printf '{"run_id":"%s","scene_build_index":17}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/watch-fixture.json
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --plan proof-native-private/watch-fixture.json --out proof-entry-probe/Assets/RaftProofSceneWatchConfig.cs --run-id "$WM01_LAYOUT_RUN_ID"
           cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofSceneProbe.cs clients/IN_GAME_PROOF/RaftProofSdkTransition.cs clients/IN_GAME_PROOF/RaftProofSdkTransitionProbe.cs android-port/Editor/SdkScriptBindingCore.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs proof-entry-probe/Assets/Editor/
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
           printf '{"fixture_only":true}\n' > proof-native-private/installed.json
@@ -80,6 +85,7 @@ jobs:
                           Debug.Log("RAFT_PROOF_CHECKPOINT_VULKAN_SET run="+run);
                           RaftProofSdkTransitionProbe.Run(run);
                           RaftProofSceneProbe.Run(run);
+                          RaftProofSceneWatchProbe.Run(run);
                           Debug.Log("RAFT_ENTRY_FIXTURE_ONLY run="+run+" no_game_assets=true no_player=true");
                       } finally {
                           PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,old);
@@ -173,6 +179,8 @@ jobs:
           m=re.findall(r'RAFT_SCENE_PROBE_UNTITLED run='+re.escape(run)+r' setup_count=(\d+) restore=(success|wrong_setup|ArgumentException|NullReferenceException|InvalidOperationException|OtherException)\b',log)
           assert len(m)==1
           print('RAFT_SCENE_PROBE PASS saved_restore=true additive_preserved=true old_untitled_restore='+m[0][1]+' setup_count='+m[0][0]+' fixture_only=true game_runtime=false APK=false')
+          assert log.count('RAFT_SCENE_WATCH_PROBE_PASS run='+run+' inactive_found=true renderer_controls=true wrong_run_index_excluded=true duplicates_detected=true destroyed_excluded=true fixture_only=true')==1
+          print('RAFT_SCENE_WATCH_PROBE PASS actual_collect_count=true inactive_found=true renderer_controls=true fixture_only=true')
           print('RAFT_ENTRY_PROBE PASS fixture_only=true game_runtime=false APK=false')
           PY
           test '${{ steps.editor_probe.outcome }}' = success
