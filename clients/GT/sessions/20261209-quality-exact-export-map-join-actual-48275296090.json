@@ -1,0 +1,60 @@
+{
+  "status": "ACTUAL_ORIGINAL_EXPORT_EXACT_PUBLIC_QUALITY_MAP_JOIN_PASS",
+  "date": "2026-12-09",
+  "run": 48275296090,
+  "job": 148203366616,
+  "head": "ac84d470c642f528370118df7a5ea10fdbd9d86a",
+  "artifact": 16269956599,
+  "conclusion": "success",
+  "authored_controls_passed": 11,
+  "original_files": 134,
+  "original_bytes": 7532909297,
+  "observed": {
+    "XAPK": false,
+    "android_player_built": false,
+    "candidate_current_preserved": [
+      true,
+      true
+    ],
+    "candidate_invalid_counts": [
+      0,
+      0
+    ],
+    "candidate_map_counts": [
+      6,
+      0
+    ],
+    "candidate_nonmap_exact": [
+      true,
+      true
+    ],
+    "device": false,
+    "exact_ordered_tier_names": true,
+    "exact_public_pairs": 14,
+    "export_file_unchanged": true,
+    "exported_entries": 14,
+    "input_objects_unchanged": true,
+    "original_field_matches": 80,
+    "original_runtime_verified": false,
+    "policy_selected": false,
+    "prior_exact_aggregate_replayed": true,
+    "private_values_exported": false,
+    "production": false,
+    "source_map_present": false,
+    "source_rehashed": true,
+    "source_tiers": 5,
+    "status": "OBSERVED_EXACT_ORIGINAL_EXPORT_PUBLIC_MAP_JOIN"
+  },
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard": 48275295787,
+  "runner_guard": 48275295817,
+  "guards_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "scope": "Actual original class47 map absent and exact generated table 14/14 keys and values; both in-memory candidates preserve every non-map field/current and all 80 original comparable scalars. No file mutation, runtime selection proof or policy. Avoid repeating full export for same evidence.",
+  "next": "Original data supports absence of a source platform-default map, not a particular runtime default. Exact candidate admission now proven; retain no production mutation until Android policy/runtime semantics are independently resolved. Continue independent G5 original pass reconstruction."
+}

@@ -242,6 +242,10 @@
 - **G2/G6 exact original export public-map join PREPARED** [الإيصال](sessions/20261209-quality-exact-export-map-join-prepared.json):11 new controls،one new authenticated full export فقط لإثبات14/14 actual key/value identity (previous private export scrubbed)،prior aggregate replay،مرشحان in-memory فقط مع حفظ nonmap/current و80 scalar،رفض same-count wrong key/value؛لا policy أو production/game/device/XAPK،G0–G6 مفتوحة.
 
 
+- **G2/G6 exact original export public-map join ACTUAL PASS** [48275296090/job148203366616](https://github.com/alwansan/raf/actions/runs/48275296090)،headac84d47،artifact16269956599،[الإيصال](sessions/20261209-quality-exact-export-map-join-actual-48275296090.json):11 controls،134/7532909297B،14/14 exact public map keys+values،source absent،80/80 fields،candidate maps[6,0] invalid[0,0] nonmap/current exact،prior replay/rehash/cleanup/independent/guards48275295787/48275295817 PASS. No selected policy/runtime default/production،لا تكرار full export.
+- **G5/P08 ordinal12 parameter layout PREPARED** [الإيصال](sessions/20261209-volumetric-extra-pass-parameter-layout-prepared.json):8 controls،14 owners/165 objects،rejoin prior exact pair؛full parameter record decode،common CB names/sizes/slots+DXBC spans when admitted،bounded render-state serialization،لا repeat stage translation أو private bytes أو GPU semantics/Unity/game/device/XAPK؛G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

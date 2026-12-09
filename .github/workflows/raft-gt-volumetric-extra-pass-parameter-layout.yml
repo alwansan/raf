@@ -1,0 +1,133 @@
+name: GT original BilateralBlur extra pass parameter layout (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-extra-pass-parameter-layout.yml
+permissions:
+  contents: read
+jobs:
+  original-volumetric-parameter-layout:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/
+            /clients/GT/sessions/20261209-original-volumetric-extra-pass-actual-48261992137.json
+      - name: Admit actual original topology and authenticate recovery tools
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-original-volumetric-extra-pass-actual-48261992137.json)" = 72fa70ec3b6acc1efd899c1d2a5b36e7445b399c
+          test "$(git hash-object scripts/gt_original_volumetric_extra_pass.py)" = 2903c987717fc4394225d6e7089649de0d2d1b89
+          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 62a850c1f71e5aba12461ad64ec8027dd9987c1a
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          test "$(git hash-object scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          test "$(git hash-object scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          test "$(git hash-object scripts/a12_shader_parameter_decode.py)" = c057b630bfcab8d093ac77601b6e20d91215b20c
+          test "$(git hash-object scripts/a12r_dx11_cb_declarations.py)" = f21f24a0688ca9c5ee5cc6aa8d3cc300de143797
+          test "$(git hash-object scripts/a12r_190657_blur_cb_reflection.py)" = eed8126b3ee1900d2797f040fa52860a346c0044
+          test "$(git hash-object scripts/w1_depth_shaderlab.py)" = 10a6efbeea001607934973974182a3fe29a78429
+          python3 -B -m scripts.gt_volumetric_extra_pass_parameter_layout --selftest
+      - name: Acquire only fourteen immutable original Shader-bearing owners
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2-volumetric
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Reassemble exact original owners and inspect original ordinal12 parameter layout privately
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/gt-volumetric-extra-pass-safe" "$RUNNER_TEMP/gt-volumetric-private"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2-volumetric \
+            --input-root "$RUNNER_TEMP/gt-volumetric-original" --profile selected \
+            --byte-budget 600000000 \
+            --path "Raft_Data/globalgamemanagers.assets" \
+            --path "Raft_Data/resources.assets" \
+            --path "Raft_Data/sharedassets0.assets" \
+            --path "Raft_Data/sharedassets1.assets" \
+            --path "Raft_Data/sharedassets24.assets" \
+            --path "Raft_Data/sharedassets25.assets" \
+            --path "Raft_Data/sharedassets29.assets" \
+            --path "Raft_Data/sharedassets30.assets" \
+            --path "Raft_Data/sharedassets34.assets" \
+            --path "Raft_Data/sharedassets35.assets" \
+            --path "Raft_Data/sharedassets36.assets" \
+            --path "Raft_Data/sharedassets6.assets" \
+            --path "Raft_Data/sharedassets8.assets" \
+            --path "Raft_Data/sharedassets9.assets" \
+            --report "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          python3 -B -m scripts.gt_volumetric_extra_pass_parameter_layout \
+            --source "$RUNNER_TEMP/gt-volumetric-original" --zip2 .gt-zip2-volumetric \
+            --prior clients/GT/sessions/20261209-original-volumetric-extra-pass-actual-48261992137.json \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/result.json"
+      - name: Independently verify complete parameter decoding and diagnostic scope
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_VOLUMETRIC_EXTRA_PASS_PARAMETER_LAYOUT"
+          assert q["original_shader_objects"]==165 and q["original_owners_rehashed"]==14 and q["original_owner_bytes"]==488439356
+          assert q["prior_stage_route_admitted"] and q["source_rehashed"] and q["original_pass_ordinal"]==12
+          rows=q["stage_rows"];assert [x["stage"] for x in rows]==[1,0]
+          for x in rows:
+              assert x["parameter_blob_fully_consumed"] is True
+              assert x["classification"] in ("overrides_require_mapping","memberless_common_unresolved","memberless_common_identity")
+              assert all(type(x[k]) is int and x[k]>=0 for k in ("parameter_groups","parameter_cb_groups","parameter_numeric_members","parameter_structs","parameter_resources","parameter_cb_used_bytes","common_name_count"))
+              assert x["common_identity_admitted"]==(x["classification"]=="memberless_common_identity")
+              if x["compiled_spans_exact"] is True:assert x["compiled_slot_set_exact"] is True and x["compiled_spans_within"] is True
+              if not x["compiled_declarations_admitted"]:assert x["compiled_cb_count"] is None
+          assert all(q[k] is False for k in ("runtime_parameter_semantics_verified","original_candidate_equivalence_verified","original_numeric_visual_verified","private_names_or_payload_exported","production","device","XAPK","unity"))
+          print("GT_VOLUMETRIC_PARAMETER_LAYOUT_INDEPENDENT_PASS")
+          PY
+      - name: Remove original source and private staging
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- .gt-zip2-volumetric "$RUNNER_TEMP/gt-volumetric-original" "$RUNNER_TEMP/gt-volumetric-private"
+          rm -f -- "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          test ! -e .gt-zip2-volumetric && test ! -e "$RUNNER_TEMP/gt-volumetric-original" && test ! -e "$RUNNER_TEMP/gt-volumetric-private"
+          echo GT_VOLUMETRIC_PARAMETER_LAYOUT_CLEANUP_PASS
+      - name: Publish only fixed aggregate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-volumetric-parameter-layout-safe
+          path: ${{ runner.temp }}/gt-volumetric-extra-pass-safe/result.json
+          if-no-files-found: warn
+          retention-days: 14
