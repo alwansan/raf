@@ -1,0 +1,113 @@
+name: GT original managed quality unresolved operand producers (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-managed-quality-producers.yml
+permissions:
+  contents: read
+jobs:
+  managed-quality-producers:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_original_managed_quality_producers/Program.cs
+            /tools/gt_original_managed_quality_producers/QualityProducers.csproj
+            /clients/GT/sessions/20261209-original-managed-quality-call-boundary-actual-48205560476.json
+      - name: Admit exact prior managed API census
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-original-managed-quality-call-boundary-actual-48205560476.json)" = 43d2d1e8c65dfb20155957c7c75d7b0825714b90
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-original-managed-quality-call-boundary-actual-48205560476.json").read_text())
+          assert r["run"]==48205560476 and r["conclusion"]=="success" and r["independent_aggregate_pass"] and r["private_cleanup_pass"]
+          assert r["observed"]["quality_level_argument_counts"][-1]==2 and r["observed"]["texture_aniso_argument_counts"][-1]==1
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile scanner and exercise authored controls
+        run: |
+          set -euo pipefail
+          timeout 240s dotnet publish tools/gt_original_managed_quality_producers/QualityProducers.csproj -c Release --self-contained false -o "$RUNNER_TEMP/gt-quality-producers-tool" > "$RUNNER_TEMP/gt-quality-producers-build.log" 2>&1 || {
+            echo GT_MANAGED_QUALITY_COMPILE_INCONCLUSIVE
+            exit 2
+          }
+          dotnet "$RUNNER_TEMP/gt-quality-producers-tool/QualityProducers.dll" --selftest
+      - name: Obtain only authenticated original managed assembly
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-quality-producers-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Census static exact API calls and immediate literal boundaries
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-quality-producers-zip2 rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-quality-producers-zip2 hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          p=gt-quality-producers-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll
+          test "$(stat -c '%s' "$p")" = 3211776
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+          mkdir "$RUNNER_TEMP/gt-quality-producers-safe"
+          timeout 120s dotnet "$RUNNER_TEMP/gt-quality-producers-tool/QualityProducers.dll" "$p" "$RUNNER_TEMP/gt-quality-producers-safe/result.json"
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+      - name: Independently verify exact prior and all three producer partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-quality-producers-safe/result.json").read_text())
+          old=json.loads(Path("clients/GT/sessions/20261209-original-managed-quality-call-boundary-actual-48205560476.json").read_text())["observed"]
+          assert r["source_rehashed"] is True and r["source_bytes"]==3211776
+          p=r["prior"];assert p=={k:v for k,v in old.items() if k not in ("source_rehashed","source_bytes")}
+          q=r["producers"];assert q["group_columns"]==["quality_level","texture_aniso"]
+          assert q["producer_columns"]==["literal","typed_parameter","typed_local_literal","typed_local_unresolved","typed_static_field","typed_instance_field","typed_call_result","conversion_or_arithmetic","other_or_type_unproven","control_boundary","boolean_tail_unresolved"]
+          assert q["literal_columns"]==old["literal_columns"]
+          for j,n in enumerate((2,1)):
+              c=q["producer_counts"][j];v=q["bounded_literal_counts"][j]
+              assert len(c)==11 and len(v)==8 and all(type(x) is int and 0<=x<=n for x in c+v)
+              assert sum(c)==sum(v)==n and sum(v[:-1])==c[0]+c[2]
+              assert 1<=q["distinct_setter_owner_methods"][j]<=n
+              for k in ("direct_same_module_caller_sites","distinct_direct_same_module_callers","same_module_function_reference_sites"):
+                  assert len(q[k])==2 and type(q[k][j]) is int and 0<=q[k][j]<=old["instruction_count"]
+              assert q["distinct_direct_same_module_callers"][j]<=q["direct_same_module_caller_sites"][j]
+          assert all(q[k] is False for k in ("whole_program_dataflow_verified","actual_call_order_verified","runtime_quality_selection_verified","original_assembly_executed","production","device","XAPK"))
+          print("GT_ORIGINAL_MANAGED_QUALITY_PRODUCERS_INDEPENDENT_PASS")
+          PY
+      - name: Scrub original assembly and tool
+        if: always()
+        run: |
+          rm -rf -- gt-quality-producers-zip2 "$RUNNER_TEMP/gt-quality-producers-tool"
+          rm -f -- "$RUNNER_TEMP/gt-quality-producers-build.log"
+          test ! -e gt-quality-producers-zip2 && test ! -e "$RUNNER_TEMP/gt-quality-producers-tool"
+          echo GT_ORIGINAL_MANAGED_QUALITY_PRODUCERS_PRIVATE_CLEANUP_PASS
+      - name: Publish only safe aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-original-managed-quality-calls-aggregate
+          path: ${{ runner.temp }}/gt-quality-producers-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

@@ -58,6 +58,9 @@
 - **G4 provenance ACTUAL source-free PASS** [48206997735/job147973295171](https://github.com/alwansan/raf/actions/runs/48206997735)، head cade371a، [الإيصال](sessions/20261203-nonfft-compute-translation/scene-external-pointer-nonexportable-preflight-actual-48206997735.json): 32/32 ضابطًا (24+8)، إثبات موجب ورفض absent/wrong/duplicate/unrelated وruntime claims؛ nonexportable وopaque باقية؛ guard48206997408 PASS. لا أصل أو Unity.
 - **G4 original provenance replay PREPARED** [الإيصال](sessions/20261203-nonfft-compute-translation/scene-external-pointer-provenance-replay-prepared.json): تثبيت المصنف والإيصال والفشل السابق؛ تمرير same-run projection+compiled receipts. تحقق مستقل يحتفظ بتقسيمات trace/meta/header والمصفوفة وcompute السابقة، role4 واحد مميز و9–13 إحالة مع ≥3 بكل مشهد، صفر role exportable. 31 إحالة/192 مستندًا/3 مشاهد و6520 frontier ثابتة؛ لا تحميل مشهد أو runtime أو إنتاج، لا تكرار.
 
+- **G4 RUNNING** [48208194630/job147977366058](https://github.com/alwansan/raf/actions/runs/48208194630)، head c6bc3a65، 31 خطوة PASS والتصدير الأصلي مكتمل، step32 إسقاط السكربت جارٍ، guard48208194597/48208194732 PASS؛ لا تكرار.
+- **G2/G6 quality producers PREPARED** [الإيصال](sessions/20261209-original-managed-quality-producers-prepared.json): إعادة 22 ضابطًا و14 جديدًا، حصر 2+1 معاملات غير محسومة، مصدر typed مباشر/local literal بشروط صارمة، وعدّ direct same-module caller/function references؛ CPU فقط لا runtime أو إنتاج.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.

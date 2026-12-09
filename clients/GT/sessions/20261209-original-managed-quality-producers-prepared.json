@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_ORIGINAL_MANAGED_QUALITY_UNRESOLVED_PRODUCERS",
+  "date": "2026-12-09",
+  "base": "c6bc3a659cd854dc4fde1d6863613706ce52ed44",
+  "prior_run": 48205560476,
+  "prior_receipt": "clients/GT/sessions/20261209-original-managed-quality-call-boundary-actual-48205560476.json",
+  "prior_blob": "43d2d1e8c65dfb20155957c7c75d7b0825714b90",
+  "prior_controls": 22,
+  "new_controls": 14,
+  "source": "tools/gt_original_managed_quality_producers/Program.cs",
+  "workflow": ".github/workflows/raft-gt-original-managed-quality-producers.yml",
+  "scope": "Replay exact original managed API census; classify only two unresolved quality-level operands and one texture aniso operand. Bounded adjacent typed producer, boolean tail, single-store local literal without alternate entry, EH or address alias; count exact same-module direct caller/function reference edges. No execution or runtime selection; no new full export.",
+  "g4_run": 48208194630,
+  "g4_job": 147977366058,
+  "g4_last_observed": "31 steps successful; step32 running; plan/runner guards PASS",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Admit actual three-site partition or report inconclusive. Avoid broader repeat unless a concrete restoration decision requires it."
+}
