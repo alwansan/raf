@@ -38,8 +38,10 @@ def replace_list(body,name,rows):
     text="  "+name+":"+(("\n"+"\n".join("  - "+s for s in rows)) if rows else " []")
     return body[:m.start()]+text+body[m.end():]
 
-def reduce_scene(raw,go,rid,fid):
-    d=hierarchy.SceneDocs(raw);observed=d.ancestry(go,rid,fid);need(len(observed["chain"])==5 and all(a for a,_ in observed["chain"]))
+def reduce_scene(raw,go,rid,fid,*,expected_depth=5,documents=None):
+    need(type(expected_depth) is int and 1<=expected_depth<=256)
+    d=hierarchy.SceneDocs(raw) if documents is None else documents
+    observed=d.ancestry(go,rid,fid);need(len(observed["chain"])==expected_depth and all(a for a,_ in observed["chain"]))
     t=d.transform(go);child=None;selected={rid,fid};updates={};pruned_components=0;pruned_children=0
     while t:
         b=d.body(t,{4,224});owner=hierarchy.local_id(b["m_GameObject"])
@@ -50,7 +52,7 @@ def reduce_scene(raw,go,rid,fid):
         selected.update((owner,t));updates[owner]=("m_Component",["component: {fileID: "+str(i)+"}" for i in kept]);updates[t]=("m_Children",["{fileID: "+str(i)+"}" for i in kids])
         pruned_components+=len(ids)-len(kept);pruned_children+=len(c)-len(kids)
         child=t;t=hierarchy.local_id(b["m_Father"],True)
-    need(len(selected)==12)
+    need(len(selected)==2*expected_depth+2)
     pieces=["%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"];external=set()
     for i in sorted(selected,key=lambda i:d.rows[i][2]):
         c,stripped,a,b=d.rows[i];need(not stripped)
@@ -77,7 +79,7 @@ def reduce_scene(raw,go,rid,fid):
     for i in (rid,fid):
         x,y=check.rows[i],d.rows[i]
         need(check.text[x[2]:x[3]]==d.text[y[2]:y[3]])
-    return result,observed,external,dict(scene_documents=12,pruned_components=pruned_components,pruned_child_edges=pruned_children,renderer_filter_yaml_exact=True)
+    return result,observed,external,dict(scene_documents=2*expected_depth+2,pruned_components=pruned_components,pruned_child_edges=pruned_children,renderer_filter_yaml_exact=True)
 
 def copy_asset(project,payload,path,guid,files):
     rel=path.relative_to(project).as_posix()
