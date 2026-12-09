@@ -38,6 +38,13 @@ def choose(dependencies,slots,cats,pins,cap=CAP):
     need(best is not None)
     return best[1],best[2]
 
+def complete_weights(dependencies,slots,cats):
+    # Renderer Counter has no keys for materials with zero observed slots.
+    # Only fill those zeros for identities independently in the source census.
+    need(type(slots) is Counter and set(dependencies)<=set(cats))
+    need(all(type(n) is int and n>=0 for n in slots.values()))
+    return {k:slots[k] for k in dependencies}
+
 def inspect(source,project,w,b,prior,refs,cats,slots,physical,storage,planning,progress):
     need(len(prior)==1027 and len(refs)==89 and len(storage)==188)
     need(set(storage)==set(physical)==set().union(*refs.values()))
@@ -71,18 +78,28 @@ def inspect(source,project,w,b,prior,refs,cats,slots,physical,storage,planning,p
     need(all(audit.provider_state(folder,n,source.records["Raft_Data/"+n])=="absent" for n in old_providers|new_providers))
     progress["phase"]="overlap_strict_dependency_partition"
     dependencies={}
-    for mk in planning:
+    need(planning<=set(refs) and planning<=set(cats))
+    progress["overlap_planning_rows"]=len(planning)
+    for mk in sorted(planning):
         need(refs[mk] and cats[mk] in dep.CATS)
         if cats[mk]==dep.CATS[2]:continue
+        progress["phase"]="overlap_check_planning_physical_states"
         need(all(physical[k] in ("png_importer","no_registered_guid") for k in refs[mk]))
+        progress["phase"]="overlap_check_planning_storage_states"
         need(all(storage[k][0] in audit.READY|{"stream_not_in_export_input"} for k in refs[mk]))
         # Even present PNGs require verified source payload descriptors.
         deps={storage[k][1] for k in refs[mk] if storage[k][0]=="stream_not_in_export_input"}
+        progress["phase"]="overlap_check_absent_guid_descriptors"
         need(all(storage[k][0]=="stream_not_in_export_input" for k in refs[mk] if physical[k]=="no_registered_guid"))
         dependencies[mk]=deps
     all_rows=set(dependencies);free={k for k,v in dependencies.items() if not v}
     history_ready={k for k,v in dependencies.items() if v<=shared}
-    chosen,rows=choose(dependencies,slots,cats,pins)
+    progress.update(phase="overlap_complete_slot_weights",overlap_eligible_rows=len(dependencies),overlap_implicit_zero_weight_rows=sum(k not in slots for k in dependencies))
+    weights=complete_weights(dependencies,slots,cats)
+    need(sum(weights.values())==sum(slots[k] for k in dependencies))
+    progress["phase"]="overlap_optimize_full_closures"
+    chosen,rows=choose(dependencies,weights,cats,pins)
+    progress["phase"]="overlap_aggregate_and_rehash"
     # Record the exact incremental cost separately: historical providers were
     # cleaned after previous jobs, so they are not free downloads.
     new_targets={k for k,s in storage.items() if s[0]=="stream_not_in_export_input" and s[1] in chosen}
@@ -106,6 +123,12 @@ class Controls(unittest.TestCase):
         self.assertEqual(choose({1:set()},{1:5},{1:dep.CATS[0]},{"a":10},10),(set(),{1}))
     def test_exclude_unsupported_route(self):
         with self.assertRaises(ValueError):choose({1:{"a"}},{1:5},{1:dep.CATS[2]},{"a":10},10)
+    def test_counter_zero_weight_materials(self):
+        d={1:{"a"},2:set()};slots=Counter({1:5});cats={k:dep.CATS[0] for k in d}
+        with self.assertRaises(ValueError):choose(d,slots,cats,{"a":10},10)
+        self.assertEqual(choose(d,complete_weights(d,slots,cats),cats,{"a":10},10),({"a"},{1,2}))
+        self.assertNotIn(2,slots)
+        with self.assertRaises(ValueError):complete_weights({3:set()},slots,cats)
     def test_cost_tiebreak(self):
         self.assertEqual(choose({1:{"a"},2:{"b"}},{1:5,2:5},{1:dep.CATS[0],2:dep.CATS[0]},{"a":9,"b":10},10),({"a"},{1}))
 
