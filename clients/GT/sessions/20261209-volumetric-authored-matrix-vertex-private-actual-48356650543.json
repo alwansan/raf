@@ -1,0 +1,2058 @@
+{
+  "status": "ACTUAL_AUTHORED_MATRIX_VERTEX_PRIVATE_DIAGNOSTIC_PASS_POSITION_DEPENDENCIES",
+  "date": "2026-12-09",
+  "head": "60eea22c9c0025c637fb28a85bce8c60eb4346ba",
+  "run": 48356650543,
+  "job": 148491598758,
+  "artifact": 16309158679,
+  "conclusion": "success",
+  "runner_guard": 48356648923,
+  "runner_guard_conclusion": "success",
+  "new_controls": 8,
+  "carried_module_controls": 29,
+  "replayed_controls": 163,
+  "private_cleanup_pass": true,
+  "source_blob": "4878238bb5f51dfecb7700be184974a1e6d6716c",
+  "workflow_blob": "30bb8569b7471652de4ce0ce5ed83e2636b8856f",
+  "editor": {
+    "androidVulkanOnly": true,
+    "assetsRemoved": true,
+    "buildCalled": true,
+    "buildReturned": true,
+    "bundleBuilt": true,
+    "bundleExists": true,
+    "editor_exit": 0,
+    "exceptionCategory": "",
+    "gamePlayerBuilt": false,
+    "guardVerified": true,
+    "manifestPresent": true,
+    "marker_matched": true,
+    "phase": "complete",
+    "receipt_admitted": true,
+    "rows": [
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 0,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 1,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 2,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 3,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      }
+    ]
+  },
+  "observed": {
+    "XAPK": false,
+    "accepted_shaders": 4,
+    "bounded_positive_accesses": 8,
+    "device": false,
+    "direct": 4,
+    "fragment_named_positive": 4,
+    "general_matrix_decoder_proven": false,
+    "memory_edge_count": 24,
+    "named_storage_candidates": 8,
+    "original_binding_verified": false,
+    "pass_rows": [
+      {
+        "ordinal": 0,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "arm": "column_major float4x4",
+            "authored_index": [
+              1,
+              2
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "position:storage:3": 1,
+                "position:storage:6": 10
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "admitted_storage_6": 8,
+                "load_storage_1": 2,
+                "load_storage_2": 2,
+                "load_storage_3": 1,
+                "load_storage_6": 3,
+                "no_prior_same_block_store": 4,
+                "storage_6_no_prior_same_block_store": 4,
+                "unadmitted_storage_6": 4
+              },
+              "memory_edge_count": 9,
+              "new_private_edge_count": 8,
+              "prior_memory_followed_loads": {
+                "position:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 2,
+                "position:storage:1": 5,
+                "position:storage:6": 5
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "position",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 2,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 1,
+                  "lanes": 1,
+                  "sink": "position",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 2,
+                "position:storage:1": 5
+              },
+              "traversed_opcodes": {
+                "61": 11,
+                "79": 8,
+                "127": 1,
+                "129": 9,
+                "133": 3
+              }
+            },
+            "coordinate": [
+              1,
+              1
+            ],
+            "element_output_lanes": [
+              [
+                "position",
+                0
+              ],
+              [
+                "position",
+                1
+              ],
+              [
+                "position",
+                2
+              ]
+            ],
+            "element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "legacy_output_element_paths": [],
+            "model": 0,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "output_relation": "transposed",
+            "relation": "transposed",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": false,
+                "output_lanes": [
+                  [
+                    "position",
+                    0
+                  ],
+                  [
+                    "position",
+                    1
+                  ],
+                  [
+                    "position",
+                    2
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  2,
+                  1
+                ],
+                "prior_component_output_lanes": [],
+                "prior_memory_output_lanes": []
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": false,
+                "output_lanes": [
+                  [
+                    "position",
+                    0
+                  ],
+                  [
+                    "position",
+                    1
+                  ],
+                  [
+                    "position",
+                    2
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [],
+                "prior_memory_output_lanes": []
+              }
+            ],
+            "scope": "stage",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixV",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                67174401
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          },
+          {
+            "arm": "column_major float4x4",
+            "authored_index": [
+              2,
+              1
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "load_storage_1": 1,
+                "load_storage_2": 2,
+                "load_storage_3": 1,
+                "no_prior_same_block_store": 3,
+                "storage_3_no_prior_same_block_store": 3,
+                "unadmitted_storage_3": 3
+              },
+              "memory_edge_count": 1,
+              "new_private_edge_count": 0,
+              "prior_memory_followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 3,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "traversed_opcodes": {
+                "61": 1,
+                "79": 4,
+                "129": 2
+              }
+            },
+            "coordinate": [
+              1,
+              0
+            ],
+            "element_output_lanes": [
+              [
+                "location:0",
+                0
+              ]
+            ],
+            "element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "legacy_output_element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "model": 4,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "output_relation": "transposed",
+            "relation": "transposed",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  1,
+                  2
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixF",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                134283264
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          }
+        ]
+      },
+      {
+        "ordinal": 1,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "arm": "row_major float4x4",
+            "authored_index": [
+              1,
+              2
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "position:storage:3": 1,
+                "position:storage:6": 10
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "admitted_storage_6": 8,
+                "load_storage_1": 2,
+                "load_storage_2": 2,
+                "load_storage_3": 1,
+                "load_storage_6": 3,
+                "no_prior_same_block_store": 4,
+                "storage_6_no_prior_same_block_store": 4,
+                "unadmitted_storage_6": 4
+              },
+              "memory_edge_count": 9,
+              "new_private_edge_count": 8,
+              "prior_memory_followed_loads": {
+                "position:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 2,
+                "position:storage:1": 5,
+                "position:storage:6": 5
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "position",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 2,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 1,
+                  "lanes": 1,
+                  "sink": "position",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 2,
+                "position:storage:1": 5
+              },
+              "traversed_opcodes": {
+                "61": 11,
+                "79": 8,
+                "127": 1,
+                "129": 9,
+                "133": 3
+              }
+            },
+            "coordinate": [
+              1,
+              1
+            ],
+            "element_output_lanes": [
+              [
+                "position",
+                0
+              ],
+              [
+                "position",
+                1
+              ],
+              [
+                "position",
+                2
+              ]
+            ],
+            "element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "legacy_output_element_paths": [],
+            "model": 0,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "output_relation": "direct",
+            "relation": "direct",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": false,
+                "output_lanes": [
+                  [
+                    "position",
+                    0
+                  ],
+                  [
+                    "position",
+                    1
+                  ],
+                  [
+                    "position",
+                    2
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  1,
+                  2
+                ],
+                "prior_component_output_lanes": [],
+                "prior_memory_output_lanes": []
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": false,
+                "output_lanes": [
+                  [
+                    "position",
+                    0
+                  ],
+                  [
+                    "position",
+                    1
+                  ],
+                  [
+                    "position",
+                    2
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [],
+                "prior_memory_output_lanes": []
+              }
+            ],
+            "scope": "stage",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixV",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                67174401
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          },
+          {
+            "arm": "row_major float4x4",
+            "authored_index": [
+              2,
+              1
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "load_storage_1": 1,
+                "load_storage_2": 2,
+                "load_storage_3": 1,
+                "no_prior_same_block_store": 3,
+                "storage_3_no_prior_same_block_store": 3,
+                "unadmitted_storage_3": 3
+              },
+              "memory_edge_count": 1,
+              "new_private_edge_count": 0,
+              "prior_memory_followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 3,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "traversed_opcodes": {
+                "61": 1,
+                "79": 4,
+                "129": 2
+              }
+            },
+            "coordinate": [
+              1,
+              0
+            ],
+            "element_output_lanes": [
+              [
+                "location:0",
+                0
+              ]
+            ],
+            "element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "legacy_output_element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "model": 4,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "output_relation": "direct",
+            "relation": "direct",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  2,
+                  1
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixF",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                134283264
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          }
+        ]
+      },
+      {
+        "ordinal": 2,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "arm": "column_major float4x4",
+            "authored_index": [
+              1,
+              2
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "position:storage:3": 1
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "load_storage_1": 2,
+                "load_storage_2": 2,
+                "load_storage_3": 1
+              },
+              "memory_edge_count": 1,
+              "new_private_edge_count": 0,
+              "prior_memory_followed_loads": {
+                "position:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 1,
+                "position:storage:1": 5
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "position",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 1,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 1,
+                  "lanes": 1,
+                  "sink": "position",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 1,
+                "position:storage:1": 5
+              },
+              "traversed_opcodes": {
+                "61": 1,
+                "127": 1,
+                "129": 1
+              }
+            },
+            "coordinate": [
+              1,
+              1
+            ],
+            "element_output_lanes": [
+              [
+                "location:0",
+                0
+              ]
+            ],
+            "element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "legacy_output_element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "model": 0,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "output_relation": "transposed",
+            "relation": "transposed",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  2,
+                  1
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "scope": "stage",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixV",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                67174401
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          },
+          {
+            "arm": "column_major float4x4",
+            "authored_index": [
+              2,
+              1
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "load_storage_1": 1,
+                "load_storage_2": 2,
+                "load_storage_3": 1,
+                "no_prior_same_block_store": 3,
+                "storage_3_no_prior_same_block_store": 3,
+                "unadmitted_storage_3": 3
+              },
+              "memory_edge_count": 1,
+              "new_private_edge_count": 0,
+              "prior_memory_followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 3,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "traversed_opcodes": {
+                "61": 1,
+                "79": 4,
+                "129": 2
+              }
+            },
+            "coordinate": [
+              1,
+              0
+            ],
+            "element_output_lanes": [
+              [
+                "location:0",
+                0
+              ]
+            ],
+            "element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "legacy_output_element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "model": 4,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "output_relation": "transposed",
+            "relation": "transposed",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  1,
+                  2
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixF",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                134283264
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          }
+        ]
+      },
+      {
+        "ordinal": 3,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "arm": "row_major float4x4",
+            "authored_index": [
+              1,
+              2
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "position:storage:3": 1
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "load_storage_1": 2,
+                "load_storage_2": 2,
+                "load_storage_3": 1
+              },
+              "memory_edge_count": 1,
+              "new_private_edge_count": 0,
+              "prior_memory_followed_loads": {
+                "position:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 1,
+                "position:storage:1": 5
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "position",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 1,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 1,
+                  "lanes": 1,
+                  "sink": "position",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 1,
+                "position:storage:1": 5
+              },
+              "traversed_opcodes": {
+                "61": 1,
+                "127": 1,
+                "129": 1
+              }
+            },
+            "coordinate": [
+              1,
+              1
+            ],
+            "element_output_lanes": [
+              [
+                "location:0",
+                0
+              ]
+            ],
+            "element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "legacy_output_element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "model": 0,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                1,
+                2
+              ]
+            ],
+            "output_relation": "direct",
+            "relation": "direct",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  1,
+                  2
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "scope": "stage",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixV",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                67174401
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          },
+          {
+            "arm": "row_major float4x4",
+            "authored_index": [
+              2,
+              1
+            ],
+            "block_size": 80,
+            "bounded_positive_access": true,
+            "component_trace": {
+              "followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "frontier_opcodes": {},
+              "memory_diagnostics": {
+                "admitted_storage_3": 1,
+                "load_storage_1": 1,
+                "load_storage_2": 2,
+                "load_storage_3": 1,
+                "no_prior_same_block_store": 3,
+                "storage_3_no_prior_same_block_store": 3,
+                "unadmitted_storage_3": 3
+              },
+              "memory_edge_count": 1,
+              "new_private_edge_count": 0,
+              "prior_memory_followed_loads": {
+                "location:0:storage:3": 1
+              },
+              "prior_memory_terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "location:0",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 3,
+                  "lanes": 1,
+                  "sink": "location:0",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "location:0:storage:1": 2,
+                "location:0:storage:3": 1
+              },
+              "traversed_opcodes": {
+                "61": 1,
+                "79": 4,
+                "129": 2
+              }
+            },
+            "coordinate": [
+              1,
+              0
+            ],
+            "element_output_lanes": [
+              [
+                "location:0",
+                0
+              ]
+            ],
+            "element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "legacy_output_element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "model": 4,
+            "named_storage_candidate": true,
+            "other_uniform_loads": 0,
+            "output_element_paths": [
+              [
+                2,
+                1
+              ]
+            ],
+            "output_relation": "direct",
+            "relation": "direct",
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "scalar_leaves": [
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  0,
+                  2,
+                  1
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "load",
+                "legacy_output_reachable": true,
+                "output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "output_reachable": true,
+                "path": [
+                  1,
+                  0
+                ],
+                "prior_component_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ],
+                "prior_memory_output_lanes": [
+                  [
+                    "location:0",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table",
+            "serialized": {
+              "array_size": 0,
+              "block": "GTMatrixF",
+              "block_size": 80,
+              "dim": 4,
+              "matrix": true,
+              "offset": 0,
+              "type": 0,
+              "words": [
+                134283264
+              ]
+            },
+            "serialized_coordinate_equal": true,
+            "serialized_name_population": 1,
+            "storage": [
+              {
+                "array": [
+                  4
+                ],
+                "array_stride": 16,
+                "member": 0,
+                "offset": 0,
+                "type": "vec4",
+                "vec4_array4": true
+              },
+              {
+                "array": null,
+                "array_stride": null,
+                "member": 1,
+                "offset": 64,
+                "type": "vec4",
+                "vec4_array4": false
+              }
+            ],
+            "storage_candidate_count": 1,
+            "storage_member": 0,
+            "uniform_load_paths": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "unknown_uniform_loads": 0
+          }
+        ]
+      }
+    ],
+    "position_named_positive": 2,
+    "private_edge_count": 16,
+    "production": false,
+    "run": "48356650543-1-60eea22c9c0025c637fb28a85bce8c60eb4346ba",
+    "runtime_parameter_semantics_verified": false,
+    "source_free": true,
+    "source_snapshots_exact": 24,
+    "stage_routes": 24,
+    "status": "OBSERVED_AUTHORED_MATRIX_VERTEX_PRIVATE",
+    "transposed": 4,
+    "validated_unique_modules": 6,
+    "vertex_named_positive": 4
+  },
+  "interpretation": {
+    "named_storage_candidates": 8,
+    "positive_named": 8,
+    "vertex_position_positive": 2,
+    "vertex_varying_positive": 2,
+    "fragment_positive": 4,
+    "all_index_relations": 8,
+    "memory_edges": 24,
+    "private_edges": 16,
+    "position_element_lanes": [
+      [
+        [
+          "position",
+          0
+        ],
+        [
+          "position",
+          1
+        ],
+        [
+          "position",
+          2
+        ]
+      ],
+      [
+        [
+          "position",
+          0
+        ],
+        [
+          "position",
+          1
+        ],
+        [
+          "position",
+          2
+        ]
+      ]
+    ],
+    "private_unadmitted_lanes": 8,
+    "position_terminal_private_visits": 0,
+    "scope": "Authored source unchanged; 16 newly admitted same-block Private edges produce both intended Position dependencies, exactly xyz, with 8 unadmitted Private lanes and no remaining terminal Private visits on observed Position walks. Positive structural store-event dependency, not runtime, final output, original orientation, or numerical equality."
+  },
+  "actual_observed": true,
+  "next": "Apply bounded same-block typed component trace to original ordinal12 admitted matrix storage using multi-UBO identity and typed vector load lanes; separately compare reference-side paths where supported; no orientation or numerical equivalence inference.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
