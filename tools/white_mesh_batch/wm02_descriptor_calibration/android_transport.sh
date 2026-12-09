@@ -137,20 +137,26 @@ for arm in off on;do
     sleep 1
   done
   if [[ "$(cat "$p/$arm/terminal")" != PASS ]];then
-    timeout 5 adb exec-out run-as "$pkg" cat files/failure-stage >"$p/$arm/failure-stage" 2>/dev/null || true
+    for stage in java-stage jni-stage failure-stage;do
+      timeout 5 adb exec-out run-as "$pkg" cat "files/$stage" >"$p/$arm/$stage" 2>/dev/null || true
+    done
     timeout 5 adb exec-out run-as "$pkg" cat files/capture/capture-error >"$p/$arm/capture-error" 2>/dev/null || true
     python3 - "$p/$arm" <<'PY'
 import re,sys
 from pathlib import Path
 p=Path(sys.argv[1])
-for f in ("failure-stage","capture-error"):
+terminal=(p/"terminal").read_text(errors="replace").strip() if (p/"terminal").is_file() else ""
+print("WM02_ANDROID_TERMINAL="+(terminal if terminal in ("PASS","FAIL") else "MISSING_OR_INVALID"))
+for f in ("java-stage","jni-stage","failure-stage","capture-error"):
     if (p/f).is_file():
         for line in (p/f).read_text(errors="replace").splitlines()[:16]:
-            if re.fullmatch(r"[a-z_]{1,64}",line):print("WM02_ANDROID_FAILURE_STAGE="+line)
+            if re.fullmatch(r"[a-z_]{1,64}",line):print("WM02_ANDROID_FAILURE_STAGE file="+f+" stage="+line)
 PY
     exit 2
   fi
   phase="pull_$arm"
+  [[ "$(adb exec-out run-as "$pkg" cat files/java-stage)" == native_pass ]]
+  [[ "$(adb exec-out run-as "$pkg" cat files/jni-stage)" == run_pass ]]
   for file in receipt.json gpu-readback.bin read.vert.spv read.frag.spv;do
     timeout 10 adb exec-out run-as "$pkg" cat "files/$file" >"$p/$arm/$file"
   done
