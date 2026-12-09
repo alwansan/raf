@@ -72,6 +72,16 @@ namespace RaftIndependentProof
             {
                 scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
                 Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=FIRST_CREATED");
+                // Unity allows only one untitled additive scene in this
+                // editor context. Save the authored, empty fixture before
+                // creating another; never touch the caller's scene.
+                const string firstPath="Assets/RaftMenuRouteFixtureFirst.unity";
+                Need(String.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(firstPath)) &&
+                     !System.IO.File.Exists(System.IO.Path.Combine(
+                         System.IO.Path.GetDirectoryName(Application.dataPath),firstPath)));
+                Need(EditorSceneManager.SaveScene(scene,firstPath) &&
+                     scene.path==firstPath && scene.isLoaded);
+                Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=FIRST_SAVED");
                 other=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
                 Debug.Log("RAFT_MENU_ROUTE_SETUP run="+run+" phase=SECOND_CREATED");
                 phase="CREATE";
