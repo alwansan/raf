@@ -106,7 +106,7 @@ def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior):
     rev=reverse_trace(tt)
     rt,_=tx.prior.trace_targets(tt,{rk for rk,_ in selected})
     need(set(rt)=={rk for rk,_ in selected} and all(rev[p]=={k} for k,p in rt.items()))
-    seen={};matched=set();ready_rows=set();states=Counter();mismatch=Counter()
+    seen={};compared=set();matched=set();ready_rows=set();states=Counter();mismatch=Counter()
     def mesh_hook(q,k,n,size,m):
         ident=id(q)
         if m is None:
@@ -115,6 +115,7 @@ def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior):
             seen[ident]=k;return
         need(seen.get(ident)==k and m["geometry_fields"]==10 and set(m["different_geometry_fields"])<=blockers.FIELDS)
         need(m["matched_geometry_fields"]+len(m["different_geometry_fields"])==10)
+        need(ident not in compared);compared.add(ident)
         if m["status"]=="MATCH" and m["matched_geometry_fields"]==10:matched.add(ident)
         for f in m["different_geometry_fields"]:mismatch[f]+=1
     def packet(q,orig,h,c,raw,ego,rr,ff,mm,ix,matptrs,k,project):
@@ -127,10 +128,10 @@ def observe(a,o,source,project,w,b,t,key,mk,tex,selected,mesh,texture,prior):
         q=scope.renderer_scope(new_source,tt,mk,new_project,selected,rt,mp,ww,bb,mesh_hook=mesh_hook,packet_hook=packet,expected_count=3)
     finally:new_source.stream=old_stream
     m=q["fifth_material"];rows=q["renderer_rows"]
-    need(len(rows)==3 and len(ready_rows)<=len(matched)<=len(seen)<=3 and len(set(seen.values()))==len(seen))
+    need(len(rows)==3 and len(ready_rows)<=len(matched)<=len(compared)<=len(seen)<=3 and len(set(seen.values()))==len(seen))
     need(q["mesh_geometry_exact"]==len(matched) and ready_rows<=matched)
     material_ok=m["material_saved_values_and_texture_edges_exact"] and m["texture_top_exact"]==m["distinct_nonnull_textures"]==m["same_instance_texture_traces"]==len(tex)
-    o.update(sample0_original_geometry_compared=len(seen),sample0_geometry_exact=len(matched),sample0_geometry_mismatch_fields=dict(mismatch),sample0_original_graphs_exact=q["original_renderer_filter_mesh_graphs_exact"],sample0_ordered_material_edges_exact=q["ordered_material_graphs_exact"],sample0_reduced_scene_closure_exact=q["reduced_scene_closure_exact"],sample0_hierarchy_states=dict(states),sample0_texture_top_status=m["texture_top_status"],sample0_texture_top_exact=m["texture_top_exact"],sample0_material_closure_exact=material_ok,sample0_geometry_only_ready=len(ready_rows),sample0_full_source_scene_ready=len(ready_rows) if material_ok else 0,sample0_missing_mesh_providers=q["mesh_missing_provider_count"])
+    o.update(sample0_original_provider_descriptors_authenticated=len(seen),sample0_original_geometry_compared=len(compared),sample0_geometry_exact=len(matched),sample0_geometry_mismatch_fields=dict(mismatch),sample0_original_graphs_exact=q["original_renderer_filter_mesh_graphs_exact"],sample0_ordered_material_edges_exact=q["ordered_material_graphs_exact"],sample0_reduced_scene_closure_exact=q["reduced_scene_closure_exact"],sample0_hierarchy_states=dict(states),sample0_texture_top_status=m["texture_top_status"],sample0_texture_top_exact=m["texture_top_exact"],sample0_material_closure_exact=material_ok,sample0_geometry_only_ready=len(ready_rows),sample0_full_source_scene_ready=len(ready_rows) if material_ok else 0,sample0_missing_mesh_providers=q["mesh_missing_provider_count"])
     o["phase"]="sample0_final_rehash"
     need(single.folder_inventory(folder,source.records)==before and single.folder_inventory(new_folder,source.records)==after)
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
