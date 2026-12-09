@@ -1,0 +1,95 @@
+name: GT authored Function pointer diamond merge effects (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-function-pointer-branch-effect.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/authored_function_pointer_branch_effect.py
+            /tools/gt_volumetric_unity/authored_direct_call_boundary.py
+            /tools/gt_volumetric_unity/authored_function_pointer_effect.py
+            /clients/GT/sessions/20261209-volumetric-authored-function-pointer-effect-actual-48370867834.json
+            /clients/GT/sessions/20261209-volumetric-original-direct-call-census-actual-48368735485.json
+      - name: Authenticate authored-only code and prior actual evidence
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_volumetric_unity/authored_function_pointer_branch_effect.py)" = 8f9bf6157569d14a2c3a9b6c9c7e96f104387c9c
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          test "$(git hash-object tools/gt_volumetric_unity/authored_function_pointer_effect.py)" = ecc57fc8d29922f98fbbf966ce79061d4a8dd16e
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-function-pointer-effect-actual-48370867834.json)" = cb6ab311d5be68d2b892771301e362c9902e732f
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-function-pointer-effect-actual-48370867834.json").read_text())
+          assert d["run"]==48370867834 and d["conclusion"]=="success" and d["independent_aggregate_pass"]
+          assert d["observed"]["admitted"]==7 and d["observed"]["rejected"]==5
+          r=json.loads(Path("clients/GT/sessions/20261209-volumetric-original-direct-call-census-actual-48368735485.json").read_text())
+          assert r["conclusion"]=="success" and r["private_cleanup_pass"]
+          assert r["observed"]["stage_rows"][0]["signature_and_body_features"]["callee_non_single_block"]==8
+          PY
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          spirv-as --version
+      - name: Replay 36 earlier source-free controls
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_direct_call_boundary --output "$RUNNER_TEMP/gt-branch-replay-1.json"
+          python3 -B -m tools.gt_volumetric_unity.authored_function_pointer_effect --output "$RUNNER_TEMP/gt-branch-replay-2.json"
+          rm -f -- "$RUNNER_TEMP/gt-branch-replay-1.json" "$RUNNER_TEMP/gt-branch-replay-2.json"
+      - name: Assemble validate and explore both typed diamond alternatives
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_function_pointer_branch_effect --output "$RUNNER_TEMP/gt-function-pointer-branch-safe/diagnosis.json"
+      - name: Independently verify equal and divergent merge effects
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-function-pointer-branch-safe/diagnosis.json").read_text())
+          assert d["status"]=="AUTHORED_FUNCTION_POINTER_BRANCH_EFFECT_PASS"
+          assert (d["valid_calls"],d["malformed_controls"],d["admitted"],d["rejected"])==(13,4,5,8)
+          r=d["observations"]
+          assert set(r)=={str(i) for i in range(400,413)}
+          e=lambda i:r[str(i)]["effect"]
+          for i in (400,403,404,406,411):
+              assert r[str(i)]["classification"]=="equal_diamond_effect" and e(i)["alternatives_checked"]==2
+          assert e(400)["return_lanes"]==[["argument",20,0]]
+          assert e(403)["final_written_roots"]=={} and e(403)["return_lanes"]==[["initial",202,0]]
+          assert len(e(403)["path_events"][0])==2 and len(e(403)["path_events"][1])==1
+          assert e(404)["alias_count"]==1 and e(404)["final_written_roots"]=={"202":[["argument",20,0]]}
+          assert e(406)["return_lanes"]==[["argument",20,0]] and all(len(x)==3 for x in e(406)["path_events"])
+          assert e(411)["return_lanes"]==[["argument",23,i] for i in range(4)]
+          for i in (401,402,405,412):
+              assert r[str(i)]=={"classification":"divergent_merge_effect","effect":None}
+          for i,reason in {407:"nested_call",408:"unknown_or_global_store",409:"not_bounded_diamond",410:"unsupported_phi"}.items():
+              assert r[str(i)]=={"classification":reason,"effect":None}
+          for k in ("original_read","original_tracer_changed","barrier_relaxation","runtime","production","device","XAPK"):
+              assert d[k] is False
+          print("GT_FUNCTION_POINTER_BRANCH_EFFECT_INDEPENDENT_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-authored-function-pointer-branch-effect
+          path: ${{ runner.temp }}/gt-function-pointer-branch-safe/diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
