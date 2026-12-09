@@ -1108,3 +1108,49 @@
 - IN_GAME_PROOF [48401238367/job148651227986](https://github.com/alwansan/raf/actions/runs/48401238367/job/148651227986) in_progress22 successes, active23 editor receiver audit; no terminal proof. Preserve active owner work.
 - Lab-only README update; inspected official jobs/logs/artifact metadata, exact helpers and producer commits, ZIP unopened. No new lab CI/guest, source acquisition, cross-branch edits, native ARM64, APK/XAPK, or full-game repair.
 
+
+
+## Independent partial-bind C++ controls, original Object-mode gate and GT caller interval — 10 December 2026 (Baghdad)
+
+- IN_GAME_PROOF [48401238367/job148651227986](https://github.com/alwansan/raf/actions/runs/48401238367/job/148651227986) SUCCESS33/33 head`2738125899e74f121f11f44edd21c32af9514936`, artifact16341124156 2727B sha256:6a227d94cfe4ad09a1037f13af387568bd8fae3aa8077447d9d85a9e11f26704 exact official upload/API. Original editor exit0,40 scenes, one matched receiver/listener, METHOD_SIGNATURE gate reproduced, actual serialized mode OBJECT, named method count1, legacy0, compatible=-1 unobserved, gate OBJECT_MODE_UNSUPPORTED. Strict receiver admission0, diagnostic admitted only, dirty/preloaded/unavailable/malformed0, no invocation/build/player. Do not interpret unsupported diagnostic as missing method/argument or root cause of game startup. Actual authored Unity [48420115467/job148718749610](https://github.com/alwansan/raf/actions/runs/48420115467/job/148718749610) SUCCESS10/10 head`7e243c70d91e8fd2ea8d3a9737b2d17b62382147`, no artifact. Actual14 Object-mode rows exact: GameObject/component/asset/overload positive; null, empty/unresolved/non-object type, wrong signature/reference, cross-scene scope, missing/off/duplicate rejected with expected gates. Editor exit0 and4 scene open/restored each; no compiler error codes; no event invoked, APK or original Object signature result. Next bounded read-only original object-mode audit with exact declared type, method identity, original script and reference scope, no automatic invocation; preserve strict gate for unresolved/mismatched/ambiguous/foreign references. Owner head ba30909b1df2ee7d993c1faf8085edac1e10be59. No new full-game entry.
+- GT [48419329157/job148715976854](https://github.com/alwansan/raf/actions/runs/48419329157/job/148715976854) SUCCESS15/15 head`87a8ac45b9df2706ec4d7143e2c7445b2411914b`, artifact16341434038 2306B sha256:bf1bf7b75b34800d7611542a91560eccb2c6d2c7f2c6d45a65b6c93e4ccabd60 exact official upload/API. Actual5 authored Vulkan1.1 validated controls: empty/distinct store/typed arithmetic positive interval8 lanes, derived store and opaque call blocked; independent PASS. Original exact prior replay: one shared root/whole typed float32 vec4 writer and same-block direct caller interval3 instructions (one distinct direct store, one pointer chain, one typed load), zero calls, no-write interval certified. Both loads in owner entry block, prefixes20/27 instructions, raw blocked calls2/3 and ten OpVariable(59) each. Previously certified call removals2/3 replace with no-op in hypothetical shadow, ten OpVariable still block each prefix,0 candidate lanes, zero added edges, previous40 shadow edges and six opaque wrapper lanes retained. Aggregate removed_certified_calls_total=8 is overlapping interval observation count, not eight distinct calls. Next distinct authored typed Function OpVariable declaration boundary: verify ownership, storage class, result/pointee type, initializer semantics, and no target alias/side effects; reject malformed/unsupported/Private-target/unknown pointer escape; do not treat opcode59 generically as no-op or claim original cross-call reaching definition. No runtime, semantic or production claim.
+- WM partial-bind planner owner commit`7a2c89edaf22bbe742269e3b6f80947c1205d90c`, blob`fd1e8e0add22a8d1d32f1364523cba9b157d6c35`; owner control blob`19a6a68dc419feda0ef587c235b46743b4497a34`, commit`831518b6e51c993395bf2983d127b8e758b7c903`; owner restore`6a923623a2fbddbb375afc1225795b138fe4662f` reports local sanitized success. Additive run [48419075377/job148715078497](https://github.com/alwansan/raf/actions/runs/48419075377) SUCCESS5/5, eight Python tests, no artifact, no planner C++ execution marker in CI.
+- Independent ACTUAL local C++ execution: fetched header copied exactly, git hash-object verified fd1e8e0add22a8d1d32f1364523cba9b157d6c35. GCC14.2.0 Debian, `g++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -g independent.cpp -o independent && ./independent` exited0,13/13 PASS, no sanitizer diagnostics. Independent additional scenarios: idempotent select preserves bound state; late second-set wrong layout, late misalignment and extra trailing offset all reject atomically after first set staged; UINT32_MAX firstSet rejected without overflow; changed layout generation and count rejected without loss of bound state; stale layout on completion rejected; live set population exact; 4097 offset limit rejected; exact32-set/4096-offset capacity accepted; failed33-set/4097-total selection leaves plan recoverable; zero-set layout handled strictly. Harness git blob60ab26ef3ca33883dea3d0c1d51a518a6bd74c24 SHA256 8842aee816a94e72bb41e766b205cb0861af2879d21d265dcdd1af814b10ad86,2699B. No Vulkan calls, guest, GPU or production proof. Planner only partitions offsets by counts and exact same layout/pipeline identity; within-set binding/array ordering and live generation/revision authority remain caller responsibility, layout compatibility across pipelines and graphics indexed/mixed descriptor submission remain unimplemented. Do not use these as runtime admission. Case10 contrast remains staged, no actual guest result observed.
+- Lab-only checkpoint; official job/log/artifact metadata and exact source inspected; local C++ independent controls performed, no new CI or guest, ZIP unopened, no cross-branch changes, native ARM64, original acquisition or XAPK.
+
+### Reproduction of independent partial-bind controls
+Use the exact pinned planner header and the following source. No original data needed.
+
+```cpp
+#include "partial_bind_plan.hpp"
+#include <iostream>
+#include <limits>
+using namespace wm02_partial;
+int n=0;
+void ok(bool b){if(!b)throw std::runtime_error("check");}
+template<class F> void reject(Fault f,F fn){try{fn();}catch(const Rejected& e){ok(e.fault==f);return;}throw std::runtime_error("missing rejection");}
+void pass(const char* s){++n;std::cout<<"PASS "<<s<<'\n';}
+int main(){
+ const Token p{1,1},l0{2,1},l1{3,1},l2{4,1};
+ const SetRef a{{10,1},l0,1},b{{11,1},l1,2},c{{12,1},l2,3},a2{{13,1},l0,4},b2{{14,1},l1,5};
+ const std::vector<LayoutSlot> layout{{l0,2},{l1,1},{l2,0}};
+ const std::vector<SetRef> live{a,b,c};
+ Plan q(16);q.select(p,layout);q.bind(p,0,live,{16,32,48});
+ auto unchanged=[&]{auto v=q.complete(p,live);ok(v[0].dynamic==std::vector<uint32_t>({16,32})&&v[1].dynamic==std::vector<uint32_t>({48})&&v[2].dynamic.empty());};
+ q.select(p,layout);unchanged();pass("idempotent_select");
+ reject(Fault::layout,[&]{q.bind(p,0,{a2,a},{64,80,96});});unchanged();pass("late_layout_error_atomic");
+ reject(Fault::offsets,[&]{q.bind(p,0,{a2,b2},{64,80,1});});unchanged();pass("late_alignment_error_atomic");
+ reject(Fault::offsets,[&]{q.bind(p,0,{a2,b2},{64,80,96,112});});unchanged();pass("trailing_offset_atomic");
+ reject(Fault::range,[&]{q.bind(p,UINT32_MAX,{a2},{64,80});});unchanged();pass("first_set_uint32_max");
+ auto changed=layout;changed[1].layout.generation++;reject(Fault::layout,[&]{q.select(p,changed);});unchanged();pass("layout_generation_rejection");
+ changed=layout;changed[1].dynamic_count++;reject(Fault::layout,[&]{q.select(p,changed);});unchanged();pass("dynamic_count_identity");
+ auto wrong=live;wrong[1].layout.generation++;reject(Fault::stale,[&]{q.complete(p,wrong);});unchanged();pass("stale_layout_at_complete");
+ reject(Fault::incomplete,[&]{q.complete(p,{a,b});});unchanged();pass("live_population_exact");
+ reject(Fault::capacity,[&]{q.bind(p,0,live,std::vector<uint32_t>(4097,0));});unchanged();pass("offset_capacity");
+ Plan max(1);std::vector<LayoutSlot> ml(32,{l0,128});std::vector<SetRef> ms(32,a);std::vector<uint32_t> offs(4096,0);max.select(p,ml);max.bind(p,0,ms,offs);ok(max.complete(p,ms).size()==32);pass("capacity_boundary_32_4096");
+ Plan cap(1);reject(Fault::capacity,[&]{cap.select(p,std::vector<LayoutSlot>(33,{l0,0}));});reject(Fault::capacity,[&]{cap.select(p,{{l0,4096},{l1,1}});});cap.select(p,layout);cap.bind(p,0,live,{0,0,0});ok(cap.complete(p,live).size()==3);pass("capacity_reject_then_recover");
+ Plan empty(16);empty.select(p,{});ok(empty.complete(p,{}).empty());reject(Fault::range,[&]{empty.bind(p,0,{},{});});pass("zero_set_layout");
+ std::cout<<"INDEPENDENT_PARTIAL_BIND_CONTROLS "<<n<<"/13 PASS\n";return n==13?0:2;
+}
+```
+
