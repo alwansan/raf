@@ -50,7 +50,7 @@ extern "C" JNIEXPORT jint JNICALL Java_org_raft_qa_wm02descriptor_MainActivity_r
     if(!p)return 2;
     std::string root(p);env->ReleaseStringUTFChars(path,p);
     try{
-        if(root!="/data/user/0/org.raft.qa.wm02descriptor/files")return 2;
+        if(root!="/data/user/0/org.raft.qa.wm02descriptor/files"&&root!="/data/data/org.raft.qa.wm02descriptor/files")return 2;
         if(setenv("WM02_AUTHORED_RESULT_DIR",root.c_str(),1)!=0)return 2;
         if(observed){
             std::string cap=root+"/capture";
