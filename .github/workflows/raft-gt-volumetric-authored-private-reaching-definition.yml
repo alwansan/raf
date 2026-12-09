@@ -1,0 +1,86 @@
+name: GT authored Private reaching-definition boundary (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-private-reaching-definition.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/
+            /clients/GT/sessions/20261209-volumetric-original-switch-shadow-terminal-frontier-actual-48398527554.json
+      - name: Authenticate source-free controls and prior terminal frontier
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+          test "$(git hash-object tools/gt_volumetric_unity/authored_private_reaching_definition.py)" = 2327dd207f9578a1c03408bd8d6b0854e820241d
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-switch-shadow-terminal-frontier-actual-48398527554.json)" = ec9c6e2c5d493dabd49e23b362800fc72c5c0438
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends spirv-tools
+          fi
+      - name: Assemble validate and classify eighteen authored Vulkan 1.1 modules
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_private_reaching_definition --prior clients/GT/sessions/20261209-volumetric-original-switch-shadow-terminal-frontier-actual-48398527554.json --output "$RUNNER_TEMP/gt-private-reaching-safe/diagnosis.json"
+      - name: Independently check exact lanes and strictly blocked boundary cases
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-private-reaching-safe/diagnosis.json").read_text())
+          assert d["status"]=="AUTHORED_PRIVATE_REACHING_DEFINITION_PASS"
+          assert (d["validated_vulkan11"],d["positive_cases"],d["positive_lanes"],d["blocked_cases"],d["max_hops"])==(18,5,8,13,4)
+          p=d["cases"]
+          scalar=[[0,9,0]]
+          expected={
+            "scalar":("admitted_cross_block",1,scalar),
+            "vector":("admitted_cross_block",1,[[i,11,i] for i in range(4)]),
+            "two_hops":("admitted_cross_block",2,scalar),
+            "distinct_root":("admitted_cross_block",1,scalar),
+            "latest_store":("admitted_cross_block",1,[[0,10,0]]),
+            "same_block":("same_block_store",0,[]),
+            "no_store":("entry_without_store",1,[]),
+            "initializer_only":("entry_without_store",1,[]),
+            "opaque_call":("opaque_call",0,[]),
+            "partial_alias":("unknown_store_pointer_or_type",0,[]),
+            "aliased_load":("unsupported_target",0,[]),
+            "function_target":("unsupported_target",0,[]),
+            "unsupported_op":("unsupported_instruction",0,[]),
+            "join":("multiple_predecessors",0,[]),
+            "conditional_arm":("non_unconditional_predecessor",0,[]),
+            "loop_header":("multiple_predecessors",0,[]),
+            "cross_function":("entry_without_store",0,[]),
+            "hop_bound":("hop_bound",4,[])
+          }
+          assert set(p)==set(expected)
+          for k,(decision,hops,lanes) in expected.items():
+              assert p[k]==dict(decision=decision,hops=hops,lanes=lanes),k
+          assert d["prior_receipt_partition_exact"]
+          for k in ("original_read","original_tracer_changed","executable_binary_changed","original_edges_admitted","call_return_edges_added","runtime","production","device","XAPK"):
+              assert d[k] is False
+          print("GT_AUTHORED_PRIVATE_REACHING_DEFINITION_INDEPENDENT_PASS")
+          PY
+          test ! -e Raft && test ! -e .gt-zip2-volumetric && test ! -e android-port
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-authored-private-reaching-definition
+          path: ${{ runner.temp }}/gt-private-reaching-safe/diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
