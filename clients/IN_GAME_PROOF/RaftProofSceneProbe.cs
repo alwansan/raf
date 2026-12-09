@@ -1,0 +1,139 @@
+// Synthetic scene lifecycle probe. No game files or build output.
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace RaftIndependentProof
+{
+    public static class RaftProofSceneProbe
+    {
+        const string Fixture = "Assets/SyntheticTarget.unity";
+        const string Prior = "Assets/SyntheticPrior.unity";
+        static readonly Type Gate = typeof(RaftProofBuildGate);
+        const BindingFlags StaticPrivate = BindingFlags.NonPublic | BindingFlags.Static;
+        static void Require(bool ok) { if (!ok) throw new InvalidOperationException("synthetic probe contract"); }
+        static object Call(string name, params object[] args)
+        {
+            return Gate.GetMethod(name, StaticPrivate).Invoke(null,args);
+        }
+        static void Field(string name, object value) { Gate.GetField(name,StaticPrivate).SetValue(null,value); }
+        static string Kind(Exception e)
+        {
+            while(e is TargetInvocationException && e.InnerException!=null) e=e.InnerException;
+            if(e is ArgumentException) return "ArgumentException";
+            if(e is NullReferenceException) return "NullReferenceException";
+            if(e is InvalidOperationException) return "InvalidOperationException";
+            return "OtherException";
+        }
+        static void MakeFixtures()
+        {
+            var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            var root=new GameObject("SyntheticRoot");
+            var target=new GameObject("SyntheticTarget");
+            target.transform.SetParent(root.transform,false);
+            var second=new GameObject("SyntheticOther");
+            var shader=Shader.Find("Standard");
+            Require(shader);
+            var clone=new Material(shader);
+            AssetDatabase.CreateAsset(clone,"Assets/SyntheticMaterial.mat");
+            var mesh=new Mesh();
+            mesh.vertices=Enumerable.Range(0,12).Select(i=>new Vector3(i%3,i/3,0)).ToArray();
+            mesh.triangles=Enumerable.Range(0,12).ToArray();
+            AssetDatabase.CreateAsset(mesh,"Assets/SyntheticMesh.asset");
+            var filter=target.AddComponent<MeshFilter>(); filter.sharedMesh=mesh;
+            var r=target.AddComponent<MeshRenderer>(); r.sharedMaterial=clone;
+            second.AddComponent<MeshFilter>().sharedMesh=mesh;
+            second.AddComponent<MeshRenderer>();
+            target.AddComponent<RaftProofTargetObserver>();
+            AssetDatabase.SaveAssets();
+            Require(EditorSceneManager.SaveScene(scene,Fixture));
+            var prior=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            new GameObject("SyntheticPriorRoot");
+            Require(EditorSceneManager.SaveScene(prior,Prior));
+        }
+
+        static void Verify(Scene scene)
+        {
+            Require(scene.IsValid() && scene.isLoaded && scene.path==Fixture);
+            var rr=(MeshRenderer[])Call("Renderers",scene);
+            Require(rr.Length==2 && rr.All(r=>r));
+            // Independently anchor the known synthetic target to serialized YAML.
+            var ids=Regex.Matches(File.ReadAllText(Fixture),@"(?m)^--- !u!23 &(-?\d+)\s*$")
+                .Cast<Match>().Select(m=>Int64.Parse(m.Groups[1].Value)).ToArray();
+            Require(ids.Length==2);
+            var t=rr.Single(r=>r.gameObject.name=="SyntheticTarget");
+            var id=unchecked((long)GlobalObjectId.GetGlobalObjectIdSlow(t).targetObjectId);
+            var goid=unchecked((long)GlobalObjectId.GetGlobalObjectIdSlow(t.gameObject).targetObjectId);
+            Require(ids.Contains(id));
+            var guid=AssetDatabase.AssetPathToGUID(Fixture);
+            Require(rr.Count(r=>(bool)Call("SceneId",r,guid,id))==1);
+            Require((bool)Call("SceneId",t.gameObject,guid,goid));
+            Require(!(bool)Call("SceneId",t,guid,id+1));
+            var clone=AssetDatabase.LoadAssetAtPath<Material>("Assets/SyntheticMaterial.mat");
+            var mesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/SyntheticMesh.asset");
+            var planType=Gate.GetNestedType("Plan",BindingFlags.NonPublic);
+            var plan=Activator.CreateInstance(planType,true);
+            planType.GetField("vertices").SetValue(plan,12);
+            Field("plan",plan); Field("mesh",mesh); Field("clone",clone); Field("shader",clone.shader);
+            try
+            {
+                Require((bool)Call("Binding",t));
+                Require(!(bool)Call("Binding",rr.Single(r=>r!=t)));
+                Require(rr.Count(r=>r.sharedMaterials.Contains(clone))==1);
+                Require(scene.GetRootGameObjects().Length>1 &&
+                        scene.GetRootGameObjects().Sum(x=>x.GetComponentsInChildren<MonoBehaviour>(true).Length)>0);
+                var h=(int[])Call("Hierarchy",t.transform);
+                Require(h.Length==2 && h[1]==0);
+            }
+            finally { RaftProofBuildGate.Abort(); }
+        }
+
+        public static void Run(string run)
+        {
+            MakeFixtures();
+            var prior=EditorSceneManager.OpenScene(Prior,OpenSceneMode.Single);
+            var saved=EditorSceneManager.GetSceneManagerSetup();
+            Require(saved.Length==1 && saved[0].path==Prior && saved[0].isLoaded && saved[0].isActive);
+            var opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Single);
+            Verify(opened);
+            EditorSceneManager.RestoreSceneManagerSetup(saved);
+            Require(SceneManager.sceneCount==1 && SceneManager.GetActiveScene().path==Prior);
+            Debug.Log("RAFT_SCENE_PROBE_SAVED_PASS run="+run+" target_helpers=true saved_restore=true");
+
+            // Reproduce the old single-open + restore contract for an untitled scene.
+            var empty=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            Require(String.IsNullOrEmpty(empty.path) && !empty.isDirty);
+            var unsaved=EditorSceneManager.GetSceneManagerSetup();
+            opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Single);
+            Verify(opened);
+            var result="success";
+            try
+            {
+                EditorSceneManager.RestoreSceneManagerSetup(unsaved);
+                if(SceneManager.sceneCount!=1 || !String.IsNullOrEmpty(SceneManager.GetActiveScene().path))
+                    result="wrong_setup";
+            }
+            catch(Exception e) { result=Kind(e); }
+            Debug.Log("RAFT_SCENE_PROBE_UNTITLED run="+run+" setup_count="+unsaved.Length+" restore="+result);
+
+            // Check non-destructive alternative without reopening any existing scene.
+            empty=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            Require(!empty.isDirty && String.IsNullOrEmpty(empty.path));
+            int previousHandle=empty.handle;
+            opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Additive);
+            Require(SceneManager.SetActiveScene(opened));
+            Verify(opened);
+            Require(SceneManager.SetActiveScene(empty));
+            Require(EditorSceneManager.CloseScene(opened,true));
+            Require(SceneManager.sceneCount==1 && SceneManager.GetActiveScene().handle==previousHandle &&
+                    !SceneManager.GetActiveScene().isDirty && String.IsNullOrEmpty(SceneManager.GetActiveScene().path));
+            Debug.Log("RAFT_SCENE_PROBE_ADDITIVE_PASS run="+run+" untitled_preserved=true target_helpers=true");
+        }
+    }
+}
