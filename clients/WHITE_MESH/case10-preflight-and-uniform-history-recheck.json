@@ -1,0 +1,73 @@
+{
+  "status": "WM02_SOURCE_FREE_CASE10_PREFLIGHT_AND_UNIFORM_HISTORY_RECHECK",
+  "method": "independent in-session JavaScript receipt validation and live GitHub run/job/artifact API checks; not execution of repository Python modules",
+  "receipt_blobs": {
+    "48386735667": "79bcabe38db8da434dfb90c6d44e78a7b77e3d4b",
+    "48398609229": "e9f4fcca1a2de822cd9b099e7b9e3eb0aa091747",
+    "48407892448": "533b4f3d89dec4668ec58a53b2924cde4b829abe",
+    "47647916578": "54199c8fe552d1e7c464068489faf8053d080dc5",
+    "47646888500": "3e791e53f3b95699dc9cf9b611933ba86cc02dfe"
+  },
+  "case10": {
+    "historical_run": 48398609229,
+    "job": 148658520501,
+    "head": "cf2b2628d9b3dbb49d83d8705a2a44d2f99c53fe",
+    "artifact": 16336273403,
+    "artifact_bytes": 21784,
+    "artifact_sha256": "920081e938829bb1690f35588a5e317a8d0d1b4b38665dc915df0800702a96e9",
+    "live_job_api_success": true,
+    "successful_steps": 37,
+    "live_artifact_api_matches_receipt": true,
+    "artifact_zip_opened": false,
+    "source_scope_projection_exact": true,
+    "scope_rows": 12,
+    "represented_renderers": 56,
+    "material_ranks": 7,
+    "case_depth": 10,
+    "case_documents": 22,
+    "case_files": 14,
+    "case_textures": 3,
+    "case_slots": 5,
+    "case_represented_renderers": 1,
+    "case_material_rank": 5,
+    "historical_frames": 48,
+    "historical_empty_views": 2,
+    "negative_controls_rejected": [
+      "scope_depth_drift",
+      "material_rank_drift",
+      "renderer_count_drift",
+      "source_pixel_gate_drift",
+      "candidate_coverage_drift",
+      "candidate_contribution_drift",
+      "frame_count_drift",
+      "false_repair_claim"
+    ],
+    "new_raster_frames": 0,
+    "python_case10_controls_executed": false
+  },
+  "case2": {
+    "historical_run": 48407892448,
+    "selected_pair_authenticated": true,
+    "selected_metadata_tables_per_stage": 3,
+    "variant_raw_binding_records_above_offset_bound_per_table": 12,
+    "descriptor_coordinates_calibrated": false,
+    "actual_uniform_values_verified": false,
+    "black_root_cause_verified": false
+  },
+  "wm01_independent_history": {
+    "uniform_loads_run": 47647916578,
+    "descriptor_encoding_candidates_tested": 8,
+    "missing_expected_per_candidate": 21,
+    "descriptor_encoding_calibrated": false,
+    "diagnostic_uniform_run": 47646888500,
+    "diagnostic_vertex_lanes_exact": 5,
+    "diagnostic_fragment_lanes_exact": 29,
+    "diagnostic_rollback_exact": true,
+    "source_program_uniform_delivery_verified": false,
+    "cross_shader_generalization_authorized": false
+  },
+  "new_actions_run_id": null,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false,
+  "XAPK": false
+}
