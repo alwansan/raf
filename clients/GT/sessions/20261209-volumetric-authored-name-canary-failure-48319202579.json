@@ -36,5 +36,17 @@
   "production": false,
   "device": false,
   "XAPK": false,
-  "all_gates_open": true
+  "all_gates_open": true,
+  "retry": {
+    "head": "09a14417dcc60ed0d5063aaa86ab07e2aa0bae0e",
+    "workflow_blob": "79738b0994a8383ca0fcb649cd3deaef2771737c",
+    "run": 48320811272,
+    "job": 148362492881,
+    "runner_guard": 48320811210,
+    "runner_guard_conclusion": "success",
+    "argument_contract_and_controls": "success",
+    "status": "in_progress",
+    "actual_bundle_observed": false,
+    "actual_reflection_observed": false
+  }
 }
