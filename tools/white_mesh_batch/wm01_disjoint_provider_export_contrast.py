@@ -3,7 +3,7 @@
 Select an exact bounded subset of the seven remaining absent providers from
 the freshly authenticated baseline. No production install or combined closure.
 """
-import functools,itertools,unittest
+import itertools,unittest
 from pathlib import Path
 from tools.white_mesh_batch import wm01_single_provider_export_contrast as single
 audit=single.audit;need=single.need;load=single.load
@@ -43,11 +43,7 @@ def main():
     history()
     # Reuse the exact tested acquisition, identity join, pixel selection and
     # final rehash. The batch policy changes only private selection.
-    original=single.contrast
-    single.contrast=functools.partial(original,batch_plan=choose)
-    single.STATUS=STATUS
-    try:return single.main()
-    finally:single.contrast=original;single.STATUS="OBSERVED_WM01_SINGLE_PROVIDER_EXPORT_CONTRAST"
+    return single.main(batch_plan=choose,status=STATUS)
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
