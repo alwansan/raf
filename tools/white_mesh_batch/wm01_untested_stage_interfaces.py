@@ -41,7 +41,7 @@ def summarize(members,checks,slots):
     out.update(interface_unique_witnesses=len(keys),interface_unique_accepted_witnesses=len(accepted),interface_witness_memberships=sum(map(len,members.values())),interface_material_passes=len(members),interface_all_gaps_covered_materials=len(full),interface_all_gaps_covered_source_slots=sum(slots[k] for k in full))
     return dict(out)
 
-def inspect(parsed,table,distinct,matches,hits,details,names,flags,passes,routes,projection,progress):
+def inspect(parsed,table,distinct,matches,hits,details,names,flags,passes,routes,projection,progress,*,composition_hook=None):
     members=defaultdict(set)
     def collect(pi,mk,vk,fk):
         k=(pi,vk,fk);need(k not in members[(pi,mk)])
@@ -65,16 +65,19 @@ def inspect(parsed,table,distinct,matches,hits,details,names,flags,passes,routes
             need(k not in checked and r["pass_ordinal"]==pi and type(r["accepted"]) is bool)
             checked[k]=r["accepted"]
     progress.update(phase="untested_exact_offline_interface_validation",interface_witness_memberships=160,interface_unique_witnesses=total)
-    proof=interface.verify_interfaces(parsed,table,distinct,routes,None,witness_plan=plan,result_hook=record)
+    composition={}
+    def compose(*args):composition.update(composition_hook(*args,members=members,slots=Counter(k for _,row in hits.values() for _,k in row),known=details["known_ordered"],progress=progress))
+    proof=interface.verify_interfaces(parsed,table,distinct,routes,None,witness_plan=plan,result_hook=record,compose_hook=None if composition_hook is None else compose)
     slots=Counter(k for _,row in hits.values() for _,k in row)
     coverage=summarize(members,checked,{mk:slots[mk] for _,mk in members})
     need(coverage["interface_witness_memberships"]==160 and coverage["interface_material_passes"]==15 and coverage["interface_unique_witnesses"]==proof["witness_count"])
     need(coverage["interface_unique_accepted_witnesses"]==sum(checked.values()))
     # Preserve the existing verifier's complete safe scalar/nested receipts.
     # Namespace them rather than colliding with the historical domain census.
-    return dict(coverage,interface_offline_verifier=proof,interface_source_context_rejoined=True,interface_shader_composed=False,interface_candidate_installed=False,interface_actual_engine_route_verified=False)
+    need(not set(composition)&set(coverage))
+    return dict(coverage,interface_offline_verifier=proof,interface_source_context_rejoined=True,interface_shader_composed=False,interface_candidate_installed=False,interface_actual_engine_route_verified=False,**composition)
 
-def main():
+def main(*,composition_hook=None,history_hook=None,status=STATUS):
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -82,17 +85,19 @@ def main():
     old=tx.identity_plan;captured={};extra={}
     def hook(cfg,src,chosen):
         base=old(cfg,src,chosen)
-        captured.update(census.observe(src,chosen,o,lambda *args:domain.inspect(*args,program_hook=lambda *p:extra.update(inspect(*p)))))
+        captured.update(census.observe(src,chosen,o,lambda *args:domain.inspect(*args,program_hook=lambda *p:extra.update(inspect(*p,composition_hook=composition_hook)))))
         o["phase"]="inherited_source_rehash";return base
     try:
-        history();tx.identity_plan=hook
+        history()
+        if history_hook is not None:history_hook()
+        tx.identity_plan=hook
         rc=tx.source(SimpleNamespace(manifest=a.manifest,tool=a.tool,out=a.out.with_name("scope.json"),run_id=a.run_id))
         need(rc==0 and captured["inventory_unchanged"] and extra["interface_witness_memberships"]==160 and not set(captured)&set(extra))
-        o.update(captured);o.update(extra);o.update(status=STATUS,phase="complete",source_rehash_gate_passed=True)
+        o.update(captured);o.update(extra);o.update(status=status,phase="complete",source_rehash_gate_passed=True)
     except Exception as e:o.update(extra);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_UNTESTED_STAGE_INTERFACES "+json.dumps(o,sort_keys=True))
-    return 0 if o["status"]==STATUS else 2
+    return 0 if o["status"]==status else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
