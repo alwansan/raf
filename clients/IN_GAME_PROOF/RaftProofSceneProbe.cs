@@ -23,6 +23,11 @@ namespace RaftIndependentProof
             return Gate.GetMethod(name, StaticPrivate).Invoke(null,args);
         }
         static void Field(string name, object value) { Gate.GetField(name,StaticPrivate).SetValue(null,value); }
+        // Bind the actual private method once, without MethodInfo.Invoke's
+        // exception wrapper; the direct call must propagate the same object.
+        static readonly Action<string,string,Action<Scene>> Inspect =
+            (Action<string,string,Action<Scene>>)Delegate.CreateDelegate(
+                typeof(Action<string,string,Action<Scene>>),Gate.GetMethod("InspectScene",StaticPrivate));
         static string Kind(Exception e)
         {
             while(e is TargetInvocationException && e.InnerException!=null) e=e.InnerException;
@@ -127,7 +132,7 @@ namespace RaftIndependentProof
             empty=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             Require(!empty.isDirty && String.IsNullOrEmpty(empty.path));
             int previousHandle=empty.handle;
-            Call("InspectScene",Fixture,run,(Action<Scene>)Verify);
+            Inspect(Fixture,run,Verify);
             Require(SceneManager.sceneCount==1 && SceneManager.GetActiveScene().handle==previousHandle &&
                     !SceneManager.GetActiveScene().isDirty && String.IsNullOrEmpty(SceneManager.GetActiveScene().path));
             Debug.Log("RAFT_SCENE_PROBE_ADDITIVE_PASS run="+run+" untitled_preserved=true target_helpers=true");
@@ -135,11 +140,24 @@ namespace RaftIndependentProof
             // Inject an inspection failure: the same exception must escape,
             // and the exact prior untitled scene must still be restored.
             var sentinel=new InvalidOperationException("synthetic primary failure");
-            bool originalException=false;
-            try { Call("InspectScene",Fixture,run,(Action<Scene>)(s=>{ throw sentinel; })); }
-            catch(TargetInvocationException e) { originalException=System.Object.ReferenceEquals(e.InnerException,sentinel); }
-            Require(originalException && SceneManager.sceneCount==1 &&
-                    SceneManager.GetActiveScene().handle==previousHandle && !empty.isDirty);
+            Exception observed=null;
+            try { Inspect(Fixture,run,s=>{ throw sentinel; }); }
+            catch(Exception e) { observed=e; }
+            bool originalException=System.Object.ReferenceEquals(observed,sentinel);
+            bool sameCount=SceneManager.sceneCount==1;
+            bool sameActive=SceneManager.GetActiveScene().handle==previousHandle;
+            bool priorValid=empty.IsValid() && empty.isLoaded;
+            bool priorClean=priorValid && !empty.isDirty;
+            bool priorUntitled=priorValid && String.IsNullOrEmpty(empty.path);
+            Debug.Log("RAFT_SCENE_PROBE_PRIMARY_OBSERVED run="+run+
+                " kind="+(observed==null?"None":Kind(observed))+
+                " same_exception="+originalException.ToString().ToLowerInvariant()+
+                " same_count="+sameCount.ToString().ToLowerInvariant()+
+                " same_active="+sameActive.ToString().ToLowerInvariant()+
+                " prior_valid="+priorValid.ToString().ToLowerInvariant()+
+                " prior_clean="+priorClean.ToString().ToLowerInvariant()+
+                " prior_untitled="+priorUntitled.ToString().ToLowerInvariant());
+            Require(originalException && sameCount && sameActive && priorValid && priorClean && priorUntitled);
             Debug.Log("RAFT_SCENE_PROBE_PRIMARY_PASS run="+run+" original_exception=true previous_preserved=true");
 
             // A target already loaded must not be closed or replaced.
@@ -147,7 +165,7 @@ namespace RaftIndependentProof
             opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Additive);
             Require(SceneManager.SetActiveScene(prior));
             int savedHandle=prior.handle, targetHandle=opened.handle;
-            Call("InspectScene",Fixture,run,(Action<Scene>)Verify);
+            Inspect(Fixture,run,Verify);
             Require(SceneManager.sceneCount==2 && SceneManager.GetActiveScene().handle==savedHandle &&
                     opened.IsValid() && opened.isLoaded && opened.handle==targetHandle);
             Debug.Log("RAFT_SCENE_PROBE_EXISTING_PASS run="+run+" loaded_target_preserved=true active_restored=true");
