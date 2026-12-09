@@ -31,7 +31,7 @@ def plan(records,chosen,cap,summary):
     need(sum(p[1] for p in pins.values())==EXPECTED["overlap_best_batch_provider_bytes"]<=min(cap,overlap.CAP))
     return pins
 
-def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None):
+def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows,summary,progress,*,disjoint_plan=None,combined_cross=None,readiness_hook=None):
     # Default is the original immutable first-batch contract. A disjoint
     # caller independently reidentifies the first batch and passes its exact
     # remaining source identity partition and verified byte requirements.
@@ -147,12 +147,16 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
             passed+=1;pixel_slots+=slots[mk]
     need(len(tested)==n==sum(counts.values()))
     o.update(counts,untested_pixel_test_materials=len(samples),untested_pixel_test_textures=n,untested_pixel_budget=budget,untested_pixel_exact_materials=passed,untested_pixel_exact_source_slots=pixel_slots)
+    if readiness_hook is not None:
+        need(disjoint_plan is None and combined_cross is None)
+        readiness_hook(new_source,new_project,ww,bb,tt,key,matptr,complete,refs,slots,tested,samples,trace,ix,o)
     progress["phase"]="untested_contrast_final_rehash"
     need(single.folder_inventory(folder,source.records)==before and single.folder_inventory(new_folder,source.records)==after)
     need(tx.transfer.inventory(project)==old_export and tx.transfer.inventory(new_project)==snap)
     o.update(untested_input_exact_additions=True,untested_both_inputs_rehashed=True,untested_both_exports_unchanged=True,untested_distinct_export_instances=True,untested_source_identity_rejoined=True,untested_full_mip_sampler_import_verified=False,untested_installation_admitted=False,untested_provider_acquired=True)
 
-def main(*,partition_hook=None,history_hook=None,status=STATUS):
+def main(*,partition_hook=None,history_hook=None,status=STATUS,readiness_hook=None):
+    need(readiness_hook is None or partition_hook is None)
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
@@ -164,7 +168,9 @@ def main(*,partition_hook=None,history_hook=None,status=STATUS):
             def project(*p):
                 key=p[4]
                 def planning(*q):
-                    if partition_hook is None:planned.update(overlap.inspect(*q,selection_hook=lambda *z:observe(a,actual,key,*z)))
+                    if partition_hook is None:
+                        ready=None if readiness_hook is None else lambda *z:readiness_hook(p[6],*z)
+                        planned.update(overlap.inspect(*q,selection_hook=lambda *z:observe(a,actual,key,*z,readiness_hook=ready)))
                     else:planned.update(overlap.inspect(*q,partition_hook=lambda *z:partition_hook(a,actual,key,*z)))
                 extra.update(dep.inspect(*p,planning_hook=planning))
             return domain.inspect(*args,projection_hook=project)
