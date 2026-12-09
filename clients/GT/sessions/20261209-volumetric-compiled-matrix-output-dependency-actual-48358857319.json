@@ -1,0 +1,536 @@
+{
+  "status": "ACTUAL_ORIGINAL_MATRIX_OUTPUT_DEPENDENCY_DIAGNOSTIC_PASS_REFERENCE_FRONTIER_OPEN",
+  "date": "2026-12-09",
+  "head": "9fd4c658cde7503deaeff76b9e4d423571a3400a",
+  "run": 48358857319,
+  "job": 148499508230,
+  "artifact": 16312351835,
+  "conclusion": "success",
+  "runner_guard": 48358857129,
+  "runner_guard_conclusion": "success",
+  "source_blob": "749f2b037457b3bf715372bc603b699255d869ae",
+  "workflow_blob": "95b2a0618ae29ad38f1ce5f45ec234a57b0e3091",
+  "new_controls": 9,
+  "private_cleanup_pass": true,
+  "evidence": "exact anonymous aggregate parsed from completed job log; artifact metadata and successful step conclusions checked; artifact contents not independently downloaded",
+  "observed": {
+    "XAPK": false,
+    "actual_pair": {
+      "fragment_inputs": 1,
+      "matched": true,
+      "matching_vertex_outputs": 1
+    },
+    "device": false,
+    "empirical_calibration_run": 48350270664,
+    "empirical_domain": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        4,
+        1,
+        0
+      ]
+    ],
+    "general_decoder_proven": false,
+    "hybrid_candidate_accepted": true,
+    "matrix_orientation_verified": false,
+    "matrix_output_dependency_verified": false,
+    "original_numeric_visual_verified": false,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "reference_digests_preserved": true,
+    "reference_pair": {
+      "fragment_inputs": 1,
+      "matched": true,
+      "matching_vertex_outputs": 1
+    },
+    "run": "48358857319-1-9fd4c658cde7503deaeff76b9e4d423571a3400a",
+    "runtime_parameter_semantics_verified": false,
+    "selected_modules_validated": 2,
+    "selected_ordinal": 12,
+    "stage_rows": [
+      {
+        "inputs": {
+          "actual": 2,
+          "exact": true,
+          "expected": 2,
+          "location_type_equal": 2
+        },
+        "matrix_output_dependency": {
+          "actual_trace": {
+            "component": {
+              "followed_loads": {
+                "position:storage:3": 1,
+                "position:storage:6": 95
+              },
+              "frontier_opcodes": {},
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 2,
+                  "sink": "varying",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "position",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 1,
+                  "lanes": 1,
+                  "sink": "position",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "position:storage:1": 15,
+                "varying:storage:1": 2
+              },
+              "traversed_opcodes": {
+                "61": 96,
+                "79": 80,
+                "127": 1,
+                "129": 75,
+                "133": 80
+              }
+            },
+            "memory_diagnostics": {
+              "admitted_storage_3": 1,
+              "admitted_storage_6": 40,
+              "load_storage_1": 4,
+              "load_storage_2": 8,
+              "load_storage_3": 1,
+              "load_storage_6": 10
+            },
+            "position_store_events": 2,
+            "positive_store_events": 2,
+            "typed_memory_edges": 41
+          },
+          "admitted_matrix_population": 2,
+          "both_position_store_events": 0,
+          "both_positive_store_events": 0,
+          "final_output_verified": false,
+          "numeric_equivalence_verified": false,
+          "orientation_verified": false,
+          "pairs": [
+            {
+              "actual": {
+                "other_store_event": false,
+                "position_lanes": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "position_store_event": true,
+                "positive_store_event": true,
+                "raw_layout_admitted": true,
+                "reachable_load_lanes": 16,
+                "reachable_storage_elements": 16,
+                "typed_load_events": 4,
+                "typed_value_lane_count": 16,
+                "unresolved_member_loads": 0,
+                "varying_lanes": [],
+                "varying_store_event": false
+              },
+              "both_position_store_event": false,
+              "both_positive_store_event": false,
+              "position_lane_set_equal": false,
+              "reference": {
+                "other_store_event": false,
+                "position_lanes": [],
+                "position_store_event": false,
+                "positive_store_event": false,
+                "raw_layout_admitted": true,
+                "reachable_load_lanes": 0,
+                "reachable_storage_elements": 0,
+                "typed_load_events": 16,
+                "typed_value_lane_count": 16,
+                "unresolved_member_loads": 0,
+                "varying_lanes": [],
+                "varying_store_event": false
+              }
+            },
+            {
+              "actual": {
+                "other_store_event": false,
+                "position_lanes": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "position_store_event": true,
+                "positive_store_event": true,
+                "raw_layout_admitted": true,
+                "reachable_load_lanes": 16,
+                "reachable_storage_elements": 16,
+                "typed_load_events": 4,
+                "typed_value_lane_count": 16,
+                "unresolved_member_loads": 0,
+                "varying_lanes": [],
+                "varying_store_event": false
+              },
+              "both_position_store_event": false,
+              "both_positive_store_event": false,
+              "position_lane_set_equal": false,
+              "reference": {
+                "other_store_event": false,
+                "position_lanes": [],
+                "position_store_event": false,
+                "positive_store_event": false,
+                "raw_layout_admitted": true,
+                "reachable_load_lanes": 0,
+                "reachable_storage_elements": 0,
+                "typed_load_events": 16,
+                "typed_value_lane_count": 16,
+                "unresolved_member_loads": 0,
+                "varying_lanes": [],
+                "varying_store_event": false
+              }
+            }
+          ],
+          "reference_trace": {
+            "component": {
+              "followed_loads": {},
+              "frontier_opcodes": {},
+              "sinks": [
+                {
+                  "base_lane": 0,
+                  "lanes": 2,
+                  "sink": "varying",
+                  "unadmitted": false
+                },
+                {
+                  "base_lane": 0,
+                  "lanes": 4,
+                  "sink": "position",
+                  "unadmitted": false
+                }
+              ],
+              "terminal_loads": {
+                "position:storage:7": 4,
+                "varying:storage:7": 2
+              },
+              "traversed_opcodes": {}
+            },
+            "memory_diagnostics": {
+              "admitted_storage_7": 4,
+              "load_storage_1": 2,
+              "load_storage_2": 100,
+              "load_storage_6": 6,
+              "load_storage_7": 14,
+              "no_prior_same_block_store": 6,
+              "opaque_barrier_57": 50,
+              "storage_6_no_prior_same_block_store": 6,
+              "storage_6_opaque_barrier_57": 14,
+              "storage_7_opaque_barrier_57": 36,
+              "storage_7_unsupported_overlapping_store": 6,
+              "unadmitted_local_or_output_load": 2,
+              "unadmitted_storage_6": 20,
+              "unadmitted_storage_7": 44,
+              "unresolved_load_pointer": 4,
+              "unsupported_overlapping_store": 6
+            },
+            "position_store_events": 0,
+            "positive_store_events": 0,
+            "typed_memory_edges": 4
+          }
+        },
+        "matrix_storage": {
+          "expected": 2,
+          "identity_collisions": 0,
+          "orientation_verified": false,
+          "output_dependency_verified": false,
+          "rows": [
+            {
+              "block_size_equal": true,
+              "coordinate_in_legacy_domain": false,
+              "coordinate_in_observed_domain": true,
+              "raw_vec4_array4": true,
+              "reference_block_name_equal": true,
+              "reference_coordinate_equal": false,
+              "reference_layout": "square_mat4",
+              "reference_offset_equal": true,
+              "reflected_offset_population": 1,
+              "reflected_vec4_array4": true,
+              "serialized_array_size": 0,
+              "serialized_dim": 4,
+              "serialized_matrix": true,
+              "serialized_population": 1,
+              "serialized_type": 0,
+              "status": "bounded_square_storage_candidate",
+              "storage_candidate": true,
+              "typed_constant_load_path_count": 4,
+              "unresolved_member_load_count": 0
+            },
+            {
+              "block_size_equal": true,
+              "coordinate_in_legacy_domain": true,
+              "coordinate_in_observed_domain": true,
+              "raw_vec4_array4": true,
+              "reference_block_name_equal": true,
+              "reference_coordinate_equal": false,
+              "reference_layout": "square_mat4",
+              "reference_offset_equal": true,
+              "reflected_offset_population": 1,
+              "reflected_vec4_array4": true,
+              "serialized_array_size": 0,
+              "serialized_dim": 4,
+              "serialized_matrix": true,
+              "serialized_population": 1,
+              "serialized_type": 0,
+              "status": "bounded_square_storage_candidate",
+              "storage_candidate": true,
+              "typed_constant_load_path_count": 4,
+              "unresolved_member_load_count": 0
+            }
+          ],
+          "storage_candidates": 2
+        },
+        "members": {
+          "ambiguous": 0,
+          "complete_named_coordinate_candidate": false,
+          "expected": 2,
+          "matrix_or_other_unadmitted": 2,
+          "missing": 0,
+          "reference_coordinate_equal": 0,
+          "reference_generated_excluded": 68,
+          "reflected_block_size_equal": 0,
+          "reflected_coordinate_layout_ambiguous": 0,
+          "reflected_coordinate_layout_missing": 0,
+          "reflected_coordinate_layout_unique": 0,
+          "reflected_member_identity_collisions": 0,
+          "serialized_block_name_equal": 2,
+          "serialized_layout_supported": 0,
+          "serialized_name_exact": 2,
+          "serialized_offset_type_equal": 0,
+          "word_admitted": 0,
+          "word_in_observed_domain": 0
+        },
+        "model": 0,
+        "outputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "parameter_routes": [
+          {
+            "bucket": 0,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 1,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 2,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          }
+        ],
+        "resources": {
+          "actual_edges": 0,
+          "actual_image_population": 0,
+          "actual_sampler_population": 0,
+          "ambiguous_image_name": 0,
+          "complete_named_coordinate_candidate": true,
+          "expected_images": 0,
+          "expected_samplers": 0,
+          "graph_status": "direct_supported",
+          "image_coordinate_collisions": 0,
+          "image_coordinate_type_exact": 0,
+          "image_word_admitted": 0,
+          "image_word_in_observed_domain": 0,
+          "missing_image_name": 0,
+          "named_edge_candidates": 0,
+          "named_edge_unique_matches": 0,
+          "named_sampler_identities": 0,
+          "reference_edges": 0,
+          "reference_image_coordinate_equal": 0,
+          "reference_sampler_coordinate_equal": 0,
+          "sampler_coordinate_type_exact": 0,
+          "sampler_identity_collisions": 0,
+          "sampler_word_admitted": 0,
+          "sampler_word_in_observed_domain": 0,
+          "serialized_image_name_exact": 0
+        },
+        "routes": 3,
+        "scope": "stage"
+      },
+      {
+        "inputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "matrix_output_dependency": {
+          "admitted_matrix_population": 0,
+          "final_output_verified": false,
+          "orientation_verified": false,
+          "scope": "no_square_matrix_candidate"
+        },
+        "matrix_storage": {
+          "expected": 1,
+          "identity_collisions": 0,
+          "orientation_verified": false,
+          "output_dependency_verified": false,
+          "rows": [
+            {
+              "reference_block_name_equal": false,
+              "reference_layout": "other",
+              "reference_offset_equal": true,
+              "serialized_array_size": 0,
+              "serialized_dim": 4,
+              "serialized_matrix": false,
+              "serialized_population": 1,
+              "serialized_type": 0,
+              "status": "serialized_outside_square_domain",
+              "storage_candidate": false
+            }
+          ],
+          "storage_candidates": 0
+        },
+        "members": {
+          "ambiguous": 0,
+          "complete_named_coordinate_candidate": true,
+          "expected": 1,
+          "matrix_or_other_unadmitted": 0,
+          "missing": 0,
+          "reference_coordinate_equal": 0,
+          "reference_generated_excluded": 20,
+          "reflected_block_size_equal": 1,
+          "reflected_coordinate_layout_ambiguous": 0,
+          "reflected_coordinate_layout_missing": 0,
+          "reflected_coordinate_layout_unique": 1,
+          "reflected_member_identity_collisions": 0,
+          "serialized_block_name_equal": 0,
+          "serialized_layout_supported": 1,
+          "serialized_name_exact": 1,
+          "serialized_offset_type_equal": 1,
+          "word_admitted": 1,
+          "word_in_observed_domain": 1
+        },
+        "model": 4,
+        "outputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "parameter_routes": [
+          {
+            "bucket": 0,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 1,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 2,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          }
+        ],
+        "resources": {
+          "actual_edges": 2,
+          "actual_image_population": 2,
+          "actual_sampler_population": 2,
+          "ambiguous_image_name": 0,
+          "complete_named_coordinate_candidate": true,
+          "expected_images": 2,
+          "expected_samplers": 2,
+          "graph_status": "direct_supported",
+          "image_coordinate_collisions": 0,
+          "image_coordinate_type_exact": 2,
+          "image_word_admitted": 2,
+          "image_word_in_observed_domain": 2,
+          "missing_image_name": 0,
+          "named_edge_candidates": 2,
+          "named_edge_unique_matches": 2,
+          "named_sampler_identities": 2,
+          "reference_edges": 2,
+          "reference_image_coordinate_equal": 0,
+          "reference_sampler_coordinate_equal": 0,
+          "sampler_coordinate_type_exact": 2,
+          "sampler_identity_collisions": 0,
+          "sampler_word_admitted": 2,
+          "sampler_word_in_observed_domain": 2,
+          "serialized_image_name_exact": 2
+        },
+        "routes": 3,
+        "scope": "combined_vertex_table"
+      }
+    ],
+    "status": "OBSERVED_ORIGINAL_MATRIX_OUTPUT_DEPENDENCY"
+  },
+  "interpretation": {
+    "actual_positive_position_matrices": 2,
+    "reference_positive_position_matrices": 0,
+    "reference_function_terminal_position_lanes": 4,
+    "reference_function_terminal_varying_lanes": 2,
+    "reference_opaque_op57_barriers": 50,
+    "reference_function_op57_barriers": 36,
+    "reference_private_op57_barriers": 14,
+    "reference_overlapping_store_rejections": 6,
+    "reference_no_prior_same_block_store": 6,
+    "negative_absence_proven": false,
+    "root_cause_confirmed": false
+  },
+  "next": "Source-free calibration of direct SPIR-V OpFunctionCall boundary first: distinguish resolved callee, by-value scalar/vector return, pointer-parameter or global effects, nested calls, multiple blocks, and unsupported/unknown. Preserve existing opaque barrier until a bounded positive typed call/return or memory summary is independently calibrated. No original replay until new capability; no inference of reference non-use from terminal loads.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
