@@ -244,6 +244,12 @@ jobs:
           c=p["related_controls"]["preserved_consumer"]
           assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
           PY
+      - name: Install and verify required tools before acquiring original inputs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/IN_GAME_PROOF/private_menu_audit_tools.sh)" = 8a6f7bb7832a213a2b2619b0e317dcd6675be90e
+          bash -n clients/IN_GAME_PROOF/private_menu_audit_tools.sh
+          bash clients/IN_GAME_PROOF/private_menu_audit_tools.sh
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -379,12 +385,6 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Install exact translation and native validation tools before restoration
-        run: |
-          set -euo pipefail
-          python3 -m pip install --user --disable-pip-version-check cryptography==50.0.2
-          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-          timeout 240s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers g++
       - name: Stage real original gameplay, native array, SDK, water and FMOD prerequisites with every guard intact
         env:
           FMOD_ANDROID_RUNTIME_KEY: ${{ secrets.FMOD_ANDROID_RUNTIME_KEY }}
@@ -520,4 +520,4 @@ jobs:
         run: |
           sudo swapoff /mnt/raft-independent-proof.swap 2>/dev/null || true
           sudo rm -f /mnt/raft-independent-proof.swap
-          sudo rm -rf proof-native-project proof-native-private wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original .gt-zip2 ar-host "$RUNNER_TEMP/in-game-private" "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled" "$RUNNER_TEMP/native-private-docker" "$RUNNER_TEMP/native-lineage-build.log" "$RUNNER_TEMP/native-image-build.log" "$RUNNER_TEMP/native-image-pull.log"
+          sudo rm -rf "$RUNNER_TEMP/menu-audit-tools-private" proof-native-project proof-native-private wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original .gt-zip2 ar-host "$RUNNER_TEMP/in-game-private" "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled" "$RUNNER_TEMP/native-private-docker" "$RUNNER_TEMP/native-lineage-build.log" "$RUNNER_TEMP/native-image-build.log" "$RUNNER_TEMP/native-image-pull.log"
