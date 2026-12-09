@@ -112,7 +112,10 @@ def main():
                     metadata.gate_inventory({k:v for k,v in audit.items() if k!="uniform_metadata_audit"})
                     need(audit["uniform_metadata_audit"]["status"]==metadata.STATUS)
                     q["actual_selected_metadata_audited"]=True
-        except Exception as ex:q.update(status="INCONCLUSIVE",failure_type=type(ex).__name__,failure_reason="private_failure")
+        except Exception as ex:
+            q.update(status="INCONCLUSIVE",failure_type=type(ex).__name__,failure_reason="private_failure")
+            if metadata is not None and isinstance(ex,metadata.UniformAuditError):
+                q["uniform_failure_phase"]=ex.phase
     a.out.write_text(json.dumps(q,sort_keys=True)+"\n");print("WM02_CASE2_BLACK_ROUTE_"+a.mode.upper().replace("-","_")+" "+json.dumps(q,sort_keys=True))
     return 0 if q["status"] in ("AUTHORED_WM02_CASE2_BLACK_ROUTE_CONTROLS",route.STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())
