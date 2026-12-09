@@ -68,11 +68,17 @@
 - **G4 residual ACTUAL source-free PASS** [48211141842/job147987363907](https://github.com/alwansan/raf/actions/runs/48211141842)، head cc5c449، [الإيصال](sessions/20261203-nonfft-compute-translation/scene-external-residual-preflight-actual-48211141842.json): 32+16 ضابطًا، guard48211141811/48211141836 PASS؛ لا أصل أو Unity.
 - **G4 residual export-only PREPARED** [الإيصال](sessions/20261203-nonfft-compute-translation/scene-external-residual-actual-prepared.json): إعادة التصدير المثبت دون Unity، مصادقة original script/consumer source وpath، مقارنة exact closure/tuple aggregates السابقة، ثم residual [9,4] وdirect/other. لا ادعاء compile جديد أو runtime أو اعتماد GUID بديل؛ تحقق مستقل وتنظيف، لا تكرار.
 
+- **G4 residual RUNNING** [48212456343/job147991834082](https://github.com/alwansan/raf/actions/runs/48212456343)، head 40b7b67، 16 خطوة PASS، step17 التصدير جارٍ، guard48212456231/48212456300 PASS؛ لا تكرار.
+- **Ledger archive PREPARED** [الإيصال](sessions/20261209-ledger-proactive-archive-02-prepared.json): نقل 8 checkpoints تاريخية مشتركة حرفيًا إلى [جزء السجل](ledger/20261209-common-02.json)، blob dee2dbd323cd2fa013cea5f1c3168dc4e9bc3f5a، تحقق raw tokens/logical roundtrip؛ 260567/251241 → 234472/225146 bytes، الحدود والحماية بلا تغيير؛ guard جديد مطلوب.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
 - WHITE_MESH للقراءة فقط: 48166512587 attempt2/job147843317448 بلغ 25 خطوة ناجحة وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/white-mesh-batch/clients/WHITE_MESH/RESTORE_AR.md): بناء تسعة bundles مصغّرة وفحص Normal encoding ضيق ناجح، Android raster layer-off/on والـguest layout قيد التحقق عند رصد ملف الاستعادة؛ لا strict original raw descriptor equality أو إصلاح لعبة مثبت، لا دمج.
 - لا تغييرات على فروع الفريق. G0–G6 مفتوحة. تحقق من بقية G0–G6 عبر الخطة والسجل قبل كل دفعة، ولا تحصر المسؤولية في هذا المسار.
+
+- **IN_GAME_PROOF تحديث قراءة فقط:** [48198643244/job147944908635](https://github.com/alwansan/raf/actions/runs/48198643244)، head 42574b42، FAILURE classifier25؛ ENTRY/RENDERERS_ENUMERATED/ANCHORS_VALIDATED/BINDING_VALIDATED/SCENE_RESTORED كل منها1، gate full_scene_context، SCENE_CONTEXT وSCENE_INSPECT BuildFailedException، cause_confirmed=false، لا prebuild أو APK أو إصلاح لعبة. العامل مسؤول عن المعالجة.
+- **WHITE_MESH تحديث قراءة فقط:** [48212339263/job147991445985](https://github.com/alwansan/raf/actions/runs/48212339263) PASS، artifact16242395491؛ 6 original candidates صفر geometry-ready، 6 alternates منها2 geometry-only ready، sample0 يحتاج provider أصلي إضافي 218,100,736B، sample2 بديلان هندسة مثبتة؛ لا full material أو production. [48209705866](https://github.com/alwansan/raf/actions/runs/48209705866) source-free reconciliation PASS15، historical actual Android raster 48 frames و38 white→chromatic محفوظ، لا actual game. لا دمج أو تغيير فروع الفريق.
 
 ## السجل التاريخي دون حذف
 

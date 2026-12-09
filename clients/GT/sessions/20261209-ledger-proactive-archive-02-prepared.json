@@ -1,0 +1,79 @@
+{
+  "status": "PREPARED_PROACTIVE_GT_BOUNDED_LEDGER_ARCHIVE",
+  "date": "2026-12-09",
+  "base": "40b7b67c8c3bc07434975d8d9261b1ee66eaf2d0",
+  "archive": "ledger/20261209-common-02.json",
+  "archive_blob": "dee2dbd323cd2fa013cea5f1c3168dc4e9bc3f5a",
+  "archive_keys": [
+    "latest_depth_argument_edge",
+    "latest_depth_dup_trace",
+    "latest_depth_managed_census",
+    "latest_depth_material_consumer",
+    "latest_g2_g3_g6_native_lit_texture_checkpoint",
+    "latest_g2_g3_g6_native_sh_pass0_scope_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_consumer_export_checkpoint",
+    "latest_g6_original_managed_light_palette_gradient_original_join_export_checkpoint"
+  ],
+  "archived_values": 8,
+  "archive_bytes": 27212,
+  "old_parts": [
+    28,
+    28
+  ],
+  "new_parts": [
+    29,
+    29
+  ],
+  "old_live_bytes": [
+    260567,
+    251241
+  ],
+  "migrated_live_bytes": [
+    233955,
+    224629
+  ],
+  "new_live_bytes": [
+    234472,
+    225146
+  ],
+  "exact_raw_value_roundtrip": true,
+  "logical_roundtrip_before_checkpoint_update": true,
+  "previous_manifests_unchanged": true,
+  "guard_code_unchanged": true,
+  "limits_unchanged": true,
+  "actual_guard_revalidation_pending": true,
+  "g4_observed": {
+    "run": 48212456343,
+    "job": 147991834082,
+    "head": "40b7b67c8c3bc07434975d8d9261b1ee66eaf2d0",
+    "status": "in_progress",
+    "successful_steps": 16,
+    "active_step": 17,
+    "plan_guard": 48212456231,
+    "runner_guard": 48212456300
+  },
+  "read_only_team": {
+    "wm": {
+      "run": 48212339263,
+      "job": 147991445985,
+      "conclusion": "success",
+      "geometry_only_ready_alternatives": 2,
+      "extra_provider_bytes": 218100736,
+      "full_material_admitted": false
+    },
+    "in_game": {
+      "run": 48198643244,
+      "job": 147944908635,
+      "conclusion": "failure",
+      "gate": "full_scene_context",
+      "editor_entered": true,
+      "scene_restored": true,
+      "white_mesh_repair_verified": false,
+      "APK_delivered": false
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
