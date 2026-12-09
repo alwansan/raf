@@ -1615,3 +1615,7 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 - **Ledger archive ACTUAL PASS** [48257221348/job148141821736](https://github.com/alwansan/raf/actions/runs/48257221348)، head34c3f7e، [الإيصال](sessions/20261209-ledger-proactive-archive-03-actual-48257221348.json):plan/state وentrypoint PASS،30 أجزاء،حدود unchanged.
 - **G2/G6 original-to-export quality PREPARED** [الإيصال](sessions/20261209-original-export-quality-settings-prepared.json):13+19 ضابطًا،exact source class47 prior replay،16 حقلا،unique tier-name join/order/missing/unknown/float32،current وplatform defaults serialized فقط،full export قبل أي restorer،لا إعادة تثبيت PostFX أو تعديل جودة/Unity/game/device/XAPK. G0–G6 مفتوحة.
 
+
+- **G2/G6 QualitySettings RUNNING** [48258808552/job148147134389](https://github.com/alwansan/raf/actions/runs/48258808552)، headc84d385، steps1–9 PASS (13+19 controls قبل المصدر و134 files/7532909297B)،التصدير step10 جارٍ عند الرصد،guards48258808323/48258808327 PASS؛ لا نتيجة مقارنة أو إعادة تشغيل.
+- **G5/P08 volumetric topology PREPARED** [الإيصال](sessions/20261209-original-volumetric-topology-prepared.json):28 retained+10 new controls،14 source owners/488439356B و165 Shader48،3 public exact names،مقارنة upstream منفصل عن candidate المشتق (BilateralBlur pass12 authored)،ordered topology + explicit states/names عند التطابق فقط،ordinal12 ليس program parity. CPU فقط،لا full export/Unity أو تثبيت جديد أو إنتاج/game/device/XAPK. G0–G6 مفتوحة.
+

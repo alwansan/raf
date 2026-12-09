@@ -1,0 +1,160 @@
+name: GT original volumetric upstream and derived pass comparison (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-volumetric-topology.yml
+permissions:
+  contents: read
+jobs:
+  original-volumetric-topology:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/
+            /clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json
+      - name: Admit prior vendor evidence and check exact pinned tools and authored controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json)" = 23d3379b7c9a0f6fd597d78317d84e34a44ec019
+          test "$(git hash-object config/volumetric-shader-sources.json)" = badf1d551d418c989a6ef65612baccd6d63f5662
+          test "$(git hash-object scripts/restore_volumetric_shaders.py)" = 4b839799f83980945f2f56f8bb63edec94e3eb0b
+          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 62a850c1f71e5aba12461ad64ec8027dd9987c1a
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          test "$(git hash-object scripts/gt_original_postfx_vendor_pass_states.py)" = 742cc37bcc21817469f2bc386fe459fa7fe70a6e
+          test "$(git hash-object scripts/gt_original_volumetric_topology.py)" = 41aa5023128737c815144d2c569203703ace340d
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261202-vendor-shader-byte-readback/actual-706362c0.json").read_text())
+          q=r["official_log_verified"]
+          assert r["status"]=="PASS_OFFICIAL_SOURCE_CI" and q["volumetric_vendor_shaders"]==3 and q["volumetric_original_passes"]==[12,1,5]
+          assert q["volumetric_tests"]==6 and q["volumetric_temporary_fixture_restored"] is True
+          assert not r["original_raft_export_verified"] and not r["unity"] and not r["device"] and not r["XAPK"]
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          python3 -B -m scripts.gt_original_postfx_vendor_topology --selftest
+          python3 -B -m scripts.gt_original_postfx_vendor_pass_states --selftest
+          python3 -B -m scripts.gt_original_volumetric_topology --selftest
+      - name: Acquire only fourteen immutable original Shader-bearing owners
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2-volumetric
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Reassemble exact original owners and compare original and both authenticated upstream/derived candidate topologies
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/gt-volumetric-topology-safe"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2-volumetric \
+            --input-root "$RUNNER_TEMP/gt-volumetric-original" --profile selected \
+            --byte-budget 600000000 \
+            --path "Raft_Data/globalgamemanagers.assets" \
+            --path "Raft_Data/resources.assets" \
+            --path "Raft_Data/sharedassets0.assets" \
+            --path "Raft_Data/sharedassets1.assets" \
+            --path "Raft_Data/sharedassets24.assets" \
+            --path "Raft_Data/sharedassets25.assets" \
+            --path "Raft_Data/sharedassets29.assets" \
+            --path "Raft_Data/sharedassets30.assets" \
+            --path "Raft_Data/sharedassets34.assets" \
+            --path "Raft_Data/sharedassets35.assets" \
+            --path "Raft_Data/sharedassets36.assets" \
+            --path "Raft_Data/sharedassets6.assets" \
+            --path "Raft_Data/sharedassets8.assets" \
+            --path "Raft_Data/sharedassets9.assets" \
+            --report "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          python3 -B -m scripts.gt_original_volumetric_topology \
+            --source "$RUNNER_TEMP/gt-volumetric-original" --zip2 .gt-zip2-volumetric \
+            --vendor-manifest config/volumetric-shader-sources.json \
+            --output "$RUNNER_TEMP/gt-volumetric-topology-safe/result.json"
+      - name: Independently verify per-candidate partitions and extra pass scope
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-topology-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_VOLUMETRIC_VENDOR_AND_DERIVED_TOPOLOGY"
+          assert q["original_shader_objects"]==165 and q["unreadable_original_shader_names"]==0
+          assert q["original_owners_rehashed"]==14 and q["original_owner_bytes"]==488439356 and q["vendor_blob_hashes_verified"] and q["source_rehashed"]
+          assert q["public_candidate_names"]==["Hidden/BilateralBlur","Hidden/BlitAdd","Sandbox/VolumetricLight"] and q["vendor_shader_count"]==3 and len(q["rows"])==3
+          assert q["category_columns"]==["original_name_absent","original_name_ambiguous","vendor_structure_unadmitted","original_structure_unadmitted","subshader_pass_counts_differ","exact_ordered_pass_counts_only"]
+          assert q["extra_pass_authored_not_vendor"] is True and q["extra_pass_ordinal_index"]==12
+          for i,row in enumerate(q["rows"]):
+              u,d=row["upstream_topology_category"],row["candidate_topology_category"]
+              assert type(u) is type(d) is int and 0<=u<=5 and 0<=d<=5
+              assert row["candidate_is_derived_compatibility"] is (i==0)
+              oc,uc,dc=[row[k] for k in ("original_subshader_pass_counts","upstream_subshader_pass_counts","candidate_subshader_pass_counts")]
+              for v in (oc,uc,dc):
+                  assert v is None or (type(v) is list and 1<=len(v)<=128 and all(type(n) is int and 1<=n<=128 for n in v))
+              if i: assert uc==dc and u==d
+              for kind,counts in ((u,uc),(d,dc)):
+                  if kind==5: assert counts is not None and counts==oc
+                  if kind==4: assert counts is not None and oc is not None and counts!=oc
+              s=row["candidate_pass_states"]
+              assert (s is not None)==(d==5)
+              if s:
+                  n=sum(dc)
+                  assert s["pass_count"]==n and s["subshader_count"]==len(dc)
+                  assert len(s["name_counts"])==7 and sum(s["name_counts"])==n
+                  assert len(s["state_counts"])==len(s["provenance_counts"])==5
+                  assert all(len(v)==8 and sum(v)==n for v in s["state_counts"])
+                  assert all(len(v)==4 and sum(v)==n for v in s["provenance_counts"])
+                  assert not s["full_render_state_parity_verified"] and not s["original_program_identity_verified"] and not s["runtime_subshader_selection_verified"]
+              e=row["extra_pass_ordinal_state"]
+              if e is not None:
+                  assert i==0 and d==5 and oc==dc==[13] and uc==[12] and e["ordinal_only"] is True
+                  assert 0<=e["name_category"]<=6 and len(e["state_categories"])==5 and all(type(v) is int and 0<=v<=7 for v in e["state_categories"])
+          assert all(q[k] is False for k in ("original_program_identity_verified","original_extra_pass_program_verified","runtime_subshader_selection_verified","original_export_verified","original_identifiers_exported","original_payload_exported","unity","production","device","XAPK"))
+          print("GT_ORIGINAL_VOLUMETRIC_TOPOLOGY_INDEPENDENT_PASS")
+          PY
+      - name: Remove original source and private staging
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- .gt-zip2-volumetric "$RUNNER_TEMP/gt-volumetric-original"
+          rm -f -- "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          test ! -e .gt-zip2-volumetric && test ! -e "$RUNNER_TEMP/gt-volumetric-original"
+          echo GT_ORIGINAL_VOLUMETRIC_TOPOLOGY_CLEANUP_PASS
+      - name: Publish only fixed aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-original-volumetric-topology-safe
+          path: ${{ runner.temp }}/gt-volumetric-topology-safe/result.json
+          if-no-files-found: error
+          retention-days: 14
