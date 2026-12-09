@@ -30,11 +30,21 @@ jobs:
           sparse-checkout: |
             /scripts/
             /tools/gt_volumetric_unity/
+            /.github/workflows/raft-gt-volumetric-authored-name-canary.yml
             /clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json
       - name: Authenticate calibration inputs and run controls before editor
         run: |
           set -euo pipefail
           test ! -e Raft && test ! -e .gt-zip2-volumetric
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          w=Path(".github/workflows/raft-gt-volumetric-authored-name-canary.yml").read_text()
+          line=[x.strip() for x in w.splitlines() if x.strip().startswith("customParameters:")]
+          assert len(line)==1 and line[0].endswith("-gtVolumetricArm authored")
+          assert "matrix." not in line[0] and os.environ["GT_VOLUMETRIC_ARM"]=="authored"
+          print("GT_AUTHORED_ARGUMENT_CONTRACT_PASS")
+          PY
           test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json)" = c08c0bb91d7190daada265725748bb576536e488
           test "$(git hash-object tools/gt_volumetric_unity/authored_name_canary.py)" = fe13f6f2df0c43880b9ff4308d32af820aa8eda4
           test "$(git hash-object tools/gt_volumetric_unity/VolumetricHybridByteProvenance.cs)" = d1cf5130fc66ea7fb50999d51a0e2c213ee2a7c0
@@ -130,12 +140,41 @@ jobs:
           allowDirtyBuild: true
           dockerMemoryLimit: 12g
           dockerCpuLimit: 2
-          customParameters: -job-worker-count 2 -gtVolumetricRunId ${{ env.GT_VOLUMETRIC_RUN_ID }} -gtVolumetricArm ${{ matrix.arm }}
+          customParameters: -job-worker-count 2 -gtVolumetricRunId ${{ env.GT_VOLUMETRIC_RUN_ID }} -gtVolumetricArm authored
       - name: Independently decode serialized routes and Vulkan reflection
         if: always() && steps.unity.outcome != 'skipped'
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" gt-volumetric-unity-project gt-volumetric-unity-private
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("gt-volumetric-unity-private")
+          out={"marker_matched":False,"editor_exit":None,"receipt_admitted":False}
+          try:
+              marker=(p/"editor-output-private").read_text().strip()
+              out["marker_matched"]=marker==os.environ["GT_VOLUMETRIC_RUN_ID"]
+              code=(p/"editor-exit-code").read_text().strip()
+              if code in ("0","1","2"):out["editor_exit"]=int(code)
+              f=p/"diagnostic-private.json"
+              assert not f.is_symlink() and 0<f.stat().st_size<=16384
+              q=json.loads(f.read_text())
+              if out["marker_matched"] and q.get("runId")==os.environ["GT_VOLUMETRIC_RUN_ID"]:
+                  out["receipt_admitted"]=True
+                  out["arm_matches"]=q.get("arm")=="authored"
+                  out["unity_version_matches"]=q.get("unityVersion")=="2021.3.45f2"
+                  for k in ("guardVerified","androidVulkanOnly","assetsRemoved","sourceUnchanged","buildCalled","buildReturned","manifestPresent","bundleExists","bundleBuilt","shaderErrorChecked","shaderHasError","gamePlayerBuilt"):
+                      if type(q.get(k)) is bool:out[k]=q[k]
+                  for k in ("passCount","initialCompilerErrors","compilerErrors","bundleBytes"):
+                      if type(q.get(k)) is int and -1<=q[k]<=134217728:out[k]=q[k]
+                  if q.get("phase") in ("not_started","source","import","bundle","complete"):out["phase"]=q["phase"]
+                  if q.get("exceptionCategory") in ("","io","invalid_operation","argument","build_failed","other"):out["exceptionCategory"]=q["exceptionCategory"]
+                  ec=q.get("errorCounts")
+                  if isinstance(ec,list) and len(ec)==17 and all(type(x) is int and 0<=x<=1000000 for x in ec):out["errorCounts"]=ec
+          except (OSError,ValueError,AssertionError,TypeError,KeyError):
+              pass
+          print("GT_AUTHORED_EDITOR_DIAGNOSTIC "+json.dumps(out,sort_keys=True))
+          PY
           python3 -B -m tools.gt_volumetric_unity.authored_name_canary \
             --private gt-volumetric-unity-private --project gt-volumetric-unity-project \
             --decoder "$RUNNER_TEMP/gt-volumetric-smolv/decode" --run "$GT_VOLUMETRIC_RUN_ID" \
