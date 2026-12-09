@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_ORIGINAL_ORDINAL12_BOUNDED_SERIALIZED_BINDING_JOIN",
+  "date": "2026-12-09",
+  "head": "70be59a5d48912ce15fc4620f6a75e2f0e588783",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-serialized-binding-join.yml",
+  "workflow_blob": "7ef1abd1f05c56940ed94b1ef880d23fb2e308d8",
+  "source": "tools/gt_volumetric_unity/compiled_serialized_binding_join.py",
+  "source_blob": "821a0d0795f28896e077450a221ca6ac3716338b",
+  "prior_run": 48333360754,
+  "prior_receipt_blob": "c70dd8948ec3d3a966a8c0c6543087d1d393f3a4",
+  "prior_original_run": 48311778224,
+  "prior_original_receipt_blob": "c08c0bb91d7190daada265725748bb576536e488",
+  "new_controls": 17,
+  "scope": "Private original ordinal12 hybrid replay with immutable 14 owner inputs and pinned source generation, exact candidate and source digests, platform18, three routes per stage and two Vulkan1.1 modules. Compare exact names in serialized common metadata to named original reference, stage/set prefix and binding coordinate with observed-domain tag, reflected member offset/type/shape/block size and direct sampled-image graph. Only nonarray float4 member shape calibrated; matrix and other shapes unadmitted. Count exact joins, collisions, missing, ambiguity, extrapolation and unsupported graph independently. No general decoder, semantic equivalence, production/game/device/XAPK.",
+  "observed_runs": [
+    {
+      "id": 48335583996,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "observed_jobs": [],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
