@@ -30,6 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n clients/IN_GAME_PROOF/private_canary_guest.sh
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanaryBuild.cs)" = e5ce20c0be7de7232fe8ddf06e8c8919e29100d9
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
           test "$(git hash-object android-port/Runtime/Platform/AndroidRuntimeLog.cs)" = 8c295eac252322ab7c974a475053ec614b472ef4
@@ -101,10 +102,44 @@ jobs:
           import json,os,zipfile
           from pathlib import Path
           d=Path('proof-native-private')
-          q=json.loads((Path(os.environ['RUNNER_TEMP'])/'canary-safe/editor.json').read_text())
+          import re,collections
+          safe=Path(os.environ['RUNNER_TEMP'])/'canary-safe'
+          q=json.loads((safe/'editor.json').read_text())
           apk=d/'builds/Canary.apk'
-          mark='RAFT_PROOF_CANARY_BUILD_PASS run='+os.environ['WM01_LAYOUT_RUN_ID']+' fixture_only=true original_game=false'
-          assert q['exit_code']==0 and mark in (d/'editor.log').read_text(errors='replace') and apk.is_file()
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          mark='RAFT_PROOF_CANARY_BUILD_PASS run='+run+' fixture_only=true original_game=false'
+          lines=(d/'editor.log').read_text(errors='replace').splitlines() if (d/'editor.log').is_file() else []
+          stages=('NEW_SCENE','ADD_CAMERA','ADD_HOST','ADD_INACTIVE_OBSERVER','SAVE_SCENE','PLAYER_SETTINGS','GRAPHICS_SETTINGS','OUTPUT_PATH','BUILD_PLAYER','BUILD_REPORT')
+          kinds=('BuildFailedException','InvalidOperationException','ArgumentException','IOException','OtherException')
+          phases=[];failures=[];reports=[]
+          for line in lines:
+              m=re.fullmatch(r'RAFT_PROOF_CANARY_PHASE run='+run+r' stage=([A-Z_]+)',line.strip())
+              if m and m[1] in stages and len(phases)<20:phases.append(m[1])
+              m=re.fullmatch(r'RAFT_PROOF_CANARY_FAILURE run='+run+r' stage=([A-Z_]+) kind=([A-Za-z]+)',line.strip())
+              if m and m[1] in stages and m[2] in kinds and len(failures)<8:failures.append(dict(phase=m[1],kind=m[2]))
+              m=re.fullmatch(r'RAFT_PROOF_CANARY_REPORT run='+run+r' result=(Succeeded|Failed|Cancelled|Unknown) errors=([0-9]{1,7}) warnings=([0-9]{1,7})',line.strip())
+              if m and len(reports)<8:reports.append(dict(result=m[1],errors=int(m[2]),warnings=int(m[3])))
+          patterns={
+              'gradle_failure':r'Gradle build failed|GradleBuildFailedException|Execution failed for task',
+              'android_sdk_jdk_ndk':r'(?:Android SDK|Android NDK|JDK|Java Development Kit).{0,120}(?:not found|not installed|missing|invalid|unsupported)',
+              'il2cpp_failure':r'IL2CPP.{0,120}(?:failed|error)|il2cpp.exe did not run properly|il2cpp invocation failed',
+              'android_sdk_license':r'licenses? (?:have not|has not) been accepted|license for package.{0,120}not accepted',
+              'android_manifest_failure':r'Manifest merger failed|error: failed to process manifest',
+              'missing_android_module':r'Android.{0,120}(?:module|support).{0,120}not installed',
+              'android_min_sdk':r'minSdkVersion.{0,120}(?:cannot be smaller|too low)|minimum API level.{0,120}(?:must|requires)',
+              'vulkan_api_failure':r'Vulkan.{0,120}(?:not supported|unsupported|not available)',
+              'build_settings':r'cannot build player|Build target.{0,120}(?:not supported|not installed)|PlayerSettings.{0,120}(?:invalid|not supported)',
+              'signing_failure':r'Keystore.{0,120}(?:not found|invalid)|Failed to sign',
+              'java_memory':r'Java heap space|GC overhead limit exceeded',
+              'script_type_failure':r'can.t add script component|script class cannot be found|The associated script can not be loaded',
+              'package_dependency':r'Could not resolve all files|Could not resolve all dependencies|Could not find com.android.tools.build',
+              'build_report_failure':r'Build completed with a result of .Failed.',
+          }
+          counts={k:sum(bool(re.search(v,l,re.I)) for l in lines) for k,v in patterns.items()}
+          receipt=dict(run_id=run,fixture_only=True,phases=phases,failures=failures,reports=reports,signals={k:v for k,v in counts.items() if v},apk_present=apk.is_file(),exit_code=q['exit_code'],pass_marker_count=lines.count(mark),original_game=False)
+          (safe/'canary-build.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          print('RAFT_INDEPENDENT_CANARY_BUILD_DIAGNOSTICS '+json.dumps(receipt,sort_keys=True))
+          assert q['exit_code']==0 and lines.count(mark)==1 and apk.is_file()
           with zipfile.ZipFile(apk) as z:
               names=set(z.namelist())
               assert 'lib/arm64-v8a/libil2cpp.so' in names and 'lib/arm64-v8a/libunity.so' in names
