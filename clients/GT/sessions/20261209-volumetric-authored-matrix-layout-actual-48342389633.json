@@ -1,0 +1,965 @@
+{
+  "status": "ACTUAL_AUTHORED_MATRIX_LAYOUT_DIAGNOSTIC_PASS_DIRECT_MATRIX_SHAPE_UNADMITTED",
+  "date": "2026-12-09",
+  "head": "9188c43fa7034a57e827e917670e42295b3d9887",
+  "run": 48342389633,
+  "job": 148440122661,
+  "artifact": 16303283301,
+  "conclusion": "success",
+  "runner_guard": 48342389729,
+  "runner_guard_conclusion": "success",
+  "source_blob": "aa507b407cc2c6acca248ad072bfa147ee046ac8",
+  "workflow_blob": "6a10dbd487eeae50537089e08858f2ae16197f4b",
+  "new_controls": 12,
+  "replayed_controls": 90,
+  "private_cleanup_pass": true,
+  "editor": {
+    "androidVulkanOnly": true,
+    "assetsRemoved": true,
+    "buildCalled": true,
+    "buildReturned": true,
+    "bundleBuilt": true,
+    "bundleExists": true,
+    "editor_exit": 0,
+    "exceptionCategory": "",
+    "gamePlayerBuilt": false,
+    "guardVerified": true,
+    "manifestPresent": true,
+    "marker_matched": true,
+    "phase": "complete",
+    "receipt_admitted": true,
+    "rows": [
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 0,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 1,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 2,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      },
+      {
+        "activePassCount": 1,
+        "exactName": true,
+        "finalErrors": 0,
+        "initialErrors": 0,
+        "materialCreated": true,
+        "ordinal": 3,
+        "serializedPassCount": 1,
+        "serializedSubshaderCount": 1,
+        "shaderErrorChecked": true,
+        "shaderHasError": false,
+        "sourceExact": true
+      }
+    ]
+  },
+  "observed": {
+    "XAPK": false,
+    "accepted_shaders": 4,
+    "device": false,
+    "general_matrix_decoder_proven": false,
+    "matrix_rows": 8,
+    "original_binding_verified": false,
+    "pass_rows": [
+      {
+        "ordinal": 0,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "authored_columns": 4,
+            "authored_major": "column_major",
+            "authored_rows": 4,
+            "model": 0,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              1
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": false,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "matrix_layout_candidate": false,
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "matrix",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": true,
+                  "offset": 16,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "shape_relation": "other",
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  67174401
+                ]
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 0,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  67174401
+                ]
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "authored_columns": 4,
+            "authored_major": "column_major",
+            "authored_rows": 4,
+            "model": 4,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              0
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": false,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "matrix_layout_candidate": false,
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "matrix",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": true,
+                  "offset": 16,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "shape_relation": "other",
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  134283264
+                ]
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 0,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  134283264
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      },
+      {
+        "ordinal": 1,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "authored_columns": 4,
+            "authored_major": "row_major",
+            "authored_rows": 4,
+            "model": 0,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              1
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": false,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "matrix_layout_candidate": false,
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "matrix",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": true,
+                  "offset": 16,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "shape_relation": "other",
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  67174401
+                ]
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 0,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  67174401
+                ]
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "authored_columns": 4,
+            "authored_major": "row_major",
+            "authored_rows": 4,
+            "model": 4,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              0
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": false,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "matrix_layout_candidate": false,
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "matrix",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": true,
+                  "offset": 16,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "shape_relation": "other",
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  134283264
+                ]
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 0,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  134283264
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      },
+      {
+        "ordinal": 2,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "authored_columns": 4,
+            "authored_major": "column_major",
+            "authored_rows": 3,
+            "model": 0,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              1
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": true,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "matrix_layout_candidate": false,
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "matrix",
+                "serialized": {
+                  "array_size": 2,
+                  "block_size": 80,
+                  "dim": 3,
+                  "matrix": true,
+                  "offset": 0,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "shape_relation": "other",
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  67174401
+                ]
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 64,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 64,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  67174401
+                ]
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "authored_columns": 4,
+            "authored_major": "column_major",
+            "authored_rows": 3,
+            "model": 4,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              0
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": true,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "matrix_layout_candidate": false,
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "matrix",
+                "serialized": {
+                  "array_size": 2,
+                  "block_size": 80,
+                  "dim": 3,
+                  "matrix": true,
+                  "offset": 0,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "shape_relation": "other",
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  134283264
+                ]
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 64,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 64,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  134283264
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      },
+      {
+        "ordinal": 3,
+        "paired_interface": {
+          "fragment_inputs": 1,
+          "matched": true,
+          "matching_vertex_outputs": 1
+        },
+        "stages": [
+          {
+            "authored_columns": 3,
+            "authored_major": "row_major",
+            "authored_rows": 4,
+            "model": 0,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              1
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": true,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "match": "missing",
+                "role": "matrix",
+                "serialized_population": 0
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 64,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 64,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  67174401
+                ]
+              }
+            ],
+            "scope": "stage"
+          },
+          {
+            "authored_columns": 3,
+            "authored_major": "row_major",
+            "authored_rows": 4,
+            "model": 4,
+            "offset_collision": false,
+            "reflected_block_size": 80,
+            "reflected_coordinate": [
+              1,
+              0
+            ],
+            "reflected_members": 2,
+            "reversed_declaration": true,
+            "routes": [
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 0,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 1,
+                "index": 0
+              },
+              {
+                "blob_counts": [
+                  0,
+                  0,
+                  0
+                ],
+                "bucket": 2,
+                "index": 0
+              }
+            ],
+            "rows": [
+              {
+                "match": "missing",
+                "role": "matrix",
+                "serialized_population": 0
+              },
+              {
+                "block_size_equal": true,
+                "match": "unique_offset",
+                "offset_candidates": 1,
+                "reflection": {
+                  "array": null,
+                  "array_stride": null,
+                  "matrix_stride": null,
+                  "offset": 64,
+                  "row_major": false,
+                  "type": "vec4"
+                },
+                "role": "bias",
+                "serialized": {
+                  "array_size": 0,
+                  "block_size": 80,
+                  "dim": 4,
+                  "matrix": false,
+                  "offset": 64,
+                  "type": 0
+                },
+                "serialized_population": 1,
+                "vec4_control": true,
+                "word_coordinate_equal": true,
+                "word_in_prior_domain": true,
+                "words": [
+                  134283264
+                ]
+              }
+            ],
+            "scope": "combined_vertex_table"
+          }
+        ]
+      }
+    ],
+    "production": false,
+    "run": "48342389633-1-9188c43fa7034a57e827e917670e42295b3d9887",
+    "runtime_parameter_semantics_verified": false,
+    "source_free": true,
+    "source_snapshots_exact": 24,
+    "stage_routes": 24,
+    "status": "OBSERVED_AUTHORED_MATRIX_LAYOUT",
+    "unique_matrix_layout_candidates": 0,
+    "validated_unique_modules": 8,
+    "vector_controls_equal": 8
+  },
+  "interpretation": {
+    "named": 6,
+    "missing": 2,
+    "unique_offset": 6,
+    "vec4_array4": 6,
+    "coordinate_equal": 6,
+    "block_equal": 6,
+    "matrix_layout_candidates": 0,
+    "vector_controls_equal": 8,
+    "scope": "Six named matrix rows have unique offset, coordinate, block-size and vec4[4] stride16 matches; square row/column pairs have identical reflected storage shape, rectangular 3x4 has serialized array_size2, rectangular 4x3 names missing. No direct matrix shape admission, no orientation or semantic equivalence."
+  },
+  "next": "Authored-only constant element-index access-path canary; compare column-major and row-major square matrices, a true vec4 array, and the missing rectangular case with independent stage-specific element indices. Record raw access-chain/load/extract paths, layout, named metadata and negative controls; no original reacquisition until calibrated.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
