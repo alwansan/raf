@@ -2344,8 +2344,8 @@
       "path": "ledger/20261209-common-05.json",
       "blob_sha": "54ee77d6000eeffd15e8b264ad30f55efc1b08df",
       "keys": [
-        "latest_g6_original_managed_light_palette_gradient_consumer_operands_checkpoint",
-        "latest_g4_scene_frontier_stream_owner_checkpoint"
+        "latest_g4_scene_frontier_stream_owner_checkpoint",
+        "latest_g6_original_managed_light_palette_gradient_consumer_operands_checkpoint"
       ]
     }
   ],
