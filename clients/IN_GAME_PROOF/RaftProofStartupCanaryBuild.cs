@@ -39,7 +39,7 @@ namespace RaftIndependentProof
             Stage(run,"ADD_CAMERA");
             var camera=new GameObject("AuthoredCanaryCamera").AddComponent<Camera>();
             camera.clearFlags=CameraClearFlags.SolidColor;
-            camera.backgroundColor=Color.black;
+            camera.backgroundColor=new Color(0.08f,0.72f,0.32f,1f);
             Stage(run,"ADD_HOST");
             var host=new GameObject("AuthoredCanaryHost");
             host.AddComponent<RaftProofStartupCanary>();
@@ -77,13 +77,21 @@ namespace RaftIndependentProof
             string folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../proof-native-private/builds"));
             Directory.CreateDirectory(folder);
             Debug.Log("RAFT_PROOF_CANARY_BUILD_BEGIN run="+run+" fixture_only=true");
-            Stage(run,"BUILD_PLAYER");
-            var result=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
-                scenes=new[]{scenePath},locationPathName=Path.Combine(folder,"Canary.apk"),
-                target=BuildTarget.Android,options=BuildOptions.CompressWithLz4});
-            Stage(run,"BUILD_REPORT");
-            if(result!=null) Debug.Log("RAFT_PROOF_CANARY_REPORT run="+run+" result="+result.summary.result+" errors="+result.summary.totalErrors+" warnings="+result.summary.totalWarnings);
-            Need(result!=null && result.summary.result==BuildResult.Succeeded);
+            foreach(var api in new[]{GraphicsDeviceType.Vulkan,GraphicsDeviceType.OpenGLES3})
+            {
+                string arm=api==GraphicsDeviceType.Vulkan?"VK":"GLES";
+                PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{api});
+                var actual=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
+                Need(actual.Length==1 && actual[0]==api);
+                Stage(run,"BUILD_PLAYER");
+                Debug.Log("RAFT_PROOF_CANARY_ARM_BEGIN run="+run+" arm="+arm);
+                var result=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
+                    scenes=new[]{scenePath},locationPathName=Path.Combine(folder,"Canary-"+arm+".apk"),
+                    target=BuildTarget.Android,options=BuildOptions.CompressWithLz4});
+                Stage(run,"BUILD_REPORT");
+                if(result!=null) Debug.Log("RAFT_PROOF_CANARY_ARM_REPORT run="+run+" arm="+arm+" result="+result.summary.result+" errors="+result.summary.totalErrors+" warnings="+result.summary.totalWarnings);
+                Need(result!=null && result.summary.result==BuildResult.Succeeded);
+            }
             Debug.Log("RAFT_PROOF_CANARY_BUILD_PASS run="+run+" fixture_only=true original_game=false");
             EditorApplication.Exit(0);
             } catch(Exception ex) {
