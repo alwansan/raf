@@ -125,7 +125,7 @@ def inspect(source,project,w,t,key,matches,hits,details,names,flags,passes,proje
         physical[k]="trace_unproved"
         if p is not None:
             state=audit.physical_state(p[1],p,idx,ix,tx.transfer.reg)
-            if state=="no_registered_guid" and any(r["class_id"]!=28 or tx.traces.row_source(r)!=k for r in by_guid[p[1]]):state="ambiguous_missing_target"
+            if state=="no_registered_guid" and (p[0]!=2800000 or p[2]!="3" or any(r["class_id"]!=28 or tx.traces.row_source(r)!=k for r in by_guid[p[1]])):state="ambiguous_missing_target"
             physical[k]=state
         out["new_"+part+"_physical_"+physical[k]]+=1
         if k[0] not in staged:row=("source_owner_outside_staged",None,0)
