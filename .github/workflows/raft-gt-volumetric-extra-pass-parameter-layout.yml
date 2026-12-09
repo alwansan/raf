@@ -40,6 +40,7 @@ jobs:
           test "$(git hash-object scripts/a12r_dx11_cb_declarations.py)" = f21f24a0688ca9c5ee5cc6aa8d3cc300de143797
           test "$(git hash-object scripts/a12r_190657_blur_cb_reflection.py)" = eed8126b3ee1900d2797f040fa52860a346c0044
           test "$(git hash-object scripts/w1_depth_shaderlab.py)" = 10a6efbeea001607934973974182a3fe29a78429
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_parameter_layout.py)" = ee2742b73f323831ed81384109a4836ed32d9ac5
           python3 -B -m scripts.gt_volumetric_extra_pass_parameter_layout --selftest
       - name: Acquire only fourteen immutable original Shader-bearing owners
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -109,9 +110,13 @@ jobs:
               assert x["parameter_blob_fully_consumed"] is True
               assert x["classification"] in ("overrides_require_mapping","memberless_common_unresolved","memberless_common_identity")
               assert all(type(x[k]) is int and x[k]>=0 for k in ("parameter_groups","parameter_cb_groups","parameter_numeric_members","parameter_structs","parameter_resources","parameter_cb_used_bytes","common_name_count"))
+              assert type(x["common_required_arrays_present"]) is bool
               assert x["common_identity_admitted"]==(x["classification"]=="memberless_common_identity")
+              if x["common_identity_admitted"]:assert x["common_required_arrays_present"] is True
               if x["compiled_spans_exact"] is True:assert x["compiled_slot_set_exact"] is True and x["compiled_spans_within"] is True
               if not x["compiled_declarations_admitted"]:assert x["compiled_cb_count"] is None
+          if q["original_state_serialization_admitted"]:assert type(q["recovered_state_line_count"]) is int and 0<q["recovered_state_line_count"]<=1024
+          else:assert q["recovered_state_line_count"] is None
           assert all(q[k] is False for k in ("runtime_parameter_semantics_verified","original_candidate_equivalence_verified","original_numeric_visual_verified","private_names_or_payload_exported","production","device","XAPK","unity"))
           print("GT_VOLUMETRIC_PARAMETER_LAYOUT_INDEPENDENT_PASS")
           PY

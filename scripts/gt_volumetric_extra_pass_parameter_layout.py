@@ -23,11 +23,14 @@ def inspect(p,entries,link=linked_program,decl=declarations):
         code,_=link(meta,entries,stage)
         layout={};q=parse_parameter_blob(raw,private_layout=layout)
         common=public_common_counts(prog)
+        common_raw=prog.get("m_CommonParameters")
+        required_arrays_present=(type(common_raw) is dict and all(type(common_raw.get(k)) is list for k in ("m_ConstantBuffers","m_ConstantBufferBindings")))
         row=dict(stage=stage,parameter_blob_fully_consumed=q["bytes_consumed"]==len(raw),
             parameter_groups=q["group_count"],parameter_cb_groups=q["constant_buffer_count"],
             parameter_numeric_members=q["numeric_parameter_count"],parameter_structs=q["struct_count"],
             parameter_resources=q["resource_parameter_count"],parameter_cb_used_bytes=q["constant_buffer_used_bytes"],
             common_array_counts=common,common_name_count=len(p.get("m_NameIndices",[])),
+            common_required_arrays_present=required_arrays_present,
             compiled_declarations_admitted=False,compiled_cb_count=None,common_identity_admitted=False,
             compiled_slot_set_exact=None,compiled_spans_within=None,compiled_spans_exact=None,
             classification="overrides_require_mapping")
@@ -46,14 +49,15 @@ def inspect(p,entries,link=linked_program,decl=declarations):
                 need(g["name"] not in groups,"duplicate_parameter_group")
                 groups[g["name"]]=g["used_size"]
             try:
-                crosscheck_unity_cb(p["m_NameIndices"],prog["m_CommonParameters"],groups)
+                need(required_arrays_present,"missing_common_cb_arrays")
+                crosscheck_unity_cb(p["m_NameIndices"],common_raw,groups)
             except (ValueError,KeyError,TypeError):
                 pass
             else:
                 row["common_identity_admitted"]=True
                 row["classification"]="memberless_common_identity"
                 if compiled is not None:
-                    c=compare_compiled_cb_spans(p["m_NameIndices"],prog["m_CommonParameters"],groups,compiled)
+                    c=compare_compiled_cb_spans(p["m_NameIndices"],common_raw,groups,compiled)
                     row.update(compiled_slot_set_exact=c["compiled_slot_set_exact"],
                         compiled_spans_within=c["compiled_spans_within_unity_allocations"],
                         compiled_spans_exact=c["compiled_spans_exactly_equal_unity_allocations"])
@@ -63,7 +67,7 @@ def inspect(p,entries,link=linked_program,decl=declarations):
     except (ValueError,KeyError,TypeError,IndexError):
         state=None
     return dict(stage_rows=rows,original_state_serialization_admitted=state is not None,
-        recovered_state_line_count=len(state) if state is not None else None,
+        recovered_state_line_count=len(state.splitlines()) if state is not None else None,
         runtime_parameter_semantics_verified=False,original_candidate_equivalence_verified=False,
         original_numeric_visual_verified=False,private_names_or_payload_exported=False,
         production=False,device=False,XAPK=False,unity=False)
@@ -102,7 +106,7 @@ class Controls(unittest.TestCase):
     def fixture(self):
         raw=struct.pack("<iii",202012090,0,0)
         m={"m_BlobIndex":0}
-        prog={"m_PlayerSubPrograms":[[m]],"m_ParameterBlobIndices":[[1]],"m_CommonParameters":{}}
+        prog={"m_PlayerSubPrograms":[[m]],"m_ParameterBlobIndices":[[1]],"m_CommonParameters":{"m_ConstantBuffers":[],"m_ConstantBufferBindings":[]}}
         return {"m_Type":0,"m_NameIndices":[],"progVertex":prog,"progFragment":json.loads(json.dumps(prog))},[(0,b"code"),(0,raw)]
     def link(self,m,t,s):return bytes([s]),{}
     def test_empty(self):
@@ -129,6 +133,47 @@ class Controls(unittest.TestCase):
         p,e=self.fixture();p["progVertex"]["m_CommonParameters"]["m_ConstantBuffers"]=[{}]
         q=inspect(p,e,self.link,lambda _: {})
         self.assertFalse(q["stage_rows"][0]["common_identity_admitted"])
+    def test_missing_common_array(self):
+        p,e=self.fixture();del p["progVertex"]["m_CommonParameters"]["m_ConstantBufferBindings"]
+        q=inspect(p,e,self.link,lambda _: {})
+        self.assertFalse(q["stage_rows"][0]["common_required_arrays_present"])
+        self.assertFalse(q["stage_rows"][0]["common_identity_admitted"])
+        self.assertIsNone(q["stage_rows"][0]["compiled_spans_exact"])
+        self.assertTrue(q["stage_rows"][1]["common_identity_admitted"])
+    @staticmethod
+    def text(name):
+        b=name.encode("ascii")
+        return struct.pack("<i",len(b))+b+b"\0"*((-len(b))%4)
+    def named_fixture(self):
+        p,e=self.fixture()
+        group=lambda n,size:self.text(n)+struct.pack("<iii",size,0,0)
+        raw=struct.pack("<ii",202012090,2)+group("",0)+group("AuthoredCB",64)+struct.pack("<i",0)
+        e[1]=(0,raw);p["m_NameIndices"]=[["AuthoredCB",0]]
+        for k in ("progVertex","progFragment"):
+            p[k]["m_CommonParameters"]={"m_ConstantBuffers":[{"m_NameIndex":0,"m_Size":64}],
+                "m_ConstantBufferBindings":[{"m_NameIndex":0,"m_Index":0}]}
+        return p,e
+    def test_named_exact_span(self):
+        p,e=self.named_fixture();q=inspect(p,e,self.link,lambda _:{0:64})
+        self.assertTrue(all(x["common_identity_admitted"] and x["compiled_spans_exact"] and x["parameter_cb_groups"]==1 for x in q["stage_rows"]))
+    def test_named_contained_span(self):
+        p,e=self.named_fixture();q=inspect(p,e,self.link,lambda _:{0:32})
+        self.assertTrue(all(x["compiled_slot_set_exact"] and x["compiled_spans_within"] and not x["compiled_spans_exact"] for x in q["stage_rows"]))
+    def test_named_outside_span(self):
+        p,e=self.named_fixture();q=inspect(p,e,self.link,lambda _:{0:80})
+        self.assertTrue(all(x["compiled_slot_set_exact"] and not x["compiled_spans_within"] and not x["compiled_spans_exact"] for x in q["stage_rows"]))
+    def test_resource_override(self):
+        p,e=self.fixture();e[1]=(0,struct.pack("<iii",202012090,0,1)+self.text("AuthoredCB")+struct.pack("<iii",1,0,0))
+        q=inspect(p,e,self.link,lambda _:{})
+        self.assertTrue(all(x["classification"]=="overrides_require_mapping" and x["parameter_resources"]==1 and not x["common_identity_admitted"] for x in q["stage_rows"]))
+    def test_state_line_count(self):
+        from unittest.mock import patch
+        p,e=self.fixture();p["m_State"]={}
+        with patch(__name__+".render_state",return_value="ZWrite Off\nCull Off") as render:
+            q=inspect(p,e,self.link,lambda _:{})
+            render.assert_called_once_with({},allow_selective_color_mask=True)
+        self.assertTrue(q["original_state_serialization_admitted"])
+        self.assertEqual(q["recovered_state_line_count"],2)
     def test_no_state_inference(self):
         p,e=self.fixture();q=inspect(p,e,self.link,lambda _: {})
         self.assertFalse(q["original_state_serialization_admitted"])
