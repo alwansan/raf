@@ -1,0 +1,103 @@
+{
+  "status": "PREPARED_FOUR_INDEPENDENT_AUTHORED_PACKED_SHADER_BATCH",
+  "date": "2026-12-09",
+  "head": "5533143e3e69392e0c2cbe2cf10ef0a7dbb7310b",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-packed-shader-batch.yml",
+  "workflow_blob": "aa01c22bbf51c9d89d89303bd24eda1558a6d811",
+  "source": "tools/gt_volumetric_unity/authored_packed_shader_batch.py",
+  "source_blob": "9701d9cad73975a916f3e382ad027a68f06bcd49",
+  "editor": "tools/gt_volumetric_unity/AuthoredPackedShaderBatch.cs",
+  "editor_blob": "7afd5cf7258ad693552dfaedc4f7bb3768266543",
+  "prior_run": 48327077433,
+  "prior_receipt_blob": "6b89405aac5d7ff699f814c4367e3579deb83149",
+  "new_controls": 10,
+  "replayed_controls": 48,
+  "scope": "Four separately named one-pass shader assets and four materials, one fresh project and bundle, 24 exact snapshots, each shader active and serialized one-pass gate, exact names, compiler and independently decoded platform18 topology, six routes per shader. Same singleton training/dual holdout graph and field hypotheses. Source-free, original root cause unknown, no weakened production or bundle gate.",
+  "latest_plan_guard": {
+    "run": 48327299065,
+    "conclusion": "success"
+  },
+  "observed_runs": [
+    {
+      "id": 48329333381,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48329333644,
+      "name": "GT authored Vulkan packed binding independent shader batch (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "observed_jobs": [
+    {
+      "id": 148393121503,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Authenticate calibration inputs and run controls before editor",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Stage only authored fixture and adapt isolated editor harness",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Require existing scoped Unity activation",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Prepare pinned editor image and private log wrapper",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Observe four independent one-pass authored shaders",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Independently decode serialized routes and Vulkan reflection",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Scrub all authored project, logs and bundle bytes",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Publish only bounded observations after cleanup",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
