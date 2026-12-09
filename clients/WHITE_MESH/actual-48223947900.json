@@ -1,0 +1,26 @@
+{
+  "run_id": 48223947900,
+  "attempt": 1,
+  "job_id": 148030854956,
+  "head_sha": "ed8e25c0773df39a8ba3dec67a8ebcd0f8909414",
+  "conclusion": "failure",
+  "authored_controls": 62,
+  "control_errors": 1,
+  "successful_steps": 6,
+  "failed_steps": [
+    3
+  ],
+  "observation": {
+    "status": "INCONCLUSIVE",
+    "phase": "source_free_controls",
+    "failed_control": "test_exact_batch_budget",
+    "exception": "ValueError",
+    "synthetic_fixture_total_bytes": 2085002848,
+    "expected_historical_total_bytes": 2084902848,
+    "source_acquisition_started": false,
+    "game_runtime": false
+  },
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
