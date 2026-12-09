@@ -34,7 +34,9 @@ def target(i):
     return ROOT/f"sample{i}"
 
 def packet_shape(p,i,prepared=False):
-    need(type(i) is int and i in SAMPLES and type(p["breadth_sample_index"]) is int and p["breadth_sample_index"]==i)
+    need(type(i) is int and (i in SAMPLES or (i==1 and p.get("high_use_restored_scene") is True)) and type(p["breadth_sample_index"]) is int and p["breadth_sample_index"]==i)
+    if i==1:need(p.get("high_use_source_slots")==5695 and p.get("high_use_history_run")==48202610021)
+    else:need("high_use_restored_scene" not in p)
     need(len(p["scenes"])==1 and p["scenes"][0]["case_index"]==0 and len(p["material"]["slots"])==9)
     ts=p["textures"];need(1<=len(ts)<=8 and len({x["guid"] for x in ts})==len(ts))
     need(len({x["address"] for x in ts})==len(ts) and all(x["file_id"]==2800000 for x in ts))
