@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-09",
+  "status": "ACTUAL_AUTHORED_PRIVATE_REACHING_DEFINITION",
+  "run": 48400657353,
+  "job": 148649127572,
+  "head": "ba77a5db8648ffdf88a027b68ffc93bb3f301626",
+  "artifact": 16333395029,
+  "conclusion": "success",
+  "runner_guard": 48400657129,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "prepared_blob": "b0ea3bb284c74bdb55a5be5c32315842efd162fa",
+  "observed": {
+    "XAPK": false,
+    "blocked_cases": 13,
+    "call_return_edges_added": false,
+    "cases": {
+      "aliased_load": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "conditional_arm": {
+        "decision": "non_unconditional_predecessor",
+        "hops": 0,
+        "lanes": []
+      },
+      "cross_function": {
+        "decision": "entry_without_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "distinct_root": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "function_target": {
+        "decision": "unsupported_target",
+        "hops": 0,
+        "lanes": []
+      },
+      "hop_bound": {
+        "decision": "hop_bound",
+        "hops": 4,
+        "lanes": []
+      },
+      "initializer_only": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "join": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "latest_store": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            10,
+            0
+          ]
+        ]
+      },
+      "loop_header": {
+        "decision": "multiple_predecessors",
+        "hops": 0,
+        "lanes": []
+      },
+      "no_store": {
+        "decision": "entry_without_store",
+        "hops": 1,
+        "lanes": []
+      },
+      "opaque_call": {
+        "decision": "opaque_call",
+        "hops": 0,
+        "lanes": []
+      },
+      "partial_alias": {
+        "decision": "unknown_store_pointer_or_type",
+        "hops": 0,
+        "lanes": []
+      },
+      "same_block": {
+        "decision": "same_block_store",
+        "hops": 0,
+        "lanes": []
+      },
+      "scalar": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "two_hops": {
+        "decision": "admitted_cross_block",
+        "hops": 2,
+        "lanes": [
+          [
+            0,
+            9,
+            0
+          ]
+        ]
+      },
+      "unsupported_op": {
+        "decision": "unsupported_instruction",
+        "hops": 0,
+        "lanes": []
+      },
+      "vector": {
+        "decision": "admitted_cross_block",
+        "hops": 1,
+        "lanes": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            2,
+            11,
+            2
+          ],
+          [
+            3,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    "device": false,
+    "executable_binary_changed": false,
+    "max_hops": 4,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "original_tracer_changed": false,
+    "positive_cases": 5,
+    "positive_lanes": 8,
+    "prior_receipt_partition_exact": true,
+    "production": false,
+    "runtime": false,
+    "status": "AUTHORED_PRIVATE_REACHING_DEFINITION_PASS",
+    "validated_vulkan11": 18
+  },
+  "next": "Exact private census of the eight remaining original terminal lanes on the validated original and certified non-executable shadow view separately; no new edges admitted.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
