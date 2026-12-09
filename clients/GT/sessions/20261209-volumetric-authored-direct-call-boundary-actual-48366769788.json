@@ -1,0 +1,187 @@
+{
+  "status": "ACTUAL_AUTHORED_SPIRV_DIRECT_CALL_BOUNDARY_PASS",
+  "date": "2026-12-09",
+  "head": "57526c3eeebcebc6fdd8b597f96534ef69859e7e",
+  "run": 48366769788,
+  "job": 148527735337,
+  "artifact": 16313724443,
+  "runner_guard": 48366769634,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "7459ef0d0e9fd3adb6d663411f5dbff5365c732c",
+  "workflow_blob": "3e63c43b7ebeb8b7527272e7b6b6940ac6d9426f",
+  "independent_aggregate_pass": true,
+  "tools": "SPIRV-Tools v2025.1; Vulkan1.1 spirv-as and spirv-val steps succeeded",
+  "evidence": "Parsed exact completed job aggregate and verified artifact metadata; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "admitted_pure_calls": 7,
+    "device": false,
+    "malformed_call_controls": 6,
+    "negative_nonuse_proven": false,
+    "observations": {
+      "220": {
+        "argument_lane_dependencies": [
+          [
+            [
+              20,
+              0
+            ]
+          ]
+        ],
+        "classification": "pure_single_block"
+      },
+      "221": {
+        "argument_lane_dependencies": [
+          [
+            [
+              23,
+              3
+            ]
+          ],
+          [
+            [
+              23,
+              1
+            ]
+          ],
+          [
+            [
+              23,
+              0
+            ]
+          ],
+          [
+            [
+              23,
+              2
+            ]
+          ]
+        ],
+        "classification": "pure_single_block"
+      },
+      "222": {
+        "argument_lane_dependencies": [
+          [
+            [
+              20,
+              0
+            ],
+            [
+              21,
+              0
+            ]
+          ]
+        ],
+        "classification": "pure_single_block"
+      },
+      "223": {
+        "argument_lane_dependencies": null,
+        "classification": "pointer_parameter"
+      },
+      "224": {
+        "argument_lane_dependencies": null,
+        "classification": "memory_read"
+      },
+      "225": {
+        "argument_lane_dependencies": null,
+        "classification": "memory_write"
+      },
+      "226": {
+        "argument_lane_dependencies": null,
+        "classification": "nested_call"
+      },
+      "227": {
+        "argument_lane_dependencies": null,
+        "classification": "control_flow_or_return"
+      },
+      "228": {
+        "argument_lane_dependencies": [
+          []
+        ],
+        "classification": "pure_single_block"
+      },
+      "229": {
+        "argument_lane_dependencies": [
+          [
+            [
+              24,
+              3
+            ]
+          ],
+          [
+            [
+              24,
+              1
+            ]
+          ],
+          [
+            [
+              24,
+              0
+            ]
+          ],
+          [
+            [
+              24,
+              2
+            ]
+          ]
+        ],
+        "classification": "pure_single_block"
+      },
+      "230": {
+        "argument_lane_dependencies": [
+          [
+            [
+              23,
+              2
+            ]
+          ],
+          [
+            [
+              23,
+              0
+            ]
+          ],
+          [],
+          [
+            [
+              23,
+              2
+            ]
+          ]
+        ],
+        "classification": "pure_single_block"
+      },
+      "231": {
+        "argument_lane_dependencies": null,
+        "classification": "unsupported_opcode"
+      },
+      "232": {
+        "argument_lane_dependencies": [
+          [
+            [
+              220,
+              0
+            ]
+          ]
+        ],
+        "classification": "pure_single_block"
+      }
+    },
+    "original_shader_read": false,
+    "original_tracer_changed": false,
+    "production": false,
+    "rejected_valid_calls": 6,
+    "runtime": false,
+    "status": "AUTHORED_DIRECT_CALL_BOUNDARY_PASS",
+    "valid_binary_controls": 13,
+    "validated_target": "vulkan1.1"
+  },
+  "next": "Bounded original reference call census on authenticated ordinal12 only, without changing existing call barriers: independently classify resolved call signatures and pure admitted subset, pointer parameter/storage classes, global memory and nested/control-flow frontier counts; map each prior opaque call barrier to classified call site only if exact association available. Do not claim reference position dataflow from classification. If pointer/Function storage dominates, author separate effect/alias calibration before any memory edge admission.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
