@@ -135,16 +135,22 @@ jobs:
           marker='RAFT_ENTRY_FIXTURE_ONLY run='+os.environ['WM01_LAYOUT_RUN_ID']+' no_game_assets=true no_player=true'
           primary=re.findall(r'RAFT_SCENE_PROBE_PRIMARY_OBSERVED run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' kind=(None|ArgumentException|NullReferenceException|InvalidOperationException|OtherException) same_exception=(true|false) same_count=(true|false) same_active=(true|false) prior_valid=(true|false) prior_clean=(true|false) prior_untitled=(true|false)\b',log)
           print('RAFT_SCENE_PRIMARY_CONTROL '+json.dumps(primary))
+          activation=re.findall(r'RAFT_SCENE_PROBE_ACTIVATION run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' already_active=(true|false) legacy_return=(true|false) active_exact=(true|false)\b',log)
+          existing_failure=re.findall(r'RAFT_SCENE_PROBE_EXISTING_FAILURE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=(OPEN_PRIOR|OPEN_TARGET|ACTIVATE_PRIOR|INSPECT_EXISTING|VERIFY_PRESERVED|ACTIVATE_TARGET|INSPECT_ACTIVE_TARGET|VERIFY_ACTIVE_TARGET) kind=(ArgumentException|NullReferenceException|InvalidOperationException|OtherException)\b',log)
+          print('RAFT_SCENE_ACTIVATION_CONTROL '+json.dumps(activation))
+          print('RAFT_SCENE_EXISTING_FAILURE_CONTROL '+json.dumps(existing_failure))
           assert q['exit_code']==0 and q['run_bound_checkpoint_counts'].get('ENTRY',0)>0 and q['run_bound_checkpoint_counts'].get('VULKAN_SET',0)>0 and marker in log
           run=os.environ['WM01_LAYOUT_RUN_ID']
           assert 'RAFT_SCENE_PROBE_SAVED_PASS run='+run+' target_helpers=true saved_restore=true' in log
           assert 'RAFT_SCENE_PROBE_ADDITIVE_PASS run='+run+' untitled_preserved=true target_helpers=true' in log
           assert 'RAFT_SCENE_PROBE_PRIMARY_PASS run='+run+' original_exception=true previous_preserved=true' in log
           assert 'RAFT_SCENE_PROBE_EXISTING_PASS run='+run+' loaded_target_preserved=true active_restored=true' in log
-          assert q['run_bound_checkpoint_counts'].get('SCENE_RESTORED',0)==3
+          assert 'RAFT_SCENE_PROBE_ACTIVE_PASS run='+run+' already_active_preserved=true' in log
+          assert len(activation)==1 and activation[0][2]=='true' and not existing_failure
+          assert q['run_bound_checkpoint_counts'].get('SCENE_RESTORED',0)==4
           assert primary==[('InvalidOperationException','true','true','true','true','true','true')]
           assert q['scene_failure_counts']=={'SCENE_INSPECT:InvalidOperationException':1} and q['wrong_run_marker_count']==0
-          print('RAFT_SCENE_CORRECTION PASS actual_gate_helper=true original_exception_preserved=true loaded_target_preserved=true cleanup_receipts=3 fixture_only=true')
+          print('RAFT_SCENE_CORRECTION PASS actual_gate_helper=true original_exception_preserved=true loaded_target_preserved=true active_target_preserved=true cleanup_receipts=4 fixture_only=true')
           m=re.findall(r'RAFT_SCENE_PROBE_UNTITLED run='+re.escape(run)+r' setup_count=(\d+) restore=(success|wrong_setup|ArgumentException|NullReferenceException|InvalidOperationException|OtherException)\b',log)
           assert len(m)==1
           print('RAFT_SCENE_PROBE PASS saved_restore=true additive_preserved=true old_untitled_restore='+m[0][1]+' setup_count='+m[0][0]+' fixture_only=true game_runtime=false APK=false')
