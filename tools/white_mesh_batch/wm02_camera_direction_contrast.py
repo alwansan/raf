@@ -78,15 +78,17 @@ def case_gate(a):
     _,i=trial.case_projection(a,selection=choose);need(i in CASES)
     return i
 
-def compare_packets(p,q,i,run):
-    need(i in CASES and p["run_id"]==q["run_id"]==run and p["case_index"]==q["case_index"]==i)
+def compare_packets(p,q,i,run,*,allowed_cases=CASES):
+    need(allowed_cases in (CASES,(8,)))
+    need(i in allowed_cases and p["run_id"]==q["run_id"]==run and p["case_index"]==q["case_index"]==i)
     need(type(p["diagnostic_camera_mode"]) is int and type(q["diagnostic_camera_mode"]) is int)
     need((p["diagnostic_camera_mode"],q["diagnostic_camera_mode"])==MODES)
     need({k:v for k,v in p.items() if k!="diagnostic_camera_mode"}=={k:v for k,v in q.items() if k!="diagnostic_camera_mode"})
     need(len(p["arms"])==3 and len({x["file"] for x in p["arms"]})==3)
 
-def classify(i,old,a,b):
-    need(i in CASES and all(x["case_index"]==i and x["status"]==guest.STATUS and x["phase"]=="complete" for x in (a,b)))
+def classify(i,old,a,b,*,allowed_cases=CASES):
+    need(allowed_cases in (CASES,(8,)))
+    need(i in allowed_cases and all(x["case_index"]==i and x["status"]==guest.STATUS and x["phase"]=="complete" for x in (a,b)))
     need(a["run_id"]==b["run_id"] and (a["diagnostic_camera_mode"],b["diagnostic_camera_mode"])==MODES)
     for x in (a,b):
         need(x["private_frames"]==48 and x["actual_scene_loads"]==3 and x["actual_exposed_slots_exact"]==15)
