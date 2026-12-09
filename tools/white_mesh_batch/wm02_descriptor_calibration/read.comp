@@ -1,0 +1,7 @@
+#version 450
+// Authored synthetic calibration only, no original assets.
+layout(local_size_x=1,local_size_y=1,local_size_z=1) in;
+layout(set=0,binding=3,std140) uniform Input { uvec4 value; } src;
+layout(set=0,binding=5,std430) buffer Output { uvec4 value[2]; } dst;
+layout(push_constant) uniform Selector { uint output_index; } sel;
+void main(){dst.value[sel.output_index]=src.value;}
