@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_AUTHORED_MATRIX_VERTEX_SAME_BLOCK_MEMORY_DEPENDENCY",
+  "date": "2026-12-09",
+  "head": "59b58de3ef1d11ad74ee176f35c23866e7453124",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-matrix-vertex-memory.yml",
+  "workflow_blob": "9bae56bef904911ccdfe1f3ef8f290663e2cea35",
+  "source": "tools/gt_volumetric_unity/authored_matrix_vertex_memory.py",
+  "source_blob": "63b06f041371acf7be2087e03c12dab0f96fbd9d",
+  "prior_runs": [
+    48346175854,
+    48352306377
+  ],
+  "new_controls": 10,
+  "carried_module_controls": 19,
+  "replayed_controls": 134,
+  "scope": "Replay identical authored position/ varying fixtures with typed same-basic-block Function/Output reload edges, exact lane overlap, preceding store, reject dynamic/unknown/unsupported effects, branch/function boundary, call or unknown extension barriers; correct output scalar subpath lane labels. Prior component-only comparison and memory storage class/frontier counts. Positive structural dependency of store events, not final output, general alias/control-flow or runtime semantics. No original reacquisition, production/game/device/XAPK.",
+  "observed_runs": [
+    {
+      "id": 48354818213,
+      "name": "GT authored Vulkan vertex matrix memory reload dependency (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48354817279,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
