@@ -65,6 +65,7 @@ jobs:
             tools/gt_top_resource_closure
             tools/gt_original_light_hierarchy
             tools/gt_remaining_scene_lighting
+      # Retry 48227731791 after correcting unmatched parenthesis; exact gates retained.
       - name: Verify historical disjoint batches and four cross-batch material closure controls
         run: |
           set -euo pipefail
