@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_ORIGINAL_ORDINAL12_CALIBRATED_MATRIX_STORAGE_JOIN",
+  "date": "2026-12-09",
+  "head": "2548218ab9db8c0ee5a33f6ff0e2eda0c90cac22",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-matrix-storage-join.yml",
+  "workflow_blob": "eeaf916e58235e5b5a15c8f90e184dfb94da5b9b",
+  "source": "tools/gt_volumetric_unity/compiled_matrix_storage_join.py",
+  "source_blob": "d6c8a123766229cfc6d5b7d8a138b9a3bae57aad",
+  "prior_runs": [
+    48335584384,
+    48342389633,
+    48344105888,
+    48346175854
+  ],
+  "new_controls": 13,
+  "scope": "Original ordinal12 two named vertex members: strict calibrated square float4x4 serialized matrix only (dim4, type0, array_size0), exact reference member name/offset and supported reference layout; exact unique reflected descriptor/offset, block size, vec4[4] stride16 independently checked from raw SPIR-V, typed constant access path counts; extrapolated coordinates, unsupported shapes and collisions unadmitted. Preserve existing original acquisition and hybrid identity, first twelve unchanged, paired stage routes and old resource/member joins. No orientation, position/output dependency, numerical or runtime proof; report only bounded counts and flags, no private names/bytes. No production, player, device or XAPK.",
+  "observed_runs": [
+    {
+      "id": 48348188234,
+      "name": "GT BilateralBlur original ordinal12 calibrated matrix storage (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48348188017,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
