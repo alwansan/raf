@@ -19,6 +19,7 @@ PINS={
     48394710315:"0736a7fe84d63ca47394b246b056896549d991f2",
     48398609229:"e9f4fcca1a2de822cd9b099e7b9e3eb0aa091747",
     48403499860:"8628d7a2ffce200c8c5cc50ba442512f97c17334",
+    48407892448:"533b4f3d89dec4668ec58a53b2924cde4b829abe",
 }
 def require(ok,reason):
     if not ok:raise ValueError(reason)
@@ -84,9 +85,14 @@ def build(p):
     for mode,g in enumerate(p[48403499860]["guest_observations"]):
         add(48403499860,g,8,mode)
     require(sorted(rows)==list(range(1,12)) and all([x["camera_mode"] for x in modes] in ([0],[0,1]) for modes in rows.values()),"coverage")
-    for run in (48359109523,48390610826):
+    for run in (48359109523,48390610826,48407892448):
         q=p[run]["observation"]
         require(q["case_index"]==2 and q["marked_view"]==1 and q["baseline_white_positions"]==440 and q["candidate_black_positions"]==440 and q["exact_frames"]==48 and q["historical_white_to_black_reproduced"] and q["layer_off_on_frames_exact"] and q["candidate_pair_distinct"],"case2_route")
+    q=p[48407892448]["observation"]
+    audit=q["selected_route_audit"]["uniform_metadata_audit"]
+    require(q["actual_selected_metadata_audited"] and q["actual_selected_route_audited"] and audit["selected_pair_authenticated"] and [x["stage"] for x in audit["stages"]]==["Vertex","Fragment"],"case2_metadata")
+    require(all(x["all_table_censuses_exact"] and x["selected_metadata_tables"]==3 for x in audit["stages"]),"case2_metadata_tables")
+    require(not any(audit[k] for k in ("actual_gpu_descriptor_values_verified","actual_uniform_values_verified","black_root_cause_verified","game_runtime")),"case2_metadata_nonclaim")
     q=p[48394710315]["observation"]
     require(q["case_index"]==7 and q["diagnostic_camera_mode"]==1 and q["marked_view_neutral_dark_positions"]==83 and q["actual_selected_route_audited"] and q["layer_off_on_frames_exact"],"case7_route")
     classifications={}
@@ -101,7 +107,7 @@ def build(p):
         else:label="nonchromatic_change"
         classifications[case]=label
     require(classifications=={1:"partial_chromatic",2:"all_observed_white_to_black",3:"partial_chromatic",4:"mixed_with_black",5:"all_observed_white_to_chromatic",6:"all_observed_white_to_chromatic",7:"nonchromatic_change",8:"nonchromatic_change",9:"residual_white",10:"no_visible_contribution",11:"partial_chromatic"},"expected_partition")
-    return dict(status="RECONCILED_WM02_REPRESENTATIVE_LEDGER",historical_ordinal0_not_replayed=True,attempted_ordinals=list(range(1,12)),untouched_ready_ordinals=[],source_free=True,new_raster_frames=0,unique_repaired_objects_claimed=False,unique_pixel_total_claimed=False,original_game_runtime_verified=False,white_mesh_repair_verified=False,case2_latest_complete_raster_receipt=48359109523,case2_failed_metadata_reproduced_raster_receipt=48390610826,case7_selected_route_receipt=48394710315,case5_case6_same_acquisition_distinct_mesh_and_renderer=True,independent_cross_run_identity_verified=False,rows=[dict(case_index=k,classification=classifications[k],camera_observations=rows[k]) for k in sorted(rows)],next_visibility_case=10,XAPK=False)
+    return dict(status="RECONCILED_WM02_REPRESENTATIVE_LEDGER",historical_ordinal0_not_replayed=True,attempted_ordinals=list(range(1,12)),untouched_ready_ordinals=[],source_free=True,new_raster_frames=0,unique_repaired_objects_claimed=False,unique_pixel_total_claimed=False,original_game_runtime_verified=False,white_mesh_repair_verified=False,case2_latest_complete_raster_receipt=48407892448,case2_latest_selected_metadata_receipt=48407892448,case2_initial_route_receipt=48359109523,case2_failed_metadata_reproduced_raster_receipt=48390610826,case7_selected_route_receipt=48394710315,case5_case6_same_acquisition_distinct_mesh_and_renderer=True,independent_cross_run_identity_verified=False,rows=[dict(case_index=k,classification=classifications[k],camera_observations=rows[k]) for k in sorted(rows)],next_visibility_case=10,XAPK=False)
 def controls(p):
     q=build(p)
     require(len(q["rows"])==11 and q["new_raster_frames"]==0,"positive")
@@ -113,6 +119,7 @@ def controls(p):
         lambda a:a[48396360120]["observation"].update(source_failed_step=34),
         lambda a:a[48390610826]["observation"].update(candidate_black_positions=0),
         lambda a:a[48394710315]["observation"].update(marked_view_neutral_dark_positions=0),
+        lambda a:a[48407892448]["observation"]["selected_route_audit"]["uniform_metadata_audit"].update(actual_uniform_values_verified=True),
     ):
         altered=copy.deepcopy(p);change(altered)
         try:build(altered)
