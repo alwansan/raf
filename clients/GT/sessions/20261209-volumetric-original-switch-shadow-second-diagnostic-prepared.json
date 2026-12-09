@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_REFERENCE_SWITCH_SHADOW_SECOND_GATE_DIAGNOSTIC",
+  "date": "2026-12-09",
+  "head": "7c22fca22d55873a7e196dd86dd5d5ed20b48681",
+  "run": 48392643334,
+  "runner_guard": 48392642809,
+  "source": "tools/gt_volumetric_unity/original_switch_shadow_second_diagnostic.py",
+  "source_blob": "2a4efe154625e3189a0193fb14f398e1b63a7e1f",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-switch-shadow-second-diagnostic.yml",
+  "workflow_blob": "382ec66a75a4da27aed81aac11e1c67c139fb160",
+  "failed_run": 48390734274,
+  "scope": "Reproduce exact failed replay with unchanged acceptance checks, allowlisted gate names and anonymous pre-gate counts only. No new admitted sites, no claim of second-stage restoration before proof. Private cleanup required.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
