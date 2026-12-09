@@ -1,0 +1,37 @@
+{
+  "status": "AUTHORED_WM02_INDEXED_MULTISET_FILE_GATE_CONTROLS",
+  "method": "actual local Python unittest controls",
+  "prior_gate_blob": "232762fd9738433d7e7c3ce91d1923ccf57e6e3f",
+  "source_blob": "56c6156c64f1f8448c7a32040da1f4744358f266",
+  "source_sha256": "840157b518e877d625522e7f141ab28a10af9a988b4dc42a3c09f835d2b7de2a",
+  "source_commit": "f3da82420b8d586852d15497ea90ee729d55e25c",
+  "historical_alias_admissions_reproduced": [
+    "hardlink_output",
+    "parent_symlink",
+    "dangling_capture_error"
+  ],
+  "controls": 19,
+  "errors": 0,
+  "failures": 0,
+  "new_controls": 6,
+  "new_control_names": [
+    "hardlink_output",
+    "hardlink_log",
+    "symlink_parent",
+    "symlink_root",
+    "dangling_capture_error",
+    "fifo_output"
+  ],
+  "synthetic_fixtures_only": true,
+  "source_local_and_repo_blob_exact": true,
+  "file_identity_checks_passed": true,
+  "execution_provenance_verified": false,
+  "actual_gpu_execution_verified": false,
+  "hostile_concurrent_path_mutation_protection_verified": false,
+  "android_runtime": false,
+  "actual_case2_values_verified": false,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false,
+  "github_actions_run_id": null,
+  "XAPK": false
+}
