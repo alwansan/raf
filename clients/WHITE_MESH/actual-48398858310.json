@@ -1,0 +1,28 @@
+{
+  "run_id": 48398858310,
+  "job_id": 148642676964,
+  "attempt": 1,
+  "head_sha": "0bc14412929293d9b5f31ccfc5b612eb5bcd359e",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 9,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16332327177,
+    "size_bytes": 313,
+    "sha256": "845e7e313c233c9579ace466b9e085f6a6657bab287a2b6bc801a3deaffbfc43",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_selected_metadata_audited": false,
+    "actual_uniform_values_verified": false,
+    "black_root_cause_verified": false,
+    "controls": 9,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "status": "AUTHORED_WM02_CASE2_UNIFORM_METADATA_CONTROLS"
+  }
+}
