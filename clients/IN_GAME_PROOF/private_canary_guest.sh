@@ -14,7 +14,7 @@ test -c /dev/kvm
 sudo chmod a+rw /dev/kvm
 image='system-images;android-35;google_apis;x86_64'
 timeout 600s sdkmanager "$image" platform-tools emulator 'build-tools;35.0.0' > "$d/sdk.log" 2>&1
-for arm in VK GLES; do
+for arm in GLES VKX64 VK; do
   apk="$d/builds/Canary-$arm.apk"
   apksigner verify "$apk" > "$d/signature-$arm.log" 2>&1
   test "$(aapt dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n1)" = "$pkg"
@@ -40,11 +40,12 @@ snapshot_pid() {
   p="$(timeout 8s adb shell pidof "$pkg" 2>/dev/null | tr -d '\r' || true)"
   if [[ "$p" =~ ^[1-9][0-9]*$ ]]; then printf '%s' "$p"; fi
 }
-for arm in VK GLES; do
+for arm in GLES VKX64 VK; do
   a="$d/$arm"
   mkdir "$a"
   timeout 120s adb install "$d/builds/Canary-$arm.apk" > "$a/install.log" 2>&1
   adb shell "test ! -e '$owner' && test ! -e '$sentinel'" > "$a/fresh.log" 2>&1
+  timeout 15s adb shell dumpsys package "$pkg" > "$a/package.log" 2> "$a/package.err" || : > "$a/package.log"
   adb logcat -c
   (ulimit -f 32768; exec timeout 240s adb logcat -v threadtime) > "$a/continuous.log" 2> "$a/continuous.err" &
   stream=$!
@@ -71,6 +72,8 @@ for arm in VK GLES; do
   fi
   timeout 15s adb exec-out cat "$sentinel" 2> "$a/managed.err" | head -c 1025 > "$a/managed.txt" || : > "$a/managed.txt"
   after="$(snapshot_pid)"
+  adb shell log -p i -t RaftProofTransport "RAFT_PROOF_TRANSPORT_END run=$WM01_LAYOUT_RUN_ID arm=$arm" > "$a/transport-end.log" 2>&1
+  sleep 2
   kill "$stream" 2>/dev/null || true
   wait "$stream" 2>/dev/null || true
   stream=
