@@ -93,17 +93,17 @@ def classify(log,run_id,pid_before,pid_after):
                 pixel_proof=False,white_mesh_repair_verified=False)
 
 class Controls(unittest.TestCase):
-    run="123-1"
+    run_id="123-1"
     def line(self,msg,pid=321,tag="Unity"):
         return f"12-09 12:00:00.001 {pid} 322 I {tag} : {msg}"
     def ready(self,api="true"):
-        return self.line(f"{PREFIX}READY run={self.run} android=true vulkan={api}")
+        return self.line(f"{PREFIX}READY run={self.run_id} android=true vulkan={api}")
     def event(self,n=1,reason="initial",scenes=0,active_scene="false",obs=0,exact=0,active=0,enabled=0,frames=0):
-        return self.line(f"{PREFIX}EVENT run={self.run} reason={reason} events={n} target_scenes={scenes} target_active={active_scene} observers={obs} exact={exact} active={active} renderers_enabled={enabled} camera_frames={frames}")
+        return self.line(f"{PREFIX}EVENT run={self.run_id} reason={reason} events={n} target_scenes={scenes} target_active={active_scene} observers={obs} exact={exact} active={active} renderers_enabled={enabled} camera_frames={frames}")
     def sample(self,n=1,frames=1,scenes=0,obs=0,exact=0,active=0,enabled=0):
-        return self.line(f"{PREFIX}SAMPLE run={self.run} samples={n} target_scenes={scenes} target_active=false observers={obs} exact={exact} active={active} renderers_enabled={enabled} camera_frames={frames}")
+        return self.line(f"{PREFIX}SAMPLE run={self.run_id} samples={n} target_scenes={scenes} target_active=false observers={obs} exact={exact} active={active} renderers_enabled={enabled} camera_frames={frames}")
     def result(self,*lines,before=321,after=321):
-        return classify("\n".join(lines),self.run,before,after)
+        return classify("\n".join(lines),self.run_id,before,after)
     def test_startup_not_target(self):
         q=self.result(self.ready(),self.event(),self.sample(),self.sample(2,120))
         self.assertEqual(q["status"],"TARGET_SCENE_NOT_OBSERVED")
