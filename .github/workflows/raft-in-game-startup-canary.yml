@@ -31,8 +31,8 @@ jobs:
           set -euo pipefail
           bash -n clients/IN_GAME_PROOF/private_canary_guest.sh
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanaryBuild.cs)" = 7949e75fba1058255eb294a0ab17d923207acade
-          test "$(git hash-object clients/IN_GAME_PROOF/canary_platform_receipt.py)" = 11fe6992632687293463f1b88c9ae722092fd146
-          test "$(git hash-object clients/IN_GAME_PROOF/private_canary_guest.sh)" = a06c07bfc9f4053751f3df7865164b1701c39723
+          test "$(git hash-object clients/IN_GAME_PROOF/canary_platform_receipt.py)" = 4956b6525a9f3b8de3bdd5462df76267671288a7
+          test "$(git hash-object clients/IN_GAME_PROOF/private_canary_guest.sh)" = 291a40de53fa1a216587e039e3ba571856808fd4
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanary.cs)" = 496cd5e11aabe2e2b8ca9fb107fc6913a8a02f62
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
@@ -56,7 +56,12 @@ jobs:
           assert arms['VK']['transport_marker_count']==arms['GLES']['transport_marker_count']==1
           assert not arms['VK']['lifecycle']['unity_lifecycle_admitted'] and arms['GLES']['lifecycle']['unity_lifecycle_admitted']
           assert arms['GLES']['managed_file_exact'] and not arms['VK']['managed_file_exact']
-          print('RAFT_INDEPENDENT_CANARY_NEED measuredApiDifferential=true nativeAbiControlNeeded=true noOriginalGameSource=true')
+          native=json.loads(Path('clients/IN_GAME_PROOF/canary-48344865264.json').read_text())
+          arms={a['arm']:a for a in native['platform']}
+          assert all(a['primary_abi_exact'] and a['pid_stable'] and a['transport_marker_count']==1 and a['transport_end_marker_count']==1 for a in arms.values())
+          assert arms['GLES']['managed_file_exact'] and arms['GLES']['lifecycle']['unity_lifecycle_admitted']
+          assert all(not arms[k]['managed_file_exact'] and not arms[k]['lifecycle']['unity_lifecycle_admitted'] for k in ('VK','VKX64'))
+          print('RAFT_INDEPENDENT_CANARY_NEED measuredNativeAndTranslatedVulkanGap=true backendControlNeeded=true noOriginalGameSource=true')
           PY
       - name: Prepare only authored canary and pinned private editor
         run: |
@@ -162,8 +167,24 @@ jobs:
           print('RAFT_INDEPENDENT_CANARY_BUILD PASS fixture_only=true arm64_and_x86_64_il2cpp=true original_game=false')
           PY
           test '${{ steps.build.outcome }}' = success
-      - name: Compare native x86_64 Vulkan and translated ARM64 on one guest
+      - name: Compare identical Vulkan APKs under lavapipe on API35
+        id: lavapipe
+        continue-on-error: true
+        env:
+          CANARY_GPU: lavapipe
         run: bash clients/IN_GAME_PROOF/private_canary_guest.sh
+      - name: Compare identical Vulkan APKs under SwiftShader on API35
+        id: swiftshader
+        if: always() && steps.lavapipe.outcome != 'skipped'
+        continue-on-error: true
+        env:
+          CANARY_GPU: swiftshader
+        run: bash clients/IN_GAME_PROOF/private_canary_guest.sh
+      - name: Require both backend transports before admitting a complete comparison
+        if: always() && steps.lavapipe.outcome != 'skipped'
+        run: |
+          test '${{ steps.lavapipe.outcome }}' = success
+          test '${{ steps.swiftshader.outcome }}' = success
       - name: Publish only safe authored fixture aggregates
         if: always()
         uses: actions/upload-artifact@v4
