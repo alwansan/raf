@@ -50,12 +50,13 @@ def value_width(types,t):
     if op==23 and len(a)==2 and a[1] in (2,3,4) and value_width(types,a[0])==1:return a[1]
     return None
 
-def same_block_memory_edges(ins,types,ops,variables,ptr):
+def same_block_memory_edges(ins,types,ops,variables,ptr,imports=None):
     """Positive only: exact scalar/vector lane, prior same-block store, no intervening
     possibly aliasing write or opaque side effect. No CFG, calls, general alias or
     final-output semantics. Unsupported memory transfers are diagnostics."""
     # Instructions with no memory writes in the allowed typed instruction set.
-    safe={1,8,12,41,42,43,44,45,46,59,61,65,66,77,79,80,81,82,83,
+    imports=imports or {}
+    safe={1,8,41,42,43,44,45,46,59,61,65,66,77,79,80,81,82,83,
           127,129,131,133,136,142,143,144,145,146,148,169,245,317}
     def width(id_):
         return value_width(types,ops[id_][1]) if id_ in ops else None
@@ -104,6 +105,8 @@ def same_block_memory_edges(ins,types,ops,variables,ptr):
                         continue
                     if target not in sp:continue
                     edges[(id_,lane)]=(a2[1],sp.index(target));bump("admitted_storage_"+str(sc));admitted=True;break
+                elif op2==12 and len(a2)>=4 and imports.get(a2[2])=="GLSL.std.450" and a2[3]==50:
+                    continue
                 elif op2 not in safe:
                     reason="opaque_barrier_"+str(op2);break
             if not admitted:bump(reason)
@@ -313,7 +316,7 @@ def trace(raw,reflection):
         if id_ in seen:continue
         seen.add(id_);need(len(seen)<=100000,"output_graph_bound")
         frontier.extend(defs.get(id_,()))
-    memory_edges,memory_diagnostics=same_block_memory_edges(list(instructions(raw)),types,ops,variables,ptr)
+    memory_edges,memory_diagnostics=same_block_memory_edges(list(instructions(raw)),types,ops,variables,ptr,imports)
     seeds=[]
     for p,id_ in stores:
         x=ptr(p)
@@ -537,6 +540,8 @@ class Controls(unittest.TestCase):
         e,d=self.mem_fixture(extra=[(62,[53,11])]);self.assertFalse(e);self.assertEqual(d["dynamic_alias"],1)
     def test_memory_call_barrier(self):
         e,d=self.mem_fixture(extra=[(57,[1,70,71])]);self.assertFalse(e);self.assertEqual(d["opaque_barrier_57"],1)
+    def test_memory_unknown_extension_barrier(self):
+        e,d=self.mem_fixture(extra=[(12,[1,70,71,50,10,10,10])]);self.assertFalse(e);self.assertEqual(d["opaque_barrier_12"],1)
     def test_memory_block_boundary(self):
         e,d=self.mem_fixture(extra=[(249,[90]),(248,[90])]);self.assertFalse(e);self.assertEqual(d["no_prior_same_block_store"],1)
     def test_memory_vector_lanes(self):
