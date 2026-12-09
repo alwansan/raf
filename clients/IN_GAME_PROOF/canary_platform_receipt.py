@@ -67,7 +67,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--self-test",action="store_true")
     p.add_argument("--dir",type=Path);p.add_argument("--run");p.add_argument("--arm",choices=tuple(ARM_APIS))
-    p.add_argument("--pid-before",type=int);p.add_argument("--pid-after",type=int);p.add_argument("--out",type=Path);a=p.parse_args()
+    p.add_argument("--gpu",choices=("swiftshader","lavapipe"));p.add_argument("--pid-before",type=int);p.add_argument("--pid-after",type=int);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.self_test:unittest.main(argv=[__file__],verbosity=2);return
     if not (a.dir and a.run and a.arm and a.out):p.error("missing input")
     def bounded(name,limit):
@@ -76,6 +76,7 @@ def main():
     q=inspect(bounded("continuous.log",MAX_BYTES),bounded("activity.log",2*1024*1024),
         bounded("surfaces.log",1024*1024),bounded("managed.txt",1024),a.run,a.arm,a.pid_before,a.pid_after)
     abis=re.findall(r"(?m)^\s*primaryCpuAbi=(arm64-v8a|x86_64)\s*$",bounded("package.log",2*1024*1024))
+    q["requested_emulator_gpu"]=a.gpu
     q["expected_abi"]=ARM_ABIS[a.arm]
     q["primary_abi_exact"]=bool(abis and set(abis)=={ARM_ABIS[a.arm]})
     a.out.write_text(json.dumps(q,sort_keys=True)+"\n")
