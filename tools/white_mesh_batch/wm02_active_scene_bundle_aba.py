@@ -64,17 +64,27 @@ def stage_gate(a):
 def project_receipt(s,status,path):
     path.write_text(json.dumps(dict(s,status=status),sort_keys=True)+"\n")
 
+def exact_shader_pointer(pointer,owner,fid,guid):
+    # typed_material uses SafeLoader integers; fanout.compare_pointer
+    # deliberately consumes BaseLoader scalar strings. Authenticate the
+    # exact typed shape before projecting only the two integer fields.
+    need(type(pointer) is dict and set(pointer)=={"fileID","guid","type"})
+    need(type(fid) is int and fid==4800000 and type(guid) is str and re.fullmatch(r"[0-9a-f]{32}",guid))
+    need(type(pointer["fileID"]) is int and type(pointer["type"]) is int and type(pointer["guid"]) is str)
+    need(pointer==dict(fileID=fid,guid=guid,type=3) and guid not in RESERVED_META_GUIDS)
+    raw=dict(fileID=str(pointer["fileID"]),guid=pointer["guid"],type=str(pointer["type"]))
+    need(active.tx.join.compare_pointer(raw,owner,(fid,guid,"3"))=="exact_physical_reference")
+    return True
+
 def patch_material(raw,p,guid):
     need(re.fullmatch(r"[0-9a-f]{32}",guid) and guid!=p["shader_guid"])
     fid,before=active.tx.selective.material_body(raw);need(fid==p["material_id"])
-    need(before["m_Shader"]==dict(fileID=p["shader_id"],guid=p["shader_guid"],type=3))
-    need(active.tx.join.compare_pointer(before["m_Shader"],p["material_guid"],(p["shader_id"],p["shader_guid"],"3"))=="exact_physical_reference")
+    exact_shader_pointer(before["m_Shader"],p["material_guid"],p["shader_id"],p["shader_guid"])
     matches=list(re.finditer(rb"(?m)^  m_Shader:[ \t]*\{[^\r\n]*\}[ \t]*(?=\r?$)",raw));need(len(matches)==1)
     m=matches[0];line=("  m_Shader: {fileID: 4800000, guid: "+guid+", type: 3}").encode()
     result=raw[:m.start()]+line+raw[m.end():]
     fid2,after=active.tx.selective.material_body(result);need(fid2==fid)
-    need(after["m_Shader"]==dict(fileID=4800000,guid=guid,type=3))
-    need(active.tx.join.compare_pointer(after["m_Shader"],p["material_guid"],(4800000,guid,"3"))=="exact_physical_reference")
+    exact_shader_pointer(after["m_Shader"],p["material_guid"],4800000,guid)
     need({k:v for k,v in before.items() if k!="m_Shader"}=={k:v for k,v in after.items() if k!="m_Shader"})
     return result
 
@@ -103,7 +113,7 @@ def prepare(a,o):
     oracle=contract.packet_oracle(SCENE_PRIVATE,s["wm02_active_packet_input_sha256"]);p=oracle["packet"]
     need(p["run_id"]==a.run_id and len(p["slots"])==5)
     o["phase"]="exact_shader_pointer_patch"
-    guid=sha(("wm02-scene-router:"+rp["sha256"]+":"+a.run_id).encode())[:32]
+    guid="a"+sha(("wm02-scene-router:"+rp["sha256"]+":"+a.run_id).encode())[1:32]
     metas=[(SCENE_PRIVATE/"payload"/f["path"]).read_text(encoding="utf-8-sig") for f in p["files"] if f["path"].endswith(".meta")]
     need(guid not in RESERVED_META_GUIDS and not any(guid in m for m in metas))
     original=(SCENE_PRIVATE/"payload"/p["material"]).read_bytes();b=patch_material(original,p,guid)
@@ -170,6 +180,13 @@ class Controls(unittest.TestCase):
     def test_editor_source(self):
         s=editor_source();self.assertEqual(s.count("public static class Wm02ActiveBundleAba"),1)
         self.assertIn("RunAba(root,project,p,run);",s);self.assertIn("Wm02IntegratedOriginalFilter.Begin",s)
+    def test_typed_pointer_adapter(self):
+        g="a1"*16;owner="c3"*16
+        p=dict(fileID=4800000,guid=g,type=3)
+        self.assertEqual(active.tx.join.compare_pointer(p,owner,(4800000,g,"3")),"invalid_actual_reference")
+        self.assertTrue(exact_shader_pointer(p,owner,4800000,g))
+        for bad in (dict(p,fileID="4800000"),dict(p,type="3"),dict(p,type=2),dict(p,fileID=True),dict(p,guid=1),dict(p,extra=1),dict(p,guid="b2"*16)):
+            with self.assertRaises(ValueError):exact_shader_pointer(bad,owner,4800000,g)
     def test_pointer_patch(self):
         g="a1"*16;ng="b2"*16;p=dict(material_id=2100000,material_guid="c3"*16,shader_id=4800000,shader_guid=g)
         raw=("%YAML 1.1\n--- !u!21 &2100000\nMaterial:\n  m_Shader: {fileID: 4800000, guid: "+g+", type: 3}\n  m_Name: test\n").encode()
