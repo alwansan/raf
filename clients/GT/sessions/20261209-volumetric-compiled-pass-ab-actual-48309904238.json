@@ -1,0 +1,405 @@
+{
+  "status": "ACTUAL_COMPILED_PASS_AB_EXACT_OUTSIDE_ORDINAL12",
+  "date": "2026-12-09",
+  "run": 48309904238,
+  "job": 148323993872,
+  "head": "605fc5a2b66e9d849276bc054151bbb6af8ef51a",
+  "artifact": 16288332784,
+  "runner_guard": 48309903774,
+  "conclusion": "success",
+  "new_controls": 11,
+  "retained_controls": 96,
+  "private_cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "all_modules_vulkan11_validated": [
+      13,
+      14
+    ],
+    "both_candidates_accepted": true,
+    "device": false,
+    "first12_equal_passes": 12,
+    "first12_equal_stage_routes": 72,
+    "original_numeric_visual_verified": false,
+    "pass_rows": [
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 0,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 1,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 2,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 3,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 4,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 5,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 6,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 7,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 8,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 9,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 10,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": true,
+        "ordinal": 11,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 3,
+            "raw_stage_modules_equal": true,
+            "route_keys_equal": true,
+            "shared_unique_modules": 1,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      },
+      {
+        "all_raw_routes_equal": false,
+        "ordinal": 12,
+        "stages": [
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 0,
+            "raw_stage_modules_equal": false,
+            "route_keys_equal": true,
+            "shared_unique_modules": 0,
+            "stage": "vertex",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          },
+          {
+            "hybrid_routes": 3,
+            "hybrid_unique_modules": 1,
+            "matching_route_modules": 0,
+            "raw_stage_modules_equal": false,
+            "route_keys_equal": true,
+            "shared_unique_modules": 0,
+            "stage": "fragment",
+            "vendor_routes": 3,
+            "vendor_unique_modules": 1
+          }
+        ]
+      }
+    ],
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "raw_identity_not_numeric_or_visual_equivalence": true,
+    "run": "48309904238-1-605fc5a2b66e9d849276bc054151bbb6af8ef51a",
+    "runtime_parameter_semantics_verified": false,
+    "selected_ordinal12_raw_routes_equal": false,
+    "separate_fresh_projects": true,
+    "status": "OBSERVED_COMPILED_PASS_AB"
+  },
+  "interpretation": "Both strict gates accepted. All first12 passes match exactly at 72/72 stage routes (raw module bytes via private digests); ordinal12 route keys identical but all six modules differ by route and no shared unique stage modules. All 13 vendor and 14 hybrid referenced unique modules validate Vulkan1.1. This proves compiled containment relative to vendor, not original numeric/visual equivalence or runtime binding.",
+  "next": "Hybrid-only selected ordinal12 compiled reflection join to replayed original-derived named stage SPIR-V. Compare original named member names, offsets/types/strides, texture/sampler names, stage locations/types and paired interface; report missing, ambiguous and differing separately. Independently validate all selected modules and preserve private named reference digests, no vendor repeat or production/player.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
