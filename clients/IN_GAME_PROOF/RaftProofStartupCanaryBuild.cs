@@ -77,9 +77,14 @@ namespace RaftIndependentProof
             string folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../proof-native-private/builds"));
             Directory.CreateDirectory(folder);
             Debug.Log("RAFT_PROOF_CANARY_BUILD_BEGIN run="+run+" fixture_only=true");
-            foreach(var api in new[]{GraphicsDeviceType.Vulkan,GraphicsDeviceType.OpenGLES3})
+            // Reverse the previous arm order and add the native guest ABI.
+            // Same authored scene, graphics settings and package identity.
+            foreach(var arm in new[]{"GLES","VKX64","VK"})
             {
-                string arm=api==GraphicsDeviceType.Vulkan?"VK":"GLES";
+                var api=arm=="GLES"?GraphicsDeviceType.OpenGLES3:GraphicsDeviceType.Vulkan;
+                var arch=arm=="VKX64"?AndroidArchitecture.X86_64:AndroidArchitecture.ARM64;
+                PlayerSettings.Android.targetArchitectures=arch;
+                Need(PlayerSettings.Android.targetArchitectures==arch);
                 PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{api});
                 var actual=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
                 Need(actual.Length==1 && actual[0]==api);
