@@ -33,6 +33,8 @@
 - **G4 RETRY** [48192406698](https://github.com/alwansan/raf/actions/runs/48192406698) attempt1/job147923367449 أُلغي قبل التنفيذ، السبب غير مثبت، guard48192406701/48192406617 PASS. [الإيصال](sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-cancelled-48192406698-attempt1.json)؛ إعادة المهمة وحدها مقبولة job147927765345 جارٍ عند الرصد.
 - **G4 PREPARED** [حدود الإحالات الخارجية](sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-prepared.json): إثبات سابق 6,520/6,520 reciprocal في 47648827119؛ 18 ضابطًا جديدًا و31 إحالة خارجية موجودة (18 type2/13 type3) من 192 مستندًا/3 مشاهد. exact GUID/fileID/type trace/meta/header، type3 opaque ما عدا هوية script السابقة؛ لا توسيع frontier أو تحميل مشهد أو ادعاء runtime. لا إنتاج أو XAPK.
 
+- **G4 Depth PREPARED** [تمييز الإحالات الثلاث](sessions/20261209-depth-argument-boundary-prepared.json): replay 47101535169، 10+15 ضابطًا، 3 إحالات مبهمة، Assembly-CSharp الأصلية 3,211,776B فقط؛ exact Unity Object lifecycle/equality/direct وMaterial cast عند مدخل غير متفرع؛ لا تشغيل DLL أو رسم/دمج. G4 attempt2 بلغ التصدير، SH48193990390 pending وguard48193990269/48193990245 PASS. لا تكرار Unity.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
