@@ -32,6 +32,13 @@ def history():
     need(rows[VIEW]["candidate"]["exact_white"]==rows[VIEW]["candidate"]["chromatic"]==0)
     return p["stage_observation"],g
 
+def actual_history():
+    history()
+    p=load(Path("clients/WHITE_MESH/actual-48358788589.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+         (48358788589,148499261519,"54e61d634e6341b7c57920a040e62ee7b8cfc5a6","success",7,4))
+    need(p["cleanup_success"] and q["status"]=="AUTHORED_WM02_CASE2_BLACK_ROUTE_CONTROLS" and q["controls"]==4 and q["errors"]==q["failures"]==0 and not q["actual_route_capture"])
+
 def stage_player(out):
     history();route.actual_history();route.stage(out,view_index=VIEW)
     p=out/prior.PLAYER;s=p.read_text()
@@ -70,15 +77,15 @@ def main():
     for k in ("out","stage","plan","guest","observed","bundle-verify","aba-prepare","build","thread","apk","decoder","player-stage","layer"):
         p.add_argument("--"+k,type=Path)
     p.add_argument("--run-id");p.add_argument("--trial",type=int,default=TRIAL);a=p.parse_args()
-    if a.mode=="stage-player":stage_player(a.player_stage);return 0
-    if a.mode=="prepare":scope_gate(a);route.prepare(a,case_index=CASE);return 0
+    if a.mode=="stage-player":actual_history();stage_player(a.player_stage);return 0
+    if a.mode=="prepare":actual_history();scope_gate(a);route.prepare(a,case_index=CASE);return 0
     q=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,case_index=CASE,actual_guest_draw=False,actual_route_capture=False,original_engine_selection_verified=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False,original_payload_exported=False)
     if a.mode=="controls":
         r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
         q.update(status="AUTHORED_WM02_CASE2_BLACK_ROUTE_CONTROLS" if r.wasSuccessful() else "INCONCLUSIVE",controls=r.testsRun,errors=len(r.errors),failures=len(r.failures))
     else:
         try:
-            g=scope_gate(a)
+            actual_history();g=scope_gate(a)
             with (a.guest/"case2-route-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
                 route.verify(a,q,case_index=CASE,view_index=VIEW,historical=g)
             q["actual_route_capture"]=q["actual_candidate_pair_observed"]
