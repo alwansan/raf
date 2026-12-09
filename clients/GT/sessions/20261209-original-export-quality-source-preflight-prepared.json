@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_QUALITY_SOURCE_BOUNDARY_PREFLIGHT",
+  "date": "2026-12-09",
+  "base": "a87be0fcaf176b39b09113a7d2cdc8122952e792",
+  "prior_failed_run": 48258808552,
+  "prior_failed_receipt": "clients/GT/sessions/20261209-original-export-quality-settings-inconclusive-48258808552.json",
+  "prior_failed_blob": "270e8c81a32361c5dfcf262544b080393bf2735f",
+  "source": "scripts/gt_original_export_quality_settings.py",
+  "source_blob": "d9aa8eeaf8c6ae4c9bc0524bad1be1a29bb49752",
+  "workflow": ".github/workflows/raft-gt-export-quality-source-preflight.yml",
+  "planned_prior_controls": 32,
+  "planned_new_controls": 6,
+  "original_source_bytes": 1914356,
+  "scope": "Split source data authentication and prior receipt replay from export YAML. Fixed safe stage/code whitelist, 6 new controls. Fetch only pinned globalgamemanagers; classify exact source tier-name availability/uniqueness and 16 scalar fields without values. No full export retry, no source cause assumed, no production edit.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

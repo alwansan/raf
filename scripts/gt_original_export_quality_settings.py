@@ -106,23 +106,66 @@ def compare(a,b):
         export_default_map_present="m_PerPlatformDefaultQuality" in b,
         comparison_is_serialized_not_runtime=True,**FLAGS)
 
-def observe(source,zip2,project,prior):
-    pin(source)
-    r=manifest(zip2);need(r.get("Raft_Data/globalgamemanagers",())[1:]==fingerprint(source),"manifest_owner")
+STAGES=("args","source_pin","manifest_owner","source_class47","prior_source_replay","source_tier_schema",
+        "export_file","export_read_pin","export_yaml","export_tier_schema","comparison","rehash","output_scope","output")
+CODES=frozenset(("source_file","source_sha","manifest_owner","source_class47","prior_source_replay",
+    "quality_levels","quality_count","quality_name","duplicate_quality_name","quality_index",
+    "quality_schema","quality_population","quality_level_schema","anisotropy_enum","platform_map_shape",
+    "platform_bound","platform_key","export_file","export_read_pin","export_bound","yaml_header",
+    "yaml_class","yaml_single_document","export_shape","yaml_alias","yaml_duplicate_or_nonstring_key",
+    "export_rehash","args","output_scope"))
+
+def diagnostic(stage,e):
+    need(stage in STAGES,"diagnostic_stage")
+    code=e.args[0] if isinstance(e,ValueError) and len(e.args)==1 and type(e.args[0]) is str and e.args[0] in CODES else "unclassified"
+    return stage+":"+code
+
+def source_data(source,zip2,prior,mark):
+    mark("source_pin");pin(source)
+    mark("manifest_owner");r=manifest(zip2)
+    need(r.get("Raft_Data/globalgamemanagers",())[1:]==fingerprint(source),"manifest_owner")
+    mark("source_class47")
     import UnityPy
     with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
         env=UnityPy.load(str(source));objects=[o for o in env.file.objects.values() if int(o.type)==47]
         need(len(objects)==1 and objects[0].type.name=="QualitySettings","source_class47")
         a=objects[0].read_typetree();del env
+    mark("prior_source_replay")
     old=json.loads(prior.read_text(encoding="utf-8"))
     expected=summarize(a);expected.update(source_rehashed=True,source_bytes=1914356,quality_objects=1)
     need(old["run"]==48204153247 and old["conclusion"]=="success" and old["independent_aggregate_pass"] is True and old["private_cleanup_pass"] is True and old["observed"]==expected,"prior_source_replay")
-    p=project/"ProjectSettings/QualitySettings.asset";safe(p)
+    return a
+
+def source_preflight(a):
+    # Diagnostic only: report shape and bounded scalar admissions without
+    # exposing names or original values; a bad name schema remains unknown.
+    rows=a.get("m_QualitySettings")
+    need(type(rows) is list and 1<=len(rows)<=64 and all(type(x) is dict for x in rows),"quality_levels")
+    names=[x.get("name") for x in rows]
+    valid=[n for n in names if type(n) is str and 0<len(n)<=256]
+    absent=sum("name" not in x for x in rows)
+    matrix=[]
+    for k in FIELDS:
+        present=sum(k in x for x in rows)
+        admitted=sum(k in x and scalar(x[k],k) is not None for x in rows)
+        matrix.append([len(rows)-present,present-admitted,admitted])
+    return dict(status="OBSERVED_ORIGINAL_QUALITY_SOURCE_PREFLIGHT",
+                source_tiers=len(rows),source_name_counts=[absent,len(rows)-absent-len(valid),len(valid)],
+                distinct_valid_names=len(set(valid)),source_name_join_admitted=len(valid)==len(rows)==len(set(valid)),
+                field_columns=list(FIELDS),field_category_columns=["missing","unadmitted","admitted"],field_counts=matrix,
+                source_prior_replayed=True,**FLAGS)
+
+def observe(source,zip2,project,prior,mark):
+    a=source_data(source,zip2,prior,mark)
+    mark("source_tier_schema");levels(a)
+    mark("export_file");p=project/"ProjectSettings/QualitySettings.asset";safe(p)
     need(p.is_file() and 0<p.stat().st_size<=1024*1024,"export_file")
-    fp=fingerprint(p);raw=p.read_bytes()
+    mark("export_read_pin");fp=fingerprint(p);raw=p.read_bytes()
     need(len(raw)==fp[0] and __import__("hashlib").sha256(raw).hexdigest()==fp[1],"export_read_pin")
-    q=compare(a,exported(raw))
-    pin(source);need(fingerprint(p)==fp,"export_rehash")
+    mark("export_yaml");b=exported(raw)
+    mark("export_tier_schema");levels(b)
+    mark("comparison");q=compare(a,b)
+    mark("rehash");pin(source);need(fingerprint(p)==fp,"export_rehash")
     q.update(source_prior_replayed=True,source_rehashed=True,export_quality_file_rehashed=True,export_quality_file_unchanged=True)
     return q
 
@@ -181,20 +224,48 @@ class Controls(unittest.TestCase):
     def test_scope(self):
         q=compare(self.sample(),self.sample());self.assertTrue(all(q[k] is False for k in FLAGS))
 
+
+    def test_preflight_shape(self):
+        q=source_preflight(self.sample());self.assertEqual(q["source_name_counts"],[0,0,2]);self.assertTrue(q["source_name_join_admitted"]);self.assertEqual(q["field_counts"][0],[0,0,2])
+    def test_preflight_missing_name(self):
+        a=self.sample();del a["m_QualitySettings"][0]["name"]
+        q=source_preflight(a);self.assertEqual(q["source_name_counts"],[1,0,1]);self.assertFalse(q["source_name_join_admitted"])
+    def test_preflight_duplicate_name(self):
+        a=self.sample();a["m_QualitySettings"][1]["name"]="private_A"
+        q=source_preflight(a);self.assertEqual(q["distinct_valid_names"],1);self.assertFalse(q["source_name_join_admitted"])
+    def test_preflight_scalar_partition(self):
+        a=self.sample();a["m_QualitySettings"][0]["anisotropicTextures"]="private"
+        q=source_preflight(a);self.assertEqual(q["field_counts"][0],[0,1,1]);self.assertNotIn("private",json.dumps(q))
+    def test_safe_diagnostic_code(self):
+        self.assertEqual(diagnostic("export_yaml",ValueError("yaml_header")),"export_yaml:yaml_header")
+        self.assertEqual(diagnostic("export_yaml",ValueError("private")),"export_yaml:unclassified")
+    def test_safe_diagnostic_exception(self):
+        self.assertEqual(diagnostic("source_class47",RuntimeError("private")),"source_class47:unclassified")
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true")
+    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--source-preflight",action="store_true")
     for k in ("source","zip2","project","prior","output"):p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     if a.selftest:
         r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
         if r.wasSuccessful():print("GT_EXPORT_QUALITY_SETTINGS_CONTROLS_PASS="+str(r.testsRun))
         return 0 if r.wasSuccessful() else 2
+    stage="args"
+    def mark(s):
+        nonlocal stage
+        stage=s
     try:
-        need(all(getattr(a,k) is not None for k in ("source","zip2","project","prior","output")),"args")
-        q=observe(a.source,a.zip2,a.project,a.prior)
-        safe(a.output);need(not a.output.is_relative_to(a.project),"output_scope")
+        need(all(getattr(a,k) is not None for k in ("source","zip2","prior","output")) and ((a.project is None)==a.source_preflight),"args")
+        if a.source_preflight:
+            data=source_data(a.source,a.zip2,a.prior,mark)
+            mark("source_tier_schema");q=source_preflight(data)
+            mark("rehash");pin(a.source);q.update(source_rehashed=True,source_bytes=1914356)
+        else:q=observe(a.source,a.zip2,a.project,a.prior,mark)
+        mark("output_scope");safe(a.output)
+        need(not a.output.is_relative_to(a.zip2) and (a.project is None or not a.output.is_relative_to(a.project)),"output_scope")
+        mark("output")
         with a.output.open("x",encoding="utf-8") as out:json.dump(q,out,sort_keys=True)
         print("GT_EXPORT_QUALITY_SETTINGS "+json.dumps(q,sort_keys=True));return 0
     except Exception as e:
-        print("GT_EXPORT_QUALITY_SETTINGS_INCONCLUSIVE="+type(e).__name__);return 2
+        print("GT_EXPORT_QUALITY_SETTINGS_INCONCLUSIVE="+diagnostic(stage,e));return 2
 if __name__=="__main__":raise SystemExit(main())

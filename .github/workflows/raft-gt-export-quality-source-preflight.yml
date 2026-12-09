@@ -1,0 +1,101 @@
+name: GT original QualitySettings source boundary preflight (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-export-quality-source-preflight.yml
+permissions:
+  contents: read
+jobs:
+  quality-source-preflight:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_original_global_quality_aniso.py
+            /scripts/gt_original_export_quality_settings.py
+            /scripts/gt_zip2_payloads.py
+            /clients/GT/sessions/20261209-original-global-quality-aniso-actual-48204153247.json
+            /clients/GT/sessions/20261209-original-export-quality-settings-inconclusive-48258808552.json
+      - name: Admit actual inconclusive export and exercise safe stage reporting
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-original-global-quality-aniso-actual-48204153247.json)" = 17a81262e7aec9136af46caae518fec4ee55fcc4
+          test "$(git hash-object clients/GT/sessions/20261209-original-export-quality-settings-inconclusive-48258808552.json)" = 270e8c81a32361c5dfcf262544b080393bf2735f
+          test "$(git hash-object scripts/gt_original_export_quality_settings.py)" = d9aa8eeaf8c6ae4c9bc0524bad1be1a29bb49752
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261209-original-export-quality-settings-inconclusive-48258808552.json").read_text())
+          assert r["run"]==48258808552 and r["conclusion"]=="failure" and r["actual_export_completed"] and r["private_cleanup_pass"]
+          assert r["failed_step"]==11 and r["diagnostic"]=="ValueError" and not r["internal_cause_verified"] and not r["comparison_observed"]
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -B -m scripts.gt_original_global_quality_aniso --selftest
+          python3 -B -m scripts.gt_original_export_quality_settings --selftest
+      - name: Obtain only immutable original globalgamemanagers and manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-global-quality-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers
+      - name: Replay exact original source boundary and classify only source tier schema
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/gt-quality-source-safe"
+          python3 -B -m scripts.gt_original_export_quality_settings --source-preflight \
+            --source "$GITHUB_WORKSPACE/gt-global-quality-zip2/Raft/Raft_Data/globalgamemanagers" \
+            --zip2 "$GITHUB_WORKSPACE/gt-global-quality-zip2" \
+            --prior "$GITHUB_WORKSPACE/clients/GT/sessions/20261209-original-global-quality-aniso-actual-48204153247.json" \
+            --output "$RUNNER_TEMP/gt-quality-source-safe/result.json"
+      - name: Independently verify source-only bounded partition
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-quality-source-safe/result.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_QUALITY_SOURCE_PREFLIGHT"
+          assert q["source_tiers"]==5 and q["source_bytes"]==1914356 and q["source_prior_replayed"] and q["source_rehashed"]
+          c=q["source_name_counts"];assert len(c)==3 and sum(c)==5 and all(type(v) is int and v>=0 for v in c)
+          assert 0<=q["distinct_valid_names"]<=c[2]
+          assert q["source_name_join_admitted"] is (q["distinct_valid_names"]==c[2]==5)
+          assert len(q["field_columns"])==len(q["field_counts"])==16
+          assert all(len(v)==3 and sum(v)==5 and all(type(n) is int and n>=0 for n in v) for v in q["field_counts"])
+          assert all(q[k] is False for k in ("runtime_quality_selection_verified","original_runtime_sampler_verified","production_setting_changed","original_identifiers_exported","original_payload_exported","unity","production","device","XAPK"))
+          print("GT_QUALITY_SOURCE_PREFLIGHT_INDEPENDENT_PASS")
+          PY
+      - name: Scrub private original owner
+        if: always()
+        run: |
+          rm -rf -- gt-global-quality-zip2
+          test ! -e gt-global-quality-zip2
+          echo GT_QUALITY_SOURCE_PREFLIGHT_PRIVATE_CLEANUP_PASS
+      - name: Publish only safe source aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-quality-source-preflight-safe
+          path: ${{ runner.temp }}/gt-quality-source-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

@@ -196,6 +196,10 @@
 - **G5/P08 volumetric topology PREPARED** [الإيصال](sessions/20261209-original-volumetric-topology-prepared.json):28 retained+10 new controls،14 source owners/488439356B و165 Shader48،3 public exact names،مقارنة upstream منفصل عن candidate المشتق (BilateralBlur pass12 authored)،ordered topology + explicit states/names عند التطابق فقط،ordinal12 ليس program parity. CPU فقط،لا full export/Unity أو تثبيت جديد أو إنتاج/game/device/XAPK. G0–G6 مفتوحة.
 
 
+- **G2/G6 QualitySettings INCONCLUSIVE** [48258808552/job148147134389](https://github.com/alwansan/raf/actions/runs/48258808552)،headc84d385، [الإيصال](sessions/20261209-original-export-quality-settings-inconclusive-48258808552.json):13+19 controls PASS،134/7532909297B وfull export step10 PASS،step11 ValueError،independent/publish skipped،cleanup/guards PASS. السبب الداخلي غير مثبت،لا نتيجة مقارنة.
+- **G2/G6 source boundary PREPARED** [الإيصال](sessions/20261209-original-export-quality-source-preflight-prepared.json):6 ضوابط جديدة+32 retained،fixed stage/code دون private errors،فصل source authentication/prior replay عن YAML،owner واحد1914356B و5 tiers/16 fields،source schema/unique name partition بلا قيم. لا إعادة full export أو افتراض سبب أو تعديل quality/game/device/XAPK. G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
