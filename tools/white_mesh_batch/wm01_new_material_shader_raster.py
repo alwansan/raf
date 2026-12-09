@@ -248,7 +248,7 @@ def main():
         r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
         o=dict(status="AUTHORED_NEW_MATERIAL_RASTER_CONTROLS" if r.wasSuccessful() else "INCONCLUSIVE",controls=r.testsRun,errors=len(r.errors),failures=len(r.failures),actual_player_build=False,actual_guest=False,actual_engine_selected_module_pairs_verified=False,game_runtime=False,XAPK=False)
     else:
-        o=dict(status="INCONCLUSIVE",phase="history",case_index=a.case_index,game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,original_lighting_verified=False,actual_engine_selected_module_pairs_verified=False,original_payload_exported=False,production_modified=False,XAPK=False)
+        o=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,case_index=a.case_index,game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,original_lighting_verified=False,actual_engine_selected_module_pairs_verified=False,original_payload_exported=False,production_modified=False,XAPK=False)
         try:
             if a.mode=="prepare":prepare(a);return 0
             if a.mode=="aggregate":aggregate(a,o)
