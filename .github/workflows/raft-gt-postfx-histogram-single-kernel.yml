@@ -1,0 +1,186 @@
+name: GT one-kernel EyeHistogram exact gather Android Vulkan bundle (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-histogram-single-kernel.yml
+permissions:
+  contents: read
+jobs:
+  postfx-histogram-single-kernel:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 60
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_POSTFX_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_postfx_histogram_android_bundle/
+            /tools/gt_postfx_histogram_single_kernel/
+            /clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json
+            /clients/GT/sessions/20261209-postfx-histogram-kernel-source-diagnostic-actual-48233131069.json
+            /clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json
+            /tools/gt_postfx_vendor_android_bundle/
+            /clients/GT/sessions/20261202-postfx-histogram/actual-46813075704.json
+            /clients/GT/sessions/20261209-postfx-native-integration-actual-48230425599.json
+            /scripts/
+            /config/postfx-v1-shader-sources.json
+            /clients/GT/sessions/20261209-original-postfx-managed-find-actual-48224251159.json
+            /clients/GT/sessions/20261209-original-postfx-same-export-transaction-actual-48220426484.json
+      - name: Admit actual prior source and integration receipts and bounded decoder controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json)" = 182e388a687de63ed286e02ef39a13447c47936d
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-kernel-source-diagnostic-actual-48233131069.json)" = 82eecbfefe91db38e3f8431d2db1edb511fb310a
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json)" = 6e3ccec7eb792cf814a09e1d871af48f2dbf911f
+          test "$(git hash-object tools/gt_postfx_histogram_android_bundle/audit.py)" = f085e44e45fa1a97e6e23903d04085397ef5bc03
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json"))
+          assert r["run"]==48245809045 and r["conclusion"]=="success" and r["independent_aggregate_pass"] and r["private_cleanup_pass"]
+          assert r["observed"]["original_vendor_exact_cases"]==4 and r["observed"]["original_roundtrip_exact_cases"]==4 and r["public_preflight"]["public_exact_authored_cases"]==4
+          r=json.load(open("clients/GT/sessions/20261209-postfx-histogram-kernel-source-diagnostic-actual-48233131069.json"))
+          assert r["conclusion"]=="success" and r["observed"]["original_kernel_count"]==1 and r["observed"]["exact_vendor_name_counts"]==[1,0]
+          r=json.load(open("clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json"))
+          assert r["conclusion"]=="success" and r["observed"]["flow"]["reset_precedes_every_normal_dispatch_entry"]
+          assert r["observed"]["literal_counts"][-1]==0
+          PY
+          python3 -B -m tools.gt_postfx_histogram_single_kernel.audit selftest
+          test "$(git hash-object scripts/restore_postfx_compute.py)" = c1736a6810389c783e9cfc5adb8027c968a032d1
+          test "$(git hash-object scripts/restore_postfx_shaders.py)" = 44f8b44be9e52e49eee0fd1b4840676a08c98f8f
+          test "$(git hash-object scripts/restore_tmp_shaders.py)" = 2e7d4324320faf130559f4b23148fc0f4faa598c
+          test "$(git hash-object config/postfx-v1-shader-sources.json)" = b5fbb035c537c94e6ddd80d17e1960587a5ebedc
+          test "$(git hash-object scripts/gt_decode_smolv.cpp)" = 4d6abc4ebab4b721f2e823895e15702535844256
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object clients/GT/sessions/20261202-postfx-histogram/actual-46813075704.json)" = 0f2c2abd51c55256bb037df781f006aa7c197aa0
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-native-integration-actual-48230425599.json)" = 567aa4d509d3f3d62e8e6a5d1833c4b5000631f1
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -B -m tools.gt_postfx_histogram_android_bundle.audit selftest
+          bash -n tools/gt_postfx_histogram_android_bundle/private-editor.sh
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261202-postfx-histogram/actual-46813075704.json"))
+          assert r["run"]==46813075704 and r["conclusion"]=="success" and r["vendor_verification"]["compute_kernels"]==2
+          r=json.load(open("clients/GT/sessions/20261209-postfx-native-integration-actual-48230425599.json"))
+          assert r["run"]==48230425599 and r["conclusion"]=="success" and r["total_passed"]==39 and r["native_source_wired"]
+          PY
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends spirv-tools g++
+          smolv="$RUNNER_TEMP/gt-postfx-histogram-smolv"
+          mkdir "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+      - name: Require existing scoped Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_POSTFX_ACTIVATION_INPUTS_MISSING
+            exit 2
+          fi
+      - name: Prepare pinned Android editor image and private log wrapper
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/postfx-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/postfx-docker"
+          cp tools/gt_postfx_histogram_android_bundle/private-editor.sh "$RUNNER_TEMP/postfx-docker/"
+          cat > "$RUNNER_TEMP/postfx-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 180s docker build --pull=false --tag raft-gt-postfx-histogram-bundle:local "$RUNNER_TEMP/postfx-docker" > "$RUNNER_TEMP/postfx-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-gt-postfx-histogram-bundle:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+      - name: Stage authenticated public histogram with only extra kernel pragma disabled and authored meta
+        id: stage
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_postfx_histogram_single_kernel.audit stage --project gt-postfx-histogram-project --private gt-postfx-histogram-private --run-id "$GT_POSTFX_RUN_ID"
+      - name: Compile compute asset bundle only using Android Vulkan
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-postfx-histogram-bundle:local
+          projectPath: gt-postfx-histogram-project
+          targetPlatform: Android
+          buildMethod: RaftGT.PostfxHistogramBundle.Validate
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_POSTFX_RUN_ID }}
+      - name: Independently verify editor result, staged bytes and serialized Vulkan compute modules
+        if: always() && steps.stage.outcome == 'success'
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-postfx-histogram-project gt-postfx-histogram-private
+          python3 -B -m tools.gt_postfx_histogram_single_kernel.audit verify --project gt-postfx-histogram-project --private gt-postfx-histogram-private --run-id "$GT_POSTFX_RUN_ID" --decoder "$RUNNER_TEMP/gt-postfx-histogram-smolv/decode" --prior clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json --out "$RUNNER_TEMP/postfx-histogram-single-kernel-safe.json"
+          test '${{ steps.unity.outcome }}' = success
+      - name: Independently require exact one-kernel gather module and authored import identity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"postfx-histogram-single-kernel-safe.json").read_text())
+          assert q["status"]=="OBSERVED_POSTFX_HISTOGRAM_SINGLE_KERNEL_EXACT_GATHER"
+          assert q["kernelsBefore"]==q["kernelsAfter"]==q["serialized_kernels"]==q["serialized_class72"]==1
+          assert q["authoredIdentityBefore"] and q["authoredIdentityAfter"] and q["authored_local_file_id"]==7200000
+          assert q["staged_files_unchanged"]==18 and q["pragma_only_source_delta"] and q["gather_module_exact"]
+          assert q["vulkan_module"]["sha256"]=="9397bc6af24e1681335a5d76f4fce520a2fb964744c33be0930e76dccb85b9d7"
+          assert q["vulkan_module"]["bytes"]==6100 and q["vulkan_module"]["group"]==[16,16,1] and q["vulkan_module"]["validator_exit"]==0
+          assert q["source_numeric_prior_run"]==48245809045 and q["source_numeric_prior_exact_cases"]==4
+          assert all(q[k] is False for k in ("original_guid_verified","original_runtime_verified","original_program_equivalence","device","production","XAPK"))
+          print("GT_HISTOGRAM_SINGLE_KERNEL_INDEPENDENT_PASS")
+          PY
+      - name: Scrub private project, bundle and logs
+        if: always()
+        run: |
+          sudo rm -rf gt-postfx-histogram-project gt-postfx-histogram-private
+          rm -rf "$RUNNER_TEMP/postfx-docker" "$RUNNER_TEMP/gt-postfx-histogram-smolv"
+          rm -f "$RUNNER_TEMP/postfx-image-pull.log" "$RUNNER_TEMP/postfx-image-build.log"
+          docker image rm raft-gt-postfx-histogram-bundle:local >/dev/null 2>&1 || true
+          test ! -e gt-postfx-histogram-project && test ! -e gt-postfx-histogram-private
+          echo GT_POSTFX_HISTOGRAM_ANDROID_CLEANUP_PASS
+      - name: Publish only safe aggregate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-postfx-histogram-single-kernel-safe
+          path: ${{ runner.temp }}/postfx-histogram-single-kernel-safe.json
+          if-no-files-found: warn
+          retention-days: 14

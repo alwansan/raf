@@ -1,0 +1,408 @@
+{
+  "status": "ACTUAL_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON_PASS",
+  "date": "2026-12-09",
+  "run": 48245809045,
+  "job": 148103870723,
+  "head": "02e3e44ea5dc865b1e9259a09dbecfe0dbac8ada",
+  "artifact": 16257635195,
+  "conclusion": "success",
+  "controls_passed": [
+    3,
+    8,
+    12,
+    8
+  ],
+  "native_canary_cases": 4,
+  "native_canary_exact_bins": 256,
+  "plan_guard": 48245809107,
+  "runner_guard": 48245809161,
+  "guards_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "android_device": false,
+    "comparison_cases": [
+      {
+        "case": 0,
+        "height": 16,
+        "initial": 0,
+        "original_delta": 11428,
+        "original_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_roundtrip": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_vendor": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "public_reference": {
+          "actual_bins_sha256": "302ba464ac8dc99345c90980f7d641bf94aefd3b87ccec833a35bc8bb7bd9e4b",
+          "actual_delta": 11428,
+          "authored_bins_sha256": "302ba464ac8dc99345c90980f7d641bf94aefd3b87ccec833a35bc8bb7bd9e4b",
+          "authored_delta": 11428,
+          "case": 0,
+          "inputs": [
+            16,
+            16,
+            0,
+            0
+          ],
+          "public_vs_authored": {
+            "different_bins": 0,
+            "max_absolute_difference": 0,
+            "sum_absolute_difference": 0
+          }
+        },
+        "roundtrip_delta": 11428,
+        "roundtrip_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "seed": 0,
+        "vendor_delta": 11428,
+        "width": 16
+      },
+      {
+        "case": 1,
+        "height": 19,
+        "initial": 0,
+        "original_delta": 14396,
+        "original_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_roundtrip": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_vendor": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "public_reference": {
+          "actual_bins_sha256": "4e39eeb091ff1fa4d00559b0553877ee02a557a1943f65bad6c5640e1b04f6fa",
+          "actual_delta": 14396,
+          "authored_bins_sha256": "4e39eeb091ff1fa4d00559b0553877ee02a557a1943f65bad6c5640e1b04f6fa",
+          "authored_delta": 14396,
+          "case": 1,
+          "inputs": [
+            17,
+            19,
+            1,
+            0
+          ],
+          "public_vs_authored": {
+            "different_bins": 0,
+            "max_absolute_difference": 0,
+            "sum_absolute_difference": 0
+          }
+        },
+        "roundtrip_delta": 14396,
+        "roundtrip_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "seed": 1,
+        "vendor_delta": 14396,
+        "width": 17
+      },
+      {
+        "case": 2,
+        "height": 16,
+        "initial": 0,
+        "original_delta": 22846,
+        "original_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_roundtrip": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_vendor": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "public_reference": {
+          "actual_bins_sha256": "8359521b4651a0d81a7255c58aced913d24ebba9e573503aae229285dfea26dc",
+          "actual_delta": 22846,
+          "authored_bins_sha256": "8359521b4651a0d81a7255c58aced913d24ebba9e573503aae229285dfea26dc",
+          "authored_delta": 22846,
+          "case": 2,
+          "inputs": [
+            32,
+            16,
+            2,
+            0
+          ],
+          "public_vs_authored": {
+            "different_bins": 0,
+            "max_absolute_difference": 0,
+            "sum_absolute_difference": 0
+          }
+        },
+        "roundtrip_delta": 22846,
+        "roundtrip_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "seed": 2,
+        "vendor_delta": 22846,
+        "width": 32
+      },
+      {
+        "case": 3,
+        "height": 19,
+        "initial": 7,
+        "original_delta": 14396,
+        "original_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_roundtrip": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "original_vs_vendor": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "public_reference": {
+          "actual_bins_sha256": "6bc94655e566522b16d68754b9eede5d2b7551bc624b595c9503a6c54c2f8b24",
+          "actual_delta": 14396,
+          "authored_bins_sha256": "6bc94655e566522b16d68754b9eede5d2b7551bc624b595c9503a6c54c2f8b24",
+          "authored_delta": 14396,
+          "case": 3,
+          "inputs": [
+            17,
+            19,
+            1,
+            7
+          ],
+          "public_vs_authored": {
+            "different_bins": 0,
+            "max_absolute_difference": 0,
+            "sum_absolute_difference": 0
+          }
+        },
+        "roundtrip_delta": 14396,
+        "roundtrip_vs_authored_public": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        },
+        "seed": 1,
+        "vendor_delta": 14396,
+        "width": 17
+      }
+    ],
+    "cpu_vulkan": true,
+    "dispatches": 12,
+    "exact_original_kernel": 1,
+    "explicit_original_binding_join": true,
+    "official_prior_module_sha_verified": true,
+    "original_objects_authenticated": 9,
+    "original_roundtrip_exact_cases": 4,
+    "original_runtime_verified": false,
+    "original_vendor_exact_cases": 4,
+    "production": false,
+    "public_four_descriptor_map": true,
+    "public_oracle_run": 48244521667,
+    "public_preflight_replayed": true,
+    "public_sampler_bound": true,
+    "public_word_layout": {
+      "all_nested_offsets_zero": true,
+      "root_member_offset": 0,
+      "runtime_stride": 4,
+      "signed": false,
+      "storage_class": "UniformBufferBlock",
+      "word_bits": 32,
+      "wrappers": [
+        "struct",
+        "array1"
+      ]
+    },
+    "public_word_stride4": true,
+    "source_owners": 3,
+    "source_rehashed": true,
+    "status": "OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON",
+    "whole_program_equivalence": false
+  },
+  "public_preflight": {
+    "XAPK": false,
+    "case_rows": [
+      {
+        "actual_bins_sha256": "302ba464ac8dc99345c90980f7d641bf94aefd3b87ccec833a35bc8bb7bd9e4b",
+        "actual_delta": 11428,
+        "authored_bins_sha256": "302ba464ac8dc99345c90980f7d641bf94aefd3b87ccec833a35bc8bb7bd9e4b",
+        "authored_delta": 11428,
+        "case": 0,
+        "inputs": [
+          16,
+          16,
+          0,
+          0
+        ],
+        "public_vs_authored": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        }
+      },
+      {
+        "actual_bins_sha256": "4e39eeb091ff1fa4d00559b0553877ee02a557a1943f65bad6c5640e1b04f6fa",
+        "actual_delta": 14396,
+        "authored_bins_sha256": "4e39eeb091ff1fa4d00559b0553877ee02a557a1943f65bad6c5640e1b04f6fa",
+        "authored_delta": 14396,
+        "case": 1,
+        "inputs": [
+          17,
+          19,
+          1,
+          0
+        ],
+        "public_vs_authored": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        }
+      },
+      {
+        "actual_bins_sha256": "8359521b4651a0d81a7255c58aced913d24ebba9e573503aae229285dfea26dc",
+        "actual_delta": 22846,
+        "authored_bins_sha256": "8359521b4651a0d81a7255c58aced913d24ebba9e573503aae229285dfea26dc",
+        "authored_delta": 22846,
+        "case": 2,
+        "inputs": [
+          32,
+          16,
+          2,
+          0
+        ],
+        "public_vs_authored": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        }
+      },
+      {
+        "actual_bins_sha256": "6bc94655e566522b16d68754b9eede5d2b7551bc624b595c9503a6c54c2f8b24",
+        "actual_delta": 14396,
+        "authored_bins_sha256": "6bc94655e566522b16d68754b9eede5d2b7551bc624b595c9503a6c54c2f8b24",
+        "authored_delta": 14396,
+        "case": 3,
+        "inputs": [
+          17,
+          19,
+          1,
+          7
+        ],
+        "public_vs_authored": {
+          "different_bins": 0,
+          "max_absolute_difference": 0,
+          "sum_absolute_difference": 0
+        }
+      }
+    ],
+    "device": false,
+    "dispatches": 4,
+    "exact_prior_module_sha_verified": true,
+    "layout": {
+      "all_nested_offsets_zero": true,
+      "root_member_offset": 0,
+      "runtime_stride": 4,
+      "signed": false,
+      "storage_class": "UniformBufferBlock",
+      "word_bits": 32,
+      "wrappers": [
+        "struct",
+        "array1"
+      ]
+    },
+    "oracle_run": 48244521667,
+    "original_source_read": false,
+    "prior_run": 48232967195,
+    "production": false,
+    "public_exact_authored_cases": 4,
+    "public_four_descriptor_map": true,
+    "status": "OBSERVED_PUBLIC_HISTOGRAM_WORD_ABI_AND_NUMERIC"
+  },
+  "android_bundle": {
+    "XAPK": false,
+    "bundle_bytes": 2885,
+    "bundle_sha256": "19d1b56e90a2774e5e23de3bdf899969ae3f2cee22085489f4d523058460940c",
+    "device": false,
+    "editor_child_exit": 0,
+    "editor_phase": "complete",
+    "game_runtime_verified": false,
+    "kernelsAfter": 2,
+    "kernelsBefore": 2,
+    "log_error_lines": 0,
+    "original_guid_verified": false,
+    "original_program_equivalence": false,
+    "postErrors": 0,
+    "preErrors": 0,
+    "production": false,
+    "resourceAfter": true,
+    "resourceBefore": true,
+    "serialized_class72": 1,
+    "serialized_kernels": 2,
+    "staged_files_unchanged": 17,
+    "status": "OBSERVED_POSTFX_HISTOGRAM_ANDROID_BUNDLE",
+    "vulkan_modules": [
+      {
+        "bytes": 6100,
+        "encoding": "raw_spirv",
+        "group": [
+          16,
+          16,
+          1
+        ],
+        "sha256": "9397bc6af24e1681335a5d76f4fce520a2fb964744c33be0930e76dccb85b9d7",
+        "validator_exit": 0
+      },
+      {
+        "bytes": 1408,
+        "encoding": "raw_spirv",
+        "group": [
+          16,
+          1,
+          1
+        ],
+        "sha256": "5b7ed66b5bc369ed60923c48963daa95cf19adf45f762431073268e5c45f0d81",
+        "validator_exit": 0
+      }
+    ]
+  },
+  "observed_dispatches": 16,
+  "comparison_bins_per_arm": 256,
+  "original_vendor_all_tested_bins_exact": true,
+  "original_roundtrip_all_tested_bins_exact": true,
+  "public_authored_all_tested_bins_exact": true,
+  "scope": "CPU Vulkan software ICD; exact public Android gather SPIR-V, original direct DXBC translation and HLSL roundtrip. Four authored input cases including nonzero initial. No all-input proof, actual game runtime, actual Android device, original compute GUID/import, or clear kernel admission.",
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

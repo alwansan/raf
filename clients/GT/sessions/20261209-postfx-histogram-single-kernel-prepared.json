@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_POSTFX_HISTOGRAM_SINGLE_KERNEL_EXACT_GATHER_IMPORT",
+  "date": "2026-12-09",
+  "base": "02e3e44ea5dc865b1e9259a09dbecfe0dbac8ada",
+  "workflow": ".github/workflows/raft-gt-postfx-histogram-single-kernel.yml",
+  "numeric_receipt": "clients/GT/sessions/20261209-postfx-histogram-numeric-comparison-actual-48245809045.json",
+  "numeric_receipt_blob": "182e388a687de63ed286e02ef39a13447c47936d",
+  "source_kernel_receipt": 48233131069,
+  "managed_flow_receipt": 48235477422,
+  "scope": "Original source has one kernel and public source two. Stage exact official source and includes privately; comment only unique extra clear pragma, retain gather and clear function bodies unchanged. Authored GUID and localID7200000 tested before and after Unity Android Vulkan asset bundle; original GUID not claimed. Verify one serialized class72 kernel KEyeHistogram 16x16x1, no variants/extra kernel, validated raw or decoded SPIR-V exact prior gather hash 6100 bytes, no acceptance if hash changes. Eight new controls plus eight historical; independent verification and cleanup. No ZIP2, original assets or native workflow changes, game/player/device/XAPK. Original consumer runtime alias/reset and original same-export identity still open.",
+  "planned_controls": [
+    8,
+    8
+  ],
+  "planned_kernel_count": 1,
+  "expected_gather_sha256": "9397bc6af24e1681335a5d76f4fce520a2fb964744c33be0930e76dccb85b9d7",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
