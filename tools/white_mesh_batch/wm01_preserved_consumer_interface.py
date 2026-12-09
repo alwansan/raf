@@ -60,7 +60,8 @@ def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None,witne
     need(len(passes)==len(rows)==7)
     tasks=[];pairs=[];ids=set();indices=set()
     if witness_plan is not None:
-        need(compose_hook is None and set(witness_plan)<=set(range(7)))
+        need(set(witness_plan)<=set(range(7)))
+        need(compose_hook is None or callable(compose_hook))
         need(0<sum(map(len,witness_plan.values()))<=160)
     for pi,(v,f,p,ov,of) in enumerate(rows):
         if witness_plan is None:
