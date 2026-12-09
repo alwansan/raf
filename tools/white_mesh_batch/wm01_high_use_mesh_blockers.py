@@ -89,7 +89,7 @@ def inspect_group(source,project,w,b,t,mk,matptr,selected,rt,rev,augmented):
     o.update(candidates=len(rows),distinct_source_meshes=len(geometries),missing_provider_count=len(missing),missing_provider_pinned_bytes=sum(source.records["Raft_Data/"+n][1] for n in missing))
     return dict(o),missing
 
-def inspect(project,w,t,key,matches,hits,stats,details,progress):
+def inspect(project,w,t,key,matches,hits,stats,details,progress,*,sample0_hook=None):
     source=details["source"];known=details["known_ordered"];exact=details["exact"]
     slots=Counter(k for _,row in hits.values() for _,k in row)
     choices=pre.prior.choose(matches,exact,known,slots)
@@ -165,7 +165,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
             if mk in wanted:groups[mk].append(i)
         for mk,ii in groups.items():rows[mk].append((sk,ii))
     ix=tx.resources.file_index(project,{rt[rk][0] for v in rows.values() for rk,_ in v})
-    missing=set();out=Counter();old_stream=source.stream;source.stream=lambda n:scope.staged_stream(source,n)
+    missing=set();out=Counter();sample0=None;old_stream=source.stream;source.stream=lambda n:scope.staged_stream(source,n)
     try:
         for i in SAMPLES:
             progress.update(phase="blocker_select_original_candidates",blocker_sample_index=i)
@@ -178,6 +178,8 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
                 if not group:out[prefix+"candidates"]=0;continue
                 counts,providers=inspect_group(source,project,w,b,t,mk,exact[mk],group,rt,rev,augmented)
                 missing|=providers
+                if i==0 and label=="original" and sample0_hook is not None:
+                    sample0=(mk,set(refs[mk]),tuple(group),set(providers),dict(counts))
                 for k,v in counts.items():out[prefix+k]=v
                 out["blocker_"+label+"_candidates"]+=counts["candidates"]
                 out["blocker_"+label+"_geometry_only_ready"]+=counts.get("geometry_only_ready",0)
@@ -185,6 +187,17 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
     finally:source.stream=old_stream
     need(out["blocker_original_candidates"]==6 and out["blocker_alternate_candidates"]<=6)
     out.update(blocker_distinct_missing_mesh_providers=len(missing),blocker_missing_mesh_provider_pinned_bytes=sum(source.records["Raft_Data/"+n][1] for n in missing),blocker_missing_mesh_providers_outside_prior_augmented=len(missing-augmented),blocker_missing_mesh_provider_bytes_outside_prior_augmented=sum(source.records["Raft_Data/"+n][1] for n in missing-augmented))
+    if sample0_hook is not None:
+        need(sample0 is not None)
+        mk,tex,selected,mesh_providers,counts=sample0
+        need(counts["geometry_blocked_provider"]==3 and counts["geometry_only_ready"]==0 and len(mesh_providers)==1 and not mesh_providers&augmented)
+        need(sum(source.records["Raft_Data/"+n][1] for n in mesh_providers)==218100736)
+        texture_providers=set()
+        for k in tex:
+            state,name,size=audit.payload_state(source.obj(k,"Texture2D").read(),source.records,lambda n,pin:audit.provider_state(folder,n,pin))
+            need(state=="stream_not_in_export_input" and name in augmented and size>0)
+            texture_providers.add(name)
+        sample0_hook(source,project,w,b,t,key,mk,tex,selected,mesh_providers,texture_providers,augmented)
     return dict(out,blocker_prior_augmented_scope_reidentified=True,blocker_prior_texture_identities_reidentified=14,blocker_prior_provider_count_reidentified=4,blocker_prior_provider_bytes_reidentified=3014665520,blocker_prior_texture_descriptor_bytes=descriptor_bytes,blocker_geometry_only=True,blocker_new_providers_acquired=False,blocker_full_material_scene_admitted=False,blocker_prior_successful_samples_excluded=True)
 
 def main():
