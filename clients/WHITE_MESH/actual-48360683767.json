@@ -1,0 +1,33 @@
+{
+  "run_id": 48360683767,
+  "job_id": 148506076427,
+  "attempt": 1,
+  "head_sha": "b994e3fb1393bb92e0602f88cb0252e1e811af3b",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 4,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16310759616,
+    "size_bytes": 370,
+    "sha256": "b1d3af708063deb8e2890a35bff46ed9ab37e3311284046662ef959c5a36a701",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_case5_retention_observed": false,
+    "actual_guest_draw": false,
+    "case_index": 5,
+    "controls": 4,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "production_modified": false,
+    "run_id": null,
+    "status": "AUTHORED_WM02_CASE5_RETENTION_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
