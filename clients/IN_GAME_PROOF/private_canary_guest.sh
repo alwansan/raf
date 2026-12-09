@@ -7,7 +7,9 @@ test "$GITHUB_REF" = refs/heads/experiment/raft-in-game-proof
 base="$GITHUB_WORKSPACE/proof-native-private"
 gpu="${CANARY_GPU:?select exact tested GPU backend}"
 case "$gpu" in swiftshader|lavapipe) ;; *) exit 2;; esac
-d="$base/guest-$gpu"
+api="${CANARY_ANDROID_API:?select exact guest Android API}"
+case "$api" in 30|35) ;; *) exit 2;; esac
+d="$base/guest-$api-$gpu"
 mkdir "$d"
 pkg=com.alwansan.raft.proofcanary
 emu=
@@ -17,13 +19,13 @@ cleanup() {
   local rc=$?
   if [ -n "$stream" ]; then kill "$stream" 2>/dev/null || true; wait "$stream" 2>/dev/null || true; fi
   if [ -n "$emu" ]; then timeout 10s adb -s emulator-5554 emu kill >/dev/null 2>&1 || true; kill "$emu" 2>/dev/null || true; wait "$emu" 2>/dev/null || true; fi
-  printf 'RAFT_INDEPENDENT_CANARY_BACKEND_END gpu=%s phase=%s exit=%s\n' "$gpu" "$phase" "$rc"
+  printf 'RAFT_INDEPENDENT_CANARY_BACKEND_END gpu=%s api=%s phase=%s exit=%s\n' "$gpu" "$api" "$phase" "$rc"
 }
 trap cleanup EXIT
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/build-tools/35.0.0:$PATH"
 test -c /dev/kvm
 sudo chmod a+rw /dev/kvm
-image='system-images;android-35;google_apis;x86_64'
+image="system-images;android-$api;google_apis;x86_64"
 timeout 600s sdkmanager "$image" platform-tools emulator 'build-tools;35.0.0' > "$d/sdk.log" 2>&1
 for arm in VKX64 VK; do
   apk="$base/builds/Canary-$arm.apk"
@@ -47,9 +49,16 @@ for i in $(seq 1 100); do
   sleep 5
 done
 test "$booted" = 1
-test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
-printf 'RAFT_INDEPENDENT_CANARY_BACKEND_BOOT gpu=%s api=35\n' "$gpu"
-case "$(adb shell getprop ro.product.cpu.abilist | tr -d '\r')" in *arm64-v8a*) ;; *) exit 2;; esac
+test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = "$api"
+test "$(adb shell getprop ro.product.cpu.abi | tr -d '\r')" = x86_64
+printf 'RAFT_INDEPENDENT_CANARY_BACKEND_BOOT gpu=%s api=%s\n' "$gpu" "$api"
+abis="$(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"
+arms=(VKX64)
+case "$abis" in
+  *arm64-v8a*) arms+=(VK); arm64=1;;
+  *) arm64=0;;
+esac
+printf 'RAFT_INDEPENDENT_CANARY_ABI_CAPABILITY gpu=%s api=%s x86_64=1 arm64_advertised=%s\n' "$gpu" "$api" "$arm64"
 owner="/sdcard/Android/data/$pkg/files/raft-logs/startup"
 sentinel="/sdcard/Android/data/$pkg/files/canary-managed-ready.txt"
 snapshot_pid() {
@@ -57,10 +66,17 @@ snapshot_pid() {
   p="$(timeout 8s adb shell pidof "$pkg" 2>/dev/null | tr -d '\r' || true)"
   if [[ "$p" =~ ^[1-9][0-9]*$ ]]; then printf '%s' "$p"; fi
 }
-for arm in VKX64 VK; do
+for arm in "${arms[@]}"; do
   phase="observe_$arm"
   a="$d/$arm"
   mkdir "$a"
+  python3 - "$base/canary-apk-sha256.json" "$base/builds/Canary-$arm.apk" "$arm" <<'PY'
+import hashlib,json,sys
+from pathlib import Path
+with open(sys.argv[2],"rb") as f: actual=hashlib.file_digest(f,"sha256").hexdigest()
+assert json.loads(Path(sys.argv[1]).read_text())[sys.argv[3]]==actual
+print("RAFT_INDEPENDENT_CANARY_PACKAGE_REHASH arm="+sys.argv[3]+" exact=true")
+PY
   timeout 120s adb install "$base/builds/Canary-$arm.apk" > "$a/install.log" 2>&1
   adb shell "test ! -e '$owner' && test ! -e '$sentinel'" > "$a/fresh.log" 2>&1
   timeout 15s adb shell dumpsys package "$pkg" > "$a/package.log" 2> "$a/package.err" || : > "$a/package.log"
@@ -99,8 +115,8 @@ for arm in VKX64 VK; do
   if [ -n "$first" ] && [ "$first" = "$before" ] && [ "$before" = "$after" ]; then
     args+=(--pid-before "$before" --pid-after "$after")
   fi
-  python3 -B -m clients.IN_GAME_PROOF.canary_receipt --stream "$a/continuous.log" --snapshot "$a/late.log" --startup "$a/startup.jsonl" --run-id "$WM01_LAYOUT_RUN_ID" "${args[@]}" --out "$RUNNER_TEMP/canary-safe/runtime-$gpu-$arm.json"
-  python3 -B -m clients.IN_GAME_PROOF.canary_platform_receipt --dir "$a" --run "$WM01_LAYOUT_RUN_ID" --arm "$arm" --gpu "$gpu" "${args[@]}" --out "$RUNNER_TEMP/canary-safe/platform-$gpu-$arm.json"
+  python3 -B -m clients.IN_GAME_PROOF.canary_receipt --stream "$a/continuous.log" --snapshot "$a/late.log" --startup "$a/startup.jsonl" --run-id "$WM01_LAYOUT_RUN_ID" "${args[@]}" --out "$RUNNER_TEMP/canary-safe/runtime-$api-$gpu-$arm.json"
+  python3 -B -m clients.IN_GAME_PROOF.canary_platform_receipt --dir "$a" --run "$WM01_LAYOUT_RUN_ID" --arm "$arm" --gpu "$gpu" --api "$api" "${args[@]}" --out "$RUNNER_TEMP/canary-safe/platform-$api-$gpu-$arm.json"
   timeout 60s adb uninstall "$pkg" > "$a/uninstall.log" 2>&1
   test -z "$(snapshot_pid)"
 done
