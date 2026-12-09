@@ -1,0 +1,71 @@
+{
+  "run_id": 48358319096,
+  "job_id": 148497587132,
+  "attempt": 1,
+  "head_sha": "5793f4c1f992cabf525373146e93e1566702c9b3",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 5,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16312096291,
+    "size_bytes": 552,
+    "sha256": "91df2dfff5fa09f84a91c9f2d11bdb8814266d1cdd80e100ddcf3285595dd285",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_batch_reconciled": true,
+    "actual_guest_draw": false,
+    "attempted_ordinals": [
+      1,
+      2,
+      5
+    ],
+    "game_runtime": false,
+    "independent_cross_run_renderer_id_verified": false,
+    "next_unattempted_ordinals": [
+      3,
+      6,
+      7
+    ],
+    "observed_frames": 96,
+    "outcome_counts": {
+      "bundle_unproved": 1,
+      "not_visible_both_views": 1,
+      "stable_white_to_chromatic": 1
+    },
+    "outcomes": [
+      {
+        "baseline_white_positions": 4394,
+        "frames": 48,
+        "ordinal": 1,
+        "stable_views": 2,
+        "state": "stable_white_to_chromatic",
+        "visible_both_views": true,
+        "white_to_chromatic_positions": 2220
+      },
+      {
+        "baseline_white_positions": 440,
+        "frames": 48,
+        "ordinal": 2,
+        "stable_views": 0,
+        "state": "not_visible_both_views",
+        "visible_both_views": false,
+        "white_to_chromatic_positions": 0
+      },
+      {
+        "baseline_white_positions": 0,
+        "frames": 0,
+        "ordinal": 5,
+        "state": "bundle_unproved",
+        "white_to_chromatic_positions": 0
+      }
+    ],
+    "run_id": "48352227530-1",
+    "status": "RECONCILED_WM02_BATCH_TRIAL_LEDGER",
+    "untouched_ready_pairs": 8,
+    "white_mesh_repair_verified": false
+  }
+}
