@@ -177,6 +177,9 @@ jobs:
           stages=re.findall(r'RAFT_ENTRY_FIXTURE_STAGE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' stage=(SDK|SCENE|WATCH|MENU|MENU_AUDIT) state=(begin|pass|failed)(?: kind=(InvalidOperationException|ArgumentException|NullReferenceException|OtherException))?\b',log)
           menu_steps=re.findall(r'RAFT_MENU_ROUTE_SETUP run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=(ENTER|FIRST_CREATED|FIRST_SAVED|SECOND_CREATED|CLOSE_SECOND|CLOSE_FIRST|RESTORE_PRIOR|DONE)\b',log)
           print('RAFT_MENU_ROUTE_FIXTURE_DIAGNOSTIC '+json.dumps(dict(failures=failures[:4],predicates=predicates[:24],stages=stages[:12],menu_setup=menu_steps[:8],fixture_only=True)))
+          audit=re.findall(r'(?m)^RAFT_MENU_RECEIVER_AUDIT_FIXTURE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' case=(MISSING|VALID|LABEL|OFF|RESTORED|MODE|MODE_RESTORED|DUPLICATE|CROSS_SCENE|RETURNED|SIGNATURE|FINAL) gate=(PASS|LABEL|LISTENER_COUNT|LISTENER_OFF|SERIALIZED_MODE|RECEIVER_SCENE|METHOD_SIGNATURE|UNAVAILABLE|PARITY_MISMATCH) listeners=(-1|0|1|2)\s*$',log)
+          expected=[('MISSING','LISTENER_COUNT','0'),('VALID','PASS','1'),('LABEL','LABEL','-1'),('OFF','LISTENER_OFF','1'),('RESTORED','PASS','1'),('MODE','SERIALIZED_MODE','1'),('MODE_RESTORED','PASS','1'),('DUPLICATE','LISTENER_COUNT','2'),('CROSS_SCENE','RECEIVER_SCENE','1'),('RETURNED','PASS','1'),('SIGNATURE','METHOD_SIGNATURE','1'),('FINAL','PASS','1')]
+          print('RAFT_MENU_RECEIVER_AUDIT_FIXTURE_DIAGNOSTIC '+json.dumps(dict(rows=audit[:12],expected_rows=12,fixture_only=True)))
           assert q['exit_code']==0 and q['run_bound_checkpoint_counts'].get('ENTRY',0)>0 and q['run_bound_checkpoint_counts'].get('VULKAN_SET',0)>0 and marker in log
           run=os.environ['WM01_LAYOUT_RUN_ID']
           assert 'RAFT_SCENE_PROBE_SAVED_PASS run='+run+' target_helpers=true saved_restore=true' in log
@@ -209,16 +212,6 @@ jobs:
           print('RAFT_SCENE_WATCH_PROBE PASS actual_collect_count=true inactive_found=true renderer_controls=true fixture_only=true')
           assert log.count('RAFT_MENU_ROUTE_PROBE_PASS run='+run+' exact_serialized_receiver=true disabled_duplicate_cross_scene_rejected=true nested_label_excluded=true exact_top_hit=true no_event_invoked=true fixture_only=true')==1
           print('RAFT_MENU_ROUTE_PROBE PASS exact_original_like_serialized_receiver=true exact_top_hit_dispatch=true no_event_invoked=true fixture_only=true')
-          audit=re.findall(r'(?m)^RAFT_MENU_RECEIVER_AUDIT_FIXTURE run='+re.escape(run)+r' case=(MISSING|VALID|LABEL|OFF|RESTORED|MODE|MODE_RESTORED|DUPLICATE|CROSS_SCENE|RETURNED|SIGNATURE|FINAL) gate=(PASS|LABEL|LISTENER_COUNT|LISTENER_OFF|SERIALIZED_MODE|RECEIVER_SCENE|METHOD_SIGNATURE|UNAVAILABLE|PARITY_MISMATCH) listeners=(-1|0|1|2)
-          PY
-          test '${{ steps.editor_probe.outcome }}' = success
-      - name: Remove fixture and all editor logs
-        if: always()
-        run: |
-          sudo rm -rf proof-entry-probe proof-native-private "$RUNNER_TEMP/entry-probe-docker" "$RUNNER_TEMP/entry-probe-safe.json" "$RUNNER_TEMP/entry-image-pull.log" "$RUNNER_TEMP/entry-image-build.log"
-,log)
-          expected=[('MISSING','LISTENER_COUNT','0'),('VALID','PASS','1'),('LABEL','LABEL','-1'),('OFF','LISTENER_OFF','1'),('RESTORED','PASS','1'),('MODE','SERIALIZED_MODE','1'),('MODE_RESTORED','PASS','1'),('DUPLICATE','LISTENER_COUNT','2'),('CROSS_SCENE','RECEIVER_SCENE','1'),('RETURNED','PASS','1'),('SIGNATURE','METHOD_SIGNATURE','1'),('FINAL','PASS','1')]
-          print('RAFT_MENU_RECEIVER_AUDIT_FIXTURE_DIAGNOSTIC '+json.dumps(dict(rows=audit[:12],expected_rows=12,fixture_only=True)))
           assert audit==expected
           assert log.count('RAFT_MENU_RECEIVER_AUDIT_PASS run='+run+' cases=12 legacy_parity=true no_event_invoked=true fixture_only=true')==1
           print('RAFT_ENTRY_PROBE PASS fixture_only=true game_runtime=false APK=false')
