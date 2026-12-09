@@ -1,0 +1,523 @@
+name: RAFT independent original menu receiver editor-only audit
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-original-menu-audit.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-original-menu-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 360
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github/workflows
+            android-port
+            Raft/Raft_Data/StreamingAssets
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            clients/IN_GAME_PROOF
+            Raft/Raft_Data/Managed
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+            tools/gt_fire34_live_pipeline
+            tools/gt_fire34_loader_compat
+      # Source-free streaming patch correction verified in 48119852347 (26/26).
+      - name: Verify original scene evidence and nonexportable target discriminator controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
+          python3 -B -m unittest tools.white_mesh_batch.wm01_preserved_consumer_hierarchy_gap tools.white_mesh_batch.wm01_preserved_consumer_scene_scope tools.white_mesh_batch.wm01_preserved_consumer_stage_gap tools.white_mesh_batch.wm01_preserved_consumer_keyword_routes tools.white_mesh_batch.wm01_preserved_consumer_source_bridge tools.white_mesh_batch.wm01_preserved_normal_consumer tools.white_mesh_batch.wm01_astc_normal_export_transaction tools.white_mesh_batch.wm01_astc_selective_binding tools.white_mesh_batch.wm01_astc_normal_bundle tools.white_mesh_batch.wm01_astc_normal_mip tools.white_mesh_batch.wm01_native_normal_chain tools.white_mesh_batch.wm01_first_cohort_native_normal_stage tools.white_mesh_batch.wm01_scene_export_join -v
+          python3 -B clients/IN_GAME_PROOF/full_scene_admission.py --self-test
+          python3 -B clients/IN_GAME_PROOF/full_project_join.py --self-test
+          python3 -B clients/IN_GAME_PROOF/selected_trace.py
+          python3 -B clients/IN_GAME_PROOF/full_scene_reader.py
+          python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
+          python3 -B -m py_compile clients/IN_GAME_PROOF/recover_joined_candidate.py clients/IN_GAME_PROOF/native_lineage.py
+          for script in stage_native_project.sh private_native_editor.sh private_guest_smoke.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
+          python3 -c 'from clients.IN_GAME_PROOF.native_lineage import render; from pathlib import Path; assert len(render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()))>4000'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('clients/IN_GAME_PROOF/actual-48119960790.json').read_text())
+          assert p['conclusion']=='success' and p['join']['full_export_geometry_exact'] and p['install']['exactly_one_renderer_slot_changed']
+          assert p['recovery']['candidate_keys']==564 and p['install']['game_runtime'] is False
+          PY
+          # Reproduce the failed builtin ownership input contract before acquiring any game bytes.
+          python3 - <<'PY'
+          import hashlib,tempfile
+          from pathlib import Path
+          from scripts.w1_full_engine_sources import pins
+          from scripts.w1_stage_zip2_owners import PINS,stage,fingerprint
+          shader=pins()
+          overlap=set(shader)&set(PINS)
+          missing=set(PINS)-set(shader)
+          assert len(shader)==14 and len(overlap)==2 and len(missing)==2
+          assert all('/Resources/' in p for p in missing)
+          assert all(shader[p]==PINS[p] for p in overlap)
+          shell=Path('clients/IN_GAME_PROOF/stage_native_project.sh').read_text()
+          assert shell.index('py engine_sources scripts.w1_full_engine_sources') < shell.index('py engine_builtin_owners scripts.w1_stage_zip2_owners') < shell.index('py builtin_shaders scripts.restore_builtin_shaders')
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t)/'source'; dest=Path(t)/'dest'
+              root.mkdir()
+              fake={}
+              rows=['kind\tbytes\tsha256\tmode\trelative_path_under_Raft']
+              for i,p in enumerate(sorted(set(shader)|set(PINS))):
+                  payload=('synthetic fixture %d'%i).encode()
+                  source=root/'Raft'/p
+                  source.parent.mkdir(parents=True,exist_ok=True); source.write_bytes(payload)
+                  fake[p]=(len(payload),hashlib.sha256(payload).hexdigest())
+                  rows.append('plain\t%d\t%s\t100644\t%s'%(*fake[p],p))
+              (root/'RAFT_FILE_MANIFEST.tsv').write_text('\n'.join(rows)+'\n')
+              first=stage(root,dest,{p:fake[p] for p in shader})
+              assert len(first['owners'])==14 and all(not (dest/p).exists() for p in missing)
+              second=stage(root,dest,{p:fake[p] for p in PINS})
+              assert len(second['owners'])==4 and sum(x['cache_hit'] for x in second['owners'])==2
+              assert all(fingerprint(dest/p)==fake[p] for p in fake)
+          print('RAFT_INDEPENDENT_BUILTIN_OWNER_INPUT_FIX sourceFree=true shaderOwners=14 missingResources=2 verifiedUnion=16')
+          PY
+          python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
+          # Exact SDK transition and scene fixture verified in run 48242671098.
+          # Bind fixture-head inputs; the full owner integration is exercised in this run.
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildGate.cs)" = f0c23cf67eed557628b2ea712f8ca06112fb1f30
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneProbe.cs)" = ca7b9e2e2d5afd1db0aeb0d37f2acbd61d8bf2e4
+          test "$(git hash-object clients/IN_GAME_PROOF/editor_diagnostics.py)" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
+          test "$(git hash-object clients/IN_GAME_PROOF/full_scene_reader.py)" = 5b2603445daf90adb4c26f17c22911f54ee74e78
+          test "$(git hash-object clients/IN_GAME_PROOF/full_project_join.py)" = 9492a769c4f375ebb5a5a5bdb4243b6284273b63
+          test "$(git hash-object clients/IN_GAME_PROOF/install_candidate.py)" = 095701afcbd8d76289efc8cabd7ce36e7d097855
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildEntry.cs)" = 8a95e65d5dd98636c16e877a88eece64bde5aea1
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSdkTransition.cs)" = 7db8544073d0b5f9bc505c2e67f4270a5cb903cc
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSdkTransitionProbe.cs)" = 906e6c6b9407cf75c53cfac603a99f60db9e0ae4
+          test "$(git hash-object clients/IN_GAME_PROOF/stage_owner_hooks.py)" = 86e62be76ce80ce59d48511e09befbce1fbee2c6
+          test "$(git hash-object android-port/Editor/AndroidNativeBuild.cs)" = 978009fd9658df98de57adf612ae0efa625f1bc4
+          test "$(git hash-object android-port/Editor/SdkScriptBindingResolver.cs)" = 5daf4c7d13162c6cce483cec358a66bafe873944
+          test "$(git hash-object android-port/Editor/SdkScriptBindingCore.cs)" = 6a1f8ffacaa24dc82cfb525f17066946c9871bc3
+          python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --self-test
+          echo 'RAFT_INDEPENDENT_SDK_TRANSITION_SOURCE_MATCH run=48242671098 fixtureOnly=true'
+          # Actual pinned editor fixture PASS 48292813918; no synthetic fixtures
+          # are copied into the private original build. Preserve every prior gate.
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatchProbe.cs)" = 9fa791a2dad7cced09b84c722c12944bd32dc132
+          test "$(git hash-object clients/IN_GAME_PROOF/stage_scene_watch_config.py)" = 252eb8542d2c0d29563e5710ebffed5757db4018
+          test "$(git hash-object clients/IN_GAME_PROOF/scene_watch_receipt.py)" = 46813274d4d1b615600452c71107331fa99f115b
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRoute.cs)" = e80c95086cb162a7061c8f9e71f3bb56fdf6f403
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs)" = 5854fa3012c0791eddf46ed05ed4ca5ffa185002
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteFixtureReceiver.cs)" = 1f906bfcd11a401a3df0e4856ff25b835ba21800
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteProbe.cs)" = 97b8bb22fd1fddddd9f27ad1fde62dd91d82c8a0
+          test "$(git hash-object clients/IN_GAME_PROOF/menu_route_receipt.py)" = 74f0909ccea847b4721b57913654198b2b41ba7a
+          test "$(git hash-object clients/IN_GAME_PROOF/owner_startup_receipt.py)" = cc0b4498b063a8f10b00bc535d1b788a69473118
+          test "$(git hash-object clients/IN_GAME_PROOF/private_guest_smoke.sh)" = 0e1569634988ccb38bbdaf8aeb0e96cc578d44bd
+          test "$(git hash-object android-port/Runtime/Platform/AndroidTestDiagnostics.cs)" = d508f2297ca48ea2955fd4dc20612e120d80a168
+          test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
+          test "$(git hash-object config/runtime-operation-traces.json)" = 1411e6dd1233bec2a055b0c6b74a1e958d239fba
+          test "$(git hash-object scripts/instrument_android_runtime_operations.py)" = 7b86f90562382a6e5d83bfaf64d13014dd994901
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --self-test
+          python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --self-test
+          python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt self-test
+          python3 -B -m clients.IN_GAME_PROOF.owner_startup_receipt --self-test
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-48243562956.json').read_text())
+          assert q['run']==48243562956 and q['conclusion']=='success'
+          assert q['editor']['android_native_result_success'] is True
+          assert q['guest']['status']=='NO_ADMITTED_STABLE_CALLBACKS'
+          assert q['guest']['target_ready_count']==0 and q['guest']['white_mesh_repair_verified'] is False
+          print('RAFT_INDEPENDENT_REACHABILITY_SOURCE_MATCH fixtureRun=48292813918 priorNativeRun=48243562956 distinctRuntimeObservation=true')
+          PY
+          # Check the original-managed, owner native and independent native copy contracts
+          # before spending time acquiring or exporting private game inputs.
+          python3 -m scripts.t5_validate_runtime_staging_parity
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil,tempfile
+          from scripts.t5_validate_runtime_staging_parity import verify,verify_staged_runtime_bytes,MANAGED_HELPER,NATIVE_WORKFLOW,RUNTIME_DIR,COPY_LINE
+          managed=MANAGED_HELPER.read_text(encoding='utf-8')
+          owner=NATIVE_WORKFLOW.read_text(encoding='utf-8')
+          independent=Path('clients/IN_GAME_PROOF/stage_native_project.sh').read_text(encoding='utf-8')
+          source_copy='cp "android-port/Runtime/Platform/$name" "$root/Assets/RaftAndroid/Platform/"'
+          assert independent.count(source_copy)==1
+          # Adapt the one independent literal destination for the unchanged strict parser.
+          names=verify(managed,owner,RUNTIME_DIR)
+          assert len(names)==18 and verify(managed,independent.replace(source_copy,COPY_LINE),RUNTIME_DIR)==names
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t)
+              dest=root/'Assets/RaftAndroid/Platform'
+              dest.mkdir(parents=True)
+              for name in names:
+                  shutil.copy2(RUNTIME_DIR/name,dest/name)
+              assert verify_staged_runtime_bytes(RUNTIME_DIR,root,names)==names
+              p=dest/names[0]
+              with p.open('ab') as stream: stream.write(b'\n// negative fixture\n')
+              try:
+                  verify_staged_runtime_bytes(RUNTIME_DIR,root,names)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('staged byte drift accepted')
+          print('RAFT_INDEPENDENT_RUNTIME_PARITY_PREFLIGHT sourceFree=true matchedNames=18 actualSupportBytes=true driftRejected=true')
+          PY
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 45 * 1024**3"
+      - name: Require actual menu diagnostic fixture and previous original menu rejection
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs)" = 7f2cd3850f154f1269a1e97dd5a7f3cacb077db1
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuReceiverAuditProbe.cs)" = e80ce4de664d252405195bb8704847f8e1769e55
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofOriginalMenuAuditEntry.cs)" = 80671480abb3758ae65a96d29eac2ec8d6812413
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          f=json.loads((p/'menu-audit-48365371039.json').read_text())
+          assert f['run']==48365371039 and f['job']==148522800037 and f['conclusion']=='success'
+          assert f['host_tests']==58 and f['editor']['exit_code']==0 and f['build_player'] is False
+          assert f['audit']['rows']==[['MISSING','LISTENER_COUNT','0'],['VALID','PASS','1'],['LABEL','LABEL','-1'],['OFF','LISTENER_OFF','1'],['RESTORED','PASS','1'],['MODE','SERIALIZED_MODE','1'],['MODE_RESTORED','PASS','1'],['DUPLICATE','LISTENER_COUNT','2'],['CROSS_SCENE','RECEIVER_SCENE','1'],['RETURNED','PASS','1'],['SIGNATURE','METHOD_SIGNATURE','1'],['FINAL','PASS','1']]
+          previous=json.loads((p/'actual-48295027132.json').read_text())
+          assert previous['conclusion']=='success'
+          prior=previous['menu_build']
+          assert prior['matching_buttons']==1 and prior['admitted_receivers']==0 and prior['annotations']==0
+          print('RAFT_INDEPENDENT_ORIGINAL_MENU_AUDIT_NEED fixture12=true previousOriginalMenuRejected=true noPlayerBuild=true')
+          PY
+      - name: Require recorded actual original Vulkan census and corrected scope controls before source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-47981811057.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"]) == (47981811057,147192656268,"12c4a47e58d80412f07a7a169e060bdf7055ddf0","success",39)
+          q=p["observation"]
+          assert q["status"] == "OBSERVED_FOUR_CASE_FACTORIAL_COLOR_CONTRIBUTION_CENSUS"
+          assert (q["case_count"],q["private_frames"],q["actual_scene_loads"],q["actual_exposed_slots_exact"]) == (4,448,28,252)
+          assert q["exact_repeat_rollback"] and q["game_runtime"] is False and q["white_mesh_repair_verified"] is False
+          c=p["related_controls"]["preserved_consumer"]
+          assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_rank2_b46_provenance.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Reproduce only exact private case0 source identity needed for complete export
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/in-game-private"
+          timeout 6300s python3 -B -m clients.IN_GAME_PROOF.full_scene_admission --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-scene-context.json" --private-plan "$RUNNER_TEMP/in-game-private/locator.json" --capture-candidate-materials
+      - name: Release bounded export and source staging after retaining exact private locator
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/in-game-private/locator.json"
+          sudo rm -rf wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Compose the separate native exporter after bounded selection (public tool only)
+        run: |
+          set -euo pipefail
+          git -C ar-host restore --worktree -- Source
+          rm -f ar-host/Source/AssetRipper.Export.UnityProjects/RaftExportLineage.cs
+          mkdir -p "$RUNNER_TEMP/native-lineage"
+          python3 -m clients.IN_GAME_PROOF.native_lineage --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$RUNNER_TEMP/native-lineage/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/native-lineage/RaftExportLineage.cs" --native-texture-arrays
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/native-lineage-compiled" > "$RUNNER_TEMP/native-lineage-build.log" 2>&1 || { tail -60 "$RUNNER_TEMP/native-lineage-build.log"; exit 1; }
+          dotnet "$RUNNER_TEMP/native-lineage-compiled/ExportLineage.dll" --probe-tool >/dev/null
+      - name: Checkout immutable complete graphics source under existing permissions
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage authenticated full managed and 134 graphics inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          python3 -m scripts.stage_export_managed_providers --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" --destination "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed"
+          test -s "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed/Assembly-CSharp.dll"
+          test ! -e "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed/PlayFab_o.dll"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2 --input-root "$RUNNER_TEMP/in-game-private/input/Raft_Data" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/in-game-private/restore.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"in-game-private/restore.json").read_text())
+          assert q["original_resources_verified"]==134
+          assert q["original_bytes_materialized_or_reused"]==7532909297
+          assert q["git_lfs_used"] is False and q["original_payload_sha256_and_size_verified"]
+          print("IN_GAME_FULL_INPUTS_AUTHENTICATED=134")
+          PY
+      - name: Preserve verified serialized owners and restore native mesh ranges before export
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          python3 -m scripts.gt_stage_serialized_owners --source .gt-zip2/Raft/Raft_Data --manifest .gt-zip2/RAFT_FILE_MANIFEST.tsv --destination "$d/pristine" --report "$d/pristine-safe.json"
+          python3 -m scripts.fetch_verified_mesh_ranges --manifest config/mesh-stream-ranges.json --source-root "$d/input/Raft_Data" --cache "$d/verified-ranges" > "$d/mesh-range-private.log" 2>&1
+          python3 -m scripts.inline_verified_mesh_ranges --root "$d/input/Raft_Data" --manifest config/mesh-stream-ranges.json --cache "$d/verified-ranges" > "$d/mesh-inline-private.log" 2>&1
+          python3 -m scripts.audit_original_mesh_positions --root "$d/input/Raft_Data" --manifest config/mesh-stream-ranges.json > "$d/mesh-position-private.log" 2>&1
+          echo RAFT_INDEPENDENT_NATIVE_MESH_RANGES_VERIFIED=true
+      - name: Export full original game project with native arrays and same-instance target lineage
+        env:
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/in-game-private/w1.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/in-game-private/b02.json
+          RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE: '1'
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/in-game-private/renderer.json
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/in-game-private/mesh.json
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          DOTNET_PROCESSOR_COUNT: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 1800s dotnet "$RUNNER_TEMP/native-lineage-compiled/ExportLineage.dll" "$d/input" "$d/project" --full-install > "$d/export.private.log" 2>&1 || {
+            python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"in-game-private/export.private.log"
+          s=p.read_text(errors="replace")
+          print("IN_GAME_FULL_EXPORT_FAILED "+json.dumps(dict(log_bytes=len(s.encode()),loading_started="Processing loaded assets" in s,export_started="Starting export" in s,exception_type_count=len(set(re.findall(r"(?:System|AssetRipper)\.[A-Za-z.]+Exception",s)))),sort_keys=True))
+          PY
+            exit 1
+          }
+          test -s "$d/w1.json" && test -s "$d/b02.json" && test -s "$d/renderer.json" && test -s "$d/mesh.json"
+          test -d "$d/project/ExportedProject/Assets"
+          test -d "$d/project/ExportedProject/ProjectSettings"
+          python3 -m scripts.verify_assetripper_script_import --log "$d/export.private.log"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install exact translation and native validation tools before restoration
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check cryptography==50.0.2
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 240s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers g++
+      - name: Stage real original gameplay, native array, SDK, water and FMOD prerequisites with every guard intact
+        env:
+          FMOD_ANDROID_RUNTIME_KEY: ${{ secrets.FMOD_ANDROID_RUNTIME_KEY }}
+        run: bash clients/IN_GAME_PROOF/stage_native_project.sh
+      - name: Rejoin exact target after native restoration and before isolated candidate installation
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 600s python3 -B -m clients.IN_GAME_PROOF.full_project_join --locator "$d/locator.json" --restore "$d/restore.json" --source "$d/pristine" --project "$d/project/ExportedProject" --w1 "$d/w1.json" --b02 "$d/b02.json" --renderer "$d/renderer.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-project-join.json" --private-joined-plan "$d/joined.json"
+      - name: Stage only the tested editor-only menu audit in the authenticated original export
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          root="$d/project/ExportedProject"
+          test -s "$d/joined.json"
+          test ! -e "$root/Assets/RaftIndependentProof"
+          mkdir -p "$root/Assets/RaftIndependentProof/Editor"
+          cp clients/IN_GAME_PROOF/RaftProofMenuRoute.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs clients/IN_GAME_PROOF/RaftProofOriginalMenuAuditEntry.cs "$root/Assets/RaftIndependentProof/Editor/"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofBuildEntry.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuReceiverAuditProbe.cs"
+          test ! -e proof-native-project && test ! -e proof-native-private
+          mkdir -m 700 proof-native-private
+          # Existing private editor wrapper expects these names; the plan is the
+          # original join, not a candidate installation or BuildPlayer receipt.
+          cp "$d/joined.json" proof-native-private/installed.json
+          printf '{"audit_only":true,"candidate_installed":false}\n' > proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          mv "$root" proof-native-project
+          sudo rm -rf "$d" .gt-zip2 zip2-original ar-host "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled"
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+      - name: Prepare the pinned private Unity Android editor
+        run: |
+          set -euo pipefail
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/native-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/native-private-docker"
+          cp clients/IN_GAME_PROOF/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/native-private-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-native-proof:local "$RUNNER_TEMP/native-private-docker" > "$RUNNER_TEMP/native-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-independent-native-proof:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+          test "$(df -Pk /mnt | awk 'NR==2 {print $4}')" -gt 16777216
+          sudo fallocate -l 12G /mnt/raft-independent-proof.swap
+          sudo chmod 600 /mnt/raft-independent-proof.swap
+          sudo mkswap /mnt/raft-independent-proof.swap >/dev/null
+          sudo swapon /mnt/raft-independent-proof.swap
+      - name: Inspect original menu receivers in the editor only
+        id: unity_native
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-native-proof:local
+          projectPath: proof-native-project
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          androidExportType: androidPackage
+          buildName: OriginalMenuAuditOnly
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Admit bounded original prebuild menu receiver diagnostic only
+        if: always() && (steps.unity_native.outcome == 'success' || steps.unity_native.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-native-project
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/wm01-scope-safe/editor-diagnostics-safe.json"
+          python3 -B - <<'PY'
+          import json,os,re,collections
+          from pathlib import Path
+          from clients.IN_GAME_PROOF.editor_diagnostics import bounded_lines
+          d=Path('proof-native-private')
+          out=Path(os.environ['RUNNER_TEMP'])/'wm01-scope-safe'
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          kinds=set('PASS LABEL CLICK_MISSING LISTENER_COUNT TARGET_MONOBEHAVIOUR METHOD_NAME RECEIVER_ASSEMBLY LISTENER_IDENTITY LISTENER_OFF METHOD_SIGNATURE RECEIVER_SCENE PERSISTENT_ASSET SERIALIZED_CALL_ARRAY SERIALIZED_FIELDS SERIALIZED_TARGET SERIALIZED_METHOD SERIALIZED_MODE MONOSCRIPT_CLASS SCRIPT_PATH SCRIPT_FILE SCRIPT_IDENTITY UNAVAILABLE PARITY_MISMATCH'.split())
+          row=re.compile(r'RAFT_MENU_ORIGINAL_AUDIT_ROW run=([0-9]+-[0-9]+) gate=([A-Z_]+) listeners=(-1|[0-9]{1,6})')
+          summary=re.compile(r'RAFT_MENU_ORIGINAL_AUDIT_SUMMARY run=([0-9]+-[0-9]+) scenes=([0-9]{1,2}) matched=([0-9]{1,3}) admitted=([0-9]{1,3}) unavailable=([0-9]{1,3}) preloaded=([0-9]{1,2}) dirty=([0-9]{1,2}) scene_bytes_unchanged=true build_player=false event_invoked=false')
+          sdk=bad=wrong=0;rows=[];sums=[]
+          log=d/'editor.log'
+          for line in bounded_lines(log) if log.is_file() else ():
+              line=line.strip()
+              if not line.startswith('RAFT_MENU_ORIGINAL_AUDIT_'):continue
+              if line=='RAFT_MENU_ORIGINAL_AUDIT_SDK run='+run+' validated=true':
+                  sdk+=1;continue
+              a=row.fullmatch(line);b=summary.fullmatch(line)
+              if not(a or b):
+                  bad+=1;continue
+              if (a or b)[1]!=run:
+                  wrong+=1;continue
+              if a:
+                  if a[2] not in kinds or int(a[3])>100000 or len(rows)>=128:bad+=1;continue
+                  rows.append(dict(gate=a[2],listener_count=int(a[3])))
+              else:
+                  if len(sums)>=2:bad+=1;continue
+                  sums.append(dict(zip(('scenes','matched','admitted','unavailable','preloaded','dirty'),map(int,b.groups()[1:]))))
+          q=json.loads((out/'editor-diagnostics-safe.json').read_text())
+          counts=collections.Counter(x['gate'] for x in rows)
+          result=sums[0] if len(sums)==1 else None
+          ok=bool(q['exit_code']==0 and sdk==1 and not(bad or wrong) and result and result['scenes']==40 and result['matched']==len(rows) and result['admitted']==counts['PASS'] and result['unavailable']==counts['UNAVAILABLE']+counts['PARITY_MISMATCH'] and result['preloaded']<=40 and result['dirty']<=40)
+          receipt=dict(run_id=run,original_project=True,editor_only=True,owner_sdk_validation_markers=sdk,summary=result,gate_counts=dict(counts),listener_count_histogram=dict(collections.Counter(str(x['listener_count']) for x in rows)),malformed=bad,wrong_run=wrong,admitted=ok,build_copy_observed=False,game_runtime=False,build_player=False,event_invoked=False,white_mesh_repair_verified=False)
+          (out/'original-menu-audit-safe.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          print('RAFT_INDEPENDENT_ORIGINAL_MENU_AUDIT '+json.dumps(receipt,sort_keys=True))
+          assert ok
+          assert not any(d.rglob('*.apk')) and not any(d.rglob('*.obb'))
+          PY
+          test '${{ steps.unity_native.outcome }}' = success
+      - name: Publish only bounded editor-only receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-independent-original-menu-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wm01-scope-safe/full-scene-context.json
+            ${{ runner.temp }}/wm01-scope-safe/full-project-join.json
+            ${{ runner.temp }}/wm01-scope-safe/editor-diagnostics-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/original-menu-audit-safe.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove all original inputs, private locator, full project and logs
+        if: always()
+        run: |
+          sudo swapoff /mnt/raft-independent-proof.swap 2>/dev/null || true
+          sudo rm -f /mnt/raft-independent-proof.swap
+          sudo rm -rf proof-native-project proof-native-private wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original .gt-zip2 ar-host "$RUNNER_TEMP/in-game-private" "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled" "$RUNNER_TEMP/native-private-docker" "$RUNNER_TEMP/native-lineage-build.log" "$RUNNER_TEMP/native-image-build.log" "$RUNNER_TEMP/native-image-pull.log"
