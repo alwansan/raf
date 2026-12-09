@@ -1,0 +1,169 @@
+{
+  "status": "ACTUAL_REFERENCE_POINTER_CALL_STRUCTURE_DIAGNOSTIC_PASS",
+  "date": "2026-12-09",
+  "head": "b4f412d6d60fc4c218616231718e6c75d62a0e3d",
+  "run": 48374771337,
+  "job": 148556382524,
+  "artifact": 16319541223,
+  "runner_guard": 48374771135,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "381dc8e85ec91500c81d0f3949263d33a8176328",
+  "workflow_blob": "f342f3b0ace585625d11c86bad66226ffeb1439d",
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "evidence": "Exact completed job aggregate checked against successful job and artifact metadata; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "barrier_events": 50,
+    "barrier_events_by_cfg": {
+      "single_block": 6,
+      "unsupported_terminator": 44
+    },
+    "barrier_events_by_diamond_classifier": {
+      "not_bounded_diamond": 44,
+      "unsupported_return_or_bound": 6
+    },
+    "barrier_events_by_whole_classifier": {
+      "control_flow_or_return": 44,
+      "unsupported_opcode": 6
+    },
+    "barrier_relaxation_applied": false,
+    "barrier_sites": 7,
+    "bounded_effect_class_admitted_barrier_events": 0,
+    "bounded_effect_class_unadmitted_barrier_events": 50,
+    "device": false,
+    "diamond_calibration_run": 48373098740,
+    "groups": [
+      {
+        "barrier_events": 6,
+        "barrier_events_by_storage": {
+          "6": 6
+        },
+        "sites": 1,
+        "structure": {
+          "access_chains": 0,
+          "actual_pointer_origins": {},
+          "blocks": 1,
+          "bounded_effect_class_admitted": false,
+          "cfg": "single_block",
+          "diamond_classifier": "unsupported_return_or_bound",
+          "direct_memory_operations": {
+            "read:6:global_whole": 4,
+            "read:7:caller_local_whole": 10,
+            "write:6:global_whole": 2,
+            "write:7:caller_local_whole": 15
+          },
+          "merges": {},
+          "nested_calls": 8,
+          "nonpointer_parameter_shapes": {},
+          "phi": 0,
+          "pointer_parameter_shapes": {},
+          "return_shape": "void",
+          "terminators": {
+            "253": 1
+          },
+          "whole_classifier": "unsupported_opcode"
+        }
+      },
+      {
+        "barrier_events": 20,
+        "barrier_events_by_storage": {
+          "6": 8,
+          "7": 12
+        },
+        "sites": 3,
+        "structure": {
+          "access_chains": 16,
+          "actual_pointer_origins": {
+            "caller_local_whole": 1
+          },
+          "blocks": 7,
+          "bounded_effect_class_admitted": false,
+          "cfg": "unsupported_terminator",
+          "diamond_classifier": "not_bounded_diamond",
+          "direct_memory_operations": {
+            "read:2:global_chain": 16,
+            "read:7:caller_formal_whole": 1
+          },
+          "merges": {
+            "247": 1
+          },
+          "nested_calls": 0,
+          "nonpointer_parameter_shapes": {},
+          "phi": 0,
+          "pointer_parameter_shapes": {
+            "7:integer_scalar": 1
+          },
+          "return_shape": "float32_vector",
+          "terminators": {
+            "251": 1,
+            "254": 5,
+            "255": 1
+          },
+          "whole_classifier": "control_flow_or_return"
+        }
+      },
+      {
+        "barrier_events": 24,
+        "barrier_events_by_storage": {
+          "7": 24
+        },
+        "sites": 3,
+        "structure": {
+          "access_chains": 84,
+          "actual_pointer_origins": {
+            "caller_local_whole": 1
+          },
+          "blocks": 24,
+          "bounded_effect_class_admitted": false,
+          "cfg": "unsupported_terminator",
+          "diamond_classifier": "not_bounded_diamond",
+          "direct_memory_operations": {
+            "read:2:global_chain": 84,
+            "read:7:caller_formal_whole": 1
+          },
+          "merges": {
+            "247": 1
+          },
+          "nested_calls": 0,
+          "nonpointer_parameter_shapes": {},
+          "phi": 0,
+          "pointer_parameter_shapes": {
+            "7:integer_scalar": 1
+          },
+          "return_shape": "float32_vector",
+          "terminators": {
+            "251": 1,
+            "254": 22,
+            "255": 1
+          },
+          "whole_classifier": "control_flow_or_return"
+        }
+      }
+    ],
+    "negative_nonuse_proven": false,
+    "original_dataflow_verified": false,
+    "original_numeric_visual_verified": false,
+    "original_tracer_changed": false,
+    "prior_census_exact": true,
+    "prior_census_run": 48368735485,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "selected_ordinal": 12,
+    "status": "OBSERVED_REFERENCE_POINTER_CALL_STRUCTURE",
+    "validated_reference_modules": 2,
+    "whole_calibration_run": 48370867834
+  },
+  "interpretation": {
+    "largest_uncovered_class": "six sites/44 barrier events have integer Function-pointer argument, whole caller-local root, OpSwitch (251), return float vector, direct Uniform(2) access-chain reads and Function(7) formal read, no direct stores or nested calls observed; does not yet establish absence of all side effects or exact return provenance",
+    "remaining_class": "one site/6 events, void no parameters, one block with eight nested calls plus Private/Function direct memory operations; preserve opaque gate",
+    "admitted_barriers": 0,
+    "original_barrier_unchanged": true
+  },
+  "next": "Source-free calibrate a strictly typed 32-bit integer Function-pointer selector and structured OpSwitch multi-return Uniform vector read accessor, exact selector/load and literal case/default association, bounded constant access chains and return shapes, unreachable default/unknown selector handled conservatively. Separately establish complete opcode whitelist and no writes/nested/opaque memory effects before treating a call as read-only. No original replay until novel calibration. The remaining six events require nested/global-effect analysis; do not infer visual repair.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
