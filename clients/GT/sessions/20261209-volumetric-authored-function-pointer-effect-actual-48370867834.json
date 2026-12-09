@@ -1,0 +1,305 @@
+{
+  "status": "ACTUAL_AUTHORED_FUNCTION_POINTER_EFFECT_PASS",
+  "date": "2026-12-09",
+  "head": "4c11ae4b66e931edce1e793a0c8cb12537be83c2",
+  "run": 48370867834,
+  "job": 148542425183,
+  "artifact": 16316372230,
+  "runner_guard": 48370867709,
+  "runner_guard_conclusion": "success",
+  "conclusion": "success",
+  "source_blob": "ecc57fc8d29922f98fbbf966ce79061d4a8dd16e",
+  "workflow_blob": "2c6d7268dea9e41edc53716f2fe821df94cc97eb",
+  "independent_aggregate_pass": true,
+  "prior_19_controls_replayed": true,
+  "evidence": "Exact completed job aggregate and artifact metadata verified; artifact bytes not independently downloaded.",
+  "observed": {
+    "XAPK": false,
+    "admitted": 7,
+    "barrier_relaxation": false,
+    "device": false,
+    "malformed_controls": 5,
+    "observations": {
+      "220": {
+        "classification": "ordered_whole_function_root",
+        "effect": {
+          "alias_count": 0,
+          "events": [
+            [
+              "write",
+              202
+            ]
+          ],
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                20,
+                0
+              ]
+            ]
+          },
+          "return_lanes": null
+        }
+      },
+      "221": {
+        "classification": "ordered_whole_function_root",
+        "effect": {
+          "alias_count": 0,
+          "events": [
+            [
+              "read",
+              202
+            ]
+          ],
+          "final_written_roots": {},
+          "return_lanes": [
+            [
+              "initial",
+              202,
+              0
+            ]
+          ]
+        }
+      },
+      "222": {
+        "classification": "ordered_whole_function_root",
+        "effect": {
+          "alias_count": 1,
+          "events": [
+            [
+              "write",
+              202
+            ],
+            [
+              "read",
+              202
+            ]
+          ],
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                21,
+                0
+              ]
+            ]
+          },
+          "return_lanes": [
+            [
+              "argument",
+              21,
+              0
+            ]
+          ]
+        }
+      },
+      "223": {
+        "classification": "ordered_whole_function_root",
+        "effect": {
+          "alias_count": 0,
+          "events": [
+            [
+              "write",
+              202
+            ],
+            [
+              "read",
+              203
+            ]
+          ],
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                21,
+                0
+              ]
+            ]
+          },
+          "return_lanes": [
+            [
+              "initial",
+              203,
+              0
+            ]
+          ]
+        }
+      },
+      "224": {
+        "classification": "ordered_whole_function_root",
+        "effect": {
+          "alias_count": 1,
+          "events": [
+            [
+              "write",
+              202
+            ],
+            [
+              "write",
+              202
+            ],
+            [
+              "read",
+              202
+            ]
+          ],
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                21,
+                0
+              ]
+            ]
+          },
+          "return_lanes": [
+            [
+              "argument",
+              21,
+              0
+            ]
+          ]
+        }
+      },
+      "225": {
+        "classification": "ordered_whole_function_root",
+        "effect": {
+          "alias_count": 0,
+          "events": [
+            [
+              "write",
+              202
+            ],
+            [
+              "write",
+              203
+            ],
+            [
+              "read",
+              202
+            ]
+          ],
+          "final_written_roots": {
+            "202": [
+              [
+                "argument",
+                20,
+                0
+              ]
+            ],
+            "203": [
+              [
+                "argument",
+                21,
+                0
+              ]
+            ]
+          },
+          "return_lanes": [
+            [
+              "argument",
+              20,
+              0
+            ]
+          ]
+        }
+      },
+      "226": {
+        "classification": "ordered_whole_function_root",
+        "effect": {
+          "alias_count": 0,
+          "events": [
+            [
+              "write",
+              204
+            ],
+            [
+              "read",
+              204
+            ]
+          ],
+          "final_written_roots": {
+            "204": [
+              [
+                "argument",
+                23,
+                0
+              ],
+              [
+                "argument",
+                23,
+                1
+              ],
+              [
+                "argument",
+                23,
+                2
+              ],
+              [
+                "argument",
+                23,
+                3
+              ]
+            ]
+          },
+          "return_lanes": [
+            [
+              "argument",
+              23,
+              0
+            ],
+            [
+              "argument",
+              23,
+              1
+            ],
+            [
+              "argument",
+              23,
+              2
+            ],
+            [
+              "argument",
+              23,
+              3
+            ]
+          ]
+        }
+      },
+      "227": {
+        "classification": "unknown_or_global_load",
+        "effect": null
+      },
+      "228": {
+        "classification": "nested_call",
+        "effect": null
+      },
+      "229": {
+        "classification": "control_flow_or_return",
+        "effect": null
+      },
+      "230": {
+        "classification": "unsupported_opcode",
+        "effect": null
+      },
+      "231": {
+        "classification": "subobject_pointer",
+        "effect": null
+      }
+    },
+    "original_read": false,
+    "original_tracer_changed": false,
+    "production": false,
+    "rejected": 5,
+    "runtime": false,
+    "status": "AUTHORED_FUNCTION_POINTER_EFFECT_PASS",
+    "target": "vulkan1.1",
+    "valid_calls": 12
+  },
+  "next": "Calibrate bounded multi-block Function pointer effects with explicit branch alternatives, merge equality versus divergent effects and unknown control conditions before original reclassification. Eight of ten original vertex call sites are non-single-block; keep original barrier unchanged. No original dataflow or numeric proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
