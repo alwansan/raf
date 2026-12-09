@@ -51,7 +51,7 @@ def select_witnesses(v,f,paired,sets,name_count):
         out.append((vk,fk))
     return out
 
-def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None):
+def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None,witness_plan=None):
     from scripts.w1_recover_graphics_programs import translate
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
     from scripts.gt_original_921_semantics import verify_varyings
@@ -59,9 +59,16 @@ def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None):
     passes=[p for sub in parsed["m_SubShaders"] for p in sub["m_Passes"]]
     need(len(passes)==len(rows)==7)
     tasks=[];pairs=[];ids=set();indices=set()
+    if witness_plan is not None:
+        need(compose_hook is None and set(witness_plan)<=set(range(7)))
+        need(0<sum(map(len,witness_plan.values()))<=160)
     for pi,(v,f,p,ov,of) in enumerate(rows):
-        witnesses=select_witnesses(v,f,p,saved,len(parsed["m_KeywordNames"]))
-        need(len(witnesses)==gap.EXPECTED[pi])
+        if witness_plan is None:
+            witnesses=select_witnesses(v,f,p,saved,len(parsed["m_KeywordNames"]))
+            need(len(witnesses)==gap.EXPECTED[pi])
+        else:
+            witnesses=sorted(witness_plan.get(pi,()))
+            need(len(witnesses)==len(set(witnesses)) and all(vk in v and fk in f for vk,fk in witnesses))
         for vk,fk in witnesses:
             a,b=v[vk],f[fk];vn=len(tasks)
             for stage,key,r in ((1,vk,a),(0,fk,b)):
@@ -69,7 +76,8 @@ def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None):
                 tasks.append((len(tasks),pi,stage,key,r,passes[pi]))
                 ids.add(r["ident"]);indices.add(r["parameter_index"])
             pairs.append((pi,a,b,vn,vn+1))
-    need(len(tasks)==80 and len(pairs)==40)
+    total=40 if witness_plan is None else sum(map(len,witness_plan.values()))
+    need(len(tasks)==2*total and len(pairs)==total)
     original=[]
     for pi,a,b,vn,fn in pairs:
         try:
@@ -116,11 +124,11 @@ def verify_interfaces(parsed,table,distinct,rows,saved,*,compose_hook=None):
             return q
         with ThreadPoolExecutor(max_workers=4) as pool:checks=list(pool.map(compare,enumerate(pairs)))
         if compose_hook is not None:compose_hook(parsed,rows,saved,tasks,pairs,stage_results,checks,dirs,bound,root)
-    need(len(checks)==40 and len(stage_results)==80)
+    need(len(checks)==total and len(stage_results)==2*total)
     sf=("parameter_decoded","resource_binding_exact","named_cb_offsets_exact","vertex_semantics_exact","accepted")
     pf=("original_signature_exact","bound_stages_admitted","vulkan_locations_exact","shared_uniform_layout_compatible","accepted")
     by_pass=[dict(pass_ordinal=i,stages=param.tally([r for r in stage_results if r["pass_ordinal"]==i],sf),witnesses=param.tally([r for r in checks if r["pass_ordinal"]==i],pf)) for i in range(7)]
-    return dict(witness_count=40,original_non_system_signature_exact=sum(r["exact"] for r in original),distinct_programs_observed=len(ids),distinct_programs_translated=sum(translated.values()),parameter_blobs_observed=len(indices),parameter_blobs_decoded=len(layouts),parameter_decode_failures=dict(decode_fail),stages=param.tally(stage_results,sf),witnesses=param.tally(checks,pf),by_pass=by_pass,all_offline_witness_interfaces_compatible=all(r["accepted"] for r in checks),actual_engine_selected_route_verified=False,unity_shader_composed=False,orphan_pairs_installed=False,preserved_consumer_admitted_for_repair=False)
+    return dict(witness_count=total,original_non_system_signature_exact=sum(r["exact"] for r in original),distinct_programs_observed=len(ids),distinct_programs_translated=sum(translated.values()),parameter_blobs_observed=len(indices),parameter_blobs_decoded=len(layouts),parameter_decode_failures=dict(decode_fail),stages=param.tally(stage_results,sf),witnesses=param.tally(checks,pf),by_pass=by_pass,all_offline_witness_interfaces_compatible=all(r["accepted"] for r in checks),actual_engine_selected_route_verified=False,unity_shader_composed=False,orphan_pairs_installed=False,preserved_consumer_admitted_for_repair=False)
 
 def observe(source,chosen):
     old=routes.route_measure;result={}
