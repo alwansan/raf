@@ -7,7 +7,20 @@
   "workflow": ".github/workflows/raft-gt-volumetric-original-private-store-predicate-census.yml",
   "workflow_blob": "d600ea582bb727fa772598df8d0d9fdd846431b4",
   "prior_run": 48402323556,
-  "runs_observed": [],
+  "runs_observed": [
+    {
+      "id": 48404216928,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48404217242,
+      "name": "GT BilateralBlur exact Private store predicate census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
   "scope": "Reproduce exact prior result, instrument only classifier rejection predicate for two loads/eight lanes; split restricted and complete typing, pointer storage/origin/root relation. No new edges, no original tracer or executable edits, no original identifiers exported. Independent aggregate and cleanup required.",
   "actual_observed": false,
   "production": false,
