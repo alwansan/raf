@@ -127,16 +127,24 @@ jobs:
           PY
           python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
           python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
-          # Scene lifecycle and exact context fixture verified in real Unity Android run 48214542582.
-          # Bind fixture-head inputs (including full-project join, tested here before private export).
-          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildGate.cs)" = fbe5a353b08ad40f0e7fc1cc8bb1a5e404cb591d
+          # Exact SDK transition and scene fixture verified in run 48242671098.
+          # Bind fixture-head inputs; the full owner integration is exercised in this run.
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildGate.cs)" = f0c23cf67eed557628b2ea712f8ca06112fb1f30
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneProbe.cs)" = ca7b9e2e2d5afd1db0aeb0d37f2acbd61d8bf2e4
-          test "$(git hash-object clients/IN_GAME_PROOF/editor_diagnostics.py)" = 8b854f3d87272f3972c901cfa2eac2491f404003
+          test "$(git hash-object clients/IN_GAME_PROOF/editor_diagnostics.py)" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
           test "$(git hash-object clients/IN_GAME_PROOF/full_scene_reader.py)" = 5b2603445daf90adb4c26f17c22911f54ee74e78
           test "$(git hash-object clients/IN_GAME_PROOF/full_project_join.py)" = 9492a769c4f375ebb5a5a5bdb4243b6284273b63
           test "$(git hash-object clients/IN_GAME_PROOF/install_candidate.py)" = 095701afcbd8d76289efc8cabd7ce36e7d097855
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
-          echo 'RAFT_INDEPENDENT_SCENE_CONTEXT_SOURCE_MATCH run=48214542582 fixtureOnly=true'
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildEntry.cs)" = 8a95e65d5dd98636c16e877a88eece64bde5aea1
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSdkTransition.cs)" = 7db8544073d0b5f9bc505c2e67f4270a5cb903cc
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSdkTransitionProbe.cs)" = 906e6c6b9407cf75c53cfac603a99f60db9e0ae4
+          test "$(git hash-object clients/IN_GAME_PROOF/stage_owner_hooks.py)" = 86e62be76ce80ce59d48511e09befbce1fbee2c6
+          test "$(git hash-object android-port/Editor/AndroidNativeBuild.cs)" = 978009fd9658df98de57adf612ae0efa625f1bc4
+          test "$(git hash-object android-port/Editor/SdkScriptBindingResolver.cs)" = 5daf4c7d13162c6cce483cec358a66bafe873944
+          test "$(git hash-object android-port/Editor/SdkScriptBindingCore.cs)" = 6a1f8ffacaa24dc82cfb525f17066946c9871bc3
+          python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --self-test
+          echo 'RAFT_INDEPENDENT_SDK_TRANSITION_SOURCE_MATCH run=48242671098 fixtureOnly=true'
           # Check the original-managed, owner native and independent native copy contracts
           # before spending time acquiring or exporting private game inputs.
           python3 -m scripts.t5_validate_runtime_staging_parity
@@ -357,7 +365,8 @@ jobs:
           root="$d/project/ExportedProject"
           mkdir -p "$root/Assets/RaftIndependentProof/Editor"
           cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs "$root/Assets/RaftIndependentProof/"
-          cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofBuildEntry.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs "$root/Assets/RaftIndependentProof/Editor/"
+          python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --project "$root"
+          cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofBuildEntry.cs clients/IN_GAME_PROOF/RaftProofSdkTransition.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs "$root/Assets/RaftIndependentProof/Editor/"
           test ! -e proof-native-project && test ! -e proof-native-private
           mkdir -m 700 proof-native-private
           cp "$d/installed.json" proof-native-private/installed.json
