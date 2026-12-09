@@ -1,0 +1,78 @@
+name: GT exact one-kernel histogram retained transaction authored controls (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-postfx-histogram-retained-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_gt_install_exact_postfx_histogram.py
+            /tests/test_restore_postfx_compute.py
+            /tools/gt_postfx_histogram_single_kernel/
+            /tools/gt_postfx_histogram_android_bundle/
+            /tools/gt_postfx_vendor_android_bundle/
+            /config/postfx-v1-shader-sources.json
+            /clients/GT/sessions/20261209-postfx-histogram-single-kernel-actual-48247232968.json
+      - name: Authenticate previous exact gather receipt and immutable helpers
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-single-kernel-actual-48247232968.json)" = 85ed52f2a960112daa445c6cf4f8a403e9f5898b
+          test "$(git hash-object scripts/gt_postfx_histogram_same_export.py)" = 85c38d5fa6150d7c0616a4491ed520713c24fdc1
+          test "$(git hash-object scripts/gt_install_original_compute_resources.py)" = 8beda8770c3148f0bb09ff845750ae8e63fdd66c
+          test "$(git hash-object scripts/restore_postfx_compute.py)" = c1736a6810389c783e9cfc5adb8027c968a032d1
+          test "$(git hash-object scripts/restore_postfx_shaders.py)" = 44f8b44be9e52e49eee0fd1b4840676a08c98f8f
+          test "$(git hash-object scripts/restore_tmp_shaders.py)" = 2e7d4324320faf130559f4b23148fc0f4faa598c
+          test "$(git hash-object tools/gt_postfx_histogram_single_kernel/audit.py)" = 28c61e9902ac47d525651644e08692fb4e327031
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+      - name: Exercise rollback and exact transaction on authored fixtures only
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -p test_restore_postfx_compute.py -v
+          python3 -B - <<'PY'
+          import unittest,sys
+          sys.path.insert(0,"tests")
+          import test_gt_install_exact_postfx_histogram as t
+          suite=unittest.defaultTestLoader.loadTestsFromTestCase(t.Controls)
+          r=unittest.TextTestRunner(verbosity=2).run(suite)
+          assert r.wasSuccessful() and r.testsRun==14
+          print("GT_HISTOGRAM_RETAINED_AUTHORED_CONTROLS_PASS=14")
+          PY
+      - name: Independently compare exact public program to previously proven single kernel transformation
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_install_exact_postfx_histogram import single_program
+          from scripts.restore_postfx_compute import verified_source
+          from scripts.restore_postfx_shaders import sources,download,PREFIX,INCLUDES
+          from scripts.restore_tmp_shaders import rewrite_includes
+          from tools.gt_postfx_histogram_single_kernel.audit import one_entry
+          r=json.load(open("clients/GT/sessions/20261209-postfx-histogram-single-kernel-actual-48247232968.json"))
+          assert r["run"]==48247232968 and r["conclusion"]=="success" and r["independent_aggregate_pass"] and r["private_cleanup_pass"]
+          assert r["observed"]["gather_module_exact"] and r["observed"]["serialized_kernels"]==1
+          shaders,includes,_=sources(json.loads(Path("config/postfx-v1-shader-sources.json").read_text()),download)
+          assert len(shaders)==len(includes)==14
+          raw=download(PREFIX+"EyeHistogram.compute")
+          baseline=rewrite_includes(verified_source(raw),{n:includes[n] for n in ("Common.cginc","EyeAdaptation.cginc")},INCLUDES).encode("utf-8")
+          assert single_program(raw,includes)==one_entry(baseline)
+          print("GT_HISTOGRAM_RETAINED_PUBLIC_PROGRAM_EXACT_PASS")
+          PY
+          test ! -e Raft

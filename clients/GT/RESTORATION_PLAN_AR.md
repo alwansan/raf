@@ -1580,3 +1580,8 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 - **G5/P08 one-kernel ACTUAL PASS** [48247232968/job148108611840](https://github.com/alwansan/raf/actions/runs/48247232968)، head ec8b203،artifact16257206715، [الإيصال](sessions/20261209-postfx-histogram-single-kernel-actual-48247232968.json):8+8 controls،18 immutable files،1 kernel/16x16x1،authored GUID/localID7200000 pre/post Resources،bundle2651B،exact prior gather SHA6100B،independent/cleanup/guards PASS. لا أصل GUID أو runtime.
 - **G5/P08 original export identity PREPARED** [الإيصال](sessions/20261209-postfx-histogram-original-identity-prepared.json):full export واحد لهدف class72 exact same-instance،3 owners/9 objects،unique type2 GUID/7200000،private projected pair transaction/backup/source trace rehash،حذف الأصل قبل Unity،actual export GUID/localID pre/post وexact gather SHA،4+8+8+8 controls. لا تكرار14 shader أو mutation full export أو production/game/device/XAPK. G0–G6 مفتوحة.
 
+
+
+- **G5/P08 original export identity RUNNING** [48248878424/job148114050980](https://github.com/alwansan/raf/actions/runs/48248878424)، head7ee7708،steps1–10 PASS منها134 SHA files/7532909297B،step11 التصدير جارٍ عند الرصد،guards48248878275/48248878328 PASS؛ لا تكرار أو إثبات GUID جديد بعد.
+- **G5/P08 one-kernel retained controls PREPARED** [الإيصال](sessions/20261209-postfx-histogram-retained-controls-prepared.json):14 ضابطًا جديدًا+9 legacy،exact trace/GUID+kernel+include bytes،exclusive backup/output،rollback ضد late conflicts وfailure بعد إزالة الأصل،whole snapshot delta،public transform exact prior. لا CLI/native wiring قبل actual identity،لا ZIP2/Unity/game/device/XAPK في اختبار الضوابط. G0–G6 مفتوحة.
+
