@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_BOUNDED_LEDGER_REPLACEMENT_06_PASS",
+  "date": "2026-12-09",
+  "head": "775b268ed0549810f165e699c42c2f4e163cdcb0",
+  "run": 48372763111,
+  "job": 148549159780,
+  "conclusion": "success",
+  "controls_passed": 11,
+  "entrypoint_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261209-ledger-replacement-06-prepared.json",
+  "observed": {
+    "device_proof_workstreams": 0,
+    "milestones": 6,
+    "native_build_latest_result_unverified": true,
+    "original_source_sha_pinned": true,
+    "owner_device_water_error_count": 42229,
+    "remaining_postvendor_dummy_material_docs": 770,
+    "source_owner_count": 82,
+    "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+    "workstreams": 12
+  },
+  "historical_baseline_counts_not_fresh_inventory": true,
+  "plan_bytes": 238580,
+  "state_bytes": 229254,
+  "manifest_parts": 32,
+  "original_guard_unchanged": true,
+  "all_gates_open": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
