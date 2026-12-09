@@ -1,0 +1,244 @@
+{
+  "status": "ACTUAL_ORIGINAL_ORDINAL12_BOUNDED_SERIALIZED_BINDING_CANDIDATES_PASS",
+  "date": "2026-12-09",
+  "run": 48335584384,
+  "job": 148415601669,
+  "head": "70be59a5d48912ce15fc4620f6a75e2f0e588783",
+  "artifact": 16301305826,
+  "conclusion": "success",
+  "new_controls_passed": 17,
+  "source": "tools/gt_volumetric_unity/compiled_serialized_binding_join.py",
+  "source_blob": "821a0d0795f28896e077450a221ca6ac3716338b",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-serialized-binding-join.yml",
+  "workflow_blob": "7ef1abd1f05c56940ed94b1ef880d23fb2e308d8",
+  "prior_run": 48333360754,
+  "prior_original_run": 48311778224,
+  "private_cleanup_pass": true,
+  "runner_guard": {
+    "run": 48335583996,
+    "jobs": [
+      {
+        "id": 148415596218,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_pair": {
+      "fragment_inputs": 1,
+      "matched": true,
+      "matching_vertex_outputs": 1
+    },
+    "device": false,
+    "general_decoder_proven": false,
+    "hybrid_candidate_accepted": true,
+    "original_numeric_visual_verified": false,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "reference_digests_preserved": true,
+    "reference_pair": {
+      "fragment_inputs": 1,
+      "matched": true,
+      "matching_vertex_outputs": 1
+    },
+    "run": "48335584384-1-70be59a5d48912ce15fc4620f6a75e2f0e588783",
+    "runtime_parameter_semantics_verified": false,
+    "selected_modules_validated": 2,
+    "selected_ordinal": 12,
+    "stage_rows": [
+      {
+        "inputs": {
+          "actual": 2,
+          "exact": true,
+          "expected": 2,
+          "location_type_equal": 2
+        },
+        "members": {
+          "ambiguous": 0,
+          "complete_named_coordinate_candidate": false,
+          "expected": 2,
+          "matrix_or_other_unadmitted": 2,
+          "missing": 0,
+          "reference_coordinate_equal": 0,
+          "reference_generated_excluded": 68,
+          "reflected_block_size_equal": 0,
+          "reflected_coordinate_layout_ambiguous": 0,
+          "reflected_coordinate_layout_missing": 0,
+          "reflected_coordinate_layout_unique": 0,
+          "reflected_member_identity_collisions": 0,
+          "serialized_block_name_equal": 2,
+          "serialized_layout_supported": 0,
+          "serialized_name_exact": 2,
+          "serialized_offset_type_equal": 0,
+          "word_admitted": 0,
+          "word_in_observed_domain": 0
+        },
+        "model": 0,
+        "outputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "parameter_routes": [
+          {
+            "bucket": 0,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 1,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 2,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          }
+        ],
+        "resources": {
+          "actual_edges": 0,
+          "actual_image_population": 0,
+          "actual_sampler_population": 0,
+          "ambiguous_image_name": 0,
+          "complete_named_coordinate_candidate": true,
+          "expected_images": 0,
+          "expected_samplers": 0,
+          "graph_status": "direct_supported",
+          "image_coordinate_collisions": 0,
+          "image_coordinate_type_exact": 0,
+          "image_word_admitted": 0,
+          "image_word_in_observed_domain": 0,
+          "missing_image_name": 0,
+          "named_edge_candidates": 0,
+          "named_edge_unique_matches": 0,
+          "named_sampler_identities": 0,
+          "reference_edges": 0,
+          "reference_image_coordinate_equal": 0,
+          "reference_sampler_coordinate_equal": 0,
+          "sampler_coordinate_type_exact": 0,
+          "sampler_identity_collisions": 0,
+          "sampler_word_admitted": 0,
+          "sampler_word_in_observed_domain": 0,
+          "serialized_image_name_exact": 0
+        },
+        "routes": 3,
+        "scope": "stage"
+      },
+      {
+        "inputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "members": {
+          "ambiguous": 0,
+          "complete_named_coordinate_candidate": true,
+          "expected": 1,
+          "matrix_or_other_unadmitted": 0,
+          "missing": 0,
+          "reference_coordinate_equal": 0,
+          "reference_generated_excluded": 20,
+          "reflected_block_size_equal": 1,
+          "reflected_coordinate_layout_ambiguous": 0,
+          "reflected_coordinate_layout_missing": 0,
+          "reflected_coordinate_layout_unique": 1,
+          "reflected_member_identity_collisions": 0,
+          "serialized_block_name_equal": 0,
+          "serialized_layout_supported": 1,
+          "serialized_name_exact": 1,
+          "serialized_offset_type_equal": 1,
+          "word_admitted": 1,
+          "word_in_observed_domain": 1
+        },
+        "model": 4,
+        "outputs": {
+          "actual": 1,
+          "exact": true,
+          "expected": 1,
+          "location_type_equal": 1
+        },
+        "parameter_routes": [
+          {
+            "bucket": 0,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 1,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          },
+          {
+            "bucket": 2,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "index": 0
+          }
+        ],
+        "resources": {
+          "actual_edges": 2,
+          "actual_image_population": 2,
+          "actual_sampler_population": 2,
+          "ambiguous_image_name": 0,
+          "complete_named_coordinate_candidate": true,
+          "expected_images": 2,
+          "expected_samplers": 2,
+          "graph_status": "direct_supported",
+          "image_coordinate_collisions": 0,
+          "image_coordinate_type_exact": 2,
+          "image_word_admitted": 2,
+          "image_word_in_observed_domain": 2,
+          "missing_image_name": 0,
+          "named_edge_candidates": 2,
+          "named_edge_unique_matches": 2,
+          "named_sampler_identities": 2,
+          "reference_edges": 2,
+          "reference_image_coordinate_equal": 0,
+          "reference_sampler_coordinate_equal": 0,
+          "sampler_coordinate_type_exact": 2,
+          "sampler_identity_collisions": 0,
+          "sampler_word_admitted": 2,
+          "sampler_word_in_observed_domain": 2,
+          "serialized_image_name_exact": 2
+        },
+        "routes": 3,
+        "scope": "combined_vertex_table"
+      }
+    ],
+    "status": "OBSERVED_ORIGINAL_SERIALIZED_BINDING_CANDIDATES"
+  },
+  "actual_observed": true,
+  "next": "Source-free authored Unity matrix layout calibration: capture exact serialized matrix row/type/array/offset/block metadata and independent SPIR-V shape/stride/major-order/descriptor; distinguish reference vs compiled storage and reject ambiguity, scalar/vector/array extrapolation; only then consider a bounded original vertex reconciliation. Do not repeat original acquisition now.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
