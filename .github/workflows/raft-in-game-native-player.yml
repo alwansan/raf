@@ -127,12 +127,16 @@ jobs:
           PY
           python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
           python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
-          # Scene correction verified by real Unity Android fixture run 48197192044.
-          # Bind the exact tested gate, diagnostic classifier and fixture blobs before private export.
-          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildGate.cs)" = f492d4f51e4a1e1379e6085f5d03121bb7cd0922
-          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneProbe.cs)" = efd6085dc21b10e887510e5e712484ca140ee4b4
-          test "$(git hash-object clients/IN_GAME_PROOF/editor_diagnostics.py)" = d29b13ef7f9e0289e7dc0232e14a40ea0e151e35
-          echo 'RAFT_INDEPENDENT_SCENE_CORRECTION_SOURCE_MATCH run=48197192044 fixtureOnly=true'
+          # Scene lifecycle and exact context fixture verified in real Unity Android run 48214542582.
+          # Bind fixture-head inputs (including full-project join, tested here before private export).
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildGate.cs)" = fbe5a353b08ad40f0e7fc1cc8bb1a5e404cb591d
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneProbe.cs)" = ca7b9e2e2d5afd1db0aeb0d37f2acbd61d8bf2e4
+          test "$(git hash-object clients/IN_GAME_PROOF/editor_diagnostics.py)" = 8b854f3d87272f3972c901cfa2eac2491f404003
+          test "$(git hash-object clients/IN_GAME_PROOF/full_scene_reader.py)" = 5b2603445daf90adb4c26f17c22911f54ee74e78
+          test "$(git hash-object clients/IN_GAME_PROOF/full_project_join.py)" = 9492a769c4f375ebb5a5a5bdb4243b6284273b63
+          test "$(git hash-object clients/IN_GAME_PROOF/install_candidate.py)" = 095701afcbd8d76289efc8cabd7ce36e7d097855
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
+          echo 'RAFT_INDEPENDENT_SCENE_CONTEXT_SOURCE_MATCH run=48214542582 fixtureOnly=true'
           # Check the original-managed, owner native and independent native copy contracts
           # before spending time acquiring or exporting private game inputs.
           python3 -m scripts.t5_validate_runtime_staging_parity
