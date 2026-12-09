@@ -1,0 +1,94 @@
+{
+  "status": "ACTUAL_POSTFX_PUBLIC_HISTOGRAM_DESCRIPTOR_BOUNDARY_PASS",
+  "date": "2026-12-09",
+  "run": 48240652485,
+  "job": 148086592489,
+  "head": "e22ef2062654e0c8d057e7079a9b7ebe31426082",
+  "artifact": 16254492953,
+  "conclusion": "success",
+  "controls_passed": [
+    6,
+    6,
+    8
+  ],
+  "plan_guard": 48240652316,
+  "runner_guard": 48240652324,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "observed": {
+    "status": "OBSERVED_POSTFX_PUBLIC_HISTOGRAM_DESCRIPTOR_BOUNDARY",
+    "prior_run": 48232967195,
+    "exact_prior_module_sha_verified": true,
+    "kind_counts": {
+      "acceleration_structures": 0,
+      "atomic_counters": 0,
+      "images": 0,
+      "push_constants": 0,
+      "separate_images": 1,
+      "separate_samplers": 1,
+      "ssbos": 1,
+      "subpass_inputs": 0,
+      "textures": 0,
+      "ubos": 1
+    },
+    "rows": [
+      {
+        "array_rank": 0,
+        "block_size": 16,
+        "kind": "ubos",
+        "members": [
+          {
+            "array_rank": 0,
+            "array_stride": null,
+            "offset": 0,
+            "type_class": "vec4"
+          }
+        ],
+        "type_class": "struct"
+      },
+      {
+        "array_rank": 0,
+        "block_size": 0,
+        "kind": "ssbos",
+        "members": [
+          {
+            "array_rank": 1,
+            "array_stride": 4,
+            "offset": 0,
+            "type_class": "struct"
+          }
+        ],
+        "type_class": "struct"
+      },
+      {
+        "array_rank": 0,
+        "block_size": null,
+        "kind": "separate_images",
+        "members": [],
+        "type_class": "texture2D"
+      },
+      {
+        "array_rank": 0,
+        "block_size": null,
+        "kind": "separate_samplers",
+        "members": [],
+        "type_class": "sampler"
+      }
+    ],
+    "total_rows": 4,
+    "strict_admitted": false,
+    "strict_result": "descriptor_population",
+    "original_source_read": false,
+    "dispatches": 0,
+    "original_program_equivalence": false,
+    "original_runtime_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

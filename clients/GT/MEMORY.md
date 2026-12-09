@@ -1561,3 +1561,8 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 - **G5/P08 histogram numeric ACTUAL INCONCLUSIVE** [48236904881/job148074133530](https://github.com/alwansan/raf/actions/runs/48236904881)، head10df8ffd، artifact16251419834، [الإيصال](sessions/20261209-postfx-histogram-numeric-comparison-failure-48236904881.json):6+8 controls،17 staged unchanged،Unity Vulkan 2/2 exact prior module hashes PASS،step10 `descriptor_population` exit2 قبل dispatch،independent comparison skipped،cleanup/guards PASS. الاستدلال يضيّق الرفض إلى vendor لكن لا reflection فعلي بعد.
 - **G5/P08 public gather descriptor diagnostic PREPARED** [الإيصال](sessions/20261209-postfx-histogram-vendor-descriptors-prepared.json):6 ضوابط جديدة،استرجاع binary العام المثبت فقط لفحص descriptor classes/layout،strict gate دون تغيير،لا ZIP2 أو dispatch أو game/device/XAPK. G0–G6 مفتوحة.
 
+
+
+- **G5/P08 public histogram descriptor ACTUAL PASS** [48240652485/job148086592489](https://github.com/alwansan/raf/actions/runs/48240652485)، head e22ef206، artifact16254492953، [الإيصال](sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json):6+6+8 controls،exact prior gather hash،4 descriptors (UBO16,texture2D,sampler,SSBO nested stride4)،سبب descriptor_population مثبت،independent/cleanup/guards PASS. لا dispatch أو مصدر لعبة.
+- **G5/P08 histogram numeric four-descriptor PREPARED** [الإيصال](sessions/20261209-postfx-histogram-numeric-four-descriptor-prepared.json):6 ضوابط جديدة +2 native authored canary cases/128 bins،strict original gate unchanged،vendor exact nested uint+sampler nearest/clamp LOD0 مؤلف،4 workloads x3 arms،لا إنتاج/game/device/XAPK أو all-input equivalence. G0–G6 مفتوحة.
+

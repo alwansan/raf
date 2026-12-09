@@ -1,0 +1,14 @@
+#version 450
+layout(local_size_x=16,local_size_y=16,local_size_z=1) in;
+layout(std140,set=0,binding=2) uniform Params { vec4 p; };
+layout(set=2,binding=3) uniform texture2D sourceImage;
+layout(set=2,binding=4) uniform sampler sourceSampler;
+struct Bin { uint value; };
+layout(std430,set=1,binding=5) buffer Output { Bin bins[]; };
+void main() {
+    uvec2 pos=gl_GlobalInvocationID.xy;
+    if(pos.x>=uint(p.z)||pos.y>=uint(p.w))return;
+    vec2 uv=(vec2(pos)+vec2(0.5))/p.zw;
+    float v=textureLod(sampler2D(sourceImage,sourceSampler),uv,0).x;
+    atomicAdd(bins[0].value,uint(round(v*4.0)));
+}

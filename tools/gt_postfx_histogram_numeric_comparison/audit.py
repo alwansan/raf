@@ -58,6 +58,32 @@ def reflected_map(j,path):
         need(len(mem)==1 and mem[0].get("type")=="uint" and mem[0].get("offset")==0 and mem[0].get("array_stride")==4 and mem[0].get("array") in ([0],[64]),"storage_shape")
     need(is_compute(module(path),GROUP),"module_group")
     return [ep[0]["name"],str(u["set"]),str(u["binding"]),str(t["set"]),str(t["binding"]),str(o["set"]),str(o["binding"]),"texel" if texel else "ssbo"]
+def vendor_shape(j):
+    # The prior actual public module has exactly these four descriptor classes.
+    # Keep original three-class admission separate; no extra descriptors allowed.
+    ep=j.get("entryPoints",[])
+    need(len(ep)==1 and ep[0].get("mode")=="comp" and ep[0].get("workgroup_size")==GROUP,"vendor_entry")
+    kinds=("ubos","separate_images","ssbos","separate_samplers")
+    all_kinds=("ubos","ssbos","images","textures","separate_images","separate_samplers","subpass_inputs","push_constants","acceleration_structures","atomic_counters")
+    need(all(len(j.get(k,[]))==int(k in kinds) for k in all_kinds),"vendor_population")
+    u,t,o,s=(j[k][0] for k in kinds)
+    rows=(u,t,o,s)
+    for r in rows:
+        need(not r.get("array") and type(r.get("set")) is int and 0<=r["set"]<4 and type(r.get("binding")) is int and 0<=r["binding"]<128,"vendor_descriptor_shape")
+    need(len({(r["set"],r["binding"]) for r in rows})==4,"vendor_overlap")
+    types=j.get("types",{})
+    need(u.get("block_size")==16 and t.get("type")=="texture2D" and s.get("type")=="sampler","vendor_parameter_texture_sampler")
+    ms=types.get(u.get("type"),{}).get("members",[])
+    need(len(ms)==1 and ms[0].get("offset")==0 and ms[0].get("type")=="vec4" and ms[0].get("array",[]) in ([],[1]),"vendor_parameter_layout")
+    outer=types.get(o.get("type"),{}).get("members",[])
+    need(o.get("block_size")==0 and len(outer)==1 and outer[0].get("offset")==0 and outer[0].get("array")==[0] and outer[0].get("array_stride")==4,"vendor_outer_storage")
+    inner=types.get(outer[0].get("type"),{}).get("members",[])
+    need(len(inner)==1 and inner[0].get("offset")==0 and inner[0].get("type")=="uint" and not inner[0].get("array"),"vendor_inner_storage")
+    return [ep[0]["name"],str(u["set"]),str(u["binding"]),str(t["set"]),str(t["binding"]),str(o["set"]),str(o["binding"]),"ssbo",str(s["set"]),str(s["binding"])]
+def vendor_map(j,path):
+    args=vendor_shape(j)
+    need(is_compute(module(path),GROUP),"module_group")
+    return args
 def original(raw,k,helper,compiler,work):
     e=k["variantMap"][0][1];d=scan(raw,helper);need(d is not None and len(d)==3,"source_descriptor_population")
     pts=resource_points(k);a,b=compare(pts,d)
@@ -108,13 +134,16 @@ def run(a):
     q=json.loads(a.flow.read_text());need(q["run"]==48235477422 and q["observed"]["flow"]["reset_precedes_every_normal_dispatch_entry"] and q["observed"]["flow"]["same_buffer_storage_expression_no_explicit_store"],"flow")
     raw,k=source(a.source,a.zip2)
     with tempfile.TemporaryDirectory(prefix="histogram-numeric-",dir=a.scratch) as td:
-        work=Path(td);pa,ma,pb,mb=original(raw,k,a.helper,a.compiler,work);pv,mv=vendor(a.project,work,r)
+        work=Path(td);pa,ma,pb,mb=original(raw,k,a.helper,a.compiler,work)
+        print("GT_HISTOGRAM_ORIGINAL_STRICT_MAP_PASS",flush=True)
+        pv,mv=vendor(a.project,work,r,mapper=vendor_map)
+        print("GT_HISTOGRAM_PUBLIC_FOUR_DESCRIPTOR_MAP_PASS",flush=True)
         rows=[]
         for i,c in enumerate(CASES):
             aa,ad=dispatch(a.runner,pa,ma,c);bb,bd=dispatch(a.runner,pb,mb,c);vv,vd=dispatch(a.runner,pv,mv,c)
             rows.append(dict(case=i,width=c[0],height=c[1],seed=c[2],initial=c[3],original_delta=ad,roundtrip_delta=bd,vendor_delta=vd,original_vs_roundtrip=compare_bins(aa,bb),original_vs_vendor=compare_bins(aa,vv)))
     need(all(fingerprint(a.source/n)==p for n,p in OWNERS.items()),"source_rehash")
-    return dict(status="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON",original_objects_authenticated=9,source_owners=3,exact_original_kernel=1,explicit_original_binding_join=True,official_prior_module_sha_verified=True,source_rehashed=True,cpu_vulkan=True,dispatches=12,comparison_cases=rows,original_roundtrip_exact_cases=sum(x["original_vs_roundtrip"]["different_bins"]==0 for x in rows),original_vendor_exact_cases=sum(x["original_vs_vendor"]["different_bins"]==0 for x in rows),whole_program_equivalence=False,original_runtime_verified=False,android_device=False,production=False,XAPK=False)
+    return dict(status="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON",original_objects_authenticated=9,source_owners=3,exact_original_kernel=1,explicit_original_binding_join=True,official_prior_module_sha_verified=True,public_four_descriptor_map=True,public_sampler_bound=True,public_nested_uint_stride4=True,source_rehashed=True,cpu_vulkan=True,dispatches=12,comparison_cases=rows,original_roundtrip_exact_cases=sum(x["original_vs_roundtrip"]["different_bins"]==0 for x in rows),original_vendor_exact_cases=sum(x["original_vs_vendor"]["different_bins"]==0 for x in rows),whole_program_equivalence=False,original_runtime_verified=False,android_device=False,production=False,XAPK=False)
 class Controls(unittest.TestCase):
     def test_compare_exact(self):self.assertEqual(compare_bins([0]*64,[0]*64)["different_bins"],0)
     def test_compare_different(self):self.assertEqual(compare_bins([1]*64,[2]*64),dict(different_bins=64,max_absolute_difference=1,sum_absolute_difference=64))
@@ -123,6 +152,31 @@ class Controls(unittest.TestCase):
     def test_cases(self):self.assertEqual(len(CASES),4);self.assertEqual(CASES[1][:3],CASES[3][:3]);self.assertNotEqual(CASES[1][3],CASES[3][3])
     def test_extra_descriptor(self):
         with self.assertRaisesRegex(ValueError,"descriptor_population"):reflected_map(dict(entryPoints=[dict(mode="comp",workgroup_size=GROUP)],ubos=[{}],separate_images=[{}],ssbos=[{}],separate_samplers=[{}]),Path("unused"))
+    def vendor_fixture(self):
+        def row(t,b,**kw):return dict(type=t,set=0,binding=b,**kw)
+        return dict(entryPoints=[dict(mode="comp",workgroup_size=GROUP,name="main")],
+                    ubos=[row("_u",0,block_size=16)],separate_images=[row("texture2D",1)],
+                    ssbos=[row("_o",2,block_size=0)],separate_samplers=[row("sampler",3)],
+                    types={"_u":{"members":[dict(type="vec4",offset=0)]},
+                           "_o":{"members":[dict(type="_b",offset=0,array=[0],array_stride=4)]},
+                           "_b":{"members":[dict(type="uint",offset=0)]}})
+    def test_vendor_valid(self):
+        self.assertEqual(vendor_shape(self.vendor_fixture()),["main","0","0","0","1","0","2","ssbo","0","3"])
+    def test_vendor_missing_sampler(self):
+        j=self.vendor_fixture();j["separate_samplers"]=[]
+        with self.assertRaisesRegex(ValueError,"vendor_population"):vendor_shape(j)
+    def test_vendor_extra_descriptor(self):
+        j=self.vendor_fixture();j["images"]=[dict(type="uimageBuffer",set=0,binding=4)]
+        with self.assertRaisesRegex(ValueError,"vendor_population"):vendor_shape(j)
+    def test_vendor_wrong_stride(self):
+        j=self.vendor_fixture();j["types"]["_o"]["members"][0]["array_stride"]=8
+        with self.assertRaisesRegex(ValueError,"vendor_outer_storage"):vendor_shape(j)
+    def test_vendor_wrong_scalar(self):
+        j=self.vendor_fixture();j["types"]["_b"]["members"][0]["type"]="float"
+        with self.assertRaisesRegex(ValueError,"vendor_inner_storage"):vendor_shape(j)
+    def test_vendor_collision(self):
+        j=self.vendor_fixture();j["separate_samplers"][0]["binding"]=1
+        with self.assertRaisesRegex(ValueError,"vendor_overlap"):vendor_shape(j)
     def test_wrong_group(self):
         with self.assertRaisesRegex(ValueError,"entry_point"):reflected_map(dict(entryPoints=[dict(mode="comp",workgroup_size=[16,1,1])]),Path("unused"))
 def main():
@@ -140,6 +194,6 @@ def main():
         with a.out.open("x") as o:json.dump(q,o,sort_keys=True)
         print("GT_POSTFX_HISTOGRAM_NUMERIC "+json.dumps(q,sort_keys=True));return 0
     except Exception as e:
-        allowed={"owner_pin","source_population","object_digest","source_kernel","source_program","source_group","owner_rehash","source_target","entry_point","descriptor_population","descriptor_shape","descriptor_overlap","parameter_or_texture_shape","parameter_layout","texel_shape","storage_shape","module_group","source_descriptor_population","source_descriptor_join","source_resource_names","explicit_binding_join","roundtrip_layout","vendor_population","prior_module","vendor_module_pin","dispatch_failed","dispatch_output","dispatch_bounds","dispatch_nontrivial","comparison_count","prior","flow","source_rehash","output_scope","contract"}
+        allowed={"owner_pin","source_population","object_digest","source_kernel","source_program","source_group","owner_rehash","source_target","entry_point","vendor_entry","vendor_population","vendor_descriptor_shape","vendor_overlap","vendor_parameter_texture_sampler","vendor_parameter_layout","vendor_outer_storage","vendor_inner_storage","descriptor_population","descriptor_shape","descriptor_overlap","parameter_or_texture_shape","parameter_layout","texel_shape","storage_shape","module_group","source_descriptor_population","source_descriptor_join","source_resource_names","explicit_binding_join","roundtrip_layout","vendor_population","prior_module","vendor_module_pin","dispatch_failed","dispatch_output","dispatch_bounds","dispatch_nontrivial","comparison_count","prior","flow","source_rehash","output_scope","contract"}
         print("GT_POSTFX_HISTOGRAM_NUMERIC_INCONCLUSIVE="+(str(e) if type(e) is ValueError and str(e) in allowed else type(e).__name__));return 2
 if __name__=="__main__":raise SystemExit(main())

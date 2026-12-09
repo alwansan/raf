@@ -29,6 +29,7 @@ jobs:
           sparse-checkout: |
             /tools/gt_postfx_histogram_android_bundle/
             /tools/gt_postfx_histogram_numeric_comparison/
+            /clients/GT/sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json
             /clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json
             /clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json
             /tools/gt_postfx_vendor_android_bundle/
@@ -42,6 +43,12 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json)" = bdff7af73d7bff7b643bc132fe98ee1299140772
+          python3 - <<'PY'
+          import json
+          r=json.load(open('clients/GT/sessions/20261209-postfx-histogram-vendor-descriptors-actual-48240652485.json'))
+          assert r['run']==48240652485 and r['conclusion']=='success' and r['observed']['total_rows']==4 and r['observed']['strict_result']=='descriptor_population' and r['observed']['exact_prior_module_sha_verified']
+          PY
           test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-reset-flow-actual-48235477422.json)" = 6e3ccec7eb792cf814a09e1d871af48f2dbf911f
           test "$(git hash-object clients/GT/sessions/20261209-postfx-histogram-android-bundle-actual-48232967195.json)" = 8eaad09157dfc8a9d305820fb84a565da153fee3
           test "$(git hash-object tools/gt_postfx_histogram_android_bundle/audit.py)" = f085e44e45fa1a97e6e23903d04085397ef5bc03
@@ -78,6 +85,14 @@ jobs:
           cc -std=c11 -Wall -Wextra -Werror scripts/gt_nonfft_explicit_binding_compile.c $(pkg-config --cflags --libs libvkd3d-shader) -o "$RUNNER_TEMP/gt-histogram-explicit"
           c++ -std=c++17 -O2 tools/gt_postfx_histogram_numeric_comparison/dispatch.cpp -lvulkan -o "$RUNNER_TEMP/gt-histogram-dispatch"
 
+      - name: Calibrate authored four-descriptor sampler and nested uint storage on CPU Vulkan
+        run: |
+          set -euo pipefail
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES"
+          glslangValidator -V --target-env vulkan1.1 -S comp -o "$RUNNER_TEMP/gt-histogram-four-canary.spv" tools/gt_postfx_histogram_numeric_comparison/four_descriptor_canary.comp
+          spirv-val --target-env vulkan1.1 "$RUNNER_TEMP/gt-histogram-four-canary.spv"
+          python3 -B -m tools.gt_postfx_histogram_numeric_comparison.four_descriptor_canary --module "$RUNNER_TEMP/gt-histogram-four-canary.spv" --runner "$RUNNER_TEMP/gt-histogram-dispatch"
       - name: Require existing scoped Unity activation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -185,7 +200,7 @@ jobs:
           q=json.loads((Path(os.environ["RUNNER_TEMP"])/"postfx-histogram-numeric-safe.json").read_text())
           assert q["status"]=="OBSERVED_POSTFX_HISTOGRAM_CPU_VULKAN_NUMERIC_COMPARISON" and q["dispatches"]==12
           assert q["original_objects_authenticated"]==9 and q["exact_original_kernel"]==1 and q["source_owners"]==3
-          assert all(q[k] is True for k in ("explicit_original_binding_join","official_prior_module_sha_verified","source_rehashed","cpu_vulkan"))
+          assert all(q[k] is True for k in ("explicit_original_binding_join","official_prior_module_sha_verified","public_four_descriptor_map","public_sampler_bound","public_nested_uint_stride4","source_rehashed","cpu_vulkan"))
           rows=q["comparison_cases"]
           assert len(rows)==4
           for i,r in enumerate(rows):
@@ -204,7 +219,7 @@ jobs:
         run: |
           sudo rm -rf gt-postfx-histogram-project gt-postfx-histogram-private
           rm -rf "$RUNNER_TEMP/postfx-docker" "$RUNNER_TEMP/gt-postfx-histogram-smolv" gt-histogram-numeric-zip2 "$RUNNER_TEMP/gt-histogram-numeric"
-          rm -f "$RUNNER_TEMP/gt-histogram-dispatch" "$RUNNER_TEMP/gt-histogram-dxbc-scan" "$RUNNER_TEMP/gt-histogram-explicit"
+          rm -f "$RUNNER_TEMP/gt-histogram-four-canary.spv" "$RUNNER_TEMP/gt-histogram-dispatch" "$RUNNER_TEMP/gt-histogram-dxbc-scan" "$RUNNER_TEMP/gt-histogram-explicit"
           test ! -e gt-histogram-numeric-zip2 && test ! -e "$RUNNER_TEMP/gt-histogram-numeric"
           rm -f "$RUNNER_TEMP/postfx-image-pull.log" "$RUNNER_TEMP/postfx-image-build.log"
           docker image rm raft-gt-postfx-histogram-bundle:local >/dev/null 2>&1 || true
