@@ -35,6 +35,30 @@ namespace RaftIndependentProof
             MonoBehaviour r;
             string name;
             bool ok=RaftProofMenuRouteEditor.TryReceiver(b,out r,out name);
+            // Authored fixture-only predicate census. No original game object,
+            // file path, method name or exception payload is printed.
+            int listeners=b.onClick.GetPersistentEventCount();
+            var script=MonoScript.FromMonoBehaviour(expected);
+            string path=script?AssetDatabase.GetAssetPath(script):"";
+            string guid;
+            long id;
+            bool identity=script && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(script,out guid,out id) &&
+                !String.IsNullOrEmpty(guid) && id!=0;
+            var calls=new SerializedObject(b).FindProperty("m_OnClick.m_PersistentCalls.m_Calls");
+            var call=calls!=null && calls.isArray && calls.arraySize==1 ? calls.GetArrayElementAtIndex(0):null;
+            var mode=call==null?null:call.FindPropertyRelative("m_Mode");
+            var target=call==null?null:call.FindPropertyRelative("m_Target");
+            var method=call==null?null:call.FindPropertyRelative("m_MethodName");
+            bool methodMode=mode!=null && (mode.intValue==(int)PersistentListenerMode.Void || mode.intValue==(int)PersistentListenerMode.EventDefined);
+            bool serializedExact=target!=null && method!=null && target.objectReferenceValue==expected && method.stringValue=="NewWorld";
+            bool[] flags={ok,RaftProofMenuRoute.LabelMatches(b),listeners==1,
+                listeners==1 && b.onClick.GetPersistentTarget(0)==expected,
+                listeners==1 && RaftProofMenuRoute.ExactReceiver(b,expected,b.onClick.GetPersistentMethodName(0)),
+                b.gameObject.scene==expected.gameObject.scene,!EditorUtility.IsPersistent(expected),
+                calls!=null && calls.isArray && calls.arraySize==1,methodMode,serializedExact,
+                script && script.GetClass()==expected.GetType(),path.StartsWith("Assets/Scripts/",StringComparison.Ordinal),
+                System.IO.File.Exists(path),identity};
+            Debug.Log("RAFT_MENU_ROUTE_FIXTURE_PREDICATES phase="+phase+" flags="+String.Concat(Array.ConvertAll(flags,x=>x?"1":"0")));
             if(ok) Need(r==expected && name=="NewWorld");
             return ok;
         }
