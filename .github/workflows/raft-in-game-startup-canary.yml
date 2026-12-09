@@ -30,12 +30,14 @@ jobs:
         run: |
           set -euo pipefail
           bash -n clients/IN_GAME_PROOF/private_canary_guest.sh
-          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanaryBuild.cs)" = e5ce20c0be7de7232fe8ddf06e8c8919e29100d9
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanaryBuild.cs)" = 8edea64460a5af9043f7d6064343187ce8db6d52
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofStartupCanary.cs)" = 496cd5e11aabe2e2b8ca9fb107fc6913a8a02f62
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
           test "$(git hash-object android-port/Runtime/Platform/AndroidRuntimeLog.cs)" = 8c295eac252322ab7c974a475053ec614b472ef4
           test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
           python3 -B -m clients.IN_GAME_PROOF.canary_receipt --self-test
+          python3 -B -m clients.IN_GAME_PROOF.canary_platform_receipt --self-test
           python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --self-test
           python3 -B - <<'PY'
           import json
@@ -44,7 +46,10 @@ jobs:
           assert q['editor']['android_native_result_success'] is True
           assert q['guest']['package_pid_stable_across_snapshot'] and q['guest']['unity_process_log_observed']
           assert q['scene_watch']['ready_count']==0 and q['owner_startup']['single_startup_file'] is False
-          print('RAFT_INDEPENDENT_CANARY_NEED confirmedNativeStartupEvidenceGap=true noOriginalGameSource=true')
+          p=json.loads(Path('clients/IN_GAME_PROOF/canary-48338294580.json').read_text())
+          assert p['build']['exit_code']==0 and p['runtime']['continuous']['pid_stable']
+          assert not p['runtime']['continuous']['unity_stages'] and not p['runtime']['continuous']['native_stages']
+          print('RAFT_INDEPENDENT_CANARY_NEED confirmedNativeStartupEvidenceGap=true sameGapInAuthoredCanary=true noOriginalGameSource=true')
           PY
       - name: Prepare only authored canary and pinned private editor
         run: |
@@ -67,7 +72,7 @@ jobs:
           cp clients/IN_GAME_PROOF/private_native_editor.sh "$RUNNER_TEMP/canary-docker/private-editor.sh"
           printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/canary-docker/Dockerfile"
           timeout 180s docker build --pull=false --tag raft-independent-canary:local "$RUNNER_TEMP/canary-docker" > "$RUNNER_TEMP/canary-image-build.log" 2>&1
-      - name: Build authored ARM64 Vulkan canary only
+      - name: Build matched authored ARM64 Vulkan and GLES3 canaries
         id: build
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -105,7 +110,7 @@ jobs:
           import re,collections
           safe=Path(os.environ['RUNNER_TEMP'])/'canary-safe'
           q=json.loads((safe/'editor.json').read_text())
-          apk=d/'builds/Canary.apk'
+          apks={arm:d/'builds'/('Canary-'+arm+'.apk') for arm in ('VK','GLES')}
           run=os.environ['WM01_LAYOUT_RUN_ID']
           mark='RAFT_PROOF_CANARY_BUILD_PASS run='+run+' fixture_only=true original_game=false'
           lines=(d/'editor.log').read_text(errors='replace').splitlines() if (d/'editor.log').is_file() else []
@@ -117,8 +122,8 @@ jobs:
               if m and m[1] in stages and len(phases)<20:phases.append(m[1])
               m=re.fullmatch(r'RAFT_PROOF_CANARY_FAILURE run='+run+r' stage=([A-Z_]+) kind=([A-Za-z]+)',line.strip())
               if m and m[1] in stages and m[2] in kinds and len(failures)<8:failures.append(dict(phase=m[1],kind=m[2]))
-              m=re.fullmatch(r'RAFT_PROOF_CANARY_REPORT run='+run+r' result=(Succeeded|Failed|Cancelled|Unknown) errors=([0-9]{1,7}) warnings=([0-9]{1,7})',line.strip())
-              if m and len(reports)<8:reports.append(dict(result=m[1],errors=int(m[2]),warnings=int(m[3])))
+              m=re.fullmatch(r'RAFT_PROOF_CANARY_ARM_REPORT run='+run+r' arm=(VK|GLES) result=(Succeeded|Failed|Cancelled|Unknown) errors=([0-9]{1,7}) warnings=([0-9]{1,7})',line.strip())
+              if m and len(reports)<8:reports.append(dict(arm=m[1],result=m[2],errors=int(m[3]),warnings=int(m[4])))
           patterns={
               'gradle_failure':r'Gradle build failed|GradleBuildFailedException|Execution failed for task',
               'android_sdk_jdk_ndk':r'(?:Android SDK|Android NDK|JDK|Java Development Kit).{0,120}(?:not found|not installed|missing|invalid|unsupported)',
@@ -136,17 +141,19 @@ jobs:
               'build_report_failure':r'Build completed with a result of .Failed.',
           }
           counts={k:sum(bool(re.search(v,l,re.I)) for l in lines) for k,v in patterns.items()}
-          receipt=dict(run_id=run,fixture_only=True,phases=phases,failures=failures,reports=reports,signals={k:v for k,v in counts.items() if v},apk_present=apk.is_file(),exit_code=q['exit_code'],pass_marker_count=lines.count(mark),original_game=False)
+          receipt=dict(run_id=run,fixture_only=True,phases=phases,failures=failures,reports=reports,signals={k:v for k,v in counts.items() if v},apk_present={k:v.is_file() for k,v in apks.items()},exit_code=q['exit_code'],pass_marker_count=lines.count(mark),original_game=False)
           (safe/'canary-build.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
           print('RAFT_INDEPENDENT_CANARY_BUILD_DIAGNOSTICS '+json.dumps(receipt,sort_keys=True))
-          assert q['exit_code']==0 and lines.count(mark)==1 and apk.is_file()
-          with zipfile.ZipFile(apk) as z:
-              names=set(z.namelist())
-              assert 'lib/arm64-v8a/libil2cpp.so' in names and 'lib/arm64-v8a/libunity.so' in names
+          assert q['exit_code']==0 and lines.count(mark)==1 and all(p.is_file() for p in apks.values())
+          assert [r['arm'] for r in reports]==['VK','GLES'] and all(r['result']=='Succeeded' and r['errors']==0 for r in reports)
+          for apk in apks.values():
+              with zipfile.ZipFile(apk) as z:
+                  names=set(z.namelist())
+                  assert 'lib/arm64-v8a/libil2cpp.so' in names and 'lib/arm64-v8a/libunity.so' in names
           print('RAFT_INDEPENDENT_CANARY_BUILD PASS fixture_only=true arm64_il2cpp=true original_game=false')
           PY
           test '${{ steps.build.outcome }}' = success
-      - name: Observe authored Android canary continuously and compare late snapshot
+      - name: Compare matched Vulkan and GLES3 canaries on one clean translated guest
         run: bash clients/IN_GAME_PROOF/private_canary_guest.sh
       - name: Publish only safe authored fixture aggregates
         if: always()
