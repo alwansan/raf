@@ -112,7 +112,16 @@ jobs:
           assert not q["runtime_parameter_semantics_verified"] and not q["general_decoder_proven"]
           prev=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json").read_text())
           assert prev["run"]==48333360754 and prev["conclusion"]=="success" and prev["private_cleanup_pass"]
-          assert prev["observed"]["ubo_literal_matches"]==prev["observed"]["ubo_rows"]==8
+          obs=prev["observed"]
+          assert obs["ubo_literal_matches"]==0 and obs["ubo_rows"]==8
+          assert prev["interpretation"]["stage_set_binding_relation_ubos"]==8
+          rows=[s["ubo"] for p in obs["pass_rows"] for s in p["stages"]]
+          assert len(rows)==8 and sorted(r["model"] for r in rows)==[0]*4+[4]*4
+          for r in rows:
+              model=r["model"]; group,binding=r["coordinate"]
+              assert group==1 and binding=={0:1,4:0}[model]
+              assert r["word"]["unsigned"]=={0:0x04000000,4:0x08000000}[model]+group*65536+binding
+          print("GT_PREDECESSOR_UBO_STAGE_SET_BINDING_PASS=8")
           PY
           python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
           sudo apt-get update -qq
