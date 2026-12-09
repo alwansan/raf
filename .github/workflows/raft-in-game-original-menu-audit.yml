@@ -247,7 +247,7 @@ jobs:
       - name: Install and verify required tools before acquiring original inputs
         run: |
           set -euo pipefail
-          test "$(git hash-object clients/IN_GAME_PROOF/private_menu_audit_tools.sh)" = 8a6f7bb7832a213a2b2619b0e317dcd6675be90e
+          test "$(git hash-object clients/IN_GAME_PROOF/private_menu_audit_tools.sh)" = f6ce2b50bd299807a1f7a3353caeb8361c6ce1ba
           bash -n clients/IN_GAME_PROOF/private_menu_audit_tools.sh
           bash clients/IN_GAME_PROOF/private_menu_audit_tools.sh
       - uses: actions/setup-dotnet@v4
