@@ -1,0 +1,66 @@
+name: GT authored SPIR-V direct call boundary (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-direct-call-boundary.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/authored_direct_call_boundary.py
+      - name: Authenticate authored-only input and validate Vulkan toolchain
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          spirv-as --version
+          spirv-val --version
+      - name: Assemble and validate source-free binary then classify typed calls
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_volumetric_unity/authored_direct_call_boundary.py --output "$RUNNER_TEMP/gt-direct-call-safe/diagnosis.json"
+      - name: Independently check bounded aggregate and scope
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "gt-direct-call-safe/diagnosis.json"
+          d = json.loads(p.read_text())
+          assert d["status"] == "AUTHORED_DIRECT_CALL_BOUNDARY_PASS"
+          assert (d["valid_binary_controls"], d["malformed_call_controls"], d["admitted_pure_calls"], d["rejected_valid_calls"]) == (13,6,7,6)
+          rows = d["observations"]
+          assert set(rows) == {str(i) for i in range(220,233)}
+          assert rows["221"]["argument_lane_dependencies"] == [[[23,3]],[[23,1]],[[23,0]],[[23,2]]]
+          assert rows["229"]["argument_lane_dependencies"] == [[[24,3]],[[24,1]],[[24,0]],[[24,2]]]
+          assert rows["230"]["argument_lane_dependencies"] == [[[23,2]],[[23,0]],[],[[23,2]]]
+          for k, reason in {"223":"pointer_parameter","224":"memory_read","225":"memory_write","226":"nested_call","227":"control_flow_or_return","231":"unsupported_opcode"}.items():
+              assert rows[k] == {"classification":reason,"argument_lane_dependencies":None}
+          for k in ("original_shader_read","original_tracer_changed","negative_nonuse_proven","runtime","production","device","XAPK"):
+              assert d[k] is False
+          print("GT_DIRECT_CALL_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-authored-direct-call-boundary
+          path: ${{ runner.temp }}/gt-direct-call-safe/diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
