@@ -161,14 +161,44 @@ namespace RaftIndependentProof
             Debug.Log("RAFT_SCENE_PROBE_PRIMARY_PASS run="+run+" original_exception=true previous_preserved=true");
 
             // A target already loaded must not be closed or replaced.
-            prior=EditorSceneManager.OpenScene(Prior,OpenSceneMode.Single);
-            opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Additive);
-            Require(SceneManager.SetActiveScene(prior));
-            int savedHandle=prior.handle, targetHandle=opened.handle;
-            Inspect(Fixture,run,Verify);
-            Require(SceneManager.sceneCount==2 && SceneManager.GetActiveScene().handle==savedHandle &&
-                    opened.IsValid() && opened.isLoaded && opened.handle==targetHandle);
-            Debug.Log("RAFT_SCENE_PROBE_EXISTING_PASS run="+run+" loaded_target_preserved=true active_restored=true");
+            string existingPhase="OPEN_PRIOR";
+            try
+            {
+                prior=EditorSceneManager.OpenScene(Prior,OpenSceneMode.Single);
+                existingPhase="OPEN_TARGET";
+                opened=EditorSceneManager.OpenScene(Fixture,OpenSceneMode.Additive);
+                existingPhase="ACTIVATE_PRIOR";
+                bool alreadyActive=SceneManager.GetActiveScene().handle==prior.handle;
+                bool legacyResult=SceneManager.SetActiveScene(prior);
+                bool activeExact=SceneManager.GetActiveScene().handle==prior.handle;
+                Debug.Log("RAFT_SCENE_PROBE_ACTIVATION run="+run+
+                    " already_active="+alreadyActive.ToString().ToLowerInvariant()+
+                    " legacy_return="+legacyResult.ToString().ToLowerInvariant()+
+                    " active_exact="+activeExact.ToString().ToLowerInvariant());
+                Require(prior.IsValid() && prior.isLoaded && activeExact);
+                existingPhase="INSPECT_EXISTING";
+                int savedHandle=prior.handle, targetHandle=opened.handle;
+                Inspect(Fixture,run,Verify);
+                existingPhase="VERIFY_PRESERVED";
+                Require(SceneManager.sceneCount==2 && SceneManager.GetActiveScene().handle==savedHandle &&
+                        opened.IsValid() && opened.isLoaded && opened.handle==targetHandle);
+                Debug.Log("RAFT_SCENE_PROBE_EXISTING_PASS run="+run+" loaded_target_preserved=true active_restored=true");
+
+                // Also test the idempotent activation of an already-active target.
+                existingPhase="ACTIVATE_TARGET";
+                Require((bool)Call("ActivateExact",opened));
+                existingPhase="INSPECT_ACTIVE_TARGET";
+                Inspect(Fixture,run,Verify);
+                existingPhase="VERIFY_ACTIVE_TARGET";
+                Require(SceneManager.sceneCount==2 && SceneManager.GetActiveScene().handle==targetHandle &&
+                        opened.IsValid() && opened.isLoaded && prior.IsValid() && prior.isLoaded);
+                Debug.Log("RAFT_SCENE_PROBE_ACTIVE_PASS run="+run+" already_active_preserved=true");
+            }
+            catch(Exception e)
+            {
+                Debug.Log("RAFT_SCENE_PROBE_EXISTING_FAILURE run="+run+" phase="+existingPhase+" kind="+Kind(e));
+                throw;
+            }
         }
     }
 }
