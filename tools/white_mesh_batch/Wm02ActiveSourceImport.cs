@@ -34,7 +34,7 @@ public static class Wm02ActiveSourceImport {
    string g;long id;return AssetDatabase.TryGetGUIDAndLocalFileIdentifier(obj,out g,out id)&&g==guid&&id==fid;
  }
  static bool Close(float a,float b){return !Single.IsNaN(a)&&!Single.IsNaN(b)&&!Single.IsInfinity(a)&&!Single.IsInfinity(b)&&Math.Abs(a-b)<=Math.Max(1e-5f,1e-5f*Math.Max(Math.Abs(a),Math.Abs(b)));}
- static bool Vec(Vector2 a,float[] b){return b!=null&&b.Length==2&&Close(a.x,b[0])&&Close(a.y,b[1]);}
+ static bool Vec(Vector2 a,float[] b){return b!=null&&b.Length==2&&!Single.IsNaN(a.x)&&!Single.IsNaN(a.y)&&!Single.IsInfinity(a.x)&&!Single.IsInfinity(a.y)&&a.x==b[0]&&a.y==b[1];}
  static bool SlotMatch(SerializedProperty pair,Slot s){
    var key=pair.FindPropertyRelative("first");var value=pair.FindPropertyRelative("second");
    if(key==null||value==null||key.stringValue!=s.name)return false;
