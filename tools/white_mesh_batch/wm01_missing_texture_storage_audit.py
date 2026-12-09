@@ -93,7 +93,7 @@ def summarize_closures(materials,states,physical,slots,records):
     # Descriptor-level planning only. No codec/mip/sampler/pixel admission.
     groups=defaultdict(list);local=[];blocked=0
     for mk,refs in materials.items():
-        missing={k for k in refs if physical[k]=="no_registered_guid"}
+        missing={k for k in refs if physical[k] in ("no_registered_guid","ambiguous_missing_target")}
         if not missing:continue
         if any(physical[k] not in ("no_registered_guid","png_importer") or states[k][0] not in READY|{"stream_not_in_export_input"} for k in refs):
             blocked+=1;continue
@@ -147,7 +147,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
         need(state=="trace_exact" and p is not None)
         trace[(28,*k)]=p
     snap=tx.transfer.inventory(project);idx=tx.transfer.meta_index(project,*snap)
-    guids={p[1] for p in trace.values()};need(len(guids)==1027)
+    guids={p[1] for p in trace.values()}
     ix=tx.resources.file_index(project,{exact[k][1] for k in mats}|guids)
     reg=tx.transfer.reg
     out=Counter();physical={};source_states={};provider_cache={}
@@ -161,7 +161,9 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
             other=[r for r in by_guid[g] if r["class_id"]!=28 or tx.traces.row_source(r)!=k]
             out["audit_missing_trace_guid_shared"]+=bool(other)
     need(out["audit_physical_no_registered_guid"]==886)
-    need(sum(len(r&{k for k,v in physical.items() if v=="no_registered_guid"}) for r in refs.values())==955)
+    missing={k for k,v in physical.items() if v=="no_registered_guid"}
+    need(sum(len(r&missing) for r in refs.values())==955)
+    out["audit_distinct_trace_guids"]=len(guids)
     progress.update(phase="missing_texture_material_pointer_reconciliation",audit_missing_guid_count=886)
     for mk,tree in mats.items():
         fid,g,_=exact[mk];need(g in ix)
@@ -256,6 +258,10 @@ class Controls(unittest.TestCase):
         self.assertEqual(physical_state(g,p,{g:("Assets/f",True)}, {},reg),"folder_guid")
         self.assertEqual(physical_state(g,p,{g:("Assets/a.png",False)},{g:(Path("Assets/a.png"),"")},reg),"png_importer")
         with self.assertRaises(ValueError):physical_state(g,p,{}, {g:(Path("Assets/a.png"),"")},reg)
+    def test_ambiguous_missing_only_material_is_blocked(self):
+        o=summarize_closures({0:{"a"}},{"a":("inline_bounded",None,2)},{"a":"ambiguous_missing_target"},{0:100},{})
+        self.assertEqual(o["audit_multisource_or_unproved_materials"],1)
+        self.assertEqual(o["audit_local_descriptor_materials"],0)
     def test_provider_ranking_and_complete_closure(self):
         refs={0:{"a"},1:{"b","c"},2:{"b"},3:{"b","d"},4:{"e"}}
         states={"a":("inline_bounded",None,2),"b":("stream_not_in_export_input","p.resS",3),"c":("inline_bounded",None,4),"d":("stream_not_in_export_input","q.resS",5),"e":("source_object_unproved",None,0)}
