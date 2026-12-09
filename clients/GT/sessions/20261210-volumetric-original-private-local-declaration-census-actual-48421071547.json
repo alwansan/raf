@@ -1,0 +1,1325 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_PRIVATE_LOCAL_DECLARATION_CENSUS",
+  "run": 48421071547,
+  "job": 148722153876,
+  "head": "2aa72b44c22ae45089aeadbc4c82b72f882101ff",
+  "artifact": 16343251532,
+  "conclusion": "success",
+  "runner_guard": 48421071340,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "7e9b6992133de5fea80e1e8bdbc8ec2e254c1527",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "candidate_lane_identity_exact": true,
+    "classifier_globals_unchanged": true,
+    "common_whole_writer_value": true,
+    "complete_alias_analysis": false,
+    "device": false,
+    "distinct_certified_entry_declarations": 10,
+    "distinct_loads": 2,
+    "exact_candidate_lane_count": 8,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "hypothetical_candidates_only": true,
+    "improved_interval": {
+      "caller_raw": {
+        "allowed": {
+          "distinct_direct_store": 1,
+          "pointer_chain": 1,
+          "typed_load": 1
+        },
+        "blocked": {},
+        "instructions": 3,
+        "no_write_interval_certified": true
+      },
+      "caller_raw_call_count": 0,
+      "caller_removed_certified_calls": 0,
+      "caller_shadow": {
+        "allowed": {
+          "distinct_direct_store": 1,
+          "pointer_chain": 1,
+          "typed_load": 1
+        },
+        "blocked": {},
+        "instructions": 3,
+        "no_write_interval_certified": true
+      },
+      "load_owner_entry_block": true,
+      "load_prefixes": [
+        {
+          "lanes": 4,
+          "raw": {
+            "allowed": {
+              "distinct_direct_store": 4,
+              "fmul": 1,
+              "typed_load": 2,
+              "uninitialized_function_declaration": 10,
+              "vector_shuffle": 1
+            },
+            "blocked": {
+              "57": 2
+            },
+            "instructions": 20,
+            "no_write_interval_certified": false
+          },
+          "removed_certified_calls": 2,
+          "shadow": {
+            "allowed": {
+              "distinct_direct_store": 4,
+              "fmul": 1,
+              "no_op": 2,
+              "typed_load": 2,
+              "uninitialized_function_declaration": 10,
+              "vector_shuffle": 1
+            },
+            "blocked": {},
+            "instructions": 20,
+            "no_write_interval_certified": true
+          }
+        },
+        {
+          "lanes": 4,
+          "raw": {
+            "allowed": {
+              "distinct_direct_store": 6,
+              "fmul": 1,
+              "glsl_fma": 1,
+              "typed_load": 4,
+              "uninitialized_function_declaration": 10,
+              "vector_shuffle": 2
+            },
+            "blocked": {
+              "57": 3
+            },
+            "instructions": 27,
+            "no_write_interval_certified": false
+          },
+          "removed_certified_calls": 3,
+          "shadow": {
+            "allowed": {
+              "distinct_direct_store": 6,
+              "fmul": 1,
+              "glsl_fma": 1,
+              "no_op": 3,
+              "typed_load": 4,
+              "uninitialized_function_declaration": 10,
+              "vector_shuffle": 2
+            },
+            "blocked": {},
+            "instructions": 27,
+            "no_write_interval_certified": true
+          }
+        }
+      ],
+      "reader_call_preserved": true,
+      "removed_certified_calls_total": 8,
+      "shadow_interval_candidate_lanes": 8,
+      "shared_root": true,
+      "unique_direct_caller_store_pair": true,
+      "writer_value_float32_vec4": true,
+      "writer_whole_typed": true
+    },
+    "local_declaration_view_identity": true,
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "old_interval": {
+      "caller_raw": {
+        "allowed": {
+          "distinct_direct_store": 1,
+          "pointer_chain": 1,
+          "typed_load": 1
+        },
+        "blocked": {},
+        "instructions": 3,
+        "no_write_interval_certified": true
+      },
+      "caller_raw_call_count": 0,
+      "caller_removed_certified_calls": 0,
+      "caller_shadow": {
+        "allowed": {
+          "distinct_direct_store": 1,
+          "pointer_chain": 1,
+          "typed_load": 1
+        },
+        "blocked": {},
+        "instructions": 3,
+        "no_write_interval_certified": true
+      },
+      "load_owner_entry_block": true,
+      "load_prefixes": [
+        {
+          "lanes": 4,
+          "raw": {
+            "allowed": {
+              "distinct_direct_store": 4,
+              "fmul": 1,
+              "typed_load": 2,
+              "vector_shuffle": 1
+            },
+            "blocked": {
+              "57": 2,
+              "59": 10
+            },
+            "instructions": 20,
+            "no_write_interval_certified": false
+          },
+          "removed_certified_calls": 2,
+          "shadow": {
+            "allowed": {
+              "distinct_direct_store": 4,
+              "fmul": 1,
+              "no_op": 2,
+              "typed_load": 2,
+              "vector_shuffle": 1
+            },
+            "blocked": {
+              "59": 10
+            },
+            "instructions": 20,
+            "no_write_interval_certified": false
+          }
+        },
+        {
+          "lanes": 4,
+          "raw": {
+            "allowed": {
+              "distinct_direct_store": 6,
+              "fmul": 1,
+              "glsl_fma": 1,
+              "typed_load": 4,
+              "vector_shuffle": 2
+            },
+            "blocked": {
+              "57": 3,
+              "59": 10
+            },
+            "instructions": 27,
+            "no_write_interval_certified": false
+          },
+          "removed_certified_calls": 3,
+          "shadow": {
+            "allowed": {
+              "distinct_direct_store": 6,
+              "fmul": 1,
+              "glsl_fma": 1,
+              "no_op": 3,
+              "typed_load": 4,
+              "vector_shuffle": 2
+            },
+            "blocked": {
+              "59": 10
+            },
+            "instructions": 27,
+            "no_write_interval_certified": false
+          }
+        }
+      ],
+      "reader_call_preserved": true,
+      "removed_certified_calls_total": 8,
+      "shadow_interval_candidate_lanes": 0,
+      "shared_root": true,
+      "unique_direct_caller_store_pair": true,
+      "writer_value_float32_vec4": true,
+      "writer_whole_typed": true
+    },
+    "opaque_wrapper_lanes": 6,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_shadow_recertified": true,
+    "original_tracer_changed": false,
+    "previous_shadow_edges": 40,
+    "prior_exact": true,
+    "prior_run": 48419329157,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_LOCAL_DECLARATION_CENSUS",
+    "terminal_lanes": 8,
+    "validated_original_replayed": true
+  },
+  "calibration": {
+    "XAPK": false,
+    "cases": {
+      "caller_barrier_preserved": {
+        "identity": {
+          "candidate_lane_identity_exact": true,
+          "common_whole_writer_value": true,
+          "distinct_certified_entry_declarations": 1,
+          "exact_candidate_lane_count": 0,
+          "local_declaration_view_identity": true
+        },
+        "improved": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {
+              "57": 1
+            },
+            "instructions": 1,
+            "no_write_interval_certified": false
+          },
+          "caller_raw_call_count": 1,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {
+              "57": 1
+            },
+            "instructions": 1,
+            "no_write_interval_certified": false
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 2,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 2,
+                "no_write_interval_certified": true
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        },
+        "prior": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {
+              "57": 1
+            },
+            "instructions": 1,
+            "no_write_interval_certified": false
+          },
+          "caller_raw_call_count": 1,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {
+              "57": 1
+            },
+            "instructions": 1,
+            "no_write_interval_certified": false
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        }
+      },
+      "derived_store_preserved": {
+        "identity": {
+          "candidate_lane_identity_exact": true,
+          "common_whole_writer_value": true,
+          "distinct_certified_entry_declarations": 1,
+          "exact_candidate_lane_count": 4,
+          "local_declaration_view_identity": true
+        },
+        "improved": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "pointer_chain": 1,
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "62": 1
+                },
+                "instructions": 4,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "pointer_chain": 1,
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "62": 1
+                },
+                "instructions": 4,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 4,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        },
+        "prior": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "pointer_chain": 1,
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1,
+                  "62": 1
+                },
+                "instructions": 4,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "pointer_chain": 1,
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1,
+                  "62": 1
+                },
+                "instructions": 4,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        }
+      },
+      "initialized_local_blocked": {
+        "identity": {
+          "candidate_lane_identity_exact": true,
+          "common_whole_writer_value": true,
+          "distinct_certified_entry_declarations": 0,
+          "exact_candidate_lane_count": 0,
+          "local_declaration_view_identity": true
+        },
+        "improved": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        },
+        "prior": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        }
+      },
+      "mixed_local_declarations": {
+        "identity": {
+          "candidate_lane_identity_exact": true,
+          "common_whole_writer_value": true,
+          "distinct_certified_entry_declarations": 1,
+          "exact_candidate_lane_count": 0,
+          "local_declaration_view_identity": true
+        },
+        "improved": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        },
+        "prior": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        }
+      },
+      "opaque_call_preserved": {
+        "identity": {
+          "candidate_lane_identity_exact": true,
+          "common_whole_writer_value": true,
+          "distinct_certified_entry_declarations": 1,
+          "exact_candidate_lane_count": 4,
+          "local_declaration_view_identity": true
+        },
+        "improved": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "57": 1
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {
+                  "57": 1
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 4,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        },
+        "prior": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "57": 1,
+                  "59": 1
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "57": 1,
+                  "59": 1
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        }
+      },
+      "two_uninitialized_locals": {
+        "identity": {
+          "candidate_lane_identity_exact": true,
+          "common_whole_writer_value": true,
+          "distinct_certified_entry_declarations": 2,
+          "exact_candidate_lane_count": 8,
+          "local_declaration_view_identity": true
+        },
+        "improved": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 2
+                },
+                "blocked": {},
+                "instructions": 3,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 2
+                },
+                "blocked": {},
+                "instructions": 3,
+                "no_write_interval_certified": true
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "uninitialized_function_declaration": 2
+                },
+                "blocked": {},
+                "instructions": 2,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "uninitialized_function_declaration": 2
+                },
+                "blocked": {},
+                "instructions": 2,
+                "no_write_interval_certified": true
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 8,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        },
+        "prior": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 3,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 2
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        }
+      },
+      "uninitialized_local": {
+        "identity": {
+          "candidate_lane_identity_exact": true,
+          "common_whole_writer_value": true,
+          "distinct_certified_entry_declarations": 1,
+          "exact_candidate_lane_count": 8,
+          "local_declaration_view_identity": true
+        },
+        "improved": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 2,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1,
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 2,
+                "no_write_interval_certified": true
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "uninitialized_function_declaration": 1
+                },
+                "blocked": {},
+                "instructions": 1,
+                "no_write_interval_certified": true
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 8,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        },
+        "prior": {
+          "caller_raw": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "caller_raw_call_count": 0,
+          "caller_removed_certified_calls": 0,
+          "caller_shadow": {
+            "allowed": {},
+            "blocked": {},
+            "instructions": 0,
+            "no_write_interval_certified": true
+          },
+          "load_owner_entry_block": true,
+          "load_prefixes": [
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {
+                  "typed_load": 1
+                },
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 2,
+                "no_write_interval_certified": false
+              }
+            },
+            {
+              "lanes": 4,
+              "raw": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              },
+              "removed_certified_calls": 0,
+              "shadow": {
+                "allowed": {},
+                "blocked": {
+                  "59": 1
+                },
+                "instructions": 1,
+                "no_write_interval_certified": false
+              }
+            }
+          ],
+          "reader_call_preserved": true,
+          "removed_certified_calls_total": 0,
+          "shadow_interval_candidate_lanes": 0,
+          "shared_root": true,
+          "unique_direct_caller_store_pair": true,
+          "writer_value_float32_vec4": true,
+          "writer_whole_typed": true
+        }
+      }
+    },
+    "device": false,
+    "missing_type_blocked": true,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "production": false,
+    "status": "AUTHORED_PRIVATE_LOCAL_DECLARATION_PASS",
+    "validated_vulkan11": 7,
+    "wrong_type_blocked": true
+  },
+  "next": "Use an isolated diagnostic edge overlay of exactly eight candidate endpoints, preserving prior forty edges and six opaque wrapper lanes. Independently compare output graph before/after; no production or executable modification.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
