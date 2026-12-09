@@ -373,6 +373,9 @@
 
 - **G5/P08 authored direct call boundary ACTUAL PASS** [48366769788/job148527735337](https://github.com/alwansan/raf/actions/runs/48366769788)،head57526c3e،artifact16313724443،[الإيصال](sessions/20261209-volumetric-authored-direct-call-boundary-actual-48366769788.json):13 validated Vulkan1.1 calls+6 malformed controls،7 pure admitted/6 rejected as expected،exact scalar/vector lanes and per-site substitution،independent aggregate/runner guard48366769634 PASS. Next bounded original ordinal12 call census and exact barrier association only; no tracer relaxation or original dataflow/non-use/production/game/device/XAPK proof،G0–G6 مفتوحة.
 
+
+- **G5/P08 reference direct call census PREPARED** [48368735485](https://github.com/alwansan/raf/actions/runs/48368735485)،head a8c05afa،[الإيصال](sessions/20261209-volumetric-original-direct-call-census-prepared.json):authenticated original ordinal12 reference-only reconstruction،two Vulkan1.1 modules،independent typed call index،exact unchanged historical trace and private association of50 barriers(14 Private/36 Function)،independent aggregate/cleanup required؛no Unity or original tracer relaxation/production/game/device/XAPK،G0–G6 مفتوحة.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
