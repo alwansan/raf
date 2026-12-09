@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_REFERENCE_SWITCH_SHADOW_SECOND",
+  "date": "2026-12-09",
+  "head": "56d65fd16e2201558dc5a901ac3f8d586943fbf7",
+  "run": 48390734274,
+  "runner_guard": 48390733605,
+  "source": "tools/gt_volumetric_unity/original_switch_shadow_second.py",
+  "source_blob": "a91436882741548d871a64f1fa38732f4650e600",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-switch-shadow-second.yml",
+  "workflow_blob": "0a05b197faf987adf6591bd1732015b07099eaa0",
+  "prior_frontier_run": 48388787649,
+  "first_shadow_run": 48386925765,
+  "expected_scope": {
+    "first_certified_sites": 6,
+    "new_certified_sites": 2,
+    "total_certified_sites": 8,
+    "first_restored_events": 24,
+    "second_candidate_events": 20,
+    "opaque_wrapper_events": 6
+  },
+  "scope": "Exact prior frontier and first shadow replay; extend shadow view to exactly two newly certified sites. Preserve all prior edges and six opaque wrapper events. Independently verify bounded new links, remaining barriers, and anonymous output-category counts. Original executable and historical tracer unchanged; no call-return edges; cleanup required.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
