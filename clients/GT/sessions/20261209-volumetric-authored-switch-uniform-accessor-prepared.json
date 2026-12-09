@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_AUTHORED_SWITCH_UNIFORM_ACCESSOR",
+  "date": "2026-12-09",
+  "head": "54cf3ccf061a44955f6352297abb424aa7a7c539",
+  "source": "tools/gt_volumetric_unity/authored_switch_uniform_accessor.py",
+  "source_blob": "d0004bf1fbcc1e96d6ef74ea9fd6880e357deeed",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-switch-uniform-accessor.yml",
+  "workflow_blob": "d82599269095610ea49dd534a060ea8071ccddbb",
+  "prior_structure_run": 48374771337,
+  "planned_valid_calls": 15,
+  "planned_malformed_controls": 5,
+  "expected_read_only": 9,
+  "expected_selected_provenance": 5,
+  "expected_rejected": 6,
+  "scope": "Authored Vulkan1.1 only: two switch shapes with 7/24 blocks and 16/84 Uniform scalar reads, exact bounded constant member/array/matrix/vector paths, vector construction, literal same-block Function selector store; known case/default/unreachable and unknown selector controls. Strict all-arm opcode and memory boundary, reject dynamic index, writes, nested call, unsupported arithmetic and memory operands. No original tracer changes or barrier relaxation.",
+  "observed_runs": [
+    {
+      "id": 48376951152,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48376951031,
+      "name": "GT authored switch Uniform accessor (NO ORIGINAL NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
