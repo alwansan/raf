@@ -102,6 +102,7 @@ def observe(source,new_source,project,w,t,rows,refs,weights,complete,physical,o)
     gate=measured["wm02_candidate_geometry_gate"]
     o["wm02_augmented_candidate_geometry_gate"]=gate
     need(strict_candidate_gate(gate))
+    gate["material_texture_closure_same_export"]=True
     o["phase"]="wm02_candidate_source_hierarchy_activity"
     o["wm02_candidate_source_activity"]=source_activity(source,ready)
     o.update(wm02_same_export_material_geometry_joint_renderers=180,wm02_same_export_joint_distinct_pairs=14,
