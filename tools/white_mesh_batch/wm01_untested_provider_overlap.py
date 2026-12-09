@@ -45,7 +45,7 @@ def complete_weights(dependencies,slots,cats):
     need(all(type(n) is int and n>=0 for n in slots.values()))
     return {k:slots[k] for k in dependencies}
 
-def inspect(source,project,w,b,prior,refs,cats,slots,physical,storage,planning,progress,*,selection_hook=None):
+def inspect(source,project,w,b,prior,refs,cats,slots,physical,storage,planning,progress,*,selection_hook=None,partition_hook=None):
     need(len(prior)==1027 and len(refs)==89 and len(storage)==188)
     need(set(storage)==set(physical)==set().union(*refs.values()))
     folder=source.a.original/"Raft_Data"
@@ -109,6 +109,7 @@ def inspect(source,project,w,b,prior,refs,cats,slots,physical,storage,planning,p
         out["overlap_best_batch_"+cat+"_materials"]=sum(cats[k]==cat for k in rows)
         out["overlap_best_batch_"+cat+"_slots"]=sum(slots[k] for k in rows if cats[k]==cat)
     if selection_hook is not None:selection_hook(source,project,w,refs,cats,slots,physical,storage,chosen,rows,out,progress)
+    if partition_hook is not None:partition_hook(source,project,w,refs,cats,slots,physical,storage,chosen,rows,out,progress,dependencies,pins)
     need(tx.transfer.inventory(project)==snap)
     return out
 
