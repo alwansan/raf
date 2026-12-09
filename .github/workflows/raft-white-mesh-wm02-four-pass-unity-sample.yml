@@ -14,7 +14,8 @@ jobs:
   direct:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    environment: UNITY_LICENSE
+    timeout-minutes: 180
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
@@ -137,6 +138,21 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
+      - name: Require configured Unity activation inputs without revealing values
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          license_present=bool(os.environ.get("UNITY_LICENSE","").strip())
+          serial_present=all(bool(os.environ.get(k,"").strip()) for k in ("UNITY_SERIAL","UNITY_EMAIL","UNITY_PASSWORD"))
+          assert license_present or serial_present, "WM02 Unity activation configuration unavailable"
+          print("WM02_UNITY_ACTIVATION_INPUT_CONFIGURED=true")
+          PY
       - name: Prepare pinned private Unity Android editor and SMOL-V decoder
         run: |
           set -euo pipefail
@@ -194,7 +210,7 @@ jobs:
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
-      - name: Verify actual editor receipt serialized layout and Vulkan module interfaces
+      - name: Verify actual editor entry and exit, receipt, serialized layout and Vulkan module interfaces
         if: always() && steps.wm02_stage.outcome == 'success' && (steps.wm02_unity.outcome == 'success' || steps.wm02_unity.outcome == 'failure')
         run: |
           set -euo pipefail

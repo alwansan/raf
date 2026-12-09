@@ -27,6 +27,7 @@ public static class Wm02FourPassImport {
             var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-gtMipRunId");
             Need(i>=0&&i+1<args.Length);r.runId=args[i+1];
             Need(Application.unityVersion=="2021.3.45f2"&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android&&File.ReadAllText(Path.Combine(priv,"editor-output-private")).Trim()==r.runId);
+            File.WriteAllText(Path.Combine(priv,"method-entered"),r.runId+"\n");
             var source=Path.Combine(priv,"candidate.shader");var packet=Path.Combine(priv,"packet.json");
             r.candidateSha=Sha(source);r.packetSha=Sha(packet);
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);

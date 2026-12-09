@@ -96,17 +96,40 @@ def stage(a,o):
     except Exception as e:o.update(base_extra);o.update(extra);o.update(failure_type=type(e).__name__,failure_reason="private_failure")
     finally:tx.identity_plan=old
 
+def present_file(path):
+    return path.is_file() and not path.is_symlink() and 0<path.stat().st_size
+
 def verify(a,o):
     import UnityPy
-    history();q=load(a.stage)
+    o["phase"]="history";history()
+    o["phase"]="same_run_stage_receipt";q=load(a.stage)
     need(q["status"]==STAGED and q["source_rehash_gate_passed"] and q["wm02_unity_sample_stage_ready"] and q["wm02_unity_sample_run_id"]==a.run_id and q["wm02_unity_sample_source_pairs"]==4)
+    o["phase"]="same_run_candidate_packet"
     raw=layout.read(PRIVATE/"candidate.shader",32*1024**2)
     pb=layout.read(PRIVATE/"packet.json",32*1024**2);packet=json.loads(pb)
     need(packet["schema"]==1 and packet["run"]==a.run_id and packet["candidate_sha"]==layout.digest(raw) and len(packet["modules"])==4)
-    need(layout.read(PRIVATE/"editor-output-private",128).decode().strip()==a.run_id)
-    child=layout.read(PRIVATE/"editor-exit-code",32).decode().strip()
-    receipt=load(PROJECT/"ProbeResults/build-safe.json")
+    o["phase"]="actual_guarded_editor_entry"
+    marker=PRIVATE/"editor-output-private";exit_code=PRIVATE/"editor-exit-code"
+    entered=PRIVATE/"method-entered";receipt_path=PROJECT/"ProbeResults/build-safe.json"
+    o.update(wm02_editor_wrapper_marker_present=present_file(marker),wm02_editor_exit_marker_present=present_file(exit_code),
+             wm02_editor_method_marker_present=present_file(entered),wm02_editor_receipt_present=present_file(receipt_path),
+             wm02_editor_private_log_present=present_file(PRIVATE/"editor.log"),
+             wm02_editor_private_stdout_present=present_file(PRIVATE/"editor-stdout.log"))
+    if not o["wm02_editor_wrapper_marker_present"]:raise ValueError("wm02_editor_wrapper_not_observed")
+    need(layout.read(marker,128).decode().strip()==a.run_id)
+    o["phase"]="actual_guarded_editor_exit"
+    if not o["wm02_editor_exit_marker_present"]:raise ValueError("wm02_editor_exit_not_observed")
+    child=layout.read(exit_code,32).decode().strip()
+    need(re.fullmatch(r"[0-9]{1,3}",child) is not None)
+    o["editor_exit_zero"]=child=="0"
+    o["phase"]="actual_editor_method_entry"
+    if not o["wm02_editor_method_marker_present"]:raise ValueError("wm02_editor_method_not_observed")
+    need(layout.read(entered,128).decode().strip()==a.run_id)
+    o["phase"]="actual_editor_receipt"
+    if not o["wm02_editor_receipt_present"]:raise ValueError("wm02_editor_receipt_not_observed")
+    receipt=load(receipt_path)
     need(receipt["runId"]==a.run_id and receipt["candidateSha"]==layout.digest(raw) and receipt["packetSha"]==layout.digest(pb))
+    o["phase"]="actual_imported_candidate_bytes"
     need(layout.read(PROJECT/"Assets/Wm02FourPass.shader",32*1024**2)==raw)
     o.update(editor_exit_zero=child=="0",editor_imported=receipt["imported"],editor_shader_has_error=receipt["shaderError"],
              editor_vulkan_only=receipt["vulkanOnly"],editor_property_count=receipt["propertyCount"],
@@ -142,6 +165,10 @@ def verify(a,o):
              wm02_four_sample_pairs_accepted=all(all(x.get(k) is True for k in keys) for x in rows),
              wm02_full_original_shader_recovered=False,status=OBSERVED,phase="complete")
 
+def safe_failure(e):
+    allowed={"wm02_editor_wrapper_not_observed","wm02_editor_exit_not_observed","wm02_editor_method_not_observed","wm02_editor_receipt_not_observed"}
+    return str(e) if isinstance(e,ValueError) and str(e) in allowed else "private_failure"
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
     for k in ("manifest","tool","stage","decoder","out"):p.add_argument("--"+k,type=Path,required=k=="out")
@@ -151,12 +178,19 @@ def main():
         if a.mode=="stage":stage(a,o)
         else:
             with (PRIVATE/"verify-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):verify(a,o)
-    except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="private_failure")
+    except Exception as e:o.update(failure_type=type(e).__name__,failure_reason=safe_failure(e))
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM02_FOUR_PASS_UNITY_"+a.mode.upper()+" "+json.dumps(o,sort_keys=True))
     return 0 if o["status"] in (STAGED,OBSERVED) else 2
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
+    def test_missing_or_linked_marker(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"marker";self.assertFalse(present_file(p))
+            p.write_text("fixture");self.assertTrue(present_file(p))
+            q=p.with_name("linked");q.symlink_to(p);self.assertFalse(present_file(q))
+            self.assertEqual(safe_failure(ValueError("wm02_editor_wrapper_not_observed")),"wm02_editor_wrapper_not_observed")
+            self.assertEqual(safe_failure(ValueError("/private/path")),"private_failure")
     def test_selection(self):
         pt=[(i,n,n+1) for i,c in enumerate((8,13,8,2)) for n in range(c)]
         self.assertEqual(select(pt),[0,8,21,29])
