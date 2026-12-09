@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_ORIGINAL_ORDINAL12_MATRIX_OUTPUT_DEPENDENCY",
+  "date": "2026-12-09",
+  "head": "9fd4c658cde7503deaeff76b9e4d423571a3400a",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-matrix-output-dependency.yml",
+  "workflow_blob": "95b2a0618ae29ad38f1ce5f45ec234a57b0e3091",
+  "source": "tools/gt_volumetric_unity/compiled_matrix_output_dependency.py",
+  "source_blob": "749f2b037457b3bf715372bc603b699255d869ae",
+  "prior_runs": [
+    48352306377,
+    48356650543
+  ],
+  "new_controls": 9,
+  "scope": "Reacquire only original authenticated ordinal12 after positive Private calibration. Preserve matrix storage and previous fragment/paired interface gates. Compare each admitted named matrix privately joined by exact serialized metadata in original reference and actual module; independently typed raw mat4 or vec4[4] stride16, unique coordinates/offsets, scalar/vector loads and typed aggregate extracts, precise lane targets and same-block Private/Function/Output memory edges. Export counts and sink categories only; no private identities or raw words/offsets. Positive store-event paths only; unsupported matrix arithmetic, memory, CFG and other frontiers remain explicit. No final output, orientation, numerical, runtime or game proof.",
+  "observed_runs": [
+    {
+      "id": 48358857319,
+      "name": "GT BilateralBlur original ordinal12 matrix output dependency (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48358857129,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
