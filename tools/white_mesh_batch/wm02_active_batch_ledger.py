@@ -103,6 +103,30 @@ def reconcile(s,plan,summary,receipts,run):
         untouched_ready_pairs=sum(r["status"]=="packet_ready" and r["ordinal"] not in ids for r in rows),
         independent_cross_run_renderer_id_verified=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False)
 
+def control_history():
+    trial.trial_history()
+    p=trial.load(Path("clients/WHITE_MESH/actual-48354189081.json"));q=p["observation"]
+    need((p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"],p["authored_controls"])==
+        (48354189081,148482707678,"18f041595e95277f829bbc06125c318345042242","success",7,5))
+    need(p["cleanup_success"] and q["status"]=="AUTHORED_WM02_BATCH_LEDGER_CONTROLS" and q["controls"]==5 and q["errors"]==q["failures"]==0 and not q["actual_batch_reconciled"])
+
+def reconcile_first_actual(p):
+    """Consume a terminal, bounded log/API receipt; never infer from step success."""
+    control_history()
+    need((p["run_id"],p["job_id"],p["attempt"],p["head_sha"])==
+        (48352227530,148475623324,1,"bac8299a3200d3c24c895ed7e216238797055c4e"))
+    need(p["conclusion"] in ("success","failure") and p["cleanup_success"])
+    art=p["artifact"];need(art["log_api_match"] is True and art["zip_opened"] is False)
+    run="48352227530-1";s=p["stage_observation"];r=p["router_observation"];plan=p["plan_observation"]
+    need(r["run_id"]==run and r["status"]==aba.router.OBSERVED and r["wm02_exact_integrated_shader_admitted"])
+    need(r["wm02_router_totals"]["decoded"]==r["wm02_router_totals"]["calibrated_graph"]==31 and r["wm02_router_totals"]["metadata_exact"]==93)
+    receipts={}
+    cases=p["case_observations"];need([x["ordinal"] for x in cases]==plan["selected_ordinals"])
+    for x in cases:
+        need(set(x)=={"ordinal","prepare","verify","guest"})
+        receipts[x["ordinal"]]=(x["prepare"],x["verify"],x["guest"])
+    return reconcile(s,plan,p["observation"],receipts,run)
+
 def compare_scope(previous,current,previous_run,current_run):
     a=scope_projection(previous,previous_run);b=scope_projection(current,current_run)
     # A changed readiness/shape is a new discriminator, not permission to
@@ -144,7 +168,13 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):case_evidence("1-1",2,p,v,g)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--receipt",type=Path);a=p.parse_args()
+    if a.receipt is not None:
+        q=dict(status="INCONCLUSIVE",actual_batch_reconciled=False,actual_guest_draw=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False)
+        try:q.update(reconcile_first_actual(trial.load(a.receipt)),actual_batch_reconciled=True)
+        except Exception as ex:q.update(failure_type=type(ex).__name__,failure_reason="receipt_gate")
+        a.out.write_text(json.dumps(q,sort_keys=True)+"\n");print("WM02_BATCH_LEDGER_RECONCILE "+json.dumps(q,sort_keys=True))
+        return 0 if q["actual_batch_reconciled"] else 2
     r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
     q=dict(status="AUTHORED_WM02_BATCH_LEDGER_CONTROLS" if r.wasSuccessful() else "INCONCLUSIVE",controls=r.testsRun,errors=len(r.errors),failures=len(r.failures),actual_batch_reconciled=False,actual_guest_draw=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False)
     a.out.write_text(json.dumps(q,sort_keys=True)+"\n");print("WM02_BATCH_LEDGER_CONTROLS "+json.dumps(q,sort_keys=True))
