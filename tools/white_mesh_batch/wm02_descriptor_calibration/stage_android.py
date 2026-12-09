@@ -50,17 +50,24 @@ extern "C" JNIEXPORT jint JNICALL Java_org_raft_qa_wm02descriptor_MainActivity_r
     if(!p)return 2;
     std::string root(p);env->ReleaseStringUTFChars(path,p);
     try{
-        if(root!="/data/user/0/org.raft.qa.wm02descriptor/files"&&root!="/data/data/org.raft.qa.wm02descriptor/files")return 2;
-        if(setenv("WM02_AUTHORED_RESULT_DIR",root.c_str(),1)!=0)return 2;
+        auto fail=[&](const char* stage){
+            std::ofstream f(root+"/jni-stage",std::ios::trunc);f<<stage<<"\n";return 2;
+        };
+        {std::ofstream f(root+"/jni-stage");f<<"entered\n";}
+        if(root!="/data/user/0/org.raft.qa.wm02descriptor/files"&&root!="/data/data/org.raft.qa.wm02descriptor/files")return fail("directory_not_admitted");
+        if(setenv("WM02_AUTHORED_RESULT_DIR",root.c_str(),1)!=0)return fail("result_environment");
         if(observed){
             std::string cap=root+"/capture";
             std::filesystem::create_directory(cap);
-            if(setenv("WM02_AUTHORED_CAPTURE_DIR",cap.c_str(),1)!=0)return 2;
-        }else if(unsetenv("WM02_AUTHORED_CAPTURE_DIR")!=0)return 2;
+            if(setenv("WM02_AUTHORED_CAPTURE_DIR",cap.c_str(),1)!=0)return fail("capture_environment");
+        }else if(unsetenv("WM02_AUTHORED_CAPTURE_DIR")!=0)return fail("clear_capture_environment");
         std::string v=root+"/read.vert.spv",f=root+"/read.frag.spv";
         const char* argv[]={"wm02-android-raster",v.c_str(),f.c_str()};
-        return run(3,argv);
-    }catch(...){return 2;}
+        {std::ofstream f(root+"/jni-stage");f<<"run_entered\n";}
+        int rc=run(3,argv);
+        {std::ofstream f(root+"/jni-stage");f<<(rc==0?"run_pass":"run_failed")<<"\n";}
+        return rc;
+    }catch(...){std::ofstream f(root+"/jni-stage");f<<"jni_exception\n";return 2;}
 }
 '''
     o=read("graphics_observer.cpp")
