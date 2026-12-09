@@ -1,0 +1,62 @@
+name: GT exact public AssetRipper quality default map (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-quality-exporter-exact-map.yml
+permissions:
+  contents: read
+jobs:
+  exact-public-quality-map:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_quality_exporter_probe/
+            /clients/GT/sessions/20261209-quality-default-candidate-actual-48268122091.json
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Authenticate exact exporter source and actual candidate receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-quality-default-candidate-actual-48268122091.json)" = 2b66d4a0c5c4e4a4dbb5271f48b983eb1725e40d
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/QualitySettingsExtensions.cs)" = 94897cdbd41e718567df3b0ebda0a2437ff34580
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/BuildTargetGroup.cs)" = e4058e1f0a8416592bb3d6f5c21af1a1519fb7c5
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetRipper.SourceGenerated.Extensions.csproj)" = 6a628b59dd8f2b9445a882cb47726b1e098f2d3f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AssetDictionary.cs)" = ac94c7967876c210c50802db73dd554a0d8168db
+          test "$(git -C ar-host hash-object Source/Directory.Build.props)" = 47acbe8427a0eaa53802c5451660ed9dc18c3cc3
+          dotnet --list-sdks
+      - name: Execute unmodified public exporter default generator on authored dictionaries
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gt-quality-public-safe"
+          dotnet build tools/gt_quality_exporter_probe/Probe.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false
+          dotnet run --project tools/gt_quality_exporter_probe/Probe.csproj -c Release --no-build | tee "$RUNNER_TEMP/gt-quality-exporter-probe.log"
+      - name: Independently join exact enum values, platform keys and prior actual aggregate
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_quality_exporter_probe/audit.py --log "$RUNNER_TEMP/gt-quality-exporter-probe.log" --upstream ar-host --prior clients/GT/sessions/20261209-quality-default-candidate-actual-48268122091.json --output "$RUNNER_TEMP/gt-quality-public-safe/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-quality-exporter-exact-public-map
+          path: ${{ runner.temp }}/gt-quality-public-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

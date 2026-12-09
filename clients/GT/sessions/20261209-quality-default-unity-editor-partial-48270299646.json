@@ -1,0 +1,117 @@
+{
+  "status": "PARTIAL_AUTHORED_QUALITY_EDITOR_COMPARISON",
+  "date": "2026-12-09",
+  "run": 48270299646,
+  "head": "4d6898c4afcd2920bc01850bc694155bf6477d2a",
+  "observed_jobs": [
+    {
+      "job": 148186152325,
+      "artifact": 16266258605,
+      "conclusion": "success",
+      "controls_passed": 10,
+      "cleanup_pass": true,
+      "observed": {
+        "XAPK": false,
+        "actual_game_verified": false,
+        "after": {
+          "index": 2,
+          "matches_authored_sentinels": 3,
+          "names_exact": true
+        },
+        "android_player_built": false,
+        "arm": "generated-invalid",
+        "before": {
+          "index": 2,
+          "matches_authored_sentinels": 3,
+          "names_exact": true
+        },
+        "device": false,
+        "editor_child_exit": 0,
+        "file_byte_exact": true,
+        "map_exact": true,
+        "original_runtime_verified": false,
+        "other_top_level_delta": 0,
+        "phase": "complete",
+        "policy_selected": false,
+        "post_counts": [
+          6,
+          8
+        ],
+        "post_map_present": true,
+        "pre_counts": [
+          6,
+          8
+        ],
+        "production": false,
+        "runId": "48270299646-1-4d6898c4afcd2920bc01850bc694155bf6477d2a-generated-invalid",
+        "sentinel_matches": 15,
+        "serialized_current_after": 2,
+        "serialized_current_before": 2,
+        "source_free": true,
+        "status": "OBSERVED_AUTHORED_QUALITY_EDITOR",
+        "tier_field_delta": 0
+      }
+    },
+    {
+      "job": 148188395227,
+      "artifact": 16266264113,
+      "conclusion": "success",
+      "controls_passed": 10,
+      "cleanup_pass": true,
+      "observed": {
+        "XAPK": false,
+        "actual_game_verified": false,
+        "after": {
+          "index": 2,
+          "matches_authored_sentinels": 3,
+          "names_exact": true
+        },
+        "android_player_built": false,
+        "arm": "drop-invalid",
+        "before": {
+          "index": 2,
+          "matches_authored_sentinels": 3,
+          "names_exact": true
+        },
+        "device": false,
+        "editor_child_exit": 0,
+        "file_byte_exact": true,
+        "map_exact": true,
+        "original_runtime_verified": false,
+        "other_top_level_delta": 0,
+        "phase": "complete",
+        "policy_selected": false,
+        "post_counts": [
+          6,
+          0
+        ],
+        "post_map_present": true,
+        "pre_counts": [
+          6,
+          0
+        ],
+        "production": false,
+        "runId": "48270299646-1-4d6898c4afcd2920bc01850bc694155bf6477d2a-drop-invalid",
+        "sentinel_matches": 15,
+        "serialized_current_after": 2,
+        "serialized_current_before": 2,
+        "source_free": true,
+        "status": "OBSERVED_AUTHORED_QUALITY_EDITOR",
+        "tier_field_delta": 0
+      }
+    }
+  ],
+  "pending_job": 148190301135,
+  "pending_arm": "empty-map",
+  "pending_state_at_observation": "in_progress",
+  "plan_guard": 48270300008,
+  "runner_guard": 48270299577,
+  "guards_pass": true,
+  "comparison_completed": false,
+  "policy_selected": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "scope": "Two actual Android-target editor arms, both ordinary SaveAssets, no reopen or player. Exact same file bytes before/after, authored index2 stable, 15/15 serialized and 3/3 API sentinels. Invalid generated entries remain. No inference for remaining arm or actual game."
+}

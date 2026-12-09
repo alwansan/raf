@@ -230,6 +230,10 @@
 - **G2/G6 authored Unity editor comparison PREPARED** [الإيصال](sessions/20261209-quality-default-unity-editor-prepared.json):10 controls،3 separate authored projects (generated-invalid/drop-invalid/empty-map)،Unity2021.3.45f2 Android-target startup+ordinary SaveAssets،API index/3 sentinels and serialized current/map/tier delta،لا SetQualityLevel/forced save/reopen/player،لا ZIP2 أو اختيار policy أو إنتاج/game/device/XAPK؛G0–G6 مفتوحة.
 
 
+- **G2/G6 Unity editor PARTIAL ACTUAL** [48270299646](https://github.com/alwansan/raf/actions/runs/48270299646)،head4d6898c،[الإيصال](sessions/20261209-quality-default-unity-editor-partial-48270299646.json):generated-invalid job148186152325 artifact16266258605 وdrop-invalid job148188395227 artifact16266264113 PASS،10 controls each،API index2 و3/3 قبل/بعد،15/15 serialized،exact file bytes/non-map delta0،maps [6,8]/[6,0] unchanged. empty-map job148190301135 جاري عند الرصد؛لا comparison final أو policy. guards48270300008/48270299577 PASS.
+- **G2/G6 exact public exporter map PREPARED** [الإيصال](sessions/20261209-quality-exporter-exact-map-prepared.json):compile pinned public extension + SourceGenerated1.3.2،execute actual default generator on authored dictionaries (4 rebuild controls)،exact numeric enums/platform key join + previous 6/8 aggregate؛Unity fixture authored not exact map (Wii U vs public WiiU). لا original rows أو ZIP2 أو Unity إضافي أو production/game/device/XAPK؛G0–G6 مفتوحة.
+
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
