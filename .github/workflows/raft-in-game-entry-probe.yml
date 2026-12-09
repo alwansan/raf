@@ -25,6 +25,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             clients/IN_GAME_PROOF
+            android-port/Editor
             tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs
       - name: Run source-free diagnostic tests
         run: |
@@ -32,6 +33,7 @@ jobs:
           python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
           python3 -B -m clients.IN_GAME_PROOF.full_scene_reader
           python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
+          python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --self-test
           bash -n clients/IN_GAME_PROOF/private_native_editor.sh
       - name: Create only a synthetic editor entry fixture
         run: |
@@ -42,7 +44,7 @@ jobs:
           printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n' > proof-entry-probe/Packages/manifest.json
           python3 -c 'import hashlib;print(hashlib.sha256(b"-9223372036854775808\n9223372036854775807\n").hexdigest())' > proof-entry-probe/Assets/AnchorDigestExpected.txt
           cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs proof-entry-probe/Assets/
-          cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofSceneProbe.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs proof-entry-probe/Assets/Editor/
+          cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofSceneProbe.cs clients/IN_GAME_PROOF/RaftProofSdkTransition.cs clients/IN_GAME_PROOF/RaftProofSdkTransitionProbe.cs android-port/Editor/SdkScriptBindingCore.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs proof-entry-probe/Assets/Editor/
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
           printf '{"fixture_only":true}\n' > proof-native-private/installed.json
           printf '{"fixture_only":true}\n' > proof-native-private/packet.json
@@ -76,6 +78,7 @@ jobs:
                           if (actual.Length!=1 || actual[0]!=GraphicsDeviceType.Vulkan)
                               throw new Exception("Vulkan API not selected");
                           Debug.Log("RAFT_PROOF_CHECKPOINT_VULKAN_SET run="+run);
+                          RaftProofSdkTransitionProbe.Run(run);
                           RaftProofSceneProbe.Run(run);
                           Debug.Log("RAFT_ENTRY_FIXTURE_ONLY run="+run+" no_game_assets=true no_player=true");
                       } finally {
@@ -153,6 +156,11 @@ jobs:
           assert q['run_bound_checkpoint_counts'].get('SCENE_RESTORED',0)==4
           assert primary==[('InvalidOperationException','true','true','true','true','true','true')]
           assert q['scene_failure_counts']=={'SCENE_INSPECT:InvalidOperationException':1} and q['wrong_run_marker_count']==0
+          assert 'RAFT_SDK_PROBE_CHANGED_PASS run='+run+' owner_core=true exact_bytes=true unauthorized_rejected=true' in log
+          assert 'RAFT_SDK_PROBE_UNCHANGED_PASS run='+run+' no_rewrite=true original_bytes=true duplicate_rejected=true' in log
+          assert q['sdk_transitions']==[{'changed_script_pointers':1,'scene_changed':True},{'changed_script_pointers':0,'scene_changed':False}]
+          assert q['run_bound_checkpoint_counts'].get('OWNER_INPUT_VALIDATED')==2 and q['run_bound_checkpoint_counts'].get('SDK_REWRITE_PLANNED')==2 and q['run_bound_checkpoint_counts'].get('OWNER_OUTPUT_VALIDATED')==3
+          print('RAFT_SDK_TRANSITION_PROBE PASS exact_owner_mapping=true byte_exact=true unauthorized_edits_rejected=true unchanged_path=true fixture_only=true')
           assert 'RAFT_SCENE_CONTEXT_DIGEST_PASS run='+run+' signed64=true python_parity=true' in log
           context_receipt='RAFT_SCENE_CONTEXT_PROBE_PASS run='+run+' single_root=true all_anchors=true missing_rejected=true wrong_depth_rejected=true'
           assert log.count(context_receipt)==5
