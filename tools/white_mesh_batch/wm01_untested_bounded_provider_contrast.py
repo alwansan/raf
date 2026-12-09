@@ -38,7 +38,9 @@ def observe(a,o,key,source,project,w,refs,cats,slots,physical,states,chosen,rows
     need(disjoint_plan is None or combined_cross is None)
     if combined_cross is not None:
         need(combined_cross<=rows and len(combined_cross)==4 and sum(slots[k] for k in combined_cross)==56)
-        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=70,2176,7,172,len(set().union(*(refs[k] for k in rows))&{k for k,v in physical.items() if v=="no_registered_guid"}))
+        used_keys=set().union(*(refs[k] for k in rows))
+        missing_keys={k for k,v in physical.items() if v=="no_registered_guid"}
+        expect_rows,expect_slots,expect_providers,expect_targets,expect_used=70,2176,7,172,len(used_keys&missing_keys)
     elif disjoint_plan is None:
         expect_rows,expect_slots,expect_providers,expect_targets,expect_used=48,1872,3,112,109
     else:
