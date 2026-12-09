@@ -207,7 +207,7 @@ def contrast(a,source,project,w,b,t,key,mats,refs,slots,old_trace,old_physical,s
     o.update(contrast_original_input_unchanged=True,contrast_augmented_input_rehashed=True,contrast_both_export_inventories_unchanged=True,contrast_distinct_export_instances=True,contrast_original_ids_rejoined=True,contrast_exporter_internal_skip_cause_confirmed=False,contrast_full_mip_sampler_import_verified=False,contrast_material_installation_admitted=False)
 
 def main(*,batch_plan=None,status=STATUS):
-    need((batch_plan is None and status==STATUS) or (callable(batch_plan) and status=="OBSERVED_WM01_DISJOINT_PROVIDER_EXPORT_CONTRAST"))
+    need((batch_plan is None and status==STATUS) or (callable(batch_plan) and status in ("OBSERVED_WM01_DISJOINT_PROVIDER_EXPORT_CONTRAST","OBSERVED_WM01_REMAINING_PROVIDER_EXPORT_CONTRAST")))
     p=argparse.ArgumentParser()
     for k in ("manifest","tool","out"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
