@@ -214,7 +214,8 @@ jobs:
           set -euo pipefail
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs)" = 7f2cd3850f154f1269a1e97dd5a7f3cacb077db1
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuReceiverAuditProbe.cs)" = e80ce4de664d252405195bb8704847f8e1769e55
-          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofOriginalMenuSignatureEntry.cs)" = 0f0771b549300ff3b9f368d9825f7171b5bfea76
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofOriginalMenuObjectEntry.cs)" = 6f53b9bd9aed5f59ced57abd6dc0a0f21c5e0d86
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs)" = 70a82d23402bde9db24aa8f1949b19c9818a944e
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs)" = d06e87ac683a59b7aa83e52e280ae90588f0fe66
           python3 -B - <<'PY'
           import json
@@ -238,7 +239,16 @@ jobs:
           assert s['signature']['malformed']==0 and len(s['signature']['rows'])==13 and s['signature']['fixture_only']
           assert [x[0] for x in s['signature']['rows']]==['MISSING','VOID','EVENT','INT','WRONG_MODE','OBJECT','FLOAT','STRING','BOOL','OVERLOAD','OFF','CROSS_SCENE','DUPLICATE']
           assert sum(x[1]=='EXACT_MODE_SIGNATURE' and x[3]=='1' and x[-2:]==['1','1'] for x in s['signature']['rows'])==7
-          print('RAFT_INDEPENDENT_ORIGINAL_MENU_SIGNATURE_NEED fixture13=true originalSignatureRejected=true noPlayerBuild=true')
+          q=json.loads((p/'menu-original-signature-48401238367.json').read_text())
+          assert q['run']==48401238367 and q['job']==148651227986 and q['conclusion']=='success'
+          assert q['signature']['admitted'] and q['signature']['old_gate_reproduced']
+          assert q['signature']['signature']==[{'compatible':-1,'gate':'OBJECT_MODE_UNSUPPORTED','legacy':0,'mode':'OBJECT','named':1,'original_script':False,'unity_exact':False}]
+          o=json.loads((p/'menu-object-48420115467.json').read_text())
+          assert o['run']==48420115467 and o['job']==148718749610 and o['conclusion']=='success' and o['host_tests']==58 and o['editor']['exit_code']==0
+          assert o['object']['malformed']==0 and o['object']['fixture_only'] and len(o['object']['rows'])==14
+          assert [x[0] for x in o['object']['rows']]==['MISSING','GAME_OBJECT','NULL','EMPTY','UNRESOLVED','NON_OBJECT','WRONG_SIGNATURE','WRONG_REFERENCE','CROSS_ARGUMENT','COMPONENT','ASSET','OVERLOAD','OFF','DUPLICATE']
+          assert sum(x[1]=='EXACT_OBJECT_SIGNATURE' and x[5]=='1' and x[-3:]==['1','1','1'] for x in o['object']['rows'])==4
+          print('RAFT_INDEPENDENT_ORIGINAL_MENU_OBJECT_NEED fixture14=true originalObjectModeObserved=true noPlayerBuild=true')
           PY
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
@@ -416,7 +426,7 @@ jobs:
           test ! -e "$root/Assets/RaftIndependentProof"
           mkdir -p "$root/Assets/RaftIndependentProof/Editor"
           cp clients/IN_GAME_PROOF/RaftProofMenuRoute.cs "$root/Assets/RaftIndependentProof/"
-          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs clients/IN_GAME_PROOF/RaftProofOriginalMenuSignatureEntry.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs clients/IN_GAME_PROOF/RaftProofOriginalMenuObjectEntry.cs "$root/Assets/RaftIndependentProof/Editor/"
           test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofBuildEntry.cs"
           test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuReceiverAuditProbe.cs"
           test ! -e proof-native-project && test ! -e proof-native-private
@@ -488,10 +498,22 @@ jobs:
           signature=re.compile(r'RAFT_MENU_ORIGINAL_SIGNATURE_ROW run=([0-9]+-[0-9]+) gate=([A-Z_]+) mode=([A-Z_]+) compatible=(-1|[0-9]{1,4}) legacy=(-1|[0-9]{1,4}) named=(-1|[0-9]{1,4}) unity=([01]) script=([01])')
           sig_gates=set('UNAVAILABLE LABEL LISTENER_COUNT TARGET METHOD_NAME LISTENER_STATE RECEIVER_SCENE RECEIVER_ASSEMBLY SERIALIZED_CALL SERIALIZED_MODE OBJECT_MODE_UNSUPPORTED SERIALIZED_ARGUMENT NO_EXACT_SIGNATURE AMBIGUOUS_SIGNATURE UNITY_RESOLUTION SCRIPT_IDENTITY EXACT_MODE_SIGNATURE'.split())
           sig_modes=set('UNOBSERVED EVENT_DEFINED VOID INT FLOAT STRING BOOL OBJECT UNKNOWN'.split())
-          sdk=bad=wrong=0;rows=[];sums=[];sig=[]
+          object_pattern=re.compile(r'RAFT_MENU_ORIGINAL_OBJECT_ROW run=([0-9]+-[0-9]+) gate=([A-Z_]+) type=([A-Z_]+) scope=([A-Z_]+) named=(-1|[0-9]{1,4}) compatible=(-1|[0-9]{1,4}) unity=([01]) script=([01]) assignable=([01])')
+          obj_gates=set('UNAVAILABLE PRIOR_GATE OBJECT_FIELDS TYPE_EMPTY TYPE_UNRESOLVED TYPE_NOT_OBJECT NO_EXACT_SIGNATURE AMBIGUOUS_SIGNATURE UNITY_RESOLUTION SCRIPT_IDENTITY ARGUMENT_MISSING ARGUMENT_NULL ARGUMENT_TYPE ARGUMENT_SCOPE EXACT_OBJECT_SIGNATURE'.split())
+          obj_types=set('UNOBSERVED UNRESOLVED NON_OBJECT UNITY_OBJECT GAME_OBJECT COMPONENT SCRIPTABLE_OBJECT OTHER_OBJECT'.split())
+          obj_scopes=set('UNOBSERVED NULL MISSING SAME_SCENE OTHER_SCENE ASSET OTHER'.split())
+          sdk=bad=wrong=0;rows=[];sums=[];sig=[];obj=[]
           log=d/'editor.log'
           for line in bounded_lines(log) if log.is_file() else ():
               line=line.strip()
+              if line.startswith('RAFT_MENU_ORIGINAL_OBJECT_ROW'):
+                  m=object_pattern.fullmatch(line)
+                  if not m or m[2] not in obj_gates or m[3] not in obj_types or m[4] not in obj_scopes or len(obj)>=128:
+                      bad+=1;continue
+                  if m[1]!=run:
+                      wrong+=1;continue
+                  obj.append(dict(gate=m[2],type=m[3],scope=m[4],named=int(m[5]),compatible=int(m[6]),unity_exact=m[7]=='1',original_script=m[8]=='1',assignable=m[9]=='1'))
+                  continue
               if line.startswith('RAFT_MENU_ORIGINAL_SIGNATURE_ROW'):
                   m=signature.fullmatch(line)
                   if not m or m[2] not in sig_gates or m[3] not in sig_modes or len(sig)>=128:
@@ -521,11 +543,15 @@ jobs:
           receipt=dict(run_id=run,original_project=True,editor_only=True,owner_sdk_validation_markers=sdk,summary=result,gate_counts=dict(counts),listener_count_histogram=dict(collections.Counter(str(x['listener_count']) for x in rows)),malformed=bad,wrong_run=wrong,admitted=ok,build_copy_observed=False,game_runtime=False,build_player=False,event_invoked=False,white_mesh_repair_verified=False)
           sig_ok=bool(ok and len(sig)==len(rows)==1 and counts=={'METHOD_SIGNATURE':1} and rows[0]['listener_count']==1 and result['dirty']==result['preloaded']==0 and sig[0]['gate']!='UNAVAILABLE')
           signature_receipt=dict(run_id=run,original_project=True,editor_only=True,admitted=sig_ok,signature=sig if sig_ok else [],old_gate_reproduced=counts=={'METHOD_SIGNATURE':1},game_runtime=False,build_player=False,event_invoked=False,white_mesh_repair_verified=False)
+          object_ok=bool(sig_ok and sig==[{'compatible':-1,'gate':'OBJECT_MODE_UNSUPPORTED','legacy':0,'mode':'OBJECT','named':1,'original_script':False,'unity_exact':False}] and len(obj)==1 and obj[0]['gate'] not in ('UNAVAILABLE','PRIOR_GATE') and obj[0]['named']==1)
+          object_receipt=dict(run_id=run,original_project=True,editor_only=True,admitted=object_ok,object=obj if object_ok else [],old_gate_reproduced=counts=={'METHOD_SIGNATURE':1},object_mode_reproduced=bool(sig_ok and sig[0]['mode']=='OBJECT'),game_runtime=False,build_player=False,event_invoked=False,white_mesh_repair_verified=False)
+          (out/'original-menu-object-safe.json').write_text(json.dumps(object_receipt,sort_keys=True)+'\n')
+          print('RAFT_INDEPENDENT_ORIGINAL_MENU_OBJECT '+json.dumps(object_receipt,sort_keys=True))
           (out/'original-menu-signature-safe.json').write_text(json.dumps(signature_receipt,sort_keys=True)+'\n')
           print('RAFT_INDEPENDENT_ORIGINAL_MENU_SIGNATURE '+json.dumps(signature_receipt,sort_keys=True))
           (out/'original-menu-audit-safe.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
           print('RAFT_INDEPENDENT_ORIGINAL_MENU_AUDIT '+json.dumps(receipt,sort_keys=True))
-          assert ok and sig_ok
+          assert ok and sig_ok and object_ok
           assert not any(d.rglob('*.apk')) and not any(d.rglob('*.obb'))
           PY
           test '${{ steps.unity_native.outcome }}' = success
@@ -540,6 +566,7 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/editor-diagnostics-safe.json
             ${{ runner.temp }}/wm01-scope-safe/original-menu-audit-safe.json
             ${{ runner.temp }}/wm01-scope-safe/original-menu-signature-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/original-menu-object-safe.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Remove all original inputs, private locator, full project and logs
