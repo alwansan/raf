@@ -1716,3 +1716,6 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 
 
 - **G5/P08 compiled pass A/B ACTUAL PASS** [48309904238/job148323993872](https://github.com/alwansan/raf/actions/runs/48309904238)،head605fc5a2،artifact16288332784،[الإيصال](sessions/20261209-volumetric-compiled-pass-ab-actual-48309904238.json):11 new+96 retained controls،both accepted،first12 raw module exact12/12 و72/72 routes،ordinal12 keys equal but6/6 routes different/0 shared unique modules،all modules Vulkan1.1 vendor13/hybrid14،cleanup/runner48309903774 PASS. Next Hybrid-only selected compiled reflection vs named original-derived reference, no vendor repeat،no production/game/device/XAPK. G0–G6 مفتوحة.
+
+
+- **G5/P08 original ordinal12 compiled reflection PREPARED** [الإيصال](sessions/20261209-volumetric-compiled-reflection-prepared.json)،head4209283b،107 retained+10 new controls،Hybrid only،replay named source refs and preserve private digests،selected6 zero-keyword routes/2 unique modules Vulkan1.1؛join member name/offset/type/stride/shape and block/descriptor separately،resources names and stage interface،counts/missing/ambiguous only،no runtime/visual inference or vendor repeat/production/game/device/XAPK. Actual CI required،G0–G6 مفتوحة.
