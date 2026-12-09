@@ -1,0 +1,140 @@
+name: WHITE MESH WM02 authored actual Vulkan raster descriptor interception
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-graphics-interception.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm02-graphics-interception-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  calibration:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch/wm02_descriptor_calibration
+            clients/WHITE_MESH/actual-48402400759.json
+            clients/WHITE_MESH/actual-48403398888.json
+            clients/WHITE_MESH/actual-48404344859.json
+      - name: Authenticate prior real Vulkan calibration and sanitized tracker controls
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("clients/WHITE_MESH")
+          for run,job,head,artifact,digest in (
+              (48402400759,148655371763,"8ddc0950d62c4d0a7521886f3ec7d70a630218df",16333827601,"85c0cb0683dd019aab1420e7365626098cde3e1d8c475580d41d44eb311b870e"),
+              (48403398888,148658970257,"7cde8e75f1116df17ae246207030d0a0caee6374",16334985631,"eac93cca79fb9fbfe52a2c3aa52499aa4c890f4424de691cb1ee1a5e19e9a6aa")):
+              p=json.loads((root/f"actual-{run}.json").read_text())
+              assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"])==(run,job,head,"success",7)
+              assert p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==artifact and p["artifact"]["sha256"]==digest
+              q=p["observation"]
+              assert not q["game_runtime"] and not q["XAPK"]
+              if run==48402400759: assert q["exact_gpu_readback_words"]==8 and q["validation_errors"]==0 and q["post_record_pre_submit_host_write_observed"] and not q["layer_interception_verified"]
+              else: assert q["controls"]==18 and q["failures"]==0 and not q["vulkan_interception_verified"]
+          p=json.loads((root/"actual-48404344859.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"])==(48404344859,148662357870,"4fbcff042764d7855601084796e08de75209fe9e","success",9)
+          assert p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16333443030 and p["artifact"]["sha256"]=="e0b2e136edd42a9c4e9752045d47e7d492b5f4b0fb617ac4dfbf9ed65c3ba8f4"
+          q=p["observation"]
+          assert q["status"]=="OBSERVED_AUTHORED_WM02_DESCRIPTOR_INTERCEPTION" and q["intercepted_snapshot_words"]==8 and q["submission_snapshot_gpu_exact"] and q["layer_off_on_gpu_readback_exact"] and q["validation_errors"]==0 and not q["actual_graphics_interception_verified"]
+          PY
+      - name: Build authored raster shaders, independent explicit layer and synthetic consumer
+        run: |
+          set -euo pipefail
+          umask 077
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers glslang-tools spirv-tools
+          src=tools/white_mesh_batch/wm02_descriptor_calibration
+          tmp="$RUNNER_TEMP/wm02-graphics-interception"
+          mkdir -m 700 "$tmp" "$tmp/layer" "$tmp/off" "$tmp/on" "$tmp/capture"
+          for stage in vert frag; do
+            glslangValidator -V --target-env vulkan1.1 "$src/read.$stage" -o "$tmp/read.$stage.spv"
+            spirv-val --target-env vulkan1.1 "$tmp/read.$stage.spv"
+          done
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$src/graphics_canary.cpp" -lvulkan -o "$tmp/canary"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers -fPIC -fvisibility=hidden -shared -pthread -Wl,-Bsymbolic -Wl,--no-undefined "$src/graphics_observer.cpp" -o "$tmp/layer/libwm02_observer.so"
+          python3 - "$tmp" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])/"layer"
+          q={"file_format_version":"1.2.0","layer":{"name":"VK_LAYER_WM02_authored_graphics_descriptor_observer","type":"GLOBAL","library_path":str(p/"libwm02_observer.so"),"api_version":"1.1.0","implementation_version":"1","description":"WM02 authored graphics-only calibration observer"}}
+          (p/"wm02_observer.json").write_text(json.dumps(q))
+          PY
+      - name: Compare layer-off and layer-on actual GPU readbacks and intercepted submission snapshots
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$RUNNER_TEMP/wm02-graphics-interception"
+          shopt -s nullglob
+          icds=(/usr/share/vulkan/icd.d/lvp_icd*.json)
+          test "${#icds[@]}" -eq 1
+          export VK_ICD_FILENAMES="${icds[0]}"
+          unset VK_DRIVER_FILES VK_INSTANCE_LAYERS VK_LAYER_PATH VK_ADD_LAYER_PATH WM02_AUTHORED_CAPTURE_DIR
+          export VK_LAYER_PATH="$tmp/layer:/usr/share/vulkan/explicit_layer.d"
+          WM02_AUTHORED_RESULT_DIR="$tmp/off" timeout 60s "$tmp/canary" "$tmp/read.vert.spv" "$tmp/read.frag.spv" | tee "$tmp/off.log"
+          if test -e "$tmp/capture/snapshot.bin" || test -e "$tmp/capture/capture-error"; then exit 2; fi
+          set +e
+          WM02_AUTHORED_CAPTURE_DIR="$tmp/capture" WM02_AUTHORED_RESULT_DIR="$tmp/on" timeout 60s "$tmp/canary" "$tmp/read.vert.spv" "$tmp/read.frag.spv" | tee "$tmp/on.log"
+          rc=$?
+          set -e
+          if test -f "$tmp/capture/capture-error"; then
+            # Strict allowlist of authored hook stage names, never bytes or handles.
+            python3 - "$tmp/capture/capture-error" <<'PY'
+          import re,sys
+          from pathlib import Path
+          a=Path(sys.argv[1]).read_text().splitlines()
+          for x in a[:32]:
+              if re.fullmatch(r"[a-z_]{1,64}",x): print("WM02_INTERCEPTION_FAILURE_STAGE="+x)
+          PY
+            exit 2
+          fi
+          test "$rc" -eq 0
+          cmp "$tmp/off/gpu-readback.bin" "$tmp/on/gpu-readback.bin"
+          cmp "$tmp/on/gpu-readback.bin" "$tmp/capture/snapshot.bin"
+          python3 - "$tmp" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          def read(mode):
+              a=(p/(mode+".log")).read_text().splitlines()
+              assert len(a)==1 and a[0].startswith("WM02_GRAPHICS_CALIBRATION ")
+              return json.loads(a[0].split(" ",1)[1])
+          off,on=read("off"),read("on")
+          for q in (off,on):
+              assert q["status"]=="OBSERVED_AUTHORED_VULKAN_RASTER_UBO_CALIBRATION" and q["draws"]==2 and q["integer_pixels"]==2 and q["exact_gpu_readback_words"]==8 and q["validation_errors"]==0
+              assert q["lavapipe"] and q["input_host_coherent"] and q["output_host_coherent"] and q["post_record_pre_submit_host_write_observed"] and q["record_time_values_rejected"]
+              assert not q["android_runtime"] and not q["actual_case2_values_verified"] and not q["game_runtime"] and not q["XAPK"]
+          for k in ("layer_interception_verified","layer_snapshot_matches_gpu","authored_layer_enabled"):
+              assert off[k] is False and on[k] is True
+          assert off["layer_snapshot_words"]==0 and on["layer_snapshot_words"]==8
+          assert all((p/x).stat().st_size==32 for x in ("off/gpu-readback.bin","on/gpu-readback.bin","capture/snapshot.bin"))
+          result=dict(status="OBSERVED_AUTHORED_WM02_GRAPHICS_DESCRIPTOR_INTERCEPTION",draws_per_arm=2,integer_pixels_per_arm=2,exact_gpu_readback_words_per_arm=8,intercepted_snapshot_words=8,layer_off_on_gpu_readback_exact=True,submission_snapshot_gpu_exact=True,post_record_host_mutation_verified=True,validation_errors=0,coherent_host_only=True,authored_graphics_interception_verified=True,actual_game_graphics_interception_verified=False,android_runtime=False,actual_case2_values_verified=False,game_runtime=False,XAPK=False)
+          (p/"receipt.json").write_text(json.dumps(result,sort_keys=True)+"\n")
+          print("WM02_GRAPHICS_DESCRIPTOR_INTERCEPTION "+json.dumps(result,sort_keys=True))
+          PY
+      - name: Publish only bounded authored observation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm02-graphics-interception-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm02-graphics-interception/receipt.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wm02-graphics-interception"
