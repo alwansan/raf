@@ -127,6 +127,12 @@ jobs:
           PY
           python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
           python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
+          # Scene correction verified by real Unity Android fixture run 48197192044.
+          # Bind the exact tested gate, diagnostic classifier and fixture blobs before private export.
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildGate.cs)" = f492d4f51e4a1e1379e6085f5d03121bb7cd0922
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneProbe.cs)" = efd6085dc21b10e887510e5e712484ca140ee4b4
+          test "$(git hash-object clients/IN_GAME_PROOF/editor_diagnostics.py)" = d29b13ef7f9e0289e7dc0232e14a40ea0e151e35
+          echo 'RAFT_INDEPENDENT_SCENE_CORRECTION_SOURCE_MATCH run=48197192044 fixtureOnly=true'
           # Check the original-managed, owner native and independent native copy contracts
           # before spending time acquiring or exporting private game inputs.
           python3 -m scripts.t5_validate_runtime_staging_parity
