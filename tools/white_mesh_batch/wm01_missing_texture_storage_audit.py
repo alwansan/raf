@@ -192,6 +192,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress,*,contrast_hook=
             out["audit_missing_source_"+label]+=1
             out["audit_missing_source_bytes_"+label]+=state[2]
     need(sum(v for k,v in out.items() if k.startswith("audit_missing_source_") and not k.startswith("audit_missing_source_bytes_"))==886)
+    progress["phase"]="missing_texture_provider_state_recheck"
     for name,state in provider_cache.items():
         need(provider_state(folder,name,source.records["Raft_Data/"+name])==state)
         out["audit_distinct_providers_"+state]+=1
@@ -203,11 +204,14 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress,*,contrast_hook=
         p=trace[(28,*k)]
         if physical[k]=="no_registered_guid" and (p[0]!=2800000 or p[2]!="3" or any(r["class_id"]!=28 or tx.traces.row_source(r)!=k for r in by_guid[p[1]])):
             eligible[k]="ambiguous_missing_target"
+    progress["phase"]="missing_texture_descriptor_closure_partition"
     selected=[]
     out.update(summarize_closures(refs,source_states,eligible,slots,source.records,selection_hook=lambda name,rows:selected.append((name,rows))))
     if contrast_hook is not None:
+        progress["phase"]="missing_texture_contrast_hook_entry"
         need(len(selected)==1)
         contrast_hook(source,project,w,b,t,key,mats,refs,slots,trace,physical,source_states,eligible,selected[0],dict(out),progress)
+    progress["phase"]="missing_texture_final_inventory_recheck"
     need(tx.transfer.inventory(project)==snap)
     return dict(out,audit_materials=356,audit_texture_targets=1027,audit_all_guid_traces_reconciled=True,audit_namespace_valid=True,audit_provider_states_rechecked=True,audit_trace_precedes_actual_file_write=True,audit_exporter_skip_cause_confirmed=False,audit_source_payload_decoded=False,audit_repair_admitted=False,audit_new_providers_acquired=False)
 
