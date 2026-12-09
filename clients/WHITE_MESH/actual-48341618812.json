@@ -1,0 +1,29 @@
+{
+  "run_id": 48341618812,
+  "job_id": 148437326903,
+  "attempt": 1,
+  "head_sha": "3968fcdd653771da18be73cf05fc11fec559b84e",
+  "conclusion": "success",
+  "successful_steps": 7,
+  "authored_controls": 5,
+  "cleanup_success": true,
+  "artifact": {
+    "id": 16302004624,
+    "size_bytes": 325,
+    "sha256": "61aeb9cf8bbc0c136d54f9a44535bec4e6ccdf339124cfcf64bc351d1949a1ea",
+    "log_api_match": true,
+    "zip_opened": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_guest_draw": false,
+    "actual_route_capture": false,
+    "controls": 5,
+    "errors": 0,
+    "failures": 0,
+    "game_runtime": false,
+    "original_engine_selection_verified": false,
+    "status": "AUTHORED_WM02_GUEST_ROUTE_WINDOWS_CONTROLS",
+    "white_mesh_repair_verified": false
+  }
+}
