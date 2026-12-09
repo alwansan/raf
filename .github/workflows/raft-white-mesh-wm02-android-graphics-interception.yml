@@ -1,0 +1,71 @@
+name: WHITE MESH WM02 authored Android graphics descriptor interception
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-wm02-android-graphics-interception.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm02-android-graphics-interception-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  calibration:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch/wm02_descriptor_calibration
+            tools/white_mesh_batch/wm01_sdkmanager_retry.sh
+            clients/WHITE_MESH/actual-48406121036.json
+      - name: Authenticate actual host raster calibration and stage exact Android sources
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-48406121036.json").read_text())
+          q=p["observation"]
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"])==(48406121036,148668737605,"21189cbedf463a658fcc0534107df95cbd116bc0","success",9)
+          assert p["cleanup_success"] and p["artifact"]["log_api_match"] and p["artifact"]["id"]==16333424406 and p["artifact"]["sha256"]=="8f93ce0185d50fd9fdff095834d3f368a5fa073ab6eec0e6fbc8b2bfde99bcab"
+          assert q["status"]=="OBSERVED_AUTHORED_WM02_GRAPHICS_DESCRIPTOR_INTERCEPTION" and q["authored_graphics_interception_verified"] and q["intercepted_snapshot_words"]==8 and q["submission_snapshot_gpu_exact"] and q["layer_off_on_gpu_readback_exact"] and q["validation_errors"]==0
+          assert not q["android_runtime"] and not q["actual_game_graphics_interception_verified"] and not q["actual_case2_values_verified"]
+          PY
+          src=tools/white_mesh_batch/wm02_descriptor_calibration
+          bash -n "$src/android_transport.sh"
+          tmp="$RUNNER_TEMP/wm02-android-stage-control"
+          python3 "$src/stage_android.py" --out "$tmp"
+          test -s "$tmp/android_canary.cpp" && test -s "$tmp/android_observer.cpp"
+          rm -rf "$tmp"
+      - name: Build and run authored Android x86_64 Vulkan raster with layer off and on
+        run: |
+          set -euo pipefail
+          umask 077
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install libvulkan-dev glslang-tools spirv-tools acl libpulse0
+          tmp="$RUNNER_TEMP/wm02-android-graphics"
+          mkdir -m 700 "$tmp"
+          bash tools/white_mesh_batch/wm02_descriptor_calibration/android_transport.sh "$tmp"
+      - name: Publish only bounded authored Android receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm02-android-graphics-interception-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm02-android-graphics/receipt.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wm02-android-graphics" "$RUNNER_TEMP/wm02-android-stage-control"
