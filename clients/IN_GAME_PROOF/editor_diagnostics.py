@@ -20,10 +20,13 @@ imported_keywords no_unsaved_scenes original_scene_anchors
 original_scene_unique_binding full_scene_context import_no_disk_drift
 prepared_build_entry clone_outside_target_scene build_copy_target
 no_prior_observer postbuild_gate
+inspection_prior_setup inspection_existing_target inspection_new_scene inspection_active_target
+inspection_target_dirty inspection_restore_active inspection_close_target inspection_restore_exact
 """.split())
 CHECKPOINTS = (
     "ENTRY", "VULKAN_SET", "PREPARE_BEGIN", "PLAN_VALIDATED",
-    "ASSETS_VALIDATED", "SCENE_OPEN", "SCENE_VALIDATED", "PREBUILD",
+    "ASSETS_VALIDATED", "SCENE_OPEN", "RENDERERS_ENUMERATED", "ANCHORS_VALIDATED",
+    "BINDING_VALIDATED", "SCENE_VALIDATED", "SCENE_RESTORED", "PREBUILD",
     "BUILDER_CALL", "BUILD_COPY_TARGET", "POSTBUILD",
 )
 # These patterns indicate observations only, never independently a root cause.
@@ -50,6 +53,8 @@ UnauthorizedAccessException TypeLoadException ReflectionTypeLoadException
 MissingMethodException DllNotFoundException TypeInitializationException
 OutOfMemoryException InvalidDataException UnityException
 """.split())
+SCENE_PHASES = frozenset('SCENE_OPEN SCENE_INSPECT RENDERER_ENUM SCENE_ANCHORS MESH_BINDING SCENE_CONTEXT SCENE_HIERARCHY SCENE_RESTORE'.split())
+SCENE_KINDS = frozenset('BuildFailedException NullReferenceException ArgumentException InvalidOperationException IOException OtherException'.split())
 COMPILED = {k: re.compile(v) for k,v in SIGNALS.items()}
 MAX_LINE = 1024 * 1024
 MAX_CODES = 64
@@ -60,6 +65,7 @@ def classify(lines, *, run_id, exit_code, editor_entered, log_present):
     if not RUN.fullmatch(run_id):
         raise ValueError("invalid run ID")
     codes, exceptions, gates, signals, checkpoints = (collections.Counter() for _ in range(5))
+    scene_failures = collections.Counter()
     oversized = wrong_run = unknown_gate = 0
     for raw in lines:
         if len(raw) > MAX_LINE:
@@ -87,11 +93,17 @@ def classify(lines, *, run_id, exit_code, editor_entered, log_present):
                 wrong_run += 1
             else:
                 checkpoints[phase] += 1
+        for observed_run, phase, kind in re.findall(r"\bRAFT_PROOF_SCENE_FAILURE run=(\d+-\d+) phase=([A-Z_]+) kind=([A-Za-z]+)\b",raw):
+            if observed_run != run_id:
+                wrong_run += 1
+            elif phase in SCENE_PHASES and kind in SCENE_KINDS:
+                scene_failures[phase+":"+kind] += 1
     reached = [x for x in CHECKPOINTS if checkpoints[x]]
     return dict(run_id=run_id, exit_code=exit_code, editor_entered=editor_entered,
                 editor_log_present=log_present, compiler_error_codes=dict(codes),
                 exception_type_counts=dict(exceptions), known_gate_failure_counts=dict(gates),
                 unknown_gate_count=unknown_gate, observed_signal_counts=dict(signals),
+                scene_failure_counts=dict(scene_failures),
                 run_bound_checkpoint_counts=dict(checkpoints), last_expected_checkpoint=reached[-1] if reached else None,
                 wrong_run_marker_count=wrong_run, oversized_line_count=oversized,
                 cause_confirmed=False, game_runtime=False, white_mesh_repair_verified=False)
@@ -139,6 +151,15 @@ class Controls(unittest.TestCase):
         self.assertNotIn("/secret",json.dumps(q))
         self.assertEqual(q["exception_type_counts"],{"NullReferenceException":1})
         self.assertEqual(q["observed_signal_counts"]["disk_space_failure"],1)
+    def test_scene_failure_allowlist(self):
+        q=self.result("RAFT_PROOF_SCENE_FAILURE run=123-1 phase=SCENE_ANCHORS kind=NullReferenceException",
+                      "RAFT_PROOF_SCENE_FAILURE run=123-1 phase=SCENE_RESTORE kind=ArgumentException",
+                      "RAFT_PROOF_SCENE_FAILURE run=123-2 phase=SCENE_CONTEXT kind=ArgumentException",
+                      "RAFT_PROOF_SCENE_FAILURE run=123-1 phase=PRIVATE_IDENTIFIER kind=OtherException")
+        self.assertEqual(q["scene_failure_counts"],{"SCENE_ANCHORS:NullReferenceException":1,"SCENE_RESTORE:ArgumentException":1})
+        self.assertEqual(q["wrong_run_marker_count"],1)
+        self.assertNotIn("PRIVATE_IDENTIFIER",json.dumps(q))
+        self.assertFalse(q["cause_confirmed"])
     def test_unknown_failure(self):
         q=self.result("arbitrary unknown private cause")
         self.assertFalse(q["cause_confirmed"] or q["game_runtime"] or q["white_mesh_repair_verified"])
