@@ -129,6 +129,11 @@ def run(a,o):
     scene_text=scene_reader.SceneText(scene);mat_raw=read_bounded(mat,4*1024**2)
     need(scene_text.sha256==plan["scene_sha"] and sha(mat_raw)==plan["material_sha"],"full_export_preimage_drift")
     target=plan["renderer_id"];original=ptr(plan["material_pointer"]);old_shader=ptr(plan["shader_pointer"])
+    context,renderer_ids=scene_reader.context_manifest(scene_text)
+    depth=plan.get("target_hierarchy_depth")
+    need(all(plan.get(k)==v for k,v in context.items()) and target in renderer_ids and
+         type(depth) is int and 1<=depth<=1024,"full_scene_context_census")
+    context["target_hierarchy_depth"]=depth
     gs,gm=iso.new_guids(sha(mat_raw),sha(shader),scene_text.sha256,target,[])
     gd=sha(("raft-independent-proof-folder:"+gs).encode())[:32]
     gr=sha(("raft-independent-proof-resources:"+gs).encode())[:32]
@@ -167,7 +172,7 @@ def run(a,o):
                      shader_path=shader_path.relative_to(root).as_posix(),candidate_shader_sha=sha(shader),
                      clone_path=clone_path.relative_to(root).as_posix(),clone_sha=sha(new[clone_path]),
                      clone_guid=gm,scene_sha=patched_sha,vertices=12,
-                     candidate_name=packet["name"])
+                     candidate_name=packet["name"],scene_renderer_ids=renderer_ids,**context)
         with a.installed_plan.open("x",encoding="utf8") as f:json.dump(private,f,sort_keys=True)
         a.installed_plan.chmod(0o600)
     except Exception:
@@ -183,6 +188,7 @@ def run(a,o):
     o.update(status="INSTALLED_PRIVATE_CASE0_CANDIDATE",phase="complete",source_material_unchanged=True,
              exactly_one_renderer_slot_changed=True,original_scene_other_bytes_unchanged=True,
              candidate_keys=564,original_scene_count=40,namespace_meta_count=occupied,
+             full_scene_explicit_renderer_count=len(renderer_ids),full_scene_census_exact=True,
              shader_imported=False,player_built=False,game_runtime=False)
 
 def main():
@@ -193,7 +199,7 @@ def main():
     o=dict(status="INCONCLUSIVE",phase="admission",run_id=a.run_id,production_modified=False,original_payload_exported=False,APK=False,XAPK=False)
     try:run(a,o)
     except Exception as e:
-        allowed={"asset_relative_path","asset_path","private_file_bound","pointer_schema","project_assets_root","asset_namespace_budget","linked_asset","meta_bound","meta_guid_shape","candidate_guid_collision","candidate_path_collision","full_join_required","candidate_source_binding","candidate_variant_domain","candidate_shader_header","not_private_full_export","private_runner_only","full_export_preimage_drift","guid_collision","candidate_preexists","install_readback_mismatch","wrong_preimage","target_document_not_unique_exact","material_array_not_unique","single_slot_not_observed","multi_slot_renderer_rejected","full_scene_changed","full_scene_file_bound","full_scene_body_bound","full_scene_duplicate_anchor"}
+        allowed={"asset_relative_path","asset_path","private_file_bound","pointer_schema","project_assets_root","asset_namespace_budget","linked_asset","meta_bound","meta_guid_shape","candidate_guid_collision","candidate_path_collision","full_join_required","candidate_source_binding","candidate_variant_domain","candidate_shader_header","not_private_full_export","private_runner_only","full_export_preimage_drift","guid_collision","candidate_preexists","install_readback_mismatch","wrong_preimage","target_document_not_unique_exact","material_array_not_unique","single_slot_not_observed","multi_slot_renderer_rejected","full_scene_changed","full_scene_file_bound","full_scene_body_bound","full_scene_duplicate_anchor","full_scene_context","full_scene_context_census"}
         o.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in allowed else "private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("IN_GAME_CANDIDATE_INSTALL "+json.dumps(o,sort_keys=True))
     return 0 if o["status"]=="INSTALLED_PRIVATE_CASE0_CANDIDATE" else 2
@@ -238,7 +244,11 @@ class Controls(unittest.TestCase):
             sh=(48,"0000000000000000f000000000000000",0);mt=(2100000,"b"*32,2)
             original=b"%YAML 1.1\n--- !u!21 &2100000\nMaterial:\n  m_Shader: "+iso.pointer(*sh)+b"\n  m_SavedProperties: {}\n"
             scene=b"%YAML 1.1\n"+b"".join(("--- !u!23 &%d\nMeshRenderer:\n  m_Materials:\n  - " % i).encode()+iso.pointer(*mt)+b"\n  m_Enabled: 1\n" for i in (101,102))
+            scene+=b"".join(("--- !u!1 &%d\nGameObject: {}\n"%i).encode() for i in range(201,221))
+            scene+=b"--- !u!114 &300\nMonoBehaviour: {}\n"
             (assets/"original.mat").write_bytes(original);(assets/"scene.unity").write_bytes(scene)
+            context,ids=scene_reader.context_manifest(scene_reader.SceneText(assets/"scene.unity"))
+            p.update(context,target_hierarchy_depth=1)
             p.update(scene_path="Assets/scene.unity",scene_build_index=11,scene_sha=sha(scene),renderer_id=101,game_object_id=103,mesh_guid="e"*32,mesh_id=4300000,material_path="Assets/original.mat",material_sha=sha(original),material_pointer=list(mt),shader_pointer=list(sh))
             a=SimpleNamespace(project=root,join=d/"join.json",packet=d/"packet.json",shader=d/"candidate.shader",out=d/"safe.json",installed_plan=d/"installed.json",run_id="1-1")
             a.join.write_text(json.dumps(p));a.packet.write_text(json.dumps(q));a.shader.write_bytes(shader)
@@ -246,6 +256,8 @@ class Controls(unittest.TestCase):
             self.assertEqual(o["status"],"INSTALLED_PRIVATE_CASE0_CANDIDATE")
             self.assertEqual((assets/"original.mat").read_bytes(),original)
             k=json.loads(a.installed_plan.read_text());self.assertEqual(k["scene_build_index"],11)
+            self.assertEqual(k["scene_renderer_ids"],ids)
+            self.assertEqual(k["scene_renderer_anchor_sha"],context["scene_renderer_anchor_sha"])
             self.assertEqual((assets/"scene.unity").read_bytes(),iso.patch_renderer_slot(scene,101,mt,k["clone_guid"]))
             self.assertTrue((root/k["clone_path"]).is_file())
 
