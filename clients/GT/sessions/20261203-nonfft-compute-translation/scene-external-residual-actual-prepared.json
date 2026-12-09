@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_G4_EXTERNAL_RESIDUAL_EXPORT_ONLY_REPLAY",
+  "date": "2026-12-09",
+  "base": "cc5c449fe456e20a099144f9b6d3eace4dfbd03e",
+  "prior": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-pointer-boundary-actual-48208194630.json",
+  "prior_blob": "8d997e77bfdd3727684f0a283629e44d499aeb83",
+  "preflight_run": 48211141842,
+  "preflight_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-external-residual-preflight-actual-48211141842.json",
+  "preflight_blob": "aec825350f75c5ba3b5a9d24590525fad4c3f71d",
+  "source": "scripts/gt_original_scene_external_residual_actual.py",
+  "workflow": ".github/workflows/raft-gt-original-scene-external-residual-actual.yml",
+  "source_exporter_sequence_from": "c6bc3a659cd854dc4fde1d6863613706ce52ed44",
+  "scope": "Reuse exact proven exporter; reauthenticate nine script/consumer source rows and exact destination (historical compiler evidence only, no new compiler claim), compare entire bounded closure and exact raw tuple/role partitions, classify two residual shapes, direct/other location partition and same-GUID alternatives without admitting them. No Unity or player. One replay only; independent counts and final snapshot/trace/source rehash required.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

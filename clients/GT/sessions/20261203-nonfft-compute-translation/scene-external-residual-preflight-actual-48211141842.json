@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_G4_EXTERNAL_RESIDUAL_SOURCE_FREE_PREFLIGHT_PASS",
+  "date": "2026-12-09",
+  "run": 48211141842,
+  "job": 147987363907,
+  "head": "cc5c449fe456e20a099144f9b6d3eace4dfbd03e",
+  "conclusion": "success",
+  "prior_controls_passed": 32,
+  "new_controls_passed": 16,
+  "classifier_blob": "076256d179ef3d4c555e1df1c92cf30f4409faec",
+  "boundary_blob": "c8d50dfa0b4698c9adb0f19f8c20f77557227c26",
+  "plan_guard": 48211141811,
+  "runner_guard": 48211141836,
+  "actual_observed": true,
+  "original_acquisition": false,
+  "unity": false,
+  "external_runtime_resolution_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
