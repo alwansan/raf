@@ -16,11 +16,95 @@
     {
       "id": 48335583996,
       "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48335584384,
+      "name": "GT BilateralBlur original ordinal12 bounded serialized binding join (NO PLAYER)",
       "status": "in_progress",
       "conclusion": null
     }
   ],
-  "observed_jobs": [],
+  "observed_jobs": [
+    {
+      "id": 148415601669,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Admit actual original topology and authenticate recovery tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Acquire only fourteen immutable original Shader-bearing owners",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reconstruct original ordinal12 private standalone and hybrid boundary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stage authenticated exact pre-upgraded hybrid candidate and preserve raw inputs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require existing scoped Unity activation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare pinned editor image and private log wrapper",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Observe one fresh Android Vulkan bundle arm with fixed diagnostics",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Verify guarded observation and classify failure without private log export",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Scrub all original inputs, private editor logs and bundle bytes",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Publish only safe observation after cleanup",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Acquire only fourteen immutable original Shader-bearing owners",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
   "actual_observed": false,
   "production": false,
   "device": false,
