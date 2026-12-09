@@ -1,0 +1,91 @@
+name: GT authored switch Uniform accessor (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-authored-switch-uniform-accessor.yml
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/authored_switch_uniform_accessor.py
+            /tools/gt_volumetric_unity/authored_direct_call_boundary.py
+            /clients/GT/sessions/20261209-volumetric-original-pointer-call-structure-actual-48374771337.json
+      - name: Authenticate authored-only source and actual switch structure
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_volumetric_unity/authored_switch_uniform_accessor.py)" = d0004bf1fbcc1e96d6ef74ea9fd6880e357deeed
+          test "$(git hash-object tools/gt_volumetric_unity/authored_direct_call_boundary.py)" = 7459ef0d0e9fd3adb6d663411f5dbff5365c732c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-original-pointer-call-structure-actual-48374771337.json)" = 9be1cf6995660a562071febd8d2eb11f2357499f
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("clients/GT/sessions/20261209-volumetric-original-pointer-call-structure-actual-48374771337.json").read_text())
+          assert d["run"]==48374771337 and d["conclusion"]=="success" and d["independent_aggregate_pass"] and d["private_cleanup_pass"]
+          o=d["observed"]
+          assert o["barrier_sites"]==7 and o["barrier_events"]==50 and o["bounded_effect_class_admitted_barrier_events"]==0
+          switch=[g for g in o["groups"] if g["structure"]["terminators"].get("251")==1]
+          assert sum(g["barrier_events"] for g in switch)==44 and sum(g["sites"] for g in switch)==6
+          assert sorted((g["structure"]["blocks"],g["structure"]["direct_memory_operations"]["read:2:global_chain"]) for g in switch)==[(7,16),(24,84)]
+          PY
+          if ! command -v spirv-as >/dev/null || ! command -v spirv-val >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends spirv-tools
+          fi
+          spirv-as --version
+      - name: Assemble and validate authored switch bodies and classify all arms
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_volumetric_unity.authored_switch_uniform_accessor --output "$RUNNER_TEMP/gt-switch-uniform-safe/diagnosis.json"
+      - name: Independently verify read-only whitelist and selected typed lanes
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-switch-uniform-safe/diagnosis.json").read_text())
+          assert d["status"]=="AUTHORED_SWITCH_UNIFORM_ACCESSOR_PASS"
+          assert (d["valid_calls"],d["malformed_controls"],d["read_only_structure_admitted"],d["rejected"],d["selected_provenance_admitted"])==(15,5,9,6,5)
+          r=d["observations"]
+          assert set(r)=={str(i) for i in range(920,935)}
+          o=lambda i:r[str(i)]["observation"]
+          def lanes(member,index):
+              return [["uniform",30,[member,index,j]] for j in range(4)]
+          for i,member,n,chosen in ((920,1,4,2),(921,0,21,20)):
+              x=o(i)
+              assert x["block_count"]==n+3 and x["uniform_load_count"]==n*4
+              assert x["case_count"]==n and x["case_lanes"]=={str(k):lanes(member,k) for k in range(n)}
+              assert x["selected_kind"]=="case" and x["selected_return_lanes"]==lanes(member,chosen)
+          assert o(922)["selected_kind"]=="default" and o(922)["selected_return_lanes"]==[["constant",23,i] for i in range(4)]
+          for i,reason in ((923,"unknown_prior_effect"),(924,"nonliteral_store"),(927,"unknown_prior_effect")):
+              assert o(i)["selector_evidence"]==reason and o(i)["selected_return_lanes"] is None
+          assert o(925)["selected_return_lanes"]==lanes(0,1) and not o(925)["all_switch_targets_return"]
+          assert o(926)["selected_kind"]=="unreachable_default" and o(926)["selected_return_lanes"] is None
+          for i,reason in {928:"dynamic_access_index",929:"memory_write",930:"memory_write",931:"nested_call",932:"unsupported_opcode",933:"memory_operand"}.items():
+              assert r[str(i)]=={"classification":reason,"observation":None}
+          assert o(934)["selector_bits"]==4294967295 and o(934)["selected_return_lanes"]==lanes(0,1)
+          assert sum(x["observation"] is not None and x["observation"]["selected_return_provenance_admitted"] for x in r.values())==5
+          for k in ("original_read","original_tracer_changed","barrier_relaxation","runtime","production","device","XAPK"):
+              assert d[k] is False
+          print("GT_SWITCH_UNIFORM_ACCESSOR_INDEPENDENT_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-authored-switch-uniform-accessor
+          path: ${{ runner.temp }}/gt-switch-uniform-safe/diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
