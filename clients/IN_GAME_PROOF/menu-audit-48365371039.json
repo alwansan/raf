@@ -1,0 +1,380 @@
+{
+  "run": 48365371039,
+  "job": 148522800037,
+  "head": "4debbf0409b9e6983dd21d06b337e746e064f9da",
+  "conclusion": "success",
+  "successful_steps": 10,
+  "host_tests": 58,
+  "editor": {
+    "cause_confirmed": false,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exception_type_counts": {
+      "ArgumentException": 1,
+      "InvalidOperationException": 2
+    },
+    "exit_code": 0,
+    "game_runtime": false,
+    "known_gate_failure_counts": {},
+    "last_expected_checkpoint": "SCENE_RESTORED",
+    "observed_signal_counts": {
+      "asset_import_signal": 345,
+      "domain_reload_signal": 3,
+      "script_compile_signal": 5
+    },
+    "oversized_line_count": 0,
+    "run_bound_checkpoint_counts": {
+      "ENTRY": 1,
+      "OWNER_INPUT_VALIDATED": 2,
+      "OWNER_OUTPUT_VALIDATED": 3,
+      "SCENE_OPEN": 4,
+      "SCENE_RESTORED": 4,
+      "SDK_REWRITE_PLANNED": 2,
+      "VULKAN_SET": 1
+    },
+    "run_id": "48365371039-1",
+    "scene_census": [
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 1,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 1,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 3,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 1,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 1,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 3,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 1,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 1,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 3,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 1,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 1,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 3,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 2,
+        "roots": 1
+      },
+      {
+        "actual": 1,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 2,
+        "matched": 1,
+        "roots": 1
+      },
+      {
+        "actual": 2,
+        "depth": 2,
+        "duplicates": 0,
+        "expected": 2,
+        "expected_depth": 3,
+        "matched": 2,
+        "roots": 1
+      }
+    ],
+    "scene_failure_counts": {
+      "SCENE_INSPECT:InvalidOperationException": 1
+    },
+    "sdk_transitions": [
+      {
+        "changed_script_pointers": 1,
+        "scene_changed": true
+      },
+      {
+        "changed_script_pointers": 0,
+        "scene_changed": false
+      }
+    ],
+    "unknown_gate_count": 0,
+    "white_mesh_repair_verified": false,
+    "wrong_run_marker_count": 0
+  },
+  "menu": {
+    "failures": [],
+    "predicates": [
+      [
+        "MISSING",
+        "01000110001111"
+      ],
+      [
+        "VALID",
+        "11111111111111"
+      ],
+      [
+        "CASE_TRIM",
+        "11111111111111"
+      ],
+      [
+        "WRONG_LABEL",
+        "00111111111111"
+      ],
+      [
+        "LISTENER_OFF",
+        "01110111111111"
+      ],
+      [
+        "LISTENER_ON",
+        "11111111111111"
+      ],
+      [
+        "MODE",
+        "01111111011111"
+      ],
+      [
+        "RESTORE_MODE",
+        "11111111111111"
+      ],
+      [
+        "DUPLICATE",
+        "01000110001111"
+      ],
+      [
+        "REMOVE_DUPLICATE",
+        "11111111111111"
+      ],
+      [
+        "CROSS_SCENE",
+        "01111011111111"
+      ],
+      [
+        "RETURN_SCENE",
+        "11111111111111"
+      ],
+      [
+        "NESTED_LABEL",
+        "11111111111111"
+      ]
+    ],
+    "stages": [
+      [
+        "SDK",
+        "begin",
+        ""
+      ],
+      [
+        "SDK",
+        "pass",
+        ""
+      ],
+      [
+        "SCENE",
+        "begin",
+        ""
+      ],
+      [
+        "SCENE",
+        "pass",
+        ""
+      ],
+      [
+        "WATCH",
+        "begin",
+        ""
+      ],
+      [
+        "WATCH",
+        "pass",
+        ""
+      ],
+      [
+        "MENU",
+        "begin",
+        ""
+      ],
+      [
+        "MENU",
+        "pass",
+        ""
+      ],
+      [
+        "MENU_AUDIT",
+        "begin",
+        ""
+      ],
+      [
+        "MENU_AUDIT",
+        "pass",
+        ""
+      ]
+    ],
+    "menu_setup": [
+      "ENTER",
+      "FIRST_CREATED",
+      "FIRST_SAVED",
+      "SECOND_CREATED",
+      "CLOSE_SECOND",
+      "CLOSE_FIRST",
+      "RESTORE_PRIOR",
+      "DONE"
+    ],
+    "fixture_only": true
+  },
+  "audit": {
+    "rows": [
+      [
+        "MISSING",
+        "LISTENER_COUNT",
+        "0"
+      ],
+      [
+        "VALID",
+        "PASS",
+        "1"
+      ],
+      [
+        "LABEL",
+        "LABEL",
+        "-1"
+      ],
+      [
+        "OFF",
+        "LISTENER_OFF",
+        "1"
+      ],
+      [
+        "RESTORED",
+        "PASS",
+        "1"
+      ],
+      [
+        "MODE",
+        "SERIALIZED_MODE",
+        "1"
+      ],
+      [
+        "MODE_RESTORED",
+        "PASS",
+        "1"
+      ],
+      [
+        "DUPLICATE",
+        "LISTENER_COUNT",
+        "2"
+      ],
+      [
+        "CROSS_SCENE",
+        "RECEIVER_SCENE",
+        "1"
+      ],
+      [
+        "RETURNED",
+        "PASS",
+        "1"
+      ],
+      [
+        "SIGNATURE",
+        "METHOD_SIGNATURE",
+        "1"
+      ],
+      [
+        "FINAL",
+        "PASS",
+        "1"
+      ]
+    ],
+    "expected_rows": 12,
+    "fixture_only": true
+  },
+  "original_game": false,
+  "build_player": false,
+  "cleanup": true
+}
