@@ -76,7 +76,12 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("controls","stage-player","prepare","verify"))
     for k in ("out","stage","plan","guest","observed","bundle-verify","aba-prepare","build","thread","apk","decoder","player-stage","layer"):
         p.add_argument("--"+k,type=Path)
-    p.add_argument("--run-id");p.add_argument("--trial",type=int,default=TRIAL);a=p.parse_args()
+    p.add_argument("--run-id");p.add_argument("--trial",type=int,default=TRIAL);p.add_argument("--binding-inventory",action="store_true");a=p.parse_args()
+    inventory=None;previous=None
+    if a.binding_inventory:
+        need(a.mode!="controls")
+        from tools.white_mesh_batch import wm02_case2_binding_inventory as inventory
+        previous=inventory.actual_history()
     if a.mode=="stage-player":actual_history();stage_player(a.player_stage);return 0
     if a.mode=="prepare":actual_history();scope_gate(a);route.prepare(a,case_index=CASE);return 0
     q=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,case_index=CASE,actual_guest_draw=False,actual_route_capture=False,original_engine_selection_verified=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False,original_payload_exported=False)
@@ -87,10 +92,19 @@ def main():
         try:
             actual_history();g=scope_gate(a)
             with (a.guest/"case2-route-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
-                route.verify(a,q,case_index=CASE,view_index=VIEW,historical=g)
+                route.verify(a,q,case_index=CASE,view_index=VIEW,historical=g,audit=None if inventory is None else inventory.audit)
             q["actual_route_capture"]=q["actual_candidate_pair_observed"]
             q["historical_white_to_black_reproduced"]=q["baseline_white_positions"]==q["candidate_black_positions"]==440
             need(q["historical_white_to_black_reproduced"])
+            if inventory is not None:
+                need(q["candidate_route"]==previous["candidate_route"] and q["reference_catalog_pairs"]==q["actual_scene_catalog_pairs"]==31)
+                audit=q["selected_route_audit"]
+                need(audit["status"]=="OBSERVED_WM02_CASE2_STATIC_SELECTED_BINDING_INVENTORY" and audit["selected_pair_authenticated"])
+                need(audit["vertex_exact_static_name_mapping"] and audit["fragment_exact_static_name_mapping"] and audit["saved_slots"]==5 and audit["saved_nonnull_slots"]==2)
+                need(all(audit[k] is False for k in ("actual_gpu_descriptor_values_verified","actual_uniform_values_verified","black_root_cause_verified","original_runtime_parity_verified")))
+                q["actual_selected_route_audited"]=True
+                q["historical_route_count_signature_exact"]=True
+                q["independent_cross_run_module_identity_verified"]=False
         except Exception as ex:q.update(status="INCONCLUSIVE",failure_type=type(ex).__name__,failure_reason="private_failure")
     a.out.write_text(json.dumps(q,sort_keys=True)+"\n");print("WM02_CASE2_BLACK_ROUTE_"+a.mode.upper().replace("-","_")+" "+json.dumps(q,sort_keys=True))
     return 0 if q["status"] in ("AUTHORED_WM02_CASE2_BLACK_ROUTE_CONTROLS",route.STATUS) else 2
