@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 authored name/coordinate canary PREPARED** [الإيصال](sessions/20261209-volumetric-authored-name-canary-prepared.json)،head9e384f07،13 new+20 replay controls،one authored pass/3 members/2 textures+2 samplers،strict6 snapshots/Android Vulkan،raw debug names vs serialized common/parameter blob names and reflection offset/shape/slot candidates مع unknown/ambiguity؛no ZIP2 or original reacquisition،no production/game/device/XAPK،actual CI required،G0–G6 مفتوحة.
+
+
 - **G5/P08 original ordinal12 compiled reflection ACTUAL diagnostic PASS / name join unresolved** [48311778224/job148330547840](https://github.com/alwansan/raf/actions/runs/48311778224)،head4209283b،artifact16290496110،[الإيصال](sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json):10 new+107 retained controls،6 routes/2 Vulkan1.1 modules،all stage interfaces and paired varying exact؛named members0/3 (2 VS/1 FS)،named resources0/4 (2 images/2 samplers)،unmatched member names69/21؛matching counts only, cause unknown،cleanup/runner48311777820 PASS. التالي authored source-free Unity serialized binding/reflection name-preservation/remap canary مع unique names وnegative/ambiguity controls قبل إعادة الأصل؛لا runtime/production/game/device/XAPK،G0–G6 مفتوحة.
 
 [الاستعادة](RESTORE_AR.md) · [الخطة الآلية](RESTORATION_PLAN.json) · [الحالة](state.json) · [الذاكرة](MEMORY.md) · [قرار المالك](OWNER_DIRECTIVE_RESTORE_FIRST_AR.md) · [الخطة التاريخية الكاملة](RESTORATION_PLAN_HISTORY_20261128_AR.md).
