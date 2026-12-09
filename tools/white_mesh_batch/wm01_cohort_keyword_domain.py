@@ -83,7 +83,7 @@ def measure(matches,hits,exact,known_ordered,names,flags,passes):
     need(out["keyword_readable_slots"]+out["keyword_unreadable_slots"]==sum(slot_counts.values()))
     return dict(out)
 
-def inspect(project,w,t,key,matches,hits,stats,details,progress,*,projection_hook=None):
+def inspect(project,w,t,key,matches,hits,stats,details,progress,*,projection_hook=None,stage_hook=None):
     history()
     need((len(matches),len(hits),stats["matching_renderer_slots"],len(details["exact"]))==(450,31837,34585,449))
     from tools.white_mesh_batch import wm01_direct_multi_keyword_domains as domain
@@ -112,6 +112,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress,*,projection_hoo
     out=measure(matches,hits,details["exact"],known,names,flags,passes)
     need(out["keyword_readable_materials"]+out.get("keyword_unreadable_materials",0)==450)
     if projection_hook is not None:projection_hook(src,project,w,t,key,matches,hits,details,names,flags,passes,out,progress)
+    if stage_hook is not None:stage_hook(matches,hits,details,names,flags,passes,routes,out,progress)
     return dict(out,source_keyword_axes=37,reconstructed_original_keys=524,reconstructed_existing_diagnostic_keys=40,projection_passes=7,raw_flag_semantics_verified=False,actual_engine_selected_route_verified=False,keyword_projection_only=True,material_installation_admitted=False)
 
 def main():
