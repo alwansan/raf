@@ -96,8 +96,15 @@ def bounded_read(path,remaining):
     else:raw=fanout.snapshot(path,min(fanout.MAX_FILE,remaining))
     need(len(raw)==size);return raw
 
-def observe(source,project,w,t,hits,links,descriptors,admitted,exact,o):
-    prior=history();need(o["source_matching_renderers"]==prior["source_matching_renderers"] and o["wm02_export_projection"]==prior["wm02_export_projection"])
+def projection_equivalent(actual,expected,*,augmented=False):
+    # Augmented export can legitimately have different file grouping and size.
+    # Every object/slot admission and all failure counters must still match.
+    if not augmented:return actual==expected
+    layout={"files_read","selected_files","target_files","yaml_bytes_read"}
+    return {k:v for k,v in actual.items() if k not in layout}=={k:v for k,v in expected.items() if k not in layout}
+
+def observe(source,project,w,t,hits,links,descriptors,admitted,exact,o,*,augmented=False):
+    prior=history();need(o["source_matching_renderers"]==prior["source_matching_renderers"] and projection_equivalent(o["wm02_export_projection"],prior["wm02_export_projection"],augmented=augmented))
     ready=candidates(hits,links,descriptors,admitted)
     meshes={(43,*v[0]) for v in ready.values()};keys=set(ready)|meshes|{v[1] for v in ready.values()}
     traced=unique_traces(t,keys)
