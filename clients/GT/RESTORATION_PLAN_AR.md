@@ -1692,3 +1692,6 @@ G4 Actual46197164931/job141140871170 SUCCESS: SHA-pinned reversible RGFloat cand
 
 
 - **G5/P08 exact pre-upgraded vendor bundle ACTUAL PASS** [48306959548/job148313755888](https://github.com/alwansan/raf/actions/runs/48306959548)،head6e2384bc،artifact16287400767،[الإيصال](sessions/20261209-volumetric-vendor-preupgraded-bundle-actual-48306959548.json):9 new+77 retained controls،raw17364B محفوظ،candidate17445B 6/6 exact،Unity exit0/compiler errors0،bundle17121B،13/13 passes both stages،39VS+39FS routes،selected3+3 و2/2 SPIR-V Vulkan1.1 valid،cleanup/guards48306958938/48306959040 PASS. التالي exact Hybrid reconstructed only،3 upgrades confined to vendor bytes،original ordinal12 bytes unchanged،no vendor/standalone repeat or production/game/device/XAPK. G0–G6 مفتوحة.
+
+
+- **G5/P08 exact pre-upgraded original Hybrid bundle PREPARED** [الإيصال](sessions/20261209-volumetric-hybrid-preupgraded-bundle-prepared.json)،head d9b8b731،86 retained+10 new controls،14 pinned original owners + exact integration replay،3 legacy replacements confined to public vendor prefix/suffix،selected original-derived ordinal12 bytes unchanged،raw inputs separately preserved و6 snapshots/strict gate/independent Vulkan decoder. Hybrid only،no vendor/standalone repeat،no production/game/player/device/XAPK. Actual CI required،G0–G6 مفتوحة.
