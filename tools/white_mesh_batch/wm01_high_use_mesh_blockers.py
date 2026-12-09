@@ -94,25 +94,59 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
     slots=Counter(k for _,row in hits.values() for _,k in row)
     choices=pre.prior.choose(matches,exact,known,slots)
     need(len(choices)==4 and [slots[k] for _,k in choices]==[5994,5695,355,219])
-    selected={}
-    def history_scope(src,p,ww,b,tt,k,mats,refs,slots2,trace,physical,states,eligible,selection,baseline,out):
-        progress["phase"]="blocker_reidentify_previous_export_scope"
-        need(src is source and p==project and ww==w and tt==t and k==key)
-        first,first_rows=selection;first_rows=set(first_rows)
-        first_targets={x for m in first_rows for x in refs[m] if physical[x]=="no_registered_guid"}
-        progress["phase"]="blocker_reidentify_previous_provider_partition"
-        batches,rows,targets=high.focus(choices,first,first_rows,first_targets,refs,slots2,states,eligible,src.records)
-        augmented=set().union(*batches)
-        progress.update(phase="blocker_verify_previous_provider_counts",blocker_prior_provider_count=len(augmented),blocker_prior_target_count=len(targets),blocker_prior_provider_bytes=sum(src.records["Raft_Data/"+n][1] for n in augmented))
-        need(len(augmented)==4 and len(targets)==665 and sum(src.records["Raft_Data/"+n][1] for n in augmented)==3014665520)
-        selected.update(augmented=augmented)
-        progress["phase"]="blocker_previous_provider_partition_verified"
-    baseline=audit.inspect(project,w,t,key,matches,hits,stats,details,progress,contrast_hook=history_scope)
-    progress["phase"]="blocker_validate_returned_baseline"
-    need(len(selected)==1 and baseline["audit_physical_no_registered_guid"]==886 and baseline["audit_texture_targets"]==1027)
-    augmented=selected["augmented"]
-    progress["phase"]="blocker_join_baseline_scene_lineage"
+    # Only the four exact historical materials' 14 texture identities are
+    # needed to identify the earlier augmented provider set. Do not repeat
+    # the full 1027-target descriptor census or acquire those providers.
+    progress["phase"]="blocker_reidentify_four_material_texture_edges"
+    folder=source.a.original/"Raft_Data"
+    staged={p.name for p in folder.iterdir() if p.is_file() and not p.is_symlink() and "Raft_Data/"+p.name in source.records and not p.name.endswith((".resS",".resource"))}
     b=load(tx.ROOT/"b02.json");need(w["export_instance"]==b["export_instance"]==t["export_instance"])
+    by_ptr,by_guid,_=tx.traces.trace_indexes(w,b)
+    refs={}
+    for _,mk in choices:
+        tree=source.obj(mk,"Material").read_typetree(check_read=False)
+        need(source.resolve(mk[0],tree["m_Shader"])==key)
+        env=pre.scope.normalize_texenvs(tree["m_SavedProperties"]["m_TexEnvs"])
+        refs[mk]={source.resolve(mk[0],dict(m_FileID=f,m_PathID=p)) for (f,p),_ in env.values() if p}
+        need(None not in refs[mk] and 0<len(refs[mk])<=24)
+    keys=set().union(*refs.values())
+    need(len(keys)==sum(map(len,refs.values()))==14)
+    targets=pre.inspect_texture_targets(w,keys);tex_rev=defaultdict(set)
+    for row in w["objects"]:
+        if row["class_id"]==28 and row["exportable"]:
+            p=tx.traces.row_pointer(row);tex_rev[(p[1],p[0])].add(tx.traces.row_source(row))
+    trace={}
+    for k in keys:
+        state,p=pre.texture_trace_state(k,targets,tex_rev,by_ptr,staged)
+        need(state=="trace_exact" and p is not None and p[0]==2800000 and p[2]=="3")
+        need(all(r["class_id"]==28 and tx.traces.row_source(r)==k for r in by_guid[p[1]]))
+        trace[(28,*k)]=p
+    snap=tx.transfer.inventory(project);idx=tx.transfer.meta_index(project,*snap)
+    tex_ix=tx.resources.file_index(project,{p[1] for p in trace.values()}|{exact[k][1] for k in refs})
+    progress["phase"]="blocker_reidentify_four_material_missing_physical_targets"
+    for k,p in trace.items():
+        need(audit.physical_state(p[1],p,idx,tex_ix,tx.transfer.reg)=="no_registered_guid")
+    for mk in refs:
+        fid,g,_=exact[mk];need(g in tex_ix)
+        tree=source.obj(mk,"Material").read_typetree(check_read=False)
+        body=tx.resources.document(tex_ix[g][0],fid,21)
+        exp=pre.scope.scene.raw_document(body,"Material");typed=tx.candidate.typed_material(body)
+        measure=tx.join.material_measure(tree,exp,typed,mk[0],g,source.resolve,trace,tex_ix);cc=measure["slot_counts"]
+        env=pre.scope.normalize_texenvs(tree["m_SavedProperties"]["m_TexEnvs"])
+        need(measure["saved_keywords_exact"] and all(v=="MATCH" for v in measure["numeric_container_status"].values()))
+        need(cc.get("missing_slots",0)==cc.get("extra_slots",0)==0 and cc.get("uv_exact",0)==len(env) and cc.get("null_exact",0)+cc.get("nonnull_pointer_uv_target_missing",0)==len(env))
+    progress["phase"]="blocker_reidentify_four_material_provider_descriptors"
+    providers=set();descriptor_bytes=0
+    for k in sorted(keys):
+        state,name,size=audit.payload_state(source.obj(k,"Texture2D").read(),source.records,lambda n,pin:audit.provider_state(folder,n,pin))
+        need(state=="stream_not_in_export_input" and name is not None and size>0)
+        providers.add(name);descriptor_bytes+=size
+    augmented=providers
+    progress.update(phase="blocker_verify_previous_provider_counts",blocker_prior_provider_count=len(augmented),blocker_prior_texture_identities=len(keys),blocker_prior_provider_bytes=sum(source.records["Raft_Data/"+n][1] for n in augmented))
+    need(len(augmented)==4 and sum(source.records["Raft_Data/"+n][1] for n in augmented)==3014665520)
+    need(all(audit.provider_state(folder,n,source.records["Raft_Data/"+n])=="absent" for n in augmented))
+    need(tx.transfer.inventory(project)==snap)
+    progress["phase"]="blocker_join_baseline_scene_lineage"
     rev=defaultdict(set)
     for r in t["objects"]:
         try:
@@ -151,7 +185,7 @@ def inspect(project,w,t,key,matches,hits,stats,details,progress):
     finally:source.stream=old_stream
     need(out["blocker_original_candidates"]==6 and out["blocker_alternate_candidates"]<=6)
     out.update(blocker_distinct_missing_mesh_providers=len(missing),blocker_missing_mesh_provider_pinned_bytes=sum(source.records["Raft_Data/"+n][1] for n in missing),blocker_missing_mesh_providers_outside_prior_augmented=len(missing-augmented),blocker_missing_mesh_provider_bytes_outside_prior_augmented=sum(source.records["Raft_Data/"+n][1] for n in missing-augmented))
-    return dict(out,blocker_prior_augmented_scope_reidentified=True,blocker_geometry_only=True,blocker_new_providers_acquired=False,blocker_full_material_scene_admitted=False,blocker_prior_successful_samples_excluded=True)
+    return dict(out,blocker_prior_augmented_scope_reidentified=True,blocker_prior_texture_identities_reidentified=14,blocker_prior_provider_count_reidentified=4,blocker_prior_provider_bytes_reidentified=3014665520,blocker_prior_texture_descriptor_bytes=descriptor_bytes,blocker_geometry_only=True,blocker_new_providers_acquired=False,blocker_full_material_scene_admitted=False,blocker_prior_successful_samples_excluded=True)
 
 def main():
     p=argparse.ArgumentParser()
