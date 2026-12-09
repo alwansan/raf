@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_PRIVATE_WRITER_EDGE_OVERLAY",
+  "head": "6299fe4b419f5c2e3b10eb1ae4d5606faff65dae",
+  "source": "tools/gt_volumetric_unity/original_private_writer_edge_overlay.py",
+  "source_blob": "61b7d468e1d2a6a017fd27d9e8cde6664fa14a1d",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-private-writer-edge-overlay.yml",
+  "workflow_blob": "4166095a76846149cb3c6c06beddfd4d6fc72272",
+  "prior_run": 48421071547,
+  "runs_observed": [
+    {
+      "id": 48422960510,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48422960679,
+      "name": "GT BilateralBlur Private writer diagnostic edge overlay (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Independently validate source-free Vulkan vertex overlay and six rejection controls. Exact prior declaration and terminal partition replay, eight exact typed Private candidate endpoints only; preserve forty old diagnostic edges and six opaque wrapper lanes. Compare diagnostic graph 40 to 48 and output reachability; no original tracer/executable/production change.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
