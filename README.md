@@ -1154,3 +1154,53 @@ int main(){
 }
 ```
 
+
+
+## Independent seeded partial-bind stress controls and calibrated GT declaration boundary — 10 December 2026 (Baghdad)
+
+- GT [48421071547/job148722153876](https://github.com/alwansan/raf/actions/runs/48421071547/job/148722153876) SUCCESS16/16 head`2aa72b44c22ae45089aeadbc4c82b72f882101ff`, artifact16343251532 3860B sha256:e235a9d99164a4919efa7b919f66c16d80f311d2fed784b4dd6c78a06bf2c6f0 exact official upload/API. Actual7 authored Vulkan1.1 validated local-declaration controls, missing/wrong type rejected. Uninitialized function locals cases8/8 candidate lanes each; opaque call and derived store preserve affected-prefix rejection (4 each); initialized/mixed and caller barrier0. Original exact prior replay and recertified shadow: ten distinct typed uninitialized Function declarations in shared load-owner entry, both vec4 loads share whole writer value. Raw prefixes still contain opaque calls2/3; hypothetical shadow only removes previously certified calls, no-write intervals20/27 now pass, candidate lane identities exact8 across2 loads. Not eight installed edges: additional_edges_applied=0, hypothetical_candidates_only=true, original_edges_admitted=false, prior40 shadow edges and six opaque wrapper lanes unchanged. No numerical/runtime/complete alias or final output proof. Next distinguish the writer SSA value provenance (typed component and wrapper return boundaries), validate candidate edges only in separately calibrated shadow replay with exact raw control, no production promotion. Cleanup and independent authored/original PASS.
+- WM new isolated tracker generator blob`eaa5bb20a03ddf51eeb667afce7cd9f9ec3dac76` at`ab06da30cf5f7838bafa2427ab233ffa512d6853` authenticates prior tracker/planner and exact source anchors, generates separate namespace, uses actual live set/layout generations/revisions, traverses ascending binding and array element, retains per-draw copies, original submit validation unchanged. Controls blob`74541fc8318429245a2b74ca342f1d6ce79b39a9` at`bc795e49ee263852191c77da33870539a66a3a42`. Owner receipt`fcfe2dfb0ca592e3b57c6f8f9b8c738e9f0f0db5`, restore`d1f1fadd271737a28c29e6a155922f05f24f0727` reports sanitized C++4/4 groups and generator3/3, exact128 host bytes over two draws (not independently executed integration in this turn). Additive [48421087514/job148722210788](https://github.com/alwansan/raf/actions/runs/48421087514) SUCCESS5/5, eight Python tests, no C++ GPU marker or artifact. Scope still same pipeline-layout identity, coherent host bytes only; actual indexed/multiset graphics observer not calibrated.
+- Independent ACTUAL local C++ seeded property stress on exact planner header verified with git hash-object `fd1e8e0add22a8d1d32f1364523cba9b157d6c35`. GCC14.2.0 Debian, strict C++17 warnings and ASan/UBSan, exit0 no sanitizer diagnostics. Seed0x52414654, 500 trials, varying1..12 sets, alignment2..256, zero..8 offsets per set, shuffled singleton initial bind,20 random contiguous partial rebinds/trial, separate expected per-set offset vectors, stale revision and late layout/extra offset rejection; verify old state survives every rejected bind, retained draw copies survive rebind. Exact observed `WM02_PARTIAL_BIND_RANDOMIZED_PASS trials=500 rounds=10000 successful_binds=13345 completed_oracle_checks=40500 rejection_checks=30000 checked_offset_observations=1073169 source_free=true gpu=false`. Counts are repeated observations, not distinct Vulkan draws or GPU memory words. Harness blob`2918a8e3092678913f7bba4883bb129154de959b`, SHA256`4062d121db3cf7d9f5d914a37a7969802a779605d7ad4f271dc78b32872a623d`,2835B. Independent stress is planner only, not generated tracker or Vulkan API execution. Local g++ available; adb, vulkaninfo, glslangValidator, spirv-val, Vulkan headers and /dev/kvm not found in environment. Next GPU canary independently verify same binding/array coordinates with mixed descriptor types, indexed draw marker and dynamic offsets, compare actual fence-completed GPU outputs layer off/on; no forcing full Unity route on uncalibrated observer. Case10 still no actual guest result and owner new-workflow creation blocker retained.
+- IN_GAME_PROOF [48421731584/job148724515578](https://github.com/alwansan/raf/actions/runs/48421731584) in_progress10 successes, active11 exact private case0 source identity, head`7878255da7d74ad7f45691a69a82680664fb1f14`. Original Object-mode audit active; no admitted receiver/world proof yet. Preserve job, no duplicate launch.
+- Lab-only README checkpoint, no new CI/guest, artifact ZIP unopened, no original acquisition, cross-branch edits, production change, native ARM64 or APK/XAPK.
+
+### Reproduce seeded independent planner stress
+Use exact pinned planner and compile `g++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -g randomized.cpp -o randomized && ./randomized`.
+
+```cpp
+#include "partial_bind_plan.hpp"
+#include <algorithm>
+#include <iostream>
+#include <numeric>
+#include <random>
+using namespace wm02_partial;
+static void check(bool v){if(!v)throw std::runtime_error("oracle mismatch");}
+template<class F> static void reject(Fault expected,F fn){try{fn();}catch(const Rejected& e){check(e.fault==expected);return;}throw std::runtime_error("missing rejection");}
+int main(){
+ std::mt19937 rng(0x52414654u);
+ uint64_t binds=0,draws=0,negative=0,slots=0;const Token pipeline{1,1};
+ for(unsigned trial=0;trial<500;++trial){
+  unsigned n=1+rng()%12,align=1u<<(1+rng()%8);Plan p(align);
+  std::vector<LayoutSlot> layouts;std::vector<SetRef> live;std::vector<std::vector<uint32_t>> expected(n);
+  for(unsigned s=0;s<n;++s){layouts.push_back({{s+2,1},static_cast<uint32_t>(rng()%9)});live.push_back({{s+100,1},layouts.back().layout,1});}
+  p.select(pipeline,layouts);
+  std::vector<unsigned> order(n);std::iota(order.begin(),order.end(),0u);std::shuffle(order.begin(),order.end(),rng);
+  auto offsets=[&](unsigned s){std::vector<uint32_t> d;for(unsigned k=0;k<layouts[s].dynamic_count;++k)d.push_back(align*(1+rng()%65535));return d;};
+  auto verify=[&]{auto actual=p.complete(pipeline,live);check(actual.size()==n);for(unsigned s=0;s<n;++s){check(actual[s].ref.set==live[s].set&&actual[s].ref.layout==live[s].layout&&actual[s].ref.revision==live[s].revision&&actual[s].dynamic==expected[s]);slots+=actual[s].dynamic.size();}++draws;};
+  for(unsigned s:order){expected[s]=offsets(s);p.bind(pipeline,s,{live[s]},expected[s]);++binds;}
+  verify();
+  for(unsigned round=0;round<20;++round){
+   unsigned first=rng()%n,count=1+rng()%(n-first);std::vector<SetRef> next;std::vector<uint32_t> flat;auto nextExpected=expected;
+   for(unsigned s=first;s<first+count;++s){auto r=live[s];r.set.handle+=1000;r.revision++;next.push_back(r);nextExpected[s]=offsets(s);flat.insert(flat.end(),nextExpected[s].begin(),nextExpected[s].end());}
+   auto old=p.complete(pipeline,live);
+   auto extra=flat;extra.push_back(align);reject(Fault::offsets,[&]{p.bind(pipeline,first,next,extra);});++negative;verify();
+   auto wrong=next;wrong.back().layout.generation++;reject(Fault::layout,[&]{p.bind(pipeline,first,wrong,flat);});++negative;verify();
+   p.bind(pipeline,first,next,flat);++binds;for(unsigned j=0;j<count;++j)live[first+j]=next[j];expected=std::move(nextExpected);verify();
+   for(unsigned j=0;j<count;++j)check(!(old[first+j].ref.set==live[first+j].set));
+   auto stale=live;stale[first].revision++;reject(Fault::stale,[&]{p.complete(pipeline,stale);});++negative;verify();
+  }
+ }
+ std::cout<<"WM02_PARTIAL_BIND_RANDOMIZED_PASS trials=500 rounds=10000 successful_binds="<<binds<<" completed_oracle_checks="<<draws<<" rejection_checks="<<negative<<" checked_offset_observations="<<slots<<" source_free=true gpu=false\n";
+}
+```
+
