@@ -37,10 +37,11 @@ jobs:
           sparse-checkout: |
             /Source/AssetRipper.SourceGenerated.Extensions/QualitySettingsExtensions.cs
             /Source/AssetRipper.Processing/Editor/EditorFormatProcessor.cs
+      - name: Run authored candidate and refusal controls
+        run: python3 -B scripts/gt_quality_default_candidate.py --selftest
       - name: Verify pinned public exporter source and actual comparison
         run: |
           set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261209-original-export-quality-index-partition-actual-48262315777.json)" = 7f6fa90f332f5eba25e6b20e0189dda8497ff3e2
           test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
           python3 -B scripts/gt_quality_default_candidate.py --upstream ar-host --receipt clients/GT/sessions/20261209-original-export-quality-index-partition-actual-48262315777.json
-      - name: Run authored candidate and refusal controls
-        run: python3 -B scripts/gt_quality_default_candidate.py --selftest

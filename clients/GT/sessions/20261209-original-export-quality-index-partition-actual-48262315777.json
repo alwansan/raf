@@ -266,6 +266,11 @@
     "source_only_levels": 0,
     "source_prior_replayed": true,
     "source_rehashed": true,
+    "source_selection_index_categories": [
+      1,
+      0,
+      0
+    ],
     "status": "OBSERVED_SOURCE_EXPORT_QUALITY_SETTINGS_COMPARISON",
     "unity": false
   },
