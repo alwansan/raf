@@ -66,7 +66,7 @@ def original_location_comparison(task,result,dirs,temp,admitted):
         return a[side]==b[side]
     except Exception:return None
 
-def observe(a,source,project,w,b,t,key,rows,refs,weights,physical,states,trace,baseline,o):
+def observe(a,source,project,w,b,t,key,rows,refs,weights,physical,states,trace,baseline,o,*,composition_hook=None):
     h=history()
     need(all(baseline[f]==h[f] for f in ("wm02_selected_materials","wm02_source_mesh_renderer_slots","wm02_distinct_texture2d_identities","original_shader_raw_bytes","original_pass_count","exported_pass_count","exported_dummy_marker")))
     obj=source.obj(key,"Shader");raw=obj.get_raw_data();tree=obj.read_typetree(check_read=False);need(len(raw)==45556 and tree["platforms"]==[4])
@@ -132,6 +132,10 @@ def observe(a,source,project,w,b,t,key,rows,refs,weights,physical,states,trace,b
             loc[label+"_exact"]+=int(value is True)
         o["wm02_pinned_original_interstage_location_counts"]=dict(loc)
         o["wm02_pinned_original_interstage_location_all_exact"]=(loc["vertex_exact"],loc["fragment_exact"])==(39,31)
+        if composition_hook is not None:
+            need(callable(composition_hook) and len(layouts)==len(indices) and all(q["accepted"] for q in results)
+                 and all(q["accepted"] for q in pair_rows) and len(orphan_valid)==8 and o["wm02_pinned_original_interstage_location_all_exact"])
+            composition_hook(parsed,pairs,orphans,tasks,pt,ot,results,dirs,temp,root,o)
     need(obj.get_raw_data()==raw)
     o.update(wm02_parameter_measurement_complete=True,wm02_all_parameter_bindings_and_paired_interfaces_exact=len(layouts)==len(indices) and all(q["accepted"] for q in results) and all(q["accepted"] for q in pair_rows) and len(orphan_valid)==8,
              wm02_unpaired_routes_synthesized=0,wm02_original_shader_restored=False,wm02_candidate_rebuilt=False,wm02_new_provider_acquired=False,wm02_runtime_uniform_upload_verified=False,wm02_numeric_equivalence_verified=False)
