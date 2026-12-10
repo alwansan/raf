@@ -166,14 +166,17 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs)" = 70a82d23402bde9db24aa8f1949b19c9818a944e
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs)" = d06e87ac683a59b7aa83e52e280ae90588f0fe66
           test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_native_editor.sh)" = f8492eb9306b712a0053f3a673703748f40545d5
-          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_guest_smoke.sh)" = d0b9731e40fa51f5749e8ad73f3860374cd13a45
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_guest_smoke.sh)" = 9664ffed0f5d9048099b8109ca1c8a6a7df47e1b
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_obb_stage.sh)" = 1b604433f9b545dbe13889fe083fa53c7bccbcdf
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48492864408.json)" = 23eeaed8dca13bf0e1642dcfeb9741b8610ac2c0
+          test "$(git hash-object clients/IN_GAME_PROOF/obb-fixture-48521561724.json)" = 5ca6c773a18b3d1b5aa083500298bed63cd6f0b3
           test "$(git hash-object clients/IN_GAME_PROOF/private_menu_audit_tools.sh)" = f6ce2b50bd299807a1f7a3353caeb8361c6ce1ba
           test "$(git hash-object clients/IN_GAME_PROOF/private_canary_maven_probe.sh)" = e5653c50ebde4453ee59f5adfd7aea4b9bd18ed2
           test "$(git hash-object clients/IN_GAME_PROOF/menu-original-object-48421731584.json)" = fbf8e4a00659d7a4520911997ac263bfb1130409
           test "$(git hash-object clients/IN_GAME_PROOF/component-android-48488629785.json)" = b96d51c50dd345154a9c07d94e6505ce85577485
           test "$(git hash-object clients/IN_GAME_PROOF/menu-integrated-48491389694.json)" = 8b28567373dd862b376e2f133a240a31ec974816
           test "$(git hash-object clients/IN_GAME_PROOF/vulkan-api-compare-48361577825-2.json)" = 6259bc592fd087254261024160223415e9f21ecd
-          for script in integrated-menu/private_native_editor.sh integrated-menu/private_guest_smoke.sh private_menu_audit_tools.sh private_canary_maven_probe.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
+          for script in integrated-menu/private_native_editor.sh integrated-menu/private_guest_smoke.sh integrated-menu/private_obb_stage.sh private_menu_audit_tools.sh private_canary_maven_probe.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -198,7 +201,21 @@ jobs:
               assert p['primary_abi_exact'] and p['pid_stable'] and row['package_rehash_exact']
               assert p['requested_emulator_gpu']=='lavapipe' and p['lifecycle']['scene_watch']['vulkan_observed']==expected
               assert all(row['runtime'][k]['native_lifecycle_admitted']==expected and row['runtime'][k]['unity_lifecycle_admitted']==expected for k in ('continuous','late_snapshot'))
+          previous=load('actual-48492864408.json')
+          assert previous['run_id']==48492864408 and previous['first_failed_step']==29 and previous['native']['android_native_result_success'] and previous['component']['exact_component_annotation']
+          assert previous['failure']=={'phase':'obb_directory','exit_code':1,'error':'PERMISSION_DENIED','original_launch_reached':False,'obb_pushed':False}
+          assert previous['platform']['android_api']==30 and previous['pkg']['obb_bytes']==2328107340 and not previous['game_runtime']
+          obb=load('obb-fixture-48521561724.json')
+          assert obb['run_id']==48521561724 and obb['attempt']==1 and obb['job_id']==149065328431 and obb['conclusion']=='success'
+          assert obb['fixture_only'] and not obb['original_game'] and obb['api']==30 and obb['requested_gpu']=='lavapipe' and obb['target_sdk']==35
+          assert obb['stage_helper_blob']=='1b604433f9b545dbe13889fe083fa53c7bccbcdf'
+          assert obb['ordinary_shell_mkdir_denied'] and obb['stage_passes']==2 and obb['guest_sha_exact'] and obb['shell_uid_restored'] and not obb['policy_changed'] and obb['cleanup']
+          phases="api qemu debug build_type shell_uid package debug_root root_reconnect root_uid backing_parent scoped_directory directory_owner directory_mode obb_push file_owner file_mode labels guest_sha256 debug_unroot shell_reconnect restored_shell_uid".split()
+          assert obb['stages']==[{'phase':p,'exit':0} for p in phases]
+          assert obb['app_receipts']==[{'arm':a,'bytes':b,'stable_pid':True,'exact_sha':True,'app_uid':True,'getObbDir':True} for a,b in [('SMALL',65536),('LARGE',2328107340)]]
+          assert not obb['game_runtime'] and not obb['white_mesh_repair_verified']
           print('RAFT_INDEPENDENT_ORIGINAL_COMPONENT_GATE prior_original_exact=true android_component=true integrated_fixture=true api30_vulkan_fixture=true original_runtime=false')
+          print('RAFT_INDEPENDENT_OBB_GATE prior_permission_denied=true full_size_fixture=true app_read_exact=true stage_helper_pinned=true original_runtime=false')
           PY
           test "$(git hash-object android-port/Runtime/Platform/AndroidTestDiagnostics.cs)" = d508f2297ca48ea2955fd4dc20612e120d80a168
           test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
@@ -563,6 +580,7 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/menu-build-safe.json
             ${{ runner.temp }}/wm01-scope-safe/component-build-safe.json
             ${{ runner.temp }}/wm01-scope-safe/guest-environment-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/obb-stage-safe.json
             ${{ runner.temp }}/wm01-scope-safe/menu-runtime-safe.json
             ${{ runner.temp }}/wm01-scope-safe/owner-startup-safe.json
           if-no-files-found: ignore
