@@ -1,0 +1,640 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_COMPONENT_ANDROID_GLES_PASS",
+  "run_id": 48488629785,
+  "attempt": 1,
+  "job_id": 148953702594,
+  "head": "f85904faa3738d7d2a789c675d1fe5aeaa1dbf5f",
+  "source_blob": "8f7778c9cbef0f621ae33e5d26615c7277e71c08",
+  "workflow_blob": "65f034240880f1bcadb9bc35f861877557495d8b",
+  "successful_steps": 13,
+  "phase_pairs": [
+    {
+      "phase": "sdk_install",
+      "exit": 0,
+      "duration_ms": 47593
+    },
+    {
+      "phase": "signature",
+      "exit": 0,
+      "duration_ms": 903
+    },
+    {
+      "phase": "package_badging",
+      "exit": 0,
+      "duration_ms": 109
+    },
+    {
+      "phase": "gpu_help",
+      "exit": 0,
+      "duration_ms": 12
+    },
+    {
+      "phase": "avd_create",
+      "exit": 0,
+      "duration_ms": 900
+    },
+    {
+      "phase": "api_identity",
+      "exit": 0,
+      "duration_ms": 31
+    },
+    {
+      "phase": "cpu_identity",
+      "exit": 0,
+      "duration_ms": 19
+    },
+    {
+      "phase": "abi_list",
+      "exit": 0,
+      "duration_ms": 16
+    },
+    {
+      "phase": "install",
+      "exit": 0,
+      "duration_ms": 4228
+    },
+    {
+      "phase": "fresh_check",
+      "exit": 0,
+      "duration_ms": 39
+    },
+    {
+      "phase": "package_dump",
+      "exit": 0,
+      "duration_ms": 236
+    },
+    {
+      "phase": "log_clear",
+      "exit": 0,
+      "duration_ms": 249
+    },
+    {
+      "phase": "transport_start",
+      "exit": 0,
+      "duration_ms": 29
+    },
+    {
+      "phase": "launcher",
+      "exit": 0,
+      "duration_ms": 1592
+    },
+    {
+      "phase": "late_log",
+      "exit": 0,
+      "duration_ms": 237
+    },
+    {
+      "phase": "activity_dump",
+      "exit": 0,
+      "duration_ms": 33
+    },
+    {
+      "phase": "surfaces_dump",
+      "exit": 0,
+      "duration_ms": 16
+    },
+    {
+      "phase": "owner_list",
+      "exit": 0,
+      "duration_ms": 17
+    },
+    {
+      "phase": "owner_file",
+      "exit": 0,
+      "duration_ms": 16
+    },
+    {
+      "phase": "managed_file",
+      "exit": 0,
+      "duration_ms": 17
+    },
+    {
+      "phase": "transport_end",
+      "exit": 0,
+      "duration_ms": 25
+    },
+    {
+      "phase": "runtime_receipt",
+      "exit": 0,
+      "duration_ms": 354
+    },
+    {
+      "phase": "platform_receipt",
+      "exit": 0,
+      "duration_ms": 245
+    },
+    {
+      "phase": "component_receipt",
+      "exit": 0,
+      "duration_ms": 200
+    },
+    {
+      "phase": "uninstall",
+      "exit": 0,
+      "duration_ms": 430
+    }
+  ],
+  "build": {
+    "apk_present": {
+      "GLES": true
+    },
+    "exit_code": 0,
+    "failures": [],
+    "fixture_only": true,
+    "original_game": false,
+    "pass_marker_count": 1,
+    "phases": [
+      "NEW_SCENE",
+      "ADD_CAMERA",
+      "ADD_HOST",
+      "ADD_COMPONENT_BINDING",
+      "ADD_INACTIVE_OBSERVER",
+      "SAVE_SCENE",
+      "PLAYER_SETTINGS",
+      "GRAPHICS_SETTINGS",
+      "OUTPUT_PATH",
+      "BUILD_PLAYER",
+      "BUILD_REPORT"
+    ],
+    "reports": [
+      {
+        "arm": "GLES",
+        "errors": 0,
+        "result": "Succeeded",
+        "warnings": 0
+      }
+    ],
+    "run_id": "48488629785-1",
+    "signals": {}
+  },
+  "platform": {
+    "app_log_lines": 243,
+    "app_signals": {
+      "graphics_error": 5,
+      "il2cpp": 1,
+      "vulkan": 1
+    },
+    "arm": "GLES",
+    "expected_abi": "arm64-v8a",
+    "expected_api": "OpenGLES3",
+    "fixture_only": true,
+    "lifecycle": {
+      "fixture_only": true,
+      "malformed": 0,
+      "native_lifecycle_admitted": true,
+      "native_stages": [
+        "SUBSYSTEM",
+        "LOGGER_ATTEMPTED",
+        "BEFORE_SCENE",
+        "AFTER_SCENE",
+        "COMPONENT_START",
+        "FIVE_SECONDS"
+      ],
+      "original_game": false,
+      "pid_stable": true,
+      "pixel_proof": false,
+      "scene_watch": {
+        "actual_gpu_draw_verified": false,
+        "admitted": true,
+        "android_observed": true,
+        "event_count": 3,
+        "fatal_count": 0,
+        "game_camera_callback_frames": 2400,
+        "latest": {
+          "active": 0,
+          "camera_frames": 2400,
+          "exact": 1,
+          "observers": 1,
+          "renderers_enabled": 0,
+          "target_active": true,
+          "target_scenes": 1
+        },
+        "malformed_count": 0,
+        "peak_active": 0,
+        "peak_enabled": 0,
+        "peak_exact": 1,
+        "peak_observers": 1,
+        "peak_target_scenes": 1,
+        "pid_stable": true,
+        "pixel_proof": false,
+        "ready_count": 1,
+        "sample_count": 21,
+        "status": "TARGET_OBSERVER_NEVER_ACTIVE",
+        "target_scene_seen": true,
+        "vulkan_observed": false,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false,
+        "wrong_run_count": 0
+      },
+      "unity_lifecycle_admitted": true,
+      "unity_stages": [
+        "SUBSYSTEM",
+        "LOGGER_ATTEMPTED",
+        "BEFORE_SCENE",
+        "AFTER_SCENE",
+        "COMPONENT_START",
+        "FIVE_SECONDS"
+      ],
+      "white_mesh_repair_verified": false,
+      "wrong_run": 0
+    },
+    "managed_file_exact": true,
+    "managed_file_other_api": false,
+    "observed_android_api": 35,
+    "original_game": false,
+    "package_surface_count": 8,
+    "pid_stable": true,
+    "pixel_proof": false,
+    "primary_abi_exact": true,
+    "requested_emulator_gpu": "swiftshader",
+    "resumed_activity_observations": 2,
+    "threadtime_parsed_lines": 57282,
+    "transport_end_marker_count": 1,
+    "transport_marker_count": 1,
+    "unity_log_lines": 95
+  },
+  "runtime": {
+    "continuous": {
+      "fixture_only": true,
+      "malformed": 0,
+      "native_lifecycle_admitted": true,
+      "native_stages": [
+        "SUBSYSTEM",
+        "LOGGER_ATTEMPTED",
+        "BEFORE_SCENE",
+        "AFTER_SCENE",
+        "COMPONENT_START",
+        "FIVE_SECONDS"
+      ],
+      "original_game": false,
+      "oversize": false,
+      "pid_stable": true,
+      "pixel_proof": false,
+      "scene_watch": {
+        "actual_gpu_draw_verified": false,
+        "admitted": true,
+        "android_observed": true,
+        "event_count": 3,
+        "fatal_count": 0,
+        "game_camera_callback_frames": 2400,
+        "latest": {
+          "active": 0,
+          "camera_frames": 2400,
+          "exact": 1,
+          "observers": 1,
+          "renderers_enabled": 0,
+          "target_active": true,
+          "target_scenes": 1
+        },
+        "malformed_count": 0,
+        "peak_active": 0,
+        "peak_enabled": 0,
+        "peak_exact": 1,
+        "peak_observers": 1,
+        "peak_target_scenes": 1,
+        "pid_stable": true,
+        "pixel_proof": false,
+        "ready_count": 1,
+        "sample_count": 21,
+        "status": "TARGET_OBSERVER_NEVER_ACTIVE",
+        "target_scene_seen": true,
+        "vulkan_observed": false,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false,
+        "wrong_run_count": 0
+      },
+      "unity_lifecycle_admitted": true,
+      "unity_stages": [
+        "SUBSYSTEM",
+        "LOGGER_ATTEMPTED",
+        "BEFORE_SCENE",
+        "AFTER_SCENE",
+        "COMPONENT_START",
+        "FIVE_SECONDS"
+      ],
+      "white_mesh_repair_verified": false,
+      "wrong_run": 0
+    },
+    "fixture_only": true,
+    "late_snapshot": {
+      "fixture_only": true,
+      "malformed": 0,
+      "native_lifecycle_admitted": true,
+      "native_stages": [
+        "SUBSYSTEM",
+        "LOGGER_ATTEMPTED",
+        "BEFORE_SCENE",
+        "AFTER_SCENE",
+        "COMPONENT_START",
+        "FIVE_SECONDS"
+      ],
+      "original_game": false,
+      "oversize": false,
+      "pid_stable": true,
+      "pixel_proof": false,
+      "scene_watch": {
+        "actual_gpu_draw_verified": false,
+        "admitted": true,
+        "android_observed": true,
+        "event_count": 3,
+        "fatal_count": 0,
+        "game_camera_callback_frames": 2400,
+        "latest": {
+          "active": 0,
+          "camera_frames": 2400,
+          "exact": 1,
+          "observers": 1,
+          "renderers_enabled": 0,
+          "target_active": true,
+          "target_scenes": 1
+        },
+        "malformed_count": 0,
+        "peak_active": 0,
+        "peak_enabled": 0,
+        "peak_exact": 1,
+        "peak_observers": 1,
+        "peak_target_scenes": 1,
+        "pid_stable": true,
+        "pixel_proof": false,
+        "ready_count": 1,
+        "sample_count": 21,
+        "status": "TARGET_OBSERVER_NEVER_ACTIVE",
+        "target_scene_seen": true,
+        "vulkan_observed": false,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false,
+        "wrong_run_count": 0
+      },
+      "unity_lifecycle_admitted": true,
+      "unity_stages": [
+        "SUBSYSTEM",
+        "LOGGER_ATTEMPTED",
+        "BEFORE_SCENE",
+        "AFTER_SCENE",
+        "COMPONENT_START",
+        "FIVE_SECONDS"
+      ],
+      "white_mesh_repair_verified": false,
+      "wrong_run": 0
+    },
+    "original_game": false,
+    "owner_startup": {
+      "invalid_rows": 0,
+      "logger_ready": true,
+      "owner_canary_stage": true,
+      "owner_watch_marker": true,
+      "single_session": true
+    },
+    "run_id": "48488629785-1"
+  },
+  "component": {
+    "admitted": true,
+    "continuous": {
+      "admitted": true,
+      "channels": {
+        "RaftProofComponent": {
+          "admitted": true,
+          "complete": 1,
+          "gles": true,
+          "malformed": 0,
+          "rows": [
+            [
+              "VALID",
+              "EXACT"
+            ],
+            [
+              "WRONG_RECEIVER",
+              "LISTENER"
+            ],
+            [
+              "WRONG_ARGUMENT",
+              "ARGUMENT"
+            ],
+            [
+              "WRONG_TYPE",
+              "TYPE"
+            ],
+            [
+              "WRONG_STORED_TYPE",
+              "STORED_TYPE"
+            ],
+            [
+              "MISSING",
+              "LISTENER"
+            ],
+            [
+              "OFF",
+              "STATE"
+            ],
+            [
+              "DUPLICATE",
+              "LISTENER"
+            ],
+            [
+              "NULL",
+              "ARGUMENT"
+            ],
+            [
+              "MODE",
+              "MODE"
+            ]
+          ],
+          "wrong_run": 0,
+          "zero_calls": true
+        },
+        "Unity": {
+          "admitted": true,
+          "complete": 1,
+          "gles": true,
+          "malformed": 0,
+          "rows": [
+            [
+              "VALID",
+              "EXACT"
+            ],
+            [
+              "WRONG_RECEIVER",
+              "LISTENER"
+            ],
+            [
+              "WRONG_ARGUMENT",
+              "ARGUMENT"
+            ],
+            [
+              "WRONG_TYPE",
+              "TYPE"
+            ],
+            [
+              "WRONG_STORED_TYPE",
+              "STORED_TYPE"
+            ],
+            [
+              "MISSING",
+              "LISTENER"
+            ],
+            [
+              "OFF",
+              "STATE"
+            ],
+            [
+              "DUPLICATE",
+              "LISTENER"
+            ],
+            [
+              "NULL",
+              "ARGUMENT"
+            ],
+            [
+              "MODE",
+              "MODE"
+            ]
+          ],
+          "wrong_run": 0,
+          "zero_calls": true
+        }
+      },
+      "event_invoked": false,
+      "fixture_only": true,
+      "original_game": false,
+      "oversize": false,
+      "pid_stable": true,
+      "pixel_proof": false,
+      "white_mesh_repair_verified": false
+    },
+    "fixture_only": true,
+    "late_snapshot": {
+      "admitted": true,
+      "channels": {
+        "RaftProofComponent": {
+          "admitted": true,
+          "complete": 1,
+          "gles": true,
+          "malformed": 0,
+          "rows": [
+            [
+              "VALID",
+              "EXACT"
+            ],
+            [
+              "WRONG_RECEIVER",
+              "LISTENER"
+            ],
+            [
+              "WRONG_ARGUMENT",
+              "ARGUMENT"
+            ],
+            [
+              "WRONG_TYPE",
+              "TYPE"
+            ],
+            [
+              "WRONG_STORED_TYPE",
+              "STORED_TYPE"
+            ],
+            [
+              "MISSING",
+              "LISTENER"
+            ],
+            [
+              "OFF",
+              "STATE"
+            ],
+            [
+              "DUPLICATE",
+              "LISTENER"
+            ],
+            [
+              "NULL",
+              "ARGUMENT"
+            ],
+            [
+              "MODE",
+              "MODE"
+            ]
+          ],
+          "wrong_run": 0,
+          "zero_calls": true
+        },
+        "Unity": {
+          "admitted": true,
+          "complete": 1,
+          "gles": true,
+          "malformed": 0,
+          "rows": [
+            [
+              "VALID",
+              "EXACT"
+            ],
+            [
+              "WRONG_RECEIVER",
+              "LISTENER"
+            ],
+            [
+              "WRONG_ARGUMENT",
+              "ARGUMENT"
+            ],
+            [
+              "WRONG_TYPE",
+              "TYPE"
+            ],
+            [
+              "WRONG_STORED_TYPE",
+              "STORED_TYPE"
+            ],
+            [
+              "MISSING",
+              "LISTENER"
+            ],
+            [
+              "OFF",
+              "STATE"
+            ],
+            [
+              "DUPLICATE",
+              "LISTENER"
+            ],
+            [
+              "NULL",
+              "ARGUMENT"
+            ],
+            [
+              "MODE",
+              "MODE"
+            ]
+          ],
+          "wrong_run": 0,
+          "zero_calls": true
+        }
+      },
+      "event_invoked": false,
+      "fixture_only": true,
+      "original_game": false,
+      "oversize": false,
+      "pid_stable": true,
+      "pixel_proof": false,
+      "white_mesh_repair_verified": false
+    },
+    "original_game": false,
+    "run_id": "48488629785-1"
+  },
+  "artifact": {
+    "id": 16374516638,
+    "name": "raft-component-canary-48488629785-1",
+    "size": 3281,
+    "digest": "sha256:b52333c6507cb7b92c2c0589da7370e3d6ef1c133d8467309280b3c1a7b07131",
+    "api_upload_exact": true,
+    "zip_inspected": false
+  },
+  "independent_log_crosscheck": true,
+  "unique_component_cases": 10,
+  "observations_of_same_execution": 4,
+  "actual_android": true,
+  "translated_arm64": true,
+  "native_arm64_phone": false,
+  "original_game_verified": false,
+  "original_menu_integration_verified": false,
+  "game_repair_verified": false,
+  "prior_hang_cause_confirmed": false,
+  "stop_child_reap_independently_observed": false
+}
