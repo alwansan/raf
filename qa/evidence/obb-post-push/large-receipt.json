@@ -1,0 +1,32 @@
+{
+  "actual_android": false,
+  "allocated_bytes": 8192,
+  "authored_sparse_file": true,
+  "cases": [
+    {
+      "accepted": true,
+      "case": "actual_sparse_above_2gib",
+      "exit": 0,
+      "marker": "RAFT_OBB_VERIFY status=PASS remote_size_and_sha256_exact=true unity_open_verified=false game_verified=false",
+      "seconds": 4.273
+    },
+    {
+      "accepted": false,
+      "case": "actual_same_length_changed_byte",
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=bytes_or_destination rc=0",
+      "seconds": 3.846
+    }
+  ],
+  "changed_offset": 2147483648,
+  "controls": 2,
+  "logical_bytes": 2328136268,
+  "original_game": false,
+  "real_adb_transfer": false,
+  "real_host_full_file_hash": true,
+  "reference_seconds": 2.719,
+  "simulated_adb": true,
+  "source_sha256": "fcf604847c4c50c934d97a3d85bafc8cae430984744c8175ee55753035416b86",
+  "status": "LOCAL_FULL_LENGTH_OBB_CONTROL_PASS",
+  "unity_open_verified": false
+}
