@@ -1,0 +1,49 @@
+{
+  "run_id": 48625170786,
+  "job_id": 149433807563,
+  "head_sha": "8f9191000f7a975f1bf3e514a95f6f199526dc35",
+  "conclusion": "success",
+  "successful_steps": 10,
+  "collector_blob": "e3a24d78dce5d75b9dedb0518439697807aa5894",
+  "host_controls": [
+    11,
+    13,
+    12,
+    13
+  ],
+  "probe": {
+    "api": 30,
+    "barrier_count": 7,
+    "barriers_exact": true,
+    "capture_complete": true,
+    "continuous_early_late_exact": true,
+    "early_snapshot_exact": true,
+    "fixture_only": true,
+    "guest_abi": "x86_64",
+    "input_injected": false,
+    "late_snapshot_late_exact": true,
+    "late_snapshot_lost_early": true,
+    "logcat_configuration_changed": false,
+    "noise_batches": 3,
+    "noise_messages": 1536,
+    "original_game": false,
+    "run_id": "48625170786-1",
+    "selected_bytes": 996,
+    "selected_rows": 9,
+    "shell_uid": 2000,
+    "unity_game_evidence": false,
+    "white_mesh_repair_verified": false,
+    "world_entry_verified": false
+  },
+  "artifact": {
+    "id": 16444047639,
+    "bytes": 430,
+    "digest": "sha256:066a8385d963e9bbcd49b1edfbe3e6fea8ea9939209ea99d58f3d0bd5a236196",
+    "zip_opened": false
+  },
+  "cleanup": true,
+  "original_rollover_cause_confirmed": false,
+  "original_game": false,
+  "world_entry_verified": false,
+  "white_mesh_repair_verified": false
+}
