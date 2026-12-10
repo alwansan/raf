@@ -79,6 +79,27 @@ def compare_selected(tables):
                 game_runtime=False)
 
 
+def blob_digest_census(digests):
+    """Private per-selected-table parser digests; never return digests or names."""
+    need(1 <= len(bounded_list(digests, 240)), "empty_blob_digest_rows")
+    present = []
+    for digest in digests:
+        if digest is None:
+            continue
+        need(type(digest) is str and len(digest) == 64
+             and all(c in "0123456789abcdef" for c in digest), "blob_digest_shape")
+        present.append(digest)
+    distinct = len(set(present))
+    return dict(selected_tables=len(digests), parsed_blob_tables=len(present),
+                no_blob_tables=len(digests)-len(present), distinct_blob_digests=distinct,
+                all_selected_tables_have_same_blob_digest=len(present)==len(digests) and distinct==1,
+                full_serialized_metadata_identity_verified=False,
+                nested_member_mapping_verified=False,
+                descriptor_coordinates_calibrated=False,
+                actual_uniform_values_verified=False,
+                game_runtime=False)
+
+
 class Controls(unittest.TestCase):
     def fixture(self):
         return dict(common=[dict(name="A", size=32, members=[("X", 0, "vector"), ("Y", 16, "vector")], nested=0, partial=True)],
@@ -130,6 +151,36 @@ class Controls(unittest.TestCase):
             with self.assertRaises(ValueError): compare_selected([a])
         with self.assertRaises(ValueError): compare_selected([])
         with self.assertRaises(ValueError): compare_selected([self.fixture()]*241)
+
+    def test_blob_digest_census(self):
+        a, b = "a"*64, "b"*64
+        q = blob_digest_census([a,a,a])
+        self.assertTrue(q["all_selected_tables_have_same_blob_digest"])
+        self.assertEqual(q["distinct_blob_digests"],1)
+        self.assertFalse(q["full_serialized_metadata_identity_verified"])
+        self.assertFalse(q["nested_member_mapping_verified"])
+        q = blob_digest_census([a,b,a])
+        self.assertEqual(q["distinct_blob_digests"],2)
+        self.assertFalse(q["all_selected_tables_have_same_blob_digest"])
+        q = blob_digest_census([a,None,a])
+        self.assertEqual((q["parsed_blob_tables"],q["no_blob_tables"]),(2,1))
+        self.assertFalse(q["all_selected_tables_have_same_blob_digest"])
+        q = blob_digest_census([None,None,None])
+        self.assertEqual(q["distinct_blob_digests"],0)
+        self.assertFalse(q["all_selected_tables_have_same_blob_digest"])
+
+    def test_blob_digest_validation_and_privacy(self):
+        import json
+        for bad in (True, 1, "a"*63, "A"*64, "g"*64, "a"*65, {}):
+            with self.assertRaises(ValueError): blob_digest_census([bad])
+        for bad in ([], [None]*241, (None,)):
+            with self.assertRaises(ValueError): blob_digest_census(bad)
+        a = "0123456789abcdef"*4
+        q = blob_digest_census([a,None])
+        self.assertNotIn(a,json.dumps(q))
+        self.assertFalse(q["descriptor_coordinates_calibrated"])
+        self.assertFalse(q["actual_uniform_values_verified"])
+        self.assertFalse(q["game_runtime"])
 
     def test_no_private_fields_in_output(self):
         import json
