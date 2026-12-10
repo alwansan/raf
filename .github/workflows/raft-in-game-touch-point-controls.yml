@@ -1,0 +1,57 @@
+name: RAFT independent private menu touch-point host controls
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-touch-point-controls.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-touch-point-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Gate exact original startup and private touch witness source
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-48524910326.json")" = ea317c28155eec3a964518b24a3d28cbc0841e94
+          test "$(git hash-object "$p/touch-menu/RaftProofAndroidDisplay.cs")" = 01ec203fb7d0bf67242b28ba2a8dd4e8f9296625
+          test "$(git hash-object "$p/touch-menu/RaftProofMenuTouchWitness.cs")" = bcd023f79beea986686bf7e36862f3e5da18b8f8
+          test "$(git hash-object "$p/touch_menu_receipt.py")" = 7d0086f2601536729d9d025e5cdee754dd58800d
+          test "$(git hash-object "$p/integrated-menu/RaftProofMenuRoute.cs")" = 1f7c41580e43d126a922e3509857e4a020387ccb
+          test "$(git hash-object "$p/menu_route_receipt.py")" = 74f0909ccea847b4721b57913654198b2b41ba7a
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-48524910326.json').read_text())
+          assert q['run_id']==48524910326 and q['job_id']==149076972172 and q['conclusion']=='success' and q['successful_steps']==38
+          assert q['native']['android_native_result_success'] and q['component']['exact_component_annotation']
+          assert q['obb']['original_obb_staged'] and q['obb']['guest_sha_exact'] and q['obb']['shell_uid_restored']
+          assert q['runtime']['original_game_started'] and q['runtime']['package_pid_stable_across_snapshot'] and q['runtime']['process_fatal_log_count']==0
+          assert q['watch']['admitted'] and q['watch']['vulkan_observed'] and q['watch']['game_camera_callback_frames']==120 and not q['watch']['target_scene_seen']
+          assert q['menu_guest']['menu_route_ready_admitted'] and not q['menu_guest']['input_injected']
+          assert not q['menu_guest']['original_menu_handler_executed'] and not q['world_entry_verified'] and not q['white_mesh_repair_verified']
+          for name in ('RaftProofAndroidDisplay.cs','RaftProofMenuTouchWitness.cs'):
+              text=(p/'touch-menu'/name).read_text()
+              for prohibited in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','.SetActive(','Input.simulateMouseWithTouches=','setContentView','setSystemUiVisibility'):
+                  assert prohibited not in text
+          print('RAFT_TOUCH_NEED original_vulkan=true original_menu_ready=true no_original_input=true no_world=true original_assets_absent=true')
+          PY
+      - name: Verify source-free host touch-point admission and menu route regressions
+        run: |
+          set -euo pipefail
+          python3 -B -m clients.IN_GAME_PROOF.touch_menu_receipt --self-test
+          python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt self-test
+          echo 'RAFT_TOUCH_HOST_CONTROLS_PASS touch_cases=12 menu_cases=12 android_fixture=false input_injected=false original_game=false white_mesh_repair_verified=false'
