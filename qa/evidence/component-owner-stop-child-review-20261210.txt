@@ -1,0 +1,4 @@
+REAL_TERM_REAP rc=0 alive=0
+MODELED_STILL_ALIVE rc=0 alive=1 liveness_checks=6
+REAL_TERM_RESISTANT rc=0 alive_at_return=1
+OWNER_STOP_CHILD_REVIEW_COMPLETE
