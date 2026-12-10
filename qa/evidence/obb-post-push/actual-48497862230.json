@@ -1,0 +1,154 @@
+{
+  "run_id": 48497862230,
+  "job_id": 148984516324,
+  "head": "a530069a16fb1306d936bf531e8af114e440e09d",
+  "phase_pairs": [
+    {
+      "phase": "sdk",
+      "rc": 0,
+      "duration_ms": 40315
+    },
+    {
+      "phase": "apt_update",
+      "rc": 0,
+      "duration_ms": 11448
+    },
+    {
+      "phase": "apt_install",
+      "rc": 0,
+      "duration_ms": 13249
+    },
+    {
+      "phase": "accel_check",
+      "rc": 0,
+      "duration_ms": 25
+    },
+    {
+      "phase": "gpu_help",
+      "rc": 0,
+      "duration_ms": 9
+    },
+    {
+      "phase": "link",
+      "rc": 0,
+      "duration_ms": 2329
+    },
+    {
+      "phase": "align",
+      "rc": 0,
+      "duration_ms": 48
+    },
+    {
+      "phase": "key",
+      "rc": 0,
+      "duration_ms": 444
+    },
+    {
+      "phase": "sign",
+      "rc": 0,
+      "duration_ms": 396
+    },
+    {
+      "phase": "signature",
+      "rc": 0,
+      "duration_ms": 149
+    },
+    {
+      "phase": "avd_create",
+      "rc": 0,
+      "duration_ms": 909
+    },
+    {
+      "phase": "sdk_identity",
+      "rc": 0,
+      "duration_ms": 43
+    },
+    {
+      "phase": "cpu_identity",
+      "rc": 0,
+      "duration_ms": 46
+    },
+    {
+      "phase": "install",
+      "rc": 0,
+      "duration_ms": 3665
+    },
+    {
+      "phase": "package_version",
+      "rc": 0,
+      "duration_ms": 274
+    },
+    {
+      "phase": "storage_preflight",
+      "rc": 1,
+      "duration_ms": 6583
+    }
+  ],
+  "storage": {
+    "actual_obb_transfer": false,
+    "admitted": false,
+    "available_bytes": null,
+    "method": null,
+    "minimum_bytes": 2662400000,
+    "observations": [
+      {
+        "attempt": 1,
+        "classification": "permission_denied",
+        "rc": 1,
+        "stage": "directory"
+      },
+      {
+        "attempt": 2,
+        "classification": "permission_denied",
+        "rc": 1,
+        "stage": "directory"
+      },
+      {
+        "attempt": 3,
+        "classification": "permission_denied",
+        "rc": 1,
+        "stage": "directory"
+      },
+      {
+        "attempt": 4,
+        "classification": "permission_denied",
+        "rc": 1,
+        "stage": "directory"
+      }
+    ],
+    "status": "CAPACITY_UNAVAILABLE",
+    "unity_open_verified": false
+  },
+  "guest": {
+    "actual_gpu_draw_verified": false,
+    "api30_x86_64_observed": true,
+    "cleanup_ok": true,
+    "exit_code": 1,
+    "fixture_installed": true,
+    "fixture_only": true,
+    "last_phase": "storage_preflight",
+    "logical_bytes": 2328136268,
+    "mutation_offset": 2147483648,
+    "old_hash_rejected_after_mutation": false,
+    "original_game": false,
+    "physical_phone": false,
+    "remote_file_removed": false,
+    "remote_mutated_hash_and_size_exact": false,
+    "remote_original_hash_and_size_exact": false,
+    "requested_gpu": "lavapipe",
+    "status": "INCOMPLETE_OR_REJECTED",
+    "unity_open_verified": false,
+    "xapk": false
+  },
+  "artifact": {
+    "id": 16379615407,
+    "size": 472,
+    "digest": "sha256:ed628a6fe45f65eaa6170be6504fffc81074b5d5b98564e5b1050470a287b7b0",
+    "zip_inspected": false
+  },
+  "actual_android": true,
+  "transfer_attempted": false,
+  "insufficient_storage_proven": false,
+  "app_owned_access_verified": false,
+  "original_game": false
+}
