@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_TERMINAL_WRITER_FRONTIER",
+  "base_head": "f60714cee8d82e1ec2a5712916f0767d069ba0fd",
+  "source": "tools/gt_volumetric_unity/original_output_terminal_writer_frontier.py",
+  "source_blob": "1e4b4cd1774615eb358b7b612fa7280bd065234f",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-terminal-writer-frontier.yml",
+  "workflow_blob": "4ff90fba8631c88ed8687f618ea6c2c00258c2ca",
+  "prior_run": 48507197321,
+  "prior_plan_guard": 48510328172,
+  "planned_authored_controls": 7,
+  "planned_authored_modules": 7,
+  "scope": "Exact immutable 60-edge terminal load probes and typed reverse writer boundary; 3 Private lanes and 2 Function formal-member lanes, typed actual/formal caller-side candidates and alias/call rejection. Preserve 32 exact selected Uniform projections; no interprocedural transfer, numerical or production proof. Fma broadcast and local call barrier deferred to separate evidence.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
