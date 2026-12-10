@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-10",
+  "status": "PASS_ORIGINAL_INPUT_INTERFACE_IDENTITY",
+  "run": 48529876342,
+  "job": 149094198087,
+  "head": "137effadb5fa0c87b53a7af06bd7095289cca86f",
+  "conclusion": "success",
+  "artifact": 16397264952,
+  "artifact_digest": "sha256:2b83d461d3d84c05de23f8e4012c9e2b828d1ccc8de4a6cd9f580b8bba65e9a9",
+  "prepared_receipt": "clients/GT/sessions/20261210-volumetric-original-output-input-interface-identity-prepared.json",
+  "source_blob": "65192909335fa8c492b478e7899823a93f03c422",
+  "workflow_blob": "171877949a5e0d8dccab2299d5f3a08ba0cd63fc",
+  "prior_run": 48525980814,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48529876391,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48529876221,
+  "plan_guard_job": 149094196957,
+  "plan_guard_tests": 11,
+  "actual_observed": true,
+  "authored": {
+    "cases": {
+      "builtin": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "diagnostic_overlay_edges": 4,
+        "exact_identity_lanes": 4,
+        "exact_sink_identity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "coordinate_exact": true,
+              "decision": "exact_input_builtin_lane",
+              "decoration_kind": "builtin",
+              "entry_interface_exact": true,
+              "entry_stage": "fragment",
+              "explicit_component": false,
+              "load_type_exact": true,
+              "vector_width": 4
+            }
+          }
+        ],
+        "partition": {
+          "exact_input_builtin_lane": 4
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes_preserved": 0,
+        "source_lanes": 4,
+        "source_loads": 1,
+        "source_visits": 4,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 4
+        }
+      },
+      "component": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "diagnostic_overlay_edges": 4,
+        "exact_identity_lanes": 4,
+        "exact_sink_identity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "coordinate_exact": true,
+              "decision": "exact_input_location_lane",
+              "decoration_kind": "location",
+              "entry_interface_exact": true,
+              "entry_stage": "vertex",
+              "explicit_component": true,
+              "load_type_exact": true,
+              "vector_width": 4
+            }
+          }
+        ],
+        "partition": {
+          "exact_input_location_lane": 4
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes_preserved": 0,
+        "source_lanes": 4,
+        "source_loads": 1,
+        "source_visits": 4,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 4
+        }
+      },
+      "local": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "diagnostic_overlay_edges": 4,
+        "exact_identity_lanes": 0,
+        "exact_sink_identity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "coordinate_exact": false,
+              "decision": "not_direct_input",
+              "decoration_kind": null,
+              "entry_interface_exact": false,
+              "entry_stage": null,
+              "explicit_component": false,
+              "load_type_exact": false,
+              "vector_width": null
+            }
+          }
+        ],
+        "partition": {
+          "not_direct_input": 4
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes_preserved": 0,
+        "source_lanes": 4,
+        "source_loads": 1,
+        "source_visits": 4,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 4
+        }
+      },
+      "location": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "diagnostic_overlay_edges": 4,
+        "exact_identity_lanes": 4,
+        "exact_sink_identity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "coordinate_exact": true,
+              "decision": "exact_input_location_lane",
+              "decoration_kind": "location",
+              "entry_interface_exact": true,
+              "entry_stage": "vertex",
+              "explicit_component": false,
+              "load_type_exact": true,
+              "vector_width": 4
+            }
+          }
+        ],
+        "partition": {
+          "exact_input_location_lane": 4
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes_preserved": 0,
+        "source_lanes": 4,
+        "source_loads": 1,
+        "source_visits": 4,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 4
+        }
+      },
+      "partial": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "diagnostic_overlay_edges": 3,
+        "exact_identity_lanes": 3,
+        "exact_sink_identity": true,
+        "groups": [
+          {
+            "count": 3,
+            "observation": {
+              "coordinate_exact": true,
+              "decision": "exact_input_location_lane",
+              "decoration_kind": "location",
+              "entry_interface_exact": true,
+              "entry_stage": "vertex",
+              "explicit_component": false,
+              "load_type_exact": true,
+              "vector_width": 4
+            }
+          }
+        ],
+        "partition": {
+          "exact_input_location_lane": 3
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes_preserved": 0,
+        "source_lanes": 3,
+        "source_loads": 1,
+        "source_visits": 3,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 3
+        }
+      }
+    },
+    "controls": 11,
+    "negative_metadata_controls": {
+      "component_overflow": "unsupported_component_range",
+      "conflicting_builtin": "missing_or_conflicting_coordinate",
+      "duplicate_location": "duplicate_or_malformed_decoration",
+      "entry_missing": "missing_or_ambiguous_entry_interface",
+      "group_applied": "group_decorate",
+      "missing_location": "missing_or_conflicting_coordinate"
+    },
+    "original_edges_admitted": false,
+    "original_read": false,
+    "status": "AUTHORED_INPUT_INTERFACE_IDENTITY_PASS",
+    "validated_vulkan11_modules": 5
+  },
+  "observed": {
+    "XAPK": false,
+    "additional_memory_edges": 0,
+    "call_lanes_preserved": 32,
+    "call_visits_preserved": 80,
+    "device": false,
+    "diagnostic_overlay_edges": 62,
+    "exact_identity_lanes": 2,
+    "exact_prior_replay": true,
+    "exact_sink_identity": true,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "count": 2,
+        "observation": {
+          "coordinate_exact": true,
+          "decision": "exact_input_location_lane",
+          "decoration_kind": "location",
+          "entry_interface_exact": true,
+          "entry_stage": "vertex",
+          "explicit_component": false,
+          "load_type_exact": true,
+          "vector_width": 4
+        }
+      }
+    ],
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "partition": {
+      "exact_input_location_lane": 2
+    },
+    "prior_edges": 60,
+    "prior_exact_uniform_lanes": 32,
+    "prior_graph_unchanged": true,
+    "prior_run": 48525980814,
+    "private_lanes_preserved": 3,
+    "production": false,
+    "runtime_vertex_binding_verified": false,
+    "source_lanes": 2,
+    "source_loads": 1,
+    "source_visits": 8,
+    "status": "OBSERVED_ORIGINAL_INPUT_INTERFACE_IDENTITY",
+    "terminal_lanes": 5,
+    "terminal_visits": 14,
+    "visits_by_sink": {
+      "position": 8
+    }
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Calibrate a bounded same-function Private block-entry reaching-writer analysis on the three remaining sink-reachable lanes (two typed global Private loads, six visits). Reconstruct exact CFG predecessors and unique unconditional predecessor chains, reject multiple/conditional predecessors, unresolved aliases, unknown operations, calls or cycles; classify entry initializer versus reaching store and report exact typed lane candidates without admitting edges. Preserve the isolated62-edge graph, two exact vertex Input coordinates and all32 Uniform projections. Separately investigate Fma provenance and any call boundary that remains. No runtime binding, numeric/visual/game/device/XAPK proof; G0–G6 open."
+}
