@@ -70,6 +70,10 @@ def stage(path):
     if s.count(old)!=1: raise ValueError('recording anchor')
     # Repeated sequential submissions require the reusable (not one-time) bit.
     s=s.replace(old,'begin=Begin(42,None,0,None)')
+    # INDEX_READ and VERTEX_ATTRIBUTE_READ require VERTEX_INPUT stage coverage.
+    old_barrier='0x4000,0x8|0x80,0,1,ptr(b)'
+    if s.count(old_barrier)!=1: raise ValueError('host barrier anchor')
+    s=s.replace(old_barrier,'0x4000,0x4|0x8|0x80,0,1,ptr(b)')
     start='        # Record-time data intentionally differs from independent submit-time oracle.\n'
     stop='    finally:\n'
     if s.count(start)!=1 or s.count(stop)!=1: raise ValueError('submit anchors')
