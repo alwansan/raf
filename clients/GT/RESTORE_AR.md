@@ -500,6 +500,8 @@
 
 - **Ledger replacement 20261210 PREPARED** [receipt](sessions/20261210-ledger-replacement-01-prepared.json): 12 raw-identical historical color/SH/context checkpoints added to replacement common-01 (44 rows including all 32 common-06 rows). Old archive retained; exact raw logical roundtrip, 32 manifest parts, plan/state 240475/231149 bytes; unchanged 256 KiB limit and original guards. Revalidation pending.
 
+- **Ledger replacement 20261210 ACTUAL PASS** [Plan Guard 48476294031](https://github.com/alwansan/raf/actions/runs/48476294031) and [State Guard 48476301720](https://github.com/alwansan/raf/actions/runs/48476301720), 11/11 tests and entrypoint links each. [Receipt](sessions/20261210-ledger-replacement-01-actual-48476301720.json). 32 parts, 240475/231149 bytes, original limits and guard unchanged; G0–G6 open.
+
 ## مسارات الفريق — للقراءة فقط
 
 - IN_GAME_PROOF للقراءة فقط: 48145563489 فشل قبل native build proof رغم exact selected graph/40 scenes وcandidate564 keys وتركيب isolated slot؛ [48168908007](https://github.com/alwansan/raf/actions/runs/48168908007) entry fixture PASS 8/8 لا سبب مثبت؛ [48170429708](https://github.com/alwansan/raf/actions/runs/48170429708) تشخيص full-project جارٍ وفق [استعادة العامل](https://github.com/alwansan/raf/blob/experiment/raft-in-game-proof/clients/IN_GAME_PROOF/RESTORE_AR.md)، لا APK أو رسم لعبة مثبت.
