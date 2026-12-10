@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 output Private boundary census PREPARED** [48477579731/job148916829950](https://github.com/alwansan/raf/actions/runs/48477579731), head 2f374e1b, [receipt](sessions/20261210-volumetric-original-output-private-boundary-census-prepared.json): nine authored Vulkan1.1 controls intended, exact source load and earlier eight-lane Private frontier replay, root identity overlap, concrete Function/Private vs formal store classification and direct callee signature/load/store/nested-call census. No complete alias/effect or new edge admission; 48 diagnostic edges/six opaque wrapper lanes retained. Runner48477579543 and actual CI pending at dispatch. No production/game/device/XAPK; G0–G6 open.
+
+
 - **Ledger replacement 20261210 ACTUAL PASS** [Plan Guard 48476294031](https://github.com/alwansan/raf/actions/runs/48476294031) and [State Guard 48476301720](https://github.com/alwansan/raf/actions/runs/48476301720), 11/11 tests and entrypoint links each. [Receipt](sessions/20261210-ledger-replacement-01-actual-48476301720.json). 32 parts, 240475/231149 bytes, original limits and guard unchanged; G0–G6 open.
 
 
