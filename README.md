@@ -1489,3 +1489,46 @@ check('foreign_pid_component_noise',full+[line('Unity',msg('case=VALID gate=UNAV
 assert count==12
 print('RAFT_COMPONENT_RECEIPT_BOUNDARY_PASS',count,'synthetic=true android=false gpu=false')
 ```
+
+
+## API35 comparison starts; independently calibrated asymmetric Component log brackets — 10 December 2026 (Baghdad)
+
+- ACTUAL [48361577825/job148882689200](https://github.com/alwansan/raf/actions/runs/48361577825/job/148882689200) attempt2 IN_PROGRESS unchanged head`225c08c029246821465320c37fe77ac642c8ac89`, eight completed steps reported success, active9 API35 lavapipe guest comparison. Step8 API30 completed with reported success, but exact workflow has continue-on-error:true on both guest steps; job step conclusion alone cannot establish the underlying step outcome. Step10 requires both actual outcomes success, still pending. Job log download attempted and returned 404 BlobNotFound at04:09:25Z while active; no artifacts yet. Therefore no authenticated API30 boot/ABI/lifecycle/renderer result, no terminal guest proof. Build7 and Maven gate previously admitted. Do not retry/cancel active run. [48468112570](https://github.com/alwansan/raf/actions/runs/48468112570) Component Android remains PENDING, same concurrency group, no job or artifact.
+- Distinct lab work: exact source audit of private_component_canary_guest.sh blob`877ba4d6e89d4d63a76990f8df7ef23dd7271567` confirms continuous logcat begins before transport start; late logcat snapshot is taken before startup/sentinel file reads, final PID sample and transport end marker. Hence continuous must contain ordered start/cases/end for a strict joined-log consistency check; late snapshot should contain start/cases and zero end, NOT a complete duplicate bracket. Late ring buffer may have discarded start; report strict joined-log evidence incomplete, not automatic runtime failure. The two captures and two logging tags are observations of the same authored execution, not four independent runs.
+- ACTUAL local Python execution of joined.py using exact prior classifier core (2231B, FNV1a adf77be8, SHA256 df80025a70773463390b720877baf155c98007e32187ace069d24bb6a6f83c87). Harness git blob`395481cb69a5a9bede52ee334bf94ee87486b95f`, SHA256`b3c2c5ae78b9eed76df8221deedefcae5c63def5095356e9eb83baf9d817535c`,4277B, actual python3 exit0. Output `RAFT_COMPONENT_JOINED_LOG_MODEL_PASS controls=16 synthetic=true android=false gpu=false`. Exact asymmetric brackets accepted; late end unexpectedly present, absent continuous end, duplicate start/end, reversed bracket, cases outside bracket, late missing start or misplaced cases, same-PID fatal, native-unavailable signal, foreign transport, missing late case rejected; foreign PID fatal does not reject unrelated app; identical captures not independent executions. The local model uses synthetic threadtime lines, no actual guest, GPU, or original game. It verifies log consistency only, not continuous PID lifetime, backend identity, complete absence of failures, or execution provenance. Actual component parser unchanged; if strict supplementary check fails due to unavailable bracket evidence, distinguish evidence insufficiency from actual helper failure.
+- Reproducible source-free join function below. Local python3/g++ present, adb and /dev/kvm unavailable. GT latest actual remains48468779065, WM48427766061; no new terminal owner evidence, no repeated claim. Lab-only README update, no new CI launches, original acquisition, native ARM64, cross-branch source changes, production or XAPK.
+
+### Supplementary Component log join (authored model)
+
+Use exact core.py from previous checkpoint with its LINE/RUN definitions. The actual tested join:
+
+```python
+def require(ok,reason):
+    if not ok: raise ValueError(reason)
+def joined(continuous,late,run,pid):
+    # The late snapshot is captured BEFORE the end marker.
+    start=f'RAFT_PROOF_TRANSPORT run={run} arm=GLES'
+    end=f'RAFT_PROOF_TRANSPORT_END run={run} arm=GLES'
+    for name,log in [('continuous',continuous),('late',late)]:
+        require(classify(log,run,pid,pid)['admitted'],name+'_component')
+        begins=[]; ends=[]; cases=[]
+        for i,line in enumerate(log.splitlines()):
+            m=LINE.fullmatch(line)
+            if not m: continue
+            p,tag,msg=int(m[1]),m[2].strip(),m[3].strip()
+            if tag=='RaftProofTransport':
+                if msg==start: begins.append(i)
+                elif msg==end: ends.append(i)
+                elif msg.startswith('RAFT_PROOF_TRANSPORT'): raise ValueError(name+'_foreign_transport')
+            if p!=pid: continue
+            require(not re.search(r'\b(?:FATAL EXCEPTION|Fatal signal [0-9]+)\b',msg),name+'_fatal')
+            require(not msg.startswith('RAFT_PROOF_COMPONENT_NATIVE_UNAVAILABLE '),name+'_native_unavailable')
+            if tag in TAGS and msg.startswith('RAFT_PROOF_COMPONENT_ANDROID '): cases.append(i)
+        require(len(begins)==1 and len(ends)==(1 if name=='continuous' else 0),name+'_bracket_count')
+        require(len(cases)==22 and begins[0]<min(cases),name+'_before_start')
+        if ends: require(max(cases)<ends[0],name+'_after_end')
+    return dict(logs_consistent=True,process_continuity_proven=False,independent_executions=1,actual_gpu_execution_verified=False,original_game=False)
+```
+
+Here independent_executions=1 denotes the intended same-run capture grouping only, not an attestation of execution by the synthetic harness. Test fixtures use the prior exact generated a/b case rows, interleaved, C=[start,*cases,end], L=[start,*cases]. Assert positive C/L and foreign-PID fatal; reject late=C, continuous=L, duplicate start/end, end-before-start, all cases before start or after end, late cases without start or before start, same-PID fatal, native-unavailable, mismatched transport run, and missing late case. Preserve known false GPU/game claims.
+
