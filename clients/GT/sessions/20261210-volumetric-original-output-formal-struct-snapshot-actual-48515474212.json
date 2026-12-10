@@ -1,0 +1,352 @@
+{
+  "date": "2026-12-10",
+  "status": "PASS_ORIGINAL_OUTPUT_FORMAL_STRUCT_SNAPSHOT",
+  "run": 48515474212,
+  "job": 149044295267,
+  "head": "39bedd12d12dd14e194d62fcdec1c7183b556eaf",
+  "conclusion": "success",
+  "artifact": 16388670062,
+  "artifact_digest": "sha256:75e0e30c4565347b6848a0e7b9616064bc543a29287c0b25ba8a59754c08f515",
+  "prepared_receipt": "clients/GT/sessions/20261210-volumetric-original-output-formal-struct-snapshot-prepared.json",
+  "source_blob": "739080298463761112ec08f8d222789a03c87efb",
+  "workflow_blob": "38b70d31bd02bb4f7eda6b3e6673f4143e271d60",
+  "prior_run": 48512018251,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48515473619,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48515473573,
+  "plan_guard_job": 149044292327,
+  "plan_guard_tests": 11,
+  "actual_observed": true,
+  "authored": {
+    "cases": {
+      "callee_nonentry": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": null,
+              "callee_boundary": null,
+              "caller_boundary": null,
+              "decision": "non_entry_block",
+              "source_boundary": null,
+              "source_path_depth": null,
+              "source_root_kind": null,
+              "source_same_block": false,
+              "source_storage": null,
+              "source_writer_definition": null,
+              "source_writer_shape": null
+            }
+          }
+        ],
+        "partition": {
+          "non_entry_block": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "callee_write": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": null,
+              "callee_boundary": "covering_store",
+              "caller_boundary": null,
+              "decision": "callee_writer_or_barrier",
+              "source_boundary": null,
+              "source_path_depth": null,
+              "source_root_kind": null,
+              "source_same_block": false,
+              "source_storage": null,
+              "source_writer_definition": null,
+              "source_writer_shape": null
+            }
+          }
+        ],
+        "partition": {
+          "callee_writer_or_barrier": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "caller_barrier": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": 1,
+              "callee_boundary": "entry_without_writer",
+              "caller_boundary": "call_barrier",
+              "decision": "caller_writer_or_barrier",
+              "source_boundary": null,
+              "source_path_depth": null,
+              "source_root_kind": null,
+              "source_same_block": false,
+              "source_storage": null,
+              "source_writer_definition": null,
+              "source_writer_shape": null
+            }
+          }
+        ],
+        "partition": {
+          "caller_writer_or_barrier": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "caller_partial": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": 1,
+              "callee_boundary": "entry_without_writer",
+              "caller_boundary": "covering_store",
+              "decision": "caller_not_whole_load",
+              "source_boundary": null,
+              "source_path_depth": null,
+              "source_root_kind": null,
+              "source_same_block": false,
+              "source_storage": null,
+              "source_writer_definition": null,
+              "source_writer_shape": null
+            }
+          }
+        ],
+        "partition": {
+          "caller_not_whole_load": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "exact": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": 1,
+              "callee_boundary": "entry_without_writer",
+              "caller_boundary": "covering_store",
+              "decision": "exact_snapshot_candidate",
+              "source_boundary": "covering_store",
+              "source_path_depth": 0,
+              "source_root_kind": "local_variable",
+              "source_same_block": true,
+              "source_storage": 7,
+              "source_writer_definition": "OpConstantComposite",
+              "source_writer_shape": "struct"
+            }
+          }
+        ],
+        "partition": {
+          "exact_snapshot_candidate": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "formal_alias": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": 1,
+              "callee_boundary": "entry_without_writer",
+              "caller_boundary": null,
+              "decision": "other_pointer_alias",
+              "source_boundary": null,
+              "source_path_depth": null,
+              "source_root_kind": null,
+              "source_same_block": false,
+              "source_storage": null,
+              "source_writer_definition": null,
+              "source_writer_shape": null
+            }
+          }
+        ],
+        "partition": {
+          "other_pointer_alias": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "multiple_call": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": 2,
+              "callee_boundary": "entry_without_writer",
+              "caller_boundary": null,
+              "decision": "nonunique_call",
+              "source_boundary": null,
+              "source_path_depth": null,
+              "source_root_kind": null,
+              "source_same_block": false,
+              "source_storage": null,
+              "source_writer_definition": null,
+              "source_writer_shape": null
+            }
+          }
+        ],
+        "partition": {
+          "nonunique_call": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "not_load": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": 1,
+              "callee_boundary": "entry_without_writer",
+              "caller_boundary": "covering_store",
+              "decision": "caller_not_whole_load",
+              "source_boundary": null,
+              "source_path_depth": null,
+              "source_root_kind": null,
+              "source_same_block": false,
+              "source_storage": null,
+              "source_writer_definition": null,
+              "source_writer_shape": null
+            }
+          }
+        ],
+        "partition": {
+          "caller_not_whole_load": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      },
+      "source_barrier": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "formal_lanes": 4,
+        "formal_loads": 1,
+        "formal_visits": 4,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "call_sites": 1,
+              "callee_boundary": "entry_without_writer",
+              "caller_boundary": "covering_store",
+              "decision": "exact_snapshot_candidate",
+              "source_boundary": "call_barrier",
+              "source_path_depth": 0,
+              "source_root_kind": "local_variable",
+              "source_same_block": true,
+              "source_storage": 7,
+              "source_writer_definition": "not_resolved",
+              "source_writer_shape": "not_resolved"
+            }
+          }
+        ],
+        "partition": {
+          "exact_snapshot_candidate": 4
+        },
+        "terminal_lanes": 4,
+        "terminal_visits": 4
+      }
+    },
+    "controls": 9,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "status": "AUTHORED_OUTPUT_FORMAL_STRUCT_SNAPSHOT_PASS",
+    "validated_vulkan11_modules": 9
+  },
+  "observed": {
+    "XAPK": false,
+    "additional_memory_edges": 0,
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 60,
+    "exact_prior_replay": true,
+    "exact_probe_parity": true,
+    "final_output_verified": false,
+    "formal_lanes": 2,
+    "formal_loads": 1,
+    "formal_visits": 8,
+    "groups": [
+      {
+        "count": 2,
+        "observation": {
+          "call_sites": 1,
+          "callee_boundary": "entry_without_writer",
+          "caller_boundary": "covering_store",
+          "decision": "exact_snapshot_candidate",
+          "source_boundary": "covering_store",
+          "source_path_depth": 0,
+          "source_root_kind": "local_variable",
+          "source_same_block": true,
+          "source_storage": 7,
+          "source_writer_definition": "OpLoad",
+          "source_writer_shape": "float32_vector"
+        }
+      }
+    ],
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "partition": {
+      "exact_snapshot_candidate": 2
+    },
+    "prior_exact_uniform_lanes": 32,
+    "prior_run": 48512018251,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_FORMAL_STRUCT_SNAPSHOT",
+    "terminal_lanes": 5,
+    "terminal_visits": 14
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Calibrate a bounded lane transfer from the exact same-block whole-struct SSA snapshot to the two formal member lanes, then independently replay the original immutable graph. Resolve the source writer OpLoad (float32 vector), exact member path and lane mapping; reject partial writes, alias, intervening calls, unsupported pointer paths or ambiguous source. Preserve all60 memory edges/32 Uniform projections and three Private lanes; no extra edges before independent proof. Separately trace Private block-entry writers and Fma local-load/broadcast. No numeric/visual/game/device/XAPK proof; G0–G6 open."
+}
