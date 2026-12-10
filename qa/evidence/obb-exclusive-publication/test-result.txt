@@ -1,0 +1,15 @@
+PASS fresh_exact
+PASS existing_final_unchanged
+PASS existing_equal_file_not_readmitted
+PASS foreign_part_untouched
+PASS symlink_target_untouched
+PASS directory_target_untouched
+PASS short_stream_rejected
+PASS long_stream_rejected
+PASS wrong_hash_rejected
+PASS invalid_digest_no_file
+PASS invalid_length_no_file
+PASS stream_exception_leaves_unadmitted_partial
+PASS deadline_rejects_late_source
+PASS simultaneous_writers_single_winner
+OWNED_OBB_EXCLUSIVE_PASS controls=14 actual_host_filesystem=true android=false original_game=false atomic_publication=false
