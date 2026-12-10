@@ -7,6 +7,9 @@ on:
       - '**/*.md'
       # Evidence receipts are data, never smoke executable inputs.
       - 'qa/evidence/**'
+      # Dedicated OBB workflows have their own narrow push triggers.
+      - '.github/workflows/raft-qa-obb-transport.yml'
+      - '.github/workflows/raft-qa-obb-owner.yml'
   workflow_dispatch:
     inputs:
       capture_video:

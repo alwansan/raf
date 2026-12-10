@@ -1,0 +1,45 @@
+name: QA actual app-owned OBB access API30
+on:
+  push:
+    branches: [qa/android-emulator]
+    paths:
+      - '.github/workflows/raft-qa-obb-owner.yml'
+      - 'qa/evidence/obb-owner/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-qa-obb-owner
+  cancel-in-progress: false
+jobs:
+  owner_access:
+    if: github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/sdkmanager_retry.sh
+            /qa/evidence/obb-owner/
+      - name: Authenticate authored source and run receipt controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object qa/evidence/obb-owner/ObbOwnerActivity.java)" = 654a92f86962fd35feb032696ca48719421243f7
+          test "$(git hash-object qa/evidence/obb-owner/owner_receipt.py)" = e967b5292eba18eaac280ed0d30b605ffcedf396
+          test "$(git hash-object qa/evidence/obb-owner/android-owner-probe.sh)" = 9755e598545153a940f9af8702ade62b0e5be9ca
+          python3 qa/evidence/obb-owner/owner_receipt.py --self-test
+          bash -n qa/evidence/obb-owner/android-owner-probe.sh
+      - name: Compare app-owned OBB witness with ADB shell read on Android 30
+        run: timeout --kill-after=20s 1500s bash qa/evidence/obb-owner/android-owner-probe.sh
+      - name: Publish safe aggregate only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-authored-obb-owner
+          path: evidence/obb-owner-safe.json
+          retention-days: 7
+          if-no-files-found: warn
