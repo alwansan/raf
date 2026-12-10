@@ -1,0 +1,464 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_PRIVATE_WRITER_CENSUS",
+  "head": "dd28ef93210ee83404c6cb746ee5a138ce7a7de8",
+  "run": 48480193272,
+  "job": 148925587255,
+  "artifact": 16370317380,
+  "conclusion": "success",
+  "runner_guard": 48480193099,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "c3261331ff62955cd5a69d4bc514d1a8014eddeb",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "aggregate_edges_added": false,
+    "call_return_edges_added": false,
+    "complete_alias_analysis": false,
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 48,
+    "distinct_loads": 2,
+    "exact_prior_boundary_replay": true,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "lanes": 2,
+        "observation": {
+          "callee": null,
+          "historical_boundary": "possible_alias_store",
+          "load_width": 2,
+          "refined_scan": {
+            "first_boundary": "call_barrier",
+            "skipped_distinct_function_stores": 1,
+            "skipped_distinct_private_stores": 0,
+            "skipped_instructions": 3,
+            "typed_covering_store": false,
+            "writer_definition": "not_resolved",
+            "writer_shape": "not_resolved"
+          }
+        }
+      },
+      {
+        "lanes": 4,
+        "observation": {
+          "callee": {
+            "exact_writer_at_return_candidate": true,
+            "post_store": {
+              "calls": 0,
+              "known_no_write": 0,
+              "typed_disjoint_stores": 0,
+              "unclassified": 0,
+              "unresolved_or_alias_stores": 0
+            },
+            "return_scan": {
+              "first_boundary": "covering_store",
+              "skipped_distinct_function_stores": 0,
+              "skipped_distinct_private_stores": 0,
+              "skipped_instructions": 0,
+              "typed_covering_store": true,
+              "writer_definition": "OpExtInst",
+              "writer_shape": "float32_vector"
+            },
+            "same_root_store_count": 1,
+            "store": {
+              "definition": "OpExtInst",
+              "load_source_kind": "not_load",
+              "path_depth": 0,
+              "shape": "float32_vector",
+              "typed": true,
+              "whole_root": true
+            }
+          },
+          "historical_boundary": "call_barrier",
+          "load_width": 4,
+          "refined_scan": {
+            "first_boundary": "call_barrier",
+            "skipped_distinct_function_stores": 0,
+            "skipped_distinct_private_stores": 0,
+            "skipped_instructions": 0,
+            "typed_covering_store": false,
+            "writer_definition": "not_resolved",
+            "writer_shape": "not_resolved"
+          }
+        }
+      }
+    ],
+    "lanes": 6,
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_tracer_changed": false,
+    "prior_run": 48477579731,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "static_writer_census_only": true,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_PRIVATE_WRITER_CENSUS"
+  },
+  "calibration": {
+    "XAPK": false,
+    "cases": {
+      "call_after": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": {
+                "exact_writer_at_return_candidate": false,
+                "post_store": {
+                  "calls": 1,
+                  "known_no_write": 0,
+                  "typed_disjoint_stores": 0,
+                  "unclassified": 0,
+                  "unresolved_or_alias_stores": 0
+                },
+                "return_scan": {
+                  "first_boundary": "call_barrier",
+                  "skipped_distinct_function_stores": 0,
+                  "skipped_distinct_private_stores": 0,
+                  "skipped_instructions": 0,
+                  "typed_covering_store": false,
+                  "writer_definition": "not_resolved",
+                  "writer_shape": "not_resolved"
+                },
+                "same_root_store_count": 1,
+                "store": {
+                  "definition": "OpConstantComposite",
+                  "load_source_kind": "not_load",
+                  "path_depth": 0,
+                  "shape": "float32_vector",
+                  "typed": true,
+                  "whole_root": true
+                }
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "call_barrier",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "call_before": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": {
+                "exact_writer_at_return_candidate": true,
+                "post_store": {
+                  "calls": 0,
+                  "known_no_write": 0,
+                  "typed_disjoint_stores": 0,
+                  "unclassified": 0,
+                  "unresolved_or_alias_stores": 0
+                },
+                "return_scan": {
+                  "first_boundary": "covering_store",
+                  "skipped_distinct_function_stores": 0,
+                  "skipped_distinct_private_stores": 0,
+                  "skipped_instructions": 0,
+                  "typed_covering_store": true,
+                  "writer_definition": "OpConstantComposite",
+                  "writer_shape": "float32_vector"
+                },
+                "same_root_store_count": 1,
+                "store": {
+                  "definition": "OpConstantComposite",
+                  "load_source_kind": "not_load",
+                  "path_depth": 0,
+                  "shape": "float32_vector",
+                  "typed": true,
+                  "whole_root": true
+                }
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "call_barrier",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "call_disjoint": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": {
+                "exact_writer_at_return_candidate": true,
+                "post_store": {
+                  "calls": 0,
+                  "known_no_write": 0,
+                  "typed_disjoint_stores": 2,
+                  "unclassified": 0,
+                  "unresolved_or_alias_stores": 0
+                },
+                "return_scan": {
+                  "first_boundary": "covering_store",
+                  "skipped_distinct_function_stores": 1,
+                  "skipped_distinct_private_stores": 1,
+                  "skipped_instructions": 2,
+                  "typed_covering_store": true,
+                  "writer_definition": "OpConstantComposite",
+                  "writer_shape": "float32_vector"
+                },
+                "same_root_store_count": 1,
+                "store": {
+                  "definition": "OpConstantComposite",
+                  "load_source_kind": "not_load",
+                  "path_depth": 0,
+                  "shape": "float32_vector",
+                  "typed": true,
+                  "whole_root": true
+                }
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "call_barrier",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "call_exact": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": {
+                "exact_writer_at_return_candidate": true,
+                "post_store": {
+                  "calls": 0,
+                  "known_no_write": 0,
+                  "typed_disjoint_stores": 0,
+                  "unclassified": 0,
+                  "unresolved_or_alias_stores": 0
+                },
+                "return_scan": {
+                  "first_boundary": "covering_store",
+                  "skipped_distinct_function_stores": 0,
+                  "skipped_distinct_private_stores": 0,
+                  "skipped_instructions": 0,
+                  "typed_covering_store": true,
+                  "writer_definition": "OpConstantComposite",
+                  "writer_shape": "float32_vector"
+                },
+                "same_root_store_count": 1,
+                "store": {
+                  "definition": "OpConstantComposite",
+                  "load_source_kind": "not_load",
+                  "path_depth": 0,
+                  "shape": "float32_vector",
+                  "typed": true,
+                  "whole_root": true
+                }
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "call_barrier",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "call_unknown": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": {
+                "exact_writer_at_return_candidate": false,
+                "post_store": {
+                  "calls": 0,
+                  "known_no_write": 0,
+                  "typed_disjoint_stores": 0,
+                  "unclassified": 1,
+                  "unresolved_or_alias_stores": 0
+                },
+                "return_scan": {
+                  "first_boundary": "opaque_instruction",
+                  "skipped_distinct_function_stores": 0,
+                  "skipped_distinct_private_stores": 0,
+                  "skipped_instructions": 0,
+                  "typed_covering_store": false,
+                  "writer_definition": "not_resolved",
+                  "writer_shape": "not_resolved"
+                },
+                "same_root_store_count": 1,
+                "store": {
+                  "definition": "OpConstantComposite",
+                  "load_source_kind": "not_load",
+                  "path_depth": 0,
+                  "shape": "float32_vector",
+                  "typed": true,
+                  "whole_root": true
+                }
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "call_barrier",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "dynamic": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": null,
+              "historical_boundary": "unresolved_store",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "unresolved_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "formal": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": null,
+              "historical_boundary": "possible_alias_store",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "possible_alias_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "local_member": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": null,
+              "historical_boundary": "possible_alias_store",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "covering_store",
+                "skipped_distinct_function_stores": 1,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 1,
+                "typed_covering_store": true,
+                "writer_definition": "OpConstantComposite",
+                "writer_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      },
+      "other_private": {
+        "distinct_loads": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "callee": null,
+              "historical_boundary": "possible_alias_store",
+              "load_width": 4,
+              "refined_scan": {
+                "first_boundary": "covering_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 1,
+                "skipped_instructions": 1,
+                "typed_covering_store": true,
+                "writer_definition": "OpConstantComposite",
+                "writer_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "lanes": 4
+      }
+    },
+    "device": false,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "production": false,
+    "status": "AUTHORED_OUTPUT_PRIVATE_WRITER_CENSUS_PASS",
+    "validated_vulkan11": 9
+  },
+  "scope": "Exact prior replay. Two lanes skip one typed distinct Function member store and three instructions, encounter call barrier. Four lanes find sole typed whole-root OpExtInst float32 vector store immediately before callee return, no post-store instructions; static exact return-writer candidate only, no call-return edge or complete effect claim.",
+  "next": "Reconcile both new source loads' first refined call sites/callee identity, inspect both roots' exact return-writer candidates with typed post-store scans, then classify authenticated OpExtInst import/instruction class and SSA operand shapes without inferring numeric equivalence. If the two-lane call differs or its writer is blocked, record exact boundary rather than extending the accepted proof. Calibrate shared/distinct calls and typed extended instruction operands, retain 48 diagnostic edges/six opaque wrapper lanes, no production/device/game/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
