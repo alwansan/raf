@@ -77,19 +77,19 @@ def classify(log,run,pid_before,pid_after,build,screen,now,focused):
     return q,point
 
 class Controls(unittest.TestCase):
-    run="123-1"
-    build=dict(run_id=run,status="UNIQUE_SERIALIZED_ROUTE_ANNOTATED",unique_build_route_admitted=True,
+    run_id="123-1"
+    build=dict(run_id=run_id,status="UNIQUE_SERIALIZED_ROUTE_ANNOTATED",unique_build_route_admitted=True,
         build_marker_count=1,matching_buttons=1,admitted_receivers=1,annotations=1,audit_unavailable_count=0,
         wrong_run_count=0,malformed_count=0)
     def line(self,msg,pid=321,tag="Unity"):
         return f"12-10 15:00:00.001 {pid} 322 I {tag} : {msg}"
     def sample(self,seq,elapsed,x=320,y=100,w=1280,h=720,rot=1,run=None,pid=321,tag="Unity"):
-        return self.line(f"{PREFIX} run={run or self.run} seq={seq} state=READY x={x} y={y} w={w} h={h} rot={rot} elapsed_ms={elapsed} binding=true top_hit=true fullscreen=true no_input=true",pid,tag)
+        return self.line(f"{PREFIX} run={run or self.run_id} seq={seq} state=READY x={x} y={y} w={w} h={h} rot={rot} elapsed_ms={elapsed} binding=true top_hit=true fullscreen=true no_input=true",pid,tag)
     def ready(self):
-        return self.line("RAFT_PROOF_MENU_ROUTE_READY run="+self.run+" original_button=true persistent_receiver=true label_exact=true top_hit_exact=true event_system_ready=true interactable=true input_injected=false")
+        return self.line("RAFT_PROOF_MENU_ROUTE_READY run="+self.run_id+" original_button=true persistent_receiver=true label_exact=true top_hit_exact=true event_system_ready=true interactable=true input_injected=false")
     def gate(self,rows=None,**kw):
         if rows is None:rows=[self.sample(1,1000),self.sample(2,1600)]
-        args=dict(log="\n".join([self.ready()]+rows),run=self.run,pid_before=321,pid_after=321,
+        args=dict(log="\n".join([self.ready()]+rows),run=self.run_id,pid_before=321,pid_after=321,
                   build=self.build,screen=(1280,720),now=1800,focused=True)
         args.update(kw)
         return classify(**args)
