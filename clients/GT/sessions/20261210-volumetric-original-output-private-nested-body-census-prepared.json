@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_PRIVATE_NESTED_BODY_CENSUS",
+  "base_head": "6c9ef4c76fb46232482111938b29de7b42e8fbc9",
+  "source": "tools/gt_volumetric_unity/original_output_private_nested_body_census.py",
+  "source_blob": "5917c91e85cbd4ead776136d5785d2c0b4e13513",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-private-nested-body-census.yml",
+  "workflow_blob": "c98f200d36c887aa2f3c5d2d821f001a2188897d",
+  "prior_run": 48485361954,
+  "prior_actual_blob": "7fd06660d709d0d86357388ab72f1da965b13d10",
+  "planned_authored_controls": 8,
+  "scope": "Exact prior return interval replay; typed pointer actual/formal relation, whole leaf-body opcode and memory partition, unknown tail opcode/type census. Strict bounded candidate only, no graph edges or numeric equivalence.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
