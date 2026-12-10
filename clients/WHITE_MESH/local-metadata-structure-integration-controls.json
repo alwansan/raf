@@ -1,0 +1,63 @@
+{
+  "status": "AUTHORED_WM02_RETAINED_STRUCTURE_INTEGRATION_CONTROLS",
+  "date": "2026-12-10",
+  "local_execution": true,
+  "run_id": null,
+  "source": {
+    "comparator_blob": "6f6bedcb16c29f487434f090d0ea7b04e42d3669",
+    "audit": {
+      "path": "tools/white_mesh_batch/wm02_case2_uniform_metadata.py",
+      "commit": "c2ad1294f1033ea62eac32f3e3236ea65a11fc0c",
+      "git_blob": "be0fe1c80a693a07ead672712871c42534c210bd"
+    },
+    "route": {
+      "path": "tools/white_mesh_batch/wm02_case2_black_route.py",
+      "commit": "7f8dca256461e6148d061f4d4444bafa9553e7a6",
+      "git_blob": "1358021320365c0049df0f01707cbcf8b69d7fbd"
+    }
+  },
+  "execution": {
+    "command": "python3 -B -m unittest wm02_metadata_structure test_integration -v",
+    "comparator_controls": 9,
+    "isolated_integration_controls": 7,
+    "tests": 16,
+    "exit_code": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.006,
+    "local_harness_sha256": "98e1caf3b6da0425e86cd54bad3929f0361d4d4cbc9fa57c27f3e044428ac908",
+    "copied_audit_selected_body_sha256": "cc767ca91425da7841b0e9cdb7805dc92147a163e18e14cb910030fe5d930ce0",
+    "copied_body_length": 1833,
+    "fixture_adapters_for_private_history_reflection_and_acquisition": true,
+    "full_module_import_executed": false,
+    "route_cli_executed": false,
+    "controls": [
+      "old output schema",
+      "additive-only output",
+      "equal census differing structures",
+      "no private data emitted",
+      "no proof escalation",
+      "malformed structure safe failure phase",
+      "nonboolean opt-in rejected"
+    ]
+  },
+  "integration": {
+    "mode": "--uniform-metadata-structure",
+    "opt_in_only": true,
+    "legacy_mode_unchanged": true,
+    "workflow_modified": false,
+    "workflow_activated": false,
+    "original_input_compared": false
+  },
+  "limitations": {
+    "actual_selected_retained_structure_audited": false,
+    "actual_gpu_descriptor_values_verified": false,
+    "descriptor_coordinates_calibrated": false,
+    "actual_uniform_values_verified": false,
+    "black_root_cause_verified": false,
+    "game_runtime": false,
+    "white_mesh_repair_verified": false,
+    "production_modified": false,
+    "XAPK": false
+  }
+}
