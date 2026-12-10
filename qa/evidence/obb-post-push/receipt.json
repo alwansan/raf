@@ -1,0 +1,83 @@
+{
+  "status": "LOCAL_OBB_VERIFY_PASS",
+  "controls": 12,
+  "large_full_hash_test": "not_admitted_outer_timeout",
+  "actual_host_file_io": true,
+  "simulated_adb": true,
+  "actual_android": false,
+  "original_game": false,
+  "cases": [
+    {
+      "case": "small_exact",
+      "accepted": true,
+      "exit": 0,
+      "marker": "RAFT_OBB_VERIFY status=PASS remote_size_and_sha256_exact=true unity_open_verified=false game_verified=false"
+    },
+    {
+      "case": "same_length_changed_byte",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=bytes_or_destination rc=0"
+    },
+    {
+      "case": "wrong_size",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=bytes_or_destination rc=0"
+    },
+    {
+      "case": "remote_nonzero_with_exact_bytes",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=remote_read rc=19"
+    },
+    {
+      "case": "stderr_with_exact_bytes",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=remote_read rc=0"
+    },
+    {
+      "case": "wrong_destination",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=bytes_or_destination rc=0"
+    },
+    {
+      "case": "crlf",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=bytes_or_destination rc=0"
+    },
+    {
+      "case": "missing",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=remote_read rc=1"
+    },
+    {
+      "case": "legacy_shell_status",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=shell_status rc=0"
+    },
+    {
+      "case": "bounded_output",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=remote_read rc=1"
+    },
+    {
+      "case": "invalid_package",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=package rc=2"
+    },
+    {
+      "case": "invalid_version",
+      "accepted": false,
+      "exit": 1,
+      "marker": "RAFT_OBB_VERIFY status=REJECT phase=arguments rc=2"
+    }
+  ]
+}
