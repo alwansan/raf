@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_REACHABLE_CALL_FRONTIER_PASS",
+  "run": 48504042464,
+  "job": 149005251166,
+  "head": "8815c49923ccbf2589e73302d545fa1dab945f89",
+  "conclusion": "success",
+  "prepared_blob": "71e15ee4c1fd9b93e3f224ee4f699f068a072e2c",
+  "artifact_id": 16382860384,
+  "artifact_digest": "sha256:a9d428461595d729f264ca1caa57aeb1b5002d10e5eaed001748b562c6d2c538",
+  "artifact_size_bytes": 23063,
+  "plan_guard": 48504042359,
+  "plan_guard_pass": true,
+  "runner_guard": 48504042344,
+  "runner_guard_pass": true,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "artifact_published": true,
+  "calibration": {
+    "controls": 3,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "result": {
+      "call_groups": [
+        {
+          "count": 1,
+          "observation": {
+            "all_switch_targets_return": false,
+            "blocks": 5,
+            "classification": "incomplete_return_partition",
+            "literal_agreement": true,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "reachable_result_lanes": 4,
+            "result_width": 4,
+            "selected_constant_lanes": 0,
+            "selected_uniform_lanes": 0
+          }
+        },
+        {
+          "count": 1,
+          "observation": {
+            "all_switch_targets_return": false,
+            "blocks": 5,
+            "classification": "unsupported_switch",
+            "literal_agreement": false,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "reachable_result_lanes": 4,
+            "result_width": 4,
+            "selected_constant_lanes": 0,
+            "selected_uniform_lanes": 0
+          }
+        },
+        {
+          "count": 1,
+          "observation": {
+            "all_switch_targets_return": true,
+            "blocks": 24,
+            "classification": "selected_uniform_case",
+            "literal_agreement": true,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "reachable_result_lanes": 4,
+            "result_width": 4,
+            "selected_constant_lanes": 0,
+            "selected_uniform_lanes": 4
+          }
+        },
+        {
+          "count": 1,
+          "observation": {
+            "all_switch_targets_return": true,
+            "blocks": 7,
+            "classification": "selected_default",
+            "literal_agreement": true,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "reachable_result_lanes": 4,
+            "result_width": 4,
+            "selected_constant_lanes": 0,
+            "selected_uniform_lanes": 0
+          }
+        },
+        {
+          "count": 1,
+          "observation": {
+            "all_switch_targets_return": true,
+            "blocks": 7,
+            "classification": "selected_uniform_case",
+            "literal_agreement": true,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "reachable_result_lanes": 4,
+            "result_width": 4,
+            "selected_constant_lanes": 0,
+            "selected_uniform_lanes": 4
+          }
+        },
+        {
+          "count": 1,
+          "observation": {
+            "all_switch_targets_return": true,
+            "blocks": 7,
+            "classification": "unknown_selector",
+            "literal_agreement": false,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "reachable_result_lanes": 4,
+            "result_width": 4,
+            "selected_constant_lanes": 0,
+            "selected_uniform_lanes": 0
+          }
+        }
+      ],
+      "call_visits": 28,
+      "exact_probe_parity": true,
+      "original_target_hits": 0,
+      "other_frontier_visits": {},
+      "selected_constant_case_lanes": 0,
+      "selected_uniform_case_lanes": 8,
+      "terminal_groups": [
+        {
+          "count": 1,
+          "observation": {
+            "path_depth": 0,
+            "reachable_lanes": 1,
+            "root_kind": "global_variable",
+            "trace_storage": "unknown",
+            "typed_pointer_storage": 6
+          }
+        },
+        {
+          "count": 1,
+          "observation": {
+            "path_depth": 0,
+            "reachable_lanes": 1,
+            "root_kind": "global_variable",
+            "trace_storage": 6,
+            "typed_pointer_storage": 6
+          }
+        }
+      ],
+      "terminal_load_visits": 2,
+      "terminal_visits_by_sink_storage": {
+        "other:storage:6": 1,
+        "other:storage:unknown": 1
+      },
+      "unique_call_lanes": 24,
+      "unique_call_results": 6,
+      "unique_callees": 4,
+      "unique_terminal_load_lanes": 2,
+      "unique_terminal_loads": 2
+    },
+    "status": "AUTHORED_OUTPUT_REACHABLE_CALL_FRONTIER_PASS",
+    "validated_vulkan11_modules": 1
+  },
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "call_groups": [
+      {
+        "count": 4,
+        "observation": {
+          "all_switch_targets_return": true,
+          "blocks": 24,
+          "classification": "selected_uniform_case",
+          "literal_agreement": true,
+          "parameters": 1,
+          "pointer_parameters": 1,
+          "reachable_result_lanes": 4,
+          "result_width": 4,
+          "selected_constant_lanes": 0,
+          "selected_uniform_lanes": 4
+        }
+      },
+      {
+        "count": 4,
+        "observation": {
+          "all_switch_targets_return": true,
+          "blocks": 7,
+          "classification": "selected_uniform_case",
+          "literal_agreement": true,
+          "parameters": 1,
+          "pointer_parameters": 1,
+          "reachable_result_lanes": 4,
+          "result_width": 4,
+          "selected_constant_lanes": 0,
+          "selected_uniform_lanes": 4
+        }
+      }
+    ],
+    "call_visits": 80,
+    "device": false,
+    "diagnostic_overlay_edges": 60,
+    "exact_prior_replay": true,
+    "exact_probe_parity": true,
+    "final_output_verified": false,
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "original_target_hits": 0,
+    "other_frontier_visits": {},
+    "prior_run": 48500929607,
+    "production": false,
+    "selected_constant_case_lanes": 0,
+    "selected_uniform_case_lanes": 32,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_REACHABLE_CALL_FRONTIER",
+    "terminal_groups": [
+      {
+        "count": 1,
+        "observation": {
+          "path_depth": 0,
+          "reachable_lanes": 1,
+          "root_kind": "global_variable",
+          "trace_storage": 6,
+          "typed_pointer_storage": 6
+        }
+      },
+      {
+        "count": 1,
+        "observation": {
+          "path_depth": 0,
+          "reachable_lanes": 2,
+          "root_kind": "global_variable",
+          "trace_storage": 6,
+          "typed_pointer_storage": 6
+        }
+      },
+      {
+        "count": 1,
+        "observation": {
+          "path_depth": 1,
+          "reachable_lanes": 2,
+          "root_kind": "formal",
+          "trace_storage": "unknown",
+          "typed_pointer_storage": 7
+        }
+      }
+    ],
+    "terminal_load_visits": 14,
+    "terminal_visits_by_sink_storage": {
+      "position:storage:6": 4,
+      "position:storage:unknown": 8,
+      "varying:storage:6": 2
+    },
+    "unique_call_lanes": 32,
+    "unique_call_results": 8,
+    "unique_callees": 2,
+    "unique_terminal_load_lanes": 5,
+    "unique_terminal_loads": 3
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Join each of eight selected switch-call results to exact typed Uniform root/path/lane and actual matrix target-load keys in immutable 60-edge graph. Calibrate scalar/vector load, construct/extract/copy, selector agreement, foreign root/path, ambiguity and default/unsupported rejection. Isolated call-return lane transfer only after exact binary identity and independent probe parity; 32 selected Uniform return lanes are not yet target matrix hits. Preserve all60 memory edges and baseline. Resolve three terminal loads/five lanes (three Private, two Function formal member lanes), Fma broadcast origin and local call barrier separately. No numerical/visual/game/device proof."
+}
