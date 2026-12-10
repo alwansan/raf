@@ -1,6 +1,8 @@
 // Authored negative controls. Not part of any original player.
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
 using UnityEngine.Rendering;
 
 namespace RaftIndependentProof
@@ -14,7 +16,7 @@ namespace RaftIndependentProof
         int phase;
         float phaseTime;
         float callObservedAt=-1f;
-        bool initial,reported;
+        bool initial,reported,negativeObserved;
         int began,ended,canceled;
         void Log(string state)
         {
@@ -30,9 +32,33 @@ namespace RaftIndependentProof
             button.interactable=true;
             Log("OVERLAY");
         }
+        void ObserveNegative()
+        {
+            if(negativeObserved || phase>1) return;
+            var route=button.GetComponent<RaftProofMenuRoute>();
+            var es=EventSystem.current;
+            var rect=(RectTransform)button.transform;
+            if(!route || !route.BindingExact() || !es || !es.currentInputModule ||
+                !es.currentInputModule.isActiveAndEnabled || Screen.width<=0 || Screen.height<=0) return;
+            var point=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));
+            var data=new PointerEventData(es){position=point,button=PointerEventData.InputButton.Left};
+            var hits=new List<RaycastResult>();es.RaycastAll(data,hits);
+            if(hits.Count==0) return;
+            bool topExact=RaftProofMenuRoute.ExactTopHit(hits,button.gameObject);
+            bool ok=phase==0 ? button.IsInteractable() && overlay.activeInHierarchy &&
+                hits[0].gameObject==overlay && !topExact :
+                !button.IsInteractable() && !overlay.activeInHierarchy && topExact;
+            if(!ok) return;
+            negativeObserved=true;
+            Debug.Log("RAFT_TOUCH_FIXTURE_NEGATIVE run="+runId+" state="+
+                (phase==0?"OVERLAY":"DISABLED")+" binding=true top_hit="+
+                (phase==0?"OVERLAY":"BUTTON")+" interactable="+
+                (phase==0?"true":"false")+" fixture_only=true");
+        }
         void Update()
         {
             if(!initial || reported) return;
+            ObserveNegative();
             for(int i=0;i<Input.touchCount;i++)
             {
                 var t=Input.GetTouch(i);
@@ -49,7 +75,7 @@ namespace RaftIndependentProof
             {
                 button.interactable=false;
                 overlay.SetActive(false);
-                phase=1;phaseTime=now;Log("DISABLED");
+                phase=1;phaseTime=now;negativeObserved=false;Log("DISABLED");
             }
             else if(phase==1 && now-phaseTime>=15f)
             {
