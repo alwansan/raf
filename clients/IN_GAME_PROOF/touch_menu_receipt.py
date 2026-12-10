@@ -19,7 +19,7 @@ BASE=PREFIX+r" run=([0-9]+-[0-9]+) seq=([1-9][0-9]{0,2}) state="
 READY=re.compile(BASE+r"READY x=([0-9]{1,4}) y=([0-9]{1,4}) w=([0-9]{1,4}) h=([0-9]{1,4}) rot=([0-3]) elapsed_ms=([1-9][0-9]{0,12}) binding=true top_hit=true fullscreen=true no_input=true")
 BLOCKED=re.compile(BASE+r"BLOCKED")
 PKG=re.compile(r"com\.alwansan\.raft\.(?:androidtest|proofcanary)")
-FOCUS=re.compile(r"(?m)^\s*mCurrentFocus=Window\{[^{}\r\n]*\bu[0-9]+ ([A-Za-z0-9_.]+)/[^{}\r\n ]+\}\s*$")
+FOCUS=re.compile(r"(?m)^\s*mCurrentFocus=Window\{[^{}\r\n]*\bu0 ([A-Za-z0-9_.]+)/[^{}\r\n ]+\}\s*$")
 
 def focus_exact(text,pkg):
     if not PKG.fullmatch(pkg):return False
@@ -126,7 +126,7 @@ class Controls(unittest.TestCase):
         pkg="com.alwansan.raft.androidtest"
         good="  mCurrentFocus=Window{123 u0 "+pkg+"/.MainActivity}"
         self.assertTrue(focus_exact(good,pkg))
-        for text in ("mCurrentFocus=null",good+"\n"+good,good.replace(pkg,pkg+"2"),good.replace("u0","u1").replace(pkg,"other.app")):
+        for text in ("mCurrentFocus=null",good+"\n"+good,good.replace(pkg,pkg+"2"),good.replace("u0","u1"),good.replace(pkg,"other.app")):
             self.assertFalse(focus_exact(text,pkg))
     def test_uptime(self):
         self.assertEqual(uptime_ms("12.34 20.00\n"),12340)
