@@ -1,5 +1,8 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 output struct source load census PREPARED** [48475205424/job148908958665](https://github.com/alwansan/raf/actions/runs/48475205424), head 20c62202, [receipt](sessions/20261210-volumetric-original-output-struct-source-load-census-prepared.json): ten authored Vulkan1.1 controls intended including exact six-lane struct-to-source mapping, typed local/constant paths, partial store, pointer copy, formal alias, dynamic unknown and nested call barrier. Exact prior local writer replay; classify both source OpLoad roots and first possible memory boundary. Runner48475205361 PASS; actual diagnostic in progress at observation. Preserve 48 diagnostic edges/six opaque wrapper lanes; no new edge or production/game/device/XAPK. G0–G6 open.
+
+
 - **G5/P08 output struct local writer census ACTUAL PASS** [48468779065/job148887414361](https://github.com/alwansan/raf/actions/runs/48468779065), head d7756827, artifact16364287769, [receipt](sessions/20261210-volumetric-original-output-struct-local-writer-census-actual-48468779065.json): five authored Vulkan1.1 controls and independent original/cleanup/runner48468778968 PASS. Six exact typed member writer candidate lanes (4+2) are OpLoad vectors; 4 stores (2 member/2 distinct variables), one nested call, no additional edges. Next certify both source load pointer roots and reaching-store/call boundaries before any aggregate or call-return edge admission. 48 diagnostic edges/6 opaque wrapper lanes retained, no production/game/device/XAPK. G0–G6 open.
 
 
