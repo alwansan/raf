@@ -1444,3 +1444,48 @@ rejects('cleanup_missing','observation_integrity',lambda b,q:q[0].update(cleanup
 assert count==20
 print('RAFT_API_COMPARISON_MODEL_PASS controls=20 synthetic=true gpu=false android=false')
 ```
+
+
+## API30 guest comparison begins; independent Component receipt boundary controls — 10 December 2026 (Baghdad)
+
+- ACTUAL [48361577825/job148882689200](https://github.com/alwansan/raf/actions/runs/48361577825/job/148882689200) attempt2 IN_PROGRESS unchanged head`225c08c029246821465320c37fe77ac642c8ac89`, seven completed successful steps. Step6 native x86_64/ARM64 Vulkan authored canary build and step7 strict successful-build admission passed. Active step8 API30 lavapipe guest comparison; API35, terminal aggregate and cleanup pending. Build admission includes exact two-arm reports/exit0, APK presence, expected single Unity/IL2CPP ABI per APK, hashes; this is not completed Vulkan startup or raster proof. No extra retry.
+- GT [48468779065/job148887414361](https://github.com/alwansan/raf/actions/runs/48468779065/job/148887414361) SUCCESS20/20 head`d77568273e72931cbf231838f60e2a05245981d6`, artifact16364287769 6613B sha256:852e9d0a14408f74617777dabb7c39bf31b68eb05a7fb349bbbc37aa6a0d71ec exact official upload/API, independent authored/original markers and cleanup PASS. Actual five validated Vulkan1.1 authored controls: exact typed member stores 6 candidate lanes; call before stores6; call after stores0; missing vec2 member4; whole struct store0 direct-member candidates. Original exact six terminal lanes, one return owner and local return root, four explicit stores (two distinct-variable, two member), one nested call; both selected member writers exact typed vector OpLoad sources, vec2 skips0/vec4 skips3 instructions before nearest writer, six direct member candidate lanes. Static boundary census only, no aggregate/call-return or new graph edges, previous48 diagnostic edges and six opaque wrapper lanes retained. Exact helper blob`0e3ad095297db77d7f9f516d452116c900cfeec0`. Next locate exact source OpLoad identities, their pointer paths/owners, preceding writes and nested call effects; distinguish member-store boundary from provenance of the loaded value. Keep call/formal/unresolved alias barriers, no inference of numerical/final output equivalence or actual game. No duplicate owner work.
+- IN_GAME_PROOF [48468112570](https://github.com/alwansan/raf/actions/runs/48468112570) still PENDING head`311d0f1fe62d81230f8ec2977fad7083e513767c`, no job/artifact. Same startup concurrency group as active retry. Exact source review: component_android_receipt.py blob`3685c3943a127c3d76efbc25759563251c0c4e57`, runtime fixture`cee35aa42069213cbe39b0183be20c28f3264b7c`, guest script`877ba4d6e89d4d63a76990f8df7ef23dd7271567`. Runtime Update after six seconds emits ten exact case/gate outcomes plus completion, zero receiver callback counters and actual SystemInfo GLES3 flag; same managed producer emits AndroidJava Log and Unity Debug.Log, not independent computation. Parser demands exact ordered cases, one completion, correct run and sampled PID, both tags in each continuous and late snapshot, no malformed/wrong-run rows. Valid fixture-only test, no actual original invocation or renderer proof. Reflection availability and correct behavior on translated IL2CPP remain untested until run.
+- Independent ACTUAL local Python exact classifier boundary controls: extracted EXPECTED through classify from above blob, 2231 bytes, matching remote/local FNV1a adf77be8, SHA256 df80025a70773463390b720877baf155c98007e32187ace069d24bb6a6f83c87; imported exact LINE/RUN regex definitions from guest_receipt.py blob`c5f61941af5dc386ecd94deabf49c98dff7fbdd7`. Executed 12/12 new boundary controls (authored log strings, NOT Android). Valid exact and interleaved channels admitted; one channel, reordered cases, early completion, bool PID, UNAVAILABLE gate rejected. Correct component rows followed by same-PID fatal signal, separate native-unavailable marker, rows outside transport bracket, reversed transport bracket, or unrelated PID noise still admit by component schema. These are deliberate boundary observations, not assertions of a real failure or exploit; parser claims only bounded Component receipt and does not inspect general fatal/transport events. All accepted cases keep original_game/pixel_proof/white_mesh_repair_verified=false. Observed `RAFT_COMPONENT_RECEIPT_BOUNDARY_PASS 12 synthetic=true android=false gpu=false`. Harness git blob`a9dc66f9dfb9393b89c44245dc5125c21106136e` SHA256 365e4b7acdf1d5d8a2d52a2842aabd241578e2807b4fbf1ed14af44357717969. No owner parser edits.
+- Decision: when actual Component receipt arrives, preserve strict ten-case evidence; join with existing platform/lifecycle/transport evidence without assuming duplicate channels or snapshots are independent calculations, require bounded run, ABI, PID, expected graphics API and actual success markers, report contradictory fatal/native-unavailable signals separately and avoid full process-stability claim from sparse sampled PID. Do not infer bracket temporal order from counts alone, or actual GPU identity from requested emulator backend. No original build-copy integration until real fixture admission.
+- WM unchanged latest actual additive48427766061; indexed Vulkan and case10 still unrun. Lab CI unchanged; local python3 available but adb, spirv-as and /dev/kvm absent. Lab-only README checkpoint; no cross-branch edits, additional reruns, original acquisition, native ARM64, production switch or XAPK. Artifacts ZIP unopened.
+
+### Reproduce independent Component receipt controls
+Extract exact EXPECTED through classify from pinned component_android_receipt.py, with exact imported LINE/RUN regex. Then run:
+
+```python
+run='123-2';pid=123
+def line(tag,msg,p=pid): return f'12-10 01:02:03.004 {p} 124 I {tag} : {msg}'
+def msg(s): return f'RAFT_PROOF_COMPONENT_ANDROID run={run} {s}'
+def rows(tag):
+    return [line(tag,msg(f'case={case} gate={gate}')) for case,gate in EXPECTED]+[line(tag,msg('complete=true cases=10 zero_calls=true gles=true'))]
+a,b=map(rows,TAGS);full=a+b
+count=0
+def check(name,lines,expected,p1=pid,p2=pid):
+    global count
+    q=classify('\n'.join(lines),run,p1,p2)
+    assert q['admitted'] is expected,(name,q)
+    assert not (q['original_game'] or q['pixel_proof'] or q['white_mesh_repair_verified'])
+    count+=1;print('PASS',name)
+check('dual_exact',full,True)
+check('interleaved_channels',[x for pair in zip(a,b) for x in pair],True)
+check('one_channel_only',a,False)
+check('per_channel_reorder',[a[1],a[0],*a[2:],*b],False)
+check('early_done',[a[-1],*a[:-1],*b],False)
+check('wrong_type_pid',full,False,True,True)
+check('unavailable_case',[a[0].replace('gate=EXACT','gate=UNAVAILABLE'),*a[1:],*b],False)
+check('same_pid_fatal_after_completion_is_outside_component_schema',full+[line('AndroidRuntime','FATAL EXCEPTION: main')],True)
+check('same_pid_native_unavailable_marker_outside_schema',full+[line('Unity',f'RAFT_PROOF_COMPONENT_NATIVE_UNAVAILABLE run={run}')],True)
+start=line('RaftProofTransport',f'RAFT_PROOF_TRANSPORT run={run} arm=GLES',999)
+end=line('RaftProofTransport',f'RAFT_PROOF_TRANSPORT_END run={run} arm=GLES',999)
+check('component_rows_outside_transport_bracket',full+[start,end],True)
+check('reversed_transport_bracket',[end,*full,start],True)
+check('foreign_pid_component_noise',full+[line('Unity',msg('case=VALID gate=UNAVAILABLE'),999)],True)
+assert count==12
+print('RAFT_COMPONENT_RECEIPT_BOUNDARY_PASS',count,'synthetic=true android=false gpu=false')
+```
