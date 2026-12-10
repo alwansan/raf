@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 from tools.white_mesh_batch import wm02_case2_binding_inventory as inventory
 from scripts.a12_shader_parameter_decode import parse_parameter_blob
-from tools.white_mesh_batch.wm02_metadata_structure import compare_selected
+from tools.white_mesh_batch.wm02_metadata_structure import compare_selected,blob_digest_census
 
 need=inventory.need;load=inventory.load;router=inventory.router
 MAX=4096
@@ -133,8 +133,9 @@ def blob_groups(layout):
     binds=[(name(r["name"]),raw_binding_index(r["index"])) for r in array(layout["resources"]) if r["kind"]==1]
     return groups,binds
 
-def selected_tables(pas,lane,projected_key,names,entries,stage):
+def selected_tables(pas,lane,projected_key,names,entries,stage,*,blob_digests=None):
     need(stage in ("Vertex","Fragment"))
+    need(blob_digests is None or (type(blob_digests) is list and not blob_digests))
     # Combined player tables may contain both modules. Keep their provenance
     # explicit rather than counting the same rows as independent stage tables.
     prog=pas["progVertex" if stage=="Vertex" else "progFragment"]
@@ -149,14 +150,15 @@ def selected_tables(pas,lane,projected_key,names,entries,stage):
     for bucket,ordinal,row in rows:
         raw_key=next(iter(router.base.lookup([(bucket,ordinal,row)],names,entries)))
         if router.strip.projected(lane,raw_key)!=frozenset(projected_key):continue
-        extra=[];extra_binds=[];blob=False
+        extra=[];extra_binds=[];blob=False;digest=None
         if bucket is not None and indices:
             ix=indices[bucket][ordinal];need(type(ix) is int and 0<=ix<len(entries))
-            private={};parse_parameter_blob(entries[ix][1],private_layout=private)
-            extra,extra_binds=blob_groups(private);blob=True
+            private={};parsed_blob=parse_parameter_blob(entries[ix][1],private_layout=private)
+            extra,extra_binds=blob_groups(private);blob=True;digest=parsed_blob["record_sha256"]
         elif row.get("m_Parameters"):
             raise ValueError("inline_parameter_schema")
         selected.append(dict(common=common,variant=extra,common_bindings=bindings,variant_bindings=extra_binds,blob_parsed=blob))
+        if blob_digests is not None:blob_digests.append(digest)
     need(0<len(selected)<=240)
     return selected,fallback
 
@@ -225,12 +227,14 @@ def audit_selected(refs,packet,rp,parsed,entries,material,i,k,*,retained_structu
     for j,stage in enumerate(("Vertex","Fragment")):
         ref=refs[j];prior=old["stages"][j]["uniforms"]
         checked(stage.lower()+"_reflection_census",lambda:need(inventory.uniform_census(ref,numeric,slots)==prior))
-        tables,fallback=checked(stage.lower()+"_selected_tables",selected_tables,pas,lane,k,parsed["m_KeywordNames"],entries,stage)
+        blob_digests=[] if retained_structure else None
+        tables,fallback=checked(stage.lower()+"_selected_tables",selected_tables,pas,lane,k,parsed["m_KeywordNames"],entries,stage,blob_digests=blob_digests)
         rows=[checked(stage.lower()+"_table_census",census,ref,t,numeric,slots,declared) for t in tables]
         row=dict(stage=stage,selected_metadata_tables=len(tables),opposite_stage_table_fallback=fallback,
             all_table_censuses_exact=all(x==rows[0] for x in rows),table_censuses=rows)
         if retained_structure:
             row["retained_structure"]=checked(stage.lower()+"_table_structure",compare_selected,tables)
+            row["retained_structure"]["variant_blob_digest_census"]=checked(stage.lower()+"_table_structure",blob_digest_census,blob_digests)
         results.append(row)
     return dict(status=STATUS,selected_pair_authenticated=True,declared_property_rows=16,stages=results,
         original_source_numeric_metadata_compared=False,actual_gpu_descriptor_values_verified=False,
