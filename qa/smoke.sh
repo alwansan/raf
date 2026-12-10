@@ -3,6 +3,20 @@ set -euo pipefail
 mkdir -p evidence
 exec > >(tee evidence/runner.log) 2>&1
 phase=setup
+# Keep command stdout intact for existing install, launch and pixel gates.
+# Exit 124 can also be returned by adb itself; do not infer timeout from it alone.
+adb_phase() {
+  local label=$1 limit=$2 rc=0
+  shift 2
+  printf 'RAFT_QA_ADB_BEGIN stage=%s\n' "$label" >&2
+  if timeout -k 2s "$limit" adb "$@"; then
+    rc=0
+  else
+    rc=$?
+  fi
+  printf 'RAFT_QA_ADB_END stage=%s rc=%s\n' "$label" "$rc" >&2
+  return "$rc"
+}
 cleanup() {
   local rc=$?
   printf "phase=%s\nexit=%s\n" "$phase" "$rc" > evidence/result.txt
@@ -104,42 +118,52 @@ if (( booted != 1 )); then
   exit 2
 fi
 echo 'Android reported sys.boot_completed=1'
-guest=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')
+phase=guest-properties
+guest=$(adb_phase primary_abi 15s shell getprop ro.product.cpu.abi | tr -d '\r')
 [[ "$guest" == "$abi" ]]
-{ uname -m; adb shell getprop ro.build.fingerprint; adb shell getprop ro.build.version.sdk; adb shell getprop ro.product.cpu.abilist; adb shell wm size; adb shell pm list features | grep -i vulkan || true; } > evidence/device.txt
-timeout 15 adb shell cmd gpu vkjson > evidence/vulkan-reported.json 2>&1 || true
-adb shell settings put global window_animation_scale 0
-adb shell settings put global transition_animation_scale 0
-adb shell settings put global animator_duration_scale 0
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell wm dismiss-keyguard
+sdk=$(adb_phase sdk 15s shell getprop ro.build.version.sdk | tr -d '\r')
+[[ "$sdk" == 35 ]]
+{ uname -m; adb_phase fingerprint 15s shell getprop ro.build.fingerprint; printf '%s\n' "$sdk"; adb_phase abi_list 15s shell getprop ro.product.cpu.abilist; adb_phase display_size 15s shell wm size; adb_phase reported_features 15s shell pm list features | grep -i vulkan || true; } > evidence/device.txt
+# Optional capability census; does not admit actual Vulkan execution.
+adb_phase reported_vulkan 15s shell cmd gpu vkjson > evidence/vulkan-reported.json || true
+phase=guest-setup
+adb_phase window_animation 15s shell settings put global window_animation_scale 0
+adb_phase transition_animation 15s shell settings put global transition_animation_scale 0
+adb_phase animator_duration 15s shell settings put global animator_duration_scale 0
+adb_phase wakeup 15s shell input keyevent KEYCODE_WAKEUP
+adb_phase dismiss_keyguard 15s shell wm dismiss-keyguard
 phase=install
-adb install "$tmp/fixture.apk" | tee evidence/install.txt
+adb_phase install 120s install "$tmp/fixture.apk" | tee evidence/install.txt
 tr -d '\r' < evidence/install.txt | grep -Fx Success
-adb logcat -c
+phase=launch
+adb_phase logcat_clear 15s logcat -c
 launch_args=()
 if [[ "${CAPTURE_VIDEO:-false}" == true ]]; then
   launch_args=(--ez capture_video true)
 fi
-adb shell am start -W -n org.raft.qa.fixture/.Probe "${launch_args[@]}" | tee evidence/launch.txt
+adb_phase launch 30s shell am start -W -n org.raft.qa.fixture/.Probe "${launch_args[@]}" | tee evidence/launch.txt
 grep -qi '^Status: ok' evidence/launch.txt
 wait_frame() {
   for i in {1..25}; do
-    adb logcat -d -s RaftQaFixture:I > "$tmp/frame.log"
+    adb_phase frame_log 8s logcat -d -s RaftQaFixture:I > "$tmp/frame.log"
     grep -Fq "$1" "$tmp/frame.log" && return
     sleep 1
   done
   return 1
 }
-phase=screenshot
+phase=baseline-frame
 wait_frame FRAME_BASELINE
+phase=screenshot
 python3 -m venv "$tmp/venv"
 "$tmp/venv/bin/python" -m pip -q install 'Pillow==11.3.0'
 "$tmp/venv/bin/python" qa/test_capture_frame.py
 "$tmp/venv/bin/python" qa/capture_frame.py baseline
 read -r x y < <("$tmp/venv/bin/python" -c 'from PIL import Image; i=Image.open("evidence/baseline.png"); print(i.width//2, i.height//2)')
-adb shell input tap "$x" "$y"
+phase=tap
+adb_phase tap 15s shell input tap "$x" "$y"
+phase=flipped-frame
 wait_frame FRAME_FLIPPED
+phase=pixel-verification
 "$tmp/venv/bin/python" qa/capture_frame.py tapped
 "$tmp/venv/bin/python" qa/check_pixels.py
 grep -F 'GL_RENDERER=' "$tmp/frame.log" > evidence/gles-renderer.txt
