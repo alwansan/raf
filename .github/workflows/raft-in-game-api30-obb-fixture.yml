@@ -1,0 +1,52 @@
+name: RAFT independent API30 OBB transport fixture
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-api30-obb-fixture.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-api30-obb-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fixture:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF/integrated-menu
+            clients/IN_GAME_PROOF/actual-48492864408.json
+      - name: Gate exact original failure and authored-only inputs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48492864408.json)" = 23eeaed8dca13bf0e1642dcfeb9741b8610ac2c0
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_obb_stage.sh)" = 1b604433f9b545dbe13889fe083fa53c7bccbcdf
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/ObbFixtureActivity.java)" = 6618ecce1bd8ae34690dcb5b0df15231d1cc71b8
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/obb_fixture_guest.sh)" = 3a5953b80de7656cb56021e73de424893d442935
+          bash -n clients/IN_GAME_PROOF/integrated-menu/private_obb_stage.sh
+          bash -n clients/IN_GAME_PROOF/integrated-menu/obb_fixture_guest.sh
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-48492864408.json').read_text())
+          assert q['run_id']==48492864408 and q['first_failed_step']==29
+          assert q['native']['android_native_result_success'] and q['component']['exact_component_annotation']
+          assert q['platform']['android_api']==30 and q['platform']['installed_primary_abi']=='arm64-v8a'
+          assert q['pkg']['obb_bytes']==2328107340 and q['failure']=={'phase':'obb_directory','exit_code':1,'error':'PERMISSION_DENIED','original_launch_reached':False,'obb_pushed':False}
+          assert not q['game_runtime'] and not q['white_mesh_repair_verified']
+          assert not Path('Raft').exists()
+          print('RAFT_OBB_FIXTURE_NEED actual_permission_denied=true original_build_pass=true original_source_absent=true')
+          PY
+      - name: Verify exact full-size authored OBB placement and nonprivileged app read
+        run: timeout --kill-after=30s 2900s bash clients/IN_GAME_PROOF/integrated-menu/obb_fixture_guest.sh
+      - name: Remove test key, authored packages, payloads and guest
+        if: always()
+        run: |
+          timeout --kill-after=5s 15s adb -s emulator-5554 emu kill >/dev/null 2>&1 || true
+          sudo rm -rf "$RUNNER_TEMP/obb-fixture-private"
