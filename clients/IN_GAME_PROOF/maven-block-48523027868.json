@@ -1,0 +1,54 @@
+{
+  "run_id": 48523027868,
+  "job_id": 149070440853,
+  "head_sha": "6aed5241c21aa17164cebd66cd67e521125f51d4",
+  "conclusion": "failure",
+  "first_failed_step": 5,
+  "obb_gate_pass": true,
+  "translation_tools_pass": true,
+  "host_maven_rows": [
+    {
+      "timestamp": "2026-12-10T10:16:02.0051265Z",
+      "repository": "google_maven",
+      "attempt": 1,
+      "curl_exit": 0,
+      "http": 200
+    },
+    {
+      "timestamp": "2026-12-10T10:16:02.0388178Z",
+      "repository": "maven_central",
+      "attempt": 1,
+      "curl_exit": 0,
+      "http": 429
+    },
+    {
+      "timestamp": "2026-12-10T10:16:07.1077445Z",
+      "repository": "maven_central",
+      "attempt": 2,
+      "curl_exit": 0,
+      "http": 429
+    },
+    {
+      "timestamp": "2026-12-10T10:16:17.1396020Z",
+      "repository": "maven_central",
+      "attempt": 3,
+      "curl_exit": 0,
+      "http": 429
+    },
+    {
+      "timestamp": "2026-12-10T10:16:17.1777242Z",
+      "repository": "gradle_plugin_portal",
+      "attempt": 1,
+      "curl_exit": 0,
+      "http": 200
+    }
+  ],
+  "retry_after_header_observed": false,
+  "failure": "MAVEN_CENTRAL_HTTP_429",
+  "original_acquisition_reached": false,
+  "native_build_reached": false,
+  "guest_reached": false,
+  "artifact_count": 0,
+  "cleanup": true,
+  "white_mesh_repair_verified": false
+}
