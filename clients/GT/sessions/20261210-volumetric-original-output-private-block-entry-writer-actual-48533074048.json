@@ -1,0 +1,885 @@
+{
+  "date": "2026-12-10",
+  "status": "PASS_ORIGINAL_PRIVATE_BLOCK_ENTRY_WRITER",
+  "run": 48533074048,
+  "job": 149105224577,
+  "head": "52d65c4390c1d0630c539690862f959ac3c6a9e2",
+  "conclusion": "success",
+  "artifact": 16400521213,
+  "artifact_digest": "sha256:8dade2eb3033fcdc59a7526cf0fefcdb261717e63b46f7ba833628d1e829e7d7",
+  "prepared_receipt": "clients/GT/sessions/20261210-volumetric-original-output-private-block-entry-writer-prepared.json",
+  "source_blob": "251f97383f371c1de0e34d7b1836463fcc802446",
+  "workflow_blob": "1f2fd132d3d3502a0d5db8d7f68ef29facde3f2b",
+  "prior_run": 48529876342,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48533073962,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48533073964,
+  "plan_guard_job": 149105223740,
+  "plan_guard_tests": 11,
+  "actual_observed": true,
+  "authored": {
+    "cases": {
+      "conditional_arm": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 4,
+              "decision": "non_unconditional_predecessor",
+              "hops": 0,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "non_unconditional_predecessor": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "cross_function": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 1,
+              "decision": "helper_entry_boundary",
+              "hops": 0,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 0,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 1,
+              "owner_is_entry": false,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "helper_entry_boundary": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "distinct_root": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 1,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "exact_cross_block_writer",
+              "hops": 1,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 1,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstant",
+              "writer_lane_exact": true,
+              "writer_width": 1
+            }
+          }
+        ],
+        "partition": {
+          "exact_cross_block_writer": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "dynamic_store": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "block_count": 2,
+              "decision": "unresolved_store",
+              "hops": 0,
+              "initial_boundary": "unresolved_store",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 4,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "unresolved_store": 4
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 4,
+        "private_loads": 1,
+        "private_visits": 4,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 4
+        }
+      },
+      "hop_bound": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 6,
+              "decision": "hop_bound",
+              "hops": 4,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "hop_bound": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "initializer_only": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 1,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "entry_initializer_candidate",
+              "hops": 1,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": true,
+              "initializer_typed": true,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "entry_initializer_candidate": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "join": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 4,
+              "decision": "multiple_predecessors",
+              "hops": 0,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 2,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "multiple_predecessors": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "latest_store": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 1,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "exact_cross_block_writer",
+              "hops": 1,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstant",
+              "writer_lane_exact": true,
+              "writer_width": 1
+            }
+          }
+        ],
+        "partition": {
+          "exact_cross_block_writer": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "loop_header": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 4,
+              "decision": "multiple_predecessors",
+              "hops": 0,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 2,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "multiple_predecessors": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "no_store": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "entry_without_writer",
+              "hops": 1,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "entry_without_writer": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "opaque_call": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "call_barrier",
+              "hops": 0,
+              "initial_boundary": "call_barrier",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "call_barrier": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "opaque_memory": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "opaque_instruction",
+              "hops": 0,
+              "initial_boundary": "opaque_instruction",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": null,
+              "writer_lane_exact": false,
+              "writer_width": null
+            }
+          }
+        ],
+        "partition": {
+          "opaque_instruction": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "partial_alias": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 3,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 3,
+            "observation": {
+              "block_count": 2,
+              "decision": "exact_cross_block_writer",
+              "hops": 1,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 2,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 4,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstantComposite",
+              "writer_lane_exact": true,
+              "writer_width": 4
+            }
+          },
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "partial_covering_store",
+              "hops": 0,
+              "initial_boundary": "covering_store",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 4,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstant",
+              "writer_lane_exact": false,
+              "writer_width": 1
+            }
+          }
+        ],
+        "partition": {
+          "exact_cross_block_writer": 3,
+          "partial_covering_store": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 4,
+        "private_loads": 1,
+        "private_visits": 4,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 4
+        }
+      },
+      "same_block": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 0,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "same_block_store",
+              "hops": 0,
+              "initial_boundary": "covering_store",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstant",
+              "writer_lane_exact": true,
+              "writer_width": 1
+            }
+          }
+        ],
+        "partition": {
+          "same_block_store": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "scalar": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 1,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 2,
+              "decision": "exact_cross_block_writer",
+              "hops": 1,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstant",
+              "writer_lane_exact": true,
+              "writer_width": 1
+            }
+          }
+        ],
+        "partition": {
+          "exact_cross_block_writer": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "two_hops": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 1,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "block_count": 3,
+              "decision": "exact_cross_block_writer",
+              "hops": 2,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 1,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstant",
+              "writer_lane_exact": true,
+              "writer_width": 1
+            }
+          }
+        ],
+        "partition": {
+          "exact_cross_block_writer": 1
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 1,
+        "private_loads": 1,
+        "private_visits": 1,
+        "terminal_lanes": 1,
+        "terminal_visits": 1,
+        "visits_by_sink": {
+          "position": 1
+        }
+      },
+      "vector": {
+        "additional_memory_edges": 0,
+        "call_lanes_preserved": 0,
+        "call_visits_preserved": 0,
+        "cross_block_writer_candidates": 4,
+        "diagnostic_overlay_edges": 0,
+        "entry_initializer_candidates": 0,
+        "exact_frontier_identity": true,
+        "exact_input_lanes": 0,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "block_count": 2,
+              "decision": "exact_cross_block_writer",
+              "hops": 1,
+              "initial_boundary": "entry_without_writer",
+              "initial_predecessors": 1,
+              "initial_skipped": 0,
+              "initializer_declared": false,
+              "initializer_typed": false,
+              "load_width": 4,
+              "owner_call_sites": 0,
+              "owner_is_entry": true,
+              "writer_definition": "OpConstantComposite",
+              "writer_lane_exact": true,
+              "writer_width": 4
+            }
+          }
+        ],
+        "partition": {
+          "exact_cross_block_writer": 4
+        },
+        "prior_edges": 0,
+        "prior_graph_unchanged": true,
+        "private_lanes": 4,
+        "private_loads": 1,
+        "private_visits": 4,
+        "terminal_lanes": 4,
+        "terminal_visits": 4,
+        "visits_by_sink": {
+          "position": 4
+        }
+      }
+    },
+    "controls": 17,
+    "max_hops": 4,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "status": "AUTHORED_PRIVATE_BLOCK_ENTRY_WRITER_PASS",
+    "validated_vulkan11_modules": 17
+  },
+  "observed": {
+    "XAPK": false,
+    "additional_memory_edges": 0,
+    "call_lanes_preserved": 32,
+    "call_visits_preserved": 80,
+    "complete_call_effect_proven": false,
+    "cross_block_writer_candidates": 0,
+    "device": false,
+    "diagnostic_overlay_edges": 62,
+    "entry_initializer_candidates": 0,
+    "exact_frontier_identity": true,
+    "exact_input_lanes": 2,
+    "exact_prior_replay": true,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "count": 2,
+        "observation": {
+          "block_count": 1,
+          "decision": "helper_entry_boundary",
+          "hops": 0,
+          "initial_boundary": "entry_without_writer",
+          "initial_predecessors": 0,
+          "initial_skipped": 10,
+          "initializer_declared": false,
+          "initializer_typed": false,
+          "load_width": 2,
+          "owner_call_sites": 1,
+          "owner_is_entry": false,
+          "writer_definition": null,
+          "writer_lane_exact": false,
+          "writer_width": null
+        }
+      },
+      {
+        "count": 1,
+        "observation": {
+          "block_count": 1,
+          "decision": "helper_entry_boundary",
+          "hops": 0,
+          "initial_boundary": "entry_without_writer",
+          "initial_predecessors": 0,
+          "initial_skipped": 12,
+          "initializer_declared": false,
+          "initializer_typed": false,
+          "load_width": 4,
+          "owner_call_sites": 1,
+          "owner_is_entry": false,
+          "writer_definition": null,
+          "writer_lane_exact": false,
+          "writer_width": null
+        }
+      }
+    ],
+    "max_hops": 4,
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "partition": {
+      "helper_entry_boundary": 3
+    },
+    "prior_edges": 60,
+    "prior_exact_uniform_lanes": 32,
+    "prior_graph_unchanged": true,
+    "prior_run": 48529876342,
+    "private_lanes": 3,
+    "private_loads": 2,
+    "private_visits": 6,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_BLOCK_ENTRY_WRITER",
+    "terminal_lanes": 5,
+    "terminal_visits": 14,
+    "visits_by_sink": {
+      "position": 4,
+      "varying": 2
+    }
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Calibrate and inspect the exact unique caller site of each of the two single-block helper owners. For the three Private lanes, join callee entry to caller pre-call boundary only under typed call identity, single site, no recursion, pointer alias and memory-effect guards. Classify same-block reaching whole-root store, previous call barrier, entry or ambiguous predecessor; separately trace Fma source provenance. Preserve isolated62 edges, two exact vertex Input coordinates and all32 Uniform projections. Do not admit additional edges until independently verified transfer. No numeric/visual/game/device/XAPK proof; G0–G6 open."
+}
