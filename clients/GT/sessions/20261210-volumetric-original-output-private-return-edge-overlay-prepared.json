@@ -15,5 +15,83 @@
   "production": false,
   "device": false,
   "XAPK": false,
-  "all_gates_open": true
+  "all_gates_open": true,
+  "head": "0dc280db0d35afc99f5508880365ae6761d1f7d3",
+  "run": 48495156556,
+  "job": 148975506678,
+  "plan_guard": 48495156675,
+  "runner_guard": 48495156470,
+  "observations_at_dispatch": [
+    {
+      "run": 48495156556,
+      "jobs": [
+        {
+          "job": 148975506678,
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 48495156675,
+      "jobs": [
+        {
+          "job": 148975506449,
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 48495156470,
+      "jobs": [
+        {
+          "job": 148975506419,
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify pinned OS images and bounded LFS usage",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
