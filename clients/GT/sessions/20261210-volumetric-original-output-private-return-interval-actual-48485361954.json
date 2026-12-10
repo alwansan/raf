@@ -1,0 +1,572 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_PRIVATE_RETURN_INTERVAL",
+  "head": "06e2e7843e7faee04fd33b0f174ebae13f53530b",
+  "run": 48485361954,
+  "job": 148942768693,
+  "artifact": 16372565932,
+  "conclusion": "success",
+  "runner_guard": 48485361899,
+  "runner_guard_pass": true,
+  "plan_guard": 48485361920,
+  "plan_guard_pass": true,
+  "plan_guard_tests": 11,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "8f41d29fc85990871e591a2dd1d827083c6be378",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "candidate_lanes": 4,
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 48,
+    "exact_prior_replay": true,
+    "final_output_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "prior_run": 48481607382,
+    "production": false,
+    "rows": [
+      {
+        "callee_tail": {
+          "counts": {
+            "calls": 8,
+            "known_no_write": 27,
+            "opaque_stores": 0,
+            "same_root_stores": 0,
+            "typed_disjoint_stores": 16,
+            "unclassified": 1
+          },
+          "instructions": 52,
+          "no_write_candidate": false
+        },
+        "caller_interval": {
+          "counts": {
+            "calls": 0,
+            "known_no_write": 2,
+            "opaque_stores": 0,
+            "same_root_stores": 0,
+            "typed_disjoint_stores": 1,
+            "unclassified": 0
+          },
+          "instructions": 3,
+          "no_write_candidate": true
+        },
+        "candidate_lanes": 0,
+        "nested_call_groups": [
+          {
+            "observation": {
+              "blocks": 24,
+              "direct_calls": 0,
+              "direct_disjoint_stores": 0,
+              "direct_opaque_stores": 0,
+              "direct_same_root_stores": 0,
+              "direct_stores": 0,
+              "parameters": 1,
+              "pointer_parameters": 1,
+              "return_shape": "float32_vector"
+            },
+            "sites": 4
+          },
+          {
+            "observation": {
+              "blocks": 7,
+              "direct_calls": 0,
+              "direct_disjoint_stores": 0,
+              "direct_opaque_stores": 0,
+              "direct_same_root_stores": 0,
+              "direct_stores": 0,
+              "parameters": 1,
+              "pointer_parameters": 1,
+              "return_shape": "float32_vector"
+            },
+            "sites": 4
+          }
+        ],
+        "width": 2,
+        "writer_definition": "OpLoad"
+      },
+      {
+        "callee_tail": {
+          "counts": {
+            "calls": 0,
+            "known_no_write": 0,
+            "opaque_stores": 0,
+            "same_root_stores": 0,
+            "typed_disjoint_stores": 0,
+            "unclassified": 0
+          },
+          "instructions": 0,
+          "no_write_candidate": true
+        },
+        "caller_interval": {
+          "counts": {
+            "calls": 0,
+            "known_no_write": 0,
+            "opaque_stores": 0,
+            "same_root_stores": 0,
+            "typed_disjoint_stores": 0,
+            "unclassified": 0
+          },
+          "instructions": 0,
+          "no_write_candidate": true
+        },
+        "candidate_lanes": 4,
+        "nested_call_groups": [],
+        "width": 4,
+        "writer_definition": "OpExtInst"
+      }
+    ],
+    "status": "OBSERVED_ORIGINAL_OUTPUT_PRIVATE_RETURN_INTERVAL"
+  },
+  "calibration": {
+    "cases": {
+      "caller_disjoint": {
+        "candidate_lanes": 6,
+        "rows": [
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 2,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 2,
+                "unclassified": 0
+              },
+              "instructions": 3,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 2,
+            "nested_call_groups": [],
+            "width": 2,
+            "writer_definition": "OpConstantComposite"
+          },
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 1,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 4,
+            "nested_call_groups": [],
+            "width": 4,
+            "writer_definition": "OpExtInst"
+          }
+        ]
+      },
+      "nested_distinct_root": {
+        "candidate_lanes": 4,
+        "rows": [
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 1,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 3,
+              "no_write_candidate": false
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 2,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 0,
+            "nested_call_groups": [
+              {
+                "observation": {
+                  "blocks": 1,
+                  "direct_calls": 0,
+                  "direct_disjoint_stores": 1,
+                  "direct_opaque_stores": 0,
+                  "direct_same_root_stores": 0,
+                  "direct_stores": 1,
+                  "parameters": 0,
+                  "pointer_parameters": 0,
+                  "return_shape": "void"
+                },
+                "sites": 1
+              }
+            ],
+            "width": 2,
+            "writer_definition": "OpConstantComposite"
+          },
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 4,
+            "nested_call_groups": [],
+            "width": 4,
+            "writer_definition": "OpExtInst"
+          }
+        ]
+      },
+      "nested_same_root": {
+        "candidate_lanes": 4,
+        "rows": [
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 1,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 3,
+              "no_write_candidate": false
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 2,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 0,
+            "nested_call_groups": [
+              {
+                "observation": {
+                  "blocks": 1,
+                  "direct_calls": 0,
+                  "direct_disjoint_stores": 0,
+                  "direct_opaque_stores": 0,
+                  "direct_same_root_stores": 1,
+                  "direct_stores": 1,
+                  "parameters": 0,
+                  "pointer_parameters": 0,
+                  "return_shape": "void"
+                },
+                "sites": 1
+              }
+            ],
+            "width": 2,
+            "writer_definition": "OpConstantComposite"
+          },
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 4,
+            "nested_call_groups": [],
+            "width": 4,
+            "writer_definition": "OpExtInst"
+          }
+        ]
+      },
+      "post_call": {
+        "candidate_lanes": 4,
+        "rows": [
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 1,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 3,
+              "no_write_candidate": false
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 2,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 0,
+            "nested_call_groups": [
+              {
+                "observation": {
+                  "blocks": 1,
+                  "direct_calls": 0,
+                  "direct_disjoint_stores": 0,
+                  "direct_opaque_stores": 0,
+                  "direct_same_root_stores": 0,
+                  "direct_stores": 0,
+                  "parameters": 0,
+                  "pointer_parameters": 0,
+                  "return_shape": "void"
+                },
+                "sites": 1
+              }
+            ],
+            "width": 2,
+            "writer_definition": "OpConstantComposite"
+          },
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 4,
+            "nested_call_groups": [],
+            "width": 4,
+            "writer_definition": "OpExtInst"
+          }
+        ]
+      },
+      "shared_clamp": {
+        "candidate_lanes": 4,
+        "rows": [
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 1
+              },
+              "instructions": 2,
+              "no_write_candidate": false
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 2,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 0,
+            "nested_call_groups": [],
+            "width": 2,
+            "writer_definition": "OpConstantComposite"
+          },
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 4,
+            "nested_call_groups": [],
+            "width": 4,
+            "writer_definition": "OpExtInst"
+          }
+        ]
+      },
+      "shared_fma": {
+        "candidate_lanes": 6,
+        "rows": [
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 2,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 1,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 1,
+                "unclassified": 0
+              },
+              "instructions": 2,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 2,
+            "nested_call_groups": [],
+            "width": 2,
+            "writer_definition": "OpConstantComposite"
+          },
+          {
+            "callee_tail": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "caller_interval": {
+              "counts": {
+                "calls": 0,
+                "known_no_write": 0,
+                "opaque_stores": 0,
+                "same_root_stores": 0,
+                "typed_disjoint_stores": 0,
+                "unclassified": 0
+              },
+              "instructions": 0,
+              "no_write_candidate": true
+            },
+            "candidate_lanes": 4,
+            "nested_call_groups": [],
+            "width": 4,
+            "writer_definition": "OpExtInst"
+          }
+        ]
+      }
+    },
+    "original_edges_admitted": false,
+    "original_read": false,
+    "status": "AUTHORED_OUTPUT_PRIVATE_RETURN_INTERVAL_PASS",
+    "validated_vulkan11": 6
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
