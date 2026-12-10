@@ -158,6 +158,48 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/menu_route_receipt.py)" = 74f0909ccea847b4721b57913654198b2b41ba7a
           test "$(git hash-object clients/IN_GAME_PROOF/owner_startup_receipt.py)" = cc0b4498b063a8f10b00bc535d1b788a69473118
           test "$(git hash-object clients/IN_GAME_PROOF/private_guest_smoke.sh)" = 0e1569634988ccb38bbdaf8aeb0e96cc578d44bd
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs)" = 1f7c41580e43d126a922e3509857e4a020387ccb
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs)" = 656fc6d932da22ee03d959735ef8cea41c9387fd
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteIntegratedProbe.cs)" = 408889f8eec30646836b92eb99743e82d8862cc8
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs)" = fc291ace1d471b3f30da0e641c9df0077338bc79
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs)" = a0501de277d4bf664c5ad8fb682a0383040fae89
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs)" = 70a82d23402bde9db24aa8f1949b19c9818a944e
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs)" = d06e87ac683a59b7aa83e52e280ae90588f0fe66
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_native_editor.sh)" = f8492eb9306b712a0053f3a673703748f40545d5
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_guest_smoke.sh)" = d0b9731e40fa51f5749e8ad73f3860374cd13a45
+          test "$(git hash-object clients/IN_GAME_PROOF/private_menu_audit_tools.sh)" = f6ce2b50bd299807a1f7a3353caeb8361c6ce1ba
+          test "$(git hash-object clients/IN_GAME_PROOF/private_canary_maven_probe.sh)" = e5653c50ebde4453ee59f5adfd7aea4b9bd18ed2
+          test "$(git hash-object clients/IN_GAME_PROOF/menu-original-object-48421731584.json)" = fbf8e4a00659d7a4520911997ac263bfb1130409
+          test "$(git hash-object clients/IN_GAME_PROOF/component-android-48488629785.json)" = b96d51c50dd345154a9c07d94e6505ce85577485
+          test "$(git hash-object clients/IN_GAME_PROOF/menu-integrated-48491389694.json)" = 8b28567373dd862b376e2f133a240a31ec974816
+          test "$(git hash-object clients/IN_GAME_PROOF/vulkan-api-compare-48361577825-2.json)" = 6259bc592fd087254261024160223415e9f21ecd
+          for script in integrated-menu/private_native_editor.sh integrated-menu/private_guest_smoke.sh private_menu_audit_tools.sh private_canary_maven_probe.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('clients/IN_GAME_PROOF')
+          def load(name): return json.loads((root/name).read_text())
+          original=load('menu-original-object-48421731584.json')
+          assert original['conclusion']=='success' and original['object']['admitted']
+          assert original['object']['object']==[{'assignable':True,'compatible':1,'gate':'EXACT_OBJECT_SIGNATURE','named':1,'original_script':True,'scope':'SAME_SCENE','type':'COMPONENT','unity_exact':True}]
+          assert not original['object']['event_invoked'] and not original['game_runtime']
+          android=load('component-android-48488629785.json')
+          assert android['run_id']==48488629785 and android['component']['admitted'] and android['fixture_only'] and not android['original_game']
+          assert android['platform']['primary_abi_exact'] and android['platform']['managed_file_exact']
+          assert all(android['component'][k]['admitted'] and not android['component'][k]['event_invoked'] for k in ('continuous','late_snapshot'))
+          fixture=load('menu-integrated-48491389694.json')
+          assert fixture['run_id']==48491389694 and fixture['conclusion']=='success' and fixture['host_tests']==58 and not fixture['game_runtime']
+          assert fixture['integrated']=={'rows':['LEGACY','OPT_OUT','COMPONENT','DUPLICATE_ANNOTATION','SWAPPED_ARGUMENT','OFF','WRONG_TYPE','NO_LEGACY_FALLBACK','RESTORED','RELOADED'],'malformed':0,'fixture_only':True}
+          compare=load('vulkan-api-compare-48361577825-2.json')
+          assert compare['run_id']==48361577825 and compare['attempt']==2 and compare['conclusion']=='success' and not compare['original_game']
+          assert [(r['api'],r['arm']) for r in compare['rows']]==[(30,'VKX64'),(30,'VK'),(35,'VKX64'),(35,'VK')]
+          for row in compare['rows']:
+              p=row['platform']; expected=row['api']==30
+              assert p['primary_abi_exact'] and p['pid_stable'] and row['package_rehash_exact']
+              assert p['requested_emulator_gpu']=='lavapipe' and p['lifecycle']['scene_watch']['vulkan_observed']==expected
+              assert all(row['runtime'][k]['native_lifecycle_admitted']==expected and row['runtime'][k]['unity_lifecycle_admitted']==expected for k in ('continuous','late_snapshot'))
+          print('RAFT_INDEPENDENT_ORIGINAL_COMPONENT_GATE prior_original_exact=true android_component=true integrated_fixture=true api30_vulkan_fixture=true original_runtime=false')
+          PY
           test "$(git hash-object android-port/Runtime/Platform/AndroidTestDiagnostics.cs)" = d508f2297ca48ea2955fd4dc20612e120d80a168
           test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
           test "$(git hash-object config/runtime-operation-traces.json)" = 1411e6dd1233bec2a055b0c6b74a1e958d239fba
@@ -224,6 +266,11 @@ jobs:
           c=p["related_controls"]["preserved_consumer"]
           assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
           PY
+      - name: Verify official translation tools and Maven connectivity before original acquisition
+        run: |
+          set -euo pipefail
+          bash clients/IN_GAME_PROOF/private_menu_audit_tools.sh
+          timeout --kill-after=5s 600s bash clients/IN_GAME_PROOF/private_canary_maven_probe.sh host
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -359,12 +406,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Install exact translation and native validation tools before restoration
+      - name: Recheck previously admitted translation tools before restoration
         run: |
           set -euo pipefail
-          python3 -m pip install --user --disable-pip-version-check cryptography==50.0.2
-          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-          timeout 240s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers g++
+          for tool in vkd3d-compiler glslangValidator spirv-val spirv-dis spirv-cross g++; do command -v "$tool" >/dev/null; done
+          python3 -c 'import cryptography; assert cryptography.__version__=="50.0.2"'
       - name: Stage real original gameplay, native array, SDK, water and FMOD prerequisites with every guard intact
         env:
           FMOD_ANDROID_RUNTIME_KEY: ${{ secrets.FMOD_ANDROID_RUNTIME_KEY }}
@@ -395,12 +441,15 @@ jobs:
           d="$RUNNER_TEMP/in-game-private"
           root="$d/project/ExportedProject"
           mkdir -p "$root/Assets/RaftIndependentProof/Editor"
-          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs clients/IN_GAME_PROOF/RaftProofMenuRoute.cs "$root/Assets/RaftIndependentProof/"
-          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs "$root/Assets/RaftIndependentProof/Editor/"
           python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --plan "$d/installed.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$root/Assets/RaftIndependentProof/RaftProofSceneWatchConfig.cs"
           test ! -e "$root/Assets/RaftIndependentProof/RaftProofMenuRouteFixtureReceiver.cs"
           test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuRouteProbe.cs"
           test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofSceneWatchProbe.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuRouteIntegratedProbe.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/RaftProofMenuObjectFixtureReceiver.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/RaftProofComponentAndroidCanary.cs"
           python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --project "$root"
           cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofBuildEntry.cs clients/IN_GAME_PROOF/RaftProofSdkTransition.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs "$root/Assets/RaftIndependentProof/Editor/"
           test ! -e proof-native-project && test ! -e proof-native-private
@@ -408,6 +457,7 @@ jobs:
           cp "$d/installed.json" proof-native-private/installed.json
           cp "$d/candidate/input.json" proof-native-private/packet.json
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/component-route-opt-in
           mv "$root" proof-native-project
           # No source or candidate bytes retained outside the private build.
           sudo rm -rf "$d" .gt-zip2 zip2-original ar-host "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled"
@@ -419,7 +469,7 @@ jobs:
           timeout 900s docker pull "$base" > "$RUNNER_TEMP/native-image-pull.log" 2>&1
           test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
           mkdir "$RUNNER_TEMP/native-private-docker"
-          cp clients/IN_GAME_PROOF/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
+          cp clients/IN_GAME_PROOF/integrated-menu/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
           printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/native-private-docker/Dockerfile"
           timeout 180s docker build --pull=false --tag raft-independent-native-proof:local "$RUNNER_TEMP/native-private-docker" > "$RUNNER_TEMP/native-image-build.log" 2>&1
           docker run --rm --network none --entrypoint /bin/bash raft-independent-native-proof:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
@@ -428,6 +478,10 @@ jobs:
           sudo chmod 600 /mnt/raft-independent-proof.swap
           sudo mkswap /mnt/raft-independent-proof.swap >/dev/null
           sudo swapon /mnt/raft-independent-proof.swap
+      - name: Check official Maven endpoints inside the pinned original editor image
+        run: |
+          set -euo pipefail
+          timeout --kill-after=5s 600s docker run --rm --entrypoint /bin/bash -v "$GITHUB_WORKSPACE/clients/IN_GAME_PROOF/private_canary_maven_probe.sh:/canary-probe.sh:ro" raft-independent-native-proof:local /canary-probe.sh editor_image
       - name: Build the full original Android player through the unchanged native build gates
         id: unity_native
         continue-on-error: true
@@ -468,7 +522,17 @@ jobs:
           out=Path(os.environ["RUNNER_TEMP"])/"wm01-scope-safe/native-player-safe.json"
           out.write_text(json.dumps(q,sort_keys=True)+"\n")
           print("RAFT_INDEPENDENT_NATIVE_PLAYER "+json.dumps(q,sort_keys=True))
+          # Exact measured Component route only; legacy success must not substitute.
+          run=os.environ["WM01_LAYOUT_RUN_ID"]
+          menu=json.loads((out.parent/"menu-build-safe.json").read_text())
+          markers=[x.strip() for x in s.splitlines() if x.strip().startswith("RAFT_PROOF_COMPONENT_ROUTE_ANNOTATED ")]
+          expected="RAFT_PROOF_COMPONENT_ROUTE_ANNOTATED run="+run+" mode=COMPONENT input_injected=false"
+          exact=markers==[expected] and menu["run_id"]==run and menu["unique_build_route_admitted"]
+          route=dict(run_id=run,marker_count=len(markers),exact_component_annotation=exact,original_menu_handler_executed=False,world_entry_verified=False,white_mesh_repair_verified=False)
+          (out.parent/"component-build-safe.json").write_text(json.dumps(route,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_COMPONENT_BUILD "+json.dumps(route,sort_keys=True))
           assert rc==0 and q["prebuild"] and q["build_copy_target"] and q["postbuild"] and q["android_native_result_success"]
+          assert exact, "original_component_annotation_not_admitted"
           PY
           test '${{ steps.unity_native.outcome }}' = success
       - name: Reclaim the private editor project before same-run Android guest observation
@@ -480,7 +544,7 @@ jobs:
           sudo rm -f /mnt/raft-independent-proof.swap
           docker image rm raft-independent-native-proof:local >/dev/null 2>&1 || true
       - name: Test the actual private full Android player in the translated guest
-        run: bash clients/IN_GAME_PROOF/private_guest_smoke.sh
+        run: timeout --kill-after=20s 2400s bash clients/IN_GAME_PROOF/integrated-menu/private_guest_smoke.sh
       - name: Publish only bounded aggregate receipts
         if: always()
         uses: actions/upload-artifact@v4
@@ -497,6 +561,8 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/runtime-safe.json
             ${{ runner.temp }}/wm01-scope-safe/scene-watch-safe.json
             ${{ runner.temp }}/wm01-scope-safe/menu-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/component-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/guest-environment-safe.json
             ${{ runner.temp }}/wm01-scope-safe/menu-runtime-safe.json
             ${{ runner.temp }}/wm01-scope-safe/owner-startup-safe.json
           if-no-files-found: ignore
@@ -506,4 +572,4 @@ jobs:
         run: |
           sudo swapoff /mnt/raft-independent-proof.swap 2>/dev/null || true
           sudo rm -f /mnt/raft-independent-proof.swap
-          sudo rm -rf proof-native-project proof-native-private wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original .gt-zip2 ar-host "$RUNNER_TEMP/in-game-private" "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled" "$RUNNER_TEMP/native-private-docker" "$RUNNER_TEMP/native-lineage-build.log" "$RUNNER_TEMP/native-image-build.log" "$RUNNER_TEMP/native-image-pull.log"
+          sudo rm -rf proof-native-project proof-native-private wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original .gt-zip2 ar-host "$RUNNER_TEMP/in-game-private" "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled" "$RUNNER_TEMP/native-private-docker" "$RUNNER_TEMP/native-lineage-build.log" "$RUNNER_TEMP/native-image-build.log" "$RUNNER_TEMP/native-image-pull.log" "$RUNNER_TEMP/menu-audit-tools-private"
