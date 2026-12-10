@@ -1,5 +1,10 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 output struct source load census ACTUAL PASS** [48475205424/job148908958665](https://github.com/alwansan/raf/actions/runs/48475205424), head 20c62202, artifact16367198946, [receipt](sessions/20261210-volumetric-original-output-struct-source-load-census-actual-48475205424.json): ten authored Vulkan1.1 controls and exact original replay. Two direct global Private vector loads; four lanes blocked at call, two at possible-alias store, zero typed covering stores. Independent/cleanup/runner48475205361 PASS. Next reconcile exact Private roots with prior root/edge population and classify the two-lane store root/storage/owner and four-lane nested call's signature/write effects, after authored disjoint Function-vs-Private and opaque call calibration. 48 diagnostic edges/six opaque wrapper lanes retained, no new edges or production/game/device/XAPK. G0–G6 open.
+
+- **Ledger replacement 20261210 PREPARED** [receipt](sessions/20261210-ledger-replacement-01-prepared.json): 12 raw-identical historical color/SH/context checkpoints added to replacement common-01 (44 rows including all 32 common-06 rows). Old archive retained; exact raw logical roundtrip, 32 manifest parts, plan/state 240475/231149 bytes; unchanged 256 KiB limit and original guards. Revalidation pending.
+
+
 - **G5/P08 output struct source load census PREPARED** [48475205424/job148908958665](https://github.com/alwansan/raf/actions/runs/48475205424), head 20c62202, [receipt](sessions/20261210-volumetric-original-output-struct-source-load-census-prepared.json): ten authored Vulkan1.1 controls intended including exact six-lane struct-to-source mapping, typed local/constant paths, partial store, pointer copy, formal alias, dynamic unknown and nested call barrier. Exact prior local writer replay; classify both source OpLoad roots and first possible memory boundary. Runner48475205361 PASS; actual diagnostic in progress at observation. Preserve 48 diagnostic edges/six opaque wrapper lanes; no new edge or production/game/device/XAPK. G0–G6 open.
 
 
