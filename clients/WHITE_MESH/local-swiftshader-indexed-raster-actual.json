@@ -1,0 +1,95 @@
+{
+  "status": "OBSERVED_AUTHORED_SWIFTSHADER_INDEXED_DUAL_SET_RASTER",
+  "date": "2026-12-10",
+  "local_execution": true,
+  "execution_kind": "local Linux x86_64 CPU software Vulkan; no GitHub Actions run",
+  "run_id": null,
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_indexed_probe.py",
+    "commit": "dd1f7cf185ecb4f40753701e36be40803105159b",
+    "git_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230",
+    "sha256": "a0e743243bc876398556bc733f926d9450b3e500f829a6c9be0685cb4e82d581",
+    "bytes": 21530,
+    "remote_blob_matches_local": true
+  },
+  "reproduction": "python3 -X faulthandler tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_indexed_probe.py",
+  "driver": {
+    "name": "SwiftShader Device (Subzero)",
+    "device_type": 4,
+    "api_requested": "1.0",
+    "manifest_path": "/usr/lib/chromium/vk_swiftshader_icd.json",
+    "manifest_sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+    "driver_sha256": "f91e503370930e033672174b847940da23cbd751efa083b60a3d8c0a70baa97c",
+    "discovery_lab_readonly_blob": "1914e9c191270fee4253f5683d3734c13ad41e4d"
+  },
+  "shaders": {
+    "vertex_words": 122,
+    "vertex_sha256": "6987dc6ea32589bc50ef72f1b1554fa98430eaefb19193e8be7eb4a8782dde68",
+    "fragment_words": 133,
+    "fragment_sha256": "dd6926d79701b437c68303b37db2200215054d4564a49a3d18a35ecb0135369a",
+    "hand_assembled_spirv_1_0": true,
+    "external_spirv_validation": false
+  },
+  "execution": {
+    "actual_invocations": 3,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "last_two_stdout_exact": true,
+    "actual_fence_wait_success": true,
+    "indexed_draws_per_invocation": 2,
+    "partial_bind_calls": 3,
+    "first_set_sequence": [
+      1,
+      0,
+      0
+    ],
+    "descriptor_copies": 1,
+    "descriptor_type": "UNIFORM_BUFFER_DYNAMIC",
+    "binding": 3,
+    "authored_offset_unit_bytes": 4096,
+    "buffer_memory_binding_nonzero": true,
+    "coherent_host_memory": true,
+    "index_buffer_offset_bytes": 2,
+    "color_attachments": 2,
+    "attachment_extent": [
+      2,
+      1
+    ],
+    "integer_pixels": 4,
+    "exact_readback_words": 16,
+    "readback_bytes": 64,
+    "attachment_major_slot_order": [
+      3,
+      5,
+      7,
+      7
+    ],
+    "post_record_pre_submit_host_mutation": true,
+    "copied_set_base_retained": true,
+    "retained_set_readback_equal": true,
+    "independent_fixed_64_byte_oracle_match": true,
+    "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+    "cleanup_exit_success": true
+  },
+  "limitations": {
+    "manual_ctypes_abi": true,
+    "no_external_spirv_validator": true,
+    "khronos_validation_enabled": false,
+    "validation_errors": null,
+    "observer_layer": false,
+    "layer_off_on_parity": false,
+    "lavapipe": false,
+    "original_indexed_canary_executed": false,
+    "android_runtime": false,
+    "actual_case2_values_verified": false,
+    "actual_game_graphics_interception_verified": false,
+    "game_runtime": false,
+    "white_mesh_repair_verified": false,
+    "physical_phone": false,
+    "production_modified": false,
+    "XAPK": false
+  }
+}
