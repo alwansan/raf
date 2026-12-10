@@ -1,0 +1,135 @@
+{
+  "status": "OBSERVED_AUTHORED_SWIFTSHADER_INDEXED_RESUBMIT_CAUSAL_ROWS",
+  "date": "2026-12-10",
+  "local_execution": true,
+  "run_id": null,
+  "actual_invocations": 2,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "stdout_byte_identical": true,
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_resubmit_controls.py",
+    "commit": "e5bb71aaf7cd1139d30adcbc529f698daf23f6e0",
+    "git_blob": "77864ef95d62e4dc4ae291bc028e7ccad0eaccb7",
+    "sha256": "533bc7c7e7d590b5897fb4f7b5ad671d4f7a7f24cf80c7f58635e5f0ac85c6b8",
+    "bytes": 5672,
+    "remote_blob_matches_local": true,
+    "base_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230"
+  },
+  "reproduction": "python3 -X faulthandler tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_resubmit_controls.py",
+  "driver": "SwiftShader Device (Subzero)",
+  "device_type": 4,
+  "api_requested": "1.0",
+  "command_buffer_recordings_per_invocation": 1,
+  "submissions_per_invocation": 9,
+  "indexed_draws_per_submit": 2,
+  "partial_bind_calls_recorded": 3,
+  "descriptor_copies": 1,
+  "exact_words_per_submit": 16,
+  "exact_words_per_invocation": 144,
+  "output_slot_order": [
+    3,
+    5,
+    7,
+    7
+  ],
+  "same_recording": true,
+  "fence_each_submit": true,
+  "unused_slot_no_effect": true,
+  "all_rollbacks_exact": true,
+  "all_eight_ubo_rows_checked_before_after": true,
+  "output_poisoned_before_each_submit": true,
+  "rows": [
+    {
+      "arm": "baseline",
+      "changed_host_slot": null,
+      "changed_pixels": [],
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "exact_words": 16
+    },
+    {
+      "arm": "copied_only",
+      "changed_host_slot": 3,
+      "changed_pixels": [
+        0
+      ],
+      "readback_sha256": "475ff9140389bf11c5758b52a6e7b0f8fa9a69597947f59863e01ddc63657a65",
+      "exact_words": 16
+    },
+    {
+      "arm": "copied_rollback",
+      "changed_host_slot": 3,
+      "changed_pixels": [
+        0
+      ],
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "exact_words": 16
+    },
+    {
+      "arm": "original_only",
+      "changed_host_slot": 5,
+      "changed_pixels": [
+        1
+      ],
+      "readback_sha256": "6627397f3fde71a5eab7c31b986c4366be2bcf1ba636ef54f8739c149254828d",
+      "exact_words": 16
+    },
+    {
+      "arm": "original_rollback",
+      "changed_host_slot": 5,
+      "changed_pixels": [
+        1
+      ],
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "exact_words": 16
+    },
+    {
+      "arm": "retained_only",
+      "changed_host_slot": 7,
+      "changed_pixels": [
+        2,
+        3
+      ],
+      "readback_sha256": "4c36beaea265b626b1c3c41459ddb92ab2be924bd3bf85d542ed2f63bb084bd4",
+      "exact_words": 16
+    },
+    {
+      "arm": "retained_rollback",
+      "changed_host_slot": 7,
+      "changed_pixels": [
+        2,
+        3
+      ],
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "exact_words": 16
+    },
+    {
+      "arm": "unused_only",
+      "changed_host_slot": 4,
+      "changed_pixels": [],
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "exact_words": 16
+    },
+    {
+      "arm": "unused_rollback",
+      "changed_host_slot": 4,
+      "changed_pixels": [],
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "exact_words": 16
+    }
+  ],
+  "coherent_host_only": true,
+  "software_vulkan": true,
+  "spirv_validator_available": false,
+  "validation_enabled": false,
+  "validation_errors": null,
+  "observer_layer": false,
+  "lavapipe": false,
+  "android_runtime": false,
+  "actual_case2_values_verified": false,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false,
+  "XAPK": false
+}
