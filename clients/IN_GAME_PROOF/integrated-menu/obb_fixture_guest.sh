@@ -99,7 +99,7 @@ from pathlib import Path
 p=Path(sys.argv[1]); n=int(sys.argv[2])
 with p.open('wb') as f:
     f.truncate(n); f.write(b'RAFT_AUTHORED_OBB_FIXTURE_HEAD')
-    f.seek(n-29); f.write(b'RAFT_AUTHORED_OBB_FIXTURE_TAIL')
+    tail=b'RAFT_AUTHORED_OBB_FIXTURE_TAIL'; f.seek(n-len(tail)); f.write(tail)
 assert p.stat().st_size==n
 with p.open('rb') as f: print(hashlib.file_digest(f,'sha256').hexdigest())
 PY
