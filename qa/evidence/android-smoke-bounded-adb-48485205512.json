@@ -1,0 +1,793 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_ANDROID_SMOKE_BOUNDED_ADB_PASS",
+  "run_id": 48485205512,
+  "head": "e7217c64760e7b5f4bede4b5b855b4e77ddff2b4",
+  "branch": "qa/android-emulator",
+  "source_blob": "ed7cbc2e173c2c44f79e1f742120dfa3b6b56539",
+  "jobs": [
+    {
+      "probe": "arm64-translation",
+      "job_id": 148942252463,
+      "conclusion": "success",
+      "stage_pairs": [
+        {
+          "stage": "primary_abi",
+          "rc": 0,
+          "duration_ms": 26
+        },
+        {
+          "stage": "sdk",
+          "rc": 0,
+          "duration_ms": 30
+        },
+        {
+          "stage": "fingerprint",
+          "rc": 0,
+          "duration_ms": 39
+        },
+        {
+          "stage": "abi_list",
+          "rc": 0,
+          "duration_ms": 22
+        },
+        {
+          "stage": "display_size",
+          "rc": 0,
+          "duration_ms": 42
+        },
+        {
+          "stage": "reported_features",
+          "rc": 0,
+          "duration_ms": 31
+        },
+        {
+          "stage": "reported_vulkan",
+          "rc": 0,
+          "duration_ms": 85
+        },
+        {
+          "stage": "window_animation",
+          "rc": 0,
+          "duration_ms": 65
+        },
+        {
+          "stage": "transition_animation",
+          "rc": 0,
+          "duration_ms": 53
+        },
+        {
+          "stage": "animator_duration",
+          "rc": 0,
+          "duration_ms": 38
+        },
+        {
+          "stage": "wakeup",
+          "rc": 0,
+          "duration_ms": 73
+        },
+        {
+          "stage": "dismiss_keyguard",
+          "rc": 0,
+          "duration_ms": 45
+        },
+        {
+          "stage": "install",
+          "rc": 0,
+          "duration_ms": 2569
+        },
+        {
+          "stage": "logcat_clear",
+          "rc": 0,
+          "duration_ms": 130
+        },
+        {
+          "stage": "launch",
+          "rc": 0,
+          "duration_ms": 1264
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 32
+        },
+        {
+          "stage": "tap",
+          "rc": 0,
+          "duration_ms": 413
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 79
+        }
+      ],
+      "guest_boot": true,
+      "fixture_pass": true,
+      "extra_markers": [
+        "ARM64_JNI_PASS results=17,18"
+      ],
+      "artifact": {
+        "id": 16371458070,
+        "name": "raft-emulator-x86_64-arm64-translation",
+        "size": 32402,
+        "digest": "sha256:a487ce98911111dc22171224514fae5ed9327cfbe9ce0fbd3fab00d2d37f5946",
+        "upload_metadata_exact": true
+      }
+    },
+    {
+      "probe": "vulkan",
+      "job_id": 148942252683,
+      "conclusion": "success",
+      "stage_pairs": [
+        {
+          "stage": "primary_abi",
+          "rc": 0,
+          "duration_ms": 94
+        },
+        {
+          "stage": "sdk",
+          "rc": 0,
+          "duration_ms": 18
+        },
+        {
+          "stage": "fingerprint",
+          "rc": 0,
+          "duration_ms": 30
+        },
+        {
+          "stage": "abi_list",
+          "rc": 0,
+          "duration_ms": 16
+        },
+        {
+          "stage": "display_size",
+          "rc": 0,
+          "duration_ms": 52
+        },
+        {
+          "stage": "reported_features",
+          "rc": 0,
+          "duration_ms": 29
+        },
+        {
+          "stage": "reported_vulkan",
+          "rc": 0,
+          "duration_ms": 90
+        },
+        {
+          "stage": "window_animation",
+          "rc": 0,
+          "duration_ms": 45
+        },
+        {
+          "stage": "transition_animation",
+          "rc": 0,
+          "duration_ms": 27
+        },
+        {
+          "stage": "animator_duration",
+          "rc": 0,
+          "duration_ms": 34
+        },
+        {
+          "stage": "wakeup",
+          "rc": 0,
+          "duration_ms": 29
+        },
+        {
+          "stage": "dismiss_keyguard",
+          "rc": 0,
+          "duration_ms": 34
+        },
+        {
+          "stage": "install",
+          "rc": 0,
+          "duration_ms": 1448
+        },
+        {
+          "stage": "logcat_clear",
+          "rc": 0,
+          "duration_ms": 111
+        },
+        {
+          "stage": "launch",
+          "rc": 0,
+          "duration_ms": 1442
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 112
+        },
+        {
+          "stage": "tap",
+          "rc": 0,
+          "duration_ms": 81
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 66
+        }
+      ],
+      "guest_boot": true,
+      "fixture_pass": true,
+      "extra_markers": [
+        "VULKAN_TRANSFER_READBACK_PASS pixels=32"
+      ],
+      "artifact": {
+        "id": 16371887691,
+        "name": "raft-emulator-x86_64-vulkan",
+        "size": 24538,
+        "digest": "sha256:0d10a3d2cb76027ba41fbb621d3af6158518f1375ada282eab0d98d03ba3449c",
+        "upload_metadata_exact": true
+      }
+    },
+    {
+      "probe": "video",
+      "job_id": 148942252813,
+      "conclusion": "success",
+      "stage_pairs": [
+        {
+          "stage": "primary_abi",
+          "rc": 0,
+          "duration_ms": 18
+        },
+        {
+          "stage": "sdk",
+          "rc": 0,
+          "duration_ms": 14
+        },
+        {
+          "stage": "fingerprint",
+          "rc": 0,
+          "duration_ms": 28
+        },
+        {
+          "stage": "abi_list",
+          "rc": 0,
+          "duration_ms": 34
+        },
+        {
+          "stage": "display_size",
+          "rc": 0,
+          "duration_ms": 41
+        },
+        {
+          "stage": "reported_features",
+          "rc": 0,
+          "duration_ms": 35
+        },
+        {
+          "stage": "reported_vulkan",
+          "rc": 0,
+          "duration_ms": 85
+        },
+        {
+          "stage": "window_animation",
+          "rc": 0,
+          "duration_ms": 26
+        },
+        {
+          "stage": "transition_animation",
+          "rc": 0,
+          "duration_ms": 24
+        },
+        {
+          "stage": "animator_duration",
+          "rc": 0,
+          "duration_ms": 22
+        },
+        {
+          "stage": "wakeup",
+          "rc": 0,
+          "duration_ms": 29
+        },
+        {
+          "stage": "dismiss_keyguard",
+          "rc": 0,
+          "duration_ms": 35
+        },
+        {
+          "stage": "install",
+          "rc": 0,
+          "duration_ms": 1909
+        },
+        {
+          "stage": "logcat_clear",
+          "rc": 0,
+          "duration_ms": 156
+        },
+        {
+          "stage": "launch",
+          "rc": 0,
+          "duration_ms": 1394
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 124
+        },
+        {
+          "stage": "tap",
+          "rc": 0,
+          "duration_ms": 179
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 69
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 93
+        }
+      ],
+      "guest_boot": true,
+      "fixture_pass": true,
+      "extra_markers": [
+        "VIDEO_DECODED_PIXEL_PASS samples=20 duration=9.89s"
+      ],
+      "artifact": {
+        "id": 16372596479,
+        "name": "raft-emulator-x86_64-video",
+        "size": 37768,
+        "digest": "sha256:98d8080279aa2aa0c046d4097ee2a2ee026083a66d9be71b6283b6195666b98a",
+        "upload_metadata_exact": true
+      }
+    },
+    {
+      "probe": "gles",
+      "job_id": 148942252825,
+      "conclusion": "success",
+      "stage_pairs": [
+        {
+          "stage": "primary_abi",
+          "rc": 0,
+          "duration_ms": 33
+        },
+        {
+          "stage": "sdk",
+          "rc": 0,
+          "duration_ms": 39
+        },
+        {
+          "stage": "fingerprint",
+          "rc": 0,
+          "duration_ms": 29
+        },
+        {
+          "stage": "abi_list",
+          "rc": 0,
+          "duration_ms": 12
+        },
+        {
+          "stage": "display_size",
+          "rc": 0,
+          "duration_ms": 22
+        },
+        {
+          "stage": "reported_features",
+          "rc": 0,
+          "duration_ms": 88
+        },
+        {
+          "stage": "reported_vulkan",
+          "rc": 0,
+          "duration_ms": 88
+        },
+        {
+          "stage": "window_animation",
+          "rc": 0,
+          "duration_ms": 179
+        },
+        {
+          "stage": "transition_animation",
+          "rc": 0,
+          "duration_ms": 33
+        },
+        {
+          "stage": "animator_duration",
+          "rc": 0,
+          "duration_ms": 33
+        },
+        {
+          "stage": "wakeup",
+          "rc": 0,
+          "duration_ms": 52
+        },
+        {
+          "stage": "dismiss_keyguard",
+          "rc": 0,
+          "duration_ms": 49
+        },
+        {
+          "stage": "install",
+          "rc": 0,
+          "duration_ms": 3498
+        },
+        {
+          "stage": "logcat_clear",
+          "rc": 0,
+          "duration_ms": 117
+        },
+        {
+          "stage": "launch",
+          "rc": 0,
+          "duration_ms": 1005
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 106
+        },
+        {
+          "stage": "tap",
+          "rc": 0,
+          "duration_ms": 61
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 43
+        }
+      ],
+      "guest_boot": true,
+      "fixture_pass": true,
+      "extra_markers": [],
+      "artifact": {
+        "id": 16372752011,
+        "name": "raft-emulator-x86_64",
+        "size": 21817,
+        "digest": "sha256:21a07a53e4092e7cda7c496b5fbf21b5c570b8b60b62aa00d900f497a152c676",
+        "upload_metadata_exact": true
+      }
+    },
+    {
+      "probe": "arm64-split",
+      "job_id": 148942252885,
+      "conclusion": "success",
+      "stage_pairs": [
+        {
+          "stage": "primary_abi",
+          "rc": 0,
+          "duration_ms": 20
+        },
+        {
+          "stage": "sdk",
+          "rc": 0,
+          "duration_ms": 28
+        },
+        {
+          "stage": "fingerprint",
+          "rc": 0,
+          "duration_ms": 18
+        },
+        {
+          "stage": "abi_list",
+          "rc": 0,
+          "duration_ms": 35
+        },
+        {
+          "stage": "display_size",
+          "rc": 0,
+          "duration_ms": 60
+        },
+        {
+          "stage": "reported_features",
+          "rc": 0,
+          "duration_ms": 41
+        },
+        {
+          "stage": "reported_vulkan",
+          "rc": 0,
+          "duration_ms": 63
+        },
+        {
+          "stage": "window_animation",
+          "rc": 0,
+          "duration_ms": 63
+        },
+        {
+          "stage": "transition_animation",
+          "rc": 0,
+          "duration_ms": 38
+        },
+        {
+          "stage": "animator_duration",
+          "rc": 0,
+          "duration_ms": 56
+        },
+        {
+          "stage": "wakeup",
+          "rc": 0,
+          "duration_ms": 121
+        },
+        {
+          "stage": "dismiss_keyguard",
+          "rc": 0,
+          "duration_ms": 51
+        },
+        {
+          "stage": "install",
+          "rc": 0,
+          "duration_ms": 2766
+        },
+        {
+          "stage": "logcat_clear",
+          "rc": 0,
+          "duration_ms": 123
+        },
+        {
+          "stage": "launch",
+          "rc": 0,
+          "duration_ms": 958
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 98
+        },
+        {
+          "stage": "tap",
+          "rc": 0,
+          "duration_ms": 116
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 34
+        }
+      ],
+      "guest_boot": true,
+      "fixture_pass": true,
+      "extra_markers": [
+        "ARM64_JNI_PASS results=17,18",
+        "SPLIT_INSTALL_JNI_PASS controls=4 abi=translated_arm64"
+      ],
+      "artifact": {
+        "id": 16373010059,
+        "name": "raft-emulator-x86_64-arm64-split",
+        "size": 32404,
+        "digest": "sha256:117d84df3ee502ac0d22936754328085a4f2e43f221834aa10312c4023e9471e",
+        "upload_metadata_exact": true
+      }
+    },
+    {
+      "probe": "arm64-shader",
+      "job_id": 148942252909,
+      "conclusion": "success",
+      "stage_pairs": [
+        {
+          "stage": "primary_abi",
+          "rc": 0,
+          "duration_ms": 17
+        },
+        {
+          "stage": "sdk",
+          "rc": 0,
+          "duration_ms": 15
+        },
+        {
+          "stage": "fingerprint",
+          "rc": 0,
+          "duration_ms": 24
+        },
+        {
+          "stage": "abi_list",
+          "rc": 0,
+          "duration_ms": 18
+        },
+        {
+          "stage": "display_size",
+          "rc": 0,
+          "duration_ms": 47
+        },
+        {
+          "stage": "reported_features",
+          "rc": 0,
+          "duration_ms": 66
+        },
+        {
+          "stage": "reported_vulkan",
+          "rc": 0,
+          "duration_ms": 62
+        },
+        {
+          "stage": "window_animation",
+          "rc": 0,
+          "duration_ms": 62
+        },
+        {
+          "stage": "transition_animation",
+          "rc": 0,
+          "duration_ms": 41
+        },
+        {
+          "stage": "animator_duration",
+          "rc": 0,
+          "duration_ms": 37
+        },
+        {
+          "stage": "wakeup",
+          "rc": 0,
+          "duration_ms": 107
+        },
+        {
+          "stage": "dismiss_keyguard",
+          "rc": 0,
+          "duration_ms": 162
+        },
+        {
+          "stage": "install",
+          "rc": 0,
+          "duration_ms": 1648
+        },
+        {
+          "stage": "logcat_clear",
+          "rc": 0,
+          "duration_ms": 128
+        },
+        {
+          "stage": "launch",
+          "rc": 0,
+          "duration_ms": 1606
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 113
+        },
+        {
+          "stage": "tap",
+          "rc": 0,
+          "duration_ms": 246
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 60
+        }
+      ],
+      "guest_boot": true,
+      "fixture_pass": true,
+      "extra_markers": [
+        "VULKAN_TRANSFER_READBACK_PASS pixels=32",
+        "ARM64_JNI_PASS results=17,18",
+        "ARM64_VULKAN_PASS pixels=32",
+        "VK_SHADER_DRAW_PASS pixels=32 negative_control=16"
+      ],
+      "artifact": {
+        "id": 16372736197,
+        "name": "raft-emulator-x86_64-arm64-shader",
+        "size": 36515,
+        "digest": "sha256:000c38be7320799206dc0372a755bae5a29d192db42b7baafc67e32dc18c4b6a",
+        "upload_metadata_exact": true
+      }
+    },
+    {
+      "probe": "arm64-vulkan",
+      "job_id": 148942252913,
+      "conclusion": "success",
+      "stage_pairs": [
+        {
+          "stage": "primary_abi",
+          "rc": 0,
+          "duration_ms": 18
+        },
+        {
+          "stage": "sdk",
+          "rc": 0,
+          "duration_ms": 20
+        },
+        {
+          "stage": "fingerprint",
+          "rc": 0,
+          "duration_ms": 19
+        },
+        {
+          "stage": "abi_list",
+          "rc": 0,
+          "duration_ms": 15
+        },
+        {
+          "stage": "display_size",
+          "rc": 0,
+          "duration_ms": 37
+        },
+        {
+          "stage": "reported_features",
+          "rc": 0,
+          "duration_ms": 37
+        },
+        {
+          "stage": "reported_vulkan",
+          "rc": 0,
+          "duration_ms": 71
+        },
+        {
+          "stage": "window_animation",
+          "rc": 0,
+          "duration_ms": 37
+        },
+        {
+          "stage": "transition_animation",
+          "rc": 0,
+          "duration_ms": 104
+        },
+        {
+          "stage": "animator_duration",
+          "rc": 0,
+          "duration_ms": 47
+        },
+        {
+          "stage": "wakeup",
+          "rc": 0,
+          "duration_ms": 39
+        },
+        {
+          "stage": "dismiss_keyguard",
+          "rc": 0,
+          "duration_ms": 40
+        },
+        {
+          "stage": "install",
+          "rc": 0,
+          "duration_ms": 1353
+        },
+        {
+          "stage": "logcat_clear",
+          "rc": 0,
+          "duration_ms": 118
+        },
+        {
+          "stage": "launch",
+          "rc": 0,
+          "duration_ms": 1089
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 38
+        },
+        {
+          "stage": "tap",
+          "rc": 0,
+          "duration_ms": 134
+        },
+        {
+          "stage": "frame_log",
+          "rc": 0,
+          "duration_ms": 128
+        }
+      ],
+      "guest_boot": true,
+      "fixture_pass": true,
+      "extra_markers": [
+        "VULKAN_TRANSFER_READBACK_PASS pixels=32",
+        "ARM64_JNI_PASS results=17,18",
+        "ARM64_VULKAN_PASS pixels=32"
+      ],
+      "artifact": {
+        "id": 16373040968,
+        "name": "raft-emulator-x86_64-arm64-vulkan",
+        "size": 34071,
+        "digest": "sha256:9f81a8e0b6dabee23d65177c868e1eb92c01f7bd8add308a38dc4620933f72d4",
+        "upload_metadata_exact": true
+      }
+    }
+  ],
+  "actual_android": true,
+  "actual_guest_api": 35,
+  "guest_primary_abi": "x86_64",
+  "requested_backend": "swiftshader",
+  "native_arm64_verified": false,
+  "original_game_verified": false,
+  "component_verified": false,
+  "game_repair_verified": false,
+  "artifact_zip_contents_inspected": false,
+  "paired_stages": 127,
+  "nonzero_stages": 0
+}
