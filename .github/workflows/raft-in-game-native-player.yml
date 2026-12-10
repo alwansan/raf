@@ -194,6 +194,46 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_touch_continuous.py)" = 7b086c6908a0bd5283ff9bdc8f3c87b99b3d3fd5
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_continuous_audit.py)" = 0b2dd4fc0f30c3e4e5cd9721c3dcac9f06b63863
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh)" = 9b104cba8021547cd24350f4380ec5785e12333d
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48628228628.json)" = 182ce4f641c1e26fe982558b7cf7950e4ccb4304
+          test "$(git hash-object clients/IN_GAME_PROOF/progression-android-48669217101.json)" = 1051e2f7227d4a93ca8e11aa8be8243b84129de4
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/RaftProofMenuProgression.cs)" = d3982dae226643bd554be33573079c2ab51cd4c5
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/menu_progression_receipt.py)" = cc66404ca8474fba81271b8e31589845f5a167d0
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/RaftProofMenuProgressionEditor.cs)" = b1f7225eaedea9118a922ed271abd7fb5921aaa9
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_native_editor.sh)" = 635742e6718e30acc393423ed83e70828613fc08
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/continuous_runtime.py)" = 93d5e21eef445d1a8f043104a24136b3529a5f57
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_touch_continuous.py)" = 331c10f1f4fb2474942c1b57d3899a8819c76513
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_continuous_audit.py)" = d4b55748a9f3fe0eeed5d67e57b615ab88d7194a
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_guest_continuous.sh)" = 1f452a7b0c27e522cdd7b7987f1f447691cc0e78
+          bash -n clients/IN_GAME_PROOF/touch-menu/progression-original/private_native_editor.sh
+          bash -n clients/IN_GAME_PROOF/touch-menu/progression-original/private_guest_continuous.sh
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/menu_progression_receipt.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/progression-original/continuous_runtime.py self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_touch_continuous.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_continuous_audit.py --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-48628228628.json').read_text())
+          f=json.loads((p/'progression-android-48669217101.json').read_text())
+          assert q['run_id']==48628228628 and q['job_id']==149444719895 and q['conclusion']=='success' and q['successful_steps']==38
+          assert q['continuous']['original_history_admitted'] and q['continuous']['barrier_count']==62 and q['continuous']['selected_rows']==678
+          assert q['touch']['dispatch_attempts']==1 and q['touch']['tap_transport_success'] and q['watch']['admitted'] and q['watch']['vulkan_observed']
+          assert q['watch']['game_camera_callback_frames']==1200 and not q['watch']['target_scene_seen'] and q['first_unmet_gate']=='ORIGINAL_MENU_POST_TOUCH_PROGRESSION'
+          assert not q['original_handler_execution_confirmed'] and not q['world_entry_verified'] and not q['white_mesh_repair_verified']
+          assert f['run_id']==48669217101 and f['job_id']==149590444141 and f['conclusion']=='success' and f['successful_steps']==13 and f['host_controls']==36 and f['cleanup']
+          assert f['fixture_only'] and not f['original_game'] and f['progression_witness_blob']=='d3982dae226643bd554be33573079c2ab51cd4c5' and f['progression_classifier_blob']=='cc66404ca8474fba81271b8e31589845f5a167d0'
+          assert f['build']['build_pass'] and f['platform']['api']==30 and f['platform']['package_rehash_exact'] and f['touch']['vulkan_observed'] and f['touch']['receiver_calls']==1
+          g=f['progression']
+          assert all(g[k] for k in ('admitted','unity_touch_began','unity_touch_ended','began_exact_hit','ended_exact_hit','argument_activated','selectable_set_changed'))
+          assert not g['unity_touch_canceled'] and g['baseline']['selectable']==1 and g['after_samples']==3 and all(x['selectable']==3 and x['added']==2 and x['removed']==0 for x in g['after'])
+          assert not g['original_menu_handler_executed'] and not f['world_entry_verified'] and not f['white_mesh_repair_verified']
+          for name in ('RaftProofMenuProgression.cs','progression-original/RaftProofMenuProgressionEditor.cs'):
+              s=(p/'touch-menu'/name).read_text()
+              for token in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','.AddListener('):
+                  assert token not in s
+          print('RAFT_ORIGINAL_MENU_PROGRESSION_GATE actual_original_history=true actual_android_fixture=true host_controls=47 original_handler_unconfirmed=true')
+          PY
           bash -n clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/continuous_runtime.py self-test
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/private_original_touch_continuous.py --self-test
@@ -548,6 +588,8 @@ jobs:
           cp clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs "$root/Assets/RaftIndependentProof/Editor/"
           cp clients/IN_GAME_PROOF/touch-menu/RaftProofAndroidDisplay.cs clients/IN_GAME_PROOF/touch-menu/RaftProofMenuTouchWitness.cs "$root/Assets/RaftIndependentProof/"
           cp clients/IN_GAME_PROOF/touch-menu/RaftProofMenuTouchEditor.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/touch-menu/RaftProofMenuProgression.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/touch-menu/progression-original/RaftProofMenuProgressionEditor.cs "$root/Assets/RaftIndependentProof/Editor/"
           for fixture in RaftProofTouchFixtureReceiver.cs RaftProofTouchFixtureControl.cs RaftProofTouchFixtureBuild.cs; do
             test -z "$(find "$root/Assets" -name "$fixture" -print -quit)"
           done
@@ -567,6 +609,7 @@ jobs:
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/component-route-opt-in
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/touch-route-opt-in
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/menu-progression-opt-in
           mv "$root" proof-native-project
           # No source or candidate bytes retained outside the private build.
           sudo rm -rf "$d" .gt-zip2 zip2-original ar-host "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled"
@@ -578,7 +621,7 @@ jobs:
           timeout 900s docker pull "$base" > "$RUNNER_TEMP/native-image-pull.log" 2>&1
           test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
           mkdir "$RUNNER_TEMP/native-private-docker"
-          cp clients/IN_GAME_PROOF/touch-menu/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
+          cp clients/IN_GAME_PROOF/touch-menu/progression-original/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
           printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/native-private-docker/Dockerfile"
           timeout 180s docker build --pull=false --tag raft-independent-native-proof:local "$RUNNER_TEMP/native-private-docker" > "$RUNNER_TEMP/native-image-build.log" 2>&1
           docker run --rm --network none --entrypoint /bin/bash raft-independent-native-proof:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
@@ -649,6 +692,13 @@ jobs:
           (out.parent/"touch-build-safe.json").write_text(json.dumps(qtouch,sort_keys=True)+"\n")
           print("RAFT_INDEPENDENT_TOUCH_BUILD "+json.dumps(qtouch,sort_keys=True))
           assert exact_touch, "original_touch_annotation_not_admitted"
+          progress=[x.strip() for x in s.splitlines() if x.strip().startswith("RAFT_PROOF_MENU_PROGRESSION_BUILD ")]
+          expected_progress="RAFT_PROOF_MENU_PROGRESSION_BUILD run="+run+" routes=1 annotated=1 input_injected=false"
+          exact_progress=progress==[expected_progress]
+          qp=dict(run_id=run,marker_count=len(progress),exact_progression_annotation=exact_progress,fixture_run=48669217101,input_injected=False,original_menu_handler_executed=False,white_mesh_repair_verified=False)
+          (out.parent/"progression-build-safe.json").write_text(json.dumps(qp,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_PROGRESSION_BUILD "+json.dumps(qp,sort_keys=True))
+          assert exact_progress, "original_progression_annotation_not_admitted"
           PY
           test '${{ steps.unity_native.outcome }}' = success
       - name: Reclaim the private editor project before same-run Android guest observation
@@ -660,7 +710,7 @@ jobs:
           sudo rm -f /mnt/raft-independent-proof.swap
           docker image rm raft-independent-native-proof:local >/dev/null 2>&1 || true
       - name: Test the actual private full Android player in the translated guest
-        run: timeout --kill-after=20s 3000s bash clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh
+        run: timeout --kill-after=20s 3000s bash clients/IN_GAME_PROOF/touch-menu/progression-original/private_guest_continuous.sh
       - name: Publish only bounded aggregate receipts
         if: always()
         uses: actions/upload-artifact@v4
@@ -688,6 +738,9 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/touch-dispatch-safe.json
             ${{ runner.temp }}/wm01-scope-safe/touch-progression-safe.json
             ${{ runner.temp }}/wm01-scope-safe/continuous-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/progression-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/pre-touch-menu-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/menu-progression-safe.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Remove all original inputs, private locator, full project and logs
