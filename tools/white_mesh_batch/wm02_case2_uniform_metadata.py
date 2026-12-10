@@ -10,11 +10,12 @@ from collections import Counter
 from pathlib import Path
 from tools.white_mesh_batch import wm02_case2_binding_inventory as inventory
 from scripts.a12_shader_parameter_decode import parse_parameter_blob
+from tools.white_mesh_batch.wm02_metadata_structure import compare_selected
 
 need=inventory.need;load=inventory.load;router=inventory.router
 MAX=4096
 STATUS="OBSERVED_WM02_CASE2_SELECTED_SERIALIZED_UNIFORM_METADATA"
-PHASES=("inventory_history","inventory_exact_census","base_inventory","property_registry","saved_material_numeric","vertex_reflection_census","fragment_reflection_census","vertex_selected_tables","fragment_selected_tables","vertex_table_census","fragment_table_census")
+PHASES=("inventory_history","inventory_exact_census","base_inventory","property_registry","saved_material_numeric","vertex_reflection_census","fragment_reflection_census","vertex_selected_tables","fragment_selected_tables","vertex_table_census","fragment_table_census","vertex_table_structure","fragment_table_structure")
 class UniformAuditError(ValueError):
     def __init__(self,phase):
         if phase not in PHASES:raise ValueError("invalid_safe_phase")
@@ -210,7 +211,8 @@ def census(ref,table,numeric,slots,declared):
         variant_binding_index_above_offset_bound=sum(i>2*1024**2 for _,i in table["variant_bindings"]),
         raw_index_equals_offset_not_calibrated_mapping=True,descriptor_coordinates_calibrated=False,effective_override_resolved=False)
 
-def audit_selected(refs,packet,rp,parsed,entries,material,i,k):
+def audit_selected(refs,packet,rp,parsed,entries,material,i,k,*,retained_structure=False):
+    need(type(retained_structure) is bool)
     old=checked("inventory_history",history);need(packet["case_index"]==2 and len(refs)==2)
     def properties():
         props=array(parsed["m_PropInfo"]["m_Props"]);need(len(props)==16)
@@ -225,11 +227,22 @@ def audit_selected(refs,packet,rp,parsed,entries,material,i,k):
         checked(stage.lower()+"_reflection_census",lambda:need(inventory.uniform_census(ref,numeric,slots)==prior))
         tables,fallback=checked(stage.lower()+"_selected_tables",selected_tables,pas,lane,k,parsed["m_KeywordNames"],entries,stage)
         rows=[checked(stage.lower()+"_table_census",census,ref,t,numeric,slots,declared) for t in tables]
-        results.append(dict(stage=stage,selected_metadata_tables=len(tables),opposite_stage_table_fallback=fallback,
-            all_table_censuses_exact=all(x==rows[0] for x in rows),table_censuses=rows))
+        row=dict(stage=stage,selected_metadata_tables=len(tables),opposite_stage_table_fallback=fallback,
+            all_table_censuses_exact=all(x==rows[0] for x in rows),table_censuses=rows)
+        if retained_structure:
+            row["retained_structure"]=checked(stage.lower()+"_table_structure",compare_selected,tables)
+        results.append(row)
     return dict(status=STATUS,selected_pair_authenticated=True,declared_property_rows=16,stages=results,
         original_source_numeric_metadata_compared=False,actual_gpu_descriptor_values_verified=False,
         actual_uniform_values_verified=False,black_root_cause_verified=False,game_runtime=False)
+
+def audit_selected_with_structure(*args,**kwargs):
+    return audit_selected(*args,**kwargs,retained_structure=True)
+
+def audit_with_structure(*args,**kwargs):
+    """Explicit opt-in; leave the historical default audit schema unchanged."""
+    checked("inventory_history",actual_history)
+    return checked("base_inventory",inventory.audit,*args,**kwargs,uniform_audit=audit_selected_with_structure)
 
 class Controls(unittest.TestCase):
     def test_raw_binding_indices_not_byte_offsets(self):
