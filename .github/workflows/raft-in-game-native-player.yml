@@ -188,6 +188,38 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_native_editor.sh)" = f10909a8f567a20c00e85407a6c2b09f871fb948
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_touch_driver.py)" = 0b64ce61e61a8af73b0c097954d1814809a04756
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_guest_smoke.sh)" = 3d54cd51c8c637e8e5df4e459da3b4471a877e6d
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48582574496.json)" = a093f500f4e307b7f79466ee91d566e61389d0be
+          test "$(git hash-object clients/IN_GAME_PROOF/retention-48625170786.json)" = 4f3849553dc9ba575ba3b967726af404e2bbb740
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/continuous_runtime.py)" = e3a24d78dce5d75b9dedb0518439697807aa5894
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_touch_continuous.py)" = 7b086c6908a0bd5283ff9bdc8f3c87b99b3d3fd5
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_continuous_audit.py)" = 0b2dd4fc0f30c3e4e5cd9721c3dcac9f06b63863
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh)" = 9b104cba8021547cd24350f4380ec5785e12333d
+          bash -n clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/continuous_runtime.py self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/private_original_touch_continuous.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/private_original_continuous_audit.py --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-48582574496.json').read_text())
+          assert q['run_id']==48582574496 and q['job_id']==149280066515 and q['conclusion']=='success' and q['successful_steps']==38
+          assert q['native']['android_native_result_success'] and q['touch_build']['exact_touch_annotation'] and q['obb']['original_obb_staged']
+          assert q['touch']['dispatch_attempts']==1 and q['touch']['tap_transport_success'] and q['touch']['pre_scene_watch_admitted'] and q['touch']['pre_vulkan_observed']
+          assert q['runtime']['package_pid_stable_across_snapshot'] and q['runtime']['process_fatal_log_count']==0
+          assert not q['watch']['admitted'] and q['watch']['ready_count']==0 and q['watch']['malformed_count']==3 and q['menu_guest']['ready_count']==0
+          assert q['early_markers_missing_from_final_snapshot'] and not q['logcat_rollover_cause_confirmed']
+          assert not q['world_entry_verified'] and not q['white_mesh_repair_verified'] and q['first_unmet_gate']=='POST_TOUCH_CONTINUOUS_RUNTIME_EVIDENCE'
+          c=json.loads((p/'retention-48625170786.json').read_text())
+          assert c['run_id']==48625170786 and c['job_id']==149433807563 and c['conclusion']=='success' and c['successful_steps']==10 and c['cleanup']
+          assert c['collector_blob']=='e3a24d78dce5d75b9dedb0518439697807aa5894' and c['host_controls']==[11,13,12,13]
+          v=c['probe']
+          assert v['fixture_only'] and v['api']==30 and v['guest_abi']=='x86_64' and v['shell_uid']==2000
+          assert all(v[k] for k in ('early_snapshot_exact','late_snapshot_lost_early','late_snapshot_late_exact','continuous_early_late_exact','barriers_exact','capture_complete'))
+          assert v['noise_messages']==1536 and v['barrier_count']==7 and v['selected_rows']==9 and v['selected_bytes']==996
+          assert not v['logcat_configuration_changed'] and not v['original_game'] and not v['input_injected'] and not c['original_rollover_cause_confirmed'] and not c['world_entry_verified'] and not c['white_mesh_repair_verified']
+          print('RAFT_ORIGINAL_CONTINUOUS_GATE prior_actual_touch=true prior_final_history_missing=true actual_android_retention_fixture=true original_cause_not_confirmed=true new_host_controls=32')
+          PY
           bash -n clients/IN_GAME_PROOF/touch-menu/private_native_editor.sh
           bash -n clients/IN_GAME_PROOF/touch-menu/private_guest_smoke.sh
           python3 -B -m clients.IN_GAME_PROOF.touch_menu_receipt --self-test
@@ -628,7 +660,7 @@ jobs:
           sudo rm -f /mnt/raft-independent-proof.swap
           docker image rm raft-independent-native-proof:local >/dev/null 2>&1 || true
       - name: Test the actual private full Android player in the translated guest
-        run: timeout --kill-after=20s 3000s bash clients/IN_GAME_PROOF/touch-menu/private_guest_smoke.sh
+        run: timeout --kill-after=20s 3000s bash clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh
       - name: Publish only bounded aggregate receipts
         if: always()
         uses: actions/upload-artifact@v4
@@ -655,6 +687,7 @@ jobs:
             ${{ runner.temp }}/wm01-scope-safe/pre-touch-scene-safe.json
             ${{ runner.temp }}/wm01-scope-safe/touch-dispatch-safe.json
             ${{ runner.temp }}/wm01-scope-safe/touch-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/continuous-runtime-safe.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Remove all original inputs, private locator, full project and logs
