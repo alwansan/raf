@@ -47,7 +47,7 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs)" = d06e87ac683a59b7aa83e52e280ae90588f0fe66
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuObjectFixtureReceiver.cs)" = 1656b2f86e3a7a7650d66790e2daae7ee69224f7
           test "$(git hash-object clients/IN_GAME_PROOF/component_android_receipt.py)" = 3685c3943a127c3d76efbc25759563251c0c4e57
-          test "$(git hash-object clients/IN_GAME_PROOF/private_component_canary_guest.sh)" = 877ba4d6e89d4d63a76990f8df7ef23dd7271567
+          test "$(git hash-object clients/IN_GAME_PROOF/private_component_canary_guest.sh)" = 8f7778c9cbef0f621ae33e5d26615c7277e71c08
           python3 -B -m clients.IN_GAME_PROOF.component_android_receipt --self-test
           python3 -B -m clients.IN_GAME_PROOF.canary_receipt --self-test
           python3 -B -m clients.IN_GAME_PROOF.canary_platform_receipt --self-test
@@ -199,7 +199,7 @@ jobs:
         env:
           CANARY_GPU: swiftshader
           CANARY_ANDROID_API: '35'
-        run: bash clients/IN_GAME_PROOF/private_component_canary_guest.sh
+        run: timeout --kill-after=20s 1800s bash clients/IN_GAME_PROOF/private_component_canary_guest.sh
       - name: Require stable package identity and exact real Android Component receipt
         if: always() && steps.component_guest.outcome != 'skipped'
         run: |
