@@ -130,13 +130,15 @@ def main():
             # Retain the actual admitted stream prefix privately, once only.
             # It is rechecked against the completed stream after END.
             (d/"admitted-prefix.log").write_text(full)
-            history_verified=True
             point_q,watch=stream_point,stream_watch
             (safe/"touch-point-safe.json").write_text(json.dumps(point_q,sort_keys=True)+"\n")
             (safe/"pre-touch-scene-safe.json").write_text(json.dumps(watch,sort_keys=True)+"\n")
             # A fresh, exact run-bound point is used only on the disposable guest.
             # No coordinates or raw screen/log data enter the safe receipt.
+            if time.monotonic()-t0>0.9:continue
+            if (stream/"capture.json").exists():status="CONTINUOUS_CAPTURE_ENDED_BEFORE_TOUCH";break
             with ledger.open("x") as f:f.write(run+"\n")
+            history_verified=True
             dispatches=1
             print("RAFT_ORIGINAL_TOUCH_DISPATCH run="+run+" admitted=true attempts=1 original_game=true",flush=True)
             try:
