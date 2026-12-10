@@ -1358,3 +1358,89 @@ print('PASS mixed_load_identity')
 - ACTUAL targeted CI action: independently verified original source-free startup comparison [48361577825/job148509255913](https://github.com/alwansan/raf/actions/runs/48361577825) attempt1 failed exclusively before build at official Maven preflight: google_maven200, maven_central429 on all three attempts, gradle_plugin_portal200. Native/translated Vulkan builds and identical APK comparisons on API30/API35 all skipped; cleanup success/no artifact. Branch run list (60 latest, startup canary/backend filtered) had no newer equivalent API30/API35 run active or completed; prior API35 backend-only controls not substitutes. Owner restore above explicitly retains this pending comparison. Decision under delegated lab authority: retry existing exact immutable failed job once, not a new workflow or source modification. Called GitHub rerun job148509255913, response success=true; verified run48361577825 attempt2 status QUEUED, new job148882689200, unchanged head`225c08c029246821465320c37fe77ac642c8ac89`. This is a real retry accepted, NOT a new success or completed guest. Next inspect terminal outcome, exact transport/ABI/stages and device/backend identity; if Maven429 repeats, retain precise external dependency rejection and do not loop blindly. No native ARM64 test, no original acquisition, no API production switch, no APK/XAPK delivery. No duplicated active owner work.
 - Lab-only README update. Official job/log/artifact metadata and exact source verified, ZIPs unopened. No new local execution claimed; one existing source-free job rerun accepted on proof branch without editing it. No production or cross-branch source changes. No full game repair.
 
+
+
+## API30/API35 retry clears Maven; independent comparison admission and exact struct-return census — 10 December 2026 (Baghdad)
+
+- ACTUAL [48361577825/job148882689200](https://github.com/alwansan/raf/actions/runs/48361577825/job/148882689200) attempt2 IN_PROGRESS head`225c08c029246821465320c37fe77ac642c8ac89`, five successful steps, including official Maven endpoints preflight that failed attempt1. Active step6 builds native x86_64 and ARM64 Vulkan authored canaries. Both guest comparisons and aggregate admission pending, no current GPU/Android result. No further retry while active.
+- Exact startup workflow blob`6910202cae141eadad9bca85f77e95afb69395ac`, guest script`d1fe2ad76e35afa1faddbd0ea04a38e006843e4a`, platform parser`246bd8b88d8b97e6d8cd10ca89f7721cb2c338c3`, lifecycle parser`53174c74631355e5a8448bddc3b9396b71fa3e62`. Source audit: fresh per-API AVD, actual SDK property and guest x86_64 check, signed APK/package checks and SHA rehash before each installation. Always VKX64; translated VK only when guest abilist advertises arm64-v8a. Three PID samples determine stable flag; report requested GPU rather than independently measured renderer identity. Platform parser counts exact transport start/end without enforcing temporal order; continuous capture and late snapshot separate, some failed reads replaced with empty data. Workflow requires both transport script outcomes success, NOT both translated arms present or managed startup success. Thus when terminal results arrive, compare VKX64 across APIs; require translated arm only where advertised, report not comparable if capability absent, never infer failure from omitted arm. Distinguish stable observed absence vs inconclusive capture/partial signals; source lacks complete process continuity and independent actual renderer identity proof. No change to running workflow, no premature fault assignment.
+- ACTUAL independent local Python comparison decision model: /mnt/data/raft_api_gate/compare.py, git blob`810611d2870043016469fc974f97320fe17147b2`, SHA256`e9d3cc5f6c343b0b08b3021823b49dcdf89d955134d185bf4f1216354ad748b9`,5567 bytes. Executed python3, exit0, `RAFT_API_COMPARISON_MODEL_PASS controls=20 synthetic=true gpu=false android=false`. Seven scenario controls: same absent states not GPU cause, API30 translated unavailable, both translated unavailable, genuine observed startup difference model, partial lifecycle, wrong API sentinel, sentinel without stages. Thirteen negative controls: missing native/advertised translated, unexpected/duplicate arm, changed APK hash, wrong ABI/requested backend, SDK unchecked, PID changed, reversed marker bracket, duplicate end, incomplete stream, cleanup absent. Strict model requires two API boot records, exact expected arm population given capability flags, per-arm immutable APK hash, fresh install, matching SDK and ABI, stable positive PID samples, one ordered bracket, complete observation/cleanup, lifecycle+sentinel coherence; reports same/different observed startup or inconclusive/not comparable; requested backend alone never verifies actual renderer. This is a synthetic decision model, NOT the repository receipt parser or actual CI output. Some strict inputs are not available in current safe aggregate, so report unknown rather than inventing them. Preserve source-free harness below; no new CI changes.
+- New GT [48467551407/job148883317650](https://github.com/alwansan/raf/actions/runs/48467551407) SUCCESS19/19 head`176f8cf0fa01ea3f9a9801aea9dbadc9e0679e21`, artifact16364940627 5827B sha256:7e55c06ca2f35ded87d662686f93b8c485649ea44834728a186530e910b7273d exact official upload/API. Actual3 validated Vulkan1.1 authored fixtures (direct construct, nested struct call, whole local reload) classified independently. Exact original replay: six lanes, two selected struct members (vec2 and vec4), two loads, one distinct store root, one struct-valued call, one callee and one static return site, exact pointer/member/signature/order identity. Callee has one pointer parameter, one call argument, one block, five loads, four stores and one nested call. Whole struct reload at return, local whole pointer; selected member operands unresolved, no aggregate/call-return edges added, prior48 diagnostic edges and six opaque wrapper lanes preserved. Next distinguish exact local struct member writes and nested call's pointer effects before return reload; independently calibrate typed lane/member path and overwrite/alias boundaries, reject unknown effect, do not assume whole local reload is fully initialized. No numeric/runtime proof or original change. Cleanup PASS.
+- IN_GAME_PROOF [48468112570](https://github.com/alwansan/raf/actions/runs/48468112570) PENDING head`311d0f1fe62d81230f8ec2977fad7083e513767c`, no job/artifact yet. Workflow .github/workflows/raft-in-game-component-canary.yml blob`e9a974cc2f0e50f923eb742ad62409b3d79915dd` source-free actual Android IL2CPP GLES3 translated ARM64 API35, requested swiftshader; exact ten Component identity cases and dual PID-bound streams; not original game. Both workflows share concurrency group raft-independent-startup-canary, cancel-in-progress false in startup workflow. Pending consistent with serialization; do not bypass or cancel active retry. Owner restore head`d48ca1b30bb1b1a40b4bc056861a0102a0e86ca4`.
+- WM restore head`ed3a885be916b93b8931bd4fdfce0e42aafe4938`; no newer actual CI than previously admitted additive48427766061. Indexed Vulkan and case10 remain unrun. Lab latest CI unchanged; local python3 and g++ exist, adb and /dev/kvm unavailable. No cross-branch source edits, no new original acquisition, no native ARM64, XAPK, or production/API switch. Lab-only checkpoint, exact source reviewed and synthetic Python controls executed, artifacts ZIP unopened.
+
+### Reproduction: independent API comparison decision model
+
+```python
+from copy import deepcopy
+APIS=(30,35)
+ARMS={'VKX64':'x86_64','VK':'arm64-v8a'}
+def require(x, reason):
+    if not x: raise ValueError(reason)
+def assess(boot, rows, expected):
+    require(set(boot)==set(APIS),'api_population')
+    require(set(expected)==set(ARMS),'hash_population')
+    require(all(type(v) is bool for v in boot.values()),'abi_capability_type')
+    keys=[(r['api'],r['arm']) for r in rows]
+    wanted={(api,arm) for api in APIS for arm in ARMS if arm=='VKX64' or boot[api]}
+    require(len(keys)==len(set(keys)) and set(keys)==wanted,'arm_population')
+    for r in rows:
+        require(r['sha']==expected[r['arm']],'apk_identity')
+        require(r['abi']==ARMS[r['arm']] and r['guest_abi']=='x86_64','abi_identity')
+        require(r['requested_gpu']=='lavapipe','requested_gpu')
+        require(r['sdk_checked'] is True and r['booted'] is True and r['fresh_install'] is True,'transport')
+        require(type(r['first']) is int and r['first']>0 and r['first']==r['before']==r['after'],'pid_samples')
+        require(r['start_count']==r['end_count']==1 and r['ordered_bracket'] is True,'transport_bracket')
+        require(r['stream_complete'] is True and r['cleanup'] is True,'observation_integrity')
+        require(r['lifecycle'] in ('complete','absent','partial','invalid'),'lifecycle_schema')
+        require(r['sentinel'] in ('exact','absent','wrong_api','invalid'),'sentinel_schema')
+    outcome={}
+    for arm in ARMS:
+        pair=[r for r in rows if r['arm']==arm]
+        if len(pair)!=2:
+            outcome[arm]='not_comparable_abi_unavailable';continue
+        a,b=sorted(pair,key=lambda r:r['api'])
+        if any(r['lifecycle'] in ('invalid','partial') or r['sentinel'] in ('invalid','wrong_api') for r in pair):
+            outcome[arm]='inconclusive_startup_evidence';continue
+        states=[(r['lifecycle'],r['sentinel']) for r in pair]
+        if any(x not in (('complete','exact'),('absent','absent')) for x in states):
+            outcome[arm]='inconclusive_startup_evidence';continue
+        outcome[arm]='same_observed_startup' if states[0]==states[1] else 'different_observed_startup'
+    return dict(outcome=outcome,actual_gpu_identity_verified=all(bool(r.get('verified_renderer')) for r in rows),original_game=False,pixel_proof=False,root_cause=False)
+hashes={'VKX64':'1'*64,'VK':'2'*64}
+def row(api,arm):
+    return dict(api=api,arm=arm,sha=hashes[arm],abi=ARMS[arm],guest_abi='x86_64',requested_gpu='lavapipe',sdk_checked=True,booted=True,fresh_install=True,first=42,before=42,after=42,start_count=1,end_count=1,ordered_bracket=True,stream_complete=True,cleanup=True,lifecycle='absent',sentinel='absent',verified_renderer=False)
+base=[row(api,arm) for api in APIS for arm in ARMS]
+full={30:True,35:True}
+count=0
+def passed(name):
+    global count
+    count+=1;print('PASS',name)
+def rejects(name,reason,modify):
+    q=deepcopy(base);b=deepcopy(full);modify(b,q)
+    try:assess(b,q,hashes)
+    except ValueError as e:assert str(e)==reason,(name,str(e));passed(name)
+    else:raise AssertionError(name)
+q=assess(full,base,hashes);assert set(q['outcome'].values())=={'same_observed_startup'} and not q['actual_gpu_identity_verified'] and not q['root_cause'];passed('same_absence_not_gpu_cause')
+q=assess({30:False,35:True},[r for r in base if (r['api'],r['arm'])!=(30,'VK')],hashes);assert q['outcome']=={'VKX64':'same_observed_startup','VK':'not_comparable_abi_unavailable'};passed('api30_translated_not_advertised')
+q=assess({30:False,35:False},[r for r in base if r['arm']=='VKX64'],hashes);assert q['outcome']['VK']=='not_comparable_abi_unavailable';passed('both_translated_unavailable')
+q=deepcopy(base);q[0].update(lifecycle='complete',sentinel='exact');assert assess(full,q,hashes)['outcome']['VKX64']=='different_observed_startup';passed('actual_observed_difference_model')
+q=deepcopy(base);q[0]['lifecycle']='partial';assert assess(full,q,hashes)['outcome']['VKX64']=='inconclusive_startup_evidence';passed('partial_not_absence')
+q=deepcopy(base);q[0]['sentinel']='wrong_api';assert assess(full,q,hashes)['outcome']['VKX64']=='inconclusive_startup_evidence';passed('wrong_api_not_absence')
+q=deepcopy(base);q[0]['sentinel']='exact';assert assess(full,q,hashes)['outcome']['VKX64']=='inconclusive_startup_evidence';passed('sentinel_without_stages')
+rejects('missing_native','arm_population',lambda b,q:q.pop(0))
+rejects('missing_advertised_translated','arm_population',lambda b,q:q.pop(1))
+rejects('unexpected_translated','arm_population',lambda b,q:b.update({30:False}))
+rejects('duplicate_arm','arm_population',lambda b,q:q.append(deepcopy(q[0])))
+rejects('hash_mismatch','apk_identity',lambda b,q:q[0].update(sha='3'*64))
+rejects('wrong_abi','abi_identity',lambda b,q:q[0].update(abi='arm64-v8a'))
+rejects('wrong_requested_gpu','requested_gpu',lambda b,q:q[0].update(requested_gpu='swiftshader'))
+rejects('unverified_sdk','transport',lambda b,q:q[0].update(sdk_checked=False))
+rejects('pid_changed','pid_samples',lambda b,q:q[0].update(after=43))
+rejects('bracket_out_of_order','transport_bracket',lambda b,q:q[0].update(ordered_bracket=False))
+rejects('duplicate_end','transport_bracket',lambda b,q:q[0].update(end_count=2))
+rejects('stream_incomplete','observation_integrity',lambda b,q:q[0].update(stream_complete=False))
+rejects('cleanup_missing','observation_integrity',lambda b,q:q[0].update(cleanup=False))
+assert count==20
+print('RAFT_API_COMPARISON_MODEL_PASS controls=20 synthetic=true gpu=false android=false')
+```
