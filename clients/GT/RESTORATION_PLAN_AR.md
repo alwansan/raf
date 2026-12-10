@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 output Private writer census ACTUAL PASS** [48480193272/job148925587255](https://github.com/alwansan/raf/actions/runs/48480193272), head dd28ef93, artifact16370317380, [receipt](sessions/20261210-volumetric-original-output-private-writer-census-actual-48480193272.json): nine independently verified controls and exact previous boundary replay. Two lanes skip one typed distinct Function member store/three instructions, reach call barrier. Four lanes: sole typed whole-root float32 vector OpExtInst store immediately before callee return, no post-store instructions, exact writer-at-return candidate. Independent/cleanup/runner48480193099 PASS. Next reconcile both refined calls/site and callee identity, check both exact root writers and authenticated ExtInst import/op class and typed SSA operand shapes. No complete alias/effects/new edges;48 diagnostic edges/6 opaque retained, no production/game/device/XAPK. G0–G6 open.
+
+
 - **G5/P08 output Private writer census PREPARED** [48480193272/job148925587255](https://github.com/alwansan/raf/actions/runs/48480193272), head dd28ef93, [receipt](sessions/20261210-volumetric-original-output-private-writer-census-prepared.json): nine authored Vulkan1.1 controls intended; replay exact previous Private boundary and refine concrete typed distinct Function member/Private store skips (formal/dynamic remain opaque), census the two-lane backward writer and four-lane direct same-root callee writer and post-store call/write/unknown partition. Runner48480193099 and actual CI pending at dispatch. No complete alias/effect or new edges; 48 diagnostic edges/six opaque wrapper lanes retained; no production/game/device/XAPK. G0–G6 open.
 
 
