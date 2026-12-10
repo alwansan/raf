@@ -5,6 +5,7 @@ public sealed class RaftProofTouchFixtureReceiver : MonoBehaviour
 {
     public string runId;
     public Transform expectedArgument;
+    public GameObject settingsPanel;
     public int calls;
     public int wrongArguments;
 
@@ -13,7 +14,7 @@ public sealed class RaftProofTouchFixtureReceiver : MonoBehaviour
         calls++;
         bool exact=value && value==expectedArgument;
         if(!exact) wrongArguments++;
-        else value.gameObject.SetActive(true); // Authored fixture-only panel transition.
+        else { value.gameObject.SetActive(true); settingsPanel.SetActive(true); } // Authored fixture-only transition.
         Debug.Log("RAFT_TOUCH_FIXTURE_CALL run="+runId+" count="+calls+
             " exact_argument="+(exact?"true":"false")+" fixture_only=true");
     }
