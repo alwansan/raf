@@ -76,15 +76,17 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("controls","stage-player","prepare","verify"))
     for k in ("out","stage","plan","guest","observed","bundle-verify","aba-prepare","build","thread","apk","decoder","player-stage","layer"):
         p.add_argument("--"+k,type=Path)
-    p.add_argument("--run-id");p.add_argument("--trial",type=int,default=TRIAL);modes=p.add_mutually_exclusive_group();modes.add_argument("--binding-inventory",action="store_true");modes.add_argument("--uniform-metadata",action="store_true");a=p.parse_args()
+    p.add_argument("--run-id");p.add_argument("--trial",type=int,default=TRIAL);modes=p.add_mutually_exclusive_group();modes.add_argument("--binding-inventory",action="store_true");modes.add_argument("--uniform-metadata",action="store_true");modes.add_argument("--uniform-metadata-structure",action="store_true");a=p.parse_args()
     inventory=None;previous=None;metadata=None;callback=None
-    if a.binding_inventory or a.uniform_metadata:
+    if a.binding_inventory or a.uniform_metadata or a.uniform_metadata_structure:
         need(a.mode!="controls")
         from tools.white_mesh_batch import wm02_case2_binding_inventory as inventory
         previous=inventory.actual_history();callback=inventory.audit
-        if a.uniform_metadata:
+        if a.uniform_metadata or a.uniform_metadata_structure:
             from tools.white_mesh_batch import wm02_case2_uniform_metadata as metadata
             metadata.actual_history();callback=metadata.audit
+            if a.uniform_metadata_structure:
+                metadata.revised_history();callback=metadata.audit_with_structure
     if a.mode=="stage-player":actual_history();stage_player(a.player_stage);return 0
     if a.mode=="prepare":actual_history();scope_gate(a);route.prepare(a,case_index=CASE);return 0
     q=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,case_index=CASE,actual_guest_draw=False,actual_route_capture=False,original_engine_selection_verified=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False,original_payload_exported=False)
@@ -112,6 +114,12 @@ def main():
                     metadata.gate_inventory({k:v for k,v in audit.items() if k!="uniform_metadata_audit"})
                     need(audit["uniform_metadata_audit"]["status"]==metadata.STATUS)
                     q["actual_selected_metadata_audited"]=True
+                    if a.uniform_metadata_structure:
+                        for stage in audit["uniform_metadata_audit"]["stages"]:
+                            structure=stage["retained_structure"]
+                            need(structure["selected_tables"]==stage["selected_metadata_tables"])
+                            need(all(structure[k] is False for k in ("full_serialized_metadata_identity_verified","nested_contents_compared","descriptor_coordinates_calibrated","actual_uniform_values_verified","black_root_cause_verified","game_runtime")))
+                        q["actual_selected_retained_structure_audited"]=True
         except Exception as ex:
             q.update(status="INCONCLUSIVE",failure_type=type(ex).__name__,failure_reason="private_failure")
             if metadata is not None and isinstance(ex,metadata.UniformAuditError):
