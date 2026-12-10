@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "actual_local_host": true,
+  "actual_android": false,
+  "original_game_verified": false,
+  "checks": [
+    "success",
+    "nonzero",
+    "natural124",
+    "deadline",
+    "forced_kill",
+    "binary",
+    "redirect_preserves_private_evidence",
+    "pipeline_fail_closed",
+    "optional_failure_visible",
+    "child_term_reaped",
+    "child_kill_reaped",
+    "already_ended_child_reaped"
+  ],
+  "count": 12,
+  "base_blob": "877ba4d6e89d4d63a76990f8df7ef23dd7271567",
+  "proposed_blob": "73dd7a2421bbd4fb3809659368ed617caed4c26b",
+  "patch_blob": "01fbd51085276be6ae1afb59f650d098e97b1fd9",
+  "patch_sha256": "d0b51bcc85fed184ff5f681fa7c3f055ba145288eeda0bed63b0933a12c7f662",
+  "apply_check": true,
+  "applied_content_equal": true,
+  "bash_syntax": true
+}
