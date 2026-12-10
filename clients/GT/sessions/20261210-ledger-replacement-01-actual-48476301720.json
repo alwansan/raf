@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_BOUNDED_LEDGER_REPLACEMENT_REVALIDATED",
+  "prepared_receipt": "clients/GT/sessions/20261210-ledger-replacement-01-prepared.json",
+  "replacement_archive": "ledger/20261210-common-01.json",
+  "replacement_blob": "56915696c64a664a1d2a91eb57a9ebbc27bba217",
+  "old_archive_retained": true,
+  "old_rows_preserved": 32,
+  "new_historical_rows": 12,
+  "total_rows": 44,
+  "raw_value_roundtrip": true,
+  "logical_key_value_roundtrip": true,
+  "manifest_parts": 32,
+  "document_limit_bytes": 262144,
+  "plan_bytes": 240475,
+  "state_bytes": 231149,
+  "guard_blob": "7955735a4d5ae3b068d33366f7672e87a02686d7",
+  "guard_code_unchanged": true,
+  "plan_guard": {
+    "run": 48476294031,
+    "job": 148912552538,
+    "head": "b749b586b974f065055c11ed4e408ac3311e338b",
+    "conclusion": "success",
+    "tests_passed": 11,
+    "entrypoint_links_valid": true
+  },
+  "state_guard": {
+    "run": 48476301720,
+    "job": 148912575293,
+    "head": "a1d71d70dcaffbdc78487687c42c9776b2e833ab",
+    "conclusion": "success",
+    "tests_passed": 11,
+    "entrypoint_links_valid": true
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
