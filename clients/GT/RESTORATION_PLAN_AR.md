@@ -1,5 +1,8 @@
 # GT — الخطة الحية (28 نوفمبر 2026)
 
+- **G5/P08 output struct local writer census ACTUAL PASS** [48468779065/job148887414361](https://github.com/alwansan/raf/actions/runs/48468779065), head d7756827, artifact16364287769, [receipt](sessions/20261210-volumetric-original-output-struct-local-writer-census-actual-48468779065.json): five authored Vulkan1.1 controls and independent original/cleanup/runner48468778968 PASS. Six exact typed member writer candidate lanes (4+2) are OpLoad vectors; 4 stores (2 member/2 distinct variables), one nested call, no additional edges. Next certify both source load pointer roots and reaching-store/call boundaries before any aggregate or call-return edge admission. 48 diagnostic edges/6 opaque wrapper lanes retained, no production/game/device/XAPK. G0–G6 open.
+
+
 - **G5/P08 authored switch Uniform accessor ACTUAL PASS** [48376951031/job148564176532](https://github.com/alwansan/raf/actions/runs/48376951031)،head54cf3ccf،artifact16322641673،[الإيصال](sessions/20261209-volumetric-authored-switch-uniform-accessor-actual-48376951031.json):15 validated Vulkan1.1 calls+5 malformed controls،9 read-only structural admissions/5 selected return provenance/6 strict rejections،7/24-block shapes16/84 Uniform reads, all-arm whitelist and typed matrix/array scalar lanes exact, known/unknown/default/unreachable selectors distinguished. Independent aggregate/runner48376951152 PASS. Next original six switch sites/44 events replay with unchanged tracer and anonymous strict frontier; remaining6 wrapper events opaque. No original dataflow/runtime/production/game/device/XAPK proof،G0–G6 مفتوحة.
 
 
