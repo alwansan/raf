@@ -14,5 +14,88 @@
   "production": false,
   "device": false,
   "XAPK": false,
-  "all_gates_open": true
+  "all_gates_open": true,
+  "head": "2204d7676f8a46a446a04afbeb64eb3c8bd1ca0a",
+  "run": 48489480495,
+  "job": 148956552042,
+  "plan_guard": 48489480267,
+  "runner_guard": 48489480265,
+  "observations_at_dispatch": [
+    {
+      "run": 48489480495,
+      "jobs": [
+        {
+          "job": 148956552042,
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Admit actual original topology and authenticate recovery tools",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 48489480267,
+      "jobs": [
+        {
+          "job": 148956551158,
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 48489480265,
+      "jobs": [
+        {
+          "job": 148956551259,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Explain compatibility decision",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
