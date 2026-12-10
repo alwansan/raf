@@ -1,5 +1,8 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 output Private call join PREPARED** [48481607382/job148930301150](https://github.com/alwansan/raf/actions/runs/48481607382), head 80980fea, [receipt](sessions/20261210-volumetric-original-output-private-call-join-prepared.json): eight authored Vulkan1.1 controls intended; exact prior writer replay, two Private source-load call site/callee identity, both eligible return writers, typed known GLSL Fma/FClamp/Normalize operand census. Unsupported parameter/missing-root/post-call cases remain blocked. Runner48481607299 PASS, actual CI in progress. No complete alias/effect or new edges;48 diagnostic edges/6 opaque retained, no production/game/device/XAPK. G0–G6 open.
+
+
 - **G5/P08 output Private writer census ACTUAL PASS** [48480193272/job148925587255](https://github.com/alwansan/raf/actions/runs/48480193272), head dd28ef93, artifact16370317380, [receipt](sessions/20261210-volumetric-original-output-private-writer-census-actual-48480193272.json): nine independently verified controls and exact previous boundary replay. Two lanes skip one typed distinct Function member store/three instructions, reach call barrier. Four lanes: sole typed whole-root float32 vector OpExtInst store immediately before callee return, no post-store instructions, exact writer-at-return candidate. Independent/cleanup/runner48480193099 PASS. Next reconcile both refined calls/site and callee identity, check both exact root writers and authenticated ExtInst import/op class and typed SSA operand shapes. No complete alias/effects/new edges;48 diagnostic edges/6 opaque retained, no production/game/device/XAPK. G0–G6 open.
 
 
