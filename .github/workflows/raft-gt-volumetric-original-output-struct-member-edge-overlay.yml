@@ -31,6 +31,7 @@ jobs:
             /scripts/
             /config/
             /tools/gt_volumetric_unity/
+            /clients/GT/sessions/20261210-volumetric-original-output-struct-member-edge-overlay-failure-48499671644.json
             /clients/GT/sessions/20261210-volumetric-original-output-private-return-edge-overlay-actual-48495156556.json
             /clients/GT/sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json
             /clients/GT/sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json
@@ -799,18 +800,26 @@ jobs:
       - name: Independently calibrate exact struct member lanes before original acquisition
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_volumetric_unity/original_output_struct_member_edge_overlay.py)" = 79228d44f3148ec51d70193e7abc4e236f5a1812
+          test "$(git hash-object tools/gt_volumetric_unity/original_output_struct_member_edge_overlay.py)" = 4fd86023ee2c03e697d47a58cf3b4cde116826fb
           test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-output-private-return-edge-overlay-actual-48495156556.json)" = 1619faf79f34125cd0a44ba1540a29a470017ff6
+          test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-output-struct-member-edge-overlay-failure-48499671644.json)" = 5128a9a337417bdd377e8ff143fe592e530df9dc
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          f=json.loads(Path("clients/GT/sessions/20261210-volumetric-original-output-struct-member-edge-overlay-failure-48499671644.json").read_text())
+          assert f["run"]==48499671644 and f["conclusion"]=="failure" and f["prior_edges_retained"]==54 and f["authored_calibration_independent_pass"] and f["private_cleanup_pass"] and not f["independent_aggregate_pass"]
+          PY
           python3 -B -m tools.gt_volumetric_unity.original_output_struct_member_edge_overlay --member-edge-calibrate --output "$RUNNER_TEMP/gt-output-private-call-join-safe/struct-member-overlay-calibration.json"
           python3 -B - <<'PY'
           import json,os
           from pathlib import Path
           d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-output-private-call-join-safe/struct-member-overlay-calibration.json").read_text())
-          assert d["status"]=="AUTHORED_OUTPUT_STRUCT_MEMBER_EDGE_OVERLAY_PASS" and d["controls"]==d["validated_vulkan11_modules"]==8
-          expected={"exact":6,"whole":0,"call_after":0,"call_before":6,"missing_member":4,"caller_overwrite":2,"caller_call":0,"caller_distinct":6}
+          assert d["status"]=="AUTHORED_OUTPUT_STRUCT_MEMBER_EDGE_OVERLAY_PASS" and d["controls"]==d["validated_vulkan11_modules"]==9
+          expected={"exact":6,"whole":0,"call_after":0,"call_before":6,"missing_member":4,"caller_overwrite":2,"caller_call":0,"caller_distinct":6,"caller_output":6}
           assert set(d["cases"])==set(expected)
           for k,n in expected.items():
               c=d["cases"][k];assert c["mapped_lanes"]==n and c["blocked_lanes"]==6-n and sum(c["reasons"].values())==6-n
+          assert all(c["output_store_lane_skips"]==(2 if k=="caller_output" else 0) for k,c in d["cases"].items())
           assert d["original_read"] is False and d["original_edges_admitted"] is False
           print("GT_AUTHORED_OUTPUT_STRUCT_MEMBER_EDGE_OVERLAY_INDEPENDENT_PASS")
           PY
@@ -965,7 +974,7 @@ jobs:
           test "$(git hash-object tools/gt_volumetric_unity/original_output_private_switch_selection.py)" = 67c2cd7226bf511a6fd6717ea22eb7e6bbb791ae
           test "$(git hash-object tools/gt_volumetric_unity/original_private_writer_edge_overlay_parity.py)" = 9122ba4956f17d29ac54594a341369ea8782d805
           test "$(git hash-object clients/GT/sessions/20261210-volumetric-original-output-private-switch-selection-actual-48492172288.json)" = 868a42a738738785475d003de4bd22f94b8aee82
-          test "$(git hash-object tools/gt_volumetric_unity/original_output_struct_member_edge_overlay.py)" = 79228d44f3148ec51d70193e7abc4e236f5a1812
+          test "$(git hash-object tools/gt_volumetric_unity/original_output_struct_member_edge_overlay.py)" = 4fd86023ee2c03e697d47a58cf3b4cde116826fb
           python3 -B -m tools.gt_volumetric_unity.original_output_struct_member_edge_overlay \
             --prior clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json \
             --calibration clients/GT/sessions/20261209-volumetric-authored-direct-call-boundary-actual-48366769788.json \
@@ -1273,9 +1282,10 @@ jobs:
           import json,os
           from pathlib import Path
           d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/struct-member-overlay.json").read_text())
-          assert set(d)==set("status prior_run exact_prior_replay prior_edges new_edges diagnostic_overlay_edges position_lanes varying_lanes exact_source_probe_before exact_source_probe_after blocked_lanes prior_edges_preserved baseline_unchanged original_binary_unchanged before after original_edges_admitted numeric_equivalence_verified final_output_verified production device XAPK".split())
+          assert set(d)==set("status prior_run exact_prior_replay prior_edges new_edges diagnostic_overlay_edges position_lanes varying_lanes exact_source_probe_before exact_source_probe_after blocked_lanes output_store_lane_skips prior_edges_preserved baseline_unchanged original_binary_unchanged before after original_edges_admitted numeric_equivalence_verified final_output_verified production device XAPK".split())
           assert d["status"]=="OBSERVED_ORIGINAL_OUTPUT_STRUCT_MEMBER_EDGE_OVERLAY" and d["prior_run"]==48495156556
           assert tuple(d[k] for k in ("prior_edges","new_edges","diagnostic_overlay_edges","position_lanes","varying_lanes","exact_source_probe_before","exact_source_probe_after","blocked_lanes"))==(54,6,60,4,2,0,6,0)
+          assert type(d["output_store_lane_skips"]) is int and 0<=d["output_store_lane_skips"]<=100000
           for k in ("exact_prior_replay","prior_edges_preserved","baseline_unchanged","original_binary_unchanged"):assert d[k] is True
           old=json.loads(Path("clients/GT/sessions/20261210-volumetric-original-output-private-return-edge-overlay-actual-48495156556.json").read_text())["observed"]["after"]
           assert d["before"]==old
