@@ -1,0 +1,455 @@
+{
+  "date": "2026-12-10",
+  "status": "PASS_ORIGINAL_OUTPUT_TERMINAL_WRITER_FRONTIER",
+  "run": 48512018251,
+  "job": 149032399188,
+  "head": "4f304ca4081c3cca1c16e6a8de7940b9d2f55023",
+  "conclusion": "success",
+  "artifact": 16387131269,
+  "artifact_digest": "sha256:cf119f2e575eeaf3df9a5409458b3e91c67ddb6e7b8929805e22368e03187fa0",
+  "prepared_receipt": "clients/GT/sessions/20261210-volumetric-original-output-terminal-writer-frontier-prepared.json",
+  "source_blob": "1e4b4cd1774615eb358b7b612fa7280bd065234f",
+  "workflow_blob": "4ff90fba8631c88ed8687f618ea6c2c00258c2ca",
+  "prior_run": 48507197321,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48512018061,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48512018080,
+  "plan_guard_job": 149032398620,
+  "plan_guard_tests": 11,
+  "actual_observed": true,
+  "authored": {
+    "cases": {
+      "call": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "formal_sites": [],
+              "load": {
+                "path_depth": 0,
+                "reachable_lanes": 1,
+                "root_kind": "local_variable",
+                "trace_storage": 7,
+                "typed_pointer_storage": 7
+              },
+              "load_width": 4,
+              "scan": {
+                "call": {
+                  "blocks": 1,
+                  "direct_calls": 0,
+                  "direct_stores": 0,
+                  "parameters": 0,
+                  "pointer_parameters": 0
+                },
+                "first_boundary": "call_barrier",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "unique_lanes": 4,
+        "unique_loads": 1,
+        "visits": 4,
+        "visits_by_sink_storage": {
+          "position:storage:7": 4
+        }
+      },
+      "component": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "groups": [
+          {
+            "count": 1,
+            "observation": {
+              "formal_sites": [],
+              "load": {
+                "path_depth": 0,
+                "reachable_lanes": 1,
+                "root_kind": "local_variable",
+                "trace_storage": 7,
+                "typed_pointer_storage": 7
+              },
+              "load_width": 4,
+              "scan": {
+                "call": null,
+                "first_boundary": "covering_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": true,
+                "writer_definition": "OpConstant",
+                "writer_shape": "float32_scalar"
+              }
+            }
+          },
+          {
+            "count": 3,
+            "observation": {
+              "formal_sites": [],
+              "load": {
+                "path_depth": 0,
+                "reachable_lanes": 1,
+                "root_kind": "local_variable",
+                "trace_storage": 7,
+                "typed_pointer_storage": 7
+              },
+              "load_width": 4,
+              "scan": {
+                "call": null,
+                "first_boundary": "covering_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 2,
+                "typed_covering_store": true,
+                "writer_definition": "OpConstantComposite",
+                "writer_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "unique_lanes": 4,
+        "unique_loads": 1,
+        "visits": 4,
+        "visits_by_sink_storage": {
+          "position:storage:7": 4
+        }
+      },
+      "direct": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "formal_sites": [],
+              "load": {
+                "path_depth": 0,
+                "reachable_lanes": 1,
+                "root_kind": "local_variable",
+                "trace_storage": 7,
+                "typed_pointer_storage": 7
+              },
+              "load_width": 4,
+              "scan": {
+                "call": null,
+                "first_boundary": "covering_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": true,
+                "writer_definition": "OpConstantComposite",
+                "writer_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "unique_lanes": 4,
+        "unique_loads": 1,
+        "visits": 4,
+        "visits_by_sink_storage": {
+          "position:storage:7": 4
+        }
+      },
+      "distinct_local": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "formal_sites": [],
+              "load": {
+                "path_depth": 0,
+                "reachable_lanes": 1,
+                "root_kind": "local_variable",
+                "trace_storage": 7,
+                "typed_pointer_storage": 7
+              },
+              "load_width": 4,
+              "scan": {
+                "call": null,
+                "first_boundary": "covering_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 1,
+                "typed_covering_store": true,
+                "writer_definition": "OpConstantComposite",
+                "writer_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "unique_lanes": 4,
+        "unique_loads": 1,
+        "visits": 4,
+        "visits_by_sink_storage": {
+          "position:storage:7": 4
+        }
+      },
+      "dynamic": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "formal_sites": [],
+              "load": {
+                "path_depth": null,
+                "reachable_lanes": 1,
+                "root_kind": "unresolved",
+                "trace_storage": 7,
+                "typed_pointer_storage": 7
+              },
+              "load_width": 4,
+              "scan": null
+            }
+          }
+        ],
+        "unique_lanes": 4,
+        "unique_loads": 1,
+        "visits": 4,
+        "visits_by_sink_storage": {
+          "position:storage:7": 4
+        }
+      },
+      "formal_alias": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "formal_sites": [
+                {
+                  "count": 1,
+                  "observation": {
+                    "actual_path_depth": 0,
+                    "actual_root_kind": "local_variable",
+                    "caller_scan": {
+                      "call": null,
+                      "first_boundary": "covering_store",
+                      "skipped_distinct_function_stores": 0,
+                      "skipped_distinct_private_stores": 0,
+                      "skipped_instructions": 0,
+                      "typed_covering_store": true,
+                      "writer_definition": "OpConstantComposite",
+                      "writer_shape": "float32_vector"
+                    },
+                    "other_pointer_alias_or_unknown": 1
+                  }
+                }
+              ],
+              "load": {
+                "path_depth": 0,
+                "reachable_lanes": 1,
+                "root_kind": "formal",
+                "trace_storage": 7,
+                "typed_pointer_storage": 7
+              },
+              "load_width": 4,
+              "scan": {
+                "call": null,
+                "first_boundary": "possible_alias_store",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "unique_lanes": 4,
+        "unique_loads": 1,
+        "visits": 4,
+        "visits_by_sink_storage": {
+          "position:storage:7": 4
+        }
+      },
+      "private_call": {
+        "additional_memory_edges": 0,
+        "exact_probe_parity": true,
+        "groups": [
+          {
+            "count": 4,
+            "observation": {
+              "formal_sites": [],
+              "load": {
+                "path_depth": 0,
+                "reachable_lanes": 1,
+                "root_kind": "global_variable",
+                "trace_storage": 6,
+                "typed_pointer_storage": 6
+              },
+              "load_width": 4,
+              "scan": {
+                "call": {
+                  "blocks": 1,
+                  "direct_calls": 0,
+                  "direct_stores": 2,
+                  "parameters": 0,
+                  "pointer_parameters": 0
+                },
+                "first_boundary": "call_barrier",
+                "skipped_distinct_function_stores": 0,
+                "skipped_distinct_private_stores": 0,
+                "skipped_instructions": 0,
+                "typed_covering_store": false,
+                "writer_definition": "not_resolved",
+                "writer_shape": "not_resolved"
+              }
+            }
+          }
+        ],
+        "unique_lanes": 4,
+        "unique_loads": 1,
+        "visits": 4,
+        "visits_by_sink_storage": {
+          "position:storage:6": 4
+        }
+      }
+    },
+    "controls": 7,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "status": "AUTHORED_OUTPUT_TERMINAL_WRITER_FRONTIER_PASS",
+    "validated_vulkan11_modules": 7
+  },
+  "observed": {
+    "XAPK": false,
+    "additional_memory_edges": 0,
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 60,
+    "exact_prior_replay": true,
+    "exact_probe_parity": true,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "count": 2,
+        "observation": {
+          "formal_sites": [],
+          "load": {
+            "path_depth": 0,
+            "reachable_lanes": 1,
+            "root_kind": "global_variable",
+            "trace_storage": 6,
+            "typed_pointer_storage": 6
+          },
+          "load_width": 2,
+          "scan": {
+            "call": null,
+            "first_boundary": "entry_without_writer",
+            "skipped_distinct_function_stores": 0,
+            "skipped_distinct_private_stores": 0,
+            "skipped_instructions": 10,
+            "typed_covering_store": false,
+            "writer_definition": "not_resolved",
+            "writer_shape": "not_resolved"
+          }
+        }
+      },
+      {
+        "count": 1,
+        "observation": {
+          "formal_sites": [],
+          "load": {
+            "path_depth": 0,
+            "reachable_lanes": 1,
+            "root_kind": "global_variable",
+            "trace_storage": 6,
+            "typed_pointer_storage": 6
+          },
+          "load_width": 4,
+          "scan": {
+            "call": null,
+            "first_boundary": "entry_without_writer",
+            "skipped_distinct_function_stores": 0,
+            "skipped_distinct_private_stores": 1,
+            "skipped_instructions": 12,
+            "typed_covering_store": false,
+            "writer_definition": "not_resolved",
+            "writer_shape": "not_resolved"
+          }
+        }
+      },
+      {
+        "count": 2,
+        "observation": {
+          "formal_sites": [
+            {
+              "count": 1,
+              "observation": {
+                "actual_path_depth": 0,
+                "actual_root_kind": "local_variable",
+                "caller_scan": {
+                  "call": null,
+                  "first_boundary": "covering_store",
+                  "skipped_distinct_function_stores": 0,
+                  "skipped_distinct_private_stores": 0,
+                  "skipped_instructions": 0,
+                  "typed_covering_store": true,
+                  "writer_definition": "OpLoad",
+                  "writer_shape": "struct"
+                },
+                "other_pointer_alias_or_unknown": 0
+              }
+            }
+          ],
+          "load": {
+            "path_depth": 1,
+            "reachable_lanes": 1,
+            "root_kind": "formal",
+            "trace_storage": "unknown",
+            "typed_pointer_storage": 7
+          },
+          "load_width": 4,
+          "scan": {
+            "call": null,
+            "first_boundary": "entry_without_writer",
+            "skipped_distinct_function_stores": 0,
+            "skipped_distinct_private_stores": 0,
+            "skipped_instructions": 2,
+            "typed_covering_store": false,
+            "writer_definition": "not_resolved",
+            "writer_shape": "not_resolved"
+          }
+        }
+      }
+    ],
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "prior_exact_uniform_lanes": 32,
+    "prior_run": 48507197321,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_TERMINAL_WRITER_FRONTIER",
+    "unique_lanes": 5,
+    "unique_loads": 3,
+    "visits": 14,
+    "visits_by_sink_storage": {
+      "position:storage:6": 4,
+      "position:storage:unknown": 8,
+      "varying:storage:6": 2
+    }
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Authenticate exact caller whole-struct OpLoad-to-store/formal member chain for two remaining lanes, with unique call/parameter/path identity, intervening write and alias rejection; separately trace the three Private block-entry lane writers across exact predecessor/call sites, distinguishing global initializer from proven reaching writes. Classify Fma broadcast source and local load call barrier in a separate calibrated pass. Preserve60 edges/32 exact Uniform projections, no new edges until actual independent proof."
+}
