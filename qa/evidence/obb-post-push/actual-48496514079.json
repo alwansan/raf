@@ -1,0 +1,108 @@
+{
+  "run_id": 48496514079,
+  "job_id": 148980014186,
+  "head": "1c6bf0b0559a5683ab0a189dc154f57391f90ad8",
+  "phase_pairs": [
+    {
+      "phase": "sdk",
+      "rc": 0,
+      "duration_ms": 49695
+    },
+    {
+      "phase": "apt_update",
+      "rc": 0,
+      "duration_ms": 5384
+    },
+    {
+      "phase": "apt_install",
+      "rc": 0,
+      "duration_ms": 3930
+    },
+    {
+      "phase": "accel_check",
+      "rc": 0,
+      "duration_ms": 27
+    },
+    {
+      "phase": "gpu_help",
+      "rc": 0,
+      "duration_ms": 9
+    },
+    {
+      "phase": "link",
+      "rc": 0,
+      "duration_ms": 2714
+    },
+    {
+      "phase": "align",
+      "rc": 0,
+      "duration_ms": 68
+    },
+    {
+      "phase": "key",
+      "rc": 0,
+      "duration_ms": 526
+    },
+    {
+      "phase": "sign",
+      "rc": 0,
+      "duration_ms": 681
+    },
+    {
+      "phase": "signature",
+      "rc": 0,
+      "duration_ms": 191
+    },
+    {
+      "phase": "avd_create",
+      "rc": 0,
+      "duration_ms": 716
+    },
+    {
+      "phase": "sdk_identity",
+      "rc": 0,
+      "duration_ms": 118
+    },
+    {
+      "phase": "cpu_identity",
+      "rc": 0,
+      "duration_ms": 30
+    },
+    {
+      "phase": "guest_capacity",
+      "rc": 1,
+      "duration_ms": 40
+    }
+  ],
+  "actual_guest_receipt": {
+    "actual_gpu_draw_verified": false,
+    "api30_x86_64_observed": true,
+    "cleanup_ok": true,
+    "exit_code": 1,
+    "fixture_installed": false,
+    "fixture_only": true,
+    "last_phase": "guest_capacity",
+    "logical_bytes": 2328136268,
+    "mutation_offset": 2147483648,
+    "old_hash_rejected_after_mutation": false,
+    "original_game": false,
+    "physical_phone": false,
+    "remote_file_removed": false,
+    "remote_mutated_hash_and_size_exact": false,
+    "remote_original_hash_and_size_exact": false,
+    "requested_gpu": "lavapipe",
+    "status": "INCOMPLETE_OR_REJECTED",
+    "unity_open_verified": false,
+    "xapk": false
+  },
+  "artifact": {
+    "id": 16377144037,
+    "size": 471,
+    "digest": "sha256:7d739f4fba459dd7db465ff27d371f2c19df3d6f4e6b27ffd0fd9a2421a252a7",
+    "zip_inspected": false
+  },
+  "failure_boundary": "guest_capacity_command_rc1_before_install_or_push",
+  "exact_error_unknown": true,
+  "insufficient_storage_proven": false,
+  "transfer_attempted": false
+}
