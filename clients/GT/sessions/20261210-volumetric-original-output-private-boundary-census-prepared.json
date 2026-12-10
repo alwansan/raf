@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_PRIVATE_BOUNDARY_CENSUS",
+  "head": "2f374e1b16380d20bdbeaa745c1af65b3cb29a42",
+  "source": "tools/gt_volumetric_unity/original_output_private_boundary_census.py",
+  "source_blob": "319462c8a1be5056f888c97b9155fadca1492744",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-private-boundary-census.yml",
+  "workflow_blob": "22874c7cfe95d60e6e62be58276b4c8d7c29f15b",
+  "prior_run": 48475205424,
+  "prior_actual_blob": "5cd4b2595364091d47b9e1cde03ba0a877b8c7f0",
+  "prior_private_frontier_run": 48412026489,
+  "run": 48477579731,
+  "job": 148916829950,
+  "runner_guard": 48477579543,
+  "run_status_at_observation": "in_progress",
+  "guard_status_at_observation": "in_progress",
+  "scope": "Nine independent authored Vulkan1.1 controls intended: concrete local/other Private destination, formal store, direct call empty/root-write/other-write/root-read/nested, distinct prior root. Exact accepted source load and prior eight-lane Private frontier replay on unchanged module. Anonymous store storage/root/shape and direct callee signature/memory/call counts only. No alias completeness, effect, reaching-definition or edge admission; preserve 48 diagnostic edges/six opaque wrapper lanes; no production changes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
