@@ -1,0 +1,138 @@
+{
+  "run_id": 48578758975,
+  "job_id": 149266355627,
+  "head_sha": "26c7db4a05148a1c08b4b400668e933e9708b49e",
+  "conclusion": "success",
+  "successful_steps": 13,
+  "editor": {
+    "cause_confirmed": false,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exception_type_counts": {},
+    "exit_code": 0,
+    "game_runtime": false,
+    "known_gate_failure_counts": {},
+    "last_expected_checkpoint": "ENTRY",
+    "observed_signal_counts": {
+      "asset_import_signal": 339,
+      "domain_reload_signal": 3,
+      "script_compile_signal": 6
+    },
+    "oversized_line_count": 0,
+    "run_bound_checkpoint_counts": {
+      "ENTRY": 1
+    },
+    "run_id": "48578758975-1",
+    "scene_census": [],
+    "scene_failure_counts": {},
+    "sdk_transitions": [],
+    "unknown_gate_count": 0,
+    "white_mesh_repair_verified": false,
+    "wrong_run_marker_count": 0
+  },
+  "build": {
+    "annotation_count": 1,
+    "apk_present": true,
+    "apk_sha256": "44a1321f7bdfc8edf7e426b1c47fe29db5d3fe0fe9f88685d059f513a1c32ae6",
+    "arm64_il2cpp": true,
+    "build_pass": true,
+    "build_pass_count": 1,
+    "exit_code": 0,
+    "fixture_only": true,
+    "original_game": false,
+    "phases": [
+      "SCENE",
+      "ANNOTATE",
+      "SETTINGS",
+      "BUILD"
+    ],
+    "reports": [
+      {
+        "errors": 0,
+        "result": "Succeeded",
+        "warnings": 0
+      }
+    ],
+    "run_id": "48578758975-1"
+  },
+  "menu": {
+    "admitted_receivers": 1,
+    "annotations": 1,
+    "audit_unavailable_count": 0,
+    "build_marker_count": 1,
+    "malformed_count": 0,
+    "matching_buttons": 1,
+    "original_menu_handler_executed": false,
+    "run_id": "48578758975-1",
+    "status": "UNIQUE_SERIALIZED_ROUTE_ANNOTATED",
+    "unique_build_route_admitted": true,
+    "world_entry_verified": false,
+    "wrong_run_count": 0
+  },
+  "platform": {
+    "api": 30,
+    "fixture_only": true,
+    "guest_abi": "x86_64",
+    "installed_primary_abi": "arm64-v8a",
+    "original_game": false,
+    "package_rehash_exact": true,
+    "requested_gpu": "lavapipe",
+    "shell_uid": 2000
+  },
+  "point": {
+    "actual_gpu_draw_verified": false,
+    "blocked_count": 52,
+    "dimensions_exact": true,
+    "foreground_exact": true,
+    "fresh": true,
+    "input_injected": false,
+    "malformed_count": 0,
+    "menu_route_ready": true,
+    "original_menu_handler_executed": false,
+    "pid_stable": true,
+    "pixel_proof": false,
+    "run_id": "48578758975-1",
+    "sample_count": 54,
+    "stable_two_samples": true,
+    "status": "TOUCH_POINT_ADMITTED",
+    "touch_point_admitted": true,
+    "white_mesh_repair_verified": false,
+    "world_entry_verified": false,
+    "wrong_run_count": 0
+  },
+  "touch": {
+    "actual_gpu_draw_verified": false,
+    "android_observed": true,
+    "api": 30,
+    "disabled_blocked": true,
+    "exact_argument": true,
+    "fixture_only": true,
+    "original_game": false,
+    "original_menu_handler_executed": false,
+    "overlay_blocked": true,
+    "pixel_proof": false,
+    "point_admitted": true,
+    "receiver_calls": 1,
+    "requested_gpu": "lavapipe",
+    "run_id": "48578758975-1",
+    "stable_pid": true,
+    "taps": 1,
+    "touch_began": 1,
+    "touch_canceled": 0,
+    "touch_ended": 1,
+    "vulkan_observed": true,
+    "white_mesh_repair_verified": false,
+    "world_entry_verified": false
+  },
+  "artifact": {
+    "id": 16422232650,
+    "bytes": 2268,
+    "digest": "sha256:a5989a8e94bce3dca1e36211e32b364f43546e359c5736ec18666e6442dfe01e",
+    "zip_opened": false
+  },
+  "cleanup": true,
+  "original_game": false,
+  "world_entry_verified": false,
+  "white_mesh_repair_verified": false
+}
