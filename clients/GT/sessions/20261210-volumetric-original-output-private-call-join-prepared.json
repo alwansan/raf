@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_PRIVATE_CALL_JOIN",
+  "head": "80980fea7c49f59f396b0bbd07f4e528ff7fbe59",
+  "source": "tools/gt_volumetric_unity/original_output_private_call_join.py",
+  "source_blob": "90eb558be09a48e8d76f8f7d0c8a0c1cb0053017",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-private-call-join.yml",
+  "workflow_blob": "7783400fdcf1865797e2d869e76fd7c8a1418faa",
+  "prior_run": 48480193272,
+  "prior_actual_blob": "7692fda32b9f16e8d5f08f11f906aa9d28d0f940",
+  "run": 48481607382,
+  "job": 148930301150,
+  "runner_guard": 48481607299,
+  "run_status_at_observation": "in_progress",
+  "guard_status_at_observation": "completed",
+  "scope": "Eight authored Vulkan1.1 controls intended: shared call, separate sites same/different callee, Fma/FClamp/Normalize, post-store nested call, formal parameter callee, missing root. Exact previous writer replay; reconcile both Private source load call sites and inspect eligible single-block same-root return writers, typed known GLSL operand classification only. No call-effect proof or new edges. Preserve 48 diagnostic edges and six opaque wrapper lanes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
