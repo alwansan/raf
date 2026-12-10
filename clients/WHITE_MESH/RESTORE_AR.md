@@ -1,4 +1,6 @@
 # عامل استعادة المجسمات البيضاء — RAFT
+
+**تسليم WM02 المحدّث — 10 ديسمبر 2026:** [ملخص الأدلة الحالية وتصنيف الحالات 1–11 وأولويات التنفيذ](HANDOFF_WM02_STATUS_AR.md)، commit `c3d0589679a997f1d8379f3714517bf342730089`، blob `98a2d64c9b81caf8e5dc43960f89357d9778a242`. يحلّ هذا الملخص محل حالات التشغيل القديمة فقط، دون حذف سجل الأدلة التاريخي أو اعتبار النتائج إصلاحًا داخل اللعبة.
 مسار إصلاح وإثبات بصري مستقل. اكتب في `experiment/white-mesh-batch` فقط. خذ آخر commit مناسب من `feature/android-native-port` كمرجع قراءة وسجّل معرّفه. لا تغيّر عمل الرئيسي أو المختبرين، ولا تنتظرهم ما دام يوجد عمل مستقل منتج. اقرأ [استعادة GT](https://github.com/alwansan/raf/blob/feature/android-native-port/clients/GT/RESTORE_AR.md)، ونتائج [المحاكي](https://github.com/alwansan/raf/tree/qa/android-emulator) و[المختبر البصري](https://github.com/alwansan/raf/tree/qa/android-visual-validation). هذه الجلسة تملك تنفيذ الإصلاح لا تكرار المسبارات التي أنجزها غيرها.
 
 1. اختر مجسماً أبيض فعلياً في اللعبة ومشهداً يمكن إعادة تشغيله؛ سجّل ربط mesh/material/shader/texture وهوية الأصل وثبّت سبب البياض بدليل وحالة ضابطة. استخدم المصادر والأدوات المأذونة فقط، بما فيها ZIP2 وGit LFS عند الحاجة.
