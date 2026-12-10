@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_STRUCT_LOCAL_WRITER_CENSUS",
+  "head": "d77568273e72931cbf231838f60e2a05245981d6",
+  "source": "tools/gt_volumetric_unity/original_output_struct_local_writer_census.py",
+  "source_blob": "0e3ad095297db77d7f9f516d452116c900cfeec0",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-struct-local-writer-census.yml",
+  "workflow_blob": "c164bf6aa929f8c8b15b8ed66b567a28e6c8a9a1",
+  "prior_run": 48467551407,
+  "runs_observed": [
+    {
+      "id": 48468779065,
+      "name": "GT BilateralBlur local output struct writer census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48468778968,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Five source-free Vulkan1.1 controls: member stores, whole root store, nested call before/after, missing member. Replay exact original struct-return census, classify direct/derived typed constant member writers and nested call boundary per six lanes. Static candidates only; preserve all 48 diagnostic edges and six opaque wrapper lanes; no aggregate/call-return edge admission or executable/production changes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
