@@ -55,8 +55,10 @@ namespace RaftIndependentProof
             cover.GetComponent<Image>().raycastTarget=true;
             // A real, initially inactive authored settings panel. The
             // serialized Component receiver will open it only via the button.
-            var panel=new GameObject("Fixture Argument Panel",typeof(RectTransform));
-            var value=Rect(panel,root.transform,new Vector2(.08f,.15f),new Vector2(.48f,.80f));
+            var value=new GameObject("Fixture Argument").transform;
+            value.gameObject.SetActive(false);
+            var panel=new GameObject("Fixture Settings Panel",typeof(RectTransform));
+            Rect(panel,root.transform,new Vector2(.08f,.15f),new Vector2(.48f,.80f));
             for(int i=0;i<2;i++)
             {
                 var option=new GameObject("Fixture Option "+i,typeof(RectTransform),typeof(Image),typeof(Button));
@@ -66,7 +68,7 @@ namespace RaftIndependentProof
             panel.SetActive(false);
             var host=new GameObject("Fixture Host");
             var receiver=host.AddComponent<RaftProofTouchFixtureReceiver>();
-            receiver.runId=run;receiver.expectedArgument=value;
+            receiver.runId=run;receiver.expectedArgument=value;receiver.settingsPanel=panel;
             UnityEventTools.AddObjectPersistentListener<Transform>(button.onClick,receiver.WithComponent,value);
             const string scenePath="Assets/AuthoredTouchFixture.unity";
             Need(EditorSceneManager.SaveScene(scene,scenePath));
@@ -79,7 +81,7 @@ namespace RaftIndependentProof
             var witness=g.AddComponent<RaftProofMenuTouchWitness>();witness.route=route;
             var monitor=new GameObject("Fixture Independent Progression Witness").AddComponent<RaftProofMenuProgression>();
             monitor.route=route;monitor.runId=run;
-            Need(!panel.activeSelf && !monitor.transform.parent && monitor.GetComponents<Component>().Length==2);
+            Need(!panel.activeSelf && !value.gameObject.activeSelf && !monitor.transform.parent && monitor.GetComponents<Component>().Length==2);
             var control=host.AddComponent<RaftProofTouchFixtureControl>();
             control.runId=run;control.button=button;control.overlay=cover;control.receiver=receiver;
             Need(EditorSceneManager.SaveScene(scene,scenePath));
