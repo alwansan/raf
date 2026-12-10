@@ -1,5 +1,7 @@
 # WM01 — تسليم مرشح الإصلاح إلى GT والمختبر البصري (4 ديسمبر 2026)
 
+**تسليم WM02 المحدّث — 10 ديسمبر 2026:** [ملخص الأدلة الحالية وتصنيف الحالات 1–11 وأولويات التنفيذ](HANDOFF_WM02_STATUS_AR.md)، commit `c3d0589679a997f1d8379f3714517bf342730089`، blob `98a2d64c9b81caf8e5dc43960f89357d9778a242`. يحلّ هذا الملخص محل حالات التشغيل القديمة فقط، دون حذف سجل الأدلة التاريخي أو اعتبار النتائج إصلاحًا داخل اللعبة.
+
 **مرجع GT للقراءة:** `589d61c685bd58586a098de9589085eb8b059e4e`، لا تعديل عليه. **مرجع تجربة الرسم:** [47396796945 / job145264362722](https://github.com/alwansan/raf/actions/runs/47396796945) على `c80f2e3399de1c79615d4df57bd9b55d51d0b614`، [الإيصال الكامل الآمن](actual-47396796945.json).
 
 - نتيجة مؤكدة: Android API30 x86_64 Vulkan lavapipe، 17/17 ارتباطات mesh/material ظاهرة وملونة في 34/34 منظور، 136/136 إطار مع تطابق repeat وempty rollback. 12/12 BC textures و134 mips، 6524 نقطة مصدر +170 calibration صفر mismatch، 29 روابط texture+UV وقت التشغيل. 76998 بكسل contribution: 58084 chromatic،18892 neutral dark،22 near-white منها12 exact white،0 magenta-like. جميع الحالات تمثل 1771 source instances لا تشغيل 1771 renderer. حالة multi واحدة مؤجلة. لا دليل هاتف أو اللعبة الأصلية أو baseline A/B game، ولا قبول GPU readback الأصلي غير المقروء. 
