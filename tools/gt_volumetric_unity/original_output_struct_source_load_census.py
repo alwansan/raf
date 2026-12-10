@@ -24,7 +24,7 @@ from tools.gt_volumetric_unity.original_pointer_call_structure import shape, ind
 from tools.gt_volumetric_unity.original_private_caller_interval_census import positions
 from tools.gt_volumetric_unity.original_private_output_store_frontier_census import definitions
 from tools.gt_volumetric_unity.original_output_struct_return_census import clone
-from tools.gt_volumetric_unity.original_output_struct_local_writer_census import observe as prior_observe, scan as prior_scan
+from tools.gt_volumetric_unity.original_output_struct_local_writer_census import observe as prior_observe, scan as prior_scan, authored as local_authored
 from tools.gt_volumetric_unity.original_private_root_writer_census_diagnostic import function, safe_failure
 
 phase="setup"
@@ -231,6 +231,23 @@ def calibrate(output):
             for group in result["groups"]:actual[group["observation"]["first_boundary"]]+=group["lanes"]
             need(dict(actual)==expected,"source_authored_boundary")
             cases[name]=result
+        source=local_authored("members")
+        a="%203 = OpVariable %42 Function\n"
+        b="OpStore %210 %11\nOpStore %211 %47"
+        need(source.count(a)==1 and source.count(b)==1,"source_authored_struct_anchor")
+        source=source.replace(a,a+"%205 = OpVariable %43 Function\n%206 = OpVariable %44 Function\n")
+        source=source.replace(b,"OpStore %205 %11\nOpStore %206 %47\n%213 = OpLoad %4 %205\n%214 = OpLoad %40 %206\nOpStore %210 %213\nOpStore %211 %214")
+        asm=tmp/"struct.spvasm";binary=tmp/"struct.spv"
+        asm.write_text(source,encoding="ascii")
+        subprocess.run(["spirv-as","--target-env","vulkan1.1","--preserve-numeric-ids",str(asm),"-o",str(binary)],check=True)
+        rows=instructions(binary.read_bytes());types=validated_index(binary,rows)
+        index=Index(rows,types,definitions(binary,types))
+        endpoints={(lid,lane):(310,(member,),(310,110)) for lid,member,width in ((300,0,4),(301,1,2)) for lane in range(width)}
+        mapped=index.source_lanes(endpoints)
+        need(mapped=={(lid,lane):(src,lane) for lid,src,width in ((300,213,4),(301,214,2)) for lane in range(width)},"source_authored_struct_mapping")
+        result=aggregate(index,set(mapped.values()))
+        need(result["distinct_loads"]==2 and result["lanes"]==6 and result["typed_covering_store_lanes"]==6,"source_authored_struct_partition")
+        cases["struct_mapping"]=result
     o=dict(status="AUTHORED_OUTPUT_SOURCE_LOAD_CENSUS_PASS",validated_vulkan11=len(cases),cases=cases,
            original_read=False,original_edges_admitted=False,production=False,device=False,XAPK=False)
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -246,7 +263,7 @@ def observe(a):
     need(receipt["run"]==48468779065 and receipt["conclusion"]=="success" and all(receipt[k] for k in ("independent_aggregate_pass","authored_calibration_independent_pass","private_cleanup_pass","runner_guard_pass")),"source_actual")
     expected=receipt["observed"]
     need(expected["diagnostic_overlay_edges"]==48 and expected["opaque_wrapper_lanes"]==6 and expected["additional_edges_applied"]==0 and expected["exact_direct_member_or_component_candidate_lanes"]==6 and all(g["observation"]["writer_definition"]=="OpLoad" and g["observation"]["writer_type_exact"] for g in expected["groups"]),"source_actual_scope")
-    need(cal["status"]=="AUTHORED_OUTPUT_SOURCE_LOAD_CENSUS_PASS" and cal["validated_vulkan11"]==9 and set(cal["cases"])==set(fixtures()) and not cal["original_read"] and not cal["original_edges_admitted"],"source_calibration")
+    need(cal["status"]=="AUTHORED_OUTPUT_SOURCE_LOAD_CENSUS_PASS" and cal["validated_vulkan11"]==10 and set(cal["cases"])==set(fixtures())|{"struct_mapping"} and not cal["original_read"] and not cal["original_edges_admitted"],"source_calibration")
     phase="exact_local_writer_replay"
     captured=[]
     def capture(rows,complete,defs,endpoints):
@@ -288,7 +305,7 @@ def main():
               "local-writer-actual","source-load-calibration","output"):
         p.add_argument("--"+k,type=Path)
     a=p.parse_args()
-    labels=set("source_type_index source_pointer_index source_block source_load_shape source_load_type source_root_type source_outer_endpoint source_return source_return_load source_return_root source_member_type source_member_writer source_writer_load source_writer_order source_writer_site source_lane_partition source_authored_boundary source_actual source_actual_scope source_calibration source_capture source_global_identity source_exact_replay source_binary_identity".split())
+    labels=set("source_type_index source_pointer_index source_block source_load_shape source_load_type source_root_type source_outer_endpoint source_return source_return_load source_return_root source_member_type source_member_writer source_writer_load source_writer_order source_writer_site source_lane_partition source_authored_boundary source_authored_struct_anchor source_authored_struct_mapping source_authored_struct_partition source_actual source_actual_scope source_calibration source_capture source_global_identity source_exact_replay source_binary_identity".split())
     try:
         if a.calibrate:calibrate(a.output);return
         need(all(v is not None for k,v in vars(a).items() if k!="calibrate"),"source_calibration")
