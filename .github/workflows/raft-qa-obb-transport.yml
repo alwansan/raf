@@ -1,0 +1,46 @@
+name: QA actual full-length OBB transport API30
+on:
+  push:
+    branches: [qa/android-emulator]
+    paths:
+      - '.github/workflows/raft-qa-obb-transport.yml'
+      - 'qa/evidence/obb-post-push/android-large-probe.sh'
+      - 'qa/evidence/obb-post-push/verify-obb.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-qa-obb-transport
+  cancel-in-progress: false
+jobs:
+  transport:
+    if: github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/sdkmanager_retry.sh
+            /qa/evidence/obb-post-push/android-large-probe.sh
+            /qa/evidence/obb-post-push/verify-obb.sh
+      - name: Verify exact authored source and syntax
+        run: |
+          set -euo pipefail
+          test "$(git hash-object qa/evidence/obb-post-push/android-large-probe.sh)" = 8fbd0f7284ded392240df4b2f448bc9627d1d5c6
+          test "$(git hash-object qa/evidence/obb-post-push/verify-obb.sh)" = 352b52319b87e10911693e89644b642c06b0ba9b
+          bash -n qa/evidence/obb-post-push/android-large-probe.sh
+          bash -n qa/evidence/obb-post-push/verify-obb.sh
+      - name: Push and verify authored OBB above 2 GiB and mutate one byte in actual Android
+        run: timeout --kill-after=20s 1800s bash qa/evidence/obb-post-push/android-large-probe.sh
+      - name: Upload aggregate only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-authored-obb-transport
+          path: evidence/obb-transport-safe.json
+          retention-days: 7
+          if-no-files-found: warn
