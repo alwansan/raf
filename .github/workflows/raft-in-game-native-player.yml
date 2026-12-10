@@ -172,11 +172,15 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/obb-fixture-48521561724.json)" = 5ca6c773a18b3d1b5aa083500298bed63cd6f0b3
           test "$(git hash-object clients/IN_GAME_PROOF/private_menu_audit_tools.sh)" = f6ce2b50bd299807a1f7a3353caeb8361c6ce1ba
           test "$(git hash-object clients/IN_GAME_PROOF/private_canary_maven_probe.sh)" = e5653c50ebde4453ee59f5adfd7aea4b9bd18ed2
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh)" = 5ed5d48f1bbdb32d920c69d8c505fdbc75dd7373
+          test "$(git hash-object clients/IN_GAME_PROOF/maven-block-48523027868.json)" = b0a7be6a20979f8edb83562b6aa8ee9076d19522
           test "$(git hash-object clients/IN_GAME_PROOF/menu-original-object-48421731584.json)" = fbf8e4a00659d7a4520911997ac263bfb1130409
           test "$(git hash-object clients/IN_GAME_PROOF/component-android-48488629785.json)" = b96d51c50dd345154a9c07d94e6505ce85577485
           test "$(git hash-object clients/IN_GAME_PROOF/menu-integrated-48491389694.json)" = 8b28567373dd862b376e2f133a240a31ec974816
           test "$(git hash-object clients/IN_GAME_PROOF/vulkan-api-compare-48361577825-2.json)" = 6259bc592fd087254261024160223415e9f21ecd
-          for script in integrated-menu/private_native_editor.sh integrated-menu/private_guest_smoke.sh integrated-menu/private_obb_stage.sh private_menu_audit_tools.sh private_canary_maven_probe.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
+          for script in integrated-menu/private_native_editor.sh integrated-menu/private_guest_smoke.sh integrated-menu/private_obb_stage.sh integrated-menu/private_native_maven_probe.sh private_menu_audit_tools.sh private_canary_maven_probe.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
+          test "$(bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh --self-test)" = 'RAFT_NATIVE_MAVEN_POLICY_SELF_TEST cases=12 network=false'
+          echo 'RAFT_NATIVE_MAVEN_POLICY_SELF_TEST cases=12 network=false'
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -216,6 +220,13 @@ jobs:
           assert not obb['game_runtime'] and not obb['white_mesh_repair_verified']
           print('RAFT_INDEPENDENT_ORIGINAL_COMPONENT_GATE prior_original_exact=true android_component=true integrated_fixture=true api30_vulkan_fixture=true original_runtime=false')
           print('RAFT_INDEPENDENT_OBB_GATE prior_permission_denied=true full_size_fixture=true app_read_exact=true stage_helper_pinned=true original_runtime=false')
+          blocked=load('maven-block-48523027868.json')
+          assert blocked['run_id']==48523027868 and blocked['first_failed_step']==5 and blocked['failure']=='MAVEN_CENTRAL_HTTP_429'
+          assert blocked['obb_gate_pass'] and blocked['translation_tools_pass'] and blocked['cleanup'] and not blocked['original_acquisition_reached']
+          central=[x for x in blocked['host_maven_rows'] if x['repository']=='maven_central']
+          assert [(x['attempt'],x['curl_exit'],x['http']) for x in central]==[(1,0,429),(2,0,429),(3,0,429)]
+          assert central[-1]['timestamp'].startswith('2026-12-10T10:16:17.')
+          print('RAFT_NATIVE_MAVEN_PREVIOUS_BLOCK actual_http429=true original_source_absent=true')
           PY
           test "$(git hash-object android-port/Runtime/Platform/AndroidTestDiagnostics.cs)" = d508f2297ca48ea2955fd4dc20612e120d80a168
           test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
@@ -287,7 +298,7 @@ jobs:
         run: |
           set -euo pipefail
           bash clients/IN_GAME_PROOF/private_menu_audit_tools.sh
-          timeout --kill-after=5s 600s bash clients/IN_GAME_PROOF/private_canary_maven_probe.sh host
+          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-10T10:26:18Z
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -498,7 +509,7 @@ jobs:
       - name: Check official Maven endpoints inside the pinned original editor image
         run: |
           set -euo pipefail
-          timeout --kill-after=5s 600s docker run --rm --entrypoint /bin/bash -v "$GITHUB_WORKSPACE/clients/IN_GAME_PROOF/private_canary_maven_probe.sh:/canary-probe.sh:ro" raft-independent-native-proof:local /canary-probe.sh editor_image
+          timeout --kill-after=5s 1800s docker run --rm --entrypoint /bin/bash -v "$GITHUB_WORKSPACE/clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh:/canary-probe.sh:ro" raft-independent-native-proof:local /canary-probe.sh editor_image
       - name: Build the full original Android player through the unchanged native build gates
         id: unity_native
         continue-on-error: true
