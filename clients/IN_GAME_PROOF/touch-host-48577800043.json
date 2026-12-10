@@ -1,0 +1,41 @@
+{
+  "run_id": 48577800043,
+  "job_id": 149262939091,
+  "head_sha": "2a4bb8225423c3eba29862e10c36248aff6498d5",
+  "conclusion": "success",
+  "prior_failed_run": 48576670573,
+  "touch_classifier_blob": "b1f16de4149d34ce927c27e52c3ef1e093e58a20",
+  "touch_cases": [
+    "bad_fields",
+    "blocked",
+    "fatal",
+    "focus",
+    "identity",
+    "moving",
+    "png",
+    "sequence",
+    "stale",
+    "tag_pid",
+    "uptime",
+    "valid"
+  ],
+  "menu_cases": [
+    "ambiguous_build",
+    "build_invalid",
+    "build_unavailable",
+    "duplicate",
+    "forged_build",
+    "malformed",
+    "missing_is_not_failure_cause",
+    "no_build",
+    "pid",
+    "tag_run",
+    "unavailable_fatal",
+    "valid_build_runtime_not_click"
+  ],
+  "host_only": true,
+  "android_fixture": false,
+  "input_injected": false,
+  "original_game": false,
+  "white_mesh_repair_verified": false
+}
