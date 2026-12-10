@@ -28,7 +28,7 @@ jobs:
           test "$(git hash-object "$p/actual-48524910326.json")" = ea317c28155eec3a964518b24a3d28cbc0841e94
           test "$(git hash-object "$p/touch-menu/RaftProofAndroidDisplay.cs")" = 01ec203fb7d0bf67242b28ba2a8dd4e8f9296625
           test "$(git hash-object "$p/touch-menu/RaftProofMenuTouchWitness.cs")" = bcd023f79beea986686bf7e36862f3e5da18b8f8
-          test "$(git hash-object "$p/touch_menu_receipt.py")" = 7d0086f2601536729d9d025e5cdee754dd58800d
+          test "$(git hash-object "$p/touch_menu_receipt.py")" = b1f16de4149d34ce927c27e52c3ef1e093e58a20
           test "$(git hash-object "$p/integrated-menu/RaftProofMenuRoute.cs")" = 1f7c41580e43d126a922e3509857e4a020387ccb
           test "$(git hash-object "$p/menu_route_receipt.py")" = 74f0909ccea847b4721b57913654198b2b41ba7a
           python3 -B - <<'PY'
