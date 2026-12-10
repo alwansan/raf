@@ -1,0 +1,44 @@
+{
+  "status": "OBSERVED_AUTHORED_SWIFTSHADER_RESUBMIT_CORRECTED_VERTEX_INPUT_BARRIER",
+  "date": "2026-12-10",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_resubmit_controls.py",
+    "commit": "78a582ce6ce08ddb4d7553b63eda8ee27708c9e2",
+    "git_blob": "b13c8868e4a008e95a9e9f12a5e85d14c3aebf85",
+    "sha256": "0b5d53eae855daf19301932203a8d703e6aced9859dcc8f85fa898b51e1f4297",
+    "remote_blob_matches_local": true,
+    "prior_blob": "77864ef95d62e4dc4ae291bc028e7ccad0eaccb7",
+    "base_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230"
+  },
+  "correction": {
+    "old_destination_stage_mask": 136,
+    "new_destination_stage_mask": 140,
+    "added_stage": "VK_PIPELINE_STAGE_VERTEX_INPUT_BIT",
+    "access_mask_unchanged": true,
+    "original_pinned_base_unchanged": true
+  },
+  "local_execution": true,
+  "actual_invocations": 2,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "submissions_per_invocation": 9,
+  "exact_words_per_invocation": 144,
+  "all_rollbacks_exact": true,
+  "stdout_identical_between_runs": true,
+  "stdout_identical_to_local_prior_resubmit1": true,
+  "stdout_sha256": "49a8e29e3dc1d33b3f19c0078a2d004931b40e96c1aabd1e70659a3f442c478f",
+  "driver": "SwiftShader Device (Subzero)",
+  "prior_receipt": "local-swiftshader-resubmit-causal-actual.json",
+  "run_id": null,
+  "validation_enabled": false,
+  "validation_errors": null,
+  "observer_layer": false,
+  "lavapipe": false,
+  "android_runtime": false,
+  "actual_case2_values_verified": false,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false,
+  "XAPK": false
+}
