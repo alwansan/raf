@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_STRUCT_RETURN_CENSUS",
+  "run": 48467551407,
+  "job": 148883317650,
+  "head": "176f8cf0fa01ea3f9a9801aea9dbadc9e0679e21",
+  "artifact": 16364940627,
+  "conclusion": "success",
+  "runner_guard": 48467551310,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "ac3ebee350ce085d584495a722fcf652cd0abfe7",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "aggregate_edges_added": false,
+    "call_return_edges_added": false,
+    "device": false,
+    "diagnostic_overlay_edges": 48,
+    "distinct_callees": 1,
+    "distinct_selected_members": 2,
+    "distinct_static_return_sites": 1,
+    "distinct_store_roots": 1,
+    "distinct_struct_calls": 1,
+    "distinct_terminal_loads": 2,
+    "exact_frontier_replayed": true,
+    "exact_selected_member_identity": true,
+    "exact_static_return_site_partition": true,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "lanes": 2,
+        "observation": {
+          "call_argument_count": 1,
+          "call_signature_exact": true,
+          "call_store_same_block_order": true,
+          "callee_blocks": 1,
+          "callee_load_sites": 5,
+          "callee_nested_call_sites": 1,
+          "callee_store_sites": 4,
+          "exact_member_pointer": true,
+          "load_width": 2,
+          "pointer_parameter_count": 1,
+          "return_groups": [
+            {
+              "observation": {
+                "classification": "whole_struct_reload",
+                "return_definition": "OpLoad",
+                "return_load_pointer_origin": "caller_local_whole",
+                "return_value_shape": "struct",
+                "selected_member_operand_definition": "not_resolved",
+                "selected_member_operand_type_exact": false
+              },
+              "sites": 1
+            }
+          ],
+          "return_sites": 1,
+          "root_member_count": 2,
+          "selected_member_shape": "float32_vector"
+        }
+      },
+      {
+        "lanes": 4,
+        "observation": {
+          "call_argument_count": 1,
+          "call_signature_exact": true,
+          "call_store_same_block_order": true,
+          "callee_blocks": 1,
+          "callee_load_sites": 5,
+          "callee_nested_call_sites": 1,
+          "callee_store_sites": 4,
+          "exact_member_pointer": true,
+          "load_width": 4,
+          "pointer_parameter_count": 1,
+          "return_groups": [
+            {
+              "observation": {
+                "classification": "whole_struct_reload",
+                "return_definition": "OpLoad",
+                "return_load_pointer_origin": "caller_local_whole",
+                "return_value_shape": "struct",
+                "selected_member_operand_definition": "not_resolved",
+                "selected_member_operand_type_exact": false
+              },
+              "sites": 1
+            }
+          ],
+          "return_sites": 1,
+          "root_member_count": 2,
+          "selected_member_shape": "float32_vector"
+        }
+      }
+    ],
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_tracer_changed": false,
+    "prior_run": 48428029371,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_STRUCT_RETURN_CENSUS",
+    "structural_census_only": true,
+    "terminal_lanes": 6
+  },
+  "calibration": {
+    "XAPK": false,
+    "cases": {
+      "construct": {
+        "distinct_callees": 1,
+        "distinct_selected_members": 2,
+        "distinct_static_return_sites": 1,
+        "distinct_store_roots": 1,
+        "distinct_struct_calls": 1,
+        "distinct_terminal_loads": 2,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_argument_count": 0,
+              "call_signature_exact": true,
+              "call_store_same_block_order": true,
+              "callee_blocks": 1,
+              "callee_load_sites": 0,
+              "callee_nested_call_sites": 0,
+              "callee_store_sites": 0,
+              "exact_member_pointer": true,
+              "load_width": 2,
+              "pointer_parameter_count": 0,
+              "return_groups": [
+                {
+                  "observation": {
+                    "classification": "exact_construct_member_operand",
+                    "return_definition": "OpCompositeConstruct",
+                    "return_load_pointer_origin": "not_load",
+                    "return_value_shape": "struct",
+                    "selected_member_operand_definition": "OpConstantComposite",
+                    "selected_member_operand_type_exact": true
+                  },
+                  "sites": 1
+                }
+              ],
+              "return_sites": 1,
+              "root_member_count": 2,
+              "selected_member_shape": "float32_vector"
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_argument_count": 0,
+              "call_signature_exact": true,
+              "call_store_same_block_order": true,
+              "callee_blocks": 1,
+              "callee_load_sites": 0,
+              "callee_nested_call_sites": 0,
+              "callee_store_sites": 0,
+              "exact_member_pointer": true,
+              "load_width": 4,
+              "pointer_parameter_count": 0,
+              "return_groups": [
+                {
+                  "observation": {
+                    "classification": "exact_construct_member_operand",
+                    "return_definition": "OpCompositeConstruct",
+                    "return_load_pointer_origin": "not_load",
+                    "return_value_shape": "struct",
+                    "selected_member_operand_definition": "OpConstantComposite",
+                    "selected_member_operand_type_exact": true
+                  },
+                  "sites": 1
+                }
+              ],
+              "return_sites": 1,
+              "root_member_count": 2,
+              "selected_member_shape": "float32_vector"
+            }
+          }
+        ],
+        "terminal_lanes": 6
+      },
+      "nested": {
+        "distinct_callees": 1,
+        "distinct_selected_members": 2,
+        "distinct_static_return_sites": 1,
+        "distinct_store_roots": 1,
+        "distinct_struct_calls": 1,
+        "distinct_terminal_loads": 2,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_argument_count": 0,
+              "call_signature_exact": true,
+              "call_store_same_block_order": true,
+              "callee_blocks": 1,
+              "callee_load_sites": 0,
+              "callee_nested_call_sites": 1,
+              "callee_store_sites": 0,
+              "exact_member_pointer": true,
+              "load_width": 2,
+              "pointer_parameter_count": 0,
+              "return_groups": [
+                {
+                  "observation": {
+                    "classification": "nested_struct_call",
+                    "return_definition": "OpFunctionCall",
+                    "return_load_pointer_origin": "not_load",
+                    "return_value_shape": "struct",
+                    "selected_member_operand_definition": "not_resolved",
+                    "selected_member_operand_type_exact": false
+                  },
+                  "sites": 1
+                }
+              ],
+              "return_sites": 1,
+              "root_member_count": 2,
+              "selected_member_shape": "float32_vector"
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_argument_count": 0,
+              "call_signature_exact": true,
+              "call_store_same_block_order": true,
+              "callee_blocks": 1,
+              "callee_load_sites": 0,
+              "callee_nested_call_sites": 1,
+              "callee_store_sites": 0,
+              "exact_member_pointer": true,
+              "load_width": 4,
+              "pointer_parameter_count": 0,
+              "return_groups": [
+                {
+                  "observation": {
+                    "classification": "nested_struct_call",
+                    "return_definition": "OpFunctionCall",
+                    "return_load_pointer_origin": "not_load",
+                    "return_value_shape": "struct",
+                    "selected_member_operand_definition": "not_resolved",
+                    "selected_member_operand_type_exact": false
+                  },
+                  "sites": 1
+                }
+              ],
+              "return_sites": 1,
+              "root_member_count": 2,
+              "selected_member_shape": "float32_vector"
+            }
+          }
+        ],
+        "terminal_lanes": 6
+      },
+      "reload": {
+        "distinct_callees": 1,
+        "distinct_selected_members": 2,
+        "distinct_static_return_sites": 1,
+        "distinct_store_roots": 1,
+        "distinct_struct_calls": 1,
+        "distinct_terminal_loads": 2,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_argument_count": 0,
+              "call_signature_exact": true,
+              "call_store_same_block_order": true,
+              "callee_blocks": 1,
+              "callee_load_sites": 1,
+              "callee_nested_call_sites": 0,
+              "callee_store_sites": 1,
+              "exact_member_pointer": true,
+              "load_width": 2,
+              "pointer_parameter_count": 0,
+              "return_groups": [
+                {
+                  "observation": {
+                    "classification": "whole_struct_reload",
+                    "return_definition": "OpLoad",
+                    "return_load_pointer_origin": "caller_local_whole",
+                    "return_value_shape": "struct",
+                    "selected_member_operand_definition": "not_resolved",
+                    "selected_member_operand_type_exact": false
+                  },
+                  "sites": 1
+                }
+              ],
+              "return_sites": 1,
+              "root_member_count": 2,
+              "selected_member_shape": "float32_vector"
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_argument_count": 0,
+              "call_signature_exact": true,
+              "call_store_same_block_order": true,
+              "callee_blocks": 1,
+              "callee_load_sites": 1,
+              "callee_nested_call_sites": 0,
+              "callee_store_sites": 1,
+              "exact_member_pointer": true,
+              "load_width": 4,
+              "pointer_parameter_count": 0,
+              "return_groups": [
+                {
+                  "observation": {
+                    "classification": "whole_struct_reload",
+                    "return_definition": "OpLoad",
+                    "return_load_pointer_origin": "caller_local_whole",
+                    "return_value_shape": "struct",
+                    "selected_member_operand_definition": "not_resolved",
+                    "selected_member_operand_type_exact": false
+                  },
+                  "sites": 1
+                }
+              ],
+              "return_sites": 1,
+              "root_member_count": 2,
+              "selected_member_shape": "float32_vector"
+            }
+          }
+        ],
+        "terminal_lanes": 6
+      }
+    },
+    "device": false,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "production": false,
+    "status": "AUTHORED_OUTPUT_STRUCT_RETURN_CENSUS_PASS",
+    "validated_vulkan11": 3
+  },
+  "next": "Census exact callee-local struct return member writers, including prior nested-call barriers and typed overlapping stores. Preserve all 48 diagnostic edges; no call-return admission without exact member provenance.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
