@@ -1,11 +1,17 @@
-name: QA actual app-owned OBB access API30
+name: QA app-owned OBB diagnostics API30
 on:
   push:
     branches: [qa/android-emulator]
     paths:
       - '.github/workflows/raft-qa-obb-owner.yml'
-      - 'qa/evidence/obb-owner/**'
+      - 'qa/evidence/obb-owned-transfer/**'
   workflow_dispatch:
+    inputs:
+      probe:
+        type: choice
+        options: [transfer, owner]
+        default: transfer
+        description: Full-length transfer or previously verified small owner witness
 permissions:
   contents: read
 concurrency:
@@ -13,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   owner_access:
-    if: github.ref == 'refs/heads/qa/android-emulator'
+    if: github.ref == 'refs/heads/qa/android-emulator' && github.event_name == 'workflow_dispatch' && inputs.probe == 'owner'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -41,5 +47,38 @@ jobs:
         with:
           name: qa-authored-obb-owner
           path: evidence/obb-owner-safe.json
+          retention-days: 7
+          if-no-files-found: warn
+  owned_transfer:
+    if: github.ref == 'refs/heads/qa/android-emulator' && (github.event_name == 'push' || inputs.probe == 'transfer')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/sdkmanager_retry.sh
+            /qa/evidence/obb-owned-transfer/
+      - name: Verify authored transfer source and receipt controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object qa/evidence/obb-owned-transfer/ObbOwnerActivity.java)" = f19b1b4fd7b4a782622a3fad0d3e8bd890e8f242
+          test "$(git hash-object qa/evidence/obb-owned-transfer/host_stream.py)" = 2d6fe519975074502b870528d2626e157800dcbb
+          test "$(git hash-object qa/evidence/obb-owned-transfer/transfer_receipt.py)" = 3c61c36664c1e22809e85fee89df66f11c6aed70
+          test "$(git hash-object qa/evidence/obb-owned-transfer/android-transfer-probe.sh)" = da7c515d708c7030134e4d26087ee4168812abc4
+          python3 -m py_compile qa/evidence/obb-owned-transfer/host_stream.py qa/evidence/obb-owned-transfer/transfer_receipt.py
+          python3 qa/evidence/obb-owned-transfer/transfer_receipt.py --self-test
+          bash -n qa/evidence/obb-owned-transfer/android-transfer-probe.sh
+      - name: Transfer 2328136268 authored bytes to owning application and independently rehash persisted file
+        run: timeout --kill-after=20s 2100s bash qa/evidence/obb-owned-transfer/android-transfer-probe.sh
+      - name: Publish aggregate only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-authored-obb-owned-transfer
+          path: evidence/obb-owned-transfer-safe.json
           retention-days: 7
           if-no-files-found: warn
