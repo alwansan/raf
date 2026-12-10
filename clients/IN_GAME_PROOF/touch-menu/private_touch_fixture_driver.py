@@ -7,6 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 from clients.IN_GAME_PROOF.guest_receipt import LINE,RUN
+from clients.IN_GAME_PROOF.menu_route_receipt import guest_receipt
 from clients.IN_GAME_PROOF.touch_menu_receipt import classify,focus_exact,png_size,uptime_ms
 
 PKG="com.alwansan.raft.proofcanary"
@@ -85,6 +86,7 @@ def main():
             if pid()!=live or time.monotonic()-t0>0.9:continue
             # This is the sole normal Android input dispatch in the fixture.
             # Do not print its arguments; never retry an uncertain dispatch.
+            print("RAFT_INDEPENDENT_TOUCH_POINT "+json.dumps(q,sort_keys=True),flush=True)
             print("RAFT_TOUCH_FIXTURE_DISPATCH run="+run+" admitted=true negative_controls=true attempts=1 fixture_only=true",flush=True)
             try:adb("shell","input","touchscreen","tap",str(point[0]),str(point[1]),timeout=10)
             except Exception:raise RuntimeError("single_tap_transport_failed") from None
@@ -117,6 +119,20 @@ def main():
             break
         time.sleep(1)
     if result is None:raise RuntimeError("fixture_result_missing")
+    # Check one final settled snapshot; a later duplicate receiver call fails.
+    time.sleep(3)
+    before=pid()
+    log=adb("logcat","-d","-v","threadtime",timeout=15).decode(errors="replace")
+    (d/"after-tap.log").write_text(log)
+    after=pid()
+    if before!=live or after!=live:raise RuntimeError("fixture_pid_changed_final")
+    final=guest_receipt(log,run,before,after,build)
+    if not final["menu_route_ready_admitted"]:raise RuntimeError("fixture_final_menu_or_fatal")
+    rows=messages(log,live,run)
+    if [v for v in rows if v.startswith("RAFT_TOUCH_FIXTURE_CALL ")]!=["RAFT_TOUCH_FIXTURE_CALL run="+run+" count=1 exact_argument=true fixture_only=true"]:
+        raise RuntimeError("fixture_final_call_count")
+    if len([v for v in rows if v.startswith("RAFT_TOUCH_FIXTURE_RESULT ")])!=1:
+        raise RuntimeError("fixture_final_result_count")
     receipt=dict(run_id=run,fixture_only=True,api=30,requested_gpu="lavapipe",android_observed=True,vulkan_observed=True,
         stable_pid=True,overlay_blocked=True,disabled_blocked=True,point_admitted=True,taps=1,receiver_calls=1,
         exact_argument=True,touch_began=result[0],touch_ended=result[1],touch_canceled=0,original_game=False,
