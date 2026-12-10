@@ -196,7 +196,8 @@ class Controls(unittest.TestCase):
         self.assertTrue(q["stream_scene_watch_admitted"]);self.assertFalse(q["late_scene_watch_admitted"])
         self.assertFalse(q["world_entry_verified"] or q["white_mesh_repair_verified"])
     def test_missing_prefix(self):
-        a=self.args();a["early"]+=self.late();self.assertFalse(audit(**a)["continuous_transport_admitted"] if not prefix_exact(a["early"],a["log"],321) else False)
+        a=self.args();a["early"]+=self.line("RAFT_PROOF_TARGET_OBSERVER_READY run=123-1")+"\n"
+        self.assertFalse(audit(**a)["continuous_transport_admitted"])
         a=self.args();a["early"]=self.late();self.assertFalse(audit(**a)["continuous_transport_admitted"])
     def test_barriers(self):
         a=self.args()
@@ -229,7 +230,7 @@ class Controls(unittest.TestCase):
     def test_no_touch(self):
         a=self.args();a["early"]="";a["touched"]=False;self.assertTrue(audit(**a)["continuous_transport_admitted"])
     def test_wrong_run(self):
-        a=self.args();a["log"]=a["log"].replace("phase=POLL seq=1","phase=POLL seq=1").replace(self.barrier("POLL",1),self.barrier("POLL",1).replace("123-1","123-2"))
+        a=self.args();a["log"]=a["log"].replace(self.barrier("POLL",1),self.barrier("POLL",1).replace("123-1","123-2"))
         self.assertFalse(barrier_exact(a["log"],self.run_id,2,True))
 
 def main():
