@@ -1,0 +1,115 @@
+name: RAFT independent Android continuous log retention fixture
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-continuous-retention.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-retention-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  retention:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Require actual original touch and unadmitted final scene history
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-48582574496.json")" = a093f500f4e307b7f79466ee91d566e61389d0be
+          test "$(git hash-object "$p/touch-menu/continuous_runtime.py")" = e3a24d78dce5d75b9dedb0518439697807aa5894
+          test "$(git hash-object "$p/touch-menu/private_retention_probe.py")" = 43dd8ce93b1c494e7b2e3c8ff91a842e8365baa4
+          test "$(git hash-object "$p/scene_watch_receipt.py")" = 46813274d4d1b615600452c71107331fa99f115b
+          test "$(git hash-object "$p/guest_receipt.py")" = c5f61941af5dc386ecd94deabf49c98dff7fbdd7
+          test "$(git hash-object "$p/menu_route_receipt.py")" = 74f0909ccea847b4721b57913654198b2b41ba7a
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-48582574496.json').read_text())
+          assert q['run_id']==48582574496 and q['job_id']==149280066515 and q['conclusion']=='success'
+          assert q['touch']['dispatch_attempts']==1 and q['touch']['tap_transport_success'] and q['touch']['pre_scene_watch_admitted'] and q['touch']['pre_vulkan_observed']
+          assert q['runtime']['package_pid_stable_across_snapshot'] and q['runtime']['process_fatal_log_count']==0
+          assert not q['watch']['admitted'] and q['watch']['ready_count']==0 and q['watch']['malformed_count']==3
+          assert q['menu_guest']['ready_count']==0 and q['early_markers_missing_from_final_snapshot'] and not q['logcat_rollover_cause_confirmed']
+          assert not q['world_entry_verified'] and not q['white_mesh_repair_verified']
+          print('RAFT_RETENTION_NEED original_single_tap=true missing_late_prefix=true actual_original_rollover_cause_confirmed=false')
+          PY
+      - name: Verify loss, prefix, barrier and prior classifier controls offline
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 -B clients/IN_GAME_PROOF/touch-menu/continuous_runtime.py self-test
+          python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --self-test
+          python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt self-test
+          python3 -B clients/IN_GAME_PROOF/guest_receipt.py --self-test
+          echo 'RAFT_RETENTION_HOST_CONTROLS_PASS retention_cases=11 scene_cases=13 menu_cases=12 target_cases=13 fixture_only=true'
+      - name: Boot disposable local Android API30 emulator and exercise real log retention
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/retention-private"
+          mkdir -m 700 "$d" "$RUNNER_TEMP/retention-safe"
+          export ANDROID_AVD_HOME="$d/avd"
+          mkdir "$ANDROID_AVD_HOME"
+          export ANDROID_SERIAL=emulator-5554
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          image='system-images;android-30;google_apis;x86_64'
+          timeout --kill-after=5s 600s sdkmanager "$image" platform-tools emulator > "$d/sdk.log" 2>&1
+          printf 'no\n' | timeout --kill-after=5s 60s avdmanager create avd -n raft-retention -k "$image" -p "$ANDROID_AVD_HOME/raft-retention.avd" --force > "$d/avd.log" 2>&1
+          emulator -avd raft-retention -partition-size 4096 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu lavapipe -accel on > "$d/emulator.log" 2>&1 &
+          ep=$!
+          cleanup(){
+            timeout --kill-after=5s 15s adb -s emulator-5554 emu kill >/dev/null 2>&1 || true
+            kill "$ep" 2>/dev/null || true
+            for i in $(seq 1 5); do kill -0 "$ep" 2>/dev/null || break;sleep 1;done
+            if kill -0 "$ep" 2>/dev/null; then kill -KILL "$ep" 2>/dev/null || true;fi
+          }
+          trap cleanup EXIT
+          booted=0
+          for i in $(seq 1 100); do
+            if [ "$(timeout --kill-after=3s 8s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then booted=1;break;fi
+            kill -0 "$ep" 2>/dev/null || exit 2
+            sleep 5
+          done
+          test "$booted" = 1
+          timeout --kill-after=5s 1200s python3 -B clients/IN_GAME_PROOF/touch-menu/private_retention_probe.py
+      - name: Require exact actual rollover fixture evidence without Unity or original data
+        run: |
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ['RUNNER_TEMP'])/'retention-safe/retention.json').read_text())
+          assert q['run_id']==os.environ['WM01_LAYOUT_RUN_ID'] and q['fixture_only'] and q['api']==30 and q['guest_abi']=='x86_64' and q['shell_uid']==2000
+          assert all(q[k] for k in ('early_snapshot_exact','late_snapshot_lost_early','late_snapshot_late_exact','continuous_early_late_exact','barriers_exact','capture_complete'))
+          assert 1<=q['noise_batches']<=12 and q['noise_messages']==512*q['noise_batches'] and q['barrier_count']==q['noise_batches']+4
+          assert not any(q[k] for k in ('logcat_configuration_changed','unity_game_evidence','original_game','input_injected','world_entry_verified','white_mesh_repair_verified'))
+          print('RAFT_RETENTION_ANDROID_VERIFIED actual_ring_rollover=true exact_continuous_early_late=true fixture_only=true original_rollover_cause_confirmed=false')
+          PY
+      - name: Publish aggregate-only authored retention receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-retention-fixture-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/retention-safe/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove all private emulator logs and fixture data
+        if: always()
+        run: |
+          timeout --kill-after=5s 15s adb -s emulator-5554 emu kill >/dev/null 2>&1 || true
+          sudo rm -rf "$RUNNER_TEMP/retention-private" "$RUNNER_TEMP/retention-safe"
