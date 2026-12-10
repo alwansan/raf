@@ -1,0 +1,33 @@
+{
+  "actual_adb": false,
+  "actual_android": false,
+  "component_verified": false,
+  "control_count": 21,
+  "controls": [
+    "init",
+    "no_reinit",
+    "complete_sequence",
+    "nonclaims",
+    "no_replay_completed",
+    "nonzero124",
+    "no_continue_nonzero124",
+    "timeout",
+    "no_continue_timeout",
+    "stdout_limit",
+    "no_continue_stdout_limit",
+    "stderr_limit",
+    "no_continue_stderr_limit",
+    "spawn_error_pending",
+    "no_retry_pending",
+    "concurrent_writer_rejected",
+    "wrong_run_rejected",
+    "wrong_order_rejected",
+    "invalid_budget",
+    "directory_symlink_rejected",
+    "journal_symlink_rejected"
+  ],
+  "game_repair_verified": false,
+  "in_process_main_invocations": 66,
+  "source_sha256": "fa7273b1428fa9038f570ee62dd193173d5ba9b620544ffc6162751ef17b476f",
+  "status": "RAFT_PHASE_BRIDGE_LOCAL_PASS"
+}
