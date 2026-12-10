@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_STRUCT_RETURN_CENSUS",
+  "head": "176f8cf0fa01ea3f9a9801aea9dbadc9e0679e21",
+  "source": "tools/gt_volumetric_unity/original_output_struct_return_census.py",
+  "source_blob": "cce8795c07e4d4b7627cc2f2fac605f1b24517ec",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-struct-return-census.yml",
+  "workflow_blob": "a1a313526f276de63f9a1a20c66b572e2b76168d",
+  "prior_run": 48428029371,
+  "runs_observed": [
+    {
+      "id": 48467551407,
+      "name": "GT BilateralBlur terminal output struct return census (NO UNITY NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48467551310,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Three independently verified source-free Vulkan1.1 struct-return controls (construct/reload/nested call). Replay exact original six terminal lanes, identify actual direct whole-struct call/store and selected typed member paths, classify all static callee returns and selected member definition provenance. Structural census only; no aggregate or call-return edges, no executable or production changes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
