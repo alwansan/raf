@@ -1,0 +1,361 @@
+{
+  "status": "OBSERVED_AUTHORED_SWIFTSHADER_DYNAMIC_ARRAY_OFFSET_ORDER",
+  "date": "2026-12-10",
+  "local_execution": true,
+  "run_id": null,
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_array_offset_controls.py",
+    "commit": "65b7c81b8af8ff9b35842a1cce1fa2398410c1d4",
+    "git_blob": "98452454704f5b27fc275c62eb7e0960536ba3d5",
+    "sha256": "7305e9ce73069dffd5177e8dfdd1c6944610d085a185d4c794ca443e73d29a32",
+    "bytes": 6530,
+    "remote_blob_matches_local": true,
+    "base_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230"
+  },
+  "reproduction": "Run python3 -X faulthandler tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_array_offset_controls.py --order {13,31} --elements {01,10} with and without --rotate (eight combinations).",
+  "driver": "SwiftShader Device (Subzero)",
+  "device_type": 4,
+  "api_requested": "1.0",
+  "initial_harness_failure": {
+    "exit_code": 1,
+    "reason": "ctypes vkCmdDrawIndexed argument missing firstInstance",
+    "fixed_before_matrix": true
+  },
+  "successful_preflight": 1,
+  "matrix_runs": 8,
+  "matrix_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "indexed_draws_per_matrix_run": 2,
+  "partial_bind_calls_per_run": 3,
+  "dynamic_offsets_per_bind": 3,
+  "descriptor_array_elements_copied": 2,
+  "exact_words_per_run": 16,
+  "exact_words_matrix": 128,
+  "unchanged_host_ubo_rows_per_run": 48,
+  "unused_binding": 1,
+  "binding3_array_length": 2,
+  "static_array_element_indices": true,
+  "permutation_is_valid_alternative_input_not_validation_error": true,
+  "explicit_expected_slots_table": true,
+  "independent_digest_checks": 8,
+  "declaration_order_invariant": true,
+  "distinct_readback_digests": 4,
+  "rows": [
+    {
+      "declaration_order": [
+        1,
+        3
+      ],
+      "static_array_elements": [
+        0,
+        1
+      ],
+      "rotated_offsets": false,
+      "offset_rows": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected_slots": [
+        3,
+        7,
+        34,
+        34
+      ],
+      "readback_sha256": "a7677bc6aec7871c5dd2d346d5eab82c06541fcd3ee3a6d00e8576bc1fc05944",
+      "exact_words": 16
+    },
+    {
+      "declaration_order": [
+        1,
+        3
+      ],
+      "static_array_elements": [
+        0,
+        1
+      ],
+      "rotated_offsets": true,
+      "offset_rows": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          6,
+          4
+        ],
+        [
+          8,
+          9,
+          7
+        ]
+      ],
+      "expected_slots": [
+        4,
+        8,
+        32,
+        32
+      ],
+      "readback_sha256": "0065f9b59714612179eeaa9f0d558f5a9120208358923ad3a8f012627afb9776",
+      "exact_words": 16
+    },
+    {
+      "declaration_order": [
+        1,
+        3
+      ],
+      "static_array_elements": [
+        1,
+        0
+      ],
+      "rotated_offsets": false,
+      "offset_rows": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected_slots": [
+        12,
+        16,
+        25,
+        25
+      ],
+      "readback_sha256": "6899df06c47ad67e961b68c461ba338bbf388d65b37cee42e50fec6d5eacd96f",
+      "exact_words": 16
+    },
+    {
+      "declaration_order": [
+        1,
+        3
+      ],
+      "static_array_elements": [
+        1,
+        0
+      ],
+      "rotated_offsets": true,
+      "offset_rows": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          6,
+          4
+        ],
+        [
+          8,
+          9,
+          7
+        ]
+      ],
+      "expected_slots": [
+        10,
+        14,
+        26,
+        26
+      ],
+      "readback_sha256": "551b3eb62a302f66dedb1964401a9fff9c2def35587a7d47b6bd0d9f9b77619f",
+      "exact_words": 16
+    },
+    {
+      "declaration_order": [
+        3,
+        1
+      ],
+      "static_array_elements": [
+        0,
+        1
+      ],
+      "rotated_offsets": false,
+      "offset_rows": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected_slots": [
+        3,
+        7,
+        34,
+        34
+      ],
+      "readback_sha256": "a7677bc6aec7871c5dd2d346d5eab82c06541fcd3ee3a6d00e8576bc1fc05944",
+      "exact_words": 16
+    },
+    {
+      "declaration_order": [
+        3,
+        1
+      ],
+      "static_array_elements": [
+        0,
+        1
+      ],
+      "rotated_offsets": true,
+      "offset_rows": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          6,
+          4
+        ],
+        [
+          8,
+          9,
+          7
+        ]
+      ],
+      "expected_slots": [
+        4,
+        8,
+        32,
+        32
+      ],
+      "readback_sha256": "0065f9b59714612179eeaa9f0d558f5a9120208358923ad3a8f012627afb9776",
+      "exact_words": 16
+    },
+    {
+      "declaration_order": [
+        3,
+        1
+      ],
+      "static_array_elements": [
+        1,
+        0
+      ],
+      "rotated_offsets": false,
+      "offset_rows": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected_slots": [
+        12,
+        16,
+        25,
+        25
+      ],
+      "readback_sha256": "6899df06c47ad67e961b68c461ba338bbf388d65b37cee42e50fec6d5eacd96f",
+      "exact_words": 16
+    },
+    {
+      "declaration_order": [
+        3,
+        1
+      ],
+      "static_array_elements": [
+        1,
+        0
+      ],
+      "rotated_offsets": true,
+      "offset_rows": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          6,
+          4
+        ],
+        [
+          8,
+          9,
+          7
+        ]
+      ],
+      "expected_slots": [
+        10,
+        14,
+        26,
+        26
+      ],
+      "readback_sha256": "551b3eb62a302f66dedb1964401a9fff9c2def35587a7d47b6bd0d9f9b77619f",
+      "exact_words": 16
+    }
+  ],
+  "static_barrier_correction": {
+    "old_destination_stages": "VERTEX_SHADER|FRAGMENT_SHADER",
+    "new_destination_stages": "VERTEX_INPUT|VERTEX_SHADER|FRAGMENT_SHADER",
+    "reason": "old mask did not cover INDEX_READ/VERTEX_ATTRIBUTE_READ access bits",
+    "prior_pinned_source_unchanged": true,
+    "prior_validation_unknown": true,
+    "validation_still_unavailable": true
+  },
+  "coherent_host_only": true,
+  "software_vulkan": true,
+  "spirv_validator_available": false,
+  "validation_enabled": false,
+  "validation_errors": null,
+  "observer_layer": false,
+  "lavapipe": false,
+  "android_runtime": false,
+  "actual_case2_values_verified": false,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false,
+  "XAPK": false
+}
