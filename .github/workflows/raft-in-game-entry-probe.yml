@@ -47,9 +47,18 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs)" = fc291ace1d471b3f30da0e641c9df0077338bc79
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs)" = a0501de277d4bf664c5ad8fb682a0383040fae89
           test "$(git hash-object clients/IN_GAME_PROOF/RaftProofComponentMenuBindingProbe.cs)" = 230c84dca6f80aaa27ea8061fec230cf2bd90f06
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs)" = 1f7c41580e43d126a922e3509857e4a020387ccb
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs)" = 656fc6d932da22ee03d959735ef8cea41c9387fd
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteIntegratedProbe.cs)" = 408889f8eec30646836b92eb99743e82d8862cc8
+          test "$(git hash-object clients/IN_GAME_PROOF/component-android-48488629785.json)" = b96d51c50dd345154a9c07d94e6505ce85577485
           python3 -B - <<'PY'
           import json
           from pathlib import Path
+          receipt=json.loads(Path('clients/IN_GAME_PROOF/component-android-48488629785.json').read_text())
+          assert receipt['run_id']==48488629785 and receipt['job_id']==148953702594 and receipt['fixture_only'] and not receipt['original_game']
+          assert receipt['component']['admitted'] and receipt['platform']['primary_abi_exact'] and receipt['platform']['managed_file_exact']
+          assert all(receipt['component'][k]['admitted'] and not receipt['component'][k]['event_invoked'] for k in ('continuous','late_snapshot'))
+          print('RAFT_INDEPENDENT_INTEGRATED_MENU_NEED android_component_fixture_exact=true')
           q=json.loads(Path('clients/IN_GAME_PROOF/menu-original-48373504255.json').read_text())
           assert q['run']==48373504255 and q['job']==148551856598 and q['conclusion']=='success'
           a=q['audit']
@@ -79,9 +88,9 @@ jobs:
           python3 -c 'import hashlib;print(hashlib.sha256(b"-9223372036854775808\n9223372036854775807\n").hexdigest())' > proof-entry-probe/Assets/AnchorDigestExpected.txt
           cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs proof-entry-probe/Assets/
           cp clients/IN_GAME_PROOF/RaftProofSceneWatchProbe.cs proof-entry-probe/Assets/Editor/
-          cp clients/IN_GAME_PROOF/RaftProofMenuRoute.cs proof-entry-probe/Assets/
+          cp clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs proof-entry-probe/Assets/
           cp clients/IN_GAME_PROOF/RaftProofMenuRouteFixtureReceiver.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureFixtureReceiver.cs clients/IN_GAME_PROOF/RaftProofMenuObjectFixtureReceiver.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs proof-entry-probe/Assets/Scripts/
-          cp clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofMenuRouteProbe.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAuditProbe.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureProbe.cs clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs clients/IN_GAME_PROOF/RaftProofMenuObjectProbe.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingProbe.cs proof-entry-probe/Assets/Editor/
+          cp clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteIntegratedProbe.cs clients/IN_GAME_PROOF/RaftProofMenuRouteProbe.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAudit.cs clients/IN_GAME_PROOF/RaftProofMenuReceiverAuditProbe.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureProbe.cs clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs clients/IN_GAME_PROOF/RaftProofMenuObjectProbe.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingProbe.cs proof-entry-probe/Assets/Editor/
           printf '{"run_id":"%s","scene_build_index":17}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/watch-fixture.json
           python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --plan proof-native-private/watch-fixture.json --out proof-entry-probe/Assets/RaftProofSceneWatchConfig.cs --run-id "$WM01_LAYOUT_RUN_ID"
           cp clients/IN_GAME_PROOF/RaftProofBuildGate.cs clients/IN_GAME_PROOF/RaftProofSceneProbe.cs clients/IN_GAME_PROOF/RaftProofSdkTransition.cs clients/IN_GAME_PROOF/RaftProofSdkTransitionProbe.cs android-port/Editor/SdkScriptBindingCore.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs proof-entry-probe/Assets/Editor/
@@ -139,6 +148,7 @@ jobs:
                           RunStage(run,"MENU_SIGNATURE",()=>RaftProofMenuSignatureProbe.Run(run));
                           RunStage(run,"MENU_OBJECT",()=>RaftProofMenuObjectProbe.Run(run));
                           RunStage(run,"MENU_COMPONENT",()=>RaftProofComponentMenuBindingProbe.Run(run));
+                          RunStage(run,"MENU_INTEGRATED",()=>RaftProofMenuRouteIntegratedProbe.Run(run));
                           Debug.Log("RAFT_ENTRY_FIXTURE_ONLY run="+run+" no_game_assets=true no_player=true");
                       } finally {
                           PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,old);
@@ -208,9 +218,9 @@ jobs:
           phases=r"SCENE_SETUP|CREATE|MISSING|VALID|CASE_TRIM|WRONG_LABEL|LISTENER_OFF|LISTENER_ON|MODE|RESTORE_MODE|DUPLICATE|REMOVE_DUPLICATE|CROSS_SCENE|RETURN_SCENE|NESTED_LABEL|TOP_HIT|DISABLED_HIT|NO_INVOKE"
           failures=re.findall(r'RAFT_MENU_ROUTE_FIXTURE_FAILURE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=('+phases+r') kind=(InvalidOperationException|ArgumentException|NullReferenceException|OtherException)\b',log)
           predicates=re.findall(r'RAFT_MENU_ROUTE_FIXTURE_PREDICATES phase=('+phases+r') flags=([01]{14})\b',log)
-          stages=re.findall(r'RAFT_ENTRY_FIXTURE_STAGE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' stage=(SDK|SCENE|WATCH|MENU|MENU_AUDIT|MENU_SIGNATURE|MENU_OBJECT|MENU_COMPONENT) state=(begin|pass|failed)(?: kind=(InvalidOperationException|ArgumentException|NullReferenceException|OtherException))?\b',log)
+          stages=re.findall(r'RAFT_ENTRY_FIXTURE_STAGE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' stage=(SDK|SCENE|WATCH|MENU|MENU_AUDIT|MENU_SIGNATURE|MENU_OBJECT|MENU_COMPONENT|MENU_INTEGRATED) state=(begin|pass|failed)(?: kind=(InvalidOperationException|ArgumentException|NullReferenceException|OtherException))?\b',log)
           menu_steps=re.findall(r'RAFT_MENU_ROUTE_SETUP run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' phase=(ENTER|FIRST_CREATED|FIRST_SAVED|SECOND_CREATED|CLOSE_SECOND|CLOSE_FIRST|RESTORE_PRIOR|DONE)\b',log)
-          print('RAFT_MENU_ROUTE_FIXTURE_DIAGNOSTIC '+json.dumps(dict(failures=failures[:4],predicates=predicates[:24],stages=stages[:16],menu_setup=menu_steps[:8],fixture_only=True)))
+          print('RAFT_MENU_ROUTE_FIXTURE_DIAGNOSTIC '+json.dumps(dict(failures=failures[:4],predicates=predicates[:24],stages=stages[:18],menu_setup=menu_steps[:8],fixture_only=True)))
           audit=re.findall(r'(?m)^RAFT_MENU_RECEIVER_AUDIT_FIXTURE run='+re.escape(os.environ['WM01_LAYOUT_RUN_ID'])+r' case=(MISSING|VALID|LABEL|OFF|RESTORED|MODE|MODE_RESTORED|DUPLICATE|CROSS_SCENE|RETURNED|SIGNATURE|FINAL) gate=(PASS|LABEL|LISTENER_COUNT|LISTENER_OFF|SERIALIZED_MODE|RECEIVER_SCENE|METHOD_SIGNATURE|UNAVAILABLE|PARITY_MISMATCH) listeners=(-1|0|1|2)\s*$',log)
           expected=[('MISSING','LISTENER_COUNT','0'),('VALID','PASS','1'),('LABEL','LABEL','-1'),('OFF','LISTENER_OFF','1'),('RESTORED','PASS','1'),('MODE','SERIALIZED_MODE','1'),('MODE_RESTORED','PASS','1'),('DUPLICATE','LISTENER_COUNT','2'),('CROSS_SCENE','RECEIVER_SCENE','1'),('RETURNED','PASS','1'),('SIGNATURE','METHOD_SIGNATURE','1'),('FINAL','PASS','1')]
           print('RAFT_MENU_RECEIVER_AUDIT_FIXTURE_DIAGNOSTIC '+json.dumps(dict(rows=audit[:12],expected_rows=12,fixture_only=True)))
@@ -250,6 +260,15 @@ jobs:
                   component_bad+=1;continue
               component.append(list(m.groups()[1:]))
           print('RAFT_MENU_COMPONENT_FIXTURE_DIAGNOSTIC '+json.dumps(dict(rows=component,malformed=component_bad,fixture_only=True)))
+          integrated=[]
+          integrated_bad=0
+          for line in log.splitlines():
+              if not line.startswith('RAFT_MENU_INTEGRATED_FIXTURE '):continue
+              m=re.fullmatch(r'RAFT_MENU_INTEGRATED_FIXTURE run=([0-9]+-[0-9]+) case=([A-Z_]+) pass=true',line)
+              if not m or m[1]!=os.environ['WM01_LAYOUT_RUN_ID'] or len(integrated)>=10:
+                  integrated_bad+=1;continue
+              integrated.append(m[2])
+          print('RAFT_MENU_INTEGRATED_FIXTURE_DIAGNOSTIC '+json.dumps(dict(rows=integrated,malformed=integrated_bad,fixture_only=True)))
           assert q['exit_code']==0 and q['run_bound_checkpoint_counts'].get('ENTRY',0)>0 and q['run_bound_checkpoint_counts'].get('VULKAN_SET',0)>0 and marker in log
           run=os.environ['WM01_LAYOUT_RUN_ID']
           assert 'RAFT_SCENE_PROBE_SAVED_PASS run='+run+' target_helpers=true saved_restore=true' in log
@@ -336,6 +355,9 @@ jobs:
               ['RELOADED','EXACT','1','1']]
           assert component==expected_component and component_bad==0
           assert log.count('RAFT_MENU_COMPONENT_FIXTURE_PASS run='+run+' cases=16 event_invoked=false fixture_only=true')==1
+          assert integrated==['LEGACY','OPT_OUT','COMPONENT','DUPLICATE_ANNOTATION','SWAPPED_ARGUMENT','OFF','WRONG_TYPE','NO_LEGACY_FALLBACK','RESTORED','RELOADED'] and integrated_bad==0
+          assert log.count('RAFT_MENU_INTEGRATED_FIXTURE_PASS run='+run+' cases=10 event_invoked=false fixture_only=true')==1
+          assert [x for x in stages if x[0]=='MENU_INTEGRATED']==[('MENU_INTEGRATED','begin',''),('MENU_INTEGRATED','pass','')]
           print('RAFT_ENTRY_PROBE PASS fixture_only=true game_runtime=false APK=false')
           PY
           test '${{ steps.editor_probe.outcome }}' = success
