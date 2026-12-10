@@ -13,6 +13,7 @@ namespace RaftIndependentProof
         public RaftProofTouchFixtureReceiver receiver;
         int phase;
         float phaseTime;
+        float callObservedAt=-1f;
         bool initial,reported;
         int began,ended,canceled;
         void Log(string state)
@@ -55,7 +56,7 @@ namespace RaftIndependentProof
                 button.interactable=true;
                 phase=2;phaseTime=now;Log("OPEN");
             }
-            if(phase==2 && now-phaseTime>=240f)
+            if(phase==2 && receiver.calls==0 && now-phaseTime>=240f)
             {
                 reported=true;Log("TIMEOUT");return;
             }
@@ -63,8 +64,8 @@ namespace RaftIndependentProof
             {
                 // Allow the real Input end phase and any unintended repeat to
                 // finish before reporting; do not simulate or invoke anything.
-                if(phaseTime>0) { phaseTime=-now;return; }
-                if(now+phaseTime<3f) return;
+                if(callObservedAt<0) { callObservedAt=now;return; }
+                if(now-callObservedAt<3f) return;
                 reported=true;
                 Debug.Log("RAFT_TOUCH_FIXTURE_RESULT run="+runId+
                     " calls="+receiver.calls+" wrong_arguments="+receiver.wrongArguments+
