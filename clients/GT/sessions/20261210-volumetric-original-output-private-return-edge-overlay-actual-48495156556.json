@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_PRIVATE_RETURN_EDGE_OVERLAY",
+  "head": "0dc280db0d35afc99f5508880365ae6761d1f7d3",
+  "run": 48495156556,
+  "job": 148975506678,
+  "artifact": 16375852995,
+  "conclusion": "success",
+  "runner_guard": 48495156470,
+  "runner_guard_pass": true,
+  "plan_guard": 48495156675,
+  "plan_guard_pass": true,
+  "plan_guard_tests": 11,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "015228a2bc58fb7a53d4e2c0c267465477dde17c",
+  "observed": {
+    "XAPK": false,
+    "after": {
+      "component": {
+        "followed_loads": {},
+        "frontier_opcodes": {},
+        "sinks": [
+          {
+            "base_lane": 0,
+            "lanes": 2,
+            "sink": "varying",
+            "unadmitted": false
+          },
+          {
+            "base_lane": 0,
+            "lanes": 4,
+            "sink": "position",
+            "unadmitted": false
+          }
+        ],
+        "terminal_loads": {
+          "position:storage:7": 4,
+          "varying:storage:7": 2
+        },
+        "traversed_opcodes": {}
+      },
+      "memory_diagnostics": {
+        "admitted_storage_6": 14,
+        "admitted_storage_7": 40,
+        "load_storage_1": 2,
+        "load_storage_2": 100,
+        "load_storage_6": 6,
+        "load_storage_7": 14,
+        "no_prior_same_block_store": 6,
+        "storage_6_no_prior_same_block_store": 6,
+        "storage_7_unsupported_overlapping_store": 6,
+        "unadmitted_local_or_output_load": 2,
+        "unadmitted_storage_6": 6,
+        "unadmitted_storage_7": 8,
+        "unresolved_load_pointer": 4,
+        "unsupported_overlapping_store": 6
+      },
+      "position_store_events": 0,
+      "positive_store_events": 0,
+      "rows": [
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        },
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        }
+      ],
+      "typed_memory_edges": 54
+    },
+    "baseline_unchanged": true,
+    "before": {
+      "component": {
+        "followed_loads": {},
+        "frontier_opcodes": {},
+        "sinks": [
+          {
+            "base_lane": 0,
+            "lanes": 2,
+            "sink": "varying",
+            "unadmitted": false
+          },
+          {
+            "base_lane": 0,
+            "lanes": 4,
+            "sink": "position",
+            "unadmitted": false
+          }
+        ],
+        "terminal_loads": {
+          "position:storage:7": 4,
+          "varying:storage:7": 2
+        },
+        "traversed_opcodes": {}
+      },
+      "memory_diagnostics": {
+        "admitted_storage_6": 8,
+        "admitted_storage_7": 40,
+        "load_storage_1": 2,
+        "load_storage_2": 100,
+        "load_storage_6": 6,
+        "load_storage_7": 14,
+        "no_prior_same_block_store": 6,
+        "opaque_barrier_57": 6,
+        "storage_6_no_prior_same_block_store": 6,
+        "storage_6_opaque_barrier_57": 6,
+        "storage_7_unsupported_overlapping_store": 6,
+        "unadmitted_local_or_output_load": 2,
+        "unadmitted_storage_6": 12,
+        "unadmitted_storage_7": 8,
+        "unresolved_load_pointer": 4,
+        "unsupported_overlapping_store": 6
+      },
+      "position_store_events": 0,
+      "positive_store_events": 0,
+      "rows": [
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        },
+        {
+          "other_store_event": false,
+          "position_lanes": [],
+          "position_store_event": false,
+          "positive_store_event": false,
+          "raw_layout_admitted": true,
+          "reachable_load_lanes": 0,
+          "reachable_storage_elements": 0,
+          "typed_load_events": 16,
+          "typed_value_lane_count": 16,
+          "unresolved_member_loads": 0,
+          "varying_lanes": [],
+          "varying_store_event": false
+        }
+      ],
+      "typed_memory_edges": 48
+    },
+    "device": false,
+    "diagnostic_overlay_edges": 54,
+    "exact_prior_replay": true,
+    "final_output_verified": false,
+    "local_probe_after": 6,
+    "local_probe_before": 0,
+    "new_edges": 6,
+    "numeric_equivalence_verified": false,
+    "old_graph_exact": true,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "original_tracer_globals_unchanged": true,
+    "prior_edges": 48,
+    "prior_edges_preserved": true,
+    "prior_opaque_wrapper_lanes": 6,
+    "prior_run": 48492172288,
+    "prior_terminal_reasons": {
+      "opaque_barrier_57": 6
+    },
+    "production": false,
+    "recertified_wrapper_lanes": 6,
+    "remaining_opaque_wrapper_lanes": 0,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_PRIVATE_RETURN_EDGE_OVERLAY",
+    "width2_edges": 2,
+    "width4_edges": 4
+  },
+  "calibration": {
+    "cases": {
+      "caller_overwrite": {
+        "edges": 0,
+        "rejected": true
+      },
+      "changed_lane": {
+        "edges": 0,
+        "rejected": true
+      },
+      "default": {
+        "edges": 4,
+        "local_after": 4,
+        "local_before": 0,
+        "rejected": false,
+        "remaining_opaque": 1
+      },
+      "double_writer": {
+        "edges": 0,
+        "rejected": true
+      },
+      "exact": {
+        "edges": 6,
+        "local_after": 6,
+        "local_before": 0,
+        "rejected": false,
+        "remaining_opaque": 1
+      },
+      "existing_edge": {
+        "edges": 0,
+        "rejected": true
+      },
+      "missing_lane": {
+        "edges": 0,
+        "rejected": true
+      },
+      "nested_write": {
+        "edges": 4,
+        "local_after": 4,
+        "local_before": 0,
+        "rejected": false,
+        "remaining_opaque": 1
+      },
+      "opaque_call": {
+        "edges": 4,
+        "local_after": 4,
+        "local_before": 0,
+        "rejected": false,
+        "remaining_opaque": 1
+      },
+      "wrong_terminal": {
+        "edges": 0,
+        "rejected": true
+      }
+    },
+    "controls": 10,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "status": "AUTHORED_OUTPUT_PRIVATE_RETURN_EDGE_OVERLAY_PASS",
+    "validated_vulkan11_modules": 6
+  },
+  "actual_observed": true,
+  "diagnostic_only": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Certify exact remaining Function wrapper aggregate/member load-to-store and typed call-return path for the six terminal sink lanes (4 position+2 varying), first with authored Vulkan controls for partial/whole struct, alias, overwrite and unsupported call rejection, then exact original replay. Separately classify Fma local load call barrier and broadcast lane origin. Do not infer sink reachability or admit new edges until independently verified; preserve isolated 54-edge overlay and original baseline."
+}
