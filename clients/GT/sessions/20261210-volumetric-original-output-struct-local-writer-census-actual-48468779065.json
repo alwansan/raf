@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_STRUCT_LOCAL_WRITER_CENSUS",
+  "run": 48468779065,
+  "job": 148887414361,
+  "head": "d77568273e72931cbf231838f60e2a05245981d6",
+  "artifact": 16364287769,
+  "conclusion": "success",
+  "runner_guard": 48468778968,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "f3cf563e8bf4bfd77126dc68ae5f5d2e0beb379c",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "aggregate_edges_added": false,
+    "call_return_edges_added": false,
+    "device": false,
+    "diagnostic_overlay_edges": 48,
+    "distinct_local_return_roots": 1,
+    "distinct_return_owners": 1,
+    "exact_direct_member_or_component_candidate_lanes": 6,
+    "exact_local_return_root": true,
+    "exact_struct_replay": true,
+    "executable_binary_changed": false,
+    "explicit_store_events": 4,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "lanes": 2,
+        "observation": {
+          "call_relation": "not_call",
+          "exact_direct_member_or_component_candidate": true,
+          "first_boundary": "member_store",
+          "load_width": 2,
+          "skipped_instructions": 0,
+          "writer_definition": "OpLoad",
+          "writer_shape": "float32_vector",
+          "writer_type_exact": true
+        }
+      },
+      {
+        "lanes": 4,
+        "observation": {
+          "call_relation": "not_call",
+          "exact_direct_member_or_component_candidate": true,
+          "first_boundary": "member_store",
+          "load_width": 4,
+          "skipped_instructions": 3,
+          "writer_definition": "OpLoad",
+          "writer_shape": "float32_vector",
+          "writer_type_exact": true
+        }
+      }
+    ],
+    "negative_nonuse_proven": false,
+    "nested_call_argument_relations": {
+      "calls": 1
+    },
+    "nested_call_events": 1,
+    "numeric_equivalence_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_tracer_changed": false,
+    "prior_run": 48467551407,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "static_boundary_census_only": true,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_STRUCT_LOCAL_WRITER_CENSUS",
+    "store_root_relations": {
+      "distinct_variable": 2,
+      "member": 2
+    },
+    "terminal_lanes": 6
+  },
+  "calibration": {
+    "XAPK": false,
+    "cases": {
+      "call_after": {
+        "distinct_local_return_roots": 1,
+        "distinct_return_owners": 1,
+        "exact_direct_member_or_component_candidate_lanes": 0,
+        "explicit_store_events": 2,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_relation": "no_explicit_root_argument",
+              "exact_direct_member_or_component_candidate": false,
+              "first_boundary": "nested_call_barrier",
+              "load_width": 2,
+              "skipped_instructions": 0,
+              "writer_definition": "not_resolved",
+              "writer_shape": "not_resolved",
+              "writer_type_exact": false
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_relation": "no_explicit_root_argument",
+              "exact_direct_member_or_component_candidate": false,
+              "first_boundary": "nested_call_barrier",
+              "load_width": 4,
+              "skipped_instructions": 0,
+              "writer_definition": "not_resolved",
+              "writer_shape": "not_resolved",
+              "writer_type_exact": false
+            }
+          }
+        ],
+        "nested_call_argument_relations": {
+          "calls": 1
+        },
+        "nested_call_events": 1,
+        "store_root_relations": {
+          "member": 2
+        },
+        "terminal_lanes": 6
+      },
+      "call_before": {
+        "distinct_local_return_roots": 1,
+        "distinct_return_owners": 1,
+        "exact_direct_member_or_component_candidate_lanes": 6,
+        "explicit_store_events": 2,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": true,
+              "first_boundary": "member_store",
+              "load_width": 2,
+              "skipped_instructions": 0,
+              "writer_definition": "OpConstantComposite",
+              "writer_shape": "float32_vector",
+              "writer_type_exact": true
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": true,
+              "first_boundary": "member_store",
+              "load_width": 4,
+              "skipped_instructions": 1,
+              "writer_definition": "OpConstantComposite",
+              "writer_shape": "float32_vector",
+              "writer_type_exact": true
+            }
+          }
+        ],
+        "nested_call_argument_relations": {
+          "calls": 1
+        },
+        "nested_call_events": 1,
+        "store_root_relations": {
+          "member": 2
+        },
+        "terminal_lanes": 6
+      },
+      "members": {
+        "distinct_local_return_roots": 1,
+        "distinct_return_owners": 1,
+        "exact_direct_member_or_component_candidate_lanes": 6,
+        "explicit_store_events": 2,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": true,
+              "first_boundary": "member_store",
+              "load_width": 2,
+              "skipped_instructions": 0,
+              "writer_definition": "OpConstantComposite",
+              "writer_shape": "float32_vector",
+              "writer_type_exact": true
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": true,
+              "first_boundary": "member_store",
+              "load_width": 4,
+              "skipped_instructions": 1,
+              "writer_definition": "OpConstantComposite",
+              "writer_shape": "float32_vector",
+              "writer_type_exact": true
+            }
+          }
+        ],
+        "nested_call_argument_relations": {},
+        "nested_call_events": 0,
+        "store_root_relations": {
+          "member": 2
+        },
+        "terminal_lanes": 6
+      },
+      "missing_member": {
+        "distinct_local_return_roots": 1,
+        "distinct_return_owners": 1,
+        "exact_direct_member_or_component_candidate_lanes": 4,
+        "explicit_store_events": 1,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": false,
+              "first_boundary": "entry_without_writer",
+              "load_width": 2,
+              "skipped_instructions": 4,
+              "writer_definition": "not_resolved",
+              "writer_shape": "not_resolved",
+              "writer_type_exact": false
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": true,
+              "first_boundary": "member_store",
+              "load_width": 4,
+              "skipped_instructions": 0,
+              "writer_definition": "OpConstantComposite",
+              "writer_shape": "float32_vector",
+              "writer_type_exact": true
+            }
+          }
+        ],
+        "nested_call_argument_relations": {},
+        "nested_call_events": 0,
+        "store_root_relations": {
+          "member": 1
+        },
+        "terminal_lanes": 6
+      },
+      "whole": {
+        "distinct_local_return_roots": 1,
+        "distinct_return_owners": 1,
+        "exact_direct_member_or_component_candidate_lanes": 0,
+        "explicit_store_events": 1,
+        "groups": [
+          {
+            "lanes": 2,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": false,
+              "first_boundary": "whole_root_store",
+              "load_width": 2,
+              "skipped_instructions": 0,
+              "writer_definition": "OpCompositeConstruct",
+              "writer_shape": "struct",
+              "writer_type_exact": true
+            }
+          },
+          {
+            "lanes": 4,
+            "observation": {
+              "call_relation": "not_call",
+              "exact_direct_member_or_component_candidate": false,
+              "first_boundary": "whole_root_store",
+              "load_width": 4,
+              "skipped_instructions": 0,
+              "writer_definition": "OpCompositeConstruct",
+              "writer_shape": "struct",
+              "writer_type_exact": true
+            }
+          }
+        ],
+        "nested_call_argument_relations": {},
+        "nested_call_events": 0,
+        "store_root_relations": {
+          "whole_root": 1
+        },
+        "terminal_lanes": 6
+      }
+    },
+    "device": false,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "production": false,
+    "status": "AUTHORED_OUTPUT_STRUCT_LOCAL_WRITER_CENSUS_PASS",
+    "validated_vulkan11": 5
+  },
+  "scope": "Static typed member writer census only; six exact candidate lanes are OpLoad values, not admitted call-return edges. No original runtime or numeric equivalence.",
+  "next": "Certify the two exact typed source OpLoad pointer roots, storage, paths and reaching-store/call boundaries within their owning function. Use independently validated authored fixtures with pointer/formal aliases, unknown roots, and intervening calls; admit no cross-call or aggregate edges until complete exact lane provenance and no-write conditions are demonstrated. Preserve all 48 diagnostic edges and six opaque wrapper lanes.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
