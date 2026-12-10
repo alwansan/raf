@@ -1,0 +1,904 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_PRIVATE_NESTED_BODY_CENSUS",
+  "head": "2204d7676f8a46a446a04afbeb64eb3c8bd1ca0a",
+  "run": 48489480495,
+  "job": 148956552042,
+  "artifact": 16374133097,
+  "conclusion": "success",
+  "runner_guard": 48489480265,
+  "runner_guard_pass": true,
+  "plan_guard": 48489480267,
+  "plan_guard_pass": true,
+  "plan_guard_tests": 11,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "72e43b4f98e2bfb99f744070e84df06c917f1da3",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "call_sites": 8,
+    "complete_call_effect_proven": false,
+    "concrete_argument_call_sites": 8,
+    "device": false,
+    "diagnostic_overlay_edges": 48,
+    "distinct_callees": 2,
+    "exact_prior_replay": true,
+    "final_output_verified": false,
+    "historical_unknown_tail_count": 1,
+    "new_typed_no_write_tail_count": 1,
+    "opaque_wrapper_lanes": 6,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "prior_four_lane_interval_candidates": 4,
+    "prior_run": 48485361954,
+    "production": false,
+    "site_groups": [
+      {
+        "count": 4,
+        "observation": {
+          "body": {
+            "blocks": 24,
+            "categories": {
+              "call": 0,
+              "control": 48,
+              "disjoint_store": 0,
+              "explicit_memory_or_sync": 0,
+              "known_no_write": 105,
+              "opaque_store": 0,
+              "root_store": 0,
+              "typed_load": 85,
+              "unknown": 1
+            },
+            "instructions": 239,
+            "load_groups": [
+              {
+                "count": 68,
+                "observation": {
+                  "direct": false,
+                  "path_depth": 1,
+                  "pointee_shape": "float32_scalar",
+                  "relation": "possible_alias",
+                  "root_kind": "global_variable",
+                  "storage": "Uniform"
+                }
+              },
+              {
+                "count": 16,
+                "observation": {
+                  "direct": false,
+                  "path_depth": 3,
+                  "pointee_shape": "float32_scalar",
+                  "relation": "possible_alias",
+                  "root_kind": "global_variable",
+                  "storage": "Uniform"
+                }
+              },
+              {
+                "count": 1,
+                "observation": {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "integer_scalar",
+                  "relation": "possible_alias",
+                  "root_kind": "formal",
+                  "storage": "Function"
+                }
+              }
+            ],
+            "opcode_counts": {
+              "61": 85,
+              "65": 84,
+              "80": 21,
+              "247": 1,
+              "248": 24,
+              "251": 1,
+              "254": 22,
+              "255": 1
+            },
+            "strict_read_only_body_candidate": false,
+            "unknown_groups": [
+              {
+                "count": 1,
+                "observation": {
+                  "glsl_opcode": null,
+                  "opcode": 255,
+                  "operand_shapes": [],
+                  "operand_words": 0,
+                  "result_shape": null
+                }
+              }
+            ]
+          },
+          "pointer_arguments": [
+            {
+              "direct": true,
+              "path_depth": 0,
+              "pointee_shape": "integer_scalar",
+              "relation": "distinct_function_variable",
+              "root_kind": "local_variable",
+              "storage": "Function"
+            }
+          ],
+          "structural": {
+            "blocks": 24,
+            "direct_calls": 0,
+            "direct_disjoint_stores": 0,
+            "direct_opaque_stores": 0,
+            "direct_same_root_stores": 0,
+            "direct_stores": 0,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "return_shape": "float32_vector"
+          }
+        }
+      },
+      {
+        "count": 4,
+        "observation": {
+          "body": {
+            "blocks": 7,
+            "categories": {
+              "call": 0,
+              "control": 14,
+              "disjoint_store": 0,
+              "explicit_memory_or_sync": 0,
+              "known_no_write": 20,
+              "opaque_store": 0,
+              "root_store": 0,
+              "typed_load": 17,
+              "unknown": 1
+            },
+            "instructions": 52,
+            "load_groups": [
+              {
+                "count": 16,
+                "observation": {
+                  "direct": false,
+                  "path_depth": 3,
+                  "pointee_shape": "float32_scalar",
+                  "relation": "possible_alias",
+                  "root_kind": "global_variable",
+                  "storage": "Uniform"
+                }
+              },
+              {
+                "count": 1,
+                "observation": {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "integer_scalar",
+                  "relation": "possible_alias",
+                  "root_kind": "formal",
+                  "storage": "Function"
+                }
+              }
+            ],
+            "opcode_counts": {
+              "61": 17,
+              "65": 16,
+              "80": 4,
+              "247": 1,
+              "248": 7,
+              "251": 1,
+              "254": 5,
+              "255": 1
+            },
+            "strict_read_only_body_candidate": false,
+            "unknown_groups": [
+              {
+                "count": 1,
+                "observation": {
+                  "glsl_opcode": null,
+                  "opcode": 255,
+                  "operand_shapes": [],
+                  "operand_words": 0,
+                  "result_shape": null
+                }
+              }
+            ]
+          },
+          "pointer_arguments": [
+            {
+              "direct": true,
+              "path_depth": 0,
+              "pointee_shape": "integer_scalar",
+              "relation": "distinct_function_variable",
+              "root_kind": "local_variable",
+              "storage": "Function"
+            }
+          ],
+          "structural": {
+            "blocks": 7,
+            "direct_calls": 0,
+            "direct_disjoint_stores": 0,
+            "direct_opaque_stores": 0,
+            "direct_same_root_stores": 0,
+            "direct_stores": 0,
+            "parameters": 1,
+            "pointer_parameters": 1,
+            "return_shape": "float32_vector"
+          }
+        }
+      }
+    ],
+    "status": "OBSERVED_ORIGINAL_OUTPUT_PRIVATE_NESTED_BODY_CENSUS",
+    "strict_read_only_call_sites": 0,
+    "two_lane_bounded_candidate": false,
+    "unknown_tail_groups": [
+      {
+        "count": 1,
+        "observation": {
+          "glsl_opcode": null,
+          "new_typed_no_write": true,
+          "opcode": 129,
+          "operand_shapes": [
+            "float32_vector",
+            "float32_vector"
+          ],
+          "operand_words": 4,
+          "result_shape": "float32_vector"
+        }
+      }
+    ]
+  },
+  "calibration": {
+    "cases": {
+      "copy_memory": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 0,
+        "new_typed_no_write_tail_count": 0,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 1,
+                "categories": {
+                  "call": 0,
+                  "control": 2,
+                  "disjoint_store": 1,
+                  "explicit_memory_or_sync": 1,
+                  "known_no_write": 1,
+                  "opaque_store": 0,
+                  "root_store": 0,
+                  "typed_load": 1,
+                  "unknown": 0
+                },
+                "instructions": 6,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "59": 1,
+                  "61": 1,
+                  "62": 1,
+                  "63": 1,
+                  "248": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": false,
+                "unknown_groups": []
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 1,
+                "direct_calls": 0,
+                "direct_disjoint_stores": 1,
+                "direct_opaque_stores": 0,
+                "direct_same_root_stores": 0,
+                "direct_stores": 1,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 0,
+        "two_lane_bounded_candidate": false,
+        "unknown_tail_groups": []
+      },
+      "formal_store": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 0,
+        "new_typed_no_write_tail_count": 0,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 1,
+                "categories": {
+                  "call": 0,
+                  "control": 2,
+                  "disjoint_store": 0,
+                  "explicit_memory_or_sync": 0,
+                  "known_no_write": 0,
+                  "opaque_store": 1,
+                  "root_store": 0,
+                  "typed_load": 1,
+                  "unknown": 0
+                },
+                "instructions": 4,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "61": 1,
+                  "62": 1,
+                  "248": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": false,
+                "unknown_groups": []
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 1,
+                "direct_calls": 0,
+                "direct_disjoint_stores": 0,
+                "direct_opaque_stores": 1,
+                "direct_same_root_stores": 0,
+                "direct_stores": 1,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 0,
+        "two_lane_bounded_candidate": false,
+        "unknown_tail_groups": []
+      },
+      "nested_call": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 0,
+        "new_typed_no_write_tail_count": 0,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 1,
+                "categories": {
+                  "call": 1,
+                  "control": 2,
+                  "disjoint_store": 0,
+                  "explicit_memory_or_sync": 0,
+                  "known_no_write": 0,
+                  "opaque_store": 0,
+                  "root_store": 0,
+                  "typed_load": 1,
+                  "unknown": 0
+                },
+                "instructions": 4,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "57": 1,
+                  "61": 1,
+                  "248": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": false,
+                "unknown_groups": []
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 1,
+                "direct_calls": 1,
+                "direct_disjoint_stores": 0,
+                "direct_opaque_stores": 0,
+                "direct_same_root_stores": 0,
+                "direct_stores": 0,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 0,
+        "two_lane_bounded_candidate": false,
+        "unknown_tail_groups": []
+      },
+      "opaque_body": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 0,
+        "new_typed_no_write_tail_count": 0,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 1,
+                "categories": {
+                  "call": 0,
+                  "control": 2,
+                  "disjoint_store": 0,
+                  "explicit_memory_or_sync": 0,
+                  "known_no_write": 0,
+                  "opaque_store": 0,
+                  "root_store": 0,
+                  "typed_load": 1,
+                  "unknown": 1
+                },
+                "instructions": 4,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "12": 1,
+                  "61": 1,
+                  "248": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": false,
+                "unknown_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "glsl_opcode": 13,
+                      "opcode": 12,
+                      "operand_shapes": [
+                        "float32_vector"
+                      ],
+                      "operand_words": 5,
+                      "result_shape": "float32_vector"
+                    }
+                  }
+                ]
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 1,
+                "direct_calls": 0,
+                "direct_disjoint_stores": 0,
+                "direct_opaque_stores": 0,
+                "direct_same_root_stores": 0,
+                "direct_stores": 0,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 0,
+        "two_lane_bounded_candidate": false,
+        "unknown_tail_groups": []
+      },
+      "opaque_tail": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 1,
+        "new_typed_no_write_tail_count": 0,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 1,
+                "categories": {
+                  "call": 0,
+                  "control": 2,
+                  "disjoint_store": 0,
+                  "explicit_memory_or_sync": 0,
+                  "known_no_write": 0,
+                  "opaque_store": 0,
+                  "root_store": 0,
+                  "typed_load": 1,
+                  "unknown": 0
+                },
+                "instructions": 3,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "61": 1,
+                  "248": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": true,
+                "unknown_groups": []
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 1,
+                "direct_calls": 0,
+                "direct_disjoint_stores": 0,
+                "direct_opaque_stores": 0,
+                "direct_same_root_stores": 0,
+                "direct_stores": 0,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 1,
+        "two_lane_bounded_candidate": false,
+        "unknown_tail_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "glsl_opcode": 13,
+              "new_typed_no_write": false,
+              "opcode": 12,
+              "operand_shapes": [
+                "float32_vector"
+              ],
+              "operand_words": 5,
+              "result_shape": "float32_vector"
+            }
+          }
+        ]
+      },
+      "read_only_switch": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 0,
+        "new_typed_no_write_tail_count": 0,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 4,
+                "categories": {
+                  "call": 0,
+                  "control": 10,
+                  "disjoint_store": 0,
+                  "explicit_memory_or_sync": 0,
+                  "known_no_write": 0,
+                  "opaque_store": 0,
+                  "root_store": 0,
+                  "typed_load": 1,
+                  "unknown": 0
+                },
+                "instructions": 11,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "61": 1,
+                  "245": 1,
+                  "247": 1,
+                  "248": 4,
+                  "249": 2,
+                  "251": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": true,
+                "unknown_groups": []
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 4,
+                "direct_calls": 0,
+                "direct_disjoint_stores": 0,
+                "direct_opaque_stores": 0,
+                "direct_same_root_stores": 0,
+                "direct_stores": 0,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 1,
+        "two_lane_bounded_candidate": true,
+        "unknown_tail_groups": []
+      },
+      "same_root_store": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 0,
+        "new_typed_no_write_tail_count": 0,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 1,
+                "categories": {
+                  "call": 0,
+                  "control": 2,
+                  "disjoint_store": 0,
+                  "explicit_memory_or_sync": 0,
+                  "known_no_write": 0,
+                  "opaque_store": 0,
+                  "root_store": 1,
+                  "typed_load": 1,
+                  "unknown": 0
+                },
+                "instructions": 4,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "61": 1,
+                  "62": 1,
+                  "248": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": false,
+                "unknown_groups": []
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 1,
+                "direct_calls": 0,
+                "direct_disjoint_stores": 0,
+                "direct_opaque_stores": 0,
+                "direct_same_root_stores": 1,
+                "direct_stores": 1,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 0,
+        "two_lane_bounded_candidate": false,
+        "unknown_tail_groups": []
+      },
+      "typed_tail_clamp": {
+        "call_sites": 1,
+        "concrete_argument_call_sites": 1,
+        "distinct_callees": 1,
+        "historical_unknown_tail_count": 1,
+        "new_typed_no_write_tail_count": 1,
+        "prior_four_lane_interval_candidates": 4,
+        "site_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "body": {
+                "blocks": 1,
+                "categories": {
+                  "call": 0,
+                  "control": 2,
+                  "disjoint_store": 0,
+                  "explicit_memory_or_sync": 0,
+                  "known_no_write": 0,
+                  "opaque_store": 0,
+                  "root_store": 0,
+                  "typed_load": 1,
+                  "unknown": 0
+                },
+                "instructions": 3,
+                "load_groups": [
+                  {
+                    "count": 1,
+                    "observation": {
+                      "direct": true,
+                      "path_depth": 0,
+                      "pointee_shape": "float32_vector",
+                      "relation": "possible_alias",
+                      "root_kind": "formal",
+                      "storage": "Function"
+                    }
+                  }
+                ],
+                "opcode_counts": {
+                  "61": 1,
+                  "248": 1,
+                  "254": 1
+                },
+                "strict_read_only_body_candidate": true,
+                "unknown_groups": []
+              },
+              "pointer_arguments": [
+                {
+                  "direct": true,
+                  "path_depth": 0,
+                  "pointee_shape": "float32_vector",
+                  "relation": "distinct_function_variable",
+                  "root_kind": "local_variable",
+                  "storage": "Function"
+                }
+              ],
+              "structural": {
+                "blocks": 1,
+                "direct_calls": 0,
+                "direct_disjoint_stores": 0,
+                "direct_opaque_stores": 0,
+                "direct_same_root_stores": 0,
+                "direct_stores": 0,
+                "parameters": 1,
+                "pointer_parameters": 1,
+                "return_shape": "float32_vector"
+              }
+            }
+          }
+        ],
+        "strict_read_only_call_sites": 1,
+        "two_lane_bounded_candidate": true,
+        "unknown_tail_groups": [
+          {
+            "count": 1,
+            "observation": {
+              "glsl_opcode": 43,
+              "new_typed_no_write": true,
+              "opcode": 12,
+              "operand_shapes": [
+                "float32_vector",
+                "float32_vector",
+                "float32_vector"
+              ],
+              "operand_words": 7,
+              "result_shape": "float32_vector"
+            }
+          }
+        ]
+      }
+    },
+    "original_edges_admitted": false,
+    "original_read": false,
+    "status": "AUTHORED_OUTPUT_PRIVATE_NESTED_BODY_CENSUS_PASS",
+    "validated_vulkan11": 8
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
