@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_STRUCT_MEMBER_EDGE_OVERLAY",
+  "base_head": "68601aeab845c1d6b6bd3bc38f7d165723768a72",
+  "source": "tools/gt_volumetric_unity/original_output_struct_member_edge_overlay.py",
+  "source_blob": "79228d44f3148ec51d70193e7abc4e236f5a1812",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-struct-member-edge-overlay.yml",
+  "workflow_blob": "46e3657e374fc4ee0ea5f44e8d67b5712481d621",
+  "prior_run": 48495156556,
+  "prior_actual_blob": "1619faf79f34125cd0a44ba1540a29a470017ff6",
+  "prior_plan_guard": 48497809718,
+  "planned_authored_controls": 8,
+  "planned_authored_modules": 8,
+  "scope": "Exact typed whole caller store/member load, single struct return/local whole reload, exact member source load; conditional isolated 54 to 60 overlay and six sink-to-Private probes, no original graph/binary change.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
