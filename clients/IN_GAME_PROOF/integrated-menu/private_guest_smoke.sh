@@ -114,8 +114,33 @@ q=dict(android_api=30,guest_primary_abi="x86_64",installed_primary_abi="arm64-v8
 Path(sys.argv[2]).write_text(json.dumps(q,sort_keys=True)+"\n")
 print("RAFT_NATIVE_GUEST_PLATFORM "+json.dumps(q,sort_keys=True))
 PY
-bounded obb_directory 20s adb shell mkdir -p "/sdcard/Android/obb/$pkg"
-bounded obb_push 300s adb push "$obb" "/sdcard/Android/obb/$pkg/main.$version.$pkg.obb" > "$d/obb-private.log" 2>&1
+# Use the exact helper verified in 48521561724 (both small and original-size
+# opaque OBB fixture read under a normal app UID). Only this disposable CI
+# guest uses temporary adb root; the helper restores shell UID before return.
+digest="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["obb_sha256"])' "$safe/package-safe.json")"
+[[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+bounded obb_stage 900s bash clients/IN_GAME_PROOF/integrated-menu/private_obb_stage.sh "$obb" "$pkg" "$version" "$digest" > "$d/obb-private.log" 2>&1 || {
+    rc=$?
+    # Only allowlisted aggregate phase markers leave the private log.
+    grep -E '^RAFT_OBB_STAGE_(BEGIN phase=[a-z_]+|END phase=[a-z_]+ exit=[0-9]+|EXIT phase=[a-z_]+ exit=[0-9]+)$' "$d/obb-private.log" || true
+    exit "$rc"
+}
+python3 - "$d/obb-private.log" "$safe/obb-stage-safe.json" "$WM01_LAYOUT_RUN_ID" <<'PY'
+import json,re,sys
+from pathlib import Path
+log,out,run=sys.argv[1:]
+assert re.fullmatch(r"[0-9]+-[0-9]+",run)
+lines=Path(log).read_text(errors="replace").splitlines()
+phases="api qemu debug build_type shell_uid package debug_root root_reconnect root_uid backing_parent scoped_directory directory_owner directory_mode obb_push file_owner file_mode labels guest_sha256 debug_unroot shell_reconnect restored_shell_uid".split()
+expected=[f"RAFT_OBB_STAGE_END phase={p} exit=0" for p in phases]
+actual=[x for x in lines if x.startswith("RAFT_OBB_STAGE_END ")]
+assert actual==expected
+assert lines.count("RAFT_OBB_STAGE_PASS api=30 qemu=true userdebug=true backing_media=true guest_sha_exact=true shell_uid_restored=true policy_changed=false app_launched=false")==1
+assert lines.count("RAFT_OBB_STAGE_EXIT phase=complete exit=0")==1
+q=dict(run_id=run,api=30,helper_run=48521561724,guest_sha_exact=True,shell_uid_restored=True,policy_changed=False,stages_passed=len(phases),original_obb_staged=True,original_obb_read_by_app=False,game_runtime=False,white_mesh_repair_verified=False)
+Path(out).write_text(json.dumps(q,sort_keys=True)+"\n")
+print("RAFT_INDEPENDENT_OBB_STAGE "+json.dumps(q,sort_keys=True))
+PY
 # New app installation, same private guest. Owner log admission additionally
 # requires a fresh startup directory before launch; absence is not assumed.
 owner_startup="/sdcard/Android/data/$pkg/files/raft-logs/startup"
