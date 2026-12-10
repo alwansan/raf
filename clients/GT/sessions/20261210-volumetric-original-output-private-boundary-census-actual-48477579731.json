@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-10",
+  "status": "ACTUAL_ORIGINAL_OUTPUT_PRIVATE_BOUNDARY_CENSUS",
+  "head": "2f374e1b16380d20bdbeaa745c1af65b3cb29a42",
+  "run": 48477579731,
+  "job": 148916829950,
+  "artifact": 16369245781,
+  "conclusion": "success",
+  "runner_guard": 48477579543,
+  "runner_guard_pass": true,
+  "independent_aggregate_pass": true,
+  "authored_calibration_independent_pass": true,
+  "private_cleanup_pass": true,
+  "prepared_blob": "cf499832740ff2cdccc2449b77812cd7ccc482be",
+  "observed": {
+    "XAPK": false,
+    "additional_edges_applied": 0,
+    "aggregate_edges_added": false,
+    "call_return_edges_added": false,
+    "complete_alias_analysis": false,
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 48,
+    "distinct_loads": 2,
+    "distinct_source_roots": 2,
+    "exact_prior_private_frontier_replay": true,
+    "exact_source_replay": true,
+    "executable_binary_changed": false,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "lanes": 2,
+        "observation": {
+          "call": null,
+          "historical_boundary": "possible_alias_store",
+          "load_width": 2,
+          "matches_prior_private_load": false,
+          "matches_prior_private_root": false,
+          "store": {
+            "concrete_distinct_variable": true,
+            "destination_relation": "distinct_function_variable",
+            "destination_shape": "float32_vector",
+            "path_depth": 1,
+            "root_kind": "local_variable",
+            "storage": "Function",
+            "typed_store": true,
+            "writer_definition": "OpLoad"
+          }
+        }
+      },
+      {
+        "lanes": 4,
+        "observation": {
+          "call": {
+            "blocks": 1,
+            "complete_effect_proven": false,
+            "direct_loads": {
+              "distinct_function_variable": 10,
+              "distinct_private_variable": 4
+            },
+            "direct_stores": {
+              "distinct_function_variable": 15,
+              "distinct_private_variable": 1,
+              "same_root": 1
+            },
+            "nested_calls": 8,
+            "other_unclassified_instructions": 1,
+            "parameters": 0,
+            "pointer_arguments": {},
+            "return_shape": "void",
+            "signature_exact": true
+          },
+          "historical_boundary": "call_barrier",
+          "load_width": 4,
+          "matches_prior_private_load": false,
+          "matches_prior_private_root": false,
+          "store": null
+        }
+      }
+    ],
+    "lanes": 6,
+    "negative_nonuse_proven": false,
+    "numeric_equivalence_verified": false,
+    "opaque_wrapper_lanes": 6,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "original_production_gate_changed": false,
+    "original_tracer_changed": false,
+    "prior_private_frontier_run": 48412026489,
+    "prior_private_loads": 2,
+    "prior_private_roots": 1,
+    "prior_root_overlap": 0,
+    "prior_run": 48475205424,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "static_boundary_census_only": true,
+    "status": "OBSERVED_ORIGINAL_OUTPUT_PRIVATE_BOUNDARY_CENSUS"
+  },
+  "calibration": {
+    "XAPK": false,
+    "cases": {
+      "call_empty": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": {
+                "blocks": 1,
+                "complete_effect_proven": false,
+                "direct_loads": {},
+                "direct_stores": {},
+                "nested_calls": 0,
+                "other_unclassified_instructions": 0,
+                "parameters": 0,
+                "pointer_arguments": {},
+                "return_shape": "void",
+                "signature_exact": true
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": null
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      },
+      "call_nested": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": {
+                "blocks": 1,
+                "complete_effect_proven": false,
+                "direct_loads": {},
+                "direct_stores": {},
+                "nested_calls": 1,
+                "other_unclassified_instructions": 0,
+                "parameters": 0,
+                "pointer_arguments": {},
+                "return_shape": "void",
+                "signature_exact": true
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": null
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      },
+      "call_other_write": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": {
+                "blocks": 1,
+                "complete_effect_proven": false,
+                "direct_loads": {},
+                "direct_stores": {
+                  "distinct_private_variable": 1
+                },
+                "nested_calls": 0,
+                "other_unclassified_instructions": 0,
+                "parameters": 0,
+                "pointer_arguments": {},
+                "return_shape": "void",
+                "signature_exact": true
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": null
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      },
+      "call_read": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": {
+                "blocks": 1,
+                "complete_effect_proven": false,
+                "direct_loads": {
+                  "same_root": 1
+                },
+                "direct_stores": {},
+                "nested_calls": 0,
+                "other_unclassified_instructions": 0,
+                "parameters": 0,
+                "pointer_arguments": {},
+                "return_shape": "void",
+                "signature_exact": true
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": null
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      },
+      "call_root_write": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": {
+                "blocks": 1,
+                "complete_effect_proven": false,
+                "direct_loads": {},
+                "direct_stores": {
+                  "same_root": 1
+                },
+                "nested_calls": 0,
+                "other_unclassified_instructions": 0,
+                "parameters": 0,
+                "pointer_arguments": {},
+                "return_shape": "void",
+                "signature_exact": true
+              },
+              "historical_boundary": "call_barrier",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": null
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      },
+      "distinct_root": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": null,
+              "historical_boundary": "possible_alias_store",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": false,
+              "store": {
+                "concrete_distinct_variable": true,
+                "destination_relation": "distinct_private_variable",
+                "destination_shape": "float32_vector",
+                "path_depth": 0,
+                "root_kind": "global_variable",
+                "storage": "Private",
+                "typed_store": true,
+                "writer_definition": "OpConstantComposite"
+              }
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 0
+      },
+      "formal_store": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": null,
+              "historical_boundary": "possible_alias_store",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": {
+                "concrete_distinct_variable": false,
+                "destination_relation": "formal",
+                "destination_shape": "float32_vector",
+                "path_depth": 0,
+                "root_kind": "formal",
+                "storage": "Function",
+                "typed_store": true,
+                "writer_definition": "OpConstantComposite"
+              }
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      },
+      "local_store": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": null,
+              "historical_boundary": "possible_alias_store",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": {
+                "concrete_distinct_variable": true,
+                "destination_relation": "distinct_function_variable",
+                "destination_shape": "float32_vector",
+                "path_depth": 0,
+                "root_kind": "local_variable",
+                "storage": "Function",
+                "typed_store": true,
+                "writer_definition": "OpConstantComposite"
+              }
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      },
+      "other_private_store": {
+        "distinct_loads": 1,
+        "distinct_source_roots": 1,
+        "groups": [
+          {
+            "lanes": 4,
+            "observation": {
+              "call": null,
+              "historical_boundary": "possible_alias_store",
+              "load_width": 4,
+              "matches_prior_private_load": false,
+              "matches_prior_private_root": true,
+              "store": {
+                "concrete_distinct_variable": true,
+                "destination_relation": "distinct_private_variable",
+                "destination_shape": "float32_vector",
+                "path_depth": 0,
+                "root_kind": "global_variable",
+                "storage": "Private",
+                "typed_store": true,
+                "writer_definition": "OpConstantComposite"
+              }
+            }
+          }
+        ],
+        "lanes": 4,
+        "prior_private_loads": 2,
+        "prior_private_roots": 1,
+        "prior_root_overlap": 1
+      }
+    },
+    "device": false,
+    "original_edges_admitted": false,
+    "original_read": false,
+    "production": false,
+    "status": "AUTHORED_OUTPUT_PRIVATE_BOUNDARY_CENSUS_PASS",
+    "validated_vulkan11": 9
+  },
+  "scope": "Exact static census, two new distinct global Private roots, neither matching earlier root; two-lane blocker is a typed Function local member store with OpLoad writer, four-lane barrier is a void zero-parameter single-block direct callee with one same-root explicit store, eight nested calls and one unclassified instruction. No certified complete effects or new edges.",
+  "next": "Independently calibrate narrow disjoint concrete Function local member stores versus global Private roots, then refine the two-lane backward scan; locate the unique same-root store in four-lane callee and inspect its exact type/path/writer definition and post-store sequence including nested-call barriers. Do not assume calls are pure or admit cross-call edges yet. Preserve 48 historical diagnostic edges and six opaque wrapper lanes. No original IDs, payload, production or device change.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
