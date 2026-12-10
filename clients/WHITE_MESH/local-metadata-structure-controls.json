@@ -1,0 +1,49 @@
+{
+  "status": "AUTHORED_WM02_METADATA_STRUCTURE_CONTROLS",
+  "date": "2026-12-10",
+  "local_execution": true,
+  "run_id": null,
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_metadata_structure.py",
+    "commit": "c6eed30e7e2226099915f7b4b7ac90466315fa22",
+    "git_blob": "6f6bedcb16c29f487434f090d0ea7b04e42d3669",
+    "sha256": "4805b5884da12c7f4b8d9c3dc02b30e0bc06f549d67dbb36e1a6d290895def3d",
+    "local_remote_blob_exact": true
+  },
+  "input_schema_source": {
+    "path": "tools/white_mesh_batch/wm02_case2_uniform_metadata.py",
+    "git_blob": "b6323e696ef1f53169f36312541231c5becc2ef2"
+  },
+  "execution": {
+    "command": "python3 tools/white_mesh_batch/wm02_metadata_structure.py -v",
+    "exit_code": 0,
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.003,
+    "controls": [
+      "exact retained structures",
+      "equal counts differing names",
+      "equal counts differing offsets",
+      "raw binding index change",
+      "order and multiplicity",
+      "partial and nested count",
+      "blob presence",
+      "invalid inputs",
+      "private field suppression"
+    ]
+  },
+  "limits": {
+    "authored_inputs_only": true,
+    "actual_selected_tables_compared": false,
+    "full_serialized_metadata_identity_verified": false,
+    "nested_contents_compared": false,
+    "descriptor_coordinates_calibrated": false,
+    "actual_uniform_values_verified": false,
+    "black_root_cause_verified": false,
+    "game_runtime": false,
+    "production_modified": false,
+    "XAPK": false
+  },
+  "decision": "Compare retained selected_tables structures independently for each stage on a future admitted original acquisition. Equal historical census counts alone cannot prove structural equality. No existing audit or workflow changed."
+}
