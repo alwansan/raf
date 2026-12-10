@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "status": "PREPARED_ORIGINAL_OUTPUT_PRIVATE_SWITCH_SELECTION",
+  "base_head": "32e38d2fd3f7bd87df6678185497e97dd70115a0",
+  "source": "tools/gt_volumetric_unity/original_output_private_switch_selection.py",
+  "source_blob": "67c2cd7226bf511a6fd6717ea22eb7e6bbb791ae",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-private-switch-selection.yml",
+  "workflow_blob": "e4aacb44ed07f0520953bd53567c59ca2a69e9de",
+  "prior_run": 48489480495,
+  "prior_actual_blob": "f725bf672d541587c7522a20d83ca78512295b4b",
+  "planned_authored_switch_sites": 15,
+  "planned_authored_modules": 2,
+  "scope": "Exact prior nested-body replay; calibrated unchanged switch classifier plus independent selector writer check; merge-only unreachable and selected case provenance counts; Fma call/shuffle/local-load definition census. No original identifiers, selector values or graph changes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
