@@ -1,0 +1,126 @@
+{
+  "run_id": 48521561724,
+  "attempt": 1,
+  "job_id": 149065328431,
+  "head_sha": "78c43a14f091a54da5b1562c3db40a65705cdb65",
+  "conclusion": "success",
+  "source": "actual GitHub job log aggregates",
+  "fixture_only": true,
+  "original_game": false,
+  "api": 30,
+  "requested_gpu": "lavapipe",
+  "target_sdk": 35,
+  "ordinary_shell_mkdir_denied": true,
+  "stage_helper_blob": "1b604433f9b545dbe13889fe083fa53c7bccbcdf",
+  "stages": [
+    {
+      "phase": "api",
+      "exit": 0
+    },
+    {
+      "phase": "qemu",
+      "exit": 0
+    },
+    {
+      "phase": "debug",
+      "exit": 0
+    },
+    {
+      "phase": "build_type",
+      "exit": 0
+    },
+    {
+      "phase": "shell_uid",
+      "exit": 0
+    },
+    {
+      "phase": "package",
+      "exit": 0
+    },
+    {
+      "phase": "debug_root",
+      "exit": 0
+    },
+    {
+      "phase": "root_reconnect",
+      "exit": 0
+    },
+    {
+      "phase": "root_uid",
+      "exit": 0
+    },
+    {
+      "phase": "backing_parent",
+      "exit": 0
+    },
+    {
+      "phase": "scoped_directory",
+      "exit": 0
+    },
+    {
+      "phase": "directory_owner",
+      "exit": 0
+    },
+    {
+      "phase": "directory_mode",
+      "exit": 0
+    },
+    {
+      "phase": "obb_push",
+      "exit": 0
+    },
+    {
+      "phase": "file_owner",
+      "exit": 0
+    },
+    {
+      "phase": "file_mode",
+      "exit": 0
+    },
+    {
+      "phase": "labels",
+      "exit": 0
+    },
+    {
+      "phase": "guest_sha256",
+      "exit": 0
+    },
+    {
+      "phase": "debug_unroot",
+      "exit": 0
+    },
+    {
+      "phase": "shell_reconnect",
+      "exit": 0
+    },
+    {
+      "phase": "restored_shell_uid",
+      "exit": 0
+    }
+  ],
+  "stage_passes": 2,
+  "guest_sha_exact": true,
+  "shell_uid_restored": true,
+  "policy_changed": false,
+  "app_receipts": [
+    {
+      "arm": "SMALL",
+      "bytes": 65536,
+      "stable_pid": true,
+      "exact_sha": true,
+      "app_uid": true,
+      "getObbDir": true
+    },
+    {
+      "arm": "LARGE",
+      "bytes": 2328107340,
+      "stable_pid": true,
+      "exact_sha": true,
+      "app_uid": true,
+      "getObbDir": true
+    }
+  ],
+  "cleanup": true,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false
+}
