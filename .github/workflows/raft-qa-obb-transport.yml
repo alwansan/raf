@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/raft-qa-obb-transport.yml'
       - 'qa/evidence/obb-post-push/android-large-probe.sh'
+      - 'qa/evidence/obb-post-push/storage_gate.py'
       - 'qa/evidence/obb-post-push/verify-obb.sh'
   workflow_dispatch:
 permissions:
@@ -26,12 +27,15 @@ jobs:
           sparse-checkout: |
             /qa/sdkmanager_retry.sh
             /qa/evidence/obb-post-push/android-large-probe.sh
+            /qa/evidence/obb-post-push/storage_gate.py
             /qa/evidence/obb-post-push/verify-obb.sh
       - name: Verify exact authored source and syntax
         run: |
           set -euo pipefail
-          test "$(git hash-object qa/evidence/obb-post-push/android-large-probe.sh)" = 8fbd0f7284ded392240df4b2f448bc9627d1d5c6
+          test "$(git hash-object qa/evidence/obb-post-push/android-large-probe.sh)" = f4e6e2a77078d337398f91a920317163347901e1
           test "$(git hash-object qa/evidence/obb-post-push/verify-obb.sh)" = 352b52319b87e10911693e89644b642c06b0ba9b
+          test "$(git hash-object qa/evidence/obb-post-push/storage_gate.py)" = 282aa90c189740e3ee24a056d5e21afa901dc2a0
+          python3 qa/evidence/obb-post-push/storage_gate.py --self-test
           bash -n qa/evidence/obb-post-push/android-large-probe.sh
           bash -n qa/evidence/obb-post-push/verify-obb.sh
       - name: Push and verify authored OBB above 2 GiB and mutate one byte in actual Android

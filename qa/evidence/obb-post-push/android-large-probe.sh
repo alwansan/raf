@@ -140,14 +140,15 @@ boot_exact=1
 phase=capacity
 available=$(df -Pk "$tmp" | awk 'END{print $4}')
 [[ "$available" =~ ^[0-9]+$ && "$available" -ge 3000000 ]]
-bounded guest_capacity 15s adb shell -T df -k /sdcard >"$tmp/df.log" 2>&1
-available=$(awk 'END{print $4}' "$tmp/df.log")
-[[ "$available" =~ ^[0-9]+$ && "$available" -ge 2600000 ]]
 bounded install 120s adb install "$tmp/fixture.apk" >"$tmp/install.log" 2>&1
 installed=1
 grep -Fxq Success "$tmp/install.log"
 bounded package_version 20s adb shell -T dumpsys package "$pkg" >"$tmp/package.log" 2>&1
 grep -Eq '^[[:space:]]*versionCode=1([[:space:]]|$)' "$tmp/package.log"
+# The exact destination may not be mounted when sys.boot_completed first appears.
+# Admission remains strict: fresh package directory and measured capacity.
+bounded storage_preflight 150s python3 qa/evidence/obb-post-push/storage_gate.py --check
+remote_created=1
 phase=host_fixture
 python3 - "$tmp/payload.obb" "$size" "$offset" <<'PY'
 import sys
@@ -160,8 +161,6 @@ PY
 bounded host_hash 120s sha256sum "$tmp/payload.obb" >"$tmp/hash.log"
 read -r digest _ <"$tmp/hash.log"
 [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
-bounded obb_dir 20s adb shell -T "mkdir -p '/sdcard/Android/obb/$pkg' && test ! -e '$remote'" >"$tmp/dir.log" 2>&1
-remote_created=1
 bounded push 300s adb push "$tmp/payload.obb" "$remote" >"$tmp/push.log" 2>&1
 bounded verify_initial 210s bash "$verify" "$pkg" "$version" "$size" "$digest" >"$tmp/verify.log" 2>&1
 grep -Fxq 'RAFT_OBB_VERIFY status=PASS remote_size_and_sha256_exact=true unity_open_verified=false game_verified=false' "$tmp/verify.log"
