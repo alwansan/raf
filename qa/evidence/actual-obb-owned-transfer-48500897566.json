@@ -1,0 +1,167 @@
+{
+  "run_id": 48500897566,
+  "job_id": 148994654494,
+  "head": "850434279dcaf752b53e5fa3730b611a09fa2b0e",
+  "successful_steps": 7,
+  "phase_pairs": [
+    {
+      "phase": "sdk",
+      "rc": 0,
+      "duration_ms": 44034
+    },
+    {
+      "phase": "apt_update",
+      "rc": 0,
+      "duration_ms": 6428
+    },
+    {
+      "phase": "apt_install",
+      "rc": 0,
+      "duration_ms": 6199
+    },
+    {
+      "phase": "accel_check",
+      "rc": 0,
+      "duration_ms": 31
+    },
+    {
+      "phase": "gpu_help",
+      "rc": 0,
+      "duration_ms": 4
+    },
+    {
+      "phase": "resources",
+      "rc": 0,
+      "duration_ms": 387
+    },
+    {
+      "phase": "link",
+      "rc": 0,
+      "duration_ms": 3048
+    },
+    {
+      "phase": "javac",
+      "rc": 0,
+      "duration_ms": 1421
+    },
+    {
+      "phase": "jar",
+      "rc": 0,
+      "duration_ms": 126
+    },
+    {
+      "phase": "d8",
+      "rc": 0,
+      "duration_ms": 2588
+    },
+    {
+      "phase": "dex_insert",
+      "rc": 0,
+      "duration_ms": 17
+    },
+    {
+      "phase": "align",
+      "rc": 0,
+      "duration_ms": 141
+    },
+    {
+      "phase": "key",
+      "rc": 0,
+      "duration_ms": 542
+    },
+    {
+      "phase": "sign",
+      "rc": 0,
+      "duration_ms": 553
+    },
+    {
+      "phase": "signature",
+      "rc": 0,
+      "duration_ms": 188
+    },
+    {
+      "phase": "avd_create",
+      "rc": 0,
+      "duration_ms": 780
+    },
+    {
+      "phase": "sdk_identity",
+      "rc": 0,
+      "duration_ms": 96
+    },
+    {
+      "phase": "cpu_identity",
+      "rc": 0,
+      "duration_ms": 67
+    },
+    {
+      "phase": "install",
+      "rc": 0,
+      "duration_ms": 6860
+    },
+    {
+      "phase": "package_version",
+      "rc": 0,
+      "duration_ms": 160
+    },
+    {
+      "phase": "reverse",
+      "rc": 0,
+      "duration_ms": 7
+    },
+    {
+      "phase": "log_clear",
+      "rc": 0,
+      "duration_ms": 289
+    },
+    {
+      "phase": "launcher",
+      "rc": 0,
+      "duration_ms": 632
+    },
+    {
+      "phase": "pid_before",
+      "rc": 0,
+      "duration_ms": 75
+    },
+    {
+      "phase": "pid_after",
+      "rc": 0,
+      "duration_ms": 21
+    }
+  ],
+  "actual_guest_receipt": {
+    "actual_gpu_draw_verified": false,
+    "adb_push_verified": false,
+    "api30_x86_64_observed": true,
+    "app_failure_stage": null,
+    "app_owned_full_length_transfer_verified": true,
+    "app_persisted_full_hash_exact": true,
+    "cleanup_ok": true,
+    "exit_code": 0,
+    "fixture_installed": true,
+    "fixture_only": true,
+    "host_stream_exact": true,
+    "last_phase": "complete",
+    "logical_bytes": 2328136268,
+    "original_game": false,
+    "owner_rows": 1,
+    "pid_stable": true,
+    "run_id": "48500897566-1",
+    "status": "ACTUAL_APP_OWNED_FULL_LENGTH_TRANSFER",
+    "unity_open_verified": false
+  },
+  "launcher_to_final_pid_ms": 39516,
+  "observation_span_not_transfer_benchmark": true,
+  "artifact": {
+    "id": 16379198755,
+    "size": 490,
+    "digest": "sha256:3592e67e8b0d3fd299ab8dd905573ecca8fb24b66f24d0ecf2457e0d5557500e",
+    "zip_inspected": false
+  },
+  "full_length_authored_app_owned_transfer_verified": true,
+  "adb_push_verified": false,
+  "actual_android": true,
+  "original_game": false,
+  "unity_open_verified": false
+}
