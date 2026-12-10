@@ -1566,3 +1566,29 @@ def assess(write_witness, transport):
     return 'write_unobserved_host_exact' if transport['exact'] else 'write_and_transport_unresolved'
 ```
 
+
+
+## Original API30 transport prerequisites and independent authored OBB integrity controls — 10 December 2026 (Baghdad)
+
+- IN_GAME_PROOF [48468112570/job148891567930](https://github.com/alwansan/raf/actions/runs/48468112570/job/148891567930) still IN_PROGRESS head`311d0f1fe62d81230f8ec2977fad7083e513767c`,7 successful steps, active8 actual translated ARM64 GLES3 Component fixture, no terminal receipt/artifact. GT and WM latest actual remain48468779065 and48427766061. Preserve active job, no repeated CI.
+- Exact original private transport preflight at proof head`d48ca1b30bb1b1a40b4bc056861a0102a0e86ca4`: private_guest_smoke.sh blob`0e1569634988ccb38bbdaf8aeb0e96cc578d44bd` still hardcodes API35 x86_64 Google APIs and requested swiftshader; translated ARM64 advertised check, no exact SDK/guest primary ABI property gate. Native-player workflow`4e3b3505a9736151565bb39768677dc72ce69bdf` pins old transport and no-arg menu helpers, stages only old route/editor; editor route`5854fa3012c0791eddf46ed05ed4ca5ffa185002` and runtime`e80c95086cb162a7061c8f9e71f3bb56fdf6f403` exclude measured Component argument. Changing guest image alone will not annotate actual menu. Need coordinated owner update after Component fixture passes, preserve exact original build and source guards. Native-player BuildGate`f0c23cf67eed557628b2ea712f8ca06112fb1f30` requires Vulkan-only build config; canary evidence supports choosing API30/lavapipe for private guest only, not changing production SDK. Verify actual minSdk/targetSdk from built manifest, observed SDK30, x86_64 host/ARM64 app ABI, exact package/OBB identity, stable sampled PID. Existing private_guest_smoke only launches normal app and observes; menu_route_receipt`74f0909ccea847b4721b57913654198b2b41ba7a` intentionally never admits click/handler/world/GPU. A separate reviewed, same-run normal UI input route after exact current hit readiness is required; never force scene or infer entry from passive readiness.
+- Independent OBB audit: old private transport computes host APK/OBB SHA256, verifies APK signature and ARM64 libs, checks OBB ZIP central-directory member population >0, then adb push to constructed main.<version>.<package>.obb. No host member CRC gate or post-push guest content/hash/size check, no proof Unity opened the OBB. This is an evidence gap, not evidence the original OBB is corrupt or the cause of startup failure. On Android API30 external storage access must be actually verified; do not change privileges, mount behavior or debuggability to make evidence pass.
+- ACTUAL local Python test file /mnt/data/raft_obb_check/obb_gate.py, 6106 bytes, git blob`749493c9f3e81fc57854f44c59e43788532ab4a4`, SHA256`94b593cf022521ff0d89c509d68c914c027bffbd0413c61f401a538efe9c8b98`. Executed python3 exit0, `RAFT_OBB_INTEGRITY_MODEL_PASS controls=18 local_zip=true synthetic_remote=true android=false gpu=false`. Six actual small authored ZIP filesystem controls: valid CRC, intentionally corrupted ZIP payload with unchanged central directory (old namelist>0 passes, testzip detects corruption), truncated ZIP, directory-only archive, duplicate member name, expanded-size budget violation. Twelve synthetic proposed guest transport receipt controls: exact host hash/size/path/status accepted with all Android/Unity/GPU/game flags false; changed host identity, nonzero status despite exact stdout, bool status, unexpected stderr, oversized stdout, wrong digest/size/version, missing LF, extra line, foreign destination rejected. No original OBB read or guest execution. Source-free bounded fixture limits (1MiB/32 entries) NOT transferable to full original archive.
+- Decision: before original API30 launch require authenticated expected APK/OBB pair and package/version; bounded streaming ZIP validation with original manifest-specific budgets if feasible, verify host hash before/after, authorized guest destination content SHA256 and length if supported, preserve shell-v2 exit/status/bytes and explicit unavailable if denied. No fabricated receipt, raw paths kept private, no guarantee of Unity OBB access from matching bytes. Separately observe actual Unity resource open/readiness or bounded failure before diagnosing Vulkan. Suggested strict receipt model below (not existing guest tool). No workflow modification, duplicate owner work, new original acquisition, native ARM64, production changes, XAPK or game repair.
+
+```python
+import re
+def need(ok, reason):
+    if not ok: raise ValueError(reason)
+def admit_transport(host,before,after,remote_status,stdout,stderr,expected_path):
+    need(before==host==after,'host_identity_changed')
+    need(type(remote_status) is int and remote_status==0,'remote_status')
+    need(type(stdout) is bytes and len(stdout)<=512 and stderr==b'','transport_shape')
+    need(re.fullmatch(r'/sdcard/Android/obb/com\.alwansan\.raft\.androidtest/main\.[1-9][0-9]{0,9}\.com\.alwansan\.raft\.androidtest\.obb',expected_path) is not None,'path')
+    expected=f"{host['sha256']} {host['bytes']} {expected_path}\n".encode('ascii')
+    need(stdout==expected,'guest_identity_mismatch')
+    return dict(transport_bytes_match_reported=True,actual_android_execution=False,
+        unity_obb_open_verified=False,gpu_verified=False,game_verified=False)
+```
+
+Reproduce authored ZIP negative with ZIP_STORED and one payload, flip one payload byte only, then compare len(z.namelist())>0 vs z.testzip() returning failed member. No extraction or original payload. The proposed remote record is synthetic exact digest, decimal byte count, destination, terminal LF; the actual guest command and status transport must be calibrated separately. Lab-only README update.
