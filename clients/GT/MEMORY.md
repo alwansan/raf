@@ -1,5 +1,8 @@
 # GT — الذاكرة الحية (28 نوفمبر 2026)
 
+- **G5/P08 output Private writer census PREPARED** [48480193272/job148925587255](https://github.com/alwansan/raf/actions/runs/48480193272), head dd28ef93, [receipt](sessions/20261210-volumetric-original-output-private-writer-census-prepared.json): nine authored Vulkan1.1 controls intended; replay exact previous Private boundary and refine concrete typed distinct Function member/Private store skips (formal/dynamic remain opaque), census the two-lane backward writer and four-lane direct same-root callee writer and post-store call/write/unknown partition. Runner48480193099 and actual CI pending at dispatch. No complete alias/effect or new edges; 48 diagnostic edges/six opaque wrapper lanes retained; no production/game/device/XAPK. G0–G6 open.
+
+
 - **G5/P08 output Private boundary census ACTUAL PASS** [48477579731/job148916829950](https://github.com/alwansan/raf/actions/runs/48477579731), head 2f374e1b, artifact16369245781, [receipt](sessions/20261210-volumetric-original-output-private-boundary-census-actual-48477579731.json): nine independently verified authored controls and exact replay of both prior observations. Two distinct global Private roots; neither overlaps prior eight-lane root. Two lanes: typed distinct Function local member store, path1, OpLoad writer. Four lanes: void zero-parameter single-block callee, 14 direct loads,17 direct stores including one same-root store,8 nested calls and1 unclassified instruction. Independent/cleanup/runner48477579543 PASS. Next refine disjoint local-store skip and exact same-root callee writer/type/path and post-store barriers after authored controls. No complete effects/alias/edge admission; 48 retained/6 opaque; no production/game/device/XAPK. G0–G6 open.
 
 
