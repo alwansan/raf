@@ -1,0 +1,66 @@
+{
+  "status": "AUTHORED_WM02_PARAMETER_BLOB_DIGEST_CENSUS_CONTROLS",
+  "date": "2026-12-10",
+  "local_execution": true,
+  "run_id": null,
+  "source": {
+    "comparator": {
+      "path": "tools/white_mesh_batch/wm02_metadata_structure.py",
+      "commit": "23850c484ff07dfbd284293620d20df15efdf024",
+      "git_blob": "8392bd450e2e348aab35b85cef4a800121089bc1",
+      "sha256": "224c70699530910cc4754b2c8aeb7a6b79f8d001155fdcb1273b62d30a3ad31d",
+      "exact_local_remote_blob_match": true
+    },
+    "decoder": {
+      "path": "scripts/a12_shader_parameter_decode.py",
+      "git_blob": "c057b630bfcab8d093ac77601b6e20d91215b20c",
+      "exact_local_remote_blob_match": true,
+      "bytes": 10147
+    },
+    "audit": {
+      "path": "tools/white_mesh_batch/wm02_case2_uniform_metadata.py",
+      "commit": "f242baa13fc41bc4718f1773ab105c2d25cb534e",
+      "git_blob": "afb4f33acbb664976d909708834ea92aca729f6e"
+    }
+  },
+  "execution": {
+    "tests": 16,
+    "comparator_tests": 11,
+    "isolated_parser_router_fixture_tests": 5,
+    "exit_code": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.008,
+    "local_harness_sha256": "3d12aba6ef67e0ea4450d62a0dba8f3de67313ce8d0276ee73bbe46b82757e39",
+    "actual_pinned_parameter_decoder_executed": true,
+    "authored_serialized_blobs_only": true,
+    "selected_tables_function_copied_with_comments_omitted": true,
+    "router_fixture_and_empty_common_table_adapter": true,
+    "complete_audit_module_or_cli_executed": false,
+    "observations": [
+      "Changing nested member name preserves retained structure but yields two distinct parsed blob digests",
+      "Changing nested type or resource extra field preserves retained structure but yields three distinct digests",
+      "Identical blobs and absent blobs distinguished",
+      "Truncated and trailing-byte blobs rejected by actual decoder",
+      "Private digests and names absent from safe census"
+    ]
+  },
+  "integration": {
+    "opt_in_mode": "--uniform-metadata-structure",
+    "per_stage_counts_only": true,
+    "legacy_output_schema_unchanged_by_source_inspection": true,
+    "actual_original_integration_run": false,
+    "workflow_changed": false
+  },
+  "limits": {
+    "actual_selected_blob_digests_compared": false,
+    "full_serialized_metadata_identity_verified": false,
+    "nested_member_mapping_verified": false,
+    "descriptor_coordinates_calibrated": false,
+    "actual_uniform_values_verified": false,
+    "black_root_cause_verified": false,
+    "game_runtime": false,
+    "white_mesh_repair_verified": false,
+    "XAPK": false
+  }
+}
