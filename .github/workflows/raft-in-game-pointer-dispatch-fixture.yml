@@ -35,33 +35,33 @@ jobs:
         run: |
           set -euo pipefail
           p=clients/IN_GAME_PROOF
-          test "$(git hash-object "$p/actual-48524910326.json")" = ea317c28155eec3a964518b24a3d28cbc0841e94
-          test "$(git hash-object "$p/touch-host-48577800043.json")" = 43b8ecbf9a497eda7634bb916085bd6d615f70da
-          test "$(git hash-object "$p/touch_menu_receipt.py")" = b1f16de4149d34ce927c27e52c3ef1e093e58a20
-          test "$(git hash-object "$p/menu_route_receipt.py")" = 74f0909ccea847b4721b57913654198b2b41ba7a
-          test "$(git hash-object "$p/integrated-menu/RaftProofMenuRoute.cs")" = 1f7c41580e43d126a922e3509857e4a020387ccb
-          test "$(git hash-object "$p/integrated-menu/RaftProofMenuRouteEditor.cs")" = 656fc6d932da22ee03d959735ef8cea41c9387fd
-          test "$(git hash-object "$p/RaftProofComponentMenuBinding.cs")" = fc291ace1d471b3f30da0e641c9df0077338bc79
-          test "$(git hash-object "$p/RaftProofComponentMenuBindingEditor.cs")" = a0501de277d4bf664c5ad8fb682a0383040fae89
-          test "$(git hash-object "$p/RaftProofMenuObjectAudit.cs")" = 70a82d23402bde9db24aa8f1949b19c9818a944e
-          test "$(git hash-object "$p/RaftProofMenuSignatureAudit.cs")" = d06e87ac683a59b7aa83e52e280ae90588f0fe66
-          test "$(git hash-object "$p/touch-menu/RaftProofAndroidDisplay.cs")" = 01ec203fb7d0bf67242b28ba2a8dd4e8f9296625
-          test "$(git hash-object "$p/touch-menu/RaftProofMenuTouchWitness.cs")" = bcd023f79beea986686bf7e36862f3e5da18b8f8
-          test "$(git hash-object "$p/touch-menu/click-dispatch/RaftProofTouchFixtureReceiver.cs")" = 6b678c675b5bdbf45e668c1de2b96d1f31614c79
-          test "$(git hash-object "$p/touch-menu/RaftProofTouchFixtureControl.cs")" = aaaa873f54b8dfabf354445592efa783934fc347
-          test "$(git hash-object "$p/touch-menu/click-dispatch/RaftProofTouchFixtureBuild.cs")" = d31c0de399200ac0e50751233b85e4136734d839
-          test "$(git hash-object "$p/touch-menu/click-dispatch/private_touch_fixture_driver.py")" = 831b487bd3d25afb8f61ab152a7f921028bebba
-          test "$(git hash-object "$p/touch-menu/click-dispatch/private_touch_fixture_guest.sh")" = 451729f6a313fe83f7666a85d472c34e798b5ab0
-          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
-          test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
-          test "$(git hash-object "$p/integrated-menu/private_native_maven_probe.sh")" = 5ed5d48f1bbdb32d920c69d8c505fdbc75dd7373
-          test "$(git hash-object "$p/actual-48628228628.json")" = 182ce4f641c1e26fe982558b7cf7950e4ccb4304
-          test "$(git hash-object "$p/touch-menu/RaftProofMenuProgression.cs")" = d3982dae226643bd554be33573079c2ab51cd4c5
-          test "$(git hash-object "$p/touch-menu/menu_progression_receipt.py")" = cc66404ca8474fba81271b8e31589845f5a167d0
-          test "$(git hash-object "$p/actual-48672331350.json")" = 036599bbccc35f8920d518de2111c08ea8992eed
-          test "$(git hash-object "$p/progression-android-48669217101.json")" = 1051e2f7227d4a93ca8e11aa8be8243b84129de4
-          test "$(git hash-object "$p/touch-menu/click-dispatch/RaftProofPointerDispatch.cs")" = a65e5fc4e3b6d773496d2a20d0d0e3fa56b96360
-          test "$(git hash-object "$p/touch-menu/click-dispatch/pointer_dispatch_receipt.py")" = 8786f882e19c9fe61a4b027005f224f0b12a4190
+          test "$(git hash-object "$p/actual-48524910326.json")" = ea317c28155eec3a964518b24a3d28cbc0841e94 || { echo 'RAFT_POINTER_PIN_MISMATCH file=actual-48524910326.json' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-host-48577800043.json")" = 43b8ecbf9a497eda7634bb916085bd6d615f70da || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-host-48577800043.json' >&2; exit 1; }
+          test "$(git hash-object "$p/touch_menu_receipt.py")" = b1f16de4149d34ce927c27e52c3ef1e093e58a20 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch_menu_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/menu_route_receipt.py")" = 74f0909ccea847b4721b57913654198b2b41ba7a || { echo 'RAFT_POINTER_PIN_MISMATCH file=menu_route_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/integrated-menu/RaftProofMenuRoute.cs")" = 1f7c41580e43d126a922e3509857e4a020387ccb || { echo 'RAFT_POINTER_PIN_MISMATCH file=integrated-menu/RaftProofMenuRoute.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/integrated-menu/RaftProofMenuRouteEditor.cs")" = 656fc6d932da22ee03d959735ef8cea41c9387fd || { echo 'RAFT_POINTER_PIN_MISMATCH file=integrated-menu/RaftProofMenuRouteEditor.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/RaftProofComponentMenuBinding.cs")" = fc291ace1d471b3f30da0e641c9df0077338bc79 || { echo 'RAFT_POINTER_PIN_MISMATCH file=RaftProofComponentMenuBinding.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/RaftProofComponentMenuBindingEditor.cs")" = a0501de277d4bf664c5ad8fb682a0383040fae89 || { echo 'RAFT_POINTER_PIN_MISMATCH file=RaftProofComponentMenuBindingEditor.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/RaftProofMenuObjectAudit.cs")" = 70a82d23402bde9db24aa8f1949b19c9818a944e || { echo 'RAFT_POINTER_PIN_MISMATCH file=RaftProofMenuObjectAudit.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/RaftProofMenuSignatureAudit.cs")" = d06e87ac683a59b7aa83e52e280ae90588f0fe66 || { echo 'RAFT_POINTER_PIN_MISMATCH file=RaftProofMenuSignatureAudit.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/RaftProofAndroidDisplay.cs")" = 01ec203fb7d0bf67242b28ba2a8dd4e8f9296625 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/RaftProofAndroidDisplay.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/RaftProofMenuTouchWitness.cs")" = bcd023f79beea986686bf7e36862f3e5da18b8f8 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/RaftProofMenuTouchWitness.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/RaftProofTouchFixtureReceiver.cs")" = 6b678c675b5bdbf45e668c1de2b96d1f31614c79 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/click-dispatch/RaftProofTouchFixtureReceiver.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/RaftProofTouchFixtureControl.cs")" = aaaa873f54b8dfabf354445592efa783934fc347 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/RaftProofTouchFixtureControl.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/RaftProofTouchFixtureBuild.cs")" = d31c0de399200ac0e50751233b85e4136734d839 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/click-dispatch/RaftProofTouchFixtureBuild.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/private_touch_fixture_driver.py")" = 831b347fbd3d25afb8f61ab152a7f921028bebba || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/click-dispatch/private_touch_fixture_driver.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/private_touch_fixture_guest.sh")" = 451729f6a313fe83f7666a85d472c34e798b5ab0 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/click-dispatch/private_touch_fixture_guest.sh' >&2; exit 1; }
+          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96 || { echo 'RAFT_POINTER_PIN_MISMATCH file=private_canary_editor.sh' >&2; exit 1; }
+          test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11 || { echo 'RAFT_POINTER_PIN_MISMATCH file=editor_diagnostics.py' >&2; exit 1; }
+          test "$(git hash-object "$p/integrated-menu/private_native_maven_probe.sh")" = 5ed5d48f1bbdb32d920c69d8c505fdbc75dd7373 || { echo 'RAFT_POINTER_PIN_MISMATCH file=integrated-menu/private_native_maven_probe.sh' >&2; exit 1; }
+          test "$(git hash-object "$p/actual-48628228628.json")" = 182ce4f641c1e26fe982558b7cf7950e4ccb4304 || { echo 'RAFT_POINTER_PIN_MISMATCH file=actual-48628228628.json' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/RaftProofMenuProgression.cs")" = d3982dae226643bd554be33573079c2ab51cd4c5 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/RaftProofMenuProgression.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/menu_progression_receipt.py")" = cc66404ca8474fba81271b8e31589845f5a167d0 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/menu_progression_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/actual-48672331350.json")" = 036599bbccc35f8920d518de2111c08ea8992eed || { echo 'RAFT_POINTER_PIN_MISMATCH file=actual-48672331350.json' >&2; exit 1; }
+          test "$(git hash-object "$p/progression-android-48669217101.json")" = 1051e2f7227d4a93ca8e11aa8be8243b84129de4 || { echo 'RAFT_POINTER_PIN_MISMATCH file=progression-android-48669217101.json' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/RaftProofPointerDispatch.cs")" = a65e5fc4e3b6d773496d2a20d0d0e3fa56b96360 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/click-dispatch/RaftProofPointerDispatch.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/pointer_dispatch_receipt.py")" = 8786f882e19c9fe61a4b027005f224f0b12a4190 || { echo 'RAFT_POINTER_PIN_MISMATCH file=touch-menu/click-dispatch/pointer_dispatch_receipt.py' >&2; exit 1; }
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$p/touch-menu/click-dispatch/pointer_dispatch_receipt.py" --self-test
           bash -n "$p/touch-menu/click-dispatch/private_touch_fixture_guest.sh"
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$p/touch-menu/menu_progression_receipt.py" --self-test
