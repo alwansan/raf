@@ -1,0 +1,100 @@
+{
+  "status": "ACTUAL_LOCAL_CASE10_AUTHORED_RASTER_REJOIN_INTEGRATION_PASS",
+  "date_iraq": "2026-12-11",
+  "base_head": "37dca32eb7c36a990d91c129d6e585fcfa790fdc",
+  "helper_git_blob": "f1f184b64ba1cff9a638af602280d9a6468b4623",
+  "helper_recheck": {
+    "tests": 8,
+    "passed": 8,
+    "seconds": 0.044,
+    "exit": 0
+  },
+  "test_path": "tools/white_mesh_batch/wm02_case10_rejoin_integration.py",
+  "test_git_blob": "2aff3126b9bf1586e806cf9ac2cdf4a8bb5b1888",
+  "test_sha256": "d77a5e14ea61af257d0bc2ca9cbc70168b5395c827edfb39601937fe33febc87",
+  "tests": 5,
+  "passed": 5,
+  "seconds": 1.018,
+  "exit": 0,
+  "local_extract_sha256": "f1e4c1c82a9d93b7831c06f6cf871da860b090f21c11261c729e1058a0b888d7",
+  "source_function_fingerprint_method": "ASCII source length and FNV-1a 64-bit of trimmed function text, local and pinned remote match; not cryptographic source authentication",
+  "source_functions": [
+    {
+      "file": "d_android_mesh_raster_contract.py",
+      "blob": "b4ec985008a60f90fd8342a86da1d2b81f172506",
+      "function": "measure",
+      "bytes": 1449,
+      "fnv64": "822b60601af44d72"
+    },
+    {
+      "file": "wm01_sample_coverage_runtime.py",
+      "blob": "ce6c5b411c9af1cfa57e01c61fddafb4e6e3030c",
+      "function": "pixel_coverage",
+      "bytes": 2273,
+      "fnv64": "cae1cbaf2b8e7430"
+    },
+    {
+      "file": "wm01_sample_coverage_runtime.py",
+      "blob": "ce6c5b411c9af1cfa57e01c61fddafb4e6e3030c",
+      "function": "measure",
+      "bytes": 1542,
+      "fnv64": "f5b424c8ec705c35"
+    },
+    {
+      "file": "wm01_astc_shader_factorial_raster_contract.py",
+      "blob": "d5471eb7b25552ba5c131726e0533542e40be096",
+      "function": "compare",
+      "bytes": 570,
+      "fnv64": "70cb028d5a133790"
+    },
+    {
+      "file": "wm01_new_material_shader_raster.py",
+      "blob": "bf7bcc88bb92ca9d4dad814ceec8dedb9fb7c73e",
+      "function": "measure",
+      "bytes": 1622,
+      "fnv64": "78d68c73b152ab65"
+    },
+    {
+      "file": "wm01_astc_normal_scene_contrast.py",
+      "blob": "dc6eb4fec7bce556f97efe6d645f78eab4d43605",
+      "function": "admit_scene_state",
+      "bytes": 425,
+      "fnv64": "cda1daf0a1ae10f9"
+    },
+    {
+      "file": "wm02_active_guest_transport.py",
+      "blob": "23a12e8f7ab8fe37e437a27d88a70cccec887a35",
+      "function": "check_arm",
+      "bytes": 685,
+      "fnv64": "1cefb2b1e5cea732"
+    }
+  ],
+  "controls": [
+    "two mode synthetic 96 frame positive with empty baseline, one white-to-color and one white-to-black dual-background view",
+    "raw pixel hash drift rejected",
+    "rehash with rollback disagreement rejected",
+    "inconsistent summary rejected",
+    "texture partition drift rejected"
+  ],
+  "local_execution": "actual helper and extracted measurement/arm functions, with minimal namespaces; full repository imports and aggregate CLI not executed",
+  "fixture_only": true,
+  "original_data": false,
+  "actual_gpu": false,
+  "android_guest": false,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false,
+  "XAPK": false,
+  "owner_run": {
+    "id": 48672331350,
+    "job": 149601356519,
+    "status": "in_progress",
+    "successful_steps": 25,
+    "active_step": 26
+  },
+  "previous_automatic_run": {
+    "id": 48681077733,
+    "job": 149631770211,
+    "conclusion": "success",
+    "scope": "inherited additive transaction controls only"
+  }
+}
