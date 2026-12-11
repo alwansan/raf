@@ -1,0 +1,41 @@
+{
+  "date_iraq": "2026-12-11",
+  "scope": "read-only independent WM review of authored collision no_effect attempt1 external blocker",
+  "run_id": 48739143652,
+  "attempt": 1,
+  "job_id": 149826781518,
+  "head_sha": "848dd36352bf5ba63e97ef88ec97959978962978",
+  "conclusion": "failure",
+  "first_failed_step": 5,
+  "host_controls_passed": 60,
+  "gate": "MAVEN_CENTRAL_RATE_LIMIT",
+  "maven_429_attempts": 2,
+  "wait_seconds": 300,
+  "stop_policy_observed": true,
+  "official_safe_log_markers": [
+    "2026-12-11T08:00:28.7818608Z RAFT_NATIVE_MAVEN_PROBE scope=host repository=maven_central attempt=1 curl_exit=0 http=429",
+    "2026-12-11T08:00:28.7859859Z RAFT_NATIVE_MAVEN_RATE_LIMIT scope=host repository=maven_central decision=WAIT wait_seconds=300 basis=MISSING",
+    "2026-12-11T08:05:28.8519050Z RAFT_NATIVE_MAVEN_PROBE scope=host repository=maven_central attempt=2 curl_exit=0 http=429",
+    "2026-12-11T08:05:28.8519878Z RAFT_NATIVE_MAVEN_RATE_LIMIT scope=host repository=maven_central decision=STOP_SECOND_429"
+  ],
+  "build_and_guest_skipped": true,
+  "artifact_present": false,
+  "cleanup_success": true,
+  "effect": {
+    "job_id": 149826781072,
+    "conclusion": "success",
+    "receipt_blob": "7cde75de0d2630e72c3296519a40ef00ba0e4d42",
+    "artifact_id": 16499210527,
+    "artifact_digest": "sha256:030a6995065df9b3a0ba1fac2e262310253e7d75cde7ed48ed9629397ba1c306"
+  },
+  "current_run": {
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "matrix_complete": false,
+  "original_cause_confirmed": false,
+  "original_game": false,
+  "white_mesh_repair_verified": false,
+  "world_entry_verified": false
+}
