@@ -1,0 +1,161 @@
+{
+  "date_iraq": "2026-12-11",
+  "scope": "independent read-only WM review of failed original receiver-entry diagnostic build",
+  "run_id": 48717004792,
+  "job_id": 149753888697,
+  "head_sha": "ad1286536da7071368da7cae719f6e392eb101b5",
+  "conclusion": "failure",
+  "successful_steps": 33,
+  "first_failed_step": 27,
+  "build_step": {
+    "conclusion": "success",
+    "started_at": "2026-12-11T05:37:52Z",
+    "completed_at": "2026-12-11T07:37:48Z",
+    "editor_exit_code": 1
+  },
+  "editor": {
+    "cause_confirmed": false,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exception_type_counts": {
+      "ArgumentException": 1,
+      "BuildFailedException": 1,
+      "NullReferenceException": 3
+    },
+    "exit_code": 1,
+    "game_runtime": false,
+    "known_gate_failure_counts": {},
+    "last_expected_checkpoint": "POSTBUILD",
+    "observed_signal_counts": {
+      "asset_import_signal": 29323,
+      "batch_abort_signal": 1,
+      "domain_reload_signal": 16,
+      "execute_method_failure": 3,
+      "script_compile_signal": 6,
+      "shader_error": 5
+    },
+    "oversized_line_count": 0,
+    "run_bound_checkpoint_counts": {
+      "ANCHORS_VALIDATED": 1,
+      "ASSETS_VALIDATED": 1,
+      "BINDING_VALIDATED": 1,
+      "BUILDER_CALL": 1,
+      "BUILD_COPY_TARGET": 1,
+      "ENTRY": 1,
+      "OWNER_INPUT_VALIDATED": 1,
+      "OWNER_OUTPUT_VALIDATED": 1,
+      "PLAN_VALIDATED": 1,
+      "POSTBUILD": 1,
+      "PREBUILD": 1,
+      "PREPARE_BEGIN": 1,
+      "PREPROCESS_VALIDATED": 1,
+      "RENDERERS_ENUMERATED": 1,
+      "SCENE_OPEN": 1,
+      "SCENE_RESTORED": 1,
+      "SCENE_VALIDATED": 1,
+      "SDK_REWRITE_PLANNED": 1,
+      "VULKAN_SET": 1
+    },
+    "run_id": "48717004792-1",
+    "scene_census": [
+      {
+        "actual": 44439,
+        "depth": 8,
+        "duplicates": 0,
+        "expected": 44439,
+        "expected_depth": 8,
+        "matched": 44439,
+        "roots": 1
+      }
+    ],
+    "scene_failure_counts": {},
+    "sdk_transitions": [
+      {
+        "changed_script_pointers": 218,
+        "scene_changed": true
+      }
+    ],
+    "unknown_gate_count": 0,
+    "white_mesh_repair_verified": false,
+    "wrong_run_marker_count": 0
+  },
+  "menu": {
+    "admitted_receivers": 1,
+    "annotations": 1,
+    "audit_unavailable_count": 0,
+    "build_marker_count": 1,
+    "malformed_count": 0,
+    "matching_buttons": 1,
+    "original_menu_handler_executed": false,
+    "run_id": "48717004792-1",
+    "status": "UNIQUE_SERIALIZED_ROUTE_ANNOTATED",
+    "unique_build_route_admitted": true,
+    "world_entry_verified": false,
+    "wrong_run_count": 0
+  },
+  "native": {
+    "APK_delivered": false,
+    "XAPK": false,
+    "android_native_result_success": true,
+    "build_copy_target": true,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exit_code": 1,
+    "game_runtime": false,
+    "gate_failure_codes": [],
+    "postbuild": true,
+    "prebuild": true,
+    "sdk_validation": true,
+    "white_mesh_repair_verified": false
+  },
+  "component": {
+    "exact_component_annotation": true,
+    "marker_count": 1,
+    "original_menu_handler_executed": false,
+    "run_id": "48717004792-1",
+    "white_mesh_repair_verified": false,
+    "world_entry_verified": false
+  },
+  "pointer": {
+    "exact_pointer_annotation": true,
+    "fixture_run": 48705615412,
+    "original_menu_handler_executed": false,
+    "run_id": "48717004792-1",
+    "white_mesh_repair_verified": false
+  },
+  "receiver": {
+    "exact_receiver_annotation": true,
+    "exact_receiver_applied": false,
+    "exact_receiver_plan": true,
+    "exact_receiver_weave": false,
+    "fixture_run": 48710946885,
+    "gate_codes": [
+      "not_applied_or_copy_unverified"
+    ],
+    "original_menu_handler_executed": false,
+    "run_id": "48717004792-1",
+    "white_mesh_repair_verified": false
+  },
+  "guest_skipped": true,
+  "artifact": {
+    "id": 16496847902,
+    "bytes": 4565,
+    "digest": "sha256:644d7a66116db68dfd188892aa33f0c4fe7e88542c4f7f6cda7aed42aca2bb3b",
+    "upload_log_api_match": true,
+    "zip_opened": false
+  },
+  "source_review": {
+    "weaver_blob": "8136e7f9691ad4e5dc58d4709ec8df7f86485959",
+    "build_entry_blob": "a8c021dd26e2fee5565b36c6cf5c2a3834a8ac6c",
+    "confirmed": "RequireApplied combines same-run plan, applied and copyVerified. Positive plan and annotation markers do not establish exact IL weave or successful installation.",
+    "hypothesis_only": "Other-method fingerprint maps use ToDictionary keyed on MethodDefinition.FullName; a duplicate key or another ArgumentException within callback is possible. No stack or phase evidence localizes the observed ArgumentException. Do not infer it is the root cause.",
+    "next_narrow_gate": "Owner should use bounded callback-enter and phase/failure classification markers, check whether FullName key collisions occur without emitting original names, and isolate callback compatibility with authored overload/generic/IL cases before any expensive repeat. Keep exact original body and all other method equivalence checks and fail closed.",
+    "cause_confirmed": false
+  },
+  "original_game_runtime_observed": false,
+  "original_receiver_entry_verified": false,
+  "white_mesh_repair_verified": false,
+  "world_entry_verified": false
+}
