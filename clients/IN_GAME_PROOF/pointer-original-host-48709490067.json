@@ -1,0 +1,39 @@
+{
+  "run_id": 48709490067,
+  "job_id": 149728891248,
+  "head_sha": "02489e56aa5bdafb0cf70a6c21f49888d6de4496",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "host_only": true,
+  "original_assets": false,
+  "android_fixture": false,
+  "host_controls": 65,
+  "groups": [
+    {
+      "name": "progression",
+      "count": 12
+    },
+    {
+      "name": "pointer",
+      "count": 12
+    },
+    {
+      "name": "pointer_original_gate",
+      "count": 5
+    },
+    {
+      "name": "collector",
+      "count": 13
+    },
+    {
+      "name": "driver",
+      "count": 13
+    },
+    {
+      "name": "audit",
+      "count": 10
+    }
+  ],
+  "original_handler_execution_confirmed": false,
+  "white_mesh_repair_verified": false
+}
