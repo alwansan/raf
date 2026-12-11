@@ -1,0 +1,30 @@
+{
+  "run_id": 48704563965,
+  "head_sha": "cf05595a39881ace09ab5dc622c6f50ad4bf1e06",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 149712339316,
+      "mode": "effect",
+      "failed_step": 3
+    },
+    {
+      "id": 149712338936,
+      "mode": "no_effect",
+      "failed_step": 3
+    }
+  ],
+  "first_unmet_gate": "FIXTURE_DRIVER_SHA_PIN",
+  "expected_pin": "831b487bd3d25afb8f61ab152a7f921028bebba",
+  "actual_blob": "831b347fbd3d25afb8f61ab152a7f921028bebba",
+  "cause_confirmed_by_immutable_commit_blob_comparison": true,
+  "host_controls_executed": false,
+  "editor_started": false,
+  "android_fixture_started": false,
+  "artifacts": 0,
+  "cleanup": true,
+  "correction_commit": "41d2a614d5c74a3499fbdea16113c4292b31409e",
+  "all_27_pins_verified": true,
+  "original_game": false,
+  "white_mesh_repair_verified": false
+}
