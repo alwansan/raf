@@ -1,0 +1,119 @@
+{
+  "status": "OBSERVED_READ_ONLY_GT_WM_CASE2_BINDING_CALIBRATION_SCOPE_RECONCILIATION",
+  "date_iraq": "2026-12-11",
+  "base_wm": "9443fd9411cf3e2ecd20302fb9b09cc0210bcff4",
+  "gt_read_only_head": "160fdb3e55b56d7a8cb319bd94d85cc52c4b7b30",
+  "method": "Independent in-session JavaScript checks of exact pinned actual receipts, official run API identity and source inspection. No execution of a new shader or original data.",
+  "gt": {
+    "run": 48333360754,
+    "head": "0ae77d79ebf4f479d6402691c1978c40f6122724",
+    "job": 148407598615,
+    "conclusion": "success",
+    "receipt_blob": "c70dd8948ec3d3a966a8c0c6543087d1d393f3a4",
+    "dataflow_source_blob": "d31df8b7cb367fd3c48e34ebab9f8b89930f0a70",
+    "common_rows_source_blob": "fe13f6f2df0c43880b9ff4308d32af820aa8eda4",
+    "ubo_word_provenance": "m_CommonParameters.m_ConstantBufferBindings",
+    "observed_word_relation": "stage_prefix + 65536 * set + binding",
+    "ubo_rows_exact": 8,
+    "image_rows_exact": 12,
+    "sampler_rows_exact": 12,
+    "stage_routes": 24,
+    "zero_blob_record_routes": 24,
+    "observed_domain": {
+      "vertex_ubo": [
+        [
+          1,
+          1
+        ]
+      ],
+      "fragment_ubo": [
+        [
+          1,
+          0
+        ]
+      ],
+      "vertex_image": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "fragment_image": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "vertex_sampler": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "fragment_sampler": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "ubo_block_bytes": 16,
+    "ubo_member_offset": 0,
+    "ubo_member_type": "vec4"
+  },
+  "wm_case2": {
+    "run": 48407892448,
+    "head": "b198f6446bdad1e7aaedaaac1b9920de5f8b7912",
+    "conclusion": "success",
+    "receipt_blob": "533b4f3d89dec4668ec58a53b2924cde4b829abe",
+    "selected_tables_per_stage": 3,
+    "fragment_opposite_stage_table_fallback": true,
+    "common_binding_records_per_table": 0,
+    "variant_binding_records_per_table": 12,
+    "variant_above_offset_bound_per_table": 12,
+    "unresolved_buffer_names_per_stage": 7,
+    "unresolved_member_names": [
+      155,
+      247
+    ],
+    "actual_white_to_black_positions": 440,
+    "actual_raw_binding_words_published": false
+  },
+  "decision": "Do not transfer the observed common-parameter word rule to original variant-blob bindings as established truth. On the next authorized private original acquisition, classify retained variant words by stage prefix, set, exact observed binding, and independent reflected coordinate/size/type; retain separate provenance and ambiguity for the common versus variant rows. A stage-prefix candidate is not an effective descriptor or GPU value. Do not count the fragment fallback as independent source metadata or infer 12 versus 14 unmatched bindings by cardinality alone.",
+  "calibration_transfer_admitted": false,
+  "original_descriptor_coordinates_verified": false,
+  "actual_uniform_values_verified": false,
+  "new_ci_executed": false,
+  "actual_game_repair_verified": false,
+  "production_modified": false,
+  "XAPK": false,
+  "owner_followup": {
+    "run": 48672331350,
+    "job": 149601356519,
+    "status": "in_progress",
+    "successful_steps": 25,
+    "active_step": 26
+  },
+  "wm_automatic": {
+    "run": 48682360130,
+    "job": 149636221760,
+    "conclusion": "success",
+    "scope": "inherited additive registry/census controls only"
+  }
+}
