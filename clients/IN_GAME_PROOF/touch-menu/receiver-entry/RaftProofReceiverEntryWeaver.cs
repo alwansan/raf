@@ -43,8 +43,7 @@ namespace RaftIndependentProof
                 !String.IsNullOrEmpty(run) && route.componentMode,"plan");
             var b=route.expectedButton;
             MonoBehaviour receiver;string method,stored;Component argument;
-            Need(b && RaftProofMenuRouteEditor.TryBinding(b,true,out receiver,out method,out argument,out stored),"binding");
-            // Re-read with definite assignment; preserve exact tested admission.
+            Need(b,"button");
             Need(RaftProofMenuRouteEditor.TryBinding(b,true,out receiver,out method,out argument,out stored)
                 && receiver==route.expectedReceiver && argument==route.expectedArgument &&
                 method==route.expectedMethod && stored==route.expectedStoredType,"identity");
@@ -168,14 +167,18 @@ namespace RaftIndependentProof
         {
             if(plan==null)return;
             Need(!applied && report!=null && report.summary.platform==BuildTarget.Android,"callback");
-            Need(File.Exists(plan.source) && Hash(plan.source)==plan.digest &&
-                AssetDatabase.AssetPathToGUID(plan.source)==plan.guid,"source_drift");
+            var script=AssetDatabase.LoadAssetAtPath<MonoScript>(plan.source);
+            string guid;long local;
+            Need(script && script.GetClass()!=null && CecilName(script.GetClass())==plan.type,"source_class_drift");
+            Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(script,out guid,out local) &&
+                guid==plan.guid && local==plan.localId && File.Exists(plan.source) &&
+                Hash(plan.source)==plan.digest,"source_drift");
             string path=GetPlayerAssembly(report);
             string temp=path+".raft-entry.tmp";
             Need(!File.Exists(temp),"temporary_exists");
             try
             {
-                var read=new ReaderParameters{InMemory=true,ReadingMode=ReadingMode.Immediate,ReadSymbols=false};
+                var read=new ReaderParameters{InMemory=true,ReadingMode=ReadingMode.Deferred,ReadSymbols=false};
                 string prior;
                 Dictionary<string,string> other;
                 using(var asm=AssemblyDefinition.ReadAssembly(path,read))
