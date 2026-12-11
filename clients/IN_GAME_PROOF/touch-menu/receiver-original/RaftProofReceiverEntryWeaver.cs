@@ -224,10 +224,117 @@ namespace RaftIndependentProof
             if(e is ArgumentException)return "ArgumentException";
             if(e is InvalidOperationException)return "InvalidOperationException";
             if(e is KeyNotFoundException)return "KeyNotFoundException";
+            if(e is UnauthorizedAccessException)return "UnauthorizedAccessException";
             if(e is IOException)return "IOException";
             if(e is NotSupportedException)return "NotSupportedException";
             if(e is NullReferenceException)return "NullReferenceException";
             return "OtherException";
+        }
+        // Bound the serialized output, including seek/length changes. No
+        // original assembly bytes or exception messages leave the private build.
+        sealed class BoundedAssemblyStream : MemoryStream
+        {
+            public const long Limit=256L*1024*1024;
+            void Check(long n)
+            {
+                if(n<0 || n>Limit)throw new BuildFailedException("RAFT_RECEIVER_WEAVE_GATE serialization_bound");
+            }
+            public override long Position
+            {
+                get { return base.Position; }
+                set { Check(value);base.Position=value; }
+            }
+            public override long Seek(long offset,SeekOrigin origin)
+            {
+                long start=origin==SeekOrigin.Begin?0:origin==SeekOrigin.Current?Position:Length;
+                if(offset< -start || offset>Limit-start)
+                    throw new BuildFailedException("RAFT_RECEIVER_WEAVE_GATE serialization_bound");
+                return base.Seek(offset,origin);
+            }
+            public override void SetLength(long n){Check(n);base.SetLength(n);}
+            public override void Write(byte[] buffer,int offset,int count)
+            {
+                Check(Position+(long)count);base.Write(buffer,offset,count);
+            }
+            public override void WriteByte(byte value){Check(Position+1);base.WriteByte(value);}
+        }
+        static string ioPhase="none";
+        static void Io(string phase)
+        {
+            ioPhase=phase;
+            Debug.Log("RAFT_RECEIVER_WEAVE_IO run="+plan.run+" phase="+phase);
+        }
+        static string IoKind(Exception e)
+        {
+            if(e is UnauthorizedAccessException)return "access";
+            if(!(e is IOException))return "non_io";
+            // Only bounded classifications; never emit the original message.
+            string s=(e.Message??"").ToLowerInvariant();
+            if(s.Contains("no space left") || s.Contains("disk full") ||
+               (e.HResult&65535)==112 || (e.HResult&65535)==28)return "space";
+            if(s.Contains("quota"))return "quota";
+            if(s.Contains("read-only file system") || s.Contains("read-only filesystem"))return "read_only";
+            if(s.Contains("sharing violation") || s.Contains("used by another process") ||
+               (e.HResult&65535)==32)return "sharing";
+            if(e is FileNotFoundException || e is DirectoryNotFoundException)return "missing";
+            if(s.Contains("permission denied") || (e.HResult&65535)==5)return "access";
+            return "other_io";
+        }
+        static long FreeBytes(string directory)
+        {
+            // DriveInfo may report the container overlay rather than a bind
+            // mount. Ask df about the actual destination, not the root.
+            try
+            {
+                if(Application.platform!=RuntimePlatform.LinuxEditor ||
+                   directory.IndexOfAny(new[]{'"','\\','\n','\r'})>=0 ||
+                   !File.Exists("/bin/df"))return -1;
+                var info=new System.Diagnostics.ProcessStartInfo("/bin/df","-Pk -- \""+directory+"\""){
+                    UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true,
+                    CreateNoWindow=true};
+                using(var p=System.Diagnostics.Process.Start(info))
+                {
+                    if(p==null)return -1;
+                    if(!p.WaitForExit(5000)){p.Kill();return -1;}
+                    var output=p.StandardOutput.ReadToEnd();
+                    var ignored=p.StandardError.ReadToEnd();
+                    if(p.ExitCode!=0 || output.Length>8192)return -1;
+                    var lines=output.Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries);
+                    if(lines.Length!=2)return -1;
+                    var fields=lines[1].Split((char[])null,StringSplitOptions.RemoveEmptyEntries);
+                    long free;
+                    if(fields.Length<6 || !Int64.TryParse(fields[3],out free) ||
+                        free<0 || free>Int64.MaxValue/1024)return -1;
+                    return free*1024;
+                }
+            }
+            catch(Exception){return -1;}
+        }
+        static void Storage(string path,long bytes)
+        {
+            var free=FreeBytes(Path.GetDirectoryName(path));
+            Debug.Log("RAFT_RECEIVER_WEAVE_STORAGE run="+plan.run+" output_bytes="+bytes+
+                " free_bytes="+free);
+            // Unknown measurement is diagnosed separately; it does not turn
+            // a failed write into a successful one. Fail before touching disk
+            // if known free space cannot hold the verified temporary output.
+            Need(free<0 || free>=bytes+16L*1024*1024,"write_space");
+        }
+        static void Persist(BoundedAssemblyStream buffer,string path)
+        {
+            Io("space");
+            Storage(path,buffer.Length);
+            Io("create");
+            using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+            {
+                Io("persist");
+                buffer.Position=0;
+                buffer.CopyTo(output);
+                Io("flush");
+                output.Flush(true);
+                Need(output.Length==buffer.Length,"write_length");
+            }
+            Io("closed");
         }
         static string stage;
         static int callbackCount;
@@ -241,6 +348,7 @@ namespace RaftIndependentProof
             if(plan==null)return;
             callbackCount++;
             stage="callback";
+            ioPhase="none";
             try
             {
                 Stage("callback");
@@ -253,6 +361,8 @@ namespace RaftIndependentProof
                 // require the final applied flag; never print original names/IL.
                 Debug.LogError("RAFT_RECEIVER_WEAVE_FAILURE run="+plan.run+
                     " phase="+stage+" kind="+ExceptionKind(e));
+                Debug.LogError("RAFT_RECEIVER_WEAVE_IO_FAILURE run="+plan.run+" phase="+ioPhase+
+                    " category="+IoKind(e)+" hresult="+unchecked((uint)e.HResult).ToString("x8"));
                 throw new BuildFailedException("RAFT_RECEIVER_WEAVE_GATE callback_failed");
             }
         }
@@ -293,7 +403,14 @@ namespace RaftIndependentProof
                     target.Body.MaxStackSize=Math.Max(target.Body.MaxStackSize,2);
                     Need(StartsWithWitness(target,witness) && Fingerprint(target,3)==prior,"in_memory_verify");
                     Stage("write");
-                    asm.Write(temp);
+                    Need(new FileInfo(path).Length<=BoundedAssemblyStream.Limit,"input_assembly_bound");
+                    Io("serialize");
+                    using(var buffer=new BoundedAssemblyStream())
+                    {
+                        asm.Write(buffer);
+                        Need(buffer.Length>0 && buffer.Length<=BoundedAssemblyStream.Limit,"serialized_length");
+                        Persist(buffer,temp);
+                    }
                 }
                 Stage("roundtrip");
                 using(var asm=AssemblyDefinition.ReadAssembly(temp,read))
@@ -305,14 +422,27 @@ namespace RaftIndependentProof
                     Need(after.SequenceEqual(other,StringComparer.Ordinal),"roundtrip_others");
                 }
                 Stage("install");
-                File.Copy(temp,path,true);
-                Need(Hash(temp)==Hash(path),"installed_hash");
+                // Same-directory atomic replacement only after full roundtrip.
+                // Never copy/truncate the original assembly on a write failure.
+                Io("hash");
+                var verifiedHash=Hash(temp);
+                Io("replace");
+                File.Replace(temp,path,null);
+                Io("verify");
+                Need(Hash(path)==verifiedHash,"installed_hash");
                 applied=true;
                 Stage("applied");
                 Debug.Log("RAFT_RECEIVER_WEAVE_PASS run="+plan.run+
                     " exact_target=true original_body_preserved=true other_bodies_preserved=true inserted_calls=1");
             }
-            finally {if(File.Exists(temp))File.Delete(temp);}
+            finally
+            {
+                if(File.Exists(temp))
+                {
+                    try{File.Delete(temp);}
+                    catch(Exception){Debug.LogError("RAFT_RECEIVER_WEAVE_CLEANUP_FAILURE run="+plan.run);}
+                }
+            }
         }
         public static void RequireApplied(string run)
         {
