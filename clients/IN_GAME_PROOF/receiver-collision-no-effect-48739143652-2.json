@@ -1,0 +1,124 @@
+{
+  "run_id": 48739143652,
+  "attempt": 2,
+  "job_id": 149839862490,
+  "head_sha": "848dd36352bf5ba63e97ef88ec97959978962978",
+  "conclusion": "success",
+  "mode": "no_effect",
+  "host_controls": 60,
+  "steps_success": 13,
+  "observations": {
+    "TOUCH_BUILD_DIAGNOSTICS": {
+      "annotation_count": 1,
+      "apk_present": true,
+      "build_pass_count": 1,
+      "callback_failure_count": 0,
+      "collision_exact": true,
+      "exit_code": 0,
+      "final_exact": true,
+      "fixture_only": true,
+      "mode": "no_effect",
+      "original_game": false,
+      "phases": [
+        "SCENE",
+        "ANNOTATE",
+        "SETTINGS",
+        "BUILD"
+      ],
+      "reports": [
+        {
+          "errors": 0,
+          "result": "Succeeded",
+          "warnings": 0
+        }
+      ],
+      "run_id": "48739143652-2",
+      "stage_count": 12,
+      "stages_exact": true,
+      "weave_exact": true,
+      "weave_gate_codes": []
+    },
+    "TOUCH_BUILD_PASS": {
+      "annotation_count": 1,
+      "apk_present": true,
+      "apk_sha256": "dcfefa9ef56639c72cf4b166248a21fa74cfac164fcb10098ff43eb0335afd79",
+      "arm64_il2cpp": true,
+      "build_pass": true,
+      "build_pass_count": 1,
+      "callback_failure_count": 0,
+      "collision_exact": true,
+      "exit_code": 0,
+      "final_exact": true,
+      "fixture_only": true,
+      "mode": "no_effect",
+      "original_game": false,
+      "phases": [
+        "SCENE",
+        "ANNOTATE",
+        "SETTINGS",
+        "BUILD"
+      ],
+      "reports": [
+        {
+          "errors": 0,
+          "result": "Succeeded",
+          "warnings": 0
+        }
+      ],
+      "run_id": "48739143652-2",
+      "stage_count": 12,
+      "stages_exact": true,
+      "weave_exact": true,
+      "weave_gate_codes": []
+    },
+    "TOUCH_GUEST_PLATFORM": {
+      "api": 30,
+      "fixture_only": true,
+      "guest_abi": "x86_64",
+      "installed_primary_abi": "arm64-v8a",
+      "original_game": false,
+      "package_rehash_exact": true,
+      "requested_gpu": "lavapipe",
+      "shell_uid": 2000
+    },
+    "TOUCH_FIXTURE_PASS": {
+      "actual_gpu_draw_verified": false,
+      "android_observed": true,
+      "api": 30,
+      "disabled_blocked": true,
+      "distinct_receiver_rejected": true,
+      "entry_observed": true,
+      "exact_argument": true,
+      "fixture_only": true,
+      "mode": "no_effect",
+      "original_game": false,
+      "original_menu_handler_executed": false,
+      "overlay_blocked": true,
+      "pixel_proof": false,
+      "point_admitted": true,
+      "receiver_calls": 1,
+      "receiver_effect_observed": false,
+      "requested_gpu": "lavapipe",
+      "run_id": "48739143652-2",
+      "stable_pid": true,
+      "taps": 1,
+      "touch_began": 1,
+      "touch_canceled": 0,
+      "touch_ended": 1,
+      "vulkan_observed": true,
+      "white_mesh_repair_verified": false,
+      "world_entry_verified": false
+    }
+  },
+  "artifact": {
+    "id": 16499763403,
+    "size_in_bytes": 4038,
+    "digest": "sha256:db2bd6f32662c597a5f313a5f7db7c4b000b57a69f4a900a5c870beea8f11cf7",
+    "zip_opened": false
+  },
+  "cleanup": "success",
+  "fixture_only": true,
+  "original_game": false,
+  "original_cause_confirmed": false,
+  "white_mesh_repair_verified": false
+}
