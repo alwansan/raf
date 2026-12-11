@@ -1,0 +1,185 @@
+{
+  "date_iraq": "2026-12-11",
+  "scope": "independent read-only WM review of actual original corrected receiver diagnostic write-stage failure",
+  "run_id": 48746192968,
+  "job_id": 149850271487,
+  "head_sha": "336d54468826ea6eec77da6478201a82b5f1e3c1",
+  "conclusion": "failure",
+  "successful_steps": 33,
+  "first_failed_step": 27,
+  "build_step": {
+    "conclusion": "success",
+    "started_at": "2026-12-11T09:35:58Z",
+    "completed_at": "2026-12-11T12:08:38Z",
+    "editor_exit_code": 1
+  },
+  "editor": {
+    "cause_confirmed": false,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exception_type_counts": {
+      "BuildFailedException": 2,
+      "IOException": 1,
+      "NullReferenceException": 3
+    },
+    "exit_code": 1,
+    "game_runtime": false,
+    "known_gate_failure_counts": {},
+    "last_expected_checkpoint": "BUILD_COPY_TARGET",
+    "observed_signal_counts": {
+      "asset_import_signal": 29323,
+      "batch_abort_signal": 1,
+      "domain_reload_signal": 16,
+      "execute_method_failure": 3,
+      "script_compile_signal": 6
+    },
+    "oversized_line_count": 0,
+    "run_bound_checkpoint_counts": {
+      "ANCHORS_VALIDATED": 1,
+      "ASSETS_VALIDATED": 1,
+      "BINDING_VALIDATED": 1,
+      "BUILDER_CALL": 1,
+      "BUILD_COPY_TARGET": 1,
+      "ENTRY": 1,
+      "OWNER_INPUT_VALIDATED": 1,
+      "OWNER_OUTPUT_VALIDATED": 1,
+      "PLAN_VALIDATED": 1,
+      "PREBUILD": 1,
+      "PREPARE_BEGIN": 1,
+      "PREPROCESS_VALIDATED": 1,
+      "RENDERERS_ENUMERATED": 1,
+      "SCENE_OPEN": 1,
+      "SCENE_RESTORED": 1,
+      "SCENE_VALIDATED": 1,
+      "SDK_REWRITE_PLANNED": 1,
+      "VULKAN_SET": 1
+    },
+    "run_id": "48746192968-1",
+    "scene_census": [
+      {
+        "actual": 44439,
+        "depth": 8,
+        "duplicates": 0,
+        "expected": 44439,
+        "expected_depth": 8,
+        "matched": 44439,
+        "roots": 1
+      }
+    ],
+    "scene_failure_counts": {},
+    "sdk_transitions": [
+      {
+        "changed_script_pointers": 218,
+        "scene_changed": true
+      }
+    ],
+    "unknown_gate_count": 0,
+    "white_mesh_repair_verified": false,
+    "wrong_run_marker_count": 0
+  },
+  "menu": {
+    "admitted_receivers": 1,
+    "annotations": 1,
+    "audit_unavailable_count": 0,
+    "build_marker_count": 1,
+    "malformed_count": 0,
+    "matching_buttons": 1,
+    "original_menu_handler_executed": false,
+    "run_id": "48746192968-1",
+    "status": "UNIQUE_SERIALIZED_ROUTE_ANNOTATED",
+    "unique_build_route_admitted": true,
+    "world_entry_verified": false,
+    "wrong_run_count": 0
+  },
+  "native": {
+    "APK_delivered": false,
+    "XAPK": false,
+    "android_native_result_success": false,
+    "build_copy_target": true,
+    "compiler_error_codes": {},
+    "editor_entered": true,
+    "editor_log_present": true,
+    "exit_code": 1,
+    "game_runtime": false,
+    "gate_failure_codes": [],
+    "postbuild": false,
+    "prebuild": true,
+    "sdk_validation": true,
+    "white_mesh_repair_verified": false
+  },
+  "component": {
+    "exact_component_annotation": true,
+    "marker_count": 1,
+    "original_menu_handler_executed": false,
+    "run_id": "48746192968-1",
+    "white_mesh_repair_verified": false,
+    "world_entry_verified": false
+  },
+  "pointer": {
+    "exact_pointer_annotation": true,
+    "fixture_run": 48705615412,
+    "original_menu_handler_executed": false,
+    "run_id": "48746192968-1",
+    "white_mesh_repair_verified": false
+  },
+  "receiver": {
+    "collision_fixture_run": 48739143652,
+    "exact_receiver_annotation": true,
+    "exact_receiver_applied": false,
+    "exact_receiver_final": false,
+    "exact_receiver_plan": true,
+    "exact_receiver_stages": false,
+    "exact_receiver_weave": false,
+    "fixture_run": 48710946885,
+    "gate_codes": [
+      "callback_failed"
+    ],
+    "original_menu_handler_executed": false,
+    "receiver_callback_failure_count": 1,
+    "receiver_callback_failure_invalid": 0,
+    "receiver_callback_failures": [
+      {
+        "kind": "IOException",
+        "phase": "write"
+      }
+    ],
+    "receiver_final_count": 0,
+    "receiver_final_details": [],
+    "receiver_final_invalid": 0,
+    "receiver_seen_phases": [
+      "callback",
+      "source",
+      "assembly_path",
+      "read_assembly",
+      "target_fingerprint",
+      "other_snapshot",
+      "insert",
+      "write"
+    ],
+    "receiver_stage_count": 8,
+    "receiver_stage_invalid": 0,
+    "run_id": "48746192968-1",
+    "white_mesh_repair_verified": false
+  },
+  "guest_skipped": true,
+  "artifact": {
+    "id": 16519414735,
+    "bytes": 4715,
+    "digest": "sha256:84ac7ab36b561ad605ee02c309a36d37ff83dd3ff60e416e7877a177b648afae",
+    "upload_log_api_match": true,
+    "zip_opened": false
+  },
+  "source_review": {
+    "weaver_blob": "ff182bc7030232f269e4b3c5785d40731702130e",
+    "workflow_blob": "03723553ee52112d68d6a93ef0a5ba39c8538054",
+    "confirmed": "Stage write emitted immediately before asm.Write(temp), after successful in-memory target fingerprint verification; previous seven stage boundaries traversed, eighth entered but not completed. No roundtrip/installation/applied/final. Temp cleanup in finally can mask an earlier exception, so write-stage classification does not uniquely identify the failing I/O operation.",
+    "cause_unconfirmed": "No errno/HResult, actual output-stream open/write/flush/close split, target-filesystem free space or cleanup status. Disk capacity, stream/path/sharing or other Cecil I/O cause not established. Original prior failure cause still unconfirmed; corrected snapshot passed on this original attempt.",
+    "next_narrow_gate": "Owner should distinguish bounded temp exclusive-open, Cecil serialize, flush/close, reread and cleanup failure phases, map only allowlisted I/O categories/HResult, check free bytes for exact volume immediately before write without exposing path, preserve primary exception if cleanup also fails, use same-volume disposable file and exact roundtrip+install hash checks. Validate with authored controls and do not disable guards or assume disk full."
+  },
+  "cause_confirmed": false,
+  "original_game_runtime_observed": false,
+  "original_receiver_entry_verified": false,
+  "white_mesh_repair_verified": false,
+  "world_entry_verified": false
+}
