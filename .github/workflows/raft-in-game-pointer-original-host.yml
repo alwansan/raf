@@ -1,0 +1,81 @@
+name: RAFT independent original pointer integration host controls
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths: [.github/workflows/raft-in-game-pointer-original-host.yml]
+permissions:
+  contents: read
+jobs:
+  host:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Verify exact source and actual Android receipts
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-48672331350.json")" = 036599bbccc35f8920d518de2111c08ea8992eed || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=actual-48672331350.json' >&2; exit 1; }
+          test "$(git hash-object "$p/pointer-android-48705615412.json")" = 198013e2e2e23aed1ee3300cccf0ed1b2132d9d0 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=pointer-android-48705615412.json' >&2; exit 1; }
+          test "$(git hash-object "$p/guest_receipt.py")" = c5f61941af5dc386ecd94deabf49c98dff7fbdd7 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=guest_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/scene_watch_receipt.py")" = 46813274d4d1b615600452c71107331fa99f115b || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=scene_watch_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/menu_route_receipt.py")" = 74f0909ccea847b4721b57913654198b2b41ba7a || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=menu_route_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch_menu_receipt.py")" = b1f16de4149d34ce927c27e52c3ef1e093e58a20 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch_menu_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/menu_progression_receipt.py")" = cc66404ca8474fba81271b8e31589845f5a167d0 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/menu_progression_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/RaftProofPointerDispatch.cs")" = a65e5fc4e3b6d773496d2a20d0d0e3fa56b96360 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/click-dispatch/RaftProofPointerDispatch.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/click-dispatch/pointer_dispatch_receipt.py")" = 8786f882e19c9fe61a4b027005f224f0b12a4190 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/click-dispatch/pointer_dispatch_receipt.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/progression-original/RaftProofMenuProgressionEditor.cs")" = b1f7225eaedea9118a922ed271abd7fb5921aaa9 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/progression-original/RaftProofMenuProgressionEditor.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/pointer-original/RaftProofPointerDispatchEditor.cs")" = 0b33b53db33481ffabf35c08c1d65be7ee7624d7 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/pointer-original/RaftProofPointerDispatchEditor.cs' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/pointer-original/continuous_runtime.py")" = ec1446f47c433cf49380a7715b8d044536a34662 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/pointer-original/continuous_runtime.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/pointer-original/pointer_original_gate.py")" = 6b1f997fc420d12340dfd2adb9f0312cc48c3437 || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/pointer-original/pointer_original_gate.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/pointer-original/private_guest_continuous.sh")" = 31cde36da3a1e503467fb6bcdd8228ac78a01d2f || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/pointer-original/private_guest_continuous.sh' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/pointer-original/private_native_editor.sh")" = 444641bf75f0a73ddc5e53957b8a4642b0872f1e || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/pointer-original/private_native_editor.sh' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/pointer-original/private_original_continuous_audit.py")" = b014761f9564053969b662d1fffa71244cc4fe1c || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/pointer-original/private_original_continuous_audit.py' >&2; exit 1; }
+          test "$(git hash-object "$p/touch-menu/pointer-original/private_original_touch_continuous.py")" = 2c343592f4162f7e1d5b454feca87747ea9c0a0f || { echo 'RAFT_POINTER_HOST_PIN_MISMATCH file=touch-menu/pointer-original/private_original_touch_continuous.py' >&2; exit 1; }
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          r=json.loads((p/'actual-48672331350.json').read_text())
+          assert r['menu_progression']['status']=='EXACT_TOUCH_PHASES_NO_OBSERVED_UI_STATE_CHANGE'
+          assert r['continuous']['original_history_admitted'] and not r['original_handler_execution_confirmed']
+          q=json.loads((p/'pointer-android-48705615412.json').read_text())
+          assert q['run_id']==48705615412 and q['conclusion']=='success' and q['identical_pointer_cache_states']
+          assert q['fixture_only'] and not q['original_game'] and len(q['jobs'])==2
+          assert {v['mode'] for v in q['jobs']}=={'effect','no_effect'}
+          for v in q['jobs']:
+              assert v['successful_steps']==13 and v['pointer']['admitted'] and v['touch']['receiver_calls']==1
+              assert v['touch']['receiver_effect_observed']==(v['mode']=='effect')
+              assert not v['pointer']['click_dispatch_verified']
+          print('RAFT_POINTER_HOST_RECEIPTS_VERIFIED fixture_only=true original_handler_unconfirmed=true')
+          PY
+      - name: Test strict original pointer integration controls
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          p=clients/IN_GAME_PROOF/touch-menu
+          bash -n "$p/pointer-original/private_native_editor.sh"
+          bash -n "$p/pointer-original/private_guest_continuous.sh"
+          python3 -B "$p/menu_progression_receipt.py" --self-test
+          python3 -B "$p/click-dispatch/pointer_dispatch_receipt.py" --self-test
+          python3 -B "$p/pointer-original/pointer_original_gate.py"
+          python3 -B "$p/pointer-original/continuous_runtime.py" self-test
+          python3 -B "$p/pointer-original/private_original_touch_continuous.py" --self-test
+          python3 -B "$p/pointer-original/private_original_continuous_audit.py" --self-test
+          python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF/touch-menu')
+          for n in ('click-dispatch/RaftProofPointerDispatch.cs','pointer-original/RaftProofPointerDispatchEditor.cs'):
+              s=(p/n).read_text()
+              for token in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene('):
+                  assert token not in s
+          print('RAFT_POINTER_ORIGINAL_HOST_VERIFIED host_only=true no_original_assets=true actual_game=false input_injected=false')
+          PY
