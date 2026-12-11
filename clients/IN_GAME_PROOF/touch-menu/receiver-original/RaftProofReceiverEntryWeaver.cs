@@ -196,16 +196,77 @@ namespace RaftIndependentProof
                 !path.StartsWith(Path.Combine(root,"Assets")+"/",StringComparison.Ordinal),"player_assembly_scope");
             return path;
         }
+        // Preserve every method slot in traversal order, including generic
+        // arity, signature, body presence and the target's position. Cecil
+        // FullName alone is not a unique key (e.g. M<T>() vs M<T,U>()).
+        // No method is omitted or merged when names collide.
+        static string[] SnapshotOtherMethods(ModuleDefinition module,MethodDefinition target)
+        {
+            var rows=new List<string>();
+            foreach(var type in AllTypes(module.Types))
+            {
+                rows.Add("TYPE"); rows.Add(type.FullName);
+                rows.Add(type.GenericParameters.Count.ToString());
+                rows.Add(type.Methods.Count.ToString());
+                foreach(var method in type.Methods)
+                {
+                    rows.Add("METHOD"); rows.Add(method.FullName);
+                    rows.Add(method.GenericParameters.Count.ToString());
+                    rows.Add(method.HasBody?"BODY":"NO_BODY");
+                    rows.Add(method==target?"TARGET":method.HasBody?Fingerprint(method,0):"NONE");
+                }
+            }
+            return rows.ToArray();
+        }
+        static string ExceptionKind(Exception e)
+        {
+            if(e is BuildFailedException)return "BuildFailedException";
+            if(e is ArgumentException)return "ArgumentException";
+            if(e is InvalidOperationException)return "InvalidOperationException";
+            if(e is KeyNotFoundException)return "KeyNotFoundException";
+            if(e is IOException)return "IOException";
+            if(e is NotSupportedException)return "NotSupportedException";
+            if(e is NullReferenceException)return "NullReferenceException";
+            return "OtherException";
+        }
+        static string stage;
+        static int callbackCount;
+        static void Stage(string name)
+        {
+            stage=name;
+            Debug.Log("RAFT_RECEIVER_WEAVE_STAGE run="+plan.run+" phase="+name);
+        }
         public void OnPostBuildPlayerScriptDLLs(BuildReport report)
         {
             if(plan==null)return;
-            Need(!applied && report!=null && report.summary.platform==BuildTarget.Android,"callback");
+            callbackCount++;
+            stage="callback";
+            try
+            {
+                Stage("callback");
+                Weave(report);
+            }
+            catch(Exception e)
+            {
+                // Unity can log a callback exception and still report a player
+                // build as Succeeded. Keep a bounded phase/type receipt and
+                // require the final applied flag; never print original names/IL.
+                Debug.LogError("RAFT_RECEIVER_WEAVE_FAILURE run="+plan.run+
+                    " phase="+stage+" kind="+ExceptionKind(e));
+                throw new BuildFailedException("RAFT_RECEIVER_WEAVE_GATE callback_failed");
+            }
+        }
+        void Weave(BuildReport report)
+        {
+            Need(callbackCount==1 && !applied && report!=null && report.summary.platform==BuildTarget.Android,"callback");
+            Stage("source");
             var script=AssetDatabase.LoadAssetAtPath<MonoScript>(plan.source);
             string guid;long local;
             Need(script && script.GetClass()!=null && CecilName(script.GetClass())==plan.type,"source_class_drift");
             Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(script,out guid,out local) &&
                 guid==plan.guid && local==plan.localId && File.Exists(plan.source) &&
                 Hash(plan.source)==plan.digest,"source_drift");
+            Stage("assembly_path");
             string path=GetPlayerAssembly(report);
             string temp=path+".raft-entry.tmp";
             Need(!File.Exists(temp),"temporary_exists");
@@ -213,34 +274,41 @@ namespace RaftIndependentProof
             {
                 var read=new ReaderParameters{InMemory=true,ReadingMode=ReadingMode.Deferred,ReadSymbols=false};
                 string prior;
-                Dictionary<string,string> other;
+                string[] other;
+                Stage("read_assembly");
                 using(var asm=AssemblyDefinition.ReadAssembly(path,read))
                 {
                     Need(asm.Name.Name=="Assembly-CSharp","assembly_identity");
                     var m=asm.MainModule;var target=Target(m);var witness=Witness(m);
                     Need(target!=witness && !StartsWithWitness(target,witness),"already_instrumented");
+                    Stage("target_fingerprint");
                     prior=Fingerprint(target,0);
-                    other=AllTypes(m.Types).SelectMany(t=>t.Methods).Where(x=>x.HasBody && x!=target)
-                        .ToDictionary(x=>x.FullName,x=>Fingerprint(x,0),StringComparer.Ordinal);
+                    Stage("other_snapshot");
+                    other=SnapshotOtherMethods(m,target);
+                    Stage("insert");
                     var first=target.Body.Instructions[0];var il=target.Body.GetILProcessor();
                     il.InsertBefore(first,il.Create(OpCodes.Ldarg_0));
                     il.InsertBefore(first,il.Create(OpCodes.Ldarg_1));
                     il.InsertBefore(first,il.Create(OpCodes.Call,witness));
                     target.Body.MaxStackSize=Math.Max(target.Body.MaxStackSize,2);
                     Need(StartsWithWitness(target,witness) && Fingerprint(target,3)==prior,"in_memory_verify");
+                    Stage("write");
                     asm.Write(temp);
                 }
+                Stage("roundtrip");
                 using(var asm=AssemblyDefinition.ReadAssembly(temp,read))
                 {
                     var m=asm.MainModule;var target=Target(m);var witness=Witness(m);
                     Need(StartsWithWitness(target,witness) && Fingerprint(target,3)==prior,"roundtrip_target");
-                    var after=AllTypes(m.Types).SelectMany(t=>t.Methods).Where(x=>x.HasBody && x!=target)
-                        .ToDictionary(x=>x.FullName,x=>Fingerprint(x,0),StringComparer.Ordinal);
-                    Need(after.Count==other.Count && other.All(x=>after.ContainsKey(x.Key) && after[x.Key]==x.Value),"roundtrip_others");
+                    Stage("roundtrip_other_snapshot");
+                    var after=SnapshotOtherMethods(m,target);
+                    Need(after.SequenceEqual(other,StringComparer.Ordinal),"roundtrip_others");
                 }
+                Stage("install");
                 File.Copy(temp,path,true);
                 Need(Hash(temp)==Hash(path),"installed_hash");
                 applied=true;
+                Stage("applied");
                 Debug.Log("RAFT_RECEIVER_WEAVE_PASS run="+plan.run+
                     " exact_target=true original_body_preserved=true other_bodies_preserved=true inserted_calls=1");
             }
@@ -248,6 +316,9 @@ namespace RaftIndependentProof
         }
         public static void RequireApplied(string run)
         {
+            Debug.Log("RAFT_RECEIVER_WEAVE_FINAL run="+run+" callbacks="+callbackCount+
+                " applied="+(applied?"true":"false")+" copy_verified="+(plan!=null && plan.copyVerified?"true":"false"));
+            Need(callbackCount==1,"callback_count");
             Need(plan!=null && plan.run==run && applied && plan.copyVerified,"not_applied_or_copy_unverified");
         }
     }
