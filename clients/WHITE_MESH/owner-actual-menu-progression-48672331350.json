@@ -1,0 +1,93 @@
+{
+  "status": "OBSERVED_OWNER_ORIGINAL_EXACT_TOUCH_NO_UI_CHANGE",
+  "date_iraq": "2026-12-11",
+  "read_only_owner_head": "8f23fe8d21e0a06da2a2db8288bce0cb73ef0cca",
+  "run_id": 48672331350,
+  "job_id": 149601356519,
+  "head_sha": "884b4ea1f9018ec968ee764bbdbb55a6a067db59",
+  "conclusion": "success",
+  "successful_steps": 38,
+  "verification": "Independently parsed unique fixed JSON markers from official job logs and matched run/job/head, all step conclusions and uploaded ZIP digest/size/ID with Actions API. ZIP not opened.",
+  "artifact": {
+    "id": 16481668214,
+    "bytes": 10988,
+    "sha256": "b0744eeea11f591a59d5546f24ec7d20c5e8f0ff616741e7bbcf95d3b9d7db87",
+    "upload_api_match": true,
+    "zip_opened": false
+  },
+  "native": {
+    "exit_code": 0,
+    "build_copy_target": true,
+    "prebuild": true,
+    "postbuild": true,
+    "sdk_validation": true
+  },
+  "original_history": {
+    "admitted": true,
+    "barriers": 62,
+    "selected_rows": 695,
+    "selected_bytes": 140454,
+    "stable_pid": true,
+    "exact_pre_dispatch_prefix": true
+  },
+  "original_touch": {
+    "dispatch_attempts": 1,
+    "tap_transport_success": true,
+    "point_admitted": true,
+    "pre_touch_progression_verified": true,
+    "unity_began": true,
+    "unity_ended": true,
+    "unity_canceled": false,
+    "began_exact_hit": true,
+    "ended_exact_hit": true,
+    "original_handler_executed_verified": false
+  },
+  "menu_progression": {
+    "status": "EXACT_TOUCH_PHASES_NO_OBSERVED_UI_STATE_CHANGE",
+    "admitted": true,
+    "ready": 1,
+    "idle_samples": 6,
+    "after_samples": 6,
+    "baseline_selectable": 12,
+    "after_selectable": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "added": 0,
+    "removed": 0,
+    "argument_active_before": false,
+    "argument_active_after": false,
+    "menu_scene_state_changed": false,
+    "malformed": 0,
+    "wrong_run": 0,
+    "fatal": 0,
+    "unavailable": 0
+  },
+  "scene_watch": {
+    "status": "TARGET_SCENE_NOT_OBSERVED",
+    "admitted": true,
+    "vulkan_observed": true,
+    "game_camera_callback_frames": 1320,
+    "event_count": 3,
+    "sample_count": 12,
+    "peak_target_scenes": 0,
+    "peak_observers": 0,
+    "peak_exact": 0,
+    "peak_enabled": 0
+  },
+  "first_unmet_gate": "ORIGINAL_MENU_POST_TOUCH_PROGRESSION",
+  "narrowed_boundary": "Touch phases and exact hit admitted. No observed UI-state change at measured times. Original Unity event dispatch / receiver execution and its effects remain unproved; do not equate hit with actual invocation or assert handler never ran.",
+  "decision": "Owner should distinguish read-only exact event dispatch/receiver entry and exit evidence, enabled/active route, actual input module and receiver argument/branch behavior before any new full build. Preserve normal touch, no direct handler call or forced scene load, no guessed next coordinates. A fixture may qualify a new witness but cannot prove original execution. WM has no original target draw/values or new rendered evidence; do not duplicate owner work.",
+  "owner_written": false,
+  "wm_source_modified": false,
+  "original_acquisition_by_wm": false,
+  "actual_gpu_draw_verified": false,
+  "world_entry_verified": false,
+  "pixel_proof": false,
+  "white_mesh_repair_verified": false,
+  "XAPK": false
+}
