@@ -8,6 +8,7 @@ from pathlib import Path
 from tools.white_mesh_batch import wm02_active_batch_trial as trial
 from tools.white_mesh_batch import wm02_active_batch_ledger as ledger
 from tools.white_mesh_batch import wm02_camera_direction_contrast as camera
+from tools.white_mesh_batch import wm02_case10_receipt_rejoin as receipt_rejoin
 from tools.white_mesh_batch import wm02_active_final_tranche as final
 from tools.white_mesh_batch import wm02_active_guest_transport as guest
 from tools.white_mesh_batch import wm01_integrated_route_capture_stage as stage
@@ -69,8 +70,17 @@ def aggregate(a,o):
     camera.compare_packets(p,q,i,a.run_id,allowed_cases=CASES)
     v=load(a.original_verify);w=load(a.opposite_verify)
     need(v["run_id"]==w["run_id"]==a.run_id)
+    # Rejoin the actual private inputs, transport and frame hashes, not only
+    # two safe summaries that happen to have the same run ID.
+    o["phase"]="case10_private_receipt_rejoin"
+    apk0=receipt_rejoin.rejoin(a.original_guest,p,v,a.run_id,0,
+        measure=guest.raster.measure,check_arm=guest.check_arm)
+    apk1=receipt_rejoin.rejoin(a.opposite_guest,q,w,a.run_id,1,
+        measure=guest.raster.measure,check_arm=guest.check_arm)
+    receipt_rejoin.same_apk(apk0,apk1)
     o.update(camera.classify(i,old,v,w,allowed_cases=CASES))
-    o.update(historical_final_tranche_authenticated=True)
+    o.update(historical_final_tranche_authenticated=True,
+        cross_mode_apk_receipt_digest_exact=True,private_raster_summaries_recomputed=True)
 
 class Controls(unittest.TestCase):
     def test_history_and_singleton(self):
