@@ -1,0 +1,55 @@
+{
+  "date_iraq": "2026-12-11",
+  "scope": "owner original-pointer integration host controls; independent read-only review",
+  "run_id": 48709490067,
+  "job_id": 149728891248,
+  "head_sha": "02489e56aa5bdafb0cf70a6c21f49888d6de4496",
+  "workflow_blob": "0bdbe45c97195e82897ab574ff65b5ec68565b3d",
+  "conclusion": "success",
+  "successful_steps": 6,
+  "test_groups": [
+    {
+      "name": "menu_progression",
+      "count": 12,
+      "conclusion": "success"
+    },
+    {
+      "name": "pointer_dispatch",
+      "count": 12,
+      "conclusion": "success"
+    },
+    {
+      "name": "pointer_original_gate",
+      "count": 5,
+      "conclusion": "success"
+    },
+    {
+      "name": "continuous_runtime",
+      "count": 13,
+      "conclusion": "success"
+    },
+    {
+      "name": "private_original_touch_continuous",
+      "count": 13,
+      "conclusion": "success"
+    },
+    {
+      "name": "private_original_continuous_audit",
+      "count": 10,
+      "conclusion": "success"
+    }
+  ],
+  "total_host_tests": 65,
+  "actual_log_receipt_gate_verified": true,
+  "artifact_count": 0,
+  "host_only": true,
+  "no_original_assets": true,
+  "actual_game": false,
+  "input_injected": false,
+  "original_receiver_entry_verified": false,
+  "actual_gpu_draw_verified": false,
+  "pixel_proof": false,
+  "white_mesh_repair_verified": false,
+  "world_entry_verified": false,
+  "owner_checkpoint": "dc8b062a963406068bf1d46d2f6df9f83ba5d3a4"
+}
