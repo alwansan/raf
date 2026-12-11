@@ -1,0 +1,63 @@
+{
+  "status": "ACTUAL_LOCAL_AUTHORED_WM02_UBO_BLOB_INTEGRATION_PASS",
+  "date_iraq": "2026-12-11",
+  "base_head": "26a5350b1cda17c289c356cf00b2e94ec591eba5",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_ubo_blob_integration.py",
+    "git_blob": "ed14036470e4e7be8f05f1d10a702a474346aeb8",
+    "sha256": "b1f89bcbee47c7bb3aafedd3f3a5a20ae31e1b5e0f728a8c2b7b8820d0ad0ad1",
+    "remote_local_blob_equal": true
+  },
+  "parser": {
+    "path": "scripts/a12_shader_parameter_decode.py",
+    "git_blob": "c057b630bfcab8d093ac77601b6e20d91215b20c",
+    "sha256": "8cf9d5e5014ab8879e908a8280c90a1809220b60301525914d0b984b28b929a0",
+    "remote_local_blob_equal": true
+  },
+  "metadata_extract": {
+    "path": "tools/white_mesh_batch/wm02_case2_uniform_metadata.py",
+    "source_git_blob": "069c670f428bc58f969bb3162e0862c3f467e790",
+    "range": "def name(n) through selected_tables inclusive",
+    "trimmed_ascii_bytes": 4160,
+    "fnv1a64": "0ef87dacbf13c909",
+    "remote_local_fingerprint_equal": true,
+    "cryptographic_source_authentication": false
+  },
+  "candidate_helper": {
+    "git_blob": "f3bb445fb8ab257f7c0aefb021c7fd9095d35209",
+    "sha256": "2c2fb9c52bdcb368ed4096fca44a56e948893b3ed8b7ad5affb3ae3adf3302e9",
+    "local_recheck_passed": 7
+  },
+  "tests": 4,
+  "passed": 4,
+  "seconds": 0.002,
+  "exit": 0,
+  "controls": [
+    "actual binary parser: resource kind filtering, nested member and empty group preservation",
+    "three selected bucket/ordinal records, duplicate blob identity and explicit shared fallback",
+    "stage-prefix candidate and common-partial/variant group ambiguity preserved",
+    "selected truncated bytes rejected"
+  ],
+  "limitations": "Authored binary records, reflection fixtures, stubbed route projection and lookup, minimal need/namespace for exact extracted table functions. No full repository imports, actual shader routing, original assets, actual GPU execution or compiled-game result. Test CLI retained for normal imports.",
+  "descriptor_coordinates_calibrated": false,
+  "actual_uniform_values_verified": false,
+  "game_runtime": false,
+  "white_mesh_repair_verified": false,
+  "original_data": false,
+  "actual_gpu": false,
+  "XAPK": false,
+  "owner_run": {
+    "run": 48672331350,
+    "job": 149601356519,
+    "status": "in_progress",
+    "successful_steps": 25,
+    "active_step": 26
+  },
+  "automatic_wm": {
+    "run": 48685238590,
+    "job": 149646141561,
+    "conclusion": "success",
+    "successful_steps": 5,
+    "scope": "inherited additive controls only"
+  }
+}
