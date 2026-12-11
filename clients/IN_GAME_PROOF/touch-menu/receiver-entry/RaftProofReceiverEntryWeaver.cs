@@ -1,0 +1,218 @@
+// Editor-only, disposable player assembly instrumentation. Never patch the
+// editor assembly, saved scene, source files, original DLL or another method.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+using UnityEngine.Events;
+
+namespace RaftIndependentProof
+{
+    public sealed class RaftProofReceiverEntryWeaver : IPostBuildPlayerScriptDLLs
+    {
+        sealed class Plan
+        {
+            public string run,source,guid,digest,type,method,parameter;
+            public long localId;
+        }
+        static Plan plan;
+        static bool applied;
+        public int callbackOrder => 2000;
+        static void Need(bool b,string code)
+        {
+            if(!b)throw new BuildFailedException("RAFT_RECEIVER_WEAVE_GATE "+code);
+        }
+        static string Hash(string path)
+        {
+            using(var sha=SHA256.Create())
+            using(var f=File.OpenRead(path))
+                return BitConverter.ToString(sha.ComputeHash(f)).Replace("-","").ToLowerInvariant();
+        }
+        static string CecilName(Type t) {return t.FullName.Replace('+','/');}
+        public static void Prepare(RaftProofMenuRoute route,string run)
+        {
+            Need(plan==null && !applied && route && route.runId==run &&
+                !String.IsNullOrEmpty(run) && route.componentMode,"plan");
+            var b=route.expectedButton;
+            MonoBehaviour receiver;string method,stored;Component argument;
+            Need(b && RaftProofMenuRouteEditor.TryBinding(b,true,out receiver,out method,out argument,out stored),"binding");
+            // Re-read with definite assignment; preserve exact tested admission.
+            Need(RaftProofMenuRouteEditor.TryBinding(b,true,out receiver,out method,out argument,out stored)
+                && receiver==route.expectedReceiver && argument==route.expectedArgument &&
+                method==route.expectedMethod && stored==route.expectedStoredType,"identity");
+            var t=receiver.GetType();
+            var parameter=Type.GetType(stored,false);
+            Need(parameter!=null && typeof(Component).IsAssignableFrom(parameter) &&
+                !parameter.ContainsGenericParameters && t.Assembly.GetName().Name=="Assembly-CSharp" &&
+                !t.ContainsGenericParameters,"signature");
+            var exact=t.GetMethods(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)
+                .Where(m=>m.Name==method && m.DeclaringType==t && !m.IsGenericMethod &&
+                    !m.IsAbstract && !m.IsStatic && m.ReturnType==typeof(void) &&
+                    m.GetParameters().Select(p=>p.ParameterType).SequenceEqual(new[]{parameter})).ToArray();
+            Need(exact.Length==1 && exact[0].GetMethodBody()!=null &&
+                exact[0].Equals(UnityEventBase.GetValidMethodInfo(receiver,method,new[]{parameter})),"method");
+            var script=MonoScript.FromMonoBehaviour(receiver);
+            Need(script && script.GetClass()==t,"script_class");
+            var source=AssetDatabase.GetAssetPath(script);
+            string guid;long local;
+            Need(!String.IsNullOrEmpty(source) && source.StartsWith("Assets/Scripts/",StringComparison.Ordinal) &&
+                source.EndsWith(".cs",StringComparison.Ordinal) && File.Exists(source),"source_path");
+            Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(script,out guid,out local) &&
+                !String.IsNullOrEmpty(guid) && local!=0,"source_guid");
+            plan=new Plan{run=run,source=source,guid=guid,localId=local,digest=Hash(source),
+                type=CecilName(t),method=method,parameter=CecilName(parameter)};
+            Debug.Log("RAFT_RECEIVER_WEAVE_PLAN run="+run+" exact_binding=true exact_source=true");
+        }
+        static IEnumerable<TypeDefinition> AllTypes(IEnumerable<TypeDefinition> roots)
+        {
+            foreach(var t in roots)
+            {
+                yield return t;
+                foreach(var n in AllTypes(t.NestedTypes))yield return n;
+            }
+        }
+        static MethodDefinition Target(ModuleDefinition m)
+        {
+            var types=AllTypes(m.Types).Where(t=>t.FullName==plan.type).ToArray();
+            Need(types.Length==1,"player_type");
+            var methods=types[0].Methods.Where(x=>x.Name==plan.method && x.HasBody &&
+                !x.IsStatic && !x.HasGenericParameters && !x.IsAbstract &&
+                x.ReturnType.FullName=="System.Void" && x.Parameters.Count==1 &&
+                x.Parameters[0].ParameterType.FullName==plan.parameter).ToArray();
+            Need(methods.Length==1 && methods[0].Body.Instructions.Count>0,"player_method");
+            return methods[0];
+        }
+        static MethodDefinition Witness(ModuleDefinition m)
+        {
+            var types=AllTypes(m.Types).Where(t=>t.FullName=="RaftIndependentProof.RaftProofReceiverEntry").ToArray();
+            Need(types.Length==1,"witness_type");
+            var methods=types[0].Methods.Where(x=>x.Name=="Observe" && x.IsPublic && x.IsStatic &&
+                x.HasBody && !x.HasGenericParameters && x.ReturnType.FullName=="System.Void" &&
+                x.Parameters.Count==2 && x.Parameters[0].ParameterType.FullName=="UnityEngine.MonoBehaviour" &&
+                x.Parameters[1].ParameterType.FullName=="UnityEngine.Component").ToArray();
+            Need(methods.Length==1,"witness_method");
+            return methods[0];
+        }
+        static string Operand(object o,Dictionary<Instruction,int> index)
+        {
+            if(o==null)return "";
+            var ins=o as Instruction;
+            if(ins!=null)return "i:"+index[ins];
+            var many=o as Instruction[];
+            if(many!=null)return "s:"+String.Join(",",many.Select(x=>index[x].ToString()));
+            var member=o as MemberReference;
+            if(member!=null)return "m:"+member.FullName;
+            var v=o as VariableDefinition;
+            if(v!=null)return "v:"+v.Index;
+            var p=o as ParameterDefinition;
+            if(p!=null)return "p:"+p.Index;
+            return Convert.ToString(o,System.Globalization.CultureInfo.InvariantCulture);
+        }
+        static string Fingerprint(MethodDefinition method,int skip)
+        {
+            var body=method.Body;
+            var list=body.Instructions.Skip(skip).ToArray();
+            var index=list.Select((x,i)=>new{x,i}).ToDictionary(x=>x.x,x=>x.i);
+            Func<Instruction,int> idx=x=>x==null?-1:index[x];
+            var rows=list.Select(x=>x.OpCode.Code.ToString()+":"+Operand(x.Operand,index)).ToList();
+            rows.AddRange(body.Variables.Select(x=>"V:"+x.VariableType.FullName));
+            rows.AddRange(body.ExceptionHandlers.Select(x=>"EH:"+x.HandlerType+":"+idx(x.TryStart)+":"+idx(x.TryEnd)+":"+
+                idx(x.HandlerStart)+":"+idx(x.HandlerEnd)+":"+idx(x.FilterStart)+":"+(x.CatchType==null?"":x.CatchType.FullName)));
+            rows.Add("INIT:"+body.InitLocals);
+            // Do not emit source or IL; fingerprint used only within private process.
+            using(var sha=SHA256.Create())
+                return Convert.ToBase64String(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(String.Join("\n",rows))));
+        }
+        static bool StartsWithWitness(MethodDefinition method,MethodDefinition witness)
+        {
+            var i=method.Body.Instructions;
+            return i.Count>=4 && i[0].OpCode==OpCodes.Ldarg_0 && i[1].OpCode==OpCodes.Ldarg_1 &&
+                i[2].OpCode==OpCodes.Call && i[2].Operand is MethodReference &&
+                ((MethodReference)i[2].Operand).FullName==witness.FullName;
+        }
+        static string GetPlayerAssembly(BuildReport report)
+        {
+            // Unity 2021.3 exposes BuildReport.files; newer editors use GetFiles.
+            // Reflection deliberately supports only those two report accessors.
+            var get=report.GetType().GetMethod("GetFiles",Type.EmptyTypes);
+            var prop=report.GetType().GetProperty("files");
+            var files=(get!=null?get.Invoke(report,null):prop==null?null:prop.GetValue(report,null)) as System.Collections.IEnumerable;
+            Need(files!=null,"report_files");
+            var root=Path.GetFullPath(Path.Combine(Application.dataPath,".."))+Path.DirectorySeparatorChar;
+            var paths=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var f in files)
+            {
+                var fp=f.GetType().GetProperty("path");
+                var ff=f.GetType().GetField("path");
+                var value=(fp!=null?fp.GetValue(f,null):ff==null?null:ff.GetValue(f)) as string;
+                if(String.IsNullOrEmpty(value) || Path.GetFileName(value)!="Assembly-CSharp.dll")continue;
+                var full=Path.GetFullPath(value);
+                if(File.Exists(full))paths.Add(full);
+            }
+            Need(paths.Count==1,"player_assembly_count");
+            var path=paths.Single();
+            Need(path.StartsWith(root,StringComparison.Ordinal) &&
+                !path.StartsWith(Path.Combine(root,"Library/ScriptAssemblies")+"/",StringComparison.Ordinal) &&
+                !path.StartsWith(Path.Combine(root,"Assets")+"/",StringComparison.Ordinal),"player_assembly_scope");
+            return path;
+        }
+        public void OnPostBuildPlayerScriptDLLs(BuildReport report)
+        {
+            if(plan==null)return;
+            Need(!applied && report!=null && report.summary.platform==BuildTarget.Android,"callback");
+            Need(File.Exists(plan.source) && Hash(plan.source)==plan.digest &&
+                AssetDatabase.AssetPathToGUID(plan.source)==plan.guid,"source_drift");
+            string path=GetPlayerAssembly(report);
+            string temp=path+".raft-entry.tmp";
+            Need(!File.Exists(temp),"temporary_exists");
+            try
+            {
+                var read=new ReaderParameters{InMemory=true,ReadingMode=ReadingMode.Immediate,ReadSymbols=false};
+                string prior;
+                Dictionary<string,string> other;
+                using(var asm=AssemblyDefinition.ReadAssembly(path,read))
+                {
+                    Need(asm.Name.Name=="Assembly-CSharp","assembly_identity");
+                    var m=asm.MainModule;var target=Target(m);var witness=Witness(m);
+                    Need(target!=witness && !StartsWithWitness(target,witness),"already_instrumented");
+                    prior=Fingerprint(target,0);
+                    other=AllTypes(m.Types).SelectMany(t=>t.Methods).Where(x=>x.HasBody && x!=target)
+                        .ToDictionary(x=>x.FullName,x=>Fingerprint(x,0),StringComparer.Ordinal);
+                    var first=target.Body.Instructions[0];var il=target.Body.GetILProcessor();
+                    il.InsertBefore(first,il.Create(OpCodes.Ldarg_0));
+                    il.InsertBefore(first,il.Create(OpCodes.Ldarg_1));
+                    il.InsertBefore(first,il.Create(OpCodes.Call,witness));
+                    target.Body.MaxStackSize=Math.Max(target.Body.MaxStackSize,2);
+                    Need(StartsWithWitness(target,witness) && Fingerprint(target,3)==prior,"in_memory_verify");
+                    asm.Write(temp);
+                }
+                using(var asm=AssemblyDefinition.ReadAssembly(temp,read))
+                {
+                    var m=asm.MainModule;var target=Target(m);var witness=Witness(m);
+                    Need(StartsWithWitness(target,witness) && Fingerprint(target,3)==prior,"roundtrip_target");
+                    var after=AllTypes(m.Types).SelectMany(t=>t.Methods).Where(x=>x.HasBody && x!=target)
+                        .ToDictionary(x=>x.FullName,x=>Fingerprint(x,0),StringComparer.Ordinal);
+                    Need(after.Count==other.Count && other.All(x=>after.ContainsKey(x.Key) && after[x.Key]==x.Value),"roundtrip_others");
+                }
+                File.Copy(temp,path,true);
+                Need(Hash(temp)==Hash(path),"installed_hash");
+                applied=true;
+                Debug.Log("RAFT_RECEIVER_WEAVE_PASS run="+plan.run+
+                    " exact_target=true original_body_preserved=true other_bodies_preserved=true inserted_calls=1");
+            }
+            finally {if(File.Exists(temp))File.Delete(temp);}
+        }
+        public static void RequireApplied(string run)
+        {
+            Need(plan!=null && plan.run==run && applied,"not_applied");
+        }
+    }
+}
