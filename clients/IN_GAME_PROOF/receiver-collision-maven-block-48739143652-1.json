@@ -1,0 +1,35 @@
+{
+  "run_id": 48739143652,
+  "attempt": 1,
+  "job_id": 149826781518,
+  "head_sha": "848dd36352bf5ba63e97ef88ec97959978962978",
+  "mode": "no_effect",
+  "conclusion": "failure",
+  "first_failed_step": 5,
+  "host_controls": 60,
+  "common_snapshot_parity": true,
+  "external_block": "MAVEN_CENTRAL_HTTP_429",
+  "probes": [
+    {
+      "utc": "2026-12-11T08:00:28.7818608Z",
+      "http": 429,
+      "attempt": 1
+    },
+    {
+      "utc": "2026-12-11T08:05:28.8519050Z",
+      "http": 429,
+      "attempt": 2
+    }
+  ],
+  "wait_seconds": 300,
+  "retry_after_basis": "MISSING",
+  "final_policy": "STOP_SECOND_429",
+  "editor_build_skipped": true,
+  "android_guest_skipped": true,
+  "artifact_published": false,
+  "cleanup": "success",
+  "fixture_only": true,
+  "original_game": false,
+  "original_cause_confirmed": false,
+  "white_mesh_repair_verified": false
+}
