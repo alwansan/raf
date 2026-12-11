@@ -11,6 +11,7 @@ from pathlib import Path
 from tools.white_mesh_batch import wm02_case2_binding_inventory as inventory
 from scripts.a12_shader_parameter_decode import parse_parameter_blob
 from tools.white_mesh_batch.wm02_metadata_structure import compare_selected,blob_digest_census
+from tools.white_mesh_batch.wm02_ubo_coordinate_candidates import coordinate_candidates
 
 need=inventory.need;load=inventory.load;router=inventory.router
 MAX=4096
@@ -235,6 +236,7 @@ def audit_selected(refs,packet,rp,parsed,entries,material,i,k,*,retained_structu
         if retained_structure:
             row["retained_structure"]=checked(stage.lower()+"_table_structure",compare_selected,tables)
             row["retained_structure"]["variant_blob_digest_census"]=checked(stage.lower()+"_table_structure",blob_digest_census,blob_digests)
+            row["retained_structure"]["ubo_coordinate_hypothesis_censuses"]=[checked(stage.lower()+"_table_structure",coordinate_candidates,stage,ref,t) for t in tables]
         results.append(row)
     return dict(status=STATUS,selected_pair_authenticated=True,declared_property_rows=16,stages=results,
         original_source_numeric_metadata_compared=False,actual_gpu_descriptor_values_verified=False,
