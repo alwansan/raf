@@ -1,0 +1,160 @@
+{
+  "run_id": 48717004792,
+  "attempt": 1,
+  "job_id": 149753888697,
+  "head_sha": "ad1286536da7071368da7cae719f6e392eb101b5",
+  "conclusion": "failure",
+  "first_failed_step": 27,
+  "unity_builder_step": {
+    "number": 26,
+    "conclusion": "success",
+    "continue_on_error": true,
+    "actual_exit_code": 1
+  },
+  "guest_step": 29,
+  "guest_skipped": true,
+  "first_unmet_gate": "ORIGINAL_RECEIVER_WEAVE_OR_CALLBACK",
+  "cause_confirmed": false,
+  "observations": {
+    "RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS": {
+      "cause_confirmed": false,
+      "compiler_error_codes": {},
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exception_type_counts": {
+        "ArgumentException": 1,
+        "BuildFailedException": 1,
+        "NullReferenceException": 3
+      },
+      "exit_code": 1,
+      "game_runtime": false,
+      "known_gate_failure_counts": {},
+      "last_expected_checkpoint": "POSTBUILD",
+      "observed_signal_counts": {
+        "asset_import_signal": 29323,
+        "batch_abort_signal": 1,
+        "domain_reload_signal": 16,
+        "execute_method_failure": 3,
+        "script_compile_signal": 6,
+        "shader_error": 5
+      },
+      "oversized_line_count": 0,
+      "run_bound_checkpoint_counts": {
+        "ANCHORS_VALIDATED": 1,
+        "ASSETS_VALIDATED": 1,
+        "BINDING_VALIDATED": 1,
+        "BUILDER_CALL": 1,
+        "BUILD_COPY_TARGET": 1,
+        "ENTRY": 1,
+        "OWNER_INPUT_VALIDATED": 1,
+        "OWNER_OUTPUT_VALIDATED": 1,
+        "PLAN_VALIDATED": 1,
+        "POSTBUILD": 1,
+        "PREBUILD": 1,
+        "PREPARE_BEGIN": 1,
+        "PREPROCESS_VALIDATED": 1,
+        "RENDERERS_ENUMERATED": 1,
+        "SCENE_OPEN": 1,
+        "SCENE_RESTORED": 1,
+        "SCENE_VALIDATED": 1,
+        "SDK_REWRITE_PLANNED": 1,
+        "VULKAN_SET": 1
+      },
+      "run_id": "48717004792-1",
+      "scene_census": [
+        {
+          "actual": 44439,
+          "depth": 8,
+          "duplicates": 0,
+          "expected": 44439,
+          "expected_depth": 8,
+          "matched": 44439,
+          "roots": 1
+        }
+      ],
+      "scene_failure_counts": {},
+      "sdk_transitions": [
+        {
+          "changed_script_pointers": 218,
+          "scene_changed": true
+        }
+      ],
+      "unknown_gate_count": 0,
+      "white_mesh_repair_verified": false,
+      "wrong_run_marker_count": 0
+    },
+    "RAFT_INDEPENDENT_MENU_BUILD": {
+      "admitted_receivers": 1,
+      "annotations": 1,
+      "audit_unavailable_count": 0,
+      "build_marker_count": 1,
+      "malformed_count": 0,
+      "matching_buttons": 1,
+      "original_menu_handler_executed": false,
+      "run_id": "48717004792-1",
+      "status": "UNIQUE_SERIALIZED_ROUTE_ANNOTATED",
+      "unique_build_route_admitted": true,
+      "world_entry_verified": false,
+      "wrong_run_count": 0
+    },
+    "RAFT_INDEPENDENT_NATIVE_PLAYER": {
+      "APK_delivered": false,
+      "XAPK": false,
+      "android_native_result_success": true,
+      "build_copy_target": true,
+      "compiler_error_codes": {},
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exit_code": 1,
+      "game_runtime": false,
+      "gate_failure_codes": [],
+      "postbuild": true,
+      "prebuild": true,
+      "sdk_validation": true,
+      "white_mesh_repair_verified": false
+    },
+    "RAFT_INDEPENDENT_COMPONENT_BUILD": {
+      "exact_component_annotation": true,
+      "marker_count": 1,
+      "original_menu_handler_executed": false,
+      "run_id": "48717004792-1",
+      "white_mesh_repair_verified": false,
+      "world_entry_verified": false
+    },
+    "RAFT_INDEPENDENT_POINTER_BUILD": {
+      "exact_pointer_annotation": true,
+      "fixture_run": 48705615412,
+      "original_menu_handler_executed": false,
+      "run_id": "48717004792-1",
+      "white_mesh_repair_verified": false
+    },
+    "RAFT_INDEPENDENT_RECEIVER_BUILD": {
+      "exact_receiver_annotation": true,
+      "exact_receiver_applied": false,
+      "exact_receiver_plan": true,
+      "exact_receiver_weave": false,
+      "fixture_run": 48710946885,
+      "gate_codes": [
+        "not_applied_or_copy_unverified"
+      ],
+      "original_menu_handler_executed": false,
+      "run_id": "48717004792-1",
+      "white_mesh_repair_verified": false
+    }
+  },
+  "artifact": {
+    "id": 16496847902,
+    "size_in_bytes": 4565,
+    "digest": "sha256:644d7a66116db68dfd188892aa33f0c4fe7e88542c4f7f6cda7aed42aca2bb3b",
+    "zip_opened": false
+  },
+  "cleanup_step31": "success",
+  "game_runtime": false,
+  "original_menu_handler_executed": false,
+  "world_entry_verified": false,
+  "gpu_draw_verified": false,
+  "pixel_proof": false,
+  "white_mesh_repair_verified": false,
+  "APK_delivered": false,
+  "XAPK": false
+}
