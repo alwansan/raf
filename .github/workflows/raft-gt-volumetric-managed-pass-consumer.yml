@@ -65,6 +65,7 @@ jobs:
           persist-credentials: false
           lfs: false
           filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: /RAFT_FILE_MANIFEST.tsv
       - name: Obtain candidate original managed providers only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
