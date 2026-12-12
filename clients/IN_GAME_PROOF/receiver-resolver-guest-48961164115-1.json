@@ -1,0 +1,151 @@
+{
+  "run_id": 48961164115,
+  "attempt": 1,
+  "job_id": 150590465186,
+  "head_sha": "6061efb8868bf4367f157314c090c16c54c3b779",
+  "conclusion": "failure",
+  "first_failed_step": 8,
+  "first_unmet_gate": "AUTHORED_GUEST_NO_TOUCH_POINT",
+  "host_controls": 60,
+  "build_pass": true,
+  "resolver_controls_pass": true,
+  "guest_install_verified": true,
+  "guest_touch_verified": false,
+  "original_cause_confirmed": false,
+  "guest_cause_confirmed": false,
+  "fixture_only": true,
+  "original_game": false,
+  "observations": {
+    "INDEPENDENT_EDITOR_DIAGNOSTICS": {
+      "cause_confirmed": false,
+      "compiler_error_codes": {},
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exception_type_counts": {},
+      "exit_code": 0,
+      "game_runtime": false,
+      "known_gate_failure_counts": {},
+      "last_expected_checkpoint": "ENTRY",
+      "observed_signal_counts": {
+        "asset_import_signal": 359,
+        "domain_reload_signal": 3,
+        "script_compile_signal": 6
+      },
+      "oversized_line_count": 0,
+      "run_bound_checkpoint_counts": {
+        "ENTRY": 1
+      },
+      "run_id": "48961164115-1",
+      "scene_census": [],
+      "scene_failure_counts": {},
+      "sdk_transitions": [],
+      "unknown_gate_count": 0,
+      "white_mesh_repair_verified": false,
+      "wrong_run_marker_count": 0
+    },
+    "INDEPENDENT_MENU_BUILD": {
+      "admitted_receivers": 1,
+      "annotations": 1,
+      "audit_unavailable_count": 0,
+      "build_marker_count": 1,
+      "malformed_count": 0,
+      "matching_buttons": 1,
+      "original_menu_handler_executed": false,
+      "run_id": "48961164115-1",
+      "status": "UNIQUE_SERIALIZED_ROUTE_ANNOTATED",
+      "unique_build_route_admitted": true,
+      "world_entry_verified": false,
+      "wrong_run_count": 0
+    },
+    "TOUCH_BUILD_PASS": {
+      "annotation_count": 1,
+      "apk_present": true,
+      "apk_sha256": "8c768032544acb033c0bed197a2e990fdff39358f778c943ef05584dcc9f8600",
+      "arm64_il2cpp": true,
+      "build_pass": true,
+      "build_pass_count": 1,
+      "callback_failure_count": 0,
+      "collision_exact": true,
+      "destination_free_bytes": 79463260160,
+      "exit_code": 0,
+      "final_exact": true,
+      "fixture_only": true,
+      "io_control_exact": true,
+      "io_exact": true,
+      "io_failure_count": 0,
+      "io_stage_count": 9,
+      "mode": "effect",
+      "original_game": false,
+      "phases": [
+        "SCENE",
+        "ANNOTATE",
+        "SETTINGS",
+        "BUILD"
+      ],
+      "reports": [
+        {
+          "errors": 0,
+          "result": "Succeeded",
+          "warnings": 0
+        }
+      ],
+      "resolver_control_exact": true,
+      "resolver_counts": {
+        "cached": 0,
+        "hits": 0,
+        "identity_mismatch": 0,
+        "missing": 0,
+        "read_failures": 0,
+        "rejected": 0,
+        "requests": 0
+      },
+      "resolver_exact": true,
+      "run_id": "48961164115-1",
+      "serialized_bytes": 32768,
+      "stage_count": 12,
+      "stages_exact": true,
+      "storage_exact": true,
+      "weave_exact": true,
+      "weave_gate_codes": []
+    },
+    "TOUCH_GUEST_PLATFORM": {
+      "api": 30,
+      "fixture_only": true,
+      "guest_abi": "x86_64",
+      "installed_primary_abi": "arm64-v8a",
+      "original_game": false,
+      "package_rehash_exact": true,
+      "requested_gpu": "lavapipe",
+      "shell_uid": 2000
+    },
+    "TOUCH_FIXTURE_NO_POINT": {
+      "actual_gpu_draw_verified": false,
+      "blocked_count": 0,
+      "dimensions_exact": false,
+      "foreground_exact": true,
+      "fresh": false,
+      "input_injected": false,
+      "malformed_count": 0,
+      "menu_route_ready": false,
+      "original_menu_handler_executed": false,
+      "pid_stable": true,
+      "pixel_proof": false,
+      "run_id": "48961164115-1",
+      "sample_count": 0,
+      "stable_two_samples": false,
+      "status": "NO_ADMITTED_TOUCH_POINT",
+      "touch_point_admitted": false,
+      "white_mesh_repair_verified": false,
+      "world_entry_verified": false,
+      "wrong_run_count": 0
+    }
+  },
+  "artifact": {
+    "id": 16612006415,
+    "size_in_bytes": 2059,
+    "digest": "sha256:1427fef4b1e8e8b4b4a0172d4cd06c3cfd94323550fcad43d767a3490bd0ab64",
+    "zip_opened": false
+  },
+  "cleanup": "success",
+  "white_mesh_repair_verified": false
+}
