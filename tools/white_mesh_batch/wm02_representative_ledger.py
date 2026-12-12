@@ -87,7 +87,14 @@ def build(p):
     require(sorted(rows)==list(range(1,12)) and all([x["camera_mode"] for x in modes] in ([0],[0,1]) for modes in rows.values()),"coverage")
     for run in (48359109523,48390610826,48407892448):
         q=p[run]["observation"]
-        require(q["case_index"]==2 and q["marked_view"]==1 and q["baseline_white_positions"]==440 and q["candidate_black_positions"]==440 and q["exact_frames"]==48 and q["historical_white_to_black_reproduced"] and q["layer_off_on_frames_exact"] and q["candidate_pair_distinct"],"case2_route")
+        require(q["case_index"]==2 and q["marked_view"]==1 and q["baseline_white_positions"]==440 and q["candidate_black_positions"]==440 and q["exact_frames"]==48 and q["layer_off_on_frames_exact"] and q["candidate_pair_distinct"],"case2_route")
+        if run==48390610826:
+            # Failed at private metadata audit, after the measured raster.
+            require(q["status"]=="INCONCLUSIVE" and q["phase"]=="selected_route_private_audit" and q["failure_type"]=="ValueError" and q["failure_reason"]=="private_failure","case2_failed_metadata_phase")
+            require(q["historical_count_level_raster_exact"] is True and q["historical_raw_frames_exact_claimed"] is False and q["actual_route_capture"] is False and "historical_white_to_black_reproduced" not in q,"case2_failed_metadata_scope")
+            require(q["actual_guest_draw"] is True and q["actual_candidate_pair_observed"] is True and q["candidate_catalog_pair_matched"] is True and all(q[k] is False for k in ("game_runtime","white_mesh_repair_verified","XAPK")),"case2_failed_metadata_nonclaim")
+        else:
+            require(q["historical_white_to_black_reproduced"] is True,"case2_route_reproduction")
     q=p[48407892448]["observation"]
     audit=q["selected_route_audit"]["uniform_metadata_audit"]
     require(q["actual_selected_metadata_audited"] and q["actual_selected_route_audited"] and audit["selected_pair_authenticated"] and [x["stage"] for x in audit["stages"]]==["Vertex","Fragment"],"case2_metadata")
@@ -118,6 +125,11 @@ def controls(p):
         lambda a:a[48372797085]["guest_observation"].update(game_runtime=True),
         lambda a:a[48396360120]["observation"].update(source_failed_step=34),
         lambda a:a[48390610826]["observation"].update(candidate_black_positions=0),
+        lambda a:a[48390610826]["observation"].update(historical_count_level_raster_exact=False),
+        lambda a:a[48390610826]["observation"].update(actual_route_capture=True),
+        lambda a:a[48390610826]["observation"].update(historical_raw_frames_exact_claimed=True),
+        lambda a:a[48390610826]["observation"].update(phase="complete"),
+        lambda a:a[48390610826]["observation"].update(historical_white_to_black_reproduced=True),
         lambda a:a[48394710315]["observation"].update(marked_view_neutral_dark_positions=0),
         lambda a:a[48407892448]["observation"]["selected_route_audit"]["uniform_metadata_audit"].update(actual_uniform_values_verified=True),
     ):
