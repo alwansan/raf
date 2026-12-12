@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS_ORIGINAL_SYMBOLIC_OUTPUT_DAG",
+  "run": 48948390311,
+  "job": 150549544497,
+  "head": "46b71ec29d59b89bf6d9d66a04803a1b36e8c7cb",
+  "conclusion": "success",
+  "artifact": 16605384773,
+  "artifact_digest": "sha256:4b563665017c9570a427681bdc2cd217055bcb059f98ac9494743925ea8117bb",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-original-output-symbolic-output-dag-prepared.json",
+  "source_blob": "a5f0f1dfbeac168f519e4670ed0a9ed5923a7fe8",
+  "workflow_blob": "a9be2c4f131a94e97f800b4a4f6d08a2dec48edf",
+  "prior_run": 48947443254,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48948390073,
+  "runner_guard_job": 150549543333,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48948390287,
+  "plan_guard_job": 150549544176,
+  "plan_guard_tests": 11,
+  "authored": {
+    "status": "AUTHORED_SYMBOLIC_OUTPUT_DAG_PASS",
+    "controls": 8,
+    "validated_vulkan11_modules": 6,
+    "original_read": false,
+    "original_edges_admitted": false
+  },
+  "actual_observed": true,
+  "observed": {
+    "XAPK": false,
+    "baseline_unchanged": true,
+    "call_lanes": 32,
+    "call_visits": 80,
+    "complete_call_effect_proven": false,
+    "complete_sink_lanes": 6,
+    "device": false,
+    "diagnostic_edges": 65,
+    "exact_endpoint_parity": true,
+    "exact_input_identity_lanes": 5,
+    "exact_prior_replay": true,
+    "exact_projection_parity": true,
+    "final_output_verified": false,
+    "fma_lanes": 20,
+    "fma_operand_groups": [
+      {
+        "count": 20,
+        "observation": {
+          "operands": [
+            "selected_uniform",
+            "shuffle",
+            "memory"
+          ]
+        }
+      }
+    ],
+    "node_kinds": {
+      "fadd": 4,
+      "fma": 20,
+      "fmul": 8,
+      "input": 5,
+      "memory": 47,
+      "selected_uniform": 32,
+      "shuffle": 28,
+      "uniform": 32
+    },
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "prior_run": 48947443254,
+    "production": false,
+    "projected_uniform_target_lanes": 32,
+    "runtime_vertex_binding_verified": false,
+    "selected_uniform_call_lanes": 32,
+    "selected_uniform_call_visits": 80,
+    "sink_groups": [
+      {
+        "count": 2,
+        "observation": {
+          "fma_nodes": 0,
+          "input_lanes": 1,
+          "node_count": 4,
+          "sink": "varying",
+          "undefined_nodes": 0,
+          "uniform_lanes": 0,
+          "unresolved_nodes": 0
+        }
+      },
+      {
+        "count": 4,
+        "observation": {
+          "fma_nodes": 11,
+          "input_lanes": 3,
+          "node_count": 105,
+          "sink": "position",
+          "undefined_nodes": 0,
+          "uniform_lanes": 20,
+          "unresolved_nodes": 0
+        }
+      }
+    ],
+    "sink_lanes": 6,
+    "status": "OBSERVED_ORIGINAL_SYMBOLIC_OUTPUT_DAG",
+    "terminal_load_lanes": 5,
+    "terminal_load_visits": 14,
+    "undefined_nodes": 0,
+    "unique_nodes": 176,
+    "unresolved_nodes": 0
+  },
+  "next": "Evaluate the authenticated 176-node six-output expression graph on finite synthetic binary32 inputs. Compare exact rational rounding (including fused multiply-add) with a separately decoded raw-op lane evaluator using host libm fmaf and rounded binary32 primitives, sharing only the certified memory/Uniform/Input witnesses. Verify all output and node values for basis and mixed vectors, known cancellation controls and reject unknown nodes. This is isolated CPU numerical consistency, not execution of original SPIR-V or device/production equivalence.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
