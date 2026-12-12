@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_MANAGED_ORIGINAL_TEXTURE_NAME_JOIN",
+  "base_head": "c7fa295d4f674400b61f61cf9690315d2fb29b34",
+  "prior_run": 48982993386,
+  "prior_receipt_blob": "e8771991b10e8d6276912cd5ba890f688feab8fd",
+  "scanner": "tools/gt_volumetric_managed_texture_source_join/Program.cs",
+  "scanner_blob": "fdba337034ea1c341a4bfbf8b1d29ba21d10151e",
+  "join": "tools/gt_volumetric_managed_texture_source_join/join.py",
+  "join_blob": "e9a76878d496b053e8d25ac76c59ad1fd1669911",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-texture-source-join.yml",
+  "planned_controls": 73,
+  "retained_controls": 56,
+  "new_cfg_controls": 8,
+  "new_join_controls": 9,
+  "scope": "Exact prior aggregate replay with 151 managed providers. Privately capture five distinct literal SetTexture keys and same-method normal CFG reach/dominance vs conditional exact field pass12. Authenticate original 14 shader owners/488439356 bytes/165 Shader objects and unique original BilateralBlur ordinal12; exact serialized common texture names via per-pass name indices, vertex/fragment partitions, one original declared property, fragment name population prior=2. Anonymous counts only; no raw names, per-name values, implicit engine binding, texture source/lifetime, runtime, production/game/device/XAPK. CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

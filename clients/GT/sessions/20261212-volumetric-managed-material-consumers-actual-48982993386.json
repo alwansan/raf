@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_CONDITIONAL_MATERIAL_CONSUMERS_FIVE_LITERAL_TEXTURE_KEYS",
+  "run": 48982993386,
+  "job": 150659947454,
+  "head": "c7fa295d4f674400b61f61cf9690315d2fb29b34",
+  "conclusion": "success",
+  "artifact": 16620751799,
+  "artifact_size": 1637,
+  "artifact_digest": "sha256:24a46c69a8d224def2ca2bf3f1535dc8a5958b84452239bfbe7e515e09aac783",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-managed-material-consumers-prepared.json",
+  "source_blob": "21ebdaade73cc178a1a04d76a2da0c8e1c1d648c",
+  "workflow_blob": "bbad08518926ac362a1336eecd97f3d76888f13d",
+  "actual_observed": true,
+  "authored_controls_passed": 56,
+  "exact_prior_replay_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48982993166,
+  "runner_guard_job": 150659947172,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48982993232,
+  "plan_guard_job": 150659947306,
+  "providers_read": 151,
+  "target_type_definition_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "observed": {
+    "status": "OBSERVED_BILATERALBLUR_CONDITIONAL_MATERIAL_CONSUMERS",
+    "owner_methods": 22,
+    "solved_methods": 22,
+    "unadmitted_methods": 0,
+    "origin_solved": true,
+    "material_field_definitions": 1,
+    "field_token_reads": 16,
+    "field_token_call_sites": 16,
+    "draw_calls": 11,
+    "material_receiver_calls": 5,
+    "other_field_argument_calls": 0,
+    "draw_methods": 2,
+    "receiver_methods": 2,
+    "pass12_methods": 1,
+    "draw_api_columns": [
+      "material_set_pass",
+      "graphics_blit",
+      "command_buffer_blit"
+    ],
+    "pass_columns": [
+      "pass12",
+      "other_literal",
+      "unresolved"
+    ],
+    "draw_counts": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    "receiver_columns": [
+      "set_texture",
+      "set_float",
+      "set_int",
+      "set_vector",
+      "set_color",
+      "set_matrix",
+      "set_other_keyed",
+      "shader_set",
+      "copy_properties",
+      "keyword_change",
+      "other_receiver"
+    ],
+    "receiver_counts": [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "key_columns": [
+      "literal_string",
+      "property_to_id_literal",
+      "integer_literal",
+      "owner_int_field",
+      "unresolved"
+    ],
+    "key_counts": [
+      [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "distinct_literal_or_direct_id_names": 5,
+    "distinct_owner_int_key_fields": 0,
+    "field_tokens_are_conditional_identity_only": true,
+    "raw_names_or_values_exported": false,
+    "material_runtime_contents_verified": false,
+    "texture_runtime_binding_verified": false,
+    "exact_signature_resolution_verified": false,
+    "interprocedural_dataflow_verified": false,
+    "scene_association_verified": false,
+    "production": false,
+    "game": false,
+    "device": false,
+    "XAPK": false
+  },
+  "interpretation": "Downloaded ZIP sha256sum exact; single provider.json (6507 bytes uncompressed). All previous aggregates replayed; 16 conditional material field loads/calls; 11 draws (8 Graphics.Blit incl1 pass12 and7 other literal,3 CommandBuffer.Blit unresolved); 5 SetTexture calls in2 methods, five distinct exact literal strings. No shader setter, copy, other receiver or other field argument call observed in admitted owner scope. Not runtime binding or all possible native/indirect mutation proof.",
+  "next": "Capture five literal texture keys privately with same-method normal CFG reachability and dominance relative to exact pass12 call. Authenticate 14 original shader owners and join exact name indices of ordinal12 serialized vertex/fragment texture tables and original Shader property table; prior integration fragment count=2. Publish anonymous counts only; no texture value/source lifetime or runtime mapping proof.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
