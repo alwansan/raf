@@ -47,7 +47,7 @@ def dds(raw,w,h,fmt):
     need(len(raw)==mip.layout(w,h,1,fmt)[0][3],"residual_dds_extent")
     fourcc=mip.FORMATS[fmt][1]
     header=(b"DDS "+struct.pack("<7I",124,0x00081007,h,w,len(raw),0,1)+bytes(44)
-            +struct.pack("<8I",32,4,int.from_bytes(fourcc,"little"),0,0,0,0,0)+struct.pack("<5I",0x1000,0,0,0))
+            +struct.pack("<8I",32,4,int.from_bytes(fourcc,"little"),0,0,0,0,0)+struct.pack("<5I",0x1000,0,0,0,0))
     need(len(header)==128,"residual_dds_header")
     with Image.open(io.BytesIO(header+raw)) as img:return ImageOps.flip(img.convert("RGBA"))
 def delta(source,exported):
@@ -75,8 +75,16 @@ def selftest():
     b=a.copy();b.putpixel((0,0),(0,2,3,4));assert delta(a,b)=="rgb_only"
     b=a.copy();b.putpixel((0,0),(0,2,3,0));assert delta(a,b)=="rgb_and_alpha"
     assert delta(a,Image.new("RGBA",(1,1)))=="dimension"
-    # A 4x4 BC1 all-red block.
-    assert dds(struct.pack("<HHI",0xf800,0,0),4,4,10).getpixel((0,0))==(255,0,0,255)
+    # Exact DDS header includes all five caps/reserved fields.
+    red=struct.pack("<HHI",0xf800,0,0)
+    green=struct.pack("<HHI",0x07e0,0,0)
+    assert dds(red,4,4,10).getpixel((0,0))==(255,0,0,255)
+    assert dds(bytes([127,0])+bytes(6)+red,4,4,12).getpixel((0,0))==(255,0,0,127)
+    img=dds(red+green,4,8,10)
+    assert img.getpixel((0,0))==(0,255,0,255) and img.getpixel((0,7))==(255,0,0,255)
+    try:dds(red[:-1],4,4,10)
+    except ValueError as e:assert str(e)=="residual_dds_extent"
+    else:raise AssertionError("truncated DDS payload accepted")
     meta="TextureImporter:\n  textureType: 0\n  textureShape: 1\n"
     assert repairable({"m_LightmapFormat":0},meta,"rgb_only",True)
     assert not repairable({"m_LightmapFormat":3},meta,"rgb_only",True)
@@ -84,7 +92,7 @@ def selftest():
     assert not repairable({"m_LightmapFormat":0},meta+"  textureType: 0\n","rgb_only",True)
     assert not repairable({"m_LightmapFormat":0},meta,"dimension",True)
     assert [len(b) for b in batches([(i,1,8,0) for i in range(283)])]==[124,124,35]
-    print("GT_B46_RESIDUAL_AUTHORED_CONTROLS_PASS=13")
+    print("GT_B46_RESIDUAL_AUTHORED_CONTROLS_PASS=16")
 def run(a,out):
     r=json.loads(PRIOR.read_text());q=json.loads(a.reexport_report.read_text())
     need(r["run"]==49023829701 and r["artifact_digest_locally_verified"] and r["independent_aggregate_pass"] and prev.canonical(q)==r["canonical_observed_json_digest"] and q==r["observed"],"residual_prior_replay")

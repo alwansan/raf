@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_B46_RESIDUAL_DDS_HEADER_RETRY",
+  "base": "c83a15fc9f19f449954aab9ec2ca29da8283ca5d",
+  "failed_run": 49025851904,
+  "failed_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-residual-texture-parity-failed-49025851904.json",
+  "failed_receipt_blob": "4c70ad45a6c4833619aeaa5ef3134cf43cd53c87",
+  "source_blob": "aba1666d9256b1c3e624e5dfa05e1bf46f2591a7",
+  "workflow_blob": "0622e7175384ec75ff4a0d836f202b4c9f4025d7",
+  "previous_prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-residual-texture-parity-prepared-20261212.json",
+  "changes": "Only add missing fifth DWORD to DDS caps/reserved footer and three authored DDS cases. Existing actual test and all thresholds unchanged.",
+  "local_extracted_dds_helper_tests": {
+    "status": "PASS",
+    "count": 4,
+    "pillow_version": "12.3.0",
+    "scope": "Copied exact corrected DDS helper and equivalent pinned BC layout arithmetic; authored red BC1, BC3 alpha127, two-block orientation, truncated rejection. Not full module imports, original assets, pinned CI Pillow11.3.0 or complete suite."
+  },
+  "ci_planned_residual_controls": 16,
+  "ci_required": true,
+  "actual_observed": false,
+  "guard_relaxed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect pinned CI authored suite, then all 283 actual source chains and exact B46 residual failure; no original result until actual succeeds."
+}

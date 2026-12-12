@@ -80,7 +80,8 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_rank2_b46_missing_guid/census.py)" = 1ef82b9ed227e26e9ce537429fbd0b9279b28079
           python3 -B -m tools.gt_rank2_b46_provider_reexport.audit --selftest
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-provider-reexport-actual-49023829701.json)" = 67930f95d4796a09a865c240810d78cdd462a646
-          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provider_reexport/residual.py)" = f3738560d92d9ed536f426acd7bded48d9e89681
+          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provider_reexport/residual.py)" = aba1666d9256b1c3e624e5dfa05e1bf46f2591a7
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-residual-texture-parity-failed-49025851904.json)" = 4c70ad45a6c4833619aeaa5ef3134cf43cd53c87
           python3 -B -m tools.gt_rank2_b46_provider_reexport.residual --selftest
           test ! -e Raft
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-observation.patch)" = cda0cc76bcaa3e156a36fe86470170543d56fac5
