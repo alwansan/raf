@@ -1,0 +1,208 @@
+{
+  "schema": "wm02-ubo-matrix-storage-gt-calibration-reconciliation-v1",
+  "date": "2026-12-12",
+  "scope": "Independently reconcile actual historical GT Unity Android Vulkan calibration and other original-shader storage evidence; new local authored reflection classification only, no new original acquisition.",
+  "gt_readonly_head": "fe1975960b4640d465dff14df780552becea1c0d",
+  "actual_receipts": [
+    {
+      "run": 48350270664,
+      "job": 148468555615,
+      "head": "68886a0dde088f8656259252cf3c798d8c1f2587",
+      "blob": "08b2f317dd95cd3180957c8cee1f8ae32559e16a",
+      "successful_steps": 12,
+      "calibrated_blocks": 14,
+      "vertex_blocks": 10,
+      "fragment_blocks": 4,
+      "packed_words": 38,
+      "stage_routes_zero_blob_counts": 24,
+      "validated_unique_modules": 5,
+      "editor_exit": 0,
+      "scope": "authored common metadata, not variant decoder"
+    },
+    {
+      "run": 48352306377,
+      "job": 148475907312,
+      "head": "5aa64bb5953593e41df46dc62626209d60babdc3",
+      "blob": "690bab5788781490fdc34f79217f09bc44d06990",
+      "successful_steps": 15,
+      "original_other_shader_matrix_storage_candidates": 2,
+      "typed_constant_load_paths": 8,
+      "unresolved_member_loads": 0,
+      "matrix_orientation_verified": false,
+      "scope": "other original shader, ordinal12, not WM02"
+    },
+    {
+      "run": 48342389633,
+      "job": 148440122661,
+      "head": "9188c43fa7034a57e827e917670e42295b3d9887",
+      "blob": "de35a1ce0f0b5d0c1d8d8557cdeabd425895e908",
+      "successful_steps": 12,
+      "exact_named_matrix_rows": 6,
+      "missing_rows": 2,
+      "vec4_array4_storage_matches": 6,
+      "strict_direct_matrix_shape_admissions": 0
+    }
+  ],
+  "independent_reconciliation": {
+    "method": "Fetched exact receipts at pinned GT head and jobs read-only; independently checked all block sizes, bias offsets/counts, unique anchored block joins, all 38 words against stage/set/binding, all 24 zero blob-count routes and both other receipt summary constraints. Job API confirms exact jobs successful. No new execution of those workflows.",
+    "word_counts_by_stage_set_binding": {
+      "0:1:1": 12,
+      "4:1:0": 8,
+      "0:1:2": 9,
+      "0:1:3": 7,
+      "0:1:4": 2
+    },
+    "exact_fixture_classes": [
+      [
+        "vert",
+        1,
+        1,
+        80,
+        1,
+        2
+      ],
+      [
+        "frag",
+        1,
+        0,
+        80,
+        1,
+        4
+      ],
+      [
+        "vert",
+        1,
+        2,
+        80,
+        1,
+        1
+      ],
+      [
+        "vert",
+        1,
+        1,
+        96,
+        2,
+        1
+      ],
+      [
+        "vert",
+        1,
+        2,
+        96,
+        2,
+        1
+      ],
+      [
+        "vert",
+        1,
+        3,
+        112,
+        3,
+        1
+      ],
+      [
+        "vert",
+        1,
+        4,
+        80,
+        1,
+        1
+      ],
+      [
+        "vert",
+        1,
+        3,
+        96,
+        2,
+        1
+      ],
+      [
+        "vert",
+        1,
+        2,
+        112,
+        3,
+        1
+      ],
+      [
+        "vert",
+        1,
+        1,
+        128,
+        4,
+        1
+      ]
+    ],
+    "tuple_fields": [
+      "stage",
+      "set",
+      "binding",
+      "size_bytes",
+      "vec4_bias_count",
+      "observed_blocks"
+    ],
+    "variant_binding_decoder_verified": false
+  },
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_ubo_matrix_storage_candidates.py",
+    "blob": "0e400d9579b466fe11ecfc68daf9e000a79469f1",
+    "bytes": 6184,
+    "sha256": "f5cb88248a4968f1ffac64a7090c06f4b63f1a1836514805a5f01fdc8cca4967"
+  },
+  "sidecar": {
+    "path": "tools/white_mesh_batch/wm02_ubo_boundary_sidecar.py",
+    "before": "482b378a48cef19c1ae95e67930dc1d8b1dd76c6",
+    "after": "6c468562566b8d52ca96c36ae44f37f30c0ae360",
+    "bytes": 17984,
+    "sha256": "e744060f3e4a51864795878dddc23c076b400b4b860dcff66999f41e8d902df5"
+  },
+  "design": {
+    "strict_layout_gate_unchanged": true,
+    "supplemental": "Unique exact full-block storage-shape candidate, directional square mat4 stride16 to literal vec4[4] stride16, same offset and extent, every other member exact; reject ambiguous normalized blocks, orientation-only and reverse alias, other drift. Unchanged true arrays are not matrix conversions.",
+    "domain": "Candidate only within exact GT common fixture tuples and matrix at offset0 plus contiguous vec4 biases; no Cartesian-product generalization, no common-metadata admission merely from shape, outside-domain kept distinct.",
+    "actual_case2_matrix_storage_measured": false,
+    "actual_serialized_common_metadata_verified": false,
+    "variant_decoder_verified": false,
+    "matrix_orientation_verified": false,
+    "effective_binding_verified": false,
+    "uniform_values_verified": false
+  },
+  "local_controls": {
+    "new_matrix_tests": 7,
+    "sidecar_tests": 13,
+    "semantic_provenance_tests": 7,
+    "strict_boundary_tests": 11,
+    "total_passed": 38,
+    "failures": 0,
+    "errors": 0,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_blob_matches_local": true,
+    "sidecar_blob_matches_local": true,
+    "scope": "Authored reflection records and existing private route fixtures only, not new Unity, Android, Vulkan execution, or source-derived actual Case2 data."
+  },
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": [],
+    "artifact_count": 0
+  },
+  "previous_wm_additive_control_run": 48950158319,
+  "limitations": [
+    "Actual GT calibration is common-metadata only with zero variant blob counts; do not transfer decoder admission to the 12 Case2 variant records.",
+    "Same storage shape does not establish matrix orientation, actual source identity, runtime upload or original black root cause. Case2 measurements unavailable.",
+    "No new workflow changed or activated; existing permission restriction remains. No other branch edits, owner duplicate, production, game repair, APK/XAPK."
+  ]
+}

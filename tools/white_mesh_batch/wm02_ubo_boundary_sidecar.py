@@ -12,10 +12,12 @@ import unittest
 try:
     from tools.white_mesh_batch import wm02_ubo_layout_boundary as boundary
     from tools.white_mesh_batch import wm02_ubo_semantic_provenance as semantics
+    from tools.white_mesh_batch import wm02_ubo_matrix_storage_candidates as matrix_storage
 except ModuleNotFoundError:
     # Standalone source-free controls, with the adjacent exact dependency.
     import wm02_ubo_layout_boundary as boundary
     import wm02_ubo_semantic_provenance as semantics
+    import wm02_ubo_matrix_storage_candidates as matrix_storage
 
 SIDECAR = 'ubo-boundary-private.json'
 LIMIT = 32 * 1024**2
@@ -122,6 +124,11 @@ def compare_selected(root, rp, i, k, refs):
         try:
             q = boundary.audit(s, row[s]['named']['reflection'], row[s]['combined']['reflection'], reflection_slice(ref, s))
             result = dict(stage=s, measurement_complete=True, comparison=q)
+            named, combined, actual = row[s]['named']['reflection'], row[s]['combined']['reflection'], reflection_slice(ref,s)
+            result['matrix_storage_candidates'] = dict(
+                named_to_combined=matrix_storage.census(s,named,combined),
+                combined_to_unity=matrix_storage.census(s,combined,actual),
+                named_to_unity=matrix_storage.census(s,named,actual))
             if 'source_provenance' in row[s]:
                 try:
                     result['semantic_provenance'] = semantics.audit(row[s]['named']['reflection'], row[s]['combined']['reflection'], ref, row[s]['source_provenance'])
@@ -219,6 +226,18 @@ class Controls(unittest.TestCase):
         self.seal();q=compare_selected(self.root,self.rp,2,('K3',),[self.ref(s) for s in STAGES])
         self.assertEqual(q['stages'][1]['comparison']['named_to_combined']['counts']['same_coordinate_candidates'],0)
         self.assertEqual(q['stages'][0]['comparison']['named_to_combined']['counts']['same_coordinate_candidates'],1)
+    def test_matrix_storage_not_strict_parity(self):
+        row=next(r for r in self.records if r['pass']==2 and r['keywords']==['K3'])
+        fixture=matrix_storage.Controls().ref
+        for phase in ('named','combined'):
+            row['stages']['vert'][phase]['reflection']=fixture()
+        self.seal();q=compare_selected(self.root,self.rp,2,('K3',),[fixture(lowered=True),self.ref('frag')])
+        self.assertTrue(q['measurement_complete'])
+        stage=q['stages'][0]
+        self.assertFalse(stage['comparison']['combined_to_unity']['layout_multiset_exact'])
+        m=stage['matrix_storage_candidates']['combined_to_unity']
+        self.assertEqual(m['counts']['within_exact_gt_common_fixture_shape_domain'],1)
+        self.assertFalse(m['effective_binding_verified']);self.assertNotIn('Private',str(q))
     def test_wrong_run_or_packet(self):
         self.seal();self.rp['run_id']='2-1';(self.root/'input.json').write_bytes(packed(self.rp))
         with self.assertRaises(ValueError):selected(self.root,self.rp,0,('K0',))
