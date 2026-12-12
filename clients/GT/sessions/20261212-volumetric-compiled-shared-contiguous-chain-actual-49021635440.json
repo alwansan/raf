@@ -1,0 +1,563 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_CONTIGUOUS_COMPILED_CHAIN_EXACT_DIAGNOSTIC",
+  "run": 49021635440,
+  "job": 150784407456,
+  "head": "190903032f347e32786410283e766c07a6447a4d",
+  "conclusion": "success",
+  "artifact": 16637305917,
+  "artifact_size": 29925,
+  "artifact_digest": "sha256:17f688f0b275b5e043626197dc151db5d412e29238d25a80f3ab487b7b191eb2",
+  "artifact_digest_locally_verified": true,
+  "artifact_json_members": 17,
+  "canonical_observed_json_digest": "sha256:c2a7dfccad787fc601700585cd588dd1400ca8c71b172aaba11ed54ccf1144ab",
+  "canonical_authored_json_digest": "sha256:ae2e11041812368ceb6234275c9d0ec5edb6acb02ec005080f374918f1526eaf",
+  "canonical_host_chain_json_digest": "sha256:e93b3853758413bedd9888119582e231b6a2225d096864f0168aceb1de335dc2",
+  "canonical_half_output_json_digest": "sha256:b731f0daef3d030d4405d59e38eaa5c73b9b8b4c4171df5661ee6a46a2cdade4",
+  "source_blob": "7028533dbbbf0b552938a9ff6a944dc5794cb443",
+  "compose_blob": "da9fb1f8433d330d14b21dcade46805cd43821be",
+  "workflow_blob": "b49548147d2c58e8f8bf1ab378a00f176392e32f",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-shared-contiguous-chain-retry-prepared.json",
+  "prior_failed_run": 49020761644,
+  "actual_observed": true,
+  "authored_anchor_controls_passed": 7,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 49021635424,
+  "runner_guard_job": 150784402309,
+  "plan_guard_pass": true,
+  "plan_guard_run": 49021635454,
+  "plan_guard_job": 150784402786,
+  "authored": {
+    "XAPK": false,
+    "actual_unity_compiled_candidate": false,
+    "all_raw_repeats_exact": true,
+    "compared_consumer_host_control_components": 189360,
+    "consumer_attachment_format": "VK_FORMAT_R32G32B32A32_SFLOAT",
+    "consumer_extent": [
+      256,
+      224
+    ],
+    "consumer_ordinal": null,
+    "consumer_sampled_format": "VK_FORMAT_R16G16B16A16_SFLOAT",
+    "cross": [
+      {
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 47340,
+          "finite_exact_components": 47340,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11835,
+            11835,
+            11835,
+            11835
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "state": "fp32_zero"
+      },
+      {
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 47340,
+          "finite_exact_components": 47340,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11835,
+            11835,
+            11835,
+            11835
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "state": "stress_fp32"
+      }
+    ],
+    "device": false,
+    "diagnostic_tile_grid": [
+      8,
+      7
+    ],
+    "diagnostic_zero_clear": true,
+    "exact_consumer_host_control_components": 189360,
+    "exact_full_half_copy_components": 458752,
+    "exact_prior_host_chain_replay": true,
+    "game": false,
+    "gpu_resident_chain_executed": true,
+    "guard_regions_verified": 64,
+    "host_payload_reupload": false,
+    "optimal_tiling_device_local_bridge": true,
+    "ordered_submissions_per_resident_run": 2,
+    "original_clear_value_verified": false,
+    "original_fullscreen_geometry_verified": false,
+    "original_pass_chain_executed": false,
+    "original_read": false,
+    "original_resource_contents_verified": false,
+    "original_spatial_layout_verified": false,
+    "original_uv_contract_verified": false,
+    "perturbation": [
+      {
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 33836,
+          "finite_exact_components": 33828,
+          "finite_squared_error": 1061.6859760073532,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 1.495971918106079,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            8457,
+            8457,
+            8457,
+            8457
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "side": "reference"
+      },
+      {
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 33836,
+          "finite_exact_components": 33828,
+          "finite_squared_error": 1061.6859760073532,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 1.495971918106079,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            8457,
+            8457,
+            8457,
+            8457
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "side": "candidate"
+      }
+    ],
+    "physical_android_gpu_executed": false,
+    "prior_runs": [
+      49019714886,
+      49018726201,
+      49016662510,
+      49012604074,
+      49002112712
+    ],
+    "private_names_coordinates_or_payload_exported": false,
+    "producer_attachment_format": "VK_FORMAT_R16G16B16A16_SFLOAT",
+    "producer_extent": [
+      128,
+      112
+    ],
+    "producer_ordinal": null,
+    "production": false,
+    "raw_full_copy_exact": true,
+    "resident_executions": 8,
+    "rows": [
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11378,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 47340,
+          "finite_exact_components": 47340,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11835,
+            11835,
+            11835,
+            11835
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2958,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "reference",
+        "state": "fp32_zero"
+      },
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11378,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 47340,
+          "finite_exact_components": 47340,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11835,
+            11835,
+            11835,
+            11835
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2958,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "reference",
+        "state": "stress_fp32"
+      },
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11378,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 47340,
+          "finite_exact_components": 47340,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11835,
+            11835,
+            11835,
+            11835
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2958,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "candidate",
+        "state": "fp32_zero"
+      },
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11378,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 47340,
+          "finite_abs_1e5_components": 47340,
+          "finite_exact_components": 47340,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11835,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11835,
+            11835,
+            11835,
+            11835
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2958,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "candidate",
+        "state": "stress_fp32"
+      }
+    ],
+    "runtime_pass_order_verified": false,
+    "runtime_texture_binding_verified": false,
+    "same_device_and_graphics_queue_per_resident_run": true,
+    "separate_control_host_upload": true,
+    "separate_host_control_executions": 8,
+    "static_slot": 0,
+    "status": "AUTHORED_CONTIGUOUS_COMPILED_CHAIN",
+    "synchronization_validation_enabled": true,
+    "synthetic_gather": false,
+    "validation_errors": 0,
+    "validation_warnings": 0
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_unity_compiled_candidate": true,
+    "all_raw_repeats_exact": true,
+    "compared_consumer_host_control_components": 178816,
+    "consumer_attachment_format": "VK_FORMAT_R32G32B32A32_SFLOAT",
+    "consumer_extent": [
+      256,
+      224
+    ],
+    "consumer_ordinal": 12,
+    "consumer_sampled_format": "VK_FORMAT_R16G16B16A16_SFLOAT",
+    "cross": [
+      {
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 44704,
+          "finite_exact_components": 44704,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11176,
+            11176,
+            11176,
+            11176
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "state": "fp32_zero"
+      },
+      {
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 44704,
+          "finite_exact_components": 44704,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11176,
+            11176,
+            11176,
+            11176
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "state": "stress_fp32"
+      }
+    ],
+    "device": false,
+    "diagnostic_tile_grid": [
+      8,
+      7
+    ],
+    "diagnostic_zero_clear": true,
+    "exact_consumer_host_control_components": 178816,
+    "exact_full_half_copy_components": 458752,
+    "exact_prior_host_chain_replay": true,
+    "game": false,
+    "gpu_resident_chain_executed": true,
+    "guard_regions_verified": 64,
+    "host_payload_reupload": false,
+    "optimal_tiling_device_local_bridge": true,
+    "ordered_submissions_per_resident_run": 2,
+    "original_clear_value_verified": false,
+    "original_fullscreen_geometry_verified": false,
+    "original_pass_chain_executed": false,
+    "original_read": true,
+    "original_resource_contents_verified": false,
+    "original_spatial_layout_verified": false,
+    "original_uv_contract_verified": false,
+    "perturbation": [
+      {
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 32237,
+          "finite_exact_components": 32236,
+          "finite_squared_error": 5440.6879837984325,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 1.530486822128296,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            8059,
+            8059,
+            8059,
+            8059
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "side": "reference"
+      },
+      {
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 32237,
+          "finite_exact_components": 32236,
+          "finite_squared_error": 5440.6879837984325,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 1.530486822128296,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            8059,
+            8059,
+            8059,
+            8059
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "side": "candidate"
+      }
+    ],
+    "physical_android_gpu_executed": false,
+    "prior_runs": [
+      49019714886,
+      49018726201,
+      49016662510,
+      49012604074,
+      49002112712
+    ],
+    "private_names_coordinates_or_payload_exported": false,
+    "producer_attachment_format": "VK_FORMAT_R16G16B16A16_SFLOAT",
+    "producer_extent": [
+      128,
+      112
+    ],
+    "producer_ordinal": 3,
+    "production": false,
+    "raw_full_copy_exact": true,
+    "resident_executions": 8,
+    "rows": [
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11543,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 44704,
+          "finite_exact_components": 44704,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11176,
+            11176,
+            11176,
+            11176
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2793,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "reference",
+        "state": "fp32_zero"
+      },
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11543,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 44704,
+          "finite_exact_components": 44704,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11176,
+            11176,
+            11176,
+            11176
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2793,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "reference",
+        "state": "stress_fp32"
+      },
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11543,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 44704,
+          "finite_exact_components": 44704,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11176,
+            11176,
+            11176,
+            11176
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2793,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "candidate",
+        "state": "fp32_zero"
+      },
+      {
+        "consumer_raw_exact": true,
+        "copy_regions": 1,
+        "diagnostic_zero_clear_pixels": 11543,
+        "full_half_copy_exact_components": 57344,
+        "guard_regions": 16,
+        "host_control_executions": 2,
+        "metric": {
+          "compared_components": 44704,
+          "finite_abs_1e5_components": 44704,
+          "finite_exact_components": 44704,
+          "finite_squared_error": 0.0,
+          "joint_written_pixels": 11176,
+          "max_finite_abs_difference": 0.0,
+          "nonfinite_pairs": 0,
+          "per_lane_exact": [
+            11176,
+            11176,
+            11176,
+            11176
+          ],
+          "write_coverage_mismatch_pixels": 0
+        },
+        "original_written_producer_pixels": 2793,
+        "raw_repeat_exact": true,
+        "resident_executions": 2,
+        "side": "candidate",
+        "state": "stress_fp32"
+      }
+    ],
+    "runtime_pass_order_verified": false,
+    "runtime_texture_binding_verified": false,
+    "same_device_and_graphics_queue_per_resident_run": true,
+    "separate_control_host_upload": true,
+    "separate_host_control_executions": 8,
+    "static_slot": 0,
+    "status": "OBSERVED_CONTIGUOUS_COMPILED_CHAIN",
+    "synchronization_validation_enabled": true,
+    "synthetic_gather": false,
+    "validation_errors": 0,
+    "validation_warnings": 0
+  },
+  "interpretation": "Downloaded ZIP 29925B SHA256 verified, all 17 members parsed and CRC checked; independently verified canonical JSON digests. Actual 8 same-device resident +8 separate host controls; entire RGBA16F image copied 458752/458752 component lanes. 178816/178816 written consumer components exact vs separate control, cross-state reference/candidate 89408/89408; perturbation per side 32236/44704 exact, max 1.530486822128296. Only 2793/14336 producer pixels written; 11543 diagnostic zero cleared. 11176/57344 consumer pixels written. 64 guards, raw repeats exact, no warnings/errors. Authored 189360/189360 vs separate control. Still diagnostic tiled geometry, no original clear, UV or actual native runtime proof.",
+  "next": "Retain G5/P08 result without claiming complete original geometry or runtime. Pivot to independent G1-G3 B46 source admission blocker: existing locally tested optional first-failure observer, actual 283 texture candidates and 563 missing slots in 172 materials. Apply exact pinned patch only on disposable CI checkout, not live audit. Require prior report replay and mutually exclusive first-failure counts; no guard relaxation or payload recovery claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
