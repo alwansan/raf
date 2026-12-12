@@ -1,0 +1,365 @@
+{
+  "schema": "raft-independent-original-native-result-v1",
+  "run_id": 48990207587,
+  "job_id": 150682766818,
+  "head_sha": "aeea6be4216a97786e8841b62bcf3f6c340bb0d9",
+  "workflow_blob": "92646a023fb5ee2b0706ee05d9cea6bc9501f6c6",
+  "conclusion": "failure",
+  "first_failed_step": 27,
+  "step26_continue_on_error": true,
+  "steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "conclusion": "success"
+    },
+    {
+      "number": 13,
+      "conclusion": "success"
+    },
+    {
+      "number": 14,
+      "conclusion": "success"
+    },
+    {
+      "number": 15,
+      "conclusion": "success"
+    },
+    {
+      "number": 16,
+      "conclusion": "success"
+    },
+    {
+      "number": 17,
+      "conclusion": "success"
+    },
+    {
+      "number": 18,
+      "conclusion": "success"
+    },
+    {
+      "number": 19,
+      "conclusion": "success"
+    },
+    {
+      "number": 20,
+      "conclusion": "success"
+    },
+    {
+      "number": 21,
+      "conclusion": "success"
+    },
+    {
+      "number": 22,
+      "conclusion": "success"
+    },
+    {
+      "number": 23,
+      "conclusion": "success"
+    },
+    {
+      "number": 24,
+      "conclusion": "success"
+    },
+    {
+      "number": 25,
+      "conclusion": "success"
+    },
+    {
+      "number": 26,
+      "conclusion": "success"
+    },
+    {
+      "number": 27,
+      "conclusion": "failure"
+    },
+    {
+      "number": 28,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 29,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 30,
+      "conclusion": "success"
+    },
+    {
+      "number": 31,
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16629799101,
+    "size_bytes": 5050,
+    "digest": "sha256:9b50b7da1fe7f04cdbb16cdc98a36e5ea943b851d90dc81a762c2eedc7f5ce18",
+    "archive_opened": false
+  },
+  "markers": {
+    "EDITOR_DIAGNOSTICS": {
+      "cause_confirmed": false,
+      "compiler_error_codes": {},
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exception_type_counts": {
+        "BuildFailedException": 2,
+        "NullReferenceException": 3
+      },
+      "exit_code": 1,
+      "game_runtime": false,
+      "known_gate_failure_counts": {},
+      "last_expected_checkpoint": "BUILD_COPY_TARGET",
+      "observed_signal_counts": {
+        "asset_import_signal": 29324,
+        "batch_abort_signal": 1,
+        "domain_reload_signal": 14,
+        "execute_method_failure": 3,
+        "script_compile_signal": 6
+      },
+      "oversized_line_count": 0,
+      "run_bound_checkpoint_counts": {
+        "ANCHORS_VALIDATED": 1,
+        "ASSETS_VALIDATED": 1,
+        "BINDING_VALIDATED": 1,
+        "BUILDER_CALL": 1,
+        "BUILD_COPY_TARGET": 1,
+        "ENTRY": 1,
+        "OWNER_INPUT_VALIDATED": 1,
+        "OWNER_OUTPUT_VALIDATED": 1,
+        "PLAN_VALIDATED": 1,
+        "PREBUILD": 1,
+        "PREPARE_BEGIN": 1,
+        "PREPROCESS_VALIDATED": 1,
+        "RENDERERS_ENUMERATED": 1,
+        "SCENE_OPEN": 1,
+        "SCENE_RESTORED": 1,
+        "SCENE_VALIDATED": 1,
+        "SDK_REWRITE_PLANNED": 1,
+        "VULKAN_SET": 1
+      },
+      "run_id": "48990207587-1",
+      "scene_census": [
+        {
+          "actual": 44439,
+          "depth": 8,
+          "duplicates": 0,
+          "expected": 44439,
+          "expected_depth": 8,
+          "matched": 44439,
+          "roots": 1
+        }
+      ],
+      "scene_failure_counts": {},
+      "sdk_transitions": [
+        {
+          "changed_script_pointers": 218,
+          "scene_changed": true
+        }
+      ],
+      "unknown_gate_count": 0,
+      "white_mesh_repair_verified": false,
+      "wrong_run_marker_count": 0
+    },
+    "MENU_BUILD": {
+      "admitted_receivers": 1,
+      "annotations": 1,
+      "audit_unavailable_count": 0,
+      "build_marker_count": 1,
+      "malformed_count": 0,
+      "matching_buttons": 1,
+      "original_menu_handler_executed": false,
+      "run_id": "48990207587-1",
+      "status": "UNIQUE_SERIALIZED_ROUTE_ANNOTATED",
+      "unique_build_route_admitted": true,
+      "world_entry_verified": false,
+      "wrong_run_count": 0
+    },
+    "NATIVE_PLAYER": {
+      "APK_delivered": false,
+      "XAPK": false,
+      "android_native_result_success": false,
+      "build_copy_target": true,
+      "compiler_error_codes": {},
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exit_code": 1,
+      "game_runtime": false,
+      "gate_failure_codes": [],
+      "postbuild": false,
+      "prebuild": true,
+      "sdk_validation": true,
+      "white_mesh_repair_verified": false
+    },
+    "COMPONENT_BUILD": {
+      "exact_component_annotation": true,
+      "marker_count": 1,
+      "original_menu_handler_executed": false,
+      "run_id": "48990207587-1",
+      "white_mesh_repair_verified": false,
+      "world_entry_verified": false
+    },
+    "POINTER_BUILD": {
+      "exact_pointer_annotation": true,
+      "fixture_run": 48705615412,
+      "original_menu_handler_executed": false,
+      "run_id": "48990207587-1",
+      "white_mesh_repair_verified": false
+    },
+    "RECEIVER_BUILD": {
+      "collision_fixture_run": 48739143652,
+      "exact_receiver_annotation": true,
+      "exact_receiver_applied": false,
+      "exact_receiver_final": false,
+      "exact_receiver_io": false,
+      "exact_receiver_plan": true,
+      "exact_receiver_report_scope": true,
+      "exact_receiver_resolver": false,
+      "exact_receiver_stages": false,
+      "exact_receiver_storage": false,
+      "exact_receiver_weave": false,
+      "fixture_run": 48710946885,
+      "gate_codes": [
+        "callback_failed"
+      ],
+      "io_fixture_run": 48780867043,
+      "original_menu_handler_executed": false,
+      "receiver_callback_failure_count": 1,
+      "receiver_callback_failure_invalid": 0,
+      "receiver_callback_failures": [
+        {
+          "kind": "AssemblyResolutionException",
+          "phase": "write"
+        }
+      ],
+      "receiver_final_count": 0,
+      "receiver_final_details": [],
+      "receiver_final_invalid": 0,
+      "receiver_io_cleanup_failure_count": 0,
+      "receiver_io_cleanup_failure_invalid": 0,
+      "receiver_io_failure_count": 1,
+      "receiver_io_failure_invalid": 0,
+      "receiver_io_failures": [
+        {
+          "category": "assembly_resolution",
+          "hresult": "80070002",
+          "phase": "serialize"
+        }
+      ],
+      "receiver_io_seen_phases": [
+        "serialize"
+      ],
+      "receiver_io_stage_count": 1,
+      "receiver_io_stage_invalid": 0,
+      "receiver_report_scope_count": 1,
+      "receiver_report_scope_details": [
+        {
+          "absent_candidate": 0,
+          "ambiguous": 0,
+          "candidate_mismatch": 1,
+          "culture_mismatch": 0,
+          "name_mismatch": 0,
+          "other_mismatch": 0,
+          "report_admitted": 300,
+          "report_dll_rows": 300,
+          "report_duplicates": 0,
+          "report_excluded": 0,
+          "report_hits": 0,
+          "retargetable_mismatch": 0,
+          "sibling_hits": 0,
+          "token_mismatch": 1,
+          "unsafe_candidate": 0,
+          "version_mismatch": 0
+        }
+      ],
+      "receiver_report_scope_invalid": 0,
+      "receiver_resolver_count": 1,
+      "receiver_resolver_details": [
+        {
+          "cached": 0,
+          "hits": 0,
+          "identity_mismatch": 1,
+          "missing": 0,
+          "read_failures": 0,
+          "rejected": 0,
+          "requests": 1
+        }
+      ],
+      "receiver_resolver_invalid": 0,
+      "receiver_seen_phases": [
+        "callback",
+        "source",
+        "assembly_path",
+        "read_assembly",
+        "target_fingerprint",
+        "other_snapshot",
+        "insert",
+        "write"
+      ],
+      "receiver_stage_count": 8,
+      "receiver_stage_invalid": 0,
+      "receiver_storage_count": 0,
+      "receiver_storage_details": [],
+      "receiver_storage_invalid": 0,
+      "report_fixture_run": 48987326088,
+      "resolver_fixture_run": 48963868141,
+      "run_id": "48990207587-1",
+      "white_mesh_repair_verified": false
+    }
+  },
+  "interpretation": {
+    "observed_failure": "Cecil serialization failed after exactly one report-scoped same-name candidate mismatched only the requested public-key token; all 300 reported DLL rows admitted, no exact dependency resolved",
+    "current_token_mismatch_confirmed": true,
+    "requested_or_actual_token_disclosed": false,
+    "which_assembly_known": false,
+    "original_reference_scope_exhausted": false,
+    "exact_match_in_admitted_report": false,
+    "storage_pressure_tested": false,
+    "original_guest_executed": false,
+    "white_mesh_repair_verified": false,
+    "decision": "Do not waive strong-name identity or repeat full build unchanged. Investigate exact Android player compiler reference provenance or a non-resolving metadata-preserving instrumentation route, with an authored regression before another original run."
+  }
+}
