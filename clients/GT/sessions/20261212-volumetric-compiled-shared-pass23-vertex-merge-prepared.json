@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_SHARED_PASS23_VERTEX_MERGE_AB",
+  "base_head": "15d833f26d923971b70dfab8bd3910969667553e",
+  "prior_offset_run": 48993066806,
+  "prior_receipt_blob": "a4036cb0bcad708fd0f473e838f80a9012e5c7c9",
+  "source": "tools/gt_volumetric_unity/compiled_shared_pass23_vertex_merge.py",
+  "source_blob": "1249ac9c1f6f451225dcf8a8d7fd9e6a9d447691",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-shared-pass23-vertex-merge.yml",
+  "planned_cases": 56,
+  "planned_negative_controls": 4,
+  "scope": "Exact prior fragment A/B canonical replay. Generalized guarded software Vulkan Xfb runner for one or two independent dynamic UBOs. Authored two named matrix blocks vs single merged packed block with relocated second member; four rejection controls. Independently admit both source named square matrices and actual candidate unique raw/reflected vec4-array4 at observed packed coordinates, disjoint 32 physical lanes; allow offset and block merge only through exact identity/shape. All four copy/transpose arms, two UBO fills, 56 cases*3 vertices*6 outputs, compare raw and Y sign-normalized. Conditional actual ordinal2/3 execution only after ABI gate; explicit blocker otherwise. Reversible Xfb annotations only, no arithmetic changes. No linked pair, raw DXBC, runtime matrix uploads, production/game/device/XAPK. CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

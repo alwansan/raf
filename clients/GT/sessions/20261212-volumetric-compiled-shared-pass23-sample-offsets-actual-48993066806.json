@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_PASS23_CONST_OFFSET_FRAGMENT_NUMERIC_EXACT",
+  "run": 48993066806,
+  "job": 150691840007,
+  "head": "15d833f26d923971b70dfab8bd3910969667553e",
+  "conclusion": "success",
+  "artifact": 16624481961,
+  "artifact_size": 10313,
+  "artifact_digest": "sha256:a30da45b25ec5825c174aa4f417cbe8fea3f7ba35d7266b8a0553ae33923348d",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "gt-linked-raster-calibration.json",
+    "gt-volumetric-extra-pass-safe/linked-raster-ab.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-boundary.json",
+    "gt-pass23-fragment-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-fragment-ab.json",
+    "gt-pass23-offset-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-offset-scope.json"
+  ],
+  "canonical_offset_json_digest": "sha256:76706400387b441f1a55631725c8331a0e313ec5ee3588d099802cc3a58c727c",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-sample-offsets-prepared.json",
+  "source_blob": "3afbb05a9b3638141ca0bbe822d0d73ced6bb7f3",
+  "workflow_blob": "042984962985f42ddd9c4f3e976658d1789c2e33",
+  "actual_observed": true,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48993066739,
+  "runner_guard_job": 150691838979,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48993066777,
+  "plan_guard_job": 150691839216,
+  "authored": {
+    "status": "AUTHORED_SHARED_PASS23_CONST_OFFSET_PASS",
+    "positive_constant_controls": 2,
+    "negative_controls": 6,
+    "exact_components_per_fill": 57344,
+    "exact_total": 172032
+  },
+  "observed": {
+    "status": "OBSERVED_SHARED_PASS23_SAMPLE_OFFSET_SCOPE",
+    "ordinals": [
+      2,
+      3
+    ],
+    "numeric_ordinals": 2,
+    "exact_numeric_ordinals": 2,
+    "exact_prior_blocked_report_replayed": true,
+    "cases": 56,
+    "width": 128,
+    "height": 112,
+    "pixels_per_image": 14336,
+    "distinct_finite_pixels_per_arm": 5376,
+    "each_sample_events": 22,
+    "each_legacy_resolved_events": 2,
+    "each_const_offset_events": 20,
+    "each_resolved_events": 22,
+    "each_sample_signatures_exact": 2,
+    "each_named_edge_matches": 2,
+    "each_offset_equal": false,
+    "axis_columns": [
+      "zero",
+      "horizontal",
+      "vertical",
+      "both"
+    ],
+    "axis_counts_by_ordinal": [
+      [
+        0,
+        20,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        20,
+        0
+      ]
+    ],
+    "exact_components_per_fill": 57344,
+    "exact_components_per_ordinal": 172032,
+    "exact_total": 344064,
+    "compared_total": 344064,
+    "each_repeat_arms_passed": 7,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "coverage_mismatch_pixels": 0,
+    "each_swapped_exact_components": 0,
+    "each_swapped_max_abs_difference": 0.573974609375,
+    "reference_uniform": {
+      "typed_load_events": 32,
+      "unique_bytes_read": 128,
+      "selected_bytes_read": 16,
+      "unselected_bytes_read": 112,
+      "unselected_load_events": 28
+    },
+    "candidate_uniform": {
+      "typed_load_events": 22,
+      "unique_bytes_read": 8,
+      "selected_bytes_read": 8,
+      "unselected_bytes_read": 0,
+      "unselected_load_events": 0
+    },
+    "reference_relative_lanes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "candidate_relative_lanes": [
+      2,
+      3
+    ],
+    "authored_vertex_identical": true,
+    "fragment_binaries_unmodified": true,
+    "synthetic_textures": true,
+    "actual_unity_android_vulkan_candidate": true,
+    "original_vertex_numeric_verified": false,
+    "original_raw_dxbc_numeric_verified": false,
+    "runtime_texture_binding_verified": false,
+    "general_numeric_equivalence_verified": false
+  },
+  "interpretation": "Current turn container read exact 10313-byte ZIP, SHA256 matched GitHub, seven JSON members and canonical offset report hash. Both original named fragment modules and actual Unity Android Vulkan modules run 22/22 supported samples each; 2 ordinary and 20 constant offset, horizontal ordinal2 and vertical ordinal3. Exact sample signatures and named edge joins; offset relocated. Three fills each 57344/57344, total344064/344064; all14 repeat arms stable, zero errors/warnings/coverage mismatch, swapped images0/57344 each. Reference extra initialized loads (112 unselected bytes) not shown dead; candidate selected lanes2/3 only. Authored identical vertex and synthetic FP32 inputs, not original raw DXBC, linked pair, runtime or game proof.",
+  "next": "Generalize guarded Xfb vertex runner from two UBOs to one/two, independently join both original named square matrices to candidate packed coordinate and unique actual reflected/raw array4 member, permit source/candidate block merge and relocated offset only with exact source shape and disjoint physical lanes. Authored merged descriptor/relocated matrix fixture, all orientations, compare raw and Y-normalized outputs. Replay exact fragment offset result; conditional actual Pass2/3 vertex A/B only if ABI admits. No runtime or linked chain claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
