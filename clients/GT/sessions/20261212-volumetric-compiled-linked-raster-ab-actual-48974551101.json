@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_COMPILED_LINKED_RASTER_AB_BOUNDED_PASS",
+  "run": 48974551101,
+  "job": 150632798721,
+  "head": "28b00e437af531698bed4ee20c98f61dc8a2bd41",
+  "conclusion": "success",
+  "artifact": 16617011942,
+  "artifact_size": 2517,
+  "artifact_digest": "sha256:e95422aa719f9d38420a965207761ce89e599472c3ba292a6170ed0556381913",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-linked-raster-ab-prepared.json",
+  "source_blob": "b50a612cfc22c0ae76d43968d4c60a235f99f17b",
+  "compose_blob": "9ad8fb20cbe4f61d955d10107297263ddac2aba8",
+  "workflow_blob": "61953dbfca56ed5e5a6d88fe0a36cba6d13ebaf2",
+  "actual_observed": true,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48974551055,
+  "runner_guard_job": 150632798300,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48974551112,
+  "plan_guard_job": 150632798151,
+  "authored": {
+    "all_uniform_bytes_initialized": true,
+    "blend_disabled": true,
+    "bounded_uniform_loads": {
+      "candidate": {
+        "all_loads_within_initialized_block": true,
+        "selected_bytes_read": 16,
+        "typed_load_events": 1,
+        "unique_bytes_read": 16,
+        "unselected_bytes_read": 0,
+        "unselected_load_events": 0
+      },
+      "reference": {
+        "all_loads_within_initialized_block": true,
+        "selected_bytes_read": 16,
+        "typed_load_events": 1,
+        "unique_bytes_read": 16,
+        "unselected_bytes_read": 0,
+        "unselected_load_events": 0
+      }
+    },
+    "candidate_pair_unchanged": true,
+    "cases": 56,
+    "coverage": {
+      "candidate_patterned": {
+        "distinct_finite_pixels": 2958,
+        "finite_pixels": 2958,
+        "written_pixels": 2958
+      },
+      "candidate_swapped_images": {
+        "distinct_finite_pixels": 2958,
+        "finite_pixels": 2958,
+        "written_pixels": 2958
+      },
+      "candidate_wrong_viewport": {
+        "distinct_finite_pixels": 2958,
+        "finite_pixels": 2958,
+        "written_pixels": 2958
+      },
+      "candidate_zero": {
+        "distinct_finite_pixels": 2958,
+        "finite_pixels": 2958,
+        "written_pixels": 2958
+      },
+      "reference_patterned": {
+        "distinct_finite_pixels": 2958,
+        "finite_pixels": 2958,
+        "written_pixels": 2958
+      },
+      "reference_zero": {
+        "distinct_finite_pixels": 2958,
+        "finite_pixels": 2958,
+        "written_pixels": 2958
+      }
+    },
+    "culling_disabled": true,
+    "depth_test_disabled": true,
+    "distinct_dynamic_ubo_strides": true,
+    "dynamic_offsets_sorted_by_set_binding": true,
+    "fill_arms": [
+      "zero",
+      "patterned"
+    ],
+    "final_output_verified": false,
+    "height": 112,
+    "linked_pipeline_executed": true,
+    "nonconstant_vertex_uv": true,
+    "nonempty_tiles": {
+      "candidate_patterned": 56,
+      "candidate_swapped_images": 56,
+      "candidate_wrong_viewport": 56,
+      "candidate_zero": 56,
+      "reference_patterned": 56,
+      "reference_zero": 56
+    },
+    "pixels_per_image": 14336,
+    "raw_payload_exported": false,
+    "reference_candidate": {
+      "patterned": {
+        "compared_components": 11832,
+        "finite_abs_1e5_components": 11832,
+        "finite_exact_components": 11832,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2958,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2958,
+          2958,
+          2958,
+          2958
+        ],
+        "write_coverage_mismatch_pixels": 0
+      },
+      "zero": {
+        "compared_components": 11832,
+        "finite_abs_1e5_components": 11832,
+        "finite_exact_components": 11832,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2958,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2958,
+          2958,
+          2958,
+          2958
+        ],
+        "write_coverage_mismatch_pixels": 0
+      }
+    },
+    "reference_fragment_unchanged": true,
+    "reference_vertex_binding_operands_changed": 2,
+    "repeat_bit_exact": {
+      "candidate_patterned": true,
+      "candidate_swapped_images": true,
+      "candidate_wrong_viewport": true,
+      "candidate_zero": true,
+      "reference_patterned": true,
+      "reference_zero": true
+    },
+    "runtime_binding_verified": false,
+    "single_mip": true,
+    "stage_specific_descriptor_visibility": true,
+    "swapped_image_negative": {
+      "compared_components": 11832,
+      "finite_abs_1e5_components": 0,
+      "finite_exact_components": 0,
+      "finite_squared_error": 297.8157376601969,
+      "joint_written_pixels": 2958,
+      "max_finite_abs_difference": 0.6475477516651154,
+      "nonfinite_pairs": 0,
+      "per_lane_exact": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "write_coverage_mismatch_pixels": 0
+    },
+    "synthetic_textures": 2,
+    "unselected_fragment_fill_cross": {
+      "candidate": {
+        "compared_components": 11832,
+        "finite_abs_1e5_components": 11832,
+        "finite_exact_components": 11832,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2958,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2958,
+          2958,
+          2958,
+          2958
+        ],
+        "write_coverage_mismatch_pixels": 0
+      },
+      "reference": {
+        "compared_components": 11832,
+        "finite_abs_1e5_components": 11832,
+        "finite_exact_components": 11832,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2958,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2958,
+          2958,
+          2958,
+          2958
+        ],
+        "write_coverage_mismatch_pixels": 0
+      }
+    },
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "width": 128,
+    "wrong_viewport_negative": {
+      "compared_components": 7600,
+      "finite_abs_1e5_components": 0,
+      "finite_exact_components": 0,
+      "finite_squared_error": 424.2427178057284,
+      "joint_written_pixels": 1900,
+      "max_finite_abs_difference": 0.7889971435070038,
+      "nonfinite_pairs": 0,
+      "per_lane_exact": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "write_coverage_mismatch_pixels": 2116
+    },
+    "original_read": false,
+    "status": "AUTHORED_LINKED_RASTER_AB_PASS",
+    "validated_input_modules": 4
+  },
+  "observed": {
+    "all_uniform_bytes_initialized": true,
+    "blend_disabled": true,
+    "bounded_uniform_loads": {
+      "candidate": {
+        "all_loads_within_initialized_block": true,
+        "selected_bytes_read": 4,
+        "typed_load_events": 1,
+        "unique_bytes_read": 4,
+        "unselected_bytes_read": 0,
+        "unselected_load_events": 0
+      },
+      "reference": {
+        "all_loads_within_initialized_block": true,
+        "selected_bytes_read": 16,
+        "typed_load_events": 24,
+        "unique_bytes_read": 96,
+        "unselected_bytes_read": 80,
+        "unselected_load_events": 20
+      }
+    },
+    "candidate_pair_unchanged": true,
+    "cases": 56,
+    "coverage": {
+      "candidate_patterned": {
+        "distinct_finite_pixels": 2793,
+        "finite_pixels": 2793,
+        "written_pixels": 2793
+      },
+      "candidate_swapped_images": {
+        "distinct_finite_pixels": 2793,
+        "finite_pixels": 2793,
+        "written_pixels": 2793
+      },
+      "candidate_wrong_viewport": {
+        "distinct_finite_pixels": 2793,
+        "finite_pixels": 2793,
+        "written_pixels": 2793
+      },
+      "candidate_zero": {
+        "distinct_finite_pixels": 2793,
+        "finite_pixels": 2793,
+        "written_pixels": 2793
+      },
+      "reference_patterned": {
+        "distinct_finite_pixels": 2793,
+        "finite_pixels": 2793,
+        "written_pixels": 2793
+      },
+      "reference_zero": {
+        "distinct_finite_pixels": 2793,
+        "finite_pixels": 2793,
+        "written_pixels": 2793
+      }
+    },
+    "culling_disabled": true,
+    "depth_test_disabled": true,
+    "distinct_dynamic_ubo_strides": true,
+    "dynamic_offsets_sorted_by_set_binding": true,
+    "fill_arms": [
+      "zero",
+      "patterned"
+    ],
+    "final_output_verified": false,
+    "height": 112,
+    "linked_pipeline_executed": true,
+    "nonconstant_vertex_uv": true,
+    "nonempty_tiles": {
+      "candidate_patterned": 56,
+      "candidate_swapped_images": 56,
+      "candidate_wrong_viewport": 56,
+      "candidate_zero": 56,
+      "reference_patterned": 56,
+      "reference_zero": 56
+    },
+    "pixels_per_image": 14336,
+    "raw_payload_exported": false,
+    "reference_candidate": {
+      "patterned": {
+        "compared_components": 11172,
+        "finite_abs_1e5_components": 11172,
+        "finite_exact_components": 11172,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2793,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2793,
+          2793,
+          2793,
+          2793
+        ],
+        "write_coverage_mismatch_pixels": 0
+      },
+      "zero": {
+        "compared_components": 11172,
+        "finite_abs_1e5_components": 11172,
+        "finite_exact_components": 11172,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2793,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2793,
+          2793,
+          2793,
+          2793
+        ],
+        "write_coverage_mismatch_pixels": 0
+      }
+    },
+    "reference_fragment_unchanged": true,
+    "reference_vertex_binding_operands_changed": 2,
+    "repeat_bit_exact": {
+      "candidate_patterned": true,
+      "candidate_swapped_images": true,
+      "candidate_wrong_viewport": true,
+      "candidate_zero": true,
+      "reference_patterned": true,
+      "reference_zero": true
+    },
+    "runtime_binding_verified": false,
+    "single_mip": true,
+    "stage_specific_descriptor_visibility": true,
+    "swapped_image_negative": {
+      "compared_components": 11172,
+      "finite_abs_1e5_components": 0,
+      "finite_exact_components": 0,
+      "finite_squared_error": 911.5728359869196,
+      "joint_written_pixels": 2793,
+      "max_finite_abs_difference": 0.8740406483411789,
+      "nonfinite_pairs": 0,
+      "per_lane_exact": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "write_coverage_mismatch_pixels": 0
+    },
+    "synthetic_textures": 2,
+    "unselected_fragment_fill_cross": {
+      "candidate": {
+        "compared_components": 11172,
+        "finite_abs_1e5_components": 11172,
+        "finite_exact_components": 11172,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2793,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2793,
+          2793,
+          2793,
+          2793
+        ],
+        "write_coverage_mismatch_pixels": 0
+      },
+      "reference": {
+        "compared_components": 11172,
+        "finite_abs_1e5_components": 11172,
+        "finite_exact_components": 11172,
+        "finite_squared_error": 0,
+        "joint_written_pixels": 2793,
+        "max_finite_abs_difference": 0,
+        "nonfinite_pairs": 0,
+        "per_lane_exact": [
+          2793,
+          2793,
+          2793,
+          2793
+        ],
+        "write_coverage_mismatch_pixels": 0
+      }
+    },
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "width": 128,
+    "wrong_viewport_negative": {
+      "compared_components": 7464,
+      "finite_abs_1e5_components": 0,
+      "finite_exact_components": 0,
+      "finite_squared_error": 1069.6108575625522,
+      "joint_written_pixels": 1866,
+      "max_finite_abs_difference": 0.9205571115016937,
+      "nonfinite_pairs": 0,
+      "per_lane_exact": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "write_coverage_mismatch_pixels": 1854
+    },
+    "XAPK": false,
+    "actual_unity_compiled_candidate": true,
+    "device": false,
+    "exact_linked_abi_replay": true,
+    "game": false,
+    "general_numeric_equivalence_verified": false,
+    "original_binary_mutated": false,
+    "original_reference_pair_unmodified": false,
+    "prior_linked_abi_run": 48972671763,
+    "prior_relocation_run": 48973614768,
+    "production": false,
+    "reference_relocation_replayed": true,
+    "status": "OBSERVED_COMPILED_LINKED_RASTER_AB"
+  },
+  "aggregate": {
+    "reference_candidate_exact_components": 22344,
+    "reference_candidate_compared_components": 22344,
+    "reference_candidate_joint_written_pixels": 5586,
+    "unselected_fill_cross_exact_components": 22344,
+    "unselected_fill_cross_compared_components": 22344,
+    "wrong_viewport_coverage_mismatch_pixels": 1854,
+    "swapped_image_exact_components": 0,
+    "swapped_image_compared_components": 11172
+  },
+  "interpretation": "Downloaded and SHA256-verified ZIP parsed locally. Both actual shader stages execute together with the two reversible reference vertex Binding operand changes only, unchanged reference fragment/candidate pair. 2793 written distinct finite pixels per image; 11172/11172 exact RGBA components in each fill; no coverage mismatch. Wrong viewport and image negatives discriminate. Synthetic single mip software Vulkan, cull/depth/blend disabled. No runtime or game/device equivalence.",
+  "next": "Authenticate original serialized pass fixed-function state and candidate Unity-imported state from the same selected ordinal12 and same shader-only compile; compare normalized state by group including active/inactive RT blending/masks, depth, raster/culling, stencil, alpha-to-mask, fog/lighting and property references. Preserve original source state privately before cleanup and never export names/values; report differences, unsupported fields and bounded readiness; then design source-driven fixed-function raster test rather than repeating default-state draw.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

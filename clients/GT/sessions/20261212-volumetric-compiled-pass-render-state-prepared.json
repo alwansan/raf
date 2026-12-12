@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_COMPILED_PASS_RENDER_STATE",
+  "base_head": "28b00e437af531698bed4ee20c98f61dc8a2bd41",
+  "prior_linked_raster_run": 48974551101,
+  "prior_receipt_blob": "c24a165eaf8e5821fdbef357f540bf481a4f4c0e",
+  "source": "tools/gt_volumetric_unity/compiled_pass_render_state.py",
+  "source_blob": "f73981b45a6916bd30d43cca5e5b95fe60b2b852",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-pass-render-state.yml",
+  "planned_controls": 14,
+  "scope": "Capture normalized original ordinal12 serialized state privately inside authenticated 14-owner integration replay; compare against same selected Unity Android Vulkan shader-only bundle state. Active/inactive render target blend/mask, depth, raster/cull/bias, stencil, alpha-to-mask, fog, lighting, conservative state, metadata and unknown-field census. Source-free mutation/property/unknown/sentinel/mask controls before source acquisition. Aggregate equality and bounded literal state admission only, no runtime draw, no source mutation/game/device/production/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
