@@ -41,6 +41,9 @@ jobs:
           test "$(git hash-object "$p/actual-48965681276.json")" = 6848278aeaeb494ec70ef6895f08fded1ff798e0
           test "$(git hash-object "$p/actual-48990207587.json")" = 06b7089334d3973dcc4b995392f6e6856fbb5f50
           test "$(git hash-object "$p/receiver-compiler-maven-49007908471-1.json")" = 4b7f61ec553c029ca82c195a070a0b46e703179f
+          test "$(git hash-object "$p/receiver-compiler-guest-49009741354-1.json")" = 7a0211186b591310d841875495a7f7ed8b564fd0
+          test "$(git hash-object "$p/touch-menu/receiver-compiler-fixture/guest_launch_receipt.py")" = 9d9d8918ddcaf58f48027135bcfcd63f5f09583d
+          test "$(git hash-object "$p/touch-menu/receiver-compiler-fixture/private_touch_fixture_guest.sh")" = ea7564c46bd427871088db9312a6d94e2fb55977
           test "$(git hash-object "$p/receiver-report-effect-48987326088-1.json")" = 9595b8be67d6701b5986a973399c48962fbdc5d0
           test "$(git hash-object "$p/touch-menu/receiver-compiler-resolver/RaftProofCecilCompilerResolver.cs")" = 95dd9ad737c444a75602bcefeee884aae29b7078
           test "$(git hash-object "$p/touch-menu/receiver-compiler-fixture/RaftProofCecilCompilerControl.cs")" = 4d6c049897c962cb56f0ddbd07c629bff84af353
@@ -100,6 +103,8 @@ jobs:
           bash -n "$p/touch-menu/receiver-entry/private_touch_fixture_guest.sh"
           bash -n "$p/touch-menu/receiver-resolver-fixture/private_touch_fixture_guest.sh"
           python3 -B "$p/touch-menu/receiver-resolver-fixture/guest_startup_receipt.py" --self-test
+          bash -n "$p/touch-menu/receiver-compiler-fixture/private_touch_fixture_guest.sh"
+          test "$(python3 -B "$p/touch-menu/receiver-compiler-fixture/guest_launch_receipt.py" --self-test)" = 'RAFT_GUEST_LAUNCH_DETAIL_SELF_TEST cases=10'
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$p/touch-menu/menu_progression_receipt.py" --self-test
           bash -n "$p/private_canary_editor.sh"
           bash -n "$p/integrated-menu/private_native_maven_probe.sh"
@@ -209,6 +214,28 @@ jobs:
           assert len(blocked['policy'])==2 and blocked['policy'][0]['decision']=='WAIT' and blocked['policy'][0]['wait_seconds']==300 and blocked['policy'][0]['basis']=='MISSING' and blocked['policy'][1]['decision']=='STOP_SECOND_429'
           assert blocked['earliest_next_host_probe_utc']=='2026-12-12T18:24:25Z'
           print('RAFT_RECEIVER_COMPILER_MAVEN_RETRY prior_429=true cooldown_bound=true fixture_build_not_started=true')
+          blocked=json.loads((p/'receiver-compiler-guest-49009741354-1.json').read_text())
+          assert (blocked['run_id'],blocked['job_id'],blocked['head_sha'],blocked['conclusion'],blocked['first_failed_step'])==(49009741354,150745740223,'55725d10ff8914b3a683c142ded9102a9605b5a9','failure',8)
+          assert blocked['compiler_controls_pass'] and blocked['build_pass'] and blocked['guest_install_verified'] and blocked['fixture_only']
+          assert not blocked['guest_touch_verified'] and not blocked['guest_cause_confirmed'] and not blocked['original_game'] and not blocked['original_mismatch_fixed']
+          o=blocked['observations']; b=o['TOUCH_BUILD_PASS']; g=o['GUEST_STARTUP_DIAGNOSTICS']; pt=o['TOUCH_FIXTURE_NO_POINT']
+          assert b['compiler_control_exact'] and b['compiler_scope_exact'] and b['report_scope_exact'] and b['resolver_exact'] and b['io_exact'] and b['storage_exact']
+          assert b['compiler_scope_counts']==dict(compiler_admitted=157,compiler_attempts=0,compiler_duplicates=0,compiler_excluded=1,compiler_graph_exact=1,compiler_hits=0,compiler_overlap=0,compiler_rows=158)
+          assert b['exit_code']==0 and b['reports']==[dict(errors=0,result='Succeeded',warnings=0)]
+          assert g['capture_ok'] and g['pid_stable'] and g['unity_rows']==0 and g['native_bridge_rows']==1 and g['fatal_rows']==g['package_anr_rows']==g['package_death_rows']==0
+          assert pt['pid_stable'] and pt['foreground_exact'] and pt['sample_count']==0 and not pt['input_injected']
+          assert o['TOUCH_GUEST_PLATFORM']['package_rehash_exact'] and o['TOUCH_GUEST_PLATFORM']['api']==30
+          assert blocked['cleanup']=='success' and not blocked['white_mesh_repair_verified']
+          old_guest=(p/'touch-menu/receiver-resolver-fixture/private_touch_fixture_guest.sh').read_text()
+          new_guest=(p/'touch-menu/receiver-compiler-fixture/private_touch_fixture_guest.sh').read_text()
+          a=old_guest.index('bounded launch 30s adb shell monkey')
+          b=old_guest.index('phase=touch_fixture',a)
+          c=new_guest.index('launch_rc=0')
+          d=new_guest.index('phase=touch_fixture',c)
+          assert a==c and old_guest[:a]==new_guest[:c]
+          assert new_guest[d:].replace('  bounded startup_details 65s python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/guest_launch_receipt.py observe || true\n','')==old_guest[b:]
+          assert new_guest.count('bounded driver 270s python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-entry/private_touch_fixture_driver.py')==1
+          print('RAFT_RECEIVER_COMPILER_STARTUP_HOST prior_compiler_build_pass=true prior_unity_rows_zero=true launcher_only_delta=true driver_unchanged=true cause_unconfirmed=true fixture_only=true')
           print('RAFT_GUEST_STARTUP_HOST prior_build_pass=true prior_no_point=true cause_unconfirmed=true fixture_only=true')
           print('RAFT_RECEIVER_RESOLVER_HOST original_serialize_missing=true cause_unconfirmed=true common_weaver_exact=true fixture_only=true')
           print('RAFT_RECEIVER_IO_HOST original_write_io_observed=true cause_unconfirmed=true common_snapshot_and_io_exact=true fixture_only=true')
@@ -366,7 +393,7 @@ jobs:
           PY
           test '${{ steps.build.outcome }}' = success
       - name: Exercise real ordinary Android touch on exact API30 Vulkan fixture
-        run: timeout --kill-after=20s 1500s bash clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/private_touch_fixture_guest.sh
+        run: timeout --kill-after=20s 1500s bash clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/private_touch_fixture_guest.sh
       - name: Require exactly one actual receiver invocation and negative control observations
         run: |
           python3 -B - <<'PY'
@@ -376,6 +403,11 @@ jobs:
           run=os.environ['WM01_LAYOUT_RUN_ID']
           q=json.loads((p/'touch-result.json').read_text())
           a=json.loads((p/'guest-platform.json').read_text())
+          launch=json.loads((p/'guest-launch.json').read_text())
+          assert launch['run_id']==run and launch['fixture_only'] and not launch['original_game']
+          assert all(launch[k] for k in ('declared_exact','resolve_exact','status_ok','activity_exact','launch_admitted'))
+          assert launch['launch_attempts']==1 and launch['launch_exit']==0 and not launch['launch_timeout']
+          assert launch['warning_rows']==launch['error_rows']==0
           t=json.loads((p/'point.json').read_text())
           assert q['run_id']==t['run_id']==run and q['fixture_only'] and not q['original_game']
           assert q['android_observed'] and q['vulkan_observed'] and q['stable_pid'] and q['overlay_blocked'] and q['disabled_blocked']
