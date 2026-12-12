@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_NORMAL_CFG_STACK_ARITY_CORRECTION",
+  "base_head": "fe3dee641d66a17f8848e73580a7af91004bba9d",
+  "prior_run": 48981155470,
+  "prior_receipt_blob": "fd6374a2f7ce8b1b436fb1b0b064de0dd3861150",
+  "scanner": "tools/gt_volumetric_managed_pass_local_flow_arity/Program.cs",
+  "scanner_blob": "63575ce69fe6dd5c354a01832047f825fd9c773a",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-pass-local-flow-arity.yml",
+  "planned_controls": 44,
+  "retained_controls": 30,
+  "new_controls": 14,
+  "scope": "Replay previous 8/22 partial result exactly using legacy arity mode, compare corrected fixed stack-count token decoding for Mono.Cecil composite enums. No new value semantics, no EH, argument mutation, unknown control flow, alias/interprocedural acceptance. Report ten reason categories across owner methods, origin method, and explicit literal12 method. Calibrate actual Cecil add/stelem/dup, malformed tokens, legacy rejection, underflow and merge mismatch. No production/game/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
