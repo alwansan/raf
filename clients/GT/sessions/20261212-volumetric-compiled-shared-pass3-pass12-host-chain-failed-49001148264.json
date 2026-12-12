@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "status": "FAILED_ACTUAL_CHAIN_AFTER_EXACT_PRODUCER_REPLAY_RETRY_PREPARED",
+  "run": 49001148264,
+  "job": 150717944492,
+  "head": "1ecfdb4521d9eb7bc2b3cd9951fa32c0f13a7a0c",
+  "conclusion": "failure",
+  "artifact": 16627359158,
+  "artifact_size": 25451,
+  "artifact_digest": "sha256:6887ef7b94a0ce1f2f149c73ec606d5891ff89143b6bb249f434558632d0fec1",
+  "artifact_digest_locally_verified": true,
+  "artifact_members_count": 14,
+  "authored_chain_observed": true,
+  "authored_canonical_digest": "sha256:0c2ad2787bc7f351554e5871e40b360401267895c158a92accd7301f65d0fa89",
+  "authored": {
+    "common_written_pixels": 2958,
+    "gathered_texels": 64,
+    "producer_cross_different_components": [
+      0,
+      0
+    ],
+    "producer_perturbation_components": [
+      256,
+      256
+    ],
+    "cross_exact": 94656,
+    "cross_compared": 94656,
+    "storage_exact": 94656,
+    "storage_compared": 94656,
+    "repeats": 16,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "perturbation_max_by_slot": [
+      1.1718128323554993,
+      0.585906445980072
+    ]
+  },
+  "actual_producer_exact_canonical_digest": "sha256:b731f0daef3d030d4405d59e38eaa5c73b9b8b4c4171df5661ee6a46a2cdade4",
+  "actual_producer_prior_replayed": true,
+  "actual_consumer_independent_baseline_pass": true,
+  "actual_chain_report_present": false,
+  "actual_chain_observed": false,
+  "independent_chain_aggregate_pass": false,
+  "private_cleanup_pass": true,
+  "runner_guard_run": 49001148204,
+  "runner_guard_pass": true,
+  "plan_guard_run": 49001148271,
+  "plan_guard_pass": true,
+  "failed_step": 16,
+  "observed_failure": "GT_PASS3_PASS12_HOST_CHAIN_INCONCLUSIVE ValueError",
+  "diagnosis": "Static inspection identifies missing prerequisite: compiled_linked_stage_abi.actual reads fragment-execution-abi.json relative to output.parent, while new wrapper used an empty TemporaryDirectory. audit.read rejects missing file via need(file_bound). Exact producer replay confirmed from downloaded artifact. Failure label was not printed, so causal diagnosis remains to be confirmed by rerun.",
+  "previous_source_blob": "461d388f25283bd635c210ec842cec5d9add5826",
+  "previous_workflow_blob": "8dc33a130ea0f3383cdc2a3b4e9359f6bf0f185d",
+  "retry_source_blob": "bfa5268936cf9a1984b6c975299b101ac07ddc90",
+  "retry_workflow_blob": "cf03fb867f41c5a413a6c649b7a53a74fa87ced5",
+  "next": "Retry with byte-exact authenticated fragment-execution-abi.json staged in private temporary consumer replay output parent; reject mismatched report before writing; safe bounded assertion labels. No shader/fixture/threshold changes. Verify actual chain and independent aggregates before accepting. G0–G6 open.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

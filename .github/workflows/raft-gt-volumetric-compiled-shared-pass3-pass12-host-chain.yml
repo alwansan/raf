@@ -312,7 +312,7 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_linked_half_input.py)" = 94a6344cfce2f9afacbc2688e3e65706a9c81e46
           test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_linked_raster.py)" = 3cd88a4e63bb2a32dd1d567a7d5023a706f4342a
           test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_half_output.py)" = a4189a96e4695eecafabe43a751224314ab901f2
-          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass3_pass12_host_chain.py)" = 461d388f25283bd635c210ec842cec5d9add5826
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass3_pass12_host_chain.py)" = bfa5268936cf9a1984b6c975299b101ac07ddc90
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-half-output-actual-48999110890.json)" = 01bca36d8ef157edc9bd0388cfb2fc3223b535d1
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-linked-raster-actual-48995072971.json)" = 109e5ec28aa192119a2ec3d3dc0eadcba97b41ce
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-texture-allocation-arguments-actual-48987915189.json)" = 8b5983fc2c20020cfd9f55b25e7c6957463c7973

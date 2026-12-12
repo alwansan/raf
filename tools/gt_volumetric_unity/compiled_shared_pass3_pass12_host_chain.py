@@ -7,7 +7,7 @@ consumer slot. Test both slot hypotheses, not the original slot mapping.
 The gather is deliberately not a claim about original spatial layout.
 All private payloads remain in temporary directories or memory.
 """
-import argparse,json,math,struct,sys,tempfile
+import argparse,json,math,re,struct,sys,tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from tools.gt_volumetric_unity import compiled_shared_pass23_half_output as producer
@@ -166,6 +166,14 @@ def chain(rv,av,rf,af,pairs,plans,parent,tex,authored=False,expected=None):
                 consumer_reference_relocation_replayed=True,consumer_fragment_and_candidate_unchanged=True,
                 host_mediated_reupload_executed=True,**FLAGS)
 
+def stage_fragment_abi(source,target):
+    # linked.actual reads this report relative to its output directory.
+    abi=read(source,256*1024)
+    need(json.loads(abi)==consumer.fill.prior(),"chain_consumer_fragment_abi")
+    with target.open("xb") as fp:fp.write(abi)
+    need(read(target,256*1024)==abi,"chain_consumer_fragment_abi_copy")
+
+
 def run(a):
     old=admission()
     captured=[];calls=0
@@ -184,6 +192,7 @@ def run(a):
     expected=old["canonical_half_calibration_json_digest" if a.calibrate else "canonical_half_output_json_digest"]
     need(producer.base.prev.canonical(pr)==expected,"chain_exact_producer_replay")
     tex,g=captured[0]
+    print("GT_PASS3_PASS12_PRODUCER_REPLAY_EXACT",flush=True)
     if not a.calibrate:
         cal=json.loads(read(a.chain_calibration,256*1024))
         need(cal["status"]=="AUTHORED_PASS3_PASS12_HOST_CHAIN" and cal["exact_producer_baseline_replay"]
@@ -196,9 +205,23 @@ def run(a):
     with tempfile.TemporaryDirectory(prefix="gt-chain-replay-",dir=None if a.calibrate else a.private) as td:
         out=Path(td)/"consumer-baseline.json"
         if a.calibrate:
+            # Source-free replay of the exact prior safe ABI receipt checks
+            # byte-mode staging and rejects mismatched reports before private input.
+            synthetic=out.parent/"fixture-fragment-abi.json"
+            synthetic.write_text(json.dumps(consumer.fill.prior(),sort_keys=True)+"\n")
+            staged=out.parent/"fragment-execution-abi.json"
+            stage_fragment_abi(synthetic,staged)
+            synthetic.write_text("{}\n")
+            try:stage_fragment_abi(synthetic,out.parent/"rejected-abi.json")
+            except ValueError as e:need(str(e)=="chain_consumer_fragment_abi","chain_staging_rejection_label")
+            else:raise ValueError("chain_staging_negative_missing")
+            need(not (out.parent/"rejected-abi.json").exists(),"chain_staging_negative_written")
+            print("GT_PASS3_PASS12_ABI_STAGING_CONTROLS_PASS",flush=True)
             clone(consumer.calibrate,{"execute":execute})(out)
             baseline=a.consumer_calibration
         else:
+            stage_fragment_abi(a.baseline.parent/"fragment-execution-abi.json",out.parent/"fragment-execution-abi.json")
+            print("GT_PASS3_PASS12_CONSUMER_FRAGMENT_ABI_STAGED",flush=True)
             ns=SimpleNamespace(private=a.private,decoder=a.decoder,output=out,run=a.run,
                                linked_calibration=a.consumer_linked_calibration,raster_calibration=a.consumer_calibration)
             clone(consumer.actual,{"execute":execute})(ns)
@@ -226,5 +249,7 @@ if __name__=="__main__":
     try:
         run(p.parse_args())
     except Exception as e:
-        print("GT_PASS3_PASS12_HOST_CHAIN_INCONCLUSIVE "+type(e).__name__,file=sys.stderr,flush=True)
+        label=str(e)
+        safe=label if isinstance(e,ValueError) and re.fullmatch(r"(?:chain|halfout|linkdraw|linked)_[a-z0-9_]{1,100}",label) else type(e).__name__
+        print("GT_PASS3_PASS12_HOST_CHAIN_INCONCLUSIVE "+safe,file=sys.stderr,flush=True)
         raise SystemExit(2) from None
