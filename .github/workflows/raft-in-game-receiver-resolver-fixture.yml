@@ -40,7 +40,8 @@ jobs:
           test "$(git hash-object "$p/actual-48940648929.json")" = 1e3c2016d460d7da2c8264ccb2dbe19d7c06cd57
           test "$(git hash-object "$p/receiver-io-effect-48780867043-1.json")" = 8493db7dd8a0373e3f585167cbce013c837c4295
           test "$(git hash-object "$p/touch-menu/receiver-resolver/RaftProofCecilSiblingResolver.cs")" = 5e2212edb33afdfde72982bbe18a787a63927c64
-          test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/RaftProofCecilResolverControl.cs")" = b198afcf068e91412ae4342410a2e9f5af22b778
+          test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/RaftProofCecilResolverControl.cs")" = 0bfea34b4e450de49579e97c6dfd9ccc9ba37138
+          test "$(git hash-object "$p/receiver-resolver-compile-48960387736-1.json")" = b1210b6134aa7a7aaaa7bd6c1503a5c723a1ff47
           test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/RaftProofReceiverEntryWeaver.cs")" = ef321a5adf84d3e26a45212ef999510daffd169e
           test "$(git hash-object "$p/receiver-collision-effect-48739143652-1.json")" = 860b7952377c5a7c621ef4509b68fc768f0c1223
           test "$(git hash-object "$p/receiver-collision-no-effect-48739143652-2.json")" = 5db230c38a88f0cf8884391db7529bb441f63e0b
