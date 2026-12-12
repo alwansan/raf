@@ -1,0 +1,97 @@
+{
+  "schema": "wm02-ubo-boundary-private-join-controls-v1",
+  "date": "2026-12-12",
+  "scope": "Opt-in code for same-run retention and join of offline UBO reflection to exact selected diagnostic guest route; actual local authored controls only",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_ubo_boundary_sidecar.py",
+    "git_blob": "1f288ba9f663acba3a46ae0568d6bcea2de2927e",
+    "sha256": "a99558d7c80c8441fe84fe5968aeccc100b6cb66f0d9d558063390d54de20600",
+    "bytes": 14460
+  },
+  "dependency": {
+    "path": "tools/white_mesh_batch/wm02_ubo_layout_boundary.py",
+    "blob": "3eda4ae34af92c9fa04ec80b403fffa22964ac76"
+  },
+  "hooks": [
+    {
+      "path": "tools/white_mesh_batch/wm02_active_batch_trial.py",
+      "before": "ac6ada3b87f3b65af0914e5c3c7cce956b73d8da",
+      "after": "9c60cc83c262a5f6d085a70472327ea164e04a08",
+      "activation": "stage --ubo-layout-boundary; default false; remove flag before inherited parser; retain after original router prepare, while named/combined stages still exist"
+    },
+    {
+      "path": "tools/white_mesh_batch/wm02_case2_black_route.py",
+      "before": "1358021320365c0049df0f01707cbcf8b69d7fbd",
+      "after": "f369cb5a9f90d8d82d0b64d072939138ee8ef383",
+      "activation": "verify --ubo-layout-boundary; require new stage marker and historical metadata gates; exact selected route callback; both stage comparisons complete or INCONCLUSIVE"
+    }
+  ],
+  "design": {
+    "routes": 31,
+    "reflections": 124,
+    "offline_stage_paths": [
+      "bound-NNNN/varying-bound.spv",
+      "combined/pair-NNNN/vert.spv or frag.spv"
+    ],
+    "identity": "Use exact same original per-occurrence task/parameter lineage, source full key equality, fixed-axis projection, unique router packet key and matching combined signature. Retain in existing private router staging only; candidate and packet unchanged; selected route identified by existing authenticated Android draw and catalog, never by preferred material keywords.",
+    "sidecar": "ubo-boundary-private.json",
+    "max_private_sidecar_bytes": 33554432,
+    "private_mode": "0600 exclusive creation no symlink final path",
+    "checks": "same trusted run, exact packet SHA and candidate bytes, exact 31 unique keys, payload checksum, selected two stage identities; no protection against adversarial rewrite of whole trusted private workspace",
+    "unsupported_layout": "explicit per-stage incomplete; cannot admit full measurement",
+    "publication": "aggregate counts/status only; no names, layouts, source module hashes or raw data published"
+  },
+  "controls": {
+    "command": "python3 -B wm02_ubo_boundary_sidecar.py",
+    "passed": 12,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "source_git_blob_matches": true,
+    "first_run_issue": "Authored mock packet omitted fixed_names; one KeyError before actual collect test. Corrected mock, final 12/12 passed.",
+    "retention_test": "Mock router and authored file bytes, 31 distinct keys and 124 reflection slices, reject swapped task identity, save and select exact route; does not exercise original SPIR-V parser or Unity.",
+    "boundary_regression": {
+      "command": "python3 -B wm02_ubo_layout_boundary.py controls",
+      "passed": 11,
+      "failures": 0,
+      "errors": 0
+    },
+    "other_controls": [
+      "run/packet and shader drift",
+      "duplicate or missing route",
+      "sidecar corruption",
+      "exclusive overwrite rejection",
+      "stage and unsupported layout rejection",
+      "symlink rejection",
+      "empty reflection"
+    ]
+  },
+  "workflow_read_only": {
+    "path": ".github/workflows/raft-white-mesh-wm02-case2-uniform-metadata.yml",
+    "blob": "ab203329bdd17c9b10b8595f8dac429ef253af74",
+    "existing_upload_paths_exclude_sidecar": true,
+    "existing_always_cleanup_includes_both_router_private_directories": true,
+    "changed": false,
+    "activated": false
+  },
+  "owner_read_only": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": []
+  },
+  "gt_read_only_head": "46b71ec29d59b89bf6d9d66a04803a1b36e8c7cb",
+  "previous_auto_control_run": 48948541265,
+  "limitations": [
+    "Only new module and previous comparison module executed locally; full modified stage/verify paths not executed against repository dependencies, original private data, actual guest or Vulkan.",
+    "Existing workflow creation restriction remains; no workflow modification, dispatch, retry or bypass. Authorized runner must explicitly enable both flags and preserve upload/cleanup guards.",
+    "No new original UBO structure, effective values, black cause, game repair, production changes, other branch writes or XAPK."
+  ],
+  "next": "Run the opt-in path only when an authorized private Case2 runner is available. Preserve current successful owner build; if owner completes, independently reconcile original strict classifier and guest evidence first."
+}

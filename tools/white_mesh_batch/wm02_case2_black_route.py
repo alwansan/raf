@@ -76,17 +76,21 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("controls","stage-player","prepare","verify"))
     for k in ("out","stage","plan","guest","observed","bundle-verify","aba-prepare","build","thread","apk","decoder","player-stage","layer"):
         p.add_argument("--"+k,type=Path)
-    p.add_argument("--run-id");p.add_argument("--trial",type=int,default=TRIAL);modes=p.add_mutually_exclusive_group();modes.add_argument("--binding-inventory",action="store_true");modes.add_argument("--uniform-metadata",action="store_true");modes.add_argument("--uniform-metadata-structure",action="store_true");a=p.parse_args()
+    p.add_argument("--run-id");p.add_argument("--trial",type=int,default=TRIAL);modes=p.add_mutually_exclusive_group();modes.add_argument("--binding-inventory",action="store_true");modes.add_argument("--uniform-metadata",action="store_true");modes.add_argument("--uniform-metadata-structure",action="store_true");modes.add_argument("--ubo-layout-boundary",action="store_true");a=p.parse_args()
+    if a.ubo_layout_boundary:need(a.mode=="verify")
     inventory=None;previous=None;metadata=None;callback=None
-    if a.binding_inventory or a.uniform_metadata or a.uniform_metadata_structure:
+    if a.binding_inventory or a.uniform_metadata or a.uniform_metadata_structure or a.ubo_layout_boundary:
         need(a.mode!="controls")
         from tools.white_mesh_batch import wm02_case2_binding_inventory as inventory
         previous=inventory.actual_history();callback=inventory.audit
-        if a.uniform_metadata or a.uniform_metadata_structure:
+        if a.uniform_metadata or a.uniform_metadata_structure or a.ubo_layout_boundary:
             from tools.white_mesh_batch import wm02_case2_uniform_metadata as metadata
             metadata.actual_history();callback=metadata.audit
             if a.uniform_metadata_structure:
                 metadata.revised_history();callback=metadata.audit_with_structure
+            if a.ubo_layout_boundary:
+                from tools.white_mesh_batch import wm02_ubo_boundary_sidecar as boundary
+                metadata.revised_history();callback=boundary.audit_case2
     if a.mode=="stage-player":actual_history();stage_player(a.player_stage);return 0
     if a.mode=="prepare":actual_history();scope_gate(a);route.prepare(a,case_index=CASE);return 0
     q=dict(status="INCONCLUSIVE",phase="history",run_id=a.run_id,case_index=CASE,actual_guest_draw=False,actual_route_capture=False,original_engine_selection_verified=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False,original_payload_exported=False)
@@ -96,6 +100,9 @@ def main():
     else:
         try:
             actual_history();g=scope_gate(a)
+            if a.ubo_layout_boundary:
+                s=load(a.stage)
+                need(s.get("wm02_ubo_boundary_retained") is True and s.get("wm02_ubo_boundary_routes")==31 and s.get("wm02_ubo_boundary_reflections")==124)
             with (a.guest/"case2-route-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
                 route.verify(a,q,case_index=CASE,view_index=VIEW,historical=g,audit=callback)
             q["actual_route_capture"]=q["actual_candidate_pair_observed"]
@@ -114,12 +121,18 @@ def main():
                     metadata.gate_inventory({k:v for k,v in audit.items() if k!="uniform_metadata_audit"})
                     need(audit["uniform_metadata_audit"]["status"]==metadata.STATUS)
                     q["actual_selected_metadata_audited"]=True
-                    if a.uniform_metadata_structure:
+                    if a.uniform_metadata_structure or a.ubo_layout_boundary:
                         for stage in audit["uniform_metadata_audit"]["stages"]:
                             structure=stage["retained_structure"]
                             need(structure["selected_tables"]==stage["selected_metadata_tables"])
                             need(all(structure[k] is False for k in ("full_serialized_metadata_identity_verified","nested_contents_compared","descriptor_coordinates_calibrated","actual_uniform_values_verified","black_root_cause_verified","game_runtime")))
                         q["actual_selected_retained_structure_audited"]=True
+                    if a.ubo_layout_boundary:
+                        v=audit["uniform_metadata_audit"]["ubo_layout_boundary"]
+                        need(v["same_run_route_join"] is True and [x["stage"] for x in v["stages"]]==["vert","frag"])
+                        need(all(v[k] is False for k in ("actual_uniform_values_verified","black_root_cause_verified","white_mesh_repair_verified","game_runtime","XAPK")))
+                        q["actual_selected_ubo_boundary_audited"]=v["measurement_complete"] is True
+                        need(q["actual_selected_ubo_boundary_audited"])
         except Exception as ex:
             q.update(status="INCONCLUSIVE",failure_type=type(ex).__name__,failure_reason="private_failure")
             if metadata is not None and isinstance(ex,metadata.UniformAuditError):

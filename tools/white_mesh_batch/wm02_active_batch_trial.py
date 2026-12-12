@@ -31,12 +31,15 @@ def trial_history():
     need(q["actual_route_capture"] and q["candidate_catalog_pair_matched"] and q["candidate_route"]["unique_projected_key"] and q["layer_off_on_frames_exact"] and q["exact_frames"]==48)
     need(not q["original_engine_selection_verified"] and not q["game_runtime"])
 
-def stage(run):
-    trial_history()
+def stage(run,*,ubo_layout_boundary=False):
+    need(type(ubo_layout_boundary) is bool);trial_history()
     def baseline(a,o,*xs):
         def compose(*ys):
             aba.router.sample4.prior.observe_composition(*ys)
             aba.router.prepare(*ys,run)
+            if ubo_layout_boundary:
+                from tools.white_mesh_batch import wm02_ubo_boundary_sidecar as boundary
+                boundary.retain(*ys,run)
         aba.router.sample4.prior.prior.observe(a,*xs,o,composition_hook=compose)
         need(o["wm02_router_stage_ready"])
     return scope.stage(run,baseline_hook=baseline,status=STATUS,marker="WM02_ACTIVE_BATCH_ROUTER_STAGE")
@@ -149,7 +152,10 @@ class Controls(unittest.TestCase):
 def main():
     import sys
     if len(sys.argv)>1 and sys.argv[1]=="stage":
-        del sys.argv[1];return stage(sys.argv[sys.argv.index("--run-id")+1])
+        del sys.argv[1]
+        opt="--ubo-layout-boundary" in sys.argv
+        if opt:sys.argv.remove("--ubo-layout-boundary")
+        return stage(sys.argv[sys.argv.index("--run-id")+1],ubo_layout_boundary=opt)
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("controls","stage-player","router-stage-projection","select","prepare-case","verify-case","prepare-guest","verify-guest"))
     for k in ("out","stage","router-verify","plan","prepare","decoder","bundle-verify","aba-prepare","guest","build","thread","apk","player-stage"):
         p.add_argument("--"+k,type=Path)
