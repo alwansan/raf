@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_COMPILED_LINKED_STAGE_ABI",
+  "base_head": "e47c31bc338dadd99e4960f4c297d5bec66948eb",
+  "prior_fragment_raster_run": 48968235421,
+  "prior_fragment_receipt_blob": "40a5bf2dbd7ec2754540f4720144731fda10d0b0",
+  "prior_vertex_raster_run": 48964613308,
+  "prior_plan_guard_run": 48971752046,
+  "source": "tools/gt_volumetric_unity/compiled_linked_stage_abi.py",
+  "source_blob": "1c8625557aaa0d67939364378fe820740e053df4",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-linked-stage-abi.yml",
+  "planned_controls": 7,
+  "planned_authored_validated_modules": 8,
+  "planned_actual_validated_modules": 4,
+  "scope": "Authenticate four unchanged stage modules from the same selected ordinal12 pass, exact fragment ABI and full byte-plan replay, mapped vertex matrix lane identity, conservative Location/Component/width and default interpolation, distinct single-count descriptors and bounded full UBO ranges, exact sorted dynamic offset order, stage visibility and collision classification. Same-shape alias deliberately rejected without identity. Authored source-free positive/negative controls before original acquisition. No linked execution yet, no runtime/production/game/device/XAPK claim.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
