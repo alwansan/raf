@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_TEXTURE_STATIC_VALUE_PRODUCERS",
+  "base_head": "8ccfa3bbd81f16f5ec950dee7f7980ac8e6c8020",
+  "prior_run": 48984014065,
+  "prior_receipt_blob": "4229f6f4dbd7c295c35d1a649019d9539adaf247",
+  "scanner": "tools/gt_volumetric_managed_texture_value_provenance/Program.cs",
+  "scanner_blob": "9d4b72203e16be1aceb740de93b6d5f1ef8c5b9b",
+  "join": "tools/gt_volumetric_managed_texture_value_provenance/join.py",
+  "join_blob": "4e5f0807f5536cc6289fd691aacd5396f2618241",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-texture-value-provenance.yml",
+  "planned_controls": 91,
+  "retained_controls": 73,
+  "new_il_controls": 12,
+  "new_join_controls": 6,
+  "scope": "Exact replay of earlier managed and original source-name partitions. Authenticated 151 managed providers and 14 original owners. Track typed normal-CFG texture argument static producers via locals: null, parameter, exact owner field load, RenderTexture.GetTemporary, typed engine/direct same-module/other return, new texture, unknown. Narrow exact Graphics.Blit(Texture,RenderTexture,Material,int) operand comparison, same producer site vs conditional same field different loads vs different or unavailable, only within same method; direct nonvirtual same-owner call edge dominance and normal return dominance for cross-method setter. No resource-instance identity, alias/lifetime, exception path, interprocedural execution/order proof, native/implicit binding, game/device/production/XAPK. Aggregate only, private names removed.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

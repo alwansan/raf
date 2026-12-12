@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_ORIGINAL_TEXTURE_NAMES_TWO_OF_TWO_ONE_DOMINATING_ONE_CROSS_METHOD",
+  "run": 48984014065,
+  "job": 150663193384,
+  "head": "8ccfa3bbd81f16f5ec950dee7f7980ac8e6c8020",
+  "conclusion": "success",
+  "artifact": 16621050969,
+  "artifact_size": 2302,
+  "artifact_digest": "sha256:de789b9d23a081abf3ff1ca8273260244a08e67eef26e0476471bf56993fecd5",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "provider.json",
+    "name-join.json"
+  ],
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-managed-texture-source-join-prepared.json",
+  "source_blob": "fdba337034ea1c341a4bfbf8b1d29ba21d10151e",
+  "join_blob": "e9a76878d496b053e8d25ac76c59ad1fd1669911",
+  "workflow_blob": "eeeee2cf430b2fba83266ce67c8f4bc5f7c7c0ee",
+  "actual_observed": true,
+  "authored_controls_passed": 73,
+  "exact_prior_replay_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48984015530,
+  "runner_guard_job": 150663197944,
+  "plan_guard_same_commit_not_triggered": true,
+  "prior_plan_guard_run": 48982993232,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "engine_implicit_binding_verified": false,
+    "fragment_ambiguous_names": 0,
+    "fragment_distinct_names": 2,
+    "fragment_match_order_counts": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "fragment_missing_managed_setter_names": 0,
+    "fragment_texture_rows": 2,
+    "fragment_unique_name_matches": 2,
+    "game": false,
+    "interprocedural_order_verified": false,
+    "managed_texture_keys": 5,
+    "material_runtime_contents_verified": false,
+    "order_columns": [
+      "different_method",
+      "same_method_no_normal_path",
+      "normal_path_not_dominating",
+      "normal_cfg_dominates"
+    ],
+    "order_counts": [
+      4,
+      0,
+      0,
+      1
+    ],
+    "original_owner_bytes": 488439356,
+    "original_owners_rehashed": 14,
+    "original_pass_ordinal": 12,
+    "original_property_count": 1,
+    "original_shader_objects": 165,
+    "prior_integration_run": 48289326016,
+    "prior_managed_run": 48982993386,
+    "production": false,
+    "property_columns": [
+      "not_declared",
+      "texture_declared",
+      "other_type_declared"
+    ],
+    "property_counts": [
+      5,
+      0,
+      0
+    ],
+    "raw_names_or_values_exported": false,
+    "stage_columns": [
+      "neither",
+      "vertex_only",
+      "fragment_only",
+      "both"
+    ],
+    "stage_counts": [
+      3,
+      0,
+      2,
+      0
+    ],
+    "status": "OBSERVED_ORIGINAL_TEXTURE_NAME_JOIN",
+    "texture_runtime_binding_verified": false,
+    "texture_value_provenance_verified": false,
+    "vertex_ambiguous_names": 0,
+    "vertex_distinct_names": 0,
+    "vertex_texture_rows": 0
+  },
+  "interpretation": "Verified current local ZIP bytes and SHA256, exact two JSON members; all 73 authored controls, prior material consumer replay and independent joins. 5 distinct literal setter names: exactly 2/2 unique original fragment texture names, no vertex texture names, none among the one declared shader property; 3 not in ordinal12 common texture tables. One fragment setter dominates exact pass12 on entry-reachable normal CFG; the other is in another method. No cross-method ordering, texture value/lifetime, implicit/native or runtime binding proof.",
+  "next": "Replay exact name partition; track texture argument static producer identity through typed normal-CFG locals (parameter, exact this/static field load, temporary allocation call, typed engine/managed/external return, constructor, null or unknown); compare same-method producer against exact Graphics.Blit source/destination arguments, and count direct nonvirtual same-owner call edges and dominance before cross-method pass12. Private per-name rows only; aggregate counts, no runtime or alias claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
