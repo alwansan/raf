@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_RENDER_TEXTURE_ALLOCATION_ARGUMENT_SHAPES",
+  "base_head": "1b4ccde1260375cb94e5c655f23f686a03e95ee7",
+  "prior_run": 48986987789,
+  "prior_receipt_blob": "bde86a889bae2acaa7f02c80d7220425ee608e11",
+  "scanner": "tools/gt_volumetric_managed_texture_allocation_arguments/Program.cs",
+  "scanner_blob": "77be5c1f95118f94fbeed90970040544f819e914",
+  "reused_join": "tools/gt_volumetric_managed_texture_resource_contract/join.py",
+  "reused_join_blob": "f30877e9e61b4ee1edd442adc1ef4590a117b773",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-texture-allocation-arguments.yml",
+  "planned_controls": 138,
+  "retained_controls": 126,
+  "new_il_controls": 12,
+  "scope": "Exact prior resource contract and all prior aggregate replays. Separate scalar classification mode on normal CFG, exact typed int args/local/owner field/public Screen Camera Texture getter shapes, bounded integer expression root category masks, no numeric evaluation. Four exact RenderTexture ctor slot categories, public RenderTextureFormat enum category via authenticated provider literal table, standard depth class. Direct typed parameter mapping to admitted exact same-owner caller arg categories and caller role shape. No private raw values/names, runtime dimensions/format/contents/callback execution/interprocedural dataflow or game/device/production/XAPK. Actual CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

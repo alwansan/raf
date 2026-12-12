@@ -1,0 +1,379 @@
+name: GT BilateralBlur RenderTexture allocation argument shapes (NO UNITY NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-managed-texture-allocation-arguments.yml
+      - tools/gt_volumetric_managed_texture_allocation_arguments/Program.cs
+      - tools/gt_volumetric_managed_texture_resource_contract/join.py
+permissions:
+  contents: read
+jobs:
+  managed-light-census:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tools/gt_volumetric_managed_texture_allocation_arguments/Program.cs
+            /tools/gt_volumetric_managed_texture_resource_contract/join.py
+            /clients/GT/sessions/20261212-volumetric-managed-texture-resource-contract-actual-48986987789.json
+            /clients/GT/sessions/20261212-volumetric-managed-texture-field-writers-actual-48985916705.json
+            /clients/GT/sessions/20261212-volumetric-managed-texture-value-provenance-actual-48984974556.json
+            /clients/GT/sessions/20261212-volumetric-managed-texture-source-join-actual-48984014065.json
+            /clients/GT/sessions/20261212-volumetric-managed-material-consumers-actual-48982993386.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json
+            /clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-arity-actual-48982010326.json
+            /clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-actual-48981155470.json
+            /clients/GT/sessions/20261212-volumetric-managed-pass-consumer-actual-48980070814.json
+            /tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj
+            /clients/GT/sessions/20261212-volumetric-fog-scene-state-actual-48978269585.json
+            /clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json
+      - name: Authenticate prior fog scene and managed source boundary
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-fog-scene-state-actual-48978269585.json)" = 1342d14d846f084db112871fdff928a7783905d1
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json)" = 3cc959b43cb5df8b2ab004270686d322e70bab8b
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_managed_texture_allocation_arguments/Program.cs)" = 77be5c1f95118f94fbeed90970040544f819e914
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-texture-resource-contract-actual-48986987789.json)" = bde86a889bae2acaa7f02c80d7220425ee608e11
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_managed_texture_resource_contract/join.py)" = f30877e9e61b4ee1edd442adc1ef4590a117b773
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-texture-field-writers-actual-48985916705.json)" = f984eb289a90ac53afdd7633d490487c4b8df05d
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-texture-value-provenance-actual-48984974556.json)" = 7d45b4d083fb5e8419adacb0974ce4720ae8ed3f
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-texture-source-join-actual-48984014065.json)" = 4229f6f4dbd7c295c35d1a649019d9539adaf247
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-material-consumers-actual-48982993386.json)" = e8771991b10e8d6276912cd5ba890f688feab8fd
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json)" = 917898a6c5765bf1aa783ed6435f01451a3c24f5
+          test "$(git hash-object scripts/gt_original_volumetric_extra_pass.py)" = 2903c987717fc4394225d6e7089649de0d2d1b89
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          python3 -B -m tools.gt_volumetric_managed_texture_resource_contract.join --selftest
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-arity-actual-48982010326.json)" = 1f200dc6c6ee268dd575a171ce17a28e751c0004
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-actual-48981155470.json)" = fd6374a2f7ce8b1b436fb1b0b064de0dd3861150
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-pass-consumer-actual-48980070814.json)" = d05ab540d9f814fac474b52cdf7ff76e7696c2b8
+          test "$(git hash-object scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          python3 - <<'PY'
+          import json
+          s=json.load(open("clients/GT/sessions/20261212-volumetric-fog-scene-state-actual-48978269585.json"));m=json.load(open("clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json"))
+          assert s["run"]==48978269585 and s["conclusion"]=="success" and s["artifact_digest_locally_verified"] and s["observed"]["disabled_scenes"]==40 and s["observed"]["enabled_scenes"]==0
+          assert m["run"]==48977356933 and m["conclusion"]=="success" and m["artifact_digest_locally_verified"] and m["observed"]["shader_name_literal_sites"]==m["observed"]["shader_find_same_method_count"]==1
+          assert not s["observed"]["engine_property_mapping_verified"] and not m["observed"]["operand_dataflow_verified"]
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile authored scanner and exercise synthetic controls
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-light-provider-build"
+          mkdir -m 700 "$d"
+          cp tools/gt_volumetric_managed_texture_allocation_arguments/Program.cs "$d/Program.cs"
+          cp tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj "$d/OriginalScriptOwnerIL.csproj"
+          timeout 240s dotnet publish "$d/OriginalScriptOwnerIL.csproj" -c Release --self-contained false -o "$RUNNER_TEMP/gt-light-provider-bin"
+          dotnet "$RUNNER_TEMP/gt-light-provider-bin/OriginalScriptOwnerIL.dll" --selftest
+      - name: Acquire only fourteen immutable original Shader-bearing owners
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-light-provider-manifest
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Obtain candidate original managed providers only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: ${{ github.sha }}
+          path: gt-light-provider-managed
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /Raft/Raft_Data/Managed/
+      - name: Authenticate 151 providers and perform exact static census
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-light-provider-manifest rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-light-provider-manifest hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          test "$(git -C gt-light-provider-managed rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -m 700 "$RUNNER_TEMP/gt-light-provider-safe"
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          raw=gt-light-provider-managed/Raft/Raft_Data/Managed
+          test "$(find "$raw" -maxdepth 1 -type f -name '*.dll' | wc -l)" -eq 152 || { echo GT_LIGHT_PROVIDER_RAW_COUNT_INCONCLUSIVE; exit 2; }
+          python3 scripts/stage_export_managed_providers.py --source "$raw" --destination "$RUNNER_TEMP/gt-light-provider-staged" > "$RUNNER_TEMP/gt-light-provider-stage.log" 2>&1 || { echo GT_LIGHT_PROVIDER_STAGE_INCONCLUSIVE; exit 2; }
+          python3 - "$RUNNER_TEMP/gt-light-provider-stage.log" <<'PY'
+          import json,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text().splitlines()
+          rows=[json.loads(x.split(' ',1)[1]) for x in lines if x.startswith('RAFT_EXPORT_MANAGED_PROVIDERS ')]
+          assert rows==[{'original_providers':152,'staged_providers':151,'known_duplicate_providers_excluded_from_export_input':1,'unexpected_duplicate_identities':0,'original_source_files_unchanged':True}]
+          print('GT_LIGHT_PROVIDER_STAGE_VERIFIED raw=152 staged=151 known_alias=1')
+          PY
+          cat > "$RUNNER_TEMP/gt-light-provider-auth.py" <<'PY'
+          import csv,hashlib,os,re,sys
+          from pathlib import Path
+          def verify():
+              root=Path(os.environ['RUNNER_TEMP'])/'gt-light-provider-staged'
+              for p in [root,*root.parents]:
+                  assert not p.is_symlink()
+              manifest=Path('gt-light-provider-manifest/RAFT_FILE_MANIFEST.tsv')
+              with manifest.open(encoding='utf-8-sig',newline='') as stream:
+                  rows=list(csv.DictReader(stream,delimiter='\t'))
+              records={}
+              for row in rows:
+                  k=row['relative_path_under_Raft']
+                  assert k not in records
+                  records[k]=row
+              paths=sorted(root.glob('*.dll'))
+              assert len(paths)==151 and len({p.name.casefold() for p in paths})==151
+              total=0
+              for p in paths:
+                  assert not p.is_symlink() and p.is_file()
+                  row=records['Raft_Data/Managed/'+p.name]
+                  size=int(row['bytes']);digest=row['sha256']
+                  assert row['kind']=='plain' and 0<size<=128*1024*1024 and re.fullmatch('[a-f0-9]{64}',digest)
+                  assert p.stat().st_size==size
+                  total+=size
+                  assert total<=512*1024*1024
+                  with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+              main=root/'Assembly-CSharp.dll'
+              assert main.stat().st_size==3211776
+              with main.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e'
+          try:
+              verify()
+              print('GT_LIGHT_PROVIDER_AUTHENTICATED=151')
+          except Exception:
+              print('GT_LIGHT_PROVIDER_AUTHENTICATION_INCONCLUSIVE')
+              sys.exit(2)
+          PY
+          python3 "$RUNNER_TEMP/gt-light-provider-auth.py"
+          timeout 180s dotnet "$RUNNER_TEMP/gt-light-provider-bin/OriginalScriptOwnerIL.dll" "$RUNNER_TEMP/gt-light-provider-staged" "$RUNNER_TEMP/gt-light-provider-safe/provider.json" "$RUNNER_TEMP/gt-texture-keys-private.json" > "$RUNNER_TEMP/gt-light-provider-private.log" 2>&1 || { echo GT_LIGHT_PROVIDER_CENSUS_INCONCLUSIVE; exit 2; }
+          python3 "$RUNNER_TEMP/gt-light-provider-auth.py"
+      - name: Independently verify exact prior replay and normal CFG partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-light-provider-safe/provider.json").read_text());d=r["observed"]
+          p=json.load(open("clients/GT/sessions/20261212-volumetric-managed-pass-consumer-actual-48980070814.json"))
+          assert p["run"]==48980070814 and p["conclusion"]=="success" and p["artifact_digest_locally_verified"] and p["private_cleanup_pass"]
+          assert r["providers_read"]==p["providers_read"]==151 and r["target_type_definition_counts"]==p["target_type_definition_counts"] and r["prior"]==p["observed"]
+          assert d["status"]=="OBSERVED_BILATERALBLUR_NORMAL_CFG_LOCAL_PROVENANCE" and d["origin_methods"]==1
+          assert 0<d["owner_methods"]<=p["observed"]["bodies"] and d["solved_methods"]+d["unadmitted_methods"]==d["owner_methods"]
+          assert d["first_origin_solved"]==d["origin_method_solved"]
+          cols=["exact_find_results","shader_local_stores","shader_local_loads","exact_shader_material_constructors","shader_same_module_typed_helper_calls","shader_other_call_consumers","shader_origin_field_stores","shader_return_sites","material_local_stores","material_local_loads","material_origin_field_stores","material_return_sites","material_candidate_field_loads","field_candidate_local_loads","pass12_normal_cfg_calls","pass12_origin_material_operand","pass12_candidate_field_operand","pass12_unresolved_material_operand","pass12_graphics_blit_calls"]
+          assert d["count_columns"]==cols and len(d["counts"])==len(cols) and all(type(n) is int and 0<=n<=491490 for n in d["counts"])
+          q=dict(zip(cols,d["counts"]))
+          assert q["exact_find_results"]<=1 and (d["origin_method_solved"] or q["exact_find_results"]==0)
+          assert q["pass12_normal_cfg_calls"]==q["pass12_origin_material_operand"]+q["pass12_candidate_field_operand"]+q["pass12_unresolved_material_operand"]
+          assert q["pass12_graphics_blit_calls"]<=q["pass12_normal_cfg_calls"]
+          assert 0<=d["material_candidate_field_definitions"]<=d["all_module_candidate_field_stores"]
+          assert d["material_candidate_field_definitions"]<=q["material_origin_field_stores"]
+          assert d["all_module_candidate_field_address_sites"]>=0 and d["field_tokens_are_conditional_identity_only"] is True
+          for k in ("exception_paths_admitted","interprocedural_dataflow_verified","actual_field_contents_verified","method_signature_resolution_verified","runtime_pass_selection_verified","scene_association_verified","private_names_or_IL_exported","production","game","device","XAPK"):assert d[k] is False
+          f=json.load(open("clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-actual-48981155470.json"))
+          assert f["run"]==48981155470 and f["conclusion"]=="success" and f["artifact_digest_locally_verified"] and f["independent_aggregate_pass"]
+          assert r["prior_flow"]==f["observed"] and r["prior_flow"]["solved_methods"]==8 and r["prior_flow"]["unadmitted_methods"]==14
+          labels=["solved","exception_handlers","method_or_iteration_budget","argument_mutation_or_address","unsupported_control_flow","unsupported_stack_arity","stack_shape_or_bound","other_contract","invalid_operand","unresolved_lookup"]
+          for flow,diag in [(r["prior_flow"],r["prior_rejections"]),(d,r["rejections"])]:
+              assert diag["reason_columns"]==labels
+              a,b=diag["owner_method_outcomes"],diag["explicit_pass12_method_outcomes"]
+              assert len(a)==len(b)==10 and all(type(x) is int and x>=0 for x in a+b)
+              assert sum(a)==flow["owner_methods"]==22 and a[0]==flow["solved_methods"] and sum(a[1:])==flow["unadmitted_methods"]
+              assert sum(b)==diag["explicit_pass12_methods"]==1 and all(x<=y for x,y in zip(b,a))
+              k=diag["origin_method_outcome"];assert type(k) is int and 0<=k<10 and a[k]>=1 and (k==0)==flow["origin_method_solved"]
+          a=json.load(open("clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-arity-actual-48982010326.json"))
+          assert a["run"]==48982010326 and a["conclusion"]=="success" and a["artifact_digest_locally_verified"] and a["independent_aggregate_pass"]
+          assert r["observed"]==a["observed"] and r["rejections"]==a["rejections"] and r["prior_rejections"]==a["prior_rejections"]
+          b=r["material_consumers"]
+          assert b["status"]=="OBSERVED_BILATERALBLUR_CONDITIONAL_MATERIAL_CONSUMERS"
+          assert b["owner_methods"]==22 and b["solved_methods"]+b["unadmitted_methods"]==22
+          assert b["material_field_definitions"]<=1
+          assert b["field_token_call_sites"]==b["draw_calls"]+b["material_receiver_calls"]+b["other_field_argument_calls"]
+          assert b["draw_api_columns"]==["material_set_pass","graphics_blit","command_buffer_blit"] and b["pass_columns"]==["pass12","other_literal","unresolved"]
+          assert b["receiver_columns"]==["set_texture","set_float","set_int","set_vector","set_color","set_matrix","set_other_keyed","shader_set","copy_properties","keyword_change","other_receiver"]
+          assert b["key_columns"]==["literal_string","property_to_id_literal","integer_literal","owner_int_field","unresolved"]
+          mat=b["receiver_counts"];dr=b["draw_counts"];key=b["key_counts"]
+          assert len(mat)==11 and len(dr)==3 and all(len(x)==3 for x in dr) and len(key)==7 and all(len(x)==5 for x in key)
+          assert all(type(x) is int and x>=0 for x in mat+[n for row in dr+key for n in row])
+          assert sum(mat)==b["material_receiver_calls"] and sum(map(sum,dr))==b["draw_calls"]
+          assert list(map(sum,key))==mat[:7]
+          assert b["distinct_literal_or_direct_id_names"]<=sum(x[0]+x[1] for x in key) and b["distinct_owner_int_key_fields"]<=sum(x[3] for x in key)
+          assert 0<=b["pass12_methods"]<=min(b["draw_methods"],sum(x[0] for x in dr))
+          assert 0<=b["draw_methods"]<=min(b["solved_methods"],b["draw_calls"]) and 0<=b["receiver_methods"]<=min(b["solved_methods"],b["material_receiver_calls"])
+          assert b["field_tokens_are_conditional_identity_only"] is True
+          for k in ("raw_names_or_values_exported","material_runtime_contents_verified","texture_runtime_binding_verified","exact_signature_resolution_verified","interprocedural_dataflow_verified","scene_association_verified","production","game","device","XAPK"):assert b[k] is False
+          prior=json.load(open("clients/GT/sessions/20261212-volumetric-managed-material-consumers-actual-48982993386.json"))
+          assert prior["run"]==48982993386 and prior["conclusion"]=="success" and prior["artifact_digest_locally_verified"] and b==prior["observed"]
+          print("GT_MANAGED_MATERIAL_CONSUMERS_EXACT_REPLAY_PASS")
+          PY
+      - name: Stage exact fourteen original owners and join names privately
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m pip install --disable-pip-version-check UnityPy==1.23.0
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout gt-light-provider-manifest \
+            --input-root "$RUNNER_TEMP/gt-texture-original" --profile selected --byte-budget 600000000 \
+            --path "Raft_Data/globalgamemanagers.assets" --path "Raft_Data/resources.assets" \
+            --path "Raft_Data/sharedassets0.assets" --path "Raft_Data/sharedassets1.assets" \
+            --path "Raft_Data/sharedassets24.assets" --path "Raft_Data/sharedassets25.assets" \
+            --path "Raft_Data/sharedassets29.assets" --path "Raft_Data/sharedassets30.assets" \
+            --path "Raft_Data/sharedassets34.assets" --path "Raft_Data/sharedassets35.assets" \
+            --path "Raft_Data/sharedassets36.assets" --path "Raft_Data/sharedassets6.assets" \
+            --path "Raft_Data/sharedassets8.assets" --path "Raft_Data/sharedassets9.assets" \
+            --report "$RUNNER_TEMP/gt-texture-source-private.json"
+          python3 -B -m tools.gt_volumetric_managed_texture_resource_contract.join --source "$RUNNER_TEMP/gt-texture-original" --zip2 gt-light-provider-manifest --private-keys "$RUNNER_TEMP/gt-texture-keys-private.json" --output "$RUNNER_TEMP/gt-light-provider-safe/name-join.json" --value-output "$RUNNER_TEMP/gt-light-provider-safe/value-producers.json" --writer-output "$RUNNER_TEMP/gt-light-provider-safe/field-writers.json"
+      - name: Independently reconcile exact source name and CFG partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"gt-light-provider-safe"
+          q=json.loads((root/"name-join.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_TEXTURE_NAME_JOIN" and q["managed_texture_keys"]==5
+          assert q["original_shader_objects"]==165 and q["original_owners_rehashed"]==14 and q["original_owner_bytes"]==488439356 and q["original_pass_ordinal"]==12 and q["original_property_count"]==1
+          assert q["prior_managed_run"]==48982993386 and q["prior_integration_run"]==48289326016
+          assert q["fragment_distinct_names"]==2
+          a,b,c,d=[q[k] for k in ("stage_counts","order_counts","fragment_match_order_counts","property_counts")]
+          assert len(a)==len(b)==len(c)==4 and len(d)==3 and all(type(x) is int and x>=0 for x in a+b+c+d)
+          assert sum(a)==sum(b)==sum(d)==5 and sum(c)==a[2]+a[3] and sum(c)+q["fragment_missing_managed_setter_names"]==2
+          assert all(x<=y for x,y in zip(c,b)) and a[1]+a[3]<=q["vertex_distinct_names"]
+          assert 0<=q["fragment_unique_name_matches"]<=sum(c) and d[1]+d[2]<=1
+          for k in ("raw_names_or_values_exported","texture_runtime_binding_verified","material_runtime_contents_verified","interprocedural_order_verified","texture_value_provenance_verified","engine_implicit_binding_verified","production","game","device","XAPK"):assert q[k] is False
+          prior=json.load(open("clients/GT/sessions/20261212-volumetric-managed-texture-source-join-actual-48984014065.json"))
+          assert prior["run"]==48984014065 and prior["conclusion"]=="success" and prior["artifact_digest_locally_verified"] and q==prior["observed"]
+          v=json.loads((root/"value-producers.json").read_text())
+          assert v["status"]=="OBSERVED_ORIGINAL_TEXTURE_STATIC_VALUE_PRODUCERS"
+          assert v["value_columns"]==["unknown","null","typed_parameter","exact_owner_field_load","render_texture_get_temporary","typed_engine_return","direct_same_module_typed_return","other_typed_return","typed_texture_constructor"]
+          assert v["relation_columns"]==["unavailable_or_unknown","different_static_producer","same_static_producer","conditional_same_field_different_load"]
+          a,b,c,d=[v[k] for k in ("all_setter_value_counts","fragment_setter_value_counts","fragment_source_relation_counts","fragment_destination_relation_counts")]
+          assert len(a)==len(b)==9 and len(c)==len(d)==4 and all(type(x) is int and x>=0 for x in a+b+c+d)
+          assert sum(a)==5 and sum(b)==sum(c)==sum(d)==2 and all(y<=x for x,y in zip(a,b))
+          assert v["fragment_same_method_setters"]==v["fragment_cross_method_setters"]==1 and c[0]>=1 and d[0]>=1
+          assert type(v["exact_blit_operands_admitted"]) is bool and all(type(v[k]) is int and 0<=v[k]<9 for k in ("draw_source_kind","draw_destination_kind"))
+          if not v["exact_blit_operands_admitted"]:assert c==d==[2,0,0,0]
+          for k,j in (("cross_method_draw_to_setter_direct_calls","cross_method_draw_to_setter_dominating_calls"),("cross_method_setter_to_draw_direct_calls","cross_method_setter_dominating_draw_calls")):
+              assert 0<=v[j]<=v[k]<=4096
+          assert 0<=v["cross_method_setters_dominating_normal_returns"]<=1 and v["producer_site_identity_only"] is v["conditional_field_identity_only"] is True
+          for k in ("raw_names_or_values_exported","texture_runtime_binding_verified","material_runtime_contents_verified","interprocedural_order_verified","texture_value_provenance_verified","engine_implicit_binding_verified","exact_signature_resolution_verified","production","game","device","XAPK"):assert v[k] is False
+          previous=json.load(open("clients/GT/sessions/20261212-volumetric-managed-texture-value-provenance-actual-48984974556.json"))
+          assert previous["run"]==48984974556 and previous["artifact_digest_locally_verified"] and v==previous["observed"]
+          d=json.loads((root/"field-writers.json").read_text())
+          assert d["status"]=="OBSERVED_ORIGINAL_TEXTURE_FIELD_WRITERS_AND_CALLER_SHAPES" and d["fragment_setters"]==2 and d["fragment_field_setters"]==1 and d["cross_method_fragment_setters"]==1
+          assert d["fragment_field_relation_columns"]==["unavailable","distinct_field_definitions","same_conditional_field_definition"]
+          x=d["fragment_field_relation_counts"];assert len(x)==3 and sum(x)==2 and x[0]==1 and all(type(z) is int and z>=0 for z in x)
+          assert d["fragment_setter_order_columns"]==["same_method","cross_method"]
+          k=d["fragment_setter_value_kind_by_order"];assert len(k)==2 and all(len(z)==9 and sum(z)==1 and all(type(t) is int and t>=0 for t in z) for z in k) and [a+b for a,b in zip(*k)]==v["fragment_setter_value_counts"]
+          for pre in ("fragment_setter_field","draw_source_field"):
+              n,a,s=(d[pre+x] for x in ("_module_store_sites","_module_address_sites","_admitted_owner_stores"))
+              r=d[pre+"_store_value_counts"]
+              assert all(type(t) is int and 0<=t<=491490 for t in (n,a,s)) and s<=n and len(r)==9 and all(type(t) is int and t>=0 for t in r) and sum(r)==s
+          assert d["draw_source_field_present"] is True
+          if x[2]:assert all(d["fragment_setter_field"+z]==d["draw_source_field"+z] for z in ("_module_store_sites","_module_address_sites","_admitted_owner_stores","_store_value_counts"))
+          a,b,c,e,f,g=(d[k] for k in ("direct_setter_caller_methods","direct_draw_caller_methods","common_direct_caller_methods","common_caller_ordered_site_pairs","common_caller_dominating_site_pairs","common_reaching_owner_methods"))
+          assert all(type(z) is int and 0<=z<=22 for z in (a,b,c,g)) and c<=min(a,b,g) and type(e) is type(f) is int and 0<=f<=e<=491490
+          assert d["direct_field_definition_only"] is d["owner_direct_call_graph_only"] is True
+          for k in ("raw_names_or_values_exported","texture_runtime_binding_verified","material_runtime_contents_verified","interprocedural_order_verified","texture_value_provenance_verified","engine_implicit_binding_verified","runtime_field_contents_verified","production","game","device","XAPK"):assert d[k] is False
+          previous=json.load(open("clients/GT/sessions/20261212-volumetric-managed-texture-field-writers-actual-48985916705.json"))
+          assert previous["run"]==48985916705 and previous["conclusion"]=="success" and previous["artifact_digest_locally_verified"] and d==previous["observed"]
+          z=json.loads((root/"provider.json").read_text())["resource_contract"]
+          assert z["status"]=="OBSERVED_SHARED_TEXTURE_RESOURCE_CONTRACT" and z["owner_methods"]==z["solved_methods"]==22
+          assert z["constructor_shape_columns"]==["other","render_texture_three_ints","render_texture_three_ints_format","render_texture_three_ints_format_readwrite","render_texture_descriptor","other_render_texture","other_texture_type"]
+          sh=z["constructor_shape"];n=z["constructor_parameter_count"];a=z["constructor_argument_counts"]
+          assert type(sh) is int and 1<=sh<=6 and type(n) is int and 0<=n<=16 and len(a)==5 and all(type(t) is int and t>=0 for t in a) and sum(a)==n
+          assert z["constructor_argument_columns"]==["exact_int_literal","owner_int_field","property_id_literal","typed_texture_token","unresolved"]
+          assert z["constructor_dimension_slots"]==(3 if sh in (1,2,3) else 0)
+          assert 0<=z["constructor_literal_dimension_slots"]<=min(z["constructor_dimension_slots"],a[0])
+          for k in ("owner_mono_behaviour_base_shape","width_height_literals_known","width_height_literals_equal","width_height_literals_positive","depth_literal_known","constructor_dominates_store","store_dominates_normal_returns"):assert type(z[k]) is bool
+          assert not z["width_height_literals_equal"] or z["width_height_literals_known"]
+          assert not z["width_height_literals_positive"] or z["width_height_literals_known"]
+          assert z["constructor_literal_dimension_slots"]>=2*int(z["width_height_literals_known"])+int(z["depth_literal_known"])
+          assert z["use_columns"]==["graphics_blit_source","graphics_blit_destination","graphics_blit_both","material_set_texture","render_texture_create","render_texture_release","render_texture_discard","render_texture_state_query","texture_configuration_setter","object_destroy","release_temporary","other"]
+          u,v=z["conditional_field_use_counts"],z["constructor_token_use_counts"]
+          assert len(u)==len(v)==12 and all(type(t) is int and 0<=t<=491490 for t in u+v) and u[0]+u[2]>=1 and u[3]>=1
+          assert 0<=z["overlapping_call_sites"]<=min(sum(u),sum(v))
+          assert 1<=z["conditional_field_use_methods"]<=min(22,sum(u)) and 0<=z["constructor_token_use_methods"]<=min(22,sum(v))
+          assert z["method_role_columns"]==["constructor","awake","start","on_enable","on_disable","on_destroy","on_pre_cull","on_pre_render","on_post_render","on_render_image","on_render_object","update","late_update","fixed_update","other"]
+          assert all(type(z[k]) is int and 0<=z[k]<15 for k in ("writer_method_role","draw_method_role"))
+          for k,n in (("field_setter_method_roles",z["field_setter_methods"]),("field_use_method_roles",z["conditional_field_use_methods"])):
+              a=z[k];assert len(a)==15 and all(type(t) is int and t>=0 for t in a) and sum(a)==n and 1<=n<=22
+          assert z["exact_method_reference_columns"]==["call","callvirt","ldftn","ldvirtftn","other"]
+          for k in ("writer_method_references","draw_method_references","field_setter_method_references"):
+              a=z[k];assert len(a)==5 and all(type(t) is int and 0<=t<=491490 for t in a)
+          for k in ("constructor_arguments_resolved_at_runtime","actual_texture_descriptor_verified","resource_contents_verified","resource_lifetime_verified","engine_callback_execution_verified","exact_signature_resolution_verified","private_names_or_values_exported","production","game","device","XAPK"):assert z[k] is False
+          prior=json.load(open("clients/GT/sessions/20261212-volumetric-managed-texture-resource-contract-actual-48986987789.json"))
+          assert prior["run"]==48986987789 and prior["conclusion"]=="success" and prior["artifact_digest_locally_verified"] and z==prior["observed"]
+          a=json.loads((root/"provider.json").read_text())["allocation_arguments"]
+          assert a["status"]=="OBSERVED_SHARED_RENDER_TEXTURE_ALLOCATION_ARGUMENT_SHAPES" and a["owner_methods"]==a["solved_methods"]==22
+          assert a["scalar_columns"]==["unknown","int_literal","typed_int_parameter","owner_int_field","screen_dimension_getter","camera_dimension_getter","texture_dimension_getter","other_typed_int_return","integer_expression"]
+          assert a["constructor_slot_columns"]==["width","height","depth","format"] and a["scalar_root_columns"]==a["scalar_columns"][1:8]
+          k,m=a["constructor_slot_kinds"],a["constructor_root_masks"]
+          assert len(k)==len(m)==4 and all(type(t) is int and 0<=t<=8 for t in k) and all(type(t) is int and 0<=t<128 for t in m)
+          assert all((bits==0 if kind==0 else bits==1<<(kind-1) if kind<8 else bits>0) for kind,bits in zip(k,m))
+          assert k[2:]==[1,1] and k[:2]!=[1,1]
+          assert a["depth_class_columns"]==["unknown","zero","standard_16","standard_24","standard_32","other_literal"] and 1<=a["depth_class"]<=5
+          assert a["format_category_columns"]==["unknown","ambiguous_or_undefined","other_public_enum","Default","DefaultHDR","ARGB32","ARGBHalf","ARGBFloat","Depth","Shadowmap","RGB565","ARGB4444","ARGB1555","RGFloat","RGHalf","RFloat","RHalf","R8","ARGBInt","RGInt","RInt","BGRA32","RGB111110Float","RG32","RGBAUShort","RG16","BGRA10101010_XR","BGR101010_XR","R16"]
+          assert type(a["format_enum_definition_count"]) is int and 0<=a["format_enum_definition_count"]<=151
+          assert type(a["format_category"]) is int and 0<=a["format_category"]<len(a["format_category_columns"])
+          if a["format_enum_definition_count"]!=1:assert a["format_category"]==0
+          dm=a["direct_dimension_parameter_map"];cc=a["dimension_caller_argument_counts"];n=a["exact_owner_writer_call_sites"]
+          assert len(dm)==len(cc)==2 and all(type(t) is bool for t in dm)
+          assert all(not mapped or kind==2 for mapped,kind in zip(dm,k))
+          assert type(n) is int and 0<=n<=3 and 0<=a["exact_owner_writer_caller_methods"]<=min(n,22)
+          assert all(len(row)==9 and all(type(t) is int and t>=0 for t in row) and sum(row)==(n if mapped else 0) for row,mapped in zip(cc,dm))
+          assert a["caller_role_columns"]==z["method_role_columns"] and len(a["caller_role_site_counts"])==15 and all(type(t) is int and t>=0 for t in a["caller_role_site_counts"]) and sum(a["caller_role_site_counts"])==n
+          assert a["total_exact_module_writer_reference_counts"]==z["writer_method_references"]==[3,0,0,0,0]
+          assert a["symbolic_integer_expression_only"] is a["public_enum_category_only"] is True
+          for f in ("raw_private_names_or_values_exported","runtime_dimensions_verified","runtime_format_verified","interprocedural_dataflow_verified","resource_contents_verified","engine_callback_execution_verified","production","game","device","XAPK"):assert a[f] is False
+          print("GT_RENDER_TEXTURE_ALLOCATION_ARGUMENTS_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and temporary managed tools
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-light-provider-managed gt-light-provider-manifest "$RUNNER_TEMP/gt-light-provider-staged" "$RUNNER_TEMP/gt-light-provider-stage.log" "$RUNNER_TEMP/gt-light-provider-build" "$RUNNER_TEMP/gt-light-provider-bin" "$RUNNER_TEMP/gt-light-provider-private.log" "$RUNNER_TEMP/gt-light-provider-auth.py"
+          test ! -e gt-light-provider-managed && test ! -e gt-light-provider-manifest && test ! -e "$RUNNER_TEMP/gt-light-provider-staged"
+          rm -rf -- "$RUNNER_TEMP/gt-texture-original" "$RUNNER_TEMP/gt-texture-source-private.json" "$RUNNER_TEMP/gt-texture-keys-private.json"
+          test ! -e "$RUNNER_TEMP/gt-texture-original" && test ! -e "$RUNNER_TEMP/gt-texture-keys-private.json"
+          echo GT_MANAGED_LIGHT_PROVIDER_PRIVATE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-volumetric-managed-texture-allocation-arguments-safe
+          path: |
+            ${{ runner.temp }}/gt-light-provider-safe/provider.json
+            ${{ runner.temp }}/gt-light-provider-safe/name-join.json
+            ${{ runner.temp }}/gt-light-provider-safe/value-producers.json
+            ${{ runner.temp }}/gt-light-provider-safe/field-writers.json
+          if-no-files-found: error
+          retention-days: 7
