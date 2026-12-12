@@ -47,7 +47,7 @@ jobs:
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json)" = 917898a6c5765bf1aa783ed6435f01451a3c24f5
           test "$(git hash-object scripts/gt_original_volumetric_extra_pass.py)" = 2903c987717fc4394225d6e7089649de0d2d1b89
           test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
-          python3 -B tools/gt_volumetric_managed_texture_source_join/join.py --selftest
+          python3 -B -m tools.gt_volumetric_managed_texture_source_join.join --selftest
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-arity-actual-48982010326.json)" = 1f200dc6c6ee268dd575a171ce17a28e751c0004
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-pass-local-flow-actual-48981155470.json)" = fd6374a2f7ce8b1b436fb1b0b064de0dd3861150
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-pass-consumer-actual-48980070814.json)" = d05ab540d9f814fac474b52cdf7ff76e7696c2b8
@@ -243,7 +243,7 @@ jobs:
             --path "Raft_Data/sharedassets36.assets" --path "Raft_Data/sharedassets6.assets" \
             --path "Raft_Data/sharedassets8.assets" --path "Raft_Data/sharedassets9.assets" \
             --report "$RUNNER_TEMP/gt-texture-source-private.json"
-          python3 -B tools/gt_volumetric_managed_texture_source_join/join.py --source "$RUNNER_TEMP/gt-texture-original" --zip2 gt-light-provider-manifest --private-keys "$RUNNER_TEMP/gt-texture-keys-private.json" --output "$RUNNER_TEMP/gt-light-provider-safe/name-join.json"
+          python3 -B -m tools.gt_volumetric_managed_texture_source_join.join --source "$RUNNER_TEMP/gt-texture-original" --zip2 gt-light-provider-manifest --private-keys "$RUNNER_TEMP/gt-texture-keys-private.json" --output "$RUNNER_TEMP/gt-light-provider-safe/name-join.json"
       - name: Independently reconcile exact source name and CFG partitions
         run: |
           set -euo pipefail

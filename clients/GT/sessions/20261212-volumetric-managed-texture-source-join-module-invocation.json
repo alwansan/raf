@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_MODULE_INVOCATION_CORRECTION",
+  "parent": "70e79f03dafe1369e18f871eb7e895bbbd205103",
+  "original_workflow_blob": "94f3005cfe8c1860ebca3e63ee071ee73d18ce4b",
+  "corrected_workflow_blob": "eeeee2cf430b2fba83266ce67c8f4bc5f7c7c0ee",
+  "reason": "Use Python module invocation from repository root so scripts package is resolved; both authored selftest and actual join. No change to source, scope, controls or acceptance. Not an observed CI failure.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false
+}
