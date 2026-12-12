@@ -1,0 +1,223 @@
+{
+  "schema": "raft-independent-compiler-fixture-guest-block-v1",
+  "run_id": 49009741354,
+  "job_id": 150745740223,
+  "head_sha": "55725d10ff8914b3a683c142ded9102a9605b5a9",
+  "workflow_blob": "73f623f55a3f4677753ecebb3ec12d81f5356009",
+  "conclusion": "failure",
+  "first_failed_step": 8,
+  "steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "failure"
+    },
+    {
+      "number": 9,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 10,
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "conclusion": "success"
+    },
+    {
+      "number": 22,
+      "conclusion": "success"
+    },
+    {
+      "number": 23,
+      "conclusion": "success"
+    }
+  ],
+  "host_controls": 60,
+  "startup_diagnostic_self_test_cases": 9,
+  "compiler_controls_pass": true,
+  "build_pass": true,
+  "guest_install_verified": true,
+  "guest_touch_verified": false,
+  "guest_cause_confirmed": false,
+  "fixture_only": true,
+  "original_game": false,
+  "original_mismatch_fixed": false,
+  "white_mesh_repair_verified": false,
+  "observations": {
+    "TOUCH_BUILD_PASS": {
+      "annotation_count": 1,
+      "apk_present": true,
+      "apk_sha256": "1f4f00e104aea949e3e7cc10ee9c6ac4326bf59bd8fc0a33236c9ed8918c8623",
+      "arm64_il2cpp": true,
+      "build_pass": true,
+      "build_pass_count": 1,
+      "callback_failure_count": 0,
+      "collision_exact": true,
+      "compiler_control_exact": true,
+      "compiler_scope_counts": {
+        "compiler_admitted": 157,
+        "compiler_attempts": 0,
+        "compiler_duplicates": 0,
+        "compiler_excluded": 1,
+        "compiler_graph_exact": 1,
+        "compiler_hits": 0,
+        "compiler_overlap": 0,
+        "compiler_rows": 158
+      },
+      "compiler_scope_exact": true,
+      "destination_free_bytes": 76023099392,
+      "exit_code": 0,
+      "final_exact": true,
+      "fixture_only": true,
+      "io_control_exact": true,
+      "io_exact": true,
+      "io_failure_count": 0,
+      "io_stage_count": 9,
+      "mode": "effect",
+      "original_game": false,
+      "phases": [
+        "SCENE",
+        "ANNOTATE",
+        "SETTINGS",
+        "BUILD"
+      ],
+      "report_control_exact": true,
+      "report_scope_counts": {
+        "absent_candidate": 0,
+        "ambiguous": 0,
+        "candidate_mismatch": 0,
+        "culture_mismatch": 0,
+        "name_mismatch": 0,
+        "other_mismatch": 0,
+        "report_admitted": 274,
+        "report_dll_rows": 274,
+        "report_duplicates": 0,
+        "report_excluded": 0,
+        "report_hits": 0,
+        "retargetable_mismatch": 0,
+        "sibling_hits": 0,
+        "token_mismatch": 0,
+        "unsafe_candidate": 0,
+        "version_mismatch": 0
+      },
+      "report_scope_exact": true,
+      "reports": [
+        {
+          "errors": 0,
+          "result": "Succeeded",
+          "warnings": 0
+        }
+      ],
+      "resolver_control_exact": true,
+      "resolver_counts": {
+        "cached": 0,
+        "hits": 0,
+        "identity_mismatch": 0,
+        "missing": 0,
+        "read_failures": 0,
+        "rejected": 0,
+        "requests": 0
+      },
+      "resolver_exact": true,
+      "run_id": "49009741354-1",
+      "serialized_bytes": 32768,
+      "stage_count": 12,
+      "stages_exact": true,
+      "storage_exact": true,
+      "weave_exact": true,
+      "weave_gate_codes": []
+    },
+    "TOUCH_GUEST_PLATFORM": {
+      "api": 30,
+      "fixture_only": true,
+      "guest_abi": "x86_64",
+      "installed_primary_abi": "arm64-v8a",
+      "original_game": false,
+      "package_rehash_exact": true,
+      "requested_gpu": "lavapipe",
+      "shell_uid": 2000
+    },
+    "TOUCH_FIXTURE_NO_POINT": {
+      "actual_gpu_draw_verified": false,
+      "blocked_count": 0,
+      "dimensions_exact": false,
+      "foreground_exact": true,
+      "fresh": false,
+      "input_injected": false,
+      "malformed_count": 0,
+      "menu_route_ready": false,
+      "original_menu_handler_executed": false,
+      "pid_stable": true,
+      "pixel_proof": false,
+      "run_id": "49009741354-1",
+      "sample_count": 0,
+      "stable_two_samples": false,
+      "status": "NO_ADMITTED_TOUCH_POINT",
+      "touch_point_admitted": false,
+      "white_mesh_repair_verified": false,
+      "world_entry_verified": false,
+      "wrong_run_count": 0
+    },
+    "GUEST_STARTUP_DIAGNOSTICS": {
+      "capture_ok": true,
+      "fatal_rows": 0,
+      "fixture_only": true,
+      "fixture_phase_rows": 0,
+      "graphics_failure_rows": 0,
+      "log_truncated": false,
+      "managed_exception_rows": 0,
+      "menu_ready_rows": 0,
+      "menu_unavailable_rows": 0,
+      "native_bridge_rows": 1,
+      "original_game": false,
+      "package_anr_rows": 0,
+      "package_death_rows": 0,
+      "pid_present": true,
+      "pid_stable": true,
+      "process_rows": 14,
+      "run_id": "49009741354-1",
+      "touch_sample_rows": 0,
+      "unity_error_rows": 0,
+      "unity_rows": 0,
+      "unity_version_rows": 0,
+      "vulkan_rows": 0,
+      "wrong_run_marker_rows": 0
+    }
+  },
+  "artifact": {
+    "id": 16632298544,
+    "size_bytes": 2618,
+    "digest": "sha256:d08b8ea9cbfd70298ee21962c1e31cfb7cae0871d310f9903c7a5a26a4bfdee5",
+    "archive_opened": false
+  },
+  "cleanup": "success",
+  "interpretation": "Authored token mismatch regression passed and real Android player compiler graph enumerated. Main fixture made no dependency lookup. Exact APK installed/launched, stable foreground PID but zero Unity rows, one native bridge row, zero touch samples. No tap; no evidence identifies native bridge, graphics or application startup as cause. Preserve strict gates; isolate ordinary launcher transport and collect PID-scoped bounded startup categories before another build."
+}
