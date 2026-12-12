@@ -1,0 +1,243 @@
+{
+  "schema": "wm02-local-swiftshader-mixed-image-ubo-observer-v1",
+  "date": "2026-12-12",
+  "scope": "Actual loader interception and correlated image-view write ordinals and UBO snapshot for authored integer-texture raster only",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_mixed_observer.py",
+    "git_blob": "16a16d9336f3d0335436f06735be45822a57908f",
+    "bytes": 12317,
+    "sha256": "b4fab6a41d2221b6e1bcc4d927ad83675e0cee2a6f96964ae73f20e4b01b2886"
+  },
+  "pins": {
+    "observer_blob": "9c7c5a8f65c202729af75dd0dc956a2ecf9f81c0",
+    "texture_fixture_blob": "9a98cffcf03c05ef9e508774ef16916287429aef",
+    "tracker_blob": "392fd97183366689b2375874c33a7bafd55a08aa",
+    "partial_plan_blob": "fd1e8e0add22a8d1d32f1364523cba9b157d6c35",
+    "generator_blob": "eaa5bb20a03ddf51eeb667afce7cd9f9ec3dac76",
+    "generated_tracker_blob": "62f19ffc2585507f11c6b9b9695518836db4a506",
+    "generated_observer_blob": "88a9982c24153886f9bd113e5f251f42fe566b7b",
+    "generated_observer_sha256": "9c30f4720ca447fc80580bf64c808d78055d25e2d2751f6dc7ceb8dc4d57aaf4",
+    "generated_observer_bytes": 26791,
+    "core_subset_blob": "c9fb72974036c98525981a5b764f9bae05b9ce1c",
+    "generated_core_blob": "b285f1a704c3a6df64f66e0f05d3888554e641da",
+    "generated_core_sha256": "cabffc20cac48d04669b48cad7553763ffc6c34df3eb9a5928100729dd051d83",
+    "generated_core_bytes": 27266,
+    "layer_subset_blob": "cda4be985b413d55364cccc5684a8eeecc529da4",
+    "upstream_header_blob": "62b079c83bb1dc59092cf55287c5f08a7df80ffd",
+    "base_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230",
+    "validation_probe_blob": "7a92848fe4fde23c6b6f649952f3b1fb35ec5b09",
+    "driver_sha256": "f91e503370930e033672174b847940da23cbd751efa083b60a3d8c0a70baa97c",
+    "validation_layer_sha256": "f95921ba6d01419339a8a199bbe055e327ae0cf409128f1416cc0a7bf945411d"
+  },
+  "actual": {
+    "final_processes": 12,
+    "successful_processes": 12,
+    "indexed_draws": 60,
+    "exact_raster_words": 480,
+    "readback_bytes": 1920,
+    "admitted_snapshot_processes": 4,
+    "exact_snapshot_rows": 20,
+    "exact_snapshot_bytes": 400,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "off_forward": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "draws_per_process": 5,
+      "exact_raster_words_per_process": 40,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "mapped": false,
+      "capture": false,
+      "raster_sha256": "295474c47507223a86d4760cdf323f021a3bb55aa2c9a264dacfe066e1de079b",
+      "stdout_sha256": "a8f18615b8a25c026c3cfda8aec9a56f6e8a0ebc7e0da21fc02ece3e900792be"
+    },
+    "off_reverse": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "draws_per_process": 5,
+      "exact_raster_words_per_process": 40,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "mapped": false,
+      "capture": false,
+      "raster_sha256": "b63fbe4c2e5ead56b3ba598252c976f59271561c5749b5fb2d400219feafcba6",
+      "stdout_sha256": "31162367df784c578c08c07b299e633e9165a2a82bbf94b717e47b944ecd7b42"
+    },
+    "on_forward": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "draws_per_process": 5,
+      "exact_raster_words_per_process": 40,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "mapped": true,
+      "capture": true,
+      "raster_sha256": "295474c47507223a86d4760cdf323f021a3bb55aa2c9a264dacfe066e1de079b",
+      "stdout_sha256": "2398384d9321f8fbdf5d25db7c920ce3efba2e6c650cf020cc06d5dbc66565ec",
+      "snapshot_sha256": "db7fcbaf7a5dea6265aefe1851acd031c1c955055ca640660fe5c3ba454d7304",
+      "rows": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "on_reverse": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "draws_per_process": 5,
+      "exact_raster_words_per_process": 40,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "mapped": true,
+      "capture": true,
+      "raster_sha256": "b63fbe4c2e5ead56b3ba598252c976f59271561c5749b5fb2d400219feafcba6",
+      "stdout_sha256": "2a33655e4ac6bb5136aa820e24275d6324a60142ce612e305d80053bd7768d6f",
+      "snapshot_sha256": "182576a17b4ee7463dfc04db8884df503e7115f44f7e71a96f82428fc46b6b65",
+      "rows": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "excluded_forward": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "draws_per_process": 5,
+      "exact_raster_words_per_process": 40,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "mapped": true,
+      "capture": false,
+      "raster_sha256": "295474c47507223a86d4760cdf323f021a3bb55aa2c9a264dacfe066e1de079b",
+      "stdout_sha256": "33614b8dae5dbe8ac961587ad29b4b84752d54acbc9010bd98da36d248ca5aad"
+    },
+    "rewrite_forward": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "draws_per_process": 5,
+      "exact_raster_words_per_process": 40,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "mapped": true,
+      "capture": false,
+      "exact_capture_error": "update_sets\\n",
+      "valid_identical_descriptor_rewrite_rejected": true,
+      "raster_sha256": "295474c47507223a86d4760cdf323f021a3bb55aa2c9a264dacfe066e1de079b",
+      "stdout_sha256": "379c3309c8f9bbf37b53712b97707ebed0eb05ecbfe6b7062f3d989e1da578f7"
+    }
+  },
+  "method": "Derived separate observer from pinned authored layer, changed admitted application name and environment, exact two distinct combined image-view identities sharing sampler plus one dynamic UBO. Actual set 0 image ordinals assigned at writes, set 1 dynamic UBO bytes captured at submit, fixed independent two-attachment raster oracles. Reject descriptor rewrite and unsupported lifecycle, no raw handles published. Image contents not inferred from ordinal; actual sampled texel separately read in fixture.",
+  "initial_issues": "Two local edit commands for negative-control source had quoting SyntaxErrors before execution; corrected exact source anchor, successful initial ON/rewrite probes excluded from final count.",
+  "license": "Generated additional reduced Khronos declaration subset from Vulkan-Headers v1.3.290, copyright 2015-2024 The Khronos Group Inc.; existing adjacent local_swiftshader_abi Apache-2.0 notices/license apply; derived declarations restricted to local Linux x86_64 test, not a general SDK.",
+  "limitations": [
+    "This is a narrow authored observer, not a general renderer interception layer. No descriptor arrays/copies/templates, image content extraction, arbitrary sampler changes or general resource lifetime coverage. Image view ordinals are write-order identifiers, not original texture identities.",
+    "No actual Case2 shader values or lighting, no original game or Android, no Lavapipe or hardware, no synchronization-validation feature or external SPIR-V validator.",
+    "No new workflow activation; previous workflow creation block not retried or bypassed. No other branch changes or XAPK."
+  ],
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "successful_steps": 25,
+    "active_step": 26,
+    "failed_steps": 0
+  },
+  "gt_readonly_head": "1f471208161ef962b713657b02dd813d6747972f",
+  "next": "Prioritize actual original build/guest gates and authorized source-specific Case2 capture; do not use this narrow mixed layer in Unity or repeat equivalent local fixtures."
+}
