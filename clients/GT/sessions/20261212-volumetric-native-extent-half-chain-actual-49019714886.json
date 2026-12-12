@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_AUTHORED_CONTIGUOUS_HALF_TO_FULL_EXTENT_PASS",
+  "run": 49019714886,
+  "job": 150778154698,
+  "head": "3d28b9543af42dcb69775c9670ea3accf22bca04",
+  "conclusion": "success",
+  "artifact": 16635208811,
+  "artifact_size": 984,
+  "artifact_digest": "sha256:aaff33a01a58ed609c872bb7e21befe4746a2231a52b6a429e47b35a49fd49ed",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "result.json"
+  ],
+  "canonical_observed_json_digest": "sha256:b66438d65978d5b93a91f567b943ba9c8a3b06efba6a71e543c1989cf256fd03",
+  "runner_blob": "b26414ca2efcc425bd89c2a85abfa59dc588eb17",
+  "calibration_blob": "8bfbbab7903318bdbb241df19edea107bafef7af",
+  "independent_blob": "a737823653b15cc7d288de160d868773aae8e0d4",
+  "workflow_blob": "d219fa45969d2d1b5967c99dcfbe5af890113da0",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-native-extent-half-chain-prepared.json",
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 49019714766,
+  "runner_guard_job": 150778153992,
+  "plan_guard_pass": true,
+  "plan_guard_run": 49019714856,
+  "plan_guard_job": 150778154542,
+  "observed": {
+    "XAPK": false,
+    "actual_original_modules_executed": false,
+    "actual_unity_compiled_candidate": false,
+    "case_count": 3,
+    "cases": [
+      {
+        "camera_extent": [
+          16,
+          16
+        ],
+        "exact_half_components": 4096,
+        "guard_regions": 40,
+        "identity_copy_regions": 1,
+        "metrics": [
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "identity",
+            "repeats": 2,
+            "state": 0
+          },
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "reverse",
+            "repeats": 2,
+            "state": 0
+          },
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "identity",
+            "repeats": 2,
+            "state": 1
+          },
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "reverse",
+            "repeats": 2,
+            "state": 1
+          }
+        ],
+        "perturbation_detected": true,
+        "producer_extent": [
+          8,
+          8
+        ],
+        "raw_repeat_arms": 4,
+        "reverse_copy_regions": 8,
+        "runs": 8,
+        "within_bound_full_components": 16384
+      },
+      {
+        "camera_extent": [
+          16,
+          12
+        ],
+        "exact_half_components": 3072,
+        "guard_regions": 40,
+        "identity_copy_regions": 1,
+        "metrics": [
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "identity",
+            "repeats": 2,
+            "state": 0
+          },
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "reverse",
+            "repeats": 2,
+            "state": 0
+          },
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "identity",
+            "repeats": 2,
+            "state": 1
+          },
+          {
+            "max_flipped_error": 0.0,
+            "max_normalized_error": 0.0,
+            "order": "reverse",
+            "repeats": 2,
+            "state": 1
+          }
+        ],
+        "perturbation_detected": true,
+        "producer_extent": [
+          8,
+          6
+        ],
+        "raw_repeat_arms": 4,
+        "reverse_copy_regions": 6,
+        "runs": 8,
+        "within_bound_full_components": 12288
+      },
+      {
+        "camera_extent": [
+          17,
+          13
+        ],
+        "exact_half_components": 3072,
+        "guard_regions": 40,
+        "identity_copy_regions": 1,
+        "metrics": [
+          {
+            "max_flipped_error": 2.5487053967321316e-8,
+            "max_normalized_error": 2.5487053967321316e-8,
+            "order": "identity",
+            "repeats": 2,
+            "state": 0
+          },
+          {
+            "max_flipped_error": 2.5487053967321316e-8,
+            "max_normalized_error": 2.5487053967321316e-8,
+            "order": "reverse",
+            "repeats": 2,
+            "state": 0
+          },
+          {
+            "max_flipped_error": 5.663789781618078e-8,
+            "max_normalized_error": 5.663789781618078e-8,
+            "order": "identity",
+            "repeats": 2,
+            "state": 1
+          },
+          {
+            "max_flipped_error": 5.663789781618078e-8,
+            "max_normalized_error": 5.663789781618078e-8,
+            "order": "reverse",
+            "repeats": 2,
+            "state": 1
+          }
+        ],
+        "perturbation_detected": true,
+        "producer_extent": [
+          8,
+          6
+        ],
+        "raw_repeat_arms": 4,
+        "reverse_copy_regions": 6,
+        "runs": 8,
+        "within_bound_full_components": 14144
+      }
+    ],
+    "contiguous_identity_copy": true,
+    "device": false,
+    "exact_half_components": 10240,
+    "game": false,
+    "guard_regions_verified": 120,
+    "host_payload_reupload": false,
+    "original_pass_chain_executed": false,
+    "original_read": false,
+    "original_resource_contents_verified": false,
+    "original_spatial_layout_verified": false,
+    "physical_android_gpu_executed": false,
+    "prior_runs": [
+      49018726201,
+      49016662510,
+      49012604074,
+      49010387818
+    ],
+    "production": false,
+    "raw_capture_exported": false,
+    "raw_repeat_arms": 12,
+    "runs": 24,
+    "runtime_pass_order_verified": false,
+    "runtime_texture_binding_verified": false,
+    "same_device_per_run": true,
+    "single_submission_per_run": true,
+    "software_vulkan_cpu_device": true,
+    "status": "AUTHORED_CONTIGUOUS_HALF_TO_FULL_EXTENT_PASS",
+    "synchronization_validation_enabled": true,
+    "synthetic_gather": false,
+    "validated_authored_modules": 9,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "within_bound_full_components": 42816
+  },
+  "interpretation": "ZIP984B and sha256sum verified locally, result.json 4599B. 24 authored draws, 10240/10240 exact half components, 42816/42816 full components within independent Fraction bounds, even max error 0 and odd maximum 5.663789781618078e-8; 120 guards, 12 exact repeated arms, 0 warnings/errors. Not original shader or runtime geometry.",
+  "next": "Run pinned actual Pass3/Pass12 modules with full contiguous 128x112 half image and 256x224 tiled consumer diagnostic, unchanged shader modules, explicit diagnostic zero clear for previously unwritten pixels. Compare all contiguous GPU readback bytes and full-size consumer raw output against separate host-mediated control with exact same image. Preserve unknown original UV/geometry/clear/runtime.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ACTUAL_CONTIGUOUS_COMPILED_CHAIN",
+  "base": "3d28b9543af42dcb69775c9670ea3accf22bca04",
+  "prior_run": 49019714886,
+  "prior_receipt": "clients/GT/sessions/20261212-volumetric-native-extent-half-chain-actual-49019714886.json",
+  "prior_receipt_blob": "41fef74f5881394a33ca39ff9d645e2843da1397",
+  "source_blob": "7028533dbbbf0b552938a9ff6a944dc5794cb443",
+  "compose_blob": "bed9585d6f5067a901450413a9d9b39cbbdb074d",
+  "workflow_blob": "365c9e2249e6ff77db19495146ef01560b1ad27d",
+  "prior_runs": [
+    49019714886,
+    49018726201,
+    49016662510,
+    49012604074,
+    49002112712
+  ],
+  "planned_producer_extent": [
+    128,
+    112
+  ],
+  "planned_consumer_extent": [
+    256,
+    224
+  ],
+  "planned_resident_executions": 8,
+  "planned_separate_control_executions": 8,
+  "scope": "Pin prior exact source-free spatial calibration, original camera/extent and static slot receipts. Replay prior host diagnostic solely to regenerate identical private linked-stage inputs. Replace sparse gather with entire contiguous 128x112 half attachment, clear previously unwritten pixels to diagnostic zero and check all written pixels unchanged from prior raw producer. Double diagnostic raster tile dimensions at consumer to 256x224; unchanged compiled shader modules and UBO/input bytes. Compare exact contiguous readback and full-size consumer raw bytes with independent separate host upload control; 8 resident and 8 control executions, two submissions per resident arm, synchronization validation. No real fullscreen geometry, original clear/UV or runtime proof.",
+  "actual_observed": false,
+  "local_native_compilation_performed": false,
+  "ci_required": true,
+  "original_spatial_layout_verified": false,
+  "runtime_texture_binding_verified": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect authored calibration then actual module chain CI, classify exact coverage/finite/control evidence. If original UV/geometry contract cannot be authenticated, preserve explicit diagnostic boundary and pivot highest impact P04/P05."
+}
