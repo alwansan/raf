@@ -39,6 +39,7 @@ jobs:
             /clients/GT/sessions/20261212-volumetric-compiled-shared-resident-chain-actual-49012604074.json
             /clients/GT/sessions/20261212-volumetric-managed-camera-scene-join-actual-49018726201.json
             /clients/GT/sessions/20261212-volumetric-managed-shared-extent-actual-49016662510.json
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-contiguous-chain-failed-49020761644.json
             /scripts/
             /config/
             /tools/gt_volumetric_unity/
@@ -326,7 +327,11 @@ jobs:
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-camera-scene-join-actual-49018726201.json)" = 5237e76b4b1b952209cb1fcf903baab1663a1c9d
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-shared-extent-actual-49016662510.json)" = 160894d3bad7673d7374b431d8587141bfccfd3f
           test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_contiguous_chain.py)" = 7028533dbbbf0b552938a9ff6a944dc5794cb443
-          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_contiguous_compose.py)" = bed9585d6f5067a901450413a9d9b39cbbdb074d
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_contiguous_compose.py)" = da9fb1f8433d330d14b21dcade46805cd43821be
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_resident_compose.py)" = 0f15fec612638abd59146980f2afbe5c4d8de9be
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_resident_chain.py)" = efb393d85e79a53a96d74329c3463eb1dfb29169
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-contiguous-chain-failed-49020761644.json)" = 5160694de85bbbc6fe2e4e0cd90a023ba2b97440
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_contiguous_compose --selftest
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-gpu-resident-half-chain-actual-49010387818.json)" = 3d52924ac25eb2f642c211eeeb1ceb3d1c22f94f
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-slot-edge-join-actual-49007369402.json)" = 8a4ca72fc3ed00e4432c9445735f3c78d6846191
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass3-pass12-host-chain-actual-49002112712.json)" = 6c734f74f4a210f00547a1c4bc62c7dcd167a1e3

@@ -10,6 +10,38 @@ def rep(s,a,b):
     need(s.count(a)==1,"contiguous_compose_anchor")
     return s.replace(a,b)
 
+# Bind only the three complete operations inserted by old.transform.
+# Numeric values in the generated private layout are not replacement anchors.
+CAPTURE_ANCHORS=(
+    ("Buffer gathered(dev,phys,576,VK_BUFFER_USAGE_TRANSFER_DST_BIT);",
+     "Buffer gathered(dev,phys,"+str(SIZE)+",VK_BUFFER_USAGE_TRANSFER_DST_BIT);"),
+    ("std::memset(gathered.map,0xa5,576);",
+     "std::memset(gathered.map,0xa5,"+str(SIZE)+");"),
+    ("gc.write(static_cast<const char*>(gathered.map),576)",
+     "gc.write(static_cast<const char*>(gathered.map),"+str(SIZE)+")"),
+)
+
+def resize_capture(text):
+    for a,b in CAPTURE_ANCHORS:
+        text=rep(text,a,b)
+    return text
+
+def selftest():
+    # Fixture includes unrelated layout constants and identifiers containing 576.
+    unrelated="constexpr uint32_t unrelated=576; constexpr uint32_t offset1576=1576;"
+    fixture=unrelated+"\n"+"\n".join(a for a,_ in CAPTURE_ANCHORS)
+    expected=unrelated+"\n"+"\n".join(b for _,b in CAPTURE_ANCHORS)
+    need(resize_capture(fixture)==expected,"contiguous_resize_exact")
+    count=1
+    for a,_ in CAPTURE_ANCHORS:
+        for bad in (fixture.replace(a,""),fixture+"\n"+a):
+            try:resize_capture(bad)
+            except ValueError as exc:need(str(exc)=="contiguous_compose_anchor","contiguous_resize_rejection")
+            else:raise ValueError("contiguous_resize_bad_fixture_accepted")
+            count+=1
+    need(count==7 and SIZE==128*112*8+64,"contiguous_resize_control_count")
+    print("GT_CONTIGUOUS_CAPTURE_ANCHOR_CONTROLS_PASS=7")
+
 def producer_text(s):
     return rep(s,"for(float& v:clear.color.float32)v=-32768.f;","for(float& v:clear.color.float32)v=0.f;")
 
@@ -27,8 +59,7 @@ def host_consumer_text(s):
 def compose(producer,consumer,out):
     p,pt=old.transform(producer_text((producer/"runner.cpp").read_text()),(producer/"layout.hpp").read_text(),True)
     c,ct=old.transform(consumer_text((consumer/"runner.cpp").read_text()),(consumer/"layout.hpp").read_text(),False)
-    need(pt.count("576")==3,"contiguous_capture_anchors")
-    pt=pt.replace("576",str(SIZE))
+    pt=resize_capture(pt)
     bridge=old.BRIDGE
     bridge=rep(bridge,"    std::array<uint32_t,64> coordinates{};\n","")
     bridge=rep(bridge,"ci.extent={8,8,1};","ci.extent={128,112,1};")
@@ -53,3 +84,8 @@ int main(int argc,char** argv){
 }
 '''
     out.write_text("\n".join(dict.fromkeys(p+c))+"\n"+bridge+pt+ct+main)
+
+if __name__=="__main__":
+    import sys
+    need(sys.argv[1:]==["--selftest"],"contiguous_compose_args")
+    selftest()

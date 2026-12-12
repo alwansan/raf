@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_CONTIGUOUS_CAPTURE_ANCHOR_FIX",
+  "base": "399f810cb6b7d050ee3da18d3a53cccc9300c314",
+  "failed_run": 49020761644,
+  "failed_receipt": "clients/GT/sessions/20261212-volumetric-compiled-shared-contiguous-chain-failed-49020761644.json",
+  "failed_receipt_blob": "5160694de85bbbc6fe2e4e0cd90a023ba2b97440",
+  "source_blob": "7028533dbbbf0b552938a9ff6a944dc5794cb443",
+  "compose_blob": "da9fb1f8433d330d14b21dcade46805cd43821be",
+  "workflow_blob": "b49548147d2c58e8f8bf1ab378a00f176392e32f",
+  "authored_regression_controls": 7,
+  "scope": "Exact replacement of three full capture allocation/memset/write operations, preserving unrelated literal 576 and rejecting missing or duplicate anchors. Pin both prior generator sources and failed receipt. Retain original/actual gate, all shader and raw comparison criteria unchanged.",
+  "actual_observed": false,
+  "local_native_compilation_performed": false,
+  "local_python_controls_performed": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect source-free anchor controls and full chain calibration; if admitted inspect actual module result. Do not claim runtime/fullscreen UV/geometry or native layout."
+}
