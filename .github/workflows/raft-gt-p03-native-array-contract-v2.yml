@@ -62,7 +62,8 @@ jobs:
           python3 -B -m scripts.gt_verify_original_native_array_export_v2 --selftest
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-unity-array-linear-bundle-actual-49036846739.json)" = 7c6c33373f3439f43449e6f679f893f68ca61f75
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-b46-targets-actual-49037673301.json)" = 779fc61055c346e20370df7b9535e8e93d3b5d5f
-          test "$(git hash-object --no-filters -- scripts/gt_native_array_contract_v2.py)" = 205e99f5c79b16bc280cae67086310610c88d713
+          test "$(git hash-object --no-filters -- scripts/gt_native_array_contract_v2.py)" = 9c3cdcb1de33d866c363c1c5e49ab0ac97143eae
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-contract-v2-blocked-49038816160.json)" = 2433acf8ad6f957c312eb00afc7d502f732b234c
           test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs)" = 14a55f068622b836f74ec769d508b0398696b824
           test "$(git hash-object --no-filters -- scripts/gt_p03_native_array_b46_target_probe.py)" = 5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98
           test "$(git hash-object --no-filters -- scripts/gt_p03_private_unity_array_probe.py)" = 8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e
@@ -184,6 +185,8 @@ jobs:
           assert p["source_bytes"]=={"stream":69906400,"inline":2796256} and p["total_bytes"]==72702656
           assert p["total_arrays"]==9 and p["total_layers"]==52 and p["subresources"]==572
           assert p["exact_native_target_admissions"]==9 and p["exact_source_slots"]==28 and p["inline_source_slots"]==20
+          assert p["authenticated_stream_captures"]==8 and p["immutable_source_payloads"]==9
+          assert p["exact_native_targets_checked"]==9 and p["exact_native_payload_bytes_checked"]==72702656
           assert p["source_color_space"]==1 and p["native_assets_and_metas_unchanged"] and p["private_contract_written"]
           assert s["status"]=="STAGED_P03_NATIVE_ARRAY_CONTRACT_V2_UNITY_PROBE" and s["contract_exact_prior_projection"] and s["subresource_digests_exact"]==572
           assert e["status"]=="OBSERVED_P03_NATIVE_ARRAY_CONTRACT_V2_EDITOR" and e["source_linear_preserved"]

@@ -55,6 +55,16 @@ def population(rows):
     need(counts=={"stream":8,"inline":1} and sizes=={"stream":69906400,"inline":2796256}
          and layers=={"stream":50,"inline":2} and sub==572,"contract_population")
     return counts,sizes,layers,sub
+def immutable_capture(value,expected):
+    # mip.capture verifies the complete provider SHA and range in the same
+    # sequential read, returning a bytearray. The candidate must keep its
+    # exact bytes-only admission policy. Freeze only authenticated ranges.
+    need(type(value) is bytearray and type(expected) is int and 0<expected<=72702656
+         and len(value)==expected,"contract_capture_type_extent")
+    result=bytes(value)
+    need(type(result) is bytes and len(result)==expected,"contract_capture_type_extent")
+    return result
+
 def produce(a,out):
     evidence();pins=zip2.manifest(a.zip2_checkout)
     need(a.project.is_absolute() and a.source.is_absolute() and a.stream_source.is_absolute()
@@ -69,12 +79,18 @@ def produce(a,out):
     out["phase"]="authenticated_source_storage"
     desc,inline,requests=native.source_rows(a.source,pins)
     raw=dict(inline);ids=sorted(desc);tokens={k:i for i,k in enumerate(ids)}
+    stream_captures=0
     for rel,keys in sorted(requests.items()):
         path=a.stream_source/Path(rel).name
         captured=mip.capture(path,pins[rel][1:],[(tokens[k],desc[k]["offset"],desc[k]["byte_length"]) for k in keys])
-        for k in keys:raw[k]=captured.pop(tokens[k])
-    need(set(raw)==set(desc) and sum(len(v) for v in raw.values())==72702656,"contract_source_payload")
-    out["phase"]="exact_native_targets"
+        for k in keys:
+            raw[k]=immutable_capture(captured.pop(tokens[k]),desc[k]["byte_length"])
+            stream_captures+=1
+        need(not captured,"contract_capture_population")
+    need(stream_captures==8 and set(raw)==set(desc) and all(type(v) is bytes for v in raw.values())
+         and sum(len(v) for v in raw.values())==72702656,"contract_source_payload")
+    out.update(phase="exact_native_targets",authenticated_stream_captures=stream_captures,immutable_source_payloads=len(raw),
+               exact_native_targets_checked=0,exact_native_payload_bytes_checked=0)
     trace=read(a.trace,64*1024**2)
     _,tx=native.links.trace_targets(trace)
     targets={k:ptr for k,(cls,ptr) in tx.items() if cls==187}
@@ -87,6 +103,8 @@ def produce(a,out):
         before[path]=zip2.fingerprint(path);before[meta]=zip2.fingerprint(meta)
         row=dict(d,payload_bytes=len(payload),sha256=hashlib.sha256(payload).hexdigest())
         need(admission.candidate(path,native.reg.read(meta),18700000,guid,row,payload)==before[path],"contract_target")
+        out["exact_native_targets_checked"]+=1
+        out["exact_native_payload_bytes_checked"]+=len(payload)
         c=dict(guid=guid,native_file_id=18700000,width=d["width"],height=d["height"],depth=d["depth"],
             mipmap_count=d["source_mipmap_count"],graphics_format=d["source_format_enum"],has_original_source_pixels=True,
             source_storage=d["storage"],source_payload_bytes=len(payload),source_sampler=d["sampler"])
@@ -172,7 +190,41 @@ def selftest():
     try:population(bad)
     except ValueError:pass
     else:raise AssertionError("bad mip order accepted")
-    print("GT_P03_NATIVE_CONTRACT_V2_CONTROLS_PASS=7")
+    # Exercise the real authenticated range reader AND unchanged native
+    # candidate on the same source-free fixture, not a mock or just a cast.
+    import tempfile
+    sample=bytes(range(32));prefix=b"sentinel";suffix=b"tail"
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td);provider=root/"fixture.resS";provider.write_bytes(prefix+sample+suffix)
+        pin=zip2.fingerprint(provider)
+        captured=mip.capture(provider,pin,[(0,len(prefix),len(sample))],chunk=7)
+        original=captured[0]
+        assert type(original) is bytearray and original==sample
+        frozen=immutable_capture(original,len(sample))
+        assert type(frozen) is bytes and frozen==sample
+        original[0]^=1
+        assert frozen==sample and original!=sample
+        guid="a"*32
+        row=dict(width=4,height=4,depth=2,source_mipmap_count=1,source_format_enum=100,
+                 payload_bytes=32,sha256=hashlib.sha256(sample).hexdigest(),
+                 sampler=dict(m_FilterMode=1,m_Aniso=2,m_MipBias=0.0,m_WrapU=0,m_WrapV=1,m_WrapW=2))
+        meta="fileFormatVersion: 2\nguid: "+guid+"\nNativeFormatImporter:\n  mainObjectFileID: 18700000\n"
+        text="%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!187 &18700000\nTexture2DArray:\n  m_Width: 4\n  m_Height: 4\n  m_Depth: 2\n  m_MipCount: 1\n  m_Format: 100\n  m_TextureSettings:\n    m_FilterMode: 1\n    m_Aniso: 2\n    m_MipBias: 0\n    m_WrapU: 0\n    m_WrapV: 1\n    m_WrapW: 2\n  image data: 32\n  _typelessdata: "+sample.hex()+"\n"
+        asset=root/"fixture.asset";asset.write_text(text)
+        # Replay the pre-fix interface: even byte-identical mutable input
+        # must still be rejected by the actual candidate.
+        try:admission.candidate(asset,meta,18700000,guid,row,bytearray(sample))
+        except ValueError as e:assert str(e)=="array_target_source_payload"
+        else:raise AssertionError("old mutable capture unexpectedly admitted")
+        assert admission.candidate(asset,meta,18700000,guid,row,frozen)==zip2.fingerprint(asset)
+        for bad,n in ((sample,32),(bytearray(sample),31),(bytearray(sample),True),(bytearray(),0)):
+            try:immutable_capture(bad,n)
+            except ValueError as e:assert str(e)=="contract_capture_type_extent"
+            else:raise AssertionError("invalid capture adapter input")
+        try:mip.capture(provider,(pin[0],"0"*64),[(0,len(prefix),len(sample))],chunk=7)
+        except ValueError as e:assert str(e)=="provider_digest_mismatch"
+        else:raise AssertionError("bad provider digest admitted")
+    print("GT_P03_NATIVE_CONTRACT_V2_CONTROLS_PASS=17")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--phase",choices=("produce","stage","verify"))
     for k in ("zip2-checkout","source","stream-source","original-settings","trace","project","work","probe-project","editor","out"):
@@ -185,7 +237,9 @@ def main():
         with (a.out.parent/("gt-p03-contract-"+a.phase+"-private.log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
             {"produce":produce,"stage":stage,"verify":verify}[a.phase](a,out)
     except Exception as e:
-        out.update(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=str(e) if re.fullmatch(r"contract_[a-z_]+",str(e)) else "private_failure")
+        reason=str(e)
+        allowed=re.fullmatch(r"(?:contract|array_target|native|pixel_input|provider|range)_[a-z_]{1,80}",reason)
+        out.update(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=reason if allowed else "private_failure")
     with a.out.open("x") as f:json.dump(out,f,sort_keys=True,indent=2);f.write("\n")
     print("GT_P03_NATIVE_CONTRACT_V2 "+json.dumps(out,sort_keys=True))
     return 0 if out["status"].startswith(("OBSERVED_","STAGED_")) else 2

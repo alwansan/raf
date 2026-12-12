@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_NATIVE_CONTRACT_V2_AUTHENTICATED_CAPTURE_ADAPTER",
+  "base": "a1020f344e71fb23da309440798f918e1763bf56",
+  "failed_run": 49038816160,
+  "failed_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-contract-v2-blocked-49038816160.json",
+  "failed_receipt_blob": "2433acf8ad6f957c312eb00afc7d502f732b234c",
+  "source_blob": "9c3cdcb1de33d866c363c1c5e49ab0ac97143eae",
+  "workflow_blob": "f7abdf7476c2ada5c25dc104696d860c6a11f8c1",
+  "prior_candidate_unchanged": "5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98",
+  "capture_helper_unchanged": "3f7294e303457685a84050ffffcd7b2a2a9d64bc",
+  "prior_editor_unchanged": "14a55f068622b836f74ec769d508b0398696b824",
+  "scope": "After authenticated same-read provider capture, verify mutable bytearray type and exact positive extent then freeze to immutable bytes; require eight authenticated streamed captures and nine immutable source payloads, no change to strict exact-source native candidate or source identity/byte/sampler gates. Add real source-free range capture to candidate regression: historical bytearray rejected, exact frozen input accepted, mutation isolation, wrong type/extent/zero/bool/digest rejection. Expose bounded dependent error codes, report anonymous target progress. Re-run same V2 producer and source-linear Editor guard; no changes to full workflow, V1 or B46. 17 authored control checks planned, actual CI required.",
+  "actual_observed": false,
+  "ci_required": true,
+  "local_tests_this_turn": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Poll actual contract run; if producer succeeds verify stage and Unity guard. If blocked, use new safe dependent reason and counters, do not assume GPU or full player proof."
+}
