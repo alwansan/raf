@@ -1,0 +1,146 @@
+{
+  "schema": "wm02-local-swiftshader-validated-raster-v1",
+  "date": "2026-12-12",
+  "scope": "actual authored indexed UBO software raster with explicit Khronos core validation and negative controls",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_validated_raster.py",
+    "git_blob": "76454b743680b648e7d94c22e72f38276bbce670",
+    "sha256": "809156141d3cd6ed7edbef458cf86de8a2a18014940f346c17b988734f0cf229",
+    "bytes": 9831
+  },
+  "pins": {
+    "base": {
+      "blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230",
+      "sha256": "a0e743243bc876398556bc733f926d9450b3e500f829a6c9be0685cb4e82d581",
+      "bytes": 21530
+    },
+    "adapter": {
+      "blob": "b13c8868e4a008e95a9e9f12a5e85d14c3aebf85",
+      "sha256": "0b5d53eae855daf19301932203a8d703e6aced9859dcc8f85fa898b51e1f4297",
+      "bytes": 5931
+    },
+    "barrier_probe_blob": "7a92848fe4fde23c6b6f649952f3b1fb35ec5b09",
+    "validation_layer_sha256": "f95921ba6d01419339a8a199bbe055e327ae0cf409128f1416cc0a7bf945411d",
+    "icd_sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+    "driver_sha256": "f91e503370930e033672174b847940da23cbd751efa083b60a3d8c0a70baa97c"
+  },
+  "driver": "SwiftShader Device (Subzero)",
+  "actual": {
+    "on": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "submissions_per_process": 9,
+      "indexed_draws_per_process": 18,
+      "exact_words_per_process": 144,
+      "prior_payload_sha256": "49a8e29e3dc1d33b3f19c0078a2d004931b40e96c1aabd1e70659a3f442c478f",
+      "rollbacks_exact": true,
+      "unused_slot_no_effect": true,
+      "output_slots": [
+        3,
+        5,
+        7,
+        7
+      ],
+      "layer_explicit": true,
+      "layer_spec": "1.4.335",
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "stdout_sha256": "2f57932797291a28e0f85641a5b9bdba8100b0203376a55eca25a0f4b9f38335"
+    },
+    "off": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "submissions_per_process": 9,
+      "indexed_draws_per_process": 18,
+      "exact_words_per_process": 144,
+      "prior_payload_sha256": "49a8e29e3dc1d33b3f19c0078a2d004931b40e96c1aabd1e70659a3f442c478f",
+      "rollbacks_exact": true,
+      "unused_slot_no_effect": true,
+      "output_slots": [
+        3,
+        5,
+        7,
+        7
+      ],
+      "layer_explicit": false,
+      "validation_errors": null,
+      "validation_warnings": null,
+      "stdout_sha256": "d951cad1bf1632d938305737a5f6063ff1aac54b4543ffbe6d3f74259a86a601"
+    },
+    "negative": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "layer_explicit": true,
+      "validation_errors": 2,
+      "validation_warnings": 0,
+      "error_ids": [
+        "VUID-vkCmdPipelineBarrier-dstAccessMask-02816",
+        "VUID-vkCmdPipelineBarrier-dstAccessMask-02816"
+      ],
+      "invalid_command_never_submitted": true,
+      "submissions": 0,
+      "indexed_draws": 0,
+      "stdout_sha256": "06aaab912ae5fcac4ae92e0c1d324227470d0574787f612d294bb50cb26b126d"
+    },
+    "negative_descriptor": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "layer_explicit": true,
+      "validation_errors": 1,
+      "validation_warnings": 0,
+      "error_ids": [
+        "VUID-vkCmdBindDescriptorSets-pDynamicOffsets-01971"
+      ],
+      "invalid_command_never_submitted": true,
+      "submissions": 0,
+      "indexed_draws": 0,
+      "stdout_sha256": "a4ae03189278a0fa7e03d2010c8f33ac4aeddecface0a3edd16bc85623373b59"
+    }
+  },
+  "totals": {
+    "final_processes": 8,
+    "successful_processes": 8,
+    "positive_submissions": 36,
+    "positive_indexed_draws": 72,
+    "positive_exact_words": 576,
+    "validation_on_exact_words": 288
+  },
+  "limitations": [
+    "No explicit observer layer, synchronization-validation feature, external SPIR-V validator, Lavapipe, Android, hardware GPU or original game data",
+    "Core validation checks passed for this authored fixture only",
+    "OFF means no explicit layer injection; validation error counts are unknown, not zero",
+    "No Case2 descriptor coordinates or original Case10 raster admitted",
+    "No workflow launched manually; no original source acquisition or XAPK"
+  ],
+  "transport": "Raw GitHub DNS unavailable; transferred pinned text through existing connector, checked Git blobs and SHA256 before execution. Initial local packed transport corruption corrected before executing exact source; no unpinned source executed.",
+  "owner_read_only": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "successful_steps": 14,
+    "active_step": 15,
+    "failed_steps": 0
+  },
+  "next": "Preserve the validated software baseline; prioritize admitted original-case runtime or exact indexed interception on the required environment rather than repeat synthetic coverage without a new question."
+}
