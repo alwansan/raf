@@ -115,7 +115,8 @@ def uniform_census(reflection,numeric,slots):
     return dict(uniform_buffer_count=len(rows),top_level_members=sum(counts.values()),member_name_classes=dict(counts),
         nested_member_mapping_verified=False,shader_property_default_values_verified=False,actual_uploaded_numeric_values_verified=False)
 
-def audit(packet,rp,actual,rows,files,parsed,entries,material,*,uniform_audit=None):
+def audit(packet,rp,actual,rows,files,parsed,entries,material,*,uniform_audit=None,texture_default_audit=None):
+    need(texture_default_audit is None or (callable(texture_default_audit) and uniform_audit is not None))
     history();need(packet["case_index"]==2)
     need([len(rows[m]) for m in ("a0","b0","a1")]==[1,1,1])
     pair=rows["b0"][0];i,k,original=unique_route(rp,actual,pair)
@@ -153,6 +154,14 @@ def audit(packet,rp,actual,rows,files,parsed,entries,material,*,uniform_audit=No
         need(q["status"]==metadata.STATUS and q["selected_pair_authenticated"])
         need(q["declared_property_rows"]==16 and [x["stage"] for x in q["stages"]]==["Vertex","Fragment"])
         need(all(q[k] is False for k in ("actual_gpu_descriptor_values_verified","actual_uniform_values_verified","black_root_cause_verified","game_runtime","original_source_numeric_metadata_compared")))
+        if texture_default_audit is not None:
+            try:
+                t=texture_default_audit(packet,rp,parsed,fm,sig[1],slots)
+                need(t["property_rows_exact"] is True and t["declared_texture_rows"]==5)
+                need(all(t[k] is False for k in ("actual_default_texture_values_verified","actual_gpu_descriptor_values_verified","black_root_cause_verified","game_runtime")))
+                q["texture_default_audit"]=dict(t,measurement_complete=True)
+            except (ValueError,KeyError,TypeError,IndexError,OverflowError):
+                q["texture_default_audit"]=dict(measurement_complete=False,actual_default_texture_values_verified=False,actual_gpu_descriptor_values_verified=False,black_root_cause_verified=False,game_runtime=False)
         result["uniform_metadata_audit"]=q
     return result
 

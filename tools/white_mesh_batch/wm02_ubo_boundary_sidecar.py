@@ -194,12 +194,13 @@ def audit_case2(*args, **kwargs):
     from tools.white_mesh_batch import wm02_case2_binding_inventory as inventory
     from tools.white_mesh_batch import wm02_case2_uniform_metadata as metadata
     from tools.white_mesh_batch import wm02_active_scene_bundle_aba as aba
+    from tools.white_mesh_batch import wm02_case2_texture_default_census as defaults
     metadata.actual_history(); metadata.revised_history()
     def audit(refs, packet_, rp, parsed, entries, material, i, k):
         q = metadata.audit_selected_with_structure(refs, packet_, rp, parsed, entries, material, i, k)
         q['ubo_layout_boundary'] = compare_selected(aba.ROUTER_PRIVATE, rp, i, k, refs)
         return q
-    return inventory.audit(*args, **kwargs, uniform_audit=audit)
+    return inventory.audit(*args, **kwargs, uniform_audit=audit, texture_default_audit=defaults.audit)
 
 
 class Controls(unittest.TestCase):

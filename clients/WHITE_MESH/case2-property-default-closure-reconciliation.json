@@ -1,0 +1,137 @@
+{
+  "schema": "wm02-case2-property-default-closure-reconciliation-v1",
+  "date": "2026-12-12",
+  "scope": "Independently reconcile historical actual same-cohort source/serialized property and material transport gates; prepare supplemental selected-route declaration/default census. No new original capture.",
+  "actual_receipts": [
+    {
+      "run": 48306277395,
+      "head": "cf0090fc6549055f72ccf1e7b180883ebe68aa87",
+      "job": 148311389265,
+      "successful_steps": 21,
+      "blob": "83a4e5c75c6909088b6db45e3194a2d8b1dacc3b",
+      "artifact": 16286556709,
+      "artifact_metadata_exact": true
+    },
+    {
+      "run": 48352227530,
+      "head": "bac8299a3200d3c24c895ed7e216238797055c4e",
+      "job": 148475623324,
+      "successful_steps": 42,
+      "blob": "c18b833c522ed26a86b1f9cc88ba26ec4bf33cb7",
+      "artifact": 16309062943,
+      "artifact_metadata_exact": true
+    },
+    {
+      "run": 48407892448,
+      "head": "b198f6446bdad1e7aaedaaac1b9920de5f8b7912",
+      "job": 148685973469,
+      "successful_steps": 33,
+      "blob": "533b4f3d89dec4668ec58a53b2924cde4b829abe",
+      "artifact": 16339112789,
+      "artifact_metadata_exact": true
+    }
+  ],
+  "actual_reconciliation": {
+    "same_case_property_rows_exact": 16,
+    "declared_texture_rows": 5,
+    "material_slots_per_arm": 5,
+    "nonnull_per_arm": 2,
+    "null_per_arm": 3,
+    "exact_payload_sampler_partition_across_arms": true,
+    "numeric_material_and_saved_keywords_exact": true,
+    "rollback_serialized_shader_exact": true,
+    "candidate_catalog_exact": true,
+    "private_frames": 48,
+    "white_to_black_positions": 440,
+    "fragment_descriptors": {
+      "saved_nonnull": 2,
+      "saved_null": 2,
+      "no_exact_saved_name": 3
+    },
+    "static_sampled_edges": {
+      "saved_nonnull": 6,
+      "saved_null": 4,
+      "no_exact_saved_name": 6,
+      "unknown": 0
+    },
+    "effective_default_texture_values_verified": false,
+    "actual_gpu_descriptor_values_verified": false,
+    "black_root_cause_verified": false,
+    "artifact_zip_opened": false
+  },
+  "source_audit": [
+    {
+      "path": "tools/white_mesh_batch/wm01_direct_multi_layout_import.py",
+      "blob": "31822b64cdd76b015daee8921572d7bada99e58e",
+      "finding": "Full property rows retained, including serialized defaults; not a runtime fallback proof."
+    },
+    {
+      "path": "tools/white_mesh_batch/wm02_active_bundle_aba_contract.py",
+      "blob": "25dec0898a48bad6d98345f5f92bae6c8c8af3fc",
+      "finding": "Exact property and binary texture payload/partition, numeric/keywords and rollback gates."
+    },
+    {
+      "path": "scripts/t3_particle108_source_propstate.py",
+      "blob": "0eeba8c40ff5a3ff77cd5c4ee625b5ecf307f8d1",
+      "finding": "Existing strict serializer uses standard texture default strings and original dimension."
+    },
+    {
+      "path": "scripts/b45_blur_properties.py",
+      "blob": "f7cdff96cb3577ff6946e88ff71085289fa13395",
+      "finding": "Pinned field schema and standard builtin default registry."
+    }
+  ],
+  "new_code": {
+    "path": "tools/white_mesh_batch/wm02_case2_texture_default_census.py",
+    "blob": "7c8c6f3e9c057887db7b0e3a902cda42858088b6",
+    "bytes": 6881,
+    "sha256": "ad7548bd1c1a671b8f816f207fe39fa8d703c9a16c972f53a6748852b97e91be",
+    "hooks": [
+      {
+        "path": "tools/white_mesh_batch/wm02_case2_binding_inventory.py",
+        "before": "a1cfffdf4bb30306afa7f1a446ba613b5c8bca40",
+        "after": "fc3d6a8a63118f69fe57b32266e5b620224a9a46"
+      },
+      {
+        "path": "tools/white_mesh_batch/wm02_ubo_boundary_sidecar.py",
+        "before": "6c468562566b8d52ca96c36ae44f37f30c0ae360",
+        "after": "752b05c6cae38ca8470b10fe471b575158c7c197"
+      }
+    ],
+    "activation": "Only existing --ubo-layout-boundary optional selected-route audit; exact property envelope, authenticated fragment mapping and static edges. No default-mode change; supplemental incomplete separate from prior strict route/boundary gates.",
+    "output": "Counts of saved/non-saved vs declared texture/nontexture/undeclared and standard default-name category aggregates; never source names, coordinates or texels. Standard default-name class is not effective bound resource or sampled value."
+  },
+  "local_controls": {
+    "command": "python3 -B /tmp/wm02_defaults/wm02_case2_texture_default_census.py",
+    "passed": 6,
+    "failed": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "local_git_blob_exact": true,
+    "fixtures_authored": true,
+    "hooks_exact_anchor_edits": true,
+    "full_hook_path_executed": false
+  },
+  "decision": "Do not replace three source null slots indiscriminately or treat seven static descriptors as seven material texture slots. Actual transfer loss of the two checked saved resources not supported by the reduced-scene A/B/A evidence. Next authorized private run classify exact selected fragment defaults and trace effective image/sampler identities or use single-slot intervention with same pair and rollback; only then distinguish default/engine resource from lighting/UBO. Keep shader properties and normal application path unchanged. No repeat equivalent source-free raster.",
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": [],
+    "artifacts": 0
+  },
+  "wm_previous_automatic_controls": 48950903012,
+  "gt_readonly_head": "fe1975960b4640d465dff14df780552becea1c0d",
+  "limitations": [
+    "Actual historical receipts independently rechecked against API job/step and artifact metadata, not rerun; artifact ZIP unopened.",
+    "Diagnostic lighting and reduced-scene geometry not full original engine context. Null saved slots and declared default names do not establish effective GPU bindings, or which static samples execute.",
+    "Six local tests authored only; hook edits checked by exact anchors but not run with repository dependencies, original private assets, Unity or Android. New actual private workflow activation remains blocked; no bypass or new workflow modification.",
+    "No other branch edits, duplicate owner build, production repair, physical phone or XAPK."
+  ]
+}
