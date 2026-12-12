@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_PASS23_STRUCTURAL_BOUNDARY_WITH_PARAMETER_LAYOUT_DIFFERENCES",
+  "run": 48991031612,
+  "job": 150685350425,
+  "head": "812755516cb7c376d0c04649448e79dfeb6dbf0c",
+  "conclusion": "success",
+  "artifact": 16623024226,
+  "artifact_size": 4491,
+  "artifact_digest": "sha256:e2f8f3e19049000705d36ec01d3e7df6916946b54a5f0fa60493776a9e6e5de9",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "gt-volumetric-extra-pass-safe/linked-raster-ab.json",
+    "gt-linked-raster-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-boundary.json"
+  ],
+  "canonical_boundary_json_digest": "sha256:03ae0e3f9e82acea1ee2ab5a082766165215cacf8ad17b882f426d9dae48766f",
+  "canonical_json_encoding": "Python json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=True) UTF-8",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-audit-prepared.json",
+  "source_blob": "33219d996bf0e2947b967dd321b1a61528df49bd",
+  "workflow_blob": "7602196191da500c39e026361713574153e87bd6",
+  "actual_observed": true,
+  "authored_controls_passed": 7,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48991031564,
+  "runner_guard_job": 150685349833,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48991031536,
+  "plan_guard_job": 150685349865,
+  "observed": {
+    "status": "OBSERVED_ORIGINAL_VS_ANDROID_COMPILED_SHARED_PASS23_BOUNDARY",
+    "ordinals": [
+      2,
+      3
+    ],
+    "original_owners_rehashed": 14,
+    "original_shader_objects": 165,
+    "original_owner_bytes": 488439356,
+    "original_pass_count": 13,
+    "candidate_pass_count": 13,
+    "ordinal12_exact_prior_raster_replayed": true,
+    "identical_aggregate_shapes_for_both_ordinals": true,
+    "original_each": {
+      "vertex_routes": 1,
+      "fragment_routes": 1,
+      "exact_paired_routes": 1,
+      "reflected_interface_matches": 1,
+      "translation_counts": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "candidate_each": {
+      "vertex_routes": 3,
+      "fragment_routes": 3,
+      "distinct_vertex_modules": 1,
+      "distinct_fragment_modules": 1,
+      "admitted_paired_routes": 3,
+      "reflected_interface_matches": 3
+    },
+    "each_state_equal_groups": 12,
+    "each_state_equal_active_groups": 11,
+    "each_state_property_driven_records": 4,
+    "each_vertex_serialized_member_names": [
+      2,
+      3,
+      2,
+      1
+    ],
+    "each_fragment_serialized_member_names": [
+      1,
+      3,
+      1,
+      0
+    ],
+    "each_member_count_columns": [
+      "original",
+      "candidate",
+      "unique_name_matches",
+      "unique_shape_equal"
+    ],
+    "each_vertex_reflected_ubo_counts": [
+      2,
+      1
+    ],
+    "each_fragment_reflected_ubo_counts": [
+      1,
+      1
+    ],
+    "each_fragment_texture_names": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "each_texture_count_columns": [
+      "original",
+      "candidate",
+      "unique_name_matches",
+      "unique_shape_equal"
+    ],
+    "all_unique_module_user_interface_comparisons_exact": true,
+    "first12_candidate_vendor_derived": true,
+    "actual_unity_android_vulkan_candidate": true,
+    "numeric_or_visual_equivalence_verified": false,
+    "runtime_texture_binding_verified": false
+  },
+  "interpretation": "Current-turn container read 4491-byte artifact, verified SHA256 and exact three members; parsed complete boundary JSON and independently hashed canonical aggregate. Both selected ordinals have one original linked route, each distinct stage translated and roundtrip validated/reflected. Fresh Unity Android Vulkan hybrid each has three paired keyword-empty routes with one unique module per stage. State equal 12/12, active11/11; four property-driven references. Vertex common members 2/2 original names match but only 1/2 exact serialized layout; fragment 1/1 name match, 0/1 layout match. Fragment serialized texture names and dimensions 2/2, all unique module user interfaces match; vertex reference two reflected UBOs vs candidate one. Combined candidate serialized metadata reused for both stages, so candidate-only member/texture counts do not prove active stage use. Layout difference is not established numeric defect. No actual runtime/visual pass2/3 proof.",
+  "next": "Exact replay of prior boundary by canonical digest. Use existing named original stage recovery with authenticated sole route for Pass2/3; inspect named fragment resource and one-vec4 member identity with independently checked serialized offset in each arm, allowing offset relocation only when exact shape and reflected coordinate agree. Run isolated Vulkan fragment A/B only if strict bounded ABI admission succeeds, otherwise record explicit blocker. Source-free offset-relocation and texture identity negative controls, retain private data cleanup, no original vertex numeric or actual game proof.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

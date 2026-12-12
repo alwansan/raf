@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_SHARED_PASS23_NAMED_RECOVERY_CONDITIONAL_FRAGMENT_AB",
+  "base_head": "812755516cb7c376d0c04649448e79dfeb6dbf0c",
+  "prior_boundary_run": 48991031612,
+  "prior_boundary_receipt_blob": "d733118e91ef5ba35488c25f04c9df95e8736723",
+  "source": "tools/gt_volumetric_unity/compiled_shared_pass23_fragment_ab.py",
+  "source_blob": "0cddbe82c48b26bb21c07965de19da66cfe8c3d3",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-shared-pass23-fragment-ab.yml",
+  "planned_ordinals": [
+    2,
+    3
+  ],
+  "scope": "Original authenticated sole routes; independently recover named source stage candidates for all four modules using existing exact name/offset/resource controls. Replay complete prior structural aggregate by canonical SHA256 and exact pass12 numeric baseline. Source-free moved-offset fixture, five rejection controls and actual guarded Vulkan A/B. For each ordinal require same named float4 shape, independently check original and candidate serialized offset/reflection, exact bounded typed descriptor graph/byte loads; allow relocated offset only if independently admitted. Isolate fragment with identical authored fullscreen vertex; three UBO fills and swapped image negative, synthetic FP32 textures/sampler states, repeat/coverage/validation. No arbitrary lane coercion or inferred original field slot. Block and report unsupported ABI; numeric equivalence not preclaimed. No original vertex, raw DXBC numerical or game/device/production/XAPK proof. CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
