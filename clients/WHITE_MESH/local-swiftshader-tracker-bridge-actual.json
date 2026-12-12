@@ -1,0 +1,197 @@
+{
+  "schema": "wm02-local-swiftshader-call-boundary-shadow-tracker-v1",
+  "date": "2026-12-12",
+  "scope": "Actual authored software Vulkan indexed raster and exact C++ tracker mirrored from actual ctypes call arguments, not Vulkan-loader interception",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_tracker_bridge.py",
+    "git_blob": "e8636fc167d519719fd78f19027c6f51ee418025",
+    "sha256": "af2be39156b2ac19a7e3471b460260dfa61a468462a4378376776d0c99f79505",
+    "bytes": 14062
+  },
+  "pins": {
+    "base_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230",
+    "barrier_probe_blob": "7a92848fe4fde23c6b6f649952f3b1fb35ec5b09",
+    "descriptor_tracker_blob": "392fd97183366689b2375874c33a7bafd55a08aa",
+    "partial_bind_plan_blob": "fd1e8e0add22a8d1d32f1364523cba9b157d6c35",
+    "stage_partial_tracker_blob": "eaa5bb20a03ddf51eeb667afce7cd9f9ec3dac76",
+    "generated_tracker_blob": "62f19ffc2585507f11c6b9b9695518836db4a506",
+    "generated_tracker_sha256": "38f9d0d9b25967a6f040b0b7c5b0c94d82c5c58a5d89a035944b156967686be9",
+    "icd_sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+    "driver_sha256": "f91e503370930e033672174b847940da23cbd751efa083b60a3d8c0a70baa97c",
+    "validation_layer_sha256": "f95921ba6d01419339a8a199bbe055e327ae0cf409128f1416cc0a7bf945411d"
+  },
+  "actual": {
+    "off": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "actual_indexed_draws_per_process": 2,
+      "actual_readback_bytes_per_process": 64,
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "validation_explicit": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "shadow_enabled": false,
+      "shadow_snapshot": null,
+      "stdout_sha256": "d2c39d2ae34680204c2b9f393487e80e214e271569752a4d045adc9e3ff96549"
+    },
+    "on": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "actual_indexed_draws_per_process": 2,
+      "actual_readback_bytes_per_process": 64,
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "validation_explicit": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "shadow_enabled": true,
+      "shadow_snapshot_draw_major_sha256": "2928022c3ed32413efff07cef0581907e305b012d168e7f121443d9a4bd31b2b",
+      "shadow_mismatch_pixels": [],
+      "shadow_event_counts": {
+        "0": 1,
+        "1": 4,
+        "2": 6,
+        "3": 4,
+        "4": 4,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 3,
+        "9": 3,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 3,
+        "15": 2,
+        "16": 1,
+        "17": 1,
+        "18": 4,
+        "19": 4,
+        "20": 6,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "24": 1,
+        "25": 1
+      },
+      "stdout_sha256": "1e977718f2cd06e9aabdb2799f4abb91ca9b9a3e5f1174b2398bf1f292c2fd57"
+    },
+    "negative": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "actual_indexed_draws_per_process": 2,
+      "actual_readback_bytes_per_process": 64,
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "validation_explicit": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "shadow_enabled": true,
+      "shadow_snapshot_draw_major_sha256": "6df40486aeaba18b89fdf04f45abe8efcaf06f6ae81e06065e52b90db4f6a9b1",
+      "shadow_mismatch_pixels": [
+        2,
+        3
+      ],
+      "shadow_event_counts": {
+        "0": 1,
+        "1": 4,
+        "2": 6,
+        "3": 4,
+        "4": 4,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 3,
+        "9": 3,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 3,
+        "15": 2,
+        "16": 1,
+        "17": 1,
+        "18": 4,
+        "19": 4,
+        "20": 6,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "24": 1,
+        "25": 1
+      },
+      "shadow_only_first_set_dynamic_offset": 0,
+      "actual_first_set_dynamic_offset": 4096,
+      "stdout_sha256": "9da3a7df343aa8394366f626fbbe07457e164837a42dfb3285be2262c0a85236"
+    }
+  },
+  "totals": {
+    "final_processes": 6,
+    "successful_processes": 6,
+    "actual_indexed_draws": 12,
+    "actual_readback_bytes": 384,
+    "exact_shadow_gpu_bytes_positive": 128
+  },
+  "order": {
+    "shadow_draw_major_slots": [
+      3,
+      7,
+      5,
+      7
+    ],
+    "readback_attachment_major_slots": [
+      3,
+      5,
+      7,
+      7
+    ],
+    "reorder": [
+      0,
+      2,
+      1,
+      3
+    ]
+  },
+  "negative_discriminator": "Intentionally change only the mirror's first partial bind dynamic offset (retained set); do not change Vulkan arguments. Comparison detects exactly attachment-major pixels 2,3; GPU oracle unchanged.",
+  "environment": {
+    "driver": "SwiftShader Device (Subzero)",
+    "tracker_alignment_contract": 4096,
+    "device_minimum_alignment_not_claimed": true,
+    "full_official_vulkan_headers_download_blocked": true,
+    "official_header_readonly_connector_available": true,
+    "generated_tracker_compiled_with_gpp_cpp17": true
+  },
+  "limitations": [
+    "The shadow is an explicit host call wrapper; no installed observer layer or real Unity interception, no independent loader dispatch or general binding support.",
+    "Authored single-recording single-submit coherent mapped host memory only. Negative changes mirror input, not GPU input.",
+    "No Lavapipe, Android, hardware GPU, original Case2 coordinates, Case10 raster, actual original game proof or repair.",
+    "Both on/off have explicit Khronos core validation, not synchronization-validation feature or external SPIR-V validator.",
+    "Initial text transport error corrected before generating and executing exact tracker; exact blob pins verified.",
+    "No new workflow manually activated, no other branch edits or XAPK."
+  ],
+  "read_only_owner": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "successful_steps": 18,
+    "active_step": 19,
+    "failed_steps": 0
+  },
+  "gt_readonly_head": "3e17349ec32ec6f019eb54ee7cfff54d03959acf",
+  "next": "Use the proven comparison only when actual source-specific observer data becomes available. Exact indexed loader-layer Lavapipe/Khronos off/on and actual Android Case2/Case10 remain open; do not duplicate ongoing original build."
+}
