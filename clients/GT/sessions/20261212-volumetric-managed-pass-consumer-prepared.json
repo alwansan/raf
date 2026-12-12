@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_BILATERALBLUR_MANAGED_PASS_CONSUMER",
+  "base_head": "67e2bafba932015af67cf27f5461ae1f5db3088c",
+  "prior_scene_run": 48978269585,
+  "prior_scene_receipt_blob": "1342d14d846f084db112871fdff928a7783905d1",
+  "prior_managed_run": 48977356933,
+  "scanner": "tools/gt_volumetric_managed_pass_consumer/Program.cs",
+  "scanner_blob": "fe69858234366d8a04781ca549bc0d141a47af3e",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-pass-consumer.yml",
+  "planned_controls": 18,
+  "scope": "151 authenticated providers before/after; Assembly-CSharp exact literal->static Shader.Find last argument, immediate return consumer categories; exact same-module Shader field stores/loads, adjacent Material constructors and field stores. Explicit trailing int pass on Material.SetPass / Graphics.Blit / CommandBuffer.Blit, literal12/-1/other, same owner type and exact Material field load adjacency separately. No runtime field contents, stack/receiver/reachability/scene/production proof. No Unity rebuild or original shader acquisition.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

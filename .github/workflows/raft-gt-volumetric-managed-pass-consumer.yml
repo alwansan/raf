@@ -1,0 +1,182 @@
+name: GT BilateralBlur managed pass consumer (NO UNITY NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-managed-pass-consumer.yml
+      - tools/gt_volumetric_managed_pass_consumer/Program.cs
+permissions:
+  contents: read
+jobs:
+  managed-light-census:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/stage_export_managed_providers.py
+            /tools/gt_volumetric_managed_pass_consumer/Program.cs
+            /tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj
+            /clients/GT/sessions/20261212-volumetric-fog-scene-state-actual-48978269585.json
+            /clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json
+      - name: Authenticate prior fog scene and managed source boundary
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-fog-scene-state-actual-48978269585.json)" = 1342d14d846f084db112871fdff928a7783905d1
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json)" = 3cc959b43cb5df8b2ab004270686d322e70bab8b
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_managed_pass_consumer/Program.cs)" = fe69858234366d8a04781ca549bc0d141a47af3e
+          test "$(git hash-object scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          python3 - <<'PY'
+          import json
+          s=json.load(open("clients/GT/sessions/20261212-volumetric-fog-scene-state-actual-48978269585.json"));m=json.load(open("clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json"))
+          assert s["run"]==48978269585 and s["conclusion"]=="success" and s["artifact_digest_locally_verified"] and s["observed"]["disabled_scenes"]==40 and s["observed"]["enabled_scenes"]==0
+          assert m["run"]==48977356933 and m["conclusion"]=="success" and m["artifact_digest_locally_verified"] and m["observed"]["shader_name_literal_sites"]==m["observed"]["shader_find_same_method_count"]==1
+          assert not s["observed"]["engine_property_mapping_verified"] and not m["observed"]["operand_dataflow_verified"]
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile authored scanner and exercise synthetic controls
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-light-provider-build"
+          mkdir -m 700 "$d"
+          cp tools/gt_volumetric_managed_pass_consumer/Program.cs "$d/Program.cs"
+          cp tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj "$d/OriginalScriptOwnerIL.csproj"
+          timeout 240s dotnet publish "$d/OriginalScriptOwnerIL.csproj" -c Release --self-contained false -o "$RUNNER_TEMP/gt-light-provider-bin"
+          dotnet "$RUNNER_TEMP/gt-light-provider-bin/OriginalScriptOwnerIL.dll" --selftest
+      - name: Obtain pinned original source manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-light-provider-manifest
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout: /RAFT_FILE_MANIFEST.tsv
+      - name: Obtain candidate original managed providers only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: ${{ github.sha }}
+          path: gt-light-provider-managed
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /Raft/Raft_Data/Managed/
+      - name: Authenticate 151 providers and perform exact static census
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-light-provider-manifest rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-light-provider-manifest hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          test "$(git -C gt-light-provider-managed rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -m 700 "$RUNNER_TEMP/gt-light-provider-safe"
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          raw=gt-light-provider-managed/Raft/Raft_Data/Managed
+          test "$(find "$raw" -maxdepth 1 -type f -name '*.dll' | wc -l)" -eq 152 || { echo GT_LIGHT_PROVIDER_RAW_COUNT_INCONCLUSIVE; exit 2; }
+          python3 scripts/stage_export_managed_providers.py --source "$raw" --destination "$RUNNER_TEMP/gt-light-provider-staged" > "$RUNNER_TEMP/gt-light-provider-stage.log" 2>&1 || { echo GT_LIGHT_PROVIDER_STAGE_INCONCLUSIVE; exit 2; }
+          python3 - "$RUNNER_TEMP/gt-light-provider-stage.log" <<'PY'
+          import json,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text().splitlines()
+          rows=[json.loads(x.split(' ',1)[1]) for x in lines if x.startswith('RAFT_EXPORT_MANAGED_PROVIDERS ')]
+          assert rows==[{'original_providers':152,'staged_providers':151,'known_duplicate_providers_excluded_from_export_input':1,'unexpected_duplicate_identities':0,'original_source_files_unchanged':True}]
+          print('GT_LIGHT_PROVIDER_STAGE_VERIFIED raw=152 staged=151 known_alias=1')
+          PY
+          cat > "$RUNNER_TEMP/gt-light-provider-auth.py" <<'PY'
+          import csv,hashlib,os,re,sys
+          from pathlib import Path
+          def verify():
+              root=Path(os.environ['RUNNER_TEMP'])/'gt-light-provider-staged'
+              for p in [root,*root.parents]:
+                  assert not p.is_symlink()
+              manifest=Path('gt-light-provider-manifest/RAFT_FILE_MANIFEST.tsv')
+              with manifest.open(encoding='utf-8-sig',newline='') as stream:
+                  rows=list(csv.DictReader(stream,delimiter='\t'))
+              records={}
+              for row in rows:
+                  k=row['relative_path_under_Raft']
+                  assert k not in records
+                  records[k]=row
+              paths=sorted(root.glob('*.dll'))
+              assert len(paths)==151 and len({p.name.casefold() for p in paths})==151
+              total=0
+              for p in paths:
+                  assert not p.is_symlink() and p.is_file()
+                  row=records['Raft_Data/Managed/'+p.name]
+                  size=int(row['bytes']);digest=row['sha256']
+                  assert row['kind']=='plain' and 0<size<=128*1024*1024 and re.fullmatch('[a-f0-9]{64}',digest)
+                  assert p.stat().st_size==size
+                  total+=size
+                  assert total<=512*1024*1024
+                  with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+              main=root/'Assembly-CSharp.dll'
+              assert main.stat().st_size==3211776
+              with main.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e'
+          try:
+              verify()
+              print('GT_LIGHT_PROVIDER_AUTHENTICATED=151')
+          except Exception:
+              print('GT_LIGHT_PROVIDER_AUTHENTICATION_INCONCLUSIVE')
+              sys.exit(2)
+          PY
+          python3 "$RUNNER_TEMP/gt-light-provider-auth.py"
+          timeout 180s dotnet "$RUNNER_TEMP/gt-light-provider-bin/OriginalScriptOwnerIL.dll" "$RUNNER_TEMP/gt-light-provider-staged" "$RUNNER_TEMP/gt-light-provider-safe/provider.json" > "$RUNNER_TEMP/gt-light-provider-private.log" 2>&1 || { echo GT_LIGHT_PROVIDER_CENSUS_INCONCLUSIVE; exit 2; }
+          python3 "$RUNNER_TEMP/gt-light-provider-auth.py"
+      - name: Independently validate immediate consumer and pass operand partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-light-provider-safe/provider.json").read_text());d=r["observed"]
+          assert r["providers_read"]==151 and len(r["target_type_definition_counts"])==6 and all(0<=n<=151 for n in r["target_type_definition_counts"])
+          assert d["status"]=="OBSERVED_BILATERALBLUR_MANAGED_PASS_CONSUMER"
+          assert d["methods"]==19512 and d["bodies"]==19118 and d["instructions"]==491490
+          assert d["target_literal_sites"]==d["target_owner_types"]==d["target_literal_methods"]==1
+          assert 0<=d["exact_find_literal_arguments"]<=1
+          a,b,c=[d[k] for k in ("shader_result_consumers","direct_material_result_consumers","shader_field_constructor_consumers")]
+          assert all(len(x)==7 and all(type(n) is int and n>=0 for n in x) for x in (a,b,c))
+          assert sum(a)==d["exact_find_literal_arguments"] and a[0]==d["direct_material_constructor_sites"]==sum(b)
+          assert sum(c)==d["shader_field_adjacent_material_constructors"]<=d["shader_field_load_sites"]
+          assert d["shader_field_definitions"]<=a[1] and d["material_field_definitions"]<=b[1]+c[1]
+          assert d["material_field_definitions"]<=d["material_field_store_sites"]
+          assert d["consumer_columns"]==["material_ctor","exact_field_store","local_store","return","discard","other","control_boundary"]
+          assert d["pass_api_columns"]==["material_set_pass","graphics_blit","command_buffer_blit"]
+          keys=("pass_api_admitted_calls","pass_literal_calls","pass12_literal_calls","pass_all_minus1_literal_calls","other_literal_pass_calls","owner_type_pass_calls","owner_type_pass12_literals","exact_field_operand_literal_pass_candidates","exact_field_operand_pass12_candidates","exact_field_operand_other_pass_candidates")
+          assert all(len(d[k])==3 and all(type(n) is int and 0<=n<=d["instructions"] for n in d[k]) for k in keys)
+          for all_,lit,p12,pall,other,owner,owner12,field,field12,fieldother in zip(*(d[k] for k in keys)):
+              assert lit==p12+pall+other<=all_ and owner<=all_ and owner12<=min(owner,p12)
+              assert field==field12+fieldother<=lit and field12<=p12
+          assert sum(d["exact_field_operand_literal_pass_candidates"])<=d["material_field_load_sites"]
+          for k in ("actual_field_contents_verified","full_stack_dataflow_verified","method_signature_resolution_verified","runtime_pass_selection_verified","scene_association_verified","private_names_or_IL_exported","production","game","device","XAPK"):assert d[k] is False
+          print("GT_MANAGED_PASS_CONSUMER_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and temporary managed tools
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-light-provider-managed gt-light-provider-manifest "$RUNNER_TEMP/gt-light-provider-staged" "$RUNNER_TEMP/gt-light-provider-stage.log" "$RUNNER_TEMP/gt-light-provider-build" "$RUNNER_TEMP/gt-light-provider-bin" "$RUNNER_TEMP/gt-light-provider-private.log" "$RUNNER_TEMP/gt-light-provider-auth.py"
+          test ! -e gt-light-provider-managed && test ! -e gt-light-provider-manifest && test ! -e "$RUNNER_TEMP/gt-light-provider-staged"
+          echo GT_MANAGED_LIGHT_PROVIDER_PRIVATE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-volumetric-managed-pass-consumer-safe
+          path: ${{ runner.temp }}/gt-light-provider-safe/provider.json
+          if-no-files-found: error
+          retention-days: 7
