@@ -73,7 +73,7 @@ namespace RaftIndependentProof
                 var name=new AssemblyNameReference(Dependency,new Version(1,0,0,0));
                 var first=resolver.Resolve(name);
                 var second=resolver.Resolve(name);
-                Need(Object.ReferenceEquals(first,second) && resolver.Cached>=2,"exact_cache");
+                Need(System.Object.ReferenceEquals(first,second) && resolver.Cached>=2,"exact_cache");
                 output.Position=0;
                 using(var b=AssemblyDefinition.ReadAssembly(output,resolver.Reader()))
                     RequireConstant(b);
