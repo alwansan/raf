@@ -82,6 +82,14 @@ def census(raw, mapping, slots, signature):
                 prior_construction_multiset_exact=True)
 
 
+def optional_census(raw, mapping, slots, signature):
+    """Supplement only: never weaken or replace historical admission gates."""
+    try:
+        return census(raw,mapping,slots,signature)
+    except (ValueError,KeyError,TypeError,IndexError,OverflowError,struct.error):
+        return dict(nonclaims(),measurement_complete=False)
+
+
 class Controls(unittest.TestCase):
     def fixture(self):
         def ins(op,*a):return [(len(a)+1)<<16|op,*a]
@@ -122,6 +130,13 @@ class Controls(unittest.TestCase):
         g['total']+=1;g['unknown']+=1
         q=census(raw,m,s,g);self.assertEqual(q['constructed_pairs_by_slot']['unresolved'],1)
         self.assertEqual(q['pairs_without_recognized_direct_sample_site']['unresolved'],1)
+
+    def test_optional_valid(self):
+        args=self.fixture();self.assertEqual(optional_census(*args),census(*args))
+    def test_optional_failure_is_not_zero_measurement(self):
+        raw,*rest=self.fixture();q=optional_census(raw[:-4],*rest)
+        self.assertEqual(q,dict(nonclaims(),measurement_complete=False))
+        self.assertNotIn('recognized_sample_sites',q)
 
 
 if __name__=='__main__':unittest.main()
