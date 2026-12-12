@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_NATIVE_ARRAY_B46_SOURCE_BOUND_TARGET_DIAGNOSTIC",
+  "base": "f5acb92bb1c972bbc619d3261ea1010d2248b8b7",
+  "parallel_unity_run": 49036846739,
+  "source_blob": "5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98",
+  "workflow_blob": "9280c2811a6d171f91091e9f12fa66aa449acc87",
+  "planned_authored_controls": 14,
+  "scope": "Existing B46 source inspection shows oversized native .asset exception only class28/2800000; class187 files beyond generic4MiB reject. Test old is_texture against genuine same-instance 9 native targets and 28 source-verified slots, separately exercise strict source-bound candidate (exact GUID/fileID, native importer, single canonical root and header, exact BC3 byte extent and SHA, original shape/sampler/payload, bounded whole document). Replays exact proven native export because private files cleaned; no full B46 audit claim, no changes to B46 or generic 4MiB reader, no production integration. 14 authored synthetic controls and independent aggregate counts, cleanup. Unity A/B remains independent.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect actual legacy and candidate outcomes; only consider integrating a narrow source-bound target adapter after exact native evidence and source-linear Unity result. Full original export B46 remains separate."
+}
