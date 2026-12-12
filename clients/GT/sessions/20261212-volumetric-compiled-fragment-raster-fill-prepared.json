@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_COMPILED_FRAGMENT_RASTER_FILL",
+  "base_head": "68d61d2e0ae3576009d9d15047ffd3e84f809532",
+  "prior_abi_run": 48966401350,
+  "prior_receipt_blob": "58354f1d1943f5e0c3c3d1d48b90797c22342090",
+  "source": [
+    "tools/gt_volumetric_unity/compiled_fragment_raster_fill.py",
+    "tools/gt_volumetric_unity/original_vertex_xfb/fragment_raster_compose.py"
+  ],
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-fragment-raster-fill.yml",
+  "planned_cases": 56,
+  "planned_dimensions": [
+    128,
+    112
+  ],
+  "planned_pixels_per_image": 14336,
+  "planned_components_per_image": 57344,
+  "planned_reference_candidate_comparisons": 172032,
+  "planned_unselected_fill_arms": 3,
+  "planned_fill_cross_comparisons": 229376,
+  "planned_swapped_image_components": 57344,
+  "scope": "Exact ABI replay, independently bound static float loads within fully initialized reflected block; retain all 20 original outside-selected-member loads. Two distinct synthetic single-mip RGBA32F textures and independent nearest/clamp vs linear/repeat samplers; authored fullscreen varying-only vertex, no original vertex here; same named float4 across zero/dyadic/patterned unselected-byte fills. Unmodified actual fragment modules, repeated readback, guard, finite/component/coverage metrics, swapped image negative. Authored relocation and wrong-image controls before original acquisition. No general original or Unity runtime resource semantics, device/game, production, XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

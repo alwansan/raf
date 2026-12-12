@@ -1,0 +1,460 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_COMPILED_FRAGMENT_ABI_RESOURCE_MATCH_UNIFORM_READ_FRONTIER_OPEN",
+  "run": 48966401350,
+  "job": 150607047415,
+  "head": "68d61d2e0ae3576009d9d15047ffd3e84f809532",
+  "conclusion": "success",
+  "artifact": 16613940425,
+  "artifact_size": 2135,
+  "artifact_digest": "sha256:b0159349f31884a251d4dead7af8a1a3eedb8ae116b0e396f155ea23a035c06c",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-fragment-execution-abi-prepared.json",
+  "source_blob": "0672a81f8a360cf58ed95eab4a949f31f9b7e907",
+  "workflow_blob": "040eb6e61e99e5872aad646e80b0085dc0969a63",
+  "prior_raster_run": 48964613308,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48966401314,
+  "runner_guard_job": 150607046993,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48966401294,
+  "plan_guard_job": 150607046391,
+  "actual_observed": true,
+  "authored": {
+    "original_read": false,
+    "positive": {
+      "actual_fragment_executed": false,
+      "bounded_execution_abi_ready": true,
+      "candidate": {
+        "builtin_input_count": 0,
+        "builtin_output_count": 0,
+        "depth_replacing": false,
+        "derivative_instructions": 0,
+        "descriptors": 5,
+        "direct_edges": 2,
+        "discard_instructions": 0,
+        "early_fragment_tests": false,
+        "float4_sample_results": 2,
+        "fragment_origin_upper_left": true,
+        "output_lanes_written": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "resolved_sample_events": 2,
+        "sample_events": 2,
+        "sampled_image_constructions": 2,
+        "separate_images": 2,
+        "separate_samplers": 2,
+        "uniform_buffers": 1,
+        "unresolved_output_store_events": 0,
+        "unresolved_uniform_load_events": 0,
+        "unsupported_image_events": {},
+        "used_sample_edges": 2,
+        "user_input_ports": 1,
+        "user_output_ports": 1,
+        "function_calls": 0,
+        "output_store_events": 1,
+        "uniform_load_events": 1,
+        "sample_modes": {
+          "explicit_grad": 0,
+          "explicit_lod": 1,
+          "implicit": 1,
+          "unsupported": 0
+        }
+      },
+      "candidate_uniform": {
+        "all_uniform_loads_admitted": true,
+        "outside_selected_member_loads": 0,
+        "relative_lanes_read": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unique_bytes_read": 16
+      },
+      "fragment_numeric_equivalence_verified": false,
+      "matched_image_sampler_pairs": 2,
+      "named_resource_join_complete": true,
+      "named_uniform_join_complete": true,
+      "reference": {
+        "builtin_input_count": 0,
+        "builtin_output_count": 0,
+        "depth_replacing": false,
+        "derivative_instructions": 0,
+        "descriptors": 5,
+        "direct_edges": 2,
+        "discard_instructions": 0,
+        "early_fragment_tests": false,
+        "float4_sample_results": 2,
+        "fragment_origin_upper_left": true,
+        "output_lanes_written": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "resolved_sample_events": 2,
+        "sample_events": 2,
+        "sampled_image_constructions": 2,
+        "separate_images": 2,
+        "separate_samplers": 2,
+        "uniform_buffers": 1,
+        "unresolved_output_store_events": 0,
+        "unresolved_uniform_load_events": 0,
+        "unsupported_image_events": {},
+        "used_sample_edges": 2,
+        "user_input_ports": 1,
+        "user_output_ports": 1,
+        "function_calls": 0,
+        "output_store_events": 1,
+        "uniform_load_events": 1,
+        "sample_modes": {
+          "explicit_grad": 0,
+          "explicit_lod": 1,
+          "implicit": 1,
+          "unsupported": 0
+        }
+      },
+      "reference_uniform": {
+        "all_uniform_loads_admitted": true,
+        "outside_selected_member_loads": 0,
+        "relative_lanes_read": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unique_bytes_read": 16
+      },
+      "uniform_relative_lane_set_equal": true,
+      "named_image_sampler_pairs": [
+        {
+          "candidate_modes": {
+            "implicit": 1
+          },
+          "candidate_sample_events": 1,
+          "image_raw_type_equal": true,
+          "reference_modes": {
+            "implicit": 1
+          },
+          "reference_sample_events": 1,
+          "sample_signature_equal": true
+        },
+        {
+          "candidate_modes": {
+            "explicit_lod": 1
+          },
+          "candidate_sample_events": 1,
+          "image_raw_type_equal": true,
+          "reference_modes": {
+            "explicit_lod": 1
+          },
+          "reference_sample_events": 1,
+          "sample_signature_equal": true
+        }
+      ],
+      "sample_signatures_equal": 2
+    },
+    "status": "AUTHORED_FRAGMENT_EXECUTION_ABI_PASS",
+    "swapped_name_negative": {
+      "actual_fragment_executed": false,
+      "bounded_execution_abi_ready": true,
+      "candidate": {
+        "builtin_input_count": 0,
+        "builtin_output_count": 0,
+        "depth_replacing": false,
+        "derivative_instructions": 0,
+        "descriptors": 5,
+        "direct_edges": 2,
+        "discard_instructions": 0,
+        "early_fragment_tests": false,
+        "float4_sample_results": 2,
+        "fragment_origin_upper_left": true,
+        "output_lanes_written": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "resolved_sample_events": 2,
+        "sample_events": 2,
+        "sampled_image_constructions": 2,
+        "separate_images": 2,
+        "separate_samplers": 2,
+        "uniform_buffers": 1,
+        "unresolved_output_store_events": 0,
+        "unresolved_uniform_load_events": 0,
+        "unsupported_image_events": {},
+        "used_sample_edges": 2,
+        "user_input_ports": 1,
+        "user_output_ports": 1,
+        "function_calls": 0,
+        "output_store_events": 1,
+        "uniform_load_events": 1,
+        "sample_modes": {
+          "explicit_grad": 0,
+          "explicit_lod": 1,
+          "implicit": 1,
+          "unsupported": 0
+        }
+      },
+      "candidate_uniform": {
+        "all_uniform_loads_admitted": true,
+        "outside_selected_member_loads": 0,
+        "relative_lanes_read": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unique_bytes_read": 16
+      },
+      "fragment_numeric_equivalence_verified": false,
+      "matched_image_sampler_pairs": 2,
+      "named_resource_join_complete": true,
+      "named_uniform_join_complete": true,
+      "reference": {
+        "builtin_input_count": 0,
+        "builtin_output_count": 0,
+        "depth_replacing": false,
+        "derivative_instructions": 0,
+        "descriptors": 5,
+        "direct_edges": 2,
+        "discard_instructions": 0,
+        "early_fragment_tests": false,
+        "float4_sample_results": 2,
+        "fragment_origin_upper_left": true,
+        "output_lanes_written": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "resolved_sample_events": 2,
+        "sample_events": 2,
+        "sampled_image_constructions": 2,
+        "separate_images": 2,
+        "separate_samplers": 2,
+        "uniform_buffers": 1,
+        "unresolved_output_store_events": 0,
+        "unresolved_uniform_load_events": 0,
+        "unsupported_image_events": {},
+        "used_sample_edges": 2,
+        "user_input_ports": 1,
+        "user_output_ports": 1,
+        "function_calls": 0,
+        "output_store_events": 1,
+        "uniform_load_events": 1,
+        "sample_modes": {
+          "explicit_grad": 0,
+          "explicit_lod": 1,
+          "implicit": 1,
+          "unsupported": 0
+        }
+      },
+      "reference_uniform": {
+        "all_uniform_loads_admitted": true,
+        "outside_selected_member_loads": 0,
+        "relative_lanes_read": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unique_bytes_read": 16
+      },
+      "uniform_relative_lane_set_equal": true,
+      "named_image_sampler_pairs": [
+        {
+          "candidate_modes": {
+            "explicit_lod": 1
+          },
+          "candidate_sample_events": 1,
+          "image_raw_type_equal": true,
+          "reference_modes": {
+            "implicit": 1
+          },
+          "reference_sample_events": 1,
+          "sample_signature_equal": false
+        },
+        {
+          "candidate_modes": {
+            "implicit": 1
+          },
+          "candidate_sample_events": 1,
+          "image_raw_type_equal": true,
+          "reference_modes": {
+            "explicit_lod": 1
+          },
+          "reference_sample_events": 1,
+          "sample_signature_equal": false
+        }
+      ],
+      "sample_signatures_equal": 0
+    },
+    "validated_modules": 2,
+    "wrong_uniform_offset_rejected": true
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_fragment_executed": false,
+    "actual_unity_compiled_candidate": true,
+    "bounded_execution_abi_ready": false,
+    "candidate": {
+      "builtin_input_count": 0,
+      "builtin_output_count": 0,
+      "depth_replacing": false,
+      "derivative_instructions": 0,
+      "descriptors": 5,
+      "direct_edges": 2,
+      "discard_instructions": 0,
+      "early_fragment_tests": false,
+      "float4_sample_results": 2,
+      "fragment_origin_upper_left": true,
+      "output_lanes_written": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "resolved_sample_events": 2,
+      "sample_events": 2,
+      "sampled_image_constructions": 2,
+      "separate_images": 2,
+      "separate_samplers": 2,
+      "uniform_buffers": 1,
+      "unresolved_output_store_events": 0,
+      "unresolved_uniform_load_events": 0,
+      "unsupported_image_events": {},
+      "used_sample_edges": 2,
+      "user_input_ports": 1,
+      "user_output_ports": 1,
+      "function_calls": 0,
+      "output_store_events": 2,
+      "uniform_load_events": 1,
+      "sample_modes": {
+        "explicit_grad": 0,
+        "explicit_lod": 0,
+        "implicit": 2,
+        "unsupported": 0
+      }
+    },
+    "candidate_fragment_binary_preserved": true,
+    "candidate_uniform": {
+      "all_uniform_loads_admitted": true,
+      "outside_selected_member_loads": 0,
+      "relative_lanes_read": [
+        1
+      ],
+      "unique_bytes_read": 4
+    },
+    "device": false,
+    "exact_prior_storage_replay": true,
+    "final_output_verified": false,
+    "fragment_numeric_equivalence_verified": false,
+    "game": false,
+    "matched_image_sampler_pairs": 2,
+    "named_image_sampler_pairs": [
+      {
+        "candidate_modes": {
+          "implicit": 1
+        },
+        "candidate_sample_events": 1,
+        "image_raw_type_equal": true,
+        "reference_modes": {
+          "implicit": 1
+        },
+        "reference_sample_events": 1,
+        "sample_signature_equal": true
+      },
+      {
+        "candidate_modes": {
+          "implicit": 1
+        },
+        "candidate_sample_events": 1,
+        "image_raw_type_equal": true,
+        "reference_modes": {
+          "implicit": 1
+        },
+        "reference_sample_events": 1,
+        "sample_signature_equal": true
+      }
+    ],
+    "named_resource_join_complete": true,
+    "named_uniform_join_complete": true,
+    "original_derived_fragment_binary_preserved": true,
+    "prior_raster_run": 48964613308,
+    "prior_storage_run": 48358857319,
+    "private_names_or_payload_exported": false,
+    "production": false,
+    "reference": {
+      "builtin_input_count": 0,
+      "builtin_output_count": 0,
+      "depth_replacing": false,
+      "derivative_instructions": 0,
+      "descriptors": 5,
+      "direct_edges": 2,
+      "discard_instructions": 0,
+      "early_fragment_tests": false,
+      "float4_sample_results": 2,
+      "fragment_origin_upper_left": true,
+      "output_lanes_written": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "resolved_sample_events": 2,
+      "sample_events": 2,
+      "sampled_image_constructions": 2,
+      "separate_images": 2,
+      "separate_samplers": 2,
+      "uniform_buffers": 1,
+      "unresolved_output_store_events": 0,
+      "unresolved_uniform_load_events": 0,
+      "unsupported_image_events": {},
+      "used_sample_edges": 2,
+      "user_input_ports": 1,
+      "user_output_ports": 1,
+      "function_calls": 3,
+      "output_store_events": 1,
+      "uniform_load_events": 24,
+      "sample_modes": {
+        "explicit_grad": 0,
+        "explicit_lod": 0,
+        "implicit": 2,
+        "unsupported": 0
+      }
+    },
+    "reference_uniform": {
+      "all_uniform_loads_admitted": false,
+      "outside_selected_member_loads": 20,
+      "relative_lanes_read": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "unique_bytes_read": 16
+    },
+    "runtime_texture_binding_verified": false,
+    "sample_signatures_equal": 2,
+    "selected_ordinal": 12,
+    "status": "OBSERVED_COMPILED_FRAGMENT_EXECUTION_ABI",
+    "uniform_relative_lane_set_equal": false,
+    "validated_fragment_modules": 2
+  },
+  "interpretation": "Artifact downloaded and SHA256 verified; exact observed JSON reproduced here. Both validated fragments have 2 image/sampler pairs, 2 implicit sample events, complete named/coordinate joins, matching sample signatures, no unsupported sampling, one vec2 input and vec4 output. Reference has 24 resolved typed uniform loads, 20 outside the selected named vec4, all 4 named lanes read; Unity candidate has 1 scalar load at relative lane 1. The conservative ABI readiness gate is false; extra reads cannot be assumed dead or padding-safe. No fragment execution or pixel proof.",
+  "next": "Re-authenticate exact ABI, independently bound every admitted static float load to its declared block byte range. Execute original-derived and Unity-compiled fragment binaries unmodified with identical authored fullscreen UV vertex, two distinct single-mip float textures and independent sampler bindings, fully initialized UBO blocks and fixed named values across three different unselected-byte fills. Source-free positive relocation and swapped-image negative, repeat/guard/readback, finite exact and tolerance metrics. Filler dependence is reported, not treated as equivalence; no actual game or runtime resource semantics claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
