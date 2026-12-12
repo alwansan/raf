@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_COMPILED_VERTEX_Y_SIGN",
+  "base_head": "41de154caf825c920b96f9ce758aacaad1a1cdb5",
+  "prior_ab_run": 48962688454,
+  "prior_ab_receipt_blob": "441e9675b35dae55c07e6d5d2186525ef3a13f88",
+  "source": "tools/gt_volumetric_unity/compiled_vertex_y_sign.py",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-vertex-y-sign.yml",
+  "planned_authored_modules": 3,
+  "planned_populations": 2,
+  "planned_cases_per_population": 56,
+  "planned_fills": 2,
+  "planned_repeats": 3,
+  "planned_output_comparisons": 4032,
+  "planned_y_comparisons": 672,
+  "scope": "Original vs actual Unity compiled same-run physical-copy mapping. Exact prior raw A/B aggregate replay plus new asymmetric/zero/positive/negative matrix and vertex population. Diagnostic Y sign-bit reversal only in host comparison, no shader arithmetic changes. Independent same-block typed terminal writer census admits only exact direct load/extract-negate-store with no intervening barrier; unknowns retained. Authored unchanged/negated controls. No production fix or Unity runtime convention inferred.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

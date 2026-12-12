@@ -1,0 +1,504 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_COMPILED_VERTEX_XFB_AB_NEGATIVE_FULL_PARITY_Y_ONLY_FRONTIER",
+  "run": 48962688454,
+  "job": 150595297691,
+  "head": "41de154caf825c920b96f9ce758aacaad1a1cdb5",
+  "conclusion": "success",
+  "artifact": 16611972846,
+  "artifact_digest": "sha256:c871d3f478bba74c3f909374b0868c8ab665a5e8c63e28585b0de7298a72a73a",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-vertex-xfb-ab-prepared.json",
+  "source_blob": "73889f2d1fc83390ae229e38612d879f20530c53",
+  "workflow_blob": "d8ac64ecee236624f19240ec975ff3397ada8bc5",
+  "prior_original_run": 48960017072,
+  "prior_storage_run": 48358857319,
+  "failed_precheck_run": 48961724753,
+  "all_seven_pins_pass": true,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48962688397,
+  "runner_guard_job": 150595296368,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48962688393,
+  "plan_guard_job": 150595296586,
+  "actual_observed": true,
+  "authored": {
+    "all_validation_errors": 0,
+    "all_validation_warnings": 0,
+    "arithmetic_instructions_modified": false,
+    "basis_cases": 38,
+    "cases": 56,
+    "declared_input_components": 6,
+    "inverse_byte_identity": true,
+    "matrix_lanes": 32,
+    "mixed_cases": 18,
+    "output_comparisons_per_arm_per_fill": 1008,
+    "reference_fill_cross_arm": {
+      "basis_matches": 684,
+      "matches": 1008,
+      "mixed_matches": 324,
+      "nonfinite_pairs": 0,
+      "per_lane_matches": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ]
+    },
+    "reference_repeat_stable": true,
+    "same_float_capabilities": true,
+    "signed_zero_normalized": true,
+    "total_candidate_comparisons": 8064,
+    "vertices_per_run": 168,
+    "arms": {
+      "copy_copy": {
+        "both_fill_matches": 672,
+        "dyadic": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      },
+      "copy_transpose": {
+        "both_fill_matches": 672,
+        "dyadic": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      },
+      "transpose_copy": {
+        "both_fill_matches": 678,
+        "dyadic": {
+          "basis_matches": 228,
+          "matches": 339,
+          "mixed_matches": 111,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            3,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 228,
+          "matches": 339,
+          "mixed_matches": 111,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            3,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      },
+      "transpose_transpose": {
+        "both_fill_matches": 2016,
+        "dyadic": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      }
+    },
+    "authored_reference_oracle_matches": 2016,
+    "orientation_candidates": [
+      "transpose_transpose"
+    ],
+    "original_read": false,
+    "status": "AUTHORED_COMPILED_VERTEX_XFB_AB_PASS",
+    "validated_vulkan11_modules": 2
+  },
+  "observed": {
+    "all_validation_errors": 0,
+    "all_validation_warnings": 0,
+    "arithmetic_instructions_modified": false,
+    "basis_cases": 38,
+    "cases": 56,
+    "declared_input_components": 6,
+    "inverse_byte_identity": true,
+    "matrix_lanes": 32,
+    "mixed_cases": 18,
+    "output_comparisons_per_arm_per_fill": 1008,
+    "reference_fill_cross_arm": {
+      "basis_matches": 684,
+      "matches": 1008,
+      "mixed_matches": 324,
+      "nonfinite_pairs": 0,
+      "per_lane_matches": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ]
+    },
+    "reference_repeat_stable": true,
+    "same_float_capabilities": true,
+    "signed_zero_normalized": true,
+    "total_candidate_comparisons": 8064,
+    "vertices_per_run": 168,
+    "XAPK": false,
+    "actual_unity_compiled_candidate": true,
+    "arms": {
+      "copy_copy": {
+        "both_fill_matches": 1680,
+        "dyadic": {
+          "basis_matches": 570,
+          "matches": 840,
+          "mixed_matches": 270,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            0,
+            168,
+            168,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 570,
+          "matches": 840,
+          "mixed_matches": 270,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            0,
+            168,
+            168,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      },
+      "copy_transpose": {
+        "both_fill_matches": 672,
+        "dyadic": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      },
+      "transpose_copy": {
+        "both_fill_matches": 672,
+        "dyadic": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      },
+      "transpose_transpose": {
+        "both_fill_matches": 672,
+        "dyadic": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        },
+        "fill_cross_arm": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "zero": {
+          "basis_matches": 228,
+          "matches": 336,
+          "mixed_matches": 108,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            0,
+            0,
+            0,
+            0,
+            168,
+            168
+          ],
+          "repeat_stable": true
+        }
+      }
+    },
+    "authored_reference_oracle_matches": null,
+    "candidate_binary_unchanged": true,
+    "candidate_instruction_stream_executed": true,
+    "device": false,
+    "exact_storage_replay": true,
+    "final_output_verified": false,
+    "game": false,
+    "instrumented_copies_only": true,
+    "orientation_candidates": [],
+    "original_binary_unchanged": true,
+    "original_instruction_stream_executed": true,
+    "original_numeric_equivalence_verified": false,
+    "prior_original_run": 48960017072,
+    "prior_storage_run": 48358857319,
+    "production": false,
+    "runtime_matrix_orientation_verified": false,
+    "status": "OBSERVED_COMPILED_VERTEX_XFB_AB",
+    "synthetic_descriptor_bindings": true
+  },
+  "interpretation": "Authored control uniquely distinguishes transpose/transpose, 2016/2016. Actual Unity-compiled versus original copy/copy gives 1680/2016; every Y output differs (0/336) and the other 5 lanes each match 336/336. All other arms 672/2016 (varying only), no orientation arm full parity. All fill controls 1008/1008, repeat stable, finite and zero Vulkan validation errors/warnings. This does not prove sign inversion or physical runtime orientation. The prior compiled dependency diagnostic recorded two Position stores on compiled stage, including scalar lane 1, and one whole Position store on original. Test precise sign and store provenance; do not modify production based on hypothesis.",
+  "next": "Source-free authored positive/negative controls for exact sign inversion of Position.Y, independent typed final Position store provenance, two-fill actual copy/copy parity with exact prior counts and new asymmetric adversarial inputs. Compare observed Y against same value, negated value and W-Y alternative; require normalized bit equality and retain all mismatches. No source repair, runtime projection or full game claim until confirmed.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
