@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ORIGINAL_VERTEX_XFB",
+  "base_head": "656412b79f88e678598bd772804bf2f61e4537a4",
+  "prior_binding_run": 48959138577,
+  "prior_numeric_run": 48949238182,
+  "prior_fma_run": 48957238722,
+  "source": [
+    "tools/gt_volumetric_unity/original_vertex_xfb/replay.py",
+    "tools/gt_volumetric_unity/original_vertex_xfb/compose.py"
+  ],
+  "workflow": ".github/workflows/raft-gt-volumetric-original-vertex-xfb.yml",
+  "planned_authored_dual_descriptor_cases": 56,
+  "planned_original_cases": 56,
+  "planned_original_filler_arms": 2,
+  "planned_repeats": 3,
+  "planned_original_output_comparisons_per_arm": 1008,
+  "planned_original_total_output_comparisons": 2016,
+  "scope": "Private Xfb-only additive instrumentation, exact inverse byte identity, no arithmetic rewrite. Authored dual-descriptor sparse-set dynamic UBO transport calibration before original acquisition. Exact prior ABI/CPU certificate; two finite unused-lane fills, exact fused/split and independent host oracle, per-lane mismatch/finite/repeat classification. Validation and cleanup; publish aggregate only.",
+  "actual_observed": false,
+  "original_spirv_executed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
