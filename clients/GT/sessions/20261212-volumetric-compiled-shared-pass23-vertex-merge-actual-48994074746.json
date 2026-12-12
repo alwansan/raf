@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_PASS23_VERTEX_MERGE_COPY_COPY_Y_NORMALIZED_EXACT",
+  "run": 48994074746,
+  "job": 150695031768,
+  "head": "8fd32592a3aba02d32c9638df91f54e962cd57cf",
+  "conclusion": "success",
+  "artifact": 16624742811,
+  "artifact_size": 12809,
+  "artifact_digest": "sha256:6dfa89aab0d61d9374bfcb0d6d2fbba2aae8014dd24f1b887f6b2eb9e22cfbae",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "gt-volumetric-extra-pass-safe/linked-raster-ab.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-boundary.json",
+    "gt-linked-raster-calibration.json",
+    "gt-pass23-fragment-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-fragment-ab.json",
+    "gt-pass23-offset-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-offset-scope.json",
+    "gt-pass23-vertex-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-vertex-merge.json"
+  ],
+  "canonical_vertex_json_digest": "sha256:971e01ba42aa6601da396fa201dd7ba705463623b354d38b9c60a069b38d6799",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-vertex-merge-prepared.json",
+  "source_blob": "1249ac9c1f6f451225dcf8a8d7fd9e6a9d447691",
+  "workflow_blob": "97800decd68528420176c4fe0d6af04c466f2063",
+  "actual_observed": true,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48994074709,
+  "runner_guard_job": 150695030962,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48994074792,
+  "plan_guard_job": 150695031135,
+  "authored": {
+    "status": "AUTHORED_SHARED_PASS23_VERTEX_MERGE_PASS",
+    "negative_controls": 4,
+    "raw_orientation_candidates": [
+      "transpose_transpose"
+    ],
+    "exact_components_per_fill": 1008,
+    "exact_total": 2016
+  },
+  "observed": {
+    "status": "OBSERVED_SHARED_PASS23_VERTEX_MERGE_SCOPE",
+    "ordinals": [
+      2,
+      3
+    ],
+    "numeric_ordinals": 2,
+    "raw_exact_ordinals": 0,
+    "y_normalized_exact_ordinals": 2,
+    "exact_prior_fragment_replay": true,
+    "each_reference_ubos": 2,
+    "each_candidate_ubos": 1,
+    "each_named_matrices": 2,
+    "each_physical_lanes": 32,
+    "each_serialized_block_name_equal_count": 0,
+    "each_serialized_offset_equal_count": 1,
+    "each_candidate_typed_constant_load_path_counts": [
+      4,
+      4
+    ],
+    "each_raw_orientation_candidates": [],
+    "each_y_normalized_orientation_candidates": [
+      "copy_copy"
+    ],
+    "cases": 56,
+    "vertices_per_run": 168,
+    "components_per_vertex": 6,
+    "compared_components_per_fill": 1008,
+    "each_copy_copy_raw_matches_per_fill": 840,
+    "each_copy_copy_raw_per_lane_matches": [
+      168,
+      0,
+      168,
+      168,
+      168,
+      168
+    ],
+    "each_copy_copy_y_normalized_matches_per_fill": 1008,
+    "y_normalized_exact_total": 4032,
+    "each_reference_fill_cross_matches": 1008,
+    "each_candidate_copy_copy_fill_cross_matches": 1008,
+    "repeat_stable": true,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "xfb_inverse_identity": true,
+    "arithmetic_instructions_modified": false,
+    "linked_pass_executed": false,
+    "runtime_matrix_upload_verified": false,
+    "actual_unity_android_vulkan_candidate": true
+  },
+  "interpretation": "Verified current-turn ZIP SHA256, 12809 bytes, nine exact JSON members and canonical vertex report. Both original named vertex vs actual Unity Android modules: source two blocks, candidate one, two named matrices, 32 disjoint physical lanes, four constant typed load paths per candidate matrix. Raw copy_copy 840/1008 each fill (Y only differs); host Y-normalized unique copy_copy 1008/1008 each fill, 4032/4032 total; all repeats stable, no validation errors/warnings. Authored merged fixture transpose_transpose only, 4 negative controls. Previous exact fragment replay retained. Xfb reversible annotations, no arithmetic changes. Not actual linked raster or runtime upload proof.",
+  "next": "Execute both actual stage pairs for each pass with flexible 2/3 UBO linked raster runner, reference Binding-only reversible relocation of exactly conflicting slots, physical lane remapping by root identity. Opposite viewport sign for actual, same sign authored. FP32/half sampled format masks and non-dyadic promoted controls, synthetic textures; leave FP32 attachment until destination precision separately admitted. Exact prior vertex report replay. No pass chain, game/device claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
