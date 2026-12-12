@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_B46_DXT5NM_SEMANTIC_PARITY_ALL_53",
+  "run": 49030833866,
+  "job": 150814151852,
+  "head": "6603c724a2f269e1af70b92ab1bfd8a0184e4cbf",
+  "conclusion": "success",
+  "artifact": 16640918770,
+  "artifact_size": 2870,
+  "artifact_digest": "sha256:9bc1d7c35d29cf8119080cbfe00b46dcc122d62d69b6b99bcdeeb32ed495d95e",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "gt-b46-normal-safe.json",
+    "gt-b46-provider-reexport-safe.json",
+    "gt-b46-provenance-safe.json",
+    "gt-shared-texture-prestage-safe.json"
+  ],
+  "canonical_observed_json_digest": "sha256:0ce821721fbebfb250343ff14930c70978d10916974e48c1713b055b530cd73b",
+  "canonical_prior_json_digest": "sha256:6866c8c7f215981533bc9bacbfc0d4ab14416934370f0b840c08dbf2d5b6ccc8",
+  "canonical_provenance_json_digest": "sha256:4eaf9fbc536119638df4af318288b93781eaf40ac82c893ad49b32979eecc098",
+  "canonical_prestage_json_digest": "sha256:5ed60cb1121e6ba430e06c6fc47bc89b0d07cf63162baa2fe541204464c7f562",
+  "source_blob": "61b15f72554fcecb977d4f1b0778a0763d2308d4",
+  "workflow_blob": "77afbd7675d7300d733ee3157366a892d445fc7c",
+  "actual_observed": true,
+  "authored_controls_step_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_run": 49030833780,
+  "runner_guard_job": 150814151325,
+  "runner_guard_pass": true,
+  "plan_guard_run": 49030833782,
+  "plan_guard_job": 150814151299,
+  "plan_guard_pass": false,
+  "plan_guard_error": "source_proof_mismatch_P03_original_nonempty_bc3_layers",
+  "observed": {
+    "XAPK": false,
+    "asset_install_performed": false,
+    "asset_writes_performed": false,
+    "b46_full_pass_from_prior_not_reexecuted": true,
+    "device": false,
+    "dual_source_decoder_exact": 53,
+    "game": false,
+    "guard_relaxed": false,
+    "importer_settings": {
+      "0|3|None|1": 53
+    },
+    "independent_transform_exact": 53,
+    "normal_runtime_sampling_verified": false,
+    "normal_targets": 53,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "prior_exact": true,
+    "production": false,
+    "raw_modes": {
+      "rgb_and_alpha": 53
+    },
+    "sampler_states": {
+      "exact": 318
+    },
+    "semantic_consumer_slots": {
+      "exact_semantic_rgba": 146
+    },
+    "semantic_states": {
+      "exact_semantic_rgba": 53
+    },
+    "source_capture_batches": 1,
+    "source_capture_bytes": 86159408,
+    "source_color_space": {
+      "0": 53
+    },
+    "source_consumer_slots": 146,
+    "source_population": {
+      "0": 227,
+      "3": 53,
+      "6": 3
+    },
+    "source_provider_unchanged": true,
+    "status": "OBSERVED_B46_NORMAL_SEMANTIC_CENSUS",
+    "transformed_alpha_mismatch_pixels": 0,
+    "transformed_pixel_coordinates": 64618496,
+    "transformed_rgb_mismatch_pixels": 0,
+    "unity_executed": false,
+    "white_mesh_repair_verified": false
+  },
+  "interpretation": "Locally downloaded ZIP2870B verified SHA256, CRC and canonical SHA256 for all 4 JSON. All53 previously raw-mismatching BC3 source usage3/color space0 normal maps match exact pinned AssetRipper UnpackNormal semantics and independent integer oracle; 146 source slots, 64618496 pixel coordinates, zero RGB/alpha mismatches; 318 exact sampler fields. Importer textureType1; explicit sRGBTexture value not admitted (None), not proof of runtime linear sampling. Combined with prior230 ordinary raw-exact textures, all283 restored Texture2D top mip exports now explained; source lower mips decoded previously, no imported mip pixel or device proof. Separate plan CI failed because updated P03 counts compared against historical external-only inventory; not a normal-map failure.",
+  "next": "Restore plan guard consistency via immutable historical streamed baseline plus SHA-pinned inline receipt; preserve older snapshot and require exact combined counters. Then correct legacy full-source array recovery helpers and actual Unity/Android verification without raw normal PNG rewrites.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

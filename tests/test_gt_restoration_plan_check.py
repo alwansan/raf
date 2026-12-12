@@ -5,7 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.gt_restoration_plan_check import check, _read
+from scripts.gt_restoration_plan_check import check, _read, ARRAY_INLINE_RECEIPT
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "clients/GT/RESTORATION_PLAN.json"
@@ -35,6 +35,63 @@ class GTRestorationLedgerTests(unittest.TestCase):
         self.assertEqual(result["owner_device_water_error_count"], 42229)
         self.assertEqual(result["device_proof_workstreams"], 0)
         self.assertTrue(result["native_build_latest_result_unverified"])
+
+    def test_array_inline_correction_preserves_historical_streamed_snapshot(self):
+        s=self.state["inventory"]["source_authenticated"]["real_assetripper_export"]["original_texture_arrays"]
+        p=self.plan["workstreams"][3]["scope"]
+        self.assertEqual(s["BC3_layers_with_source_bytes"],50)
+        self.assertEqual(s["original_empty_pixel_layers"],2)
+        self.assertEqual(s["original_gpu_streamed_bytes"],69906400)
+        self.assertEqual(p["original_nonempty_bc3_layers"],52)
+        self.assertEqual(p["original_empty_layers"],0)
+        self.assertEqual(p["original_gpu_bytes"],72702656)
+        self.assertEqual(p["original_inline_bc3_layers"],2)
+        self.assertEqual(p["original_inline_gpu_bytes"],2796256)
+        self.assertFalse(self.plan["workstreams"][3]["device_verified"])
+        self.verify()
+
+    def test_array_legacy_or_fabricated_scope_rejected(self):
+        for key,value in (("original_nonempty_bc3_layers",50),("original_empty_layers",2),
+                          ("original_inline_gpu_bytes",0),("original_gpu_bytes",69906400),
+                          ("original_streamed_bc3_layers",52),("original_inline_bc3_layers",3)):
+            plan=copy.deepcopy(self.plan)
+            plan["workstreams"][3]["scope"][key]=value
+            with self.subTest(key=key),self.assertRaisesRegex(ValueError,"P03_"+key):
+                self.verify(plan=plan)
+        plan=copy.deepcopy(self.plan)
+        plan["workstreams"][3]["evidence"].remove(49029808895)
+        with self.assertRaisesRegex(ValueError,"P03_inline_evidence"):
+            self.verify(plan=plan)
+
+    def test_array_historical_snapshot_and_correction_not_mutable(self):
+        for key,value in (("BC3_layers_with_source_bytes",52),("original_empty_pixel_layers",0),
+                          ("original_gpu_streamed_bytes",72702656)):
+            state=copy.deepcopy(self.state)
+            state["inventory"]["source_authenticated"]["real_assetripper_export"]["original_texture_arrays"][key]=value
+            with self.subTest(key=key),self.assertRaisesRegex(ValueError,"P03_historical_"+key):
+                self.verify(state=state)
+        for mode in ("missing","wrong_bytes","fake_device"):
+            state=copy.deepcopy(self.state)
+            a=state["inventory"]["source_authenticated"]["real_assetripper_export"]["original_texture_arrays"]
+            if mode=="missing":del a["inline_storage_correction"]
+            elif mode=="wrong_bytes":a["inline_storage_correction"]["inline_gpu_bytes"]=0
+            else:a["inline_storage_correction"]["device_verified"]=True
+            with self.subTest(mode=mode),self.assertRaisesRegex(ValueError,"P03_inline_correction_record"):
+                self.verify(state=state)
+
+    def test_array_inline_receipt_must_be_exact_pinned_blob(self):
+        import tempfile
+        original=ROOT/ARRAY_INLINE_RECEIPT
+        with tempfile.TemporaryDirectory() as td:
+            receipt=Path(td)/"proof.json"
+            receipt.write_bytes(original.read_bytes())
+            check(self.plan,self.state,self.evidence,array_inline_receipt=receipt)
+            receipt.write_bytes(original.read_bytes()+b" ")
+            with self.assertRaisesRegex(ValueError,"P03_inline_receipt_blob"):
+                check(self.plan,self.state,self.evidence,array_inline_receipt=receipt)
+            receipt.unlink()
+            with self.assertRaisesRegex(ValueError,"unsafe_or_oversized_plan_document"):
+                check(self.plan,self.state,self.evidence,array_inline_receipt=receipt)
 
     def test_original_source_sha_or_LFS_policy_changed_rejected(self):
         for mutation in ("bad_source", "lfs_allowed", "unsafe_meta"):

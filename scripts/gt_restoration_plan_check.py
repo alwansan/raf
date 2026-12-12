@@ -7,6 +7,7 @@ publish game shaders/texture bytes, and does not certify rendered pixels.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -28,6 +29,9 @@ KNOWN_STATUSES = frozenset(("complete", "active", "blocked", "pending"))
 SOURCE_FIELDS = ("source_verified", "export_verified", "unity_verified",
                  "packaged", "device_verified")
 MAX_JSON = 256 * 1024
+ARRAY_INLINE_RECEIPT = "clients/GT/sessions/20261129-top-material-engine-context/b46-array-inline-storage-actual-49029808895.json"
+ARRAY_INLINE_BLOB = "539f87a875cc61d1ff5d80ca5ed95211051cd796"
+ARRAY_INLINE_CANONICAL = "9bd59214233e07471092b7bdb24ed5b4e9a848f9998efea018f6b65e01f49f39"
 
 
 def _object(value, label):
@@ -56,7 +60,68 @@ def _same(actual, expected, key):
         raise ValueError("source_proof_mismatch_" + key)
 
 
-def check(plan: dict, state: dict, device: dict) -> dict:
+def _array_inline_correction(arrays, receipt_path):
+    # Preserve the historic external-stream observation. Its "empty" count
+    # meant zero external stream, not an independently inspected inline vector.
+    for key, expected in (("logical_layers",52),("BC3_layers_with_source_bytes",50),
+                          ("original_empty_pixel_layers",2),("original_gpu_streamed_bytes",69906400),
+                          ("source_array_count",9),("material_refs_class187",28)):
+        _same(arrays.get(key),expected,"P03_historical_"+key)
+    r,raw=_read_bounded(receipt_path)
+    _same(hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest(),
+          ARRAY_INLINE_BLOB,"P03_inline_receipt_blob")
+    _same(r.get("run"),49029808895,"P03_inline_run")
+    _same(r.get("artifact"),16641120834,"P03_inline_artifact")
+    _same(r.get("conclusion"),"success","P03_inline_conclusion")
+    _same(r.get("artifact_digest"),"sha256:15236f96647d864ec33cf40c1a930db32357921cae36df2b10b1085abc0d1ac5","P03_inline_artifact_digest")
+    for k in ("artifact_digest_locally_verified","actual_observed","independent_aggregate_pass","private_cleanup_pass"):
+        _same(r.get(k),True,"P03_inline_"+k)
+    o=_object(r.get("observed"),"P03_inline_observed")
+    canonical=hashlib.sha256(json.dumps(o,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()
+    _same(canonical,ARRAY_INLINE_CANONICAL,"P03_inline_observed_digest")
+    _same(r.get("canonical_observed_json_digest"),"sha256:"+canonical,"P03_inline_reported_digest")
+    for k in ("device","game","production","XAPK","unity_executed","guard_relaxed","asset_install_performed"):
+        _same(o.get(k),False,"P03_inline_"+k)
+    _same(o.get("exact_full_rollback"),True,"P03_inline_rollback")
+    _same(o.get("source_exact_failed_slots"),24,"P03_inline_exact_refs")
+    e=_object(o.get("zero_source_structural_arm"),"P03_inline_arm")
+    for k in ("complete_typetree_read","inline_vector_agreement","source_pixel_equivalence_verified","geometry_verified",
+              "b46_structural_pass","existing_png_unchanged","material_pointers_unchanged"):
+        _same(e.get(k),True,"P03_inline_"+k)
+    for k in ("native_empty_verified","runtime_initialization_verified"):
+        _same(e.get(k),False,"P03_inline_"+k)
+    _same(e.get("storage_class"),"complete_inline_vector","P03_inline_storage")
+    _same(e.get("source_stream_bytes"),0,"P03_inline_source_stream")
+    _same(e.get("native_stream_bytes"),0,"P03_inline_native_stream")
+    for k,v in (("source_width",1024),("source_height",1024),("source_logical_layers",2),
+                ("source_declared_mips",11),("source_format_enum",100),("structurally_resolved_slots",20),
+                ("remaining_failed_slots",0),("remaining_failed_targets",0)):
+        _same(e.get(k),v,"P03_inline_"+k)
+    layers=e["source_logical_layers"]
+    size=layers*sum(((max(1,e["source_width"]>>m)+3)//4)*((max(1,e["source_height"]>>m)+3)//4)*16
+                    for m in range(e["source_declared_mips"]))
+    for k in ("source_pixel_bytes","source_expected_if_populated_bytes","native_inline_length",
+              "native_declared_size","typetree_declared_size"):
+        _same(e.get(k),size,"P03_inline_"+k)
+    _same(e.get("typetree_inline_fields"),{"image data":{"kind":"bytes","length":size}},"P03_inline_typetree_vector")
+    _same(e.get("source_layers_with_pixel_proof"),layers,"P03_inline_layer_proof")
+    guard=_object(e.get("full_guard_summary"),"P03_inline_B46")
+    _same(guard.get("export_texture_guid_target_integrity_verified"),True,"P03_inline_B46_integrity")
+    for k in ("device_render_verified","ready_for_build","texture_pixel_color_verified","source_export_equivalence_verified"):
+        _same(guard.get(k),False,"P03_inline_B46_"+k)
+    result={"receipt_path":ARRAY_INLINE_RECEIPT,"receipt_blob":ARRAY_INLINE_BLOB,"run":r["run"],"artifact":r["artifact"],
+            "inline_layers":layers,"inline_gpu_bytes":size,"old_streamed_layers":arrays["BC3_layers_with_source_bytes"],
+            "old_streamed_gpu_bytes":arrays["original_gpu_streamed_bytes"],"old_zero_stream_layers":arrays["original_empty_pixel_layers"],
+            "total_populated_layers":arrays["BC3_layers_with_source_bytes"]+layers,
+            "total_gpu_bytes":arrays["original_gpu_streamed_bytes"]+size,
+            "remaining_empty_layers":arrays["original_empty_pixel_layers"]-layers,
+            "source_top_mip_exact":True,"device_verified":False}
+    _same(result["total_populated_layers"]+result["remaining_empty_layers"],arrays["logical_layers"],"P03_inline_population")
+    _same(arrays.get("inline_storage_correction"),result,"P03_inline_correction_record")
+    return result
+
+
+def check(plan: dict, state: dict, device: dict, *, array_inline_receipt=None) -> dict:
     plan = _object(plan, "plan")
     state = _object(state, "state")
     device = _object(device, "device_receipt")
@@ -146,13 +211,22 @@ def check(plan: dict, state: dict, device: dict) -> dict:
     _same(rows["P04"]["scope"].get("postvendor_custom_non_dummy_docs"),
           vendor["non_dummy_custom_materials_gained"], "P04_vendor_docs")
     arrays = _object(proof["original_texture_arrays"], "arrays")
-    for key, value in [
-        ("logical_layers", arrays["logical_layers"]),
-        ("original_nonempty_bc3_layers", arrays["BC3_layers_with_source_bytes"]),
-        ("original_empty_layers", arrays["original_empty_pixel_layers"]),
-        ("material_references", arrays["material_refs_class187"]),
-        ("original_gpu_bytes", arrays["original_gpu_streamed_bytes"])]:
-        _same(rows["P03"]["scope"].get(key), value, "P03_"+key)
+    if array_inline_receipt is None:
+        array_inline_receipt=Path(__file__).resolve().parents[1]/ARRAY_INLINE_RECEIPT
+    corrected=_array_inline_correction(arrays,Path(array_inline_receipt))
+    for key,value in [
+        ("logical_layers",arrays["logical_layers"]),
+        ("original_nonempty_bc3_layers",corrected["total_populated_layers"]),
+        ("original_empty_layers",corrected["remaining_empty_layers"]),
+        ("original_streamed_bc3_layers",corrected["old_streamed_layers"]),
+        ("original_inline_bc3_layers",corrected["inline_layers"]),
+        ("material_references",arrays["material_refs_class187"]),
+        ("original_gpu_bytes",corrected["total_gpu_bytes"]),
+        ("original_streamed_gpu_bytes",corrected["old_streamed_gpu_bytes"]),
+        ("original_inline_gpu_bytes",corrected["inline_gpu_bytes"])]:
+        _same(rows["P03"]["scope"].get(key),value,"P03_"+key)
+    if corrected["run"] not in rows["P03"]["evidence"]:
+        raise ValueError("source_proof_mismatch_P03_inline_evidence")
     real = _object(state.get("proofs_20261112_chat20"), "chat20")
     r6 = rows["P06"]["scope"]
     # The device's maximum observed pass index gives only a lower bound.
