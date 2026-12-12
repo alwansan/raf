@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_B46_ONE_ORIGINAL_PROVIDER_REEXPORT",
+  "base": "22a73ee8cfb2eea231cbee971cfe8272c3f8db58",
+  "prior_run": 49022844960,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-actual-49022844960.json",
+  "prior_receipt_blob": "52e6c422f1deed6273f30f84b01c0d432e12af0b",
+  "source_blob": "eda84828ae55917779d47c795d4ced58b99d7e24",
+  "workflow_blob": "1f0441906a86bf954b97d6535f76f61edabadcec",
+  "authored_new_controls_planned": 9,
+  "retained_controls_planned": true,
+  "scope": "Fresh exact baseline first-failure replay (private prior export was deleted), then rejoin all 563 missing source material/property/target/UV edges independently of GUID across two exports. Check deferred storage/extent predicates across283 candidates. Select one missing provider by maximal bounded consumer-slot coverage, with2GiB source acquisition limit,5GiB free-disk reserve plus twice provider size,128MiB capture cap and124 ranges. Source acquisition is distinct from unchanged256MiB historical candidate gate; no guard relaxation. Authenticate whole provider and capture exact ranges in one hash-verified pass, rerun exact same exporter adding only provider, compare all old missing source identities, typed physical targets, new missing edges, exact PNG RGBA separately, lower-mip source decode. Independent aggregates and cleanup. If no provider fits report bounded stop. No production install, runtime or white mesh claim.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect result: exact old source slot resolution, remaining/new missing refs, per-target source mip and PNG parity. If nonzero verified recovery, extend only demonstrated provider intervention with unchanged B46. If no recovery inspect concrete blocker."
+}
