@@ -1,0 +1,165 @@
+{
+  "schema": "wm02-ubo-layout-boundary-source-audit-v1",
+  "date": "2026-12-12",
+  "scope": "Independent read-only audit of previously admitted actual aggregate receipts and source; new local reflection comparison controls, no new original shader execution",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_ubo_layout_boundary.py",
+    "git_blob": "3eda4ae34af92c9fa04ec80b403fffa22964ac76",
+    "sha256": "24372f702fb2f7c1f344979ee082f34c5fcc736acaeaf77acd93c47a88b5d559",
+    "bytes": 10348
+  },
+  "historical_actual_receipts": {
+    "named_stage": {
+      "run_id": 48293957752,
+      "head": "2cf814435f58cd4245a5d2e5e1fcf6b94f7acfef",
+      "blob": "364e7bb21432b896c7f996b32cf730321b099e5a",
+      "successful_steps": 17,
+      "stage_occurrences": 70,
+      "named_cb_offsets_exact": 70,
+      "reflected_offsets": 1007,
+      "not_actual_unity": true
+    },
+    "combined_stage": {
+      "run_id": 48295603748,
+      "head": "bb9abd0c474232e050b8d3342fc4a5c2bffb8aa8",
+      "blob": "3c14f0153574f253094ba6ca2f9b02f79600ee79",
+      "successful_steps": 17,
+      "paired_programs": 31,
+      "vertex_resource_names_types_exact": 31,
+      "fragment_resource_names_types_exact": 31,
+      "ubo_layout_included_in_resource_shape": false
+    },
+    "unity_case2": {
+      "run_id": 48407892448,
+      "head": "b198f6446bdad1e7aaedaaac1b9920de5f8b7912",
+      "blob": "533b4f3d89dec4668ec58a53b2924cde4b829abe",
+      "selected_pair_authenticated": true,
+      "actual_isolated_android_guest": true,
+      "white_to_black_positions": 440,
+      "stages": [
+        {
+          "stage": "Vertex",
+          "ubo_blocks": 7,
+          "unresolved_reflected_member_names": 155
+        },
+        {
+          "stage": "Fragment",
+          "ubo_blocks": 7,
+          "unresolved_reflected_member_names": 247
+        }
+      ],
+      "original_game": false
+    }
+  },
+  "audited_source": {
+    "named_stage_check": {
+      "path": "tools/white_mesh_batch/wm01_direct_multi_parameters.py",
+      "blob": "78c8af98aafd64c427837c0d8ad81decbf8d3c93",
+      "function": "stage_result",
+      "predicate": "verify_named_constant_buffers(folder,stage,buffers)"
+    },
+    "combined_resource_shape": {
+      "path": "tools/white_mesh_batch/wm01_direct_multi_pair_compose.py",
+      "blob": "03d144be26c647330c9c814fa3788141e7cc5dc9",
+      "functions": [
+        "resource_shape",
+        "combined_pair"
+      ],
+      "included_resource_kinds": [
+        "separate_images",
+        "separate_samplers",
+        "textures",
+        "images",
+        "ssbos"
+      ],
+      "ubos_included": false
+    },
+    "unity_signature": {
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_sample.py",
+      "blob": "56503957b6ec5280f50725135677690efcf0ee7a",
+      "functions": [
+        "signature",
+        "compare_modules"
+      ],
+      "signature_fields": [
+        "inputs",
+        "outputs",
+        "resources",
+        "descriptors"
+      ],
+      "descriptor_kinds": [
+        "separate_images",
+        "separate_samplers"
+      ],
+      "ubo_layout_included": false
+    },
+    "router": {
+      "path": "tools/white_mesh_batch/wm02_integrated_router.py",
+      "blob": "8486a5a2e17709c37b05093a9be3164db074ee61",
+      "functions": [
+        "prepare",
+        "measure_pass"
+      ],
+      "private_signature_used": true
+    },
+    "case2": {
+      "path": "tools/white_mesh_batch/wm02_case2_binding_inventory.py",
+      "blob": "a1cfffdf4bb30306afa7f1a446ba613b5c8bca40",
+      "function": "audit",
+      "actual_guest_selected_modules_reflected": true
+    }
+  },
+  "finding": "The 31/31 combined resource-name/type predicate and later Unity resource signature do not include UBO layouts. This is a real coverage gap, not a contradiction of the earlier receipts or proof of lost UBO values. 70/70 earlier named-CB offsets are from per-occurrence offline source reconstruction, not a post-composition or Unity UBO comparison. Case2's 402 unmatched top-level reflected names do not establish where loss happened or whether any effective binding is wrong.",
+  "local_controls": {
+    "command": "python3 tools/white_mesh_batch/wm02_ubo_layout_boundary.py controls",
+    "initial_tests": 10,
+    "final_tests": 11,
+    "passed": 11,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "source_git_blob_exact": true,
+    "scope": [
+      "same layout with name loss and descriptor relocation",
+      "ambiguous duplicate layouts not joined by coordinate or order",
+      "matrix orientation and stride",
+      "nested array/member names",
+      "unsupported or overlapping layouts",
+      "recursive types",
+      "duplicate descriptors and JSON keys",
+      "type/block extent mismatch",
+      "stage mismatch and empty population explicitly separated"
+    ],
+    "original_reflection_inputs_used": false
+  },
+  "next_private_measurement": {
+    "stage_paths": [
+      "exact named per-occurrence bound-NNNN/varying-bound.spv",
+      "exact corresponding combined/pair-NNNN/vert.spv or frag.spv",
+      "same authenticated actual selected Case2 Unity guest module"
+    ],
+    "required": "Retain and authenticate all three SPIR-V inputs for the exact same original occurrence and route in one authorized private acquisition. Use existing bounded spirv-cross reflection; compare vert and frag separately. Reject ambiguous original occurrence/route and unsupported schema. Do not export any source names, coordinates, layouts, raw bytes or reflection JSON. Aggregate only. Do not treat shape matches as identity, runtime UBO values or repair.",
+    "command": "python3 tools/white_mesh_batch/wm02_ubo_layout_boundary.py audit --stage frag --named PRIVATE/named.json --combined PRIVATE/combined.json --unity PRIVATE/unity.json",
+    "automatic_integration": false
+  },
+  "limitations": [
+    "No new private source or original SPIR-V acquisition; historical receipts contain aggregate counts only.",
+    "Narrow 32-bit scalar/vector/matrix, nested structs and one-dimensional literal arrays; reject unsupported schema, overlap, ambiguous and cyclic types. Equal shape candidates are not bindings. Empty equality explicitly flagged, not admission. File reader assumes quiescent private directory; same route provenance external.",
+    "No new original runtime, Android, raster or Vulkan execution; no original black cause or white-mesh repair proved.",
+    "Existing workflow creation restriction not retried or bypassed. No cross-branch edits, owner duplicate, production change or XAPK."
+  ],
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": []
+  },
+  "gt_readonly_head": "2e9fe6dc26e4bcd382e676a11323fe886c032a29",
+  "wm_previous_auto_control_run": 48947514936
+}
