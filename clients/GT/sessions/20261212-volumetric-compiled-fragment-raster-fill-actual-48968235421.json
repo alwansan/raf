@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_COMPILED_FRAGMENT_RASTER_FILL_BOUNDED_SYNTHETIC_EXACT_PARITY",
+  "run": 48968235421,
+  "job": 150612840988,
+  "head": "9b29d98f2ff31dbd69371175ea897ae66b4320a2",
+  "conclusion": "success",
+  "artifact": 16614870231,
+  "artifact_size": 2896,
+  "artifact_digest": "sha256:f29e30771627dae0cf10fd72f12bfb5dd35ac6d4ad38fef02f8d4bb239aea4b4",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-fragment-raster-fill-prepared.json",
+  "source_blob": "0176f90a612371f9996da0373408633c733ccd6c",
+  "compose_blob": "0a99405d574adf55124961311c83cfe625948446",
+  "workflow_blob": "11504c52e6ec7dccfcb05e16923505584f3372d3",
+  "prior_fragment_abi_run": 48966401350,
+  "prior_vertex_raster_run": 48964613308,
+  "authored_calibration_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48968235201,
+  "runner_guard_job": 150612839592,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48968235148,
+  "plan_guard_job": 150612839368,
+  "actual_observed": true,
+  "authored": {
+    "status": "AUTHORED_FRAGMENT_RASTER_FILL_PASS",
+    "original_read": false,
+    "reference_candidate": {
+      "zero": {
+        "compared_components": 57344,
+        "finite_exact_components": 57344,
+        "finite_abs_1e5_components": 57344,
+        "joint_written_pixels": 14336,
+        "write_coverage_mismatch_pixels": 0,
+        "nonfinite_pairs": 0,
+        "max_finite_abs_difference": 0,
+        "finite_squared_error": 0,
+        "per_lane_exact": [
+          14336,
+          14336,
+          14336,
+          14336
+        ]
+      },
+      "dyadic": {
+        "compared_components": 57344,
+        "finite_exact_components": 57344,
+        "finite_abs_1e5_components": 57344,
+        "joint_written_pixels": 14336,
+        "write_coverage_mismatch_pixels": 0,
+        "nonfinite_pairs": 0,
+        "max_finite_abs_difference": 0,
+        "finite_squared_error": 0,
+        "per_lane_exact": [
+          14336,
+          14336,
+          14336,
+          14336
+        ]
+      },
+      "patterned": {
+        "compared_components": 57344,
+        "finite_exact_components": 57344,
+        "finite_abs_1e5_components": 57344,
+        "joint_written_pixels": 14336,
+        "write_coverage_mismatch_pixels": 0,
+        "nonfinite_pairs": 0,
+        "max_finite_abs_difference": 0,
+        "finite_squared_error": 0,
+        "per_lane_exact": [
+          14336,
+          14336,
+          14336,
+          14336
+        ]
+      }
+    },
+    "unselected_fill_cross": {
+      "reference": {
+        "dyadic": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        },
+        "patterned": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        }
+      },
+      "candidate": {
+        "dyadic": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        },
+        "patterned": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        }
+      }
+    },
+    "swapped_image_negative": {
+      "compared_components": 57344,
+      "finite_exact_components": 0,
+      "finite_abs_1e5_components": 0,
+      "joint_written_pixels": 14336,
+      "write_coverage_mismatch_pixels": 0,
+      "nonfinite_pairs": 0,
+      "max_finite_abs_difference": 1.04095458984375,
+      "finite_squared_error": 1769.805706549727,
+      "per_lane_exact": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "distinct_finite_pixels_per_image": 7168,
+    "all_repeats_bit_exact": true,
+    "validation_errors": 0,
+    "validation_warnings": 0
+  },
+  "observed": {
+    "status": "OBSERVED_COMPILED_FRAGMENT_RASTER_FILL",
+    "cases": 56,
+    "width": 128,
+    "height": 112,
+    "pixels_per_image": 14336,
+    "components_per_image": 57344,
+    "fill_arms": [
+      "zero",
+      "dyadic",
+      "patterned"
+    ],
+    "reference_candidate": {
+      "zero": {
+        "compared_components": 57344,
+        "finite_exact_components": 57344,
+        "finite_abs_1e5_components": 57344,
+        "joint_written_pixels": 14336,
+        "write_coverage_mismatch_pixels": 0,
+        "nonfinite_pairs": 0,
+        "max_finite_abs_difference": 0,
+        "finite_squared_error": 0,
+        "per_lane_exact": [
+          14336,
+          14336,
+          14336,
+          14336
+        ]
+      },
+      "dyadic": {
+        "compared_components": 57344,
+        "finite_exact_components": 57344,
+        "finite_abs_1e5_components": 57344,
+        "joint_written_pixels": 14336,
+        "write_coverage_mismatch_pixels": 0,
+        "nonfinite_pairs": 0,
+        "max_finite_abs_difference": 0,
+        "finite_squared_error": 0,
+        "per_lane_exact": [
+          14336,
+          14336,
+          14336,
+          14336
+        ]
+      },
+      "patterned": {
+        "compared_components": 57344,
+        "finite_exact_components": 57344,
+        "finite_abs_1e5_components": 57344,
+        "joint_written_pixels": 14336,
+        "write_coverage_mismatch_pixels": 0,
+        "nonfinite_pairs": 0,
+        "max_finite_abs_difference": 0,
+        "finite_squared_error": 0,
+        "per_lane_exact": [
+          14336,
+          14336,
+          14336,
+          14336
+        ]
+      }
+    },
+    "unselected_fill_cross": {
+      "reference": {
+        "dyadic": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        },
+        "patterned": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        }
+      },
+      "candidate": {
+        "dyadic": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        },
+        "patterned": {
+          "compared_components": 57344,
+          "finite_exact_components": 57344,
+          "finite_abs_1e5_components": 57344,
+          "joint_written_pixels": 14336,
+          "write_coverage_mismatch_pixels": 0,
+          "nonfinite_pairs": 0,
+          "max_finite_abs_difference": 0,
+          "finite_squared_error": 0,
+          "per_lane_exact": [
+            14336,
+            14336,
+            14336,
+            14336
+          ]
+        }
+      }
+    },
+    "swapped_image_negative": {
+      "compared_components": 57344,
+      "finite_exact_components": 0,
+      "finite_abs_1e5_components": 0,
+      "joint_written_pixels": 14336,
+      "write_coverage_mismatch_pixels": 0,
+      "nonfinite_pairs": 0,
+      "max_finite_abs_difference": 1.031005859375,
+      "finite_squared_error": 4810.243070716155,
+      "per_lane_exact": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bounded_uniform_loads": {
+      "reference": {
+        "typed_load_events": 24,
+        "unselected_load_events": 20,
+        "selected_bytes_read": 16,
+        "unselected_bytes_read": 80,
+        "unique_bytes_read": 96,
+        "all_loads_within_initialized_block": true
+      },
+      "candidate": {
+        "typed_load_events": 1,
+        "unselected_load_events": 0,
+        "selected_bytes_read": 4,
+        "unselected_bytes_read": 0,
+        "unique_bytes_read": 4,
+        "all_loads_within_initialized_block": true
+      }
+    },
+    "distinct_finite_pixels_per_image": 256,
+    "all_repeats_bit_exact": true,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "matched_image_sampler_pairs": 2,
+    "sample_signatures_equal": 2,
+    "synthetic_textures": 2,
+    "single_mip": true,
+    "independent_sampler_states": true,
+    "exact_abi_replay": true,
+    "actual_unmodified_fragment_binaries_executed": true,
+    "actual_unity_compiled_candidate": true,
+    "diagnostic_vertex_only": true,
+    "authored_vertex_identical": true,
+    "fragment_binaries_unmodified": true,
+    "all_uniform_bytes_initialized": true,
+    "bounded_execution_abi_ready": false,
+    "uniform_relative_lane_set_equal": false,
+    "fragment_numeric_equivalence_verified": false,
+    "final_output_verified": false,
+    "runtime_texture_binding_verified": false,
+    "actual_runtime_texture_semantics_verified": false,
+    "production_fix_verified": false,
+    "raw_payload_exported": false
+  },
+  "aggregate": {
+    "reference_candidate_exact": 172032,
+    "reference_candidate_total": 172032,
+    "unselected_fill_cross_exact": 229376,
+    "unselected_fill_cross_total": 229376,
+    "swapped_image_exact": 0,
+    "swapped_image_total": 57344
+  },
+  "interpretation": "Downloaded ZIP digest checked; the compact receipt records exact aggregate observations from both safe JSON members. Unmodified original-derived and Unity-compiled fragment modules, same authored fullscreen UV vertex, all 56 synthetic cases and three fully initialized UBO fills matched exactly. All seven repeats stable and all pixels written/finite. Swapped image control differs in every component. Twenty reference extra loads (80 distinct bytes outside selected member) show no effect under these tested fills; not proof of dead reads or runtime padding safety. No original vertex+fragment linked pass yet, no actual engine resource binding, general numeric equivalence, Android or game proof.",
+  "next": "Next: authenticate and join both actual vertex/fragment module interfaces and descriptor coordinates in one pass, including stage visibility, descriptor type/count, dynamic UBO offset order, full block sizes and any cross-stage coordinate collision; require source-free positive and conflicting-coordinate controls before original acquisition. Then prepare a single isolated linked raster comparison, using unchanged binaries, synthetic matrices/vertices/textures and opposite viewport convention verified by 48964613308. Do not infer Unity runtime viewport or bindings; keep culling/depth/blend disabled initially and test wrong viewport/texture controls. Preserve separate vertex and fragment receipts, all G0–G6 open.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
