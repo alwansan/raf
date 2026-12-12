@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS_ORIGINAL_PRIVATE_HELPER_CALLER_BOUNDARY",
+  "run": 48940734676,
+  "job": 150524796872,
+  "head": "cb472940556090ee9675508f68fcc15c0c98635c",
+  "conclusion": "success",
+  "artifact": 16602656779,
+  "artifact_digest": "sha256:39a99e94a83b105f63678cfeb14e20d694b68759aad4fd7bb24591ae7dfcfd37",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-original-output-private-helper-caller-boundary-prepared.json",
+  "source_blob": "20d9de2e84928f9990321865673d732a9cf8b290",
+  "workflow_blob": "9ef9d105877895c21263844b385826410ea726ef",
+  "prior_run": 48533074048,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48940734626,
+  "runner_guard_job": 150524796812,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48940734712,
+  "plan_guard_job": 150524797013,
+  "plan_guard_tests": 11,
+  "actual_observed": true,
+  "authored": {
+    "status": "AUTHORED_PRIVATE_HELPER_CALLER_BOUNDARY_PASS",
+    "controls": 13,
+    "validated_vulkan11_modules": 13,
+    "partitions": {
+      "callee_store": {
+        "unsupported_helper": 1
+      },
+      "distinct": {
+        "exact_caller_whole_root_writer": 1
+      },
+      "join": {
+        "caller_multiple_predecessors": 1
+      },
+      "latest": {
+        "exact_caller_whole_root_writer": 1
+      },
+      "multiple_sites": {
+        "multiple_call_sites": 1
+      },
+      "no_writer": {
+        "caller_entry_without_writer": 1
+      },
+      "opaque": {
+        "opaque_instruction": 1
+      },
+      "partial": {
+        "exact_caller_whole_root_writer": 3,
+        "partial_covering_store": 1
+      },
+      "pointer_formal": {
+        "pointer_argument_barrier": 1
+      },
+      "predecessor": {
+        "caller_unconditional_predecessor": 1
+      },
+      "previous_call": {
+        "call_barrier": 1
+      },
+      "scalar": {
+        "exact_caller_whole_root_writer": 1
+      },
+      "vector": {
+        "exact_caller_whole_root_writer": 4
+      }
+    },
+    "original_read": false,
+    "original_edges_admitted": false
+  },
+  "observed": {
+    "XAPK": false,
+    "additional_memory_edges": 0,
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 62,
+    "exact_input_lanes": 2,
+    "exact_prior_replay": true,
+    "exact_writer_candidates": 3,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "count": 2,
+        "observation": {
+          "call_graph_acyclic": true,
+          "caller_block_count": 1,
+          "caller_predecessors": 0,
+          "caller_skipped": 0,
+          "decision": "exact_caller_whole_root_writer",
+          "helper_call_sites": 1,
+          "helper_prefix_exact": true,
+          "load_width": 2,
+          "pointer_arguments": 0,
+          "signature_exact": true,
+          "writer_definition": "OpLoad",
+          "writer_lane_exact": true,
+          "writer_width": 2
+        }
+      },
+      {
+        "count": 1,
+        "observation": {
+          "call_graph_acyclic": true,
+          "caller_block_count": 1,
+          "caller_predecessors": 0,
+          "caller_skipped": 3,
+          "decision": "exact_caller_whole_root_writer",
+          "helper_call_sites": 1,
+          "helper_prefix_exact": true,
+          "load_width": 4,
+          "pointer_arguments": 0,
+          "signature_exact": true,
+          "writer_definition": "OpLoad",
+          "writer_lane_exact": true,
+          "writer_width": 4
+        }
+      }
+    ],
+    "lanes": 3,
+    "loads": 2,
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "partition": {
+      "exact_caller_whole_root_writer": 3
+    },
+    "prior_edges": 60,
+    "prior_exact_uniform_lanes": 32,
+    "prior_graph_unchanged": true,
+    "prior_run": 48533074048,
+    "private_visits": 6,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_HELPER_CALLER_BOUNDARY"
+  },
+  "next": "Authenticate each exact caller whole-root store's OpLoad SSA source and lane with typed identity, exact same-function/block ordering, direct or fully resolved pointer root/path, storage and alias/writer-boundary census. Independently calibrate scalar/vector, distinct root, intervening call and unknown/dynamic pointer cases, preserve all62 diagnostic edges,32 Uniform projections and2 Input identities. No new edge or value equivalence until independent transfer evidence; Fma provenance remains separate. G0–G6 open; no game/device/XAPK.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
