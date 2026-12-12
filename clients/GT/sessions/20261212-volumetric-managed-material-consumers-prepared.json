@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_CONDITIONAL_MATERIAL_CONSUMERS",
+  "base_head": "93bfd52894b378641363e9819d44f73f946b6933",
+  "prior_run": 48982010326,
+  "prior_receipt_blob": "1f200dc6c6ee268dd575a171ce17a28e751c0004",
+  "scanner": "tools/gt_volumetric_managed_material_consumers/Program.cs",
+  "scanner_blob": "21ebdaade73cc178a1a04d76a2da0c8e1c1d648c",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-material-consumers.yml",
+  "planned_controls": 56,
+  "retained_controls": 44,
+  "new_controls": 12,
+  "scope": "Retain exact legacy, corrected and immediate aggregate replays; separate inspection mode on conditional exact Material field tokens. Anonymous draw API/pass12/other literal/unresolved, Material receiver API family incl shader setter, CopyPropertiesFromMaterial, keyed SetTexture/Float/Int/Vector/Color/Matrix/other, keyword change, other receiver and nonreceiver argument calls. Property key origin partition literal string, direct PropertyToID(string), int literal, same-owner int field, unknown; distinct counts only. No raw names, values, original DLL execution, runtime field contents, native binding, scene, full signature resolution, production/game/device/XAPK. Actual CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
