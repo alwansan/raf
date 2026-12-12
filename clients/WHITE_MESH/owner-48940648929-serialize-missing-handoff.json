@@ -1,0 +1,138 @@
+{
+  "schema": "wm02-owner-readonly-serialize-missing-handoff-v1",
+  "date": "2026-12-12",
+  "scope": "Read-only original owner result and pinned upstream source audit; not Case2 execution or owner patch.",
+  "actual": {
+    "run": 48940648929,
+    "job": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "conclusion": "failure",
+    "successful_steps": 33,
+    "nominal_continue_on_error_step": 26,
+    "first_failed_step": 27,
+    "guest_step": 29,
+    "guest_skipped": true,
+    "publish_success": true,
+    "cleanup_success": true,
+    "artifact": {
+      "id": 16610576875,
+      "bytes": 4825,
+      "digest": "sha256:3d96f67f0ddd5b35e5b0708b1ebc22f31a1318a6866717cfe3be532345f3eebb",
+      "zip_opened": false,
+      "log_api_id_size_agree": true
+    },
+    "safe_logged_diagnostics": {
+      "scene_census": {
+        "actual": 44439,
+        "matched": 44439,
+        "depth": 8,
+        "duplicates": 0,
+        "roots": 1
+      },
+      "sdk_changed_script_pointers": 218,
+      "compiler_error_codes": {},
+      "editor_exit": 1,
+      "last_expected_checkpoint": "BUILD_COPY_TARGET",
+      "prebuild": true,
+      "postbuild": false,
+      "android_native_result_success": false,
+      "exact_receiver_plan": true,
+      "exact_receiver_annotation": true,
+      "receiver_seen_phases": [
+        "callback",
+        "source",
+        "assembly_path",
+        "read_assembly",
+        "target_fingerprint",
+        "other_snapshot",
+        "insert",
+        "write"
+      ],
+      "receiver_callback_failure": {
+        "phase": "write",
+        "kind": "IOException"
+      },
+      "receiver_io_seen_phases": [
+        "serialize"
+      ],
+      "receiver_io_failure": {
+        "phase": "serialize",
+        "category": "missing",
+        "hresult": "80070002"
+      },
+      "receiver_storage_count": 0,
+      "receiver_cleanup_failure_count": 0,
+      "exact_receiver_weave": false,
+      "exact_receiver_final": false,
+      "exact_receiver_applied": false,
+      "original_menu_handler_executed": false
+    }
+  },
+  "source": {
+    "original_weaver": {
+      "path": "clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs",
+      "blob": "a355930076d59e8acf1ca0ad3c1215bfb56db77a",
+      "lines": "221–281,313–339,385–433",
+      "observations": "ExceptionKind collapses all IOException subtypes; IoKind missing requires FileNotFoundException or DirectoryNotFoundException after earlier categories. ReaderParameters Deferred/InMemory/ReadSymbols=false no explicit AssemblyResolver. asm.Write(buffer) after serialize and before Persist/space/create. Thus failure localized to serialization scope, not the subsequent output-persistence operations."
+    },
+    "workflow": {
+      "blob": "ac1830cf3f502fbf94d2a5c1cd5c6da1a8ebdb90",
+      "unity_package_pin": "com.unity.nuget.mono-cecil@1.10.2"
+    },
+    "package_mirror": {
+      "repo": "needle-mirror/com.unity.nuget.mono-cecil",
+      "ref": "1.10.2",
+      "readme_blob": "b10b0a41a0ec425ff91c2cdb8f8ae6b42d9e8b03",
+      "declared_cecil_version": "0.10.0",
+      "note": "README version declaration, not binary disassembly or proof of identical package DLL implementation"
+    },
+    "upstream": {
+      "repo": "jbevain/cecil",
+      "ref": "0.10",
+      "base_resolver_blob": "97eb4cc20e8fdf1f39081a51c5923b4b49f18719",
+      "writer_blob": "8b2124ab65fc448521ab94d9112afbc8c4750d03",
+      "reader_blob": "db98f448e0ba1485bf13addf5abbc9cab920aed8",
+      "module_blob": "0960f29b35dfda5785f7652a8ec60fb4d47c34d8",
+      "metadata_resolver_blob": "26c4e16d79faeccaff39b677f57d2eefce7703c7",
+      "observations": [
+        {
+          "route": "external constant/enum dependency resolution",
+          "source": "AssemblyWriter.cs:1838–1899; MetadataResolver.cs:88–101; BaseAssemblyResolver.cs:40,104,172",
+          "detail": "Non-null constant with ElementType.None calls CheckedResolve; metadata resolver routes AssemblyNameReference to assembly resolver. AssemblyResolutionException inherits FileNotFoundException; default explicit search directories . and bin plus normal framework/GAC fallbacks. A missing exact dependency can be classified as generic IOException/missing by current owner gate."
+        },
+        {
+          "route": "deferred secondary module load",
+          "source": "AssemblyWriter.cs:1063–1115; AssemblyReader.cs:637–666",
+          "detail": "assembly.Modules.Count can read manifest File rows with metadata from adjacent files. Multi-module writing can involve external files, even when main output is a MemoryStream."
+        },
+        {
+          "route": "linked resource hash read",
+          "source": "AssemblyWriter.cs:1171–1225",
+          "detail": "Non-NET_CORE linked resource with absent hash can cause file hashing during writer. No observed original module or resource census."
+        },
+        {
+          "route": "custom attribute qualification",
+          "source": "AssemblyWriter.cs:89,2170–2205,3006–3012; AssemblyReader.cs:266–280",
+          "detail": "Deferred writer uses resolve_attributes:false, unresolved attribute blob copied rather than universally resolved. Resolved enum values may require resolution, but do not assume attributes are the cause."
+        }
+      ]
+    }
+  },
+  "proposed_owner_next": [
+    "Do not blind-rerun or change storage bound. First add safe allowlisted subtype classification with AssemblyResolutionException before FileNotFoundException and DirectoryNotFoundException; record only bounded category, not reference name/path/exception message.",
+    "On a source-free fixture with exact Unity package and separate dependency assembly, serialize a method/field with non-null constant typed as external enum; intentionally remove dependency or exact resolver directory, classify actual failure, then restore exact dependency and require byte/IL parity. This tests an upstream source-derived route, not proof original has that cause.",
+    "If exact resolver miss is confirmed, use only authenticated existing Android build-report assembly locations and exact assembly identity checks; fail closed on missing or ambiguous candidate. Do not substitute editor DLLs or arbitrary versions. If another missing-file subtype, distinguish module/linked-resource presence counts and missing counts using private bounded inspection; no raw names exported.",
+    "Retain all exact target and ordered other-body snapshot checks, atomic replacement, original build and same-run guest gates. Owner decides and implements on own branch."
+  ],
+  "claims": {
+    "confirmed_serialization_failure": true,
+    "missing_subtype_exact": false,
+    "dependency_resolution_root_cause_proven": false,
+    "original_disk_full_proven": false,
+    "game_runtime": false,
+    "white_mesh_repair_verified": false,
+    "actual_new_case2_result": false,
+    "XAPK": false
+  },
+  "decision": "Only WM evidence/handoff and restore updated; no owner branch writes, no original rerun, no workflow activation, no newly executed fixture."
+}
