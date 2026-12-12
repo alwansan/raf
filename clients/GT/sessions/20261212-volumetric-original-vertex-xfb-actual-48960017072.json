@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS_ORIGINAL_INSTRUMENTED_VERTEX_XFB_BOUNDED_SYNTHETIC",
+  "run": 48960017072,
+  "job": 150586806669,
+  "head": "222fd16bb3f0e496481f99d4053c3d86bce5b319",
+  "conclusion": "success",
+  "artifact": 16609879744,
+  "artifact_digest": "sha256:d3a898f6b922cdfe1630db620ff44b967346dbc6caee90f2e3aff05a85d05076",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-original-vertex-xfb-prepared.json",
+  "source_blob": "6fdf462e26d65a6f72ae884dac08ed21d556568d",
+  "compose_blob": "be7872e89870634d2b6d2f9f931f5d0cda29be",
+  "workflow_blob": "cda9b58c9a02b35e89862594b036555a5edca011",
+  "prior_binding_run": 48959138577,
+  "prior_numeric_run": 48949238182,
+  "prior_fma_run": 48957238722,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48960017064,
+  "runner_guard_job": 150586806203,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48960016983,
+  "plan_guard_job": 150586806466,
+  "actual_observed": true,
+  "authored": {
+    "accepted_cancellation_variants": 3,
+    "capabilities": {
+      "cpu_vulkan": true,
+      "denorm_flush_float32_supported": false,
+      "denorm_preserve_float32_supported": false,
+      "rte_float32_supported": true,
+      "signed_zero_inf_nan_float32_supported": true,
+      "transform_feedback": true,
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    "cases": 56,
+    "comparisons": 1008,
+    "dual_descriptor_transport": true,
+    "fused_oracle_matches": 1005,
+    "guard_bytes_intact": true,
+    "original_read": false,
+    "repeat_stable": true,
+    "sparse_set_layout": true,
+    "status": "AUTHORED_DUAL_DESCRIPTOR_XFB_PASS",
+    "vertices": 168,
+    "xfb_inverse_identity": true
+  },
+  "observed": {
+    "XAPK": false,
+    "arithmetic_instructions_modified": false,
+    "arms": {
+      "dyadic": {
+        "capabilities": {
+          "cpu_vulkan": true,
+          "denorm_flush_float32_supported": false,
+          "denorm_preserve_float32_supported": false,
+          "rte_float32_supported": true,
+          "signed_zero_inf_nan_float32_supported": true,
+          "transform_feedback": true,
+          "validation_errors": 0,
+          "validation_warnings": 0
+        },
+        "categories": {
+          "common": 1008,
+          "fused_only": 0,
+          "nonfinite": 0,
+          "outside_models": 0,
+          "split_only": 0
+        },
+        "fused_model_matches": 1008,
+        "guard_bytes_intact": true,
+        "per_lane": [
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          }
+        ],
+        "repeat_stable": true,
+        "split_model_matches": 1008
+      },
+      "zero": {
+        "capabilities": {
+          "cpu_vulkan": true,
+          "denorm_flush_float32_supported": false,
+          "denorm_preserve_float32_supported": false,
+          "rte_float32_supported": true,
+          "signed_zero_inf_nan_float32_supported": true,
+          "transform_feedback": true,
+          "validation_errors": 0,
+          "validation_warnings": 0
+        },
+        "categories": {
+          "common": 1008,
+          "fused_only": 0,
+          "nonfinite": 0,
+          "outside_models": 0,
+          "split_only": 0
+        },
+        "fused_model_matches": 1008,
+        "guard_bytes_intact": true,
+        "per_lane": [
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          {
+            "common": 168,
+            "fused_only": 0,
+            "nonfinite": 0,
+            "outside_models": 0,
+            "split_only": 0
+          }
+        ],
+        "repeat_stable": true,
+        "split_model_matches": 1008
+      }
+    },
+    "cases": 56,
+    "device": false,
+    "device_float_controls_verified": false,
+    "exact_host_rational_parity": true,
+    "exact_prior_binding_replay": true,
+    "fill_cross_arm_bit_matches": 1008,
+    "final_output_verified": false,
+    "game": false,
+    "input_identities": 5,
+    "instrumented_copy_executed": true,
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_instruction_stream_executed": true,
+    "original_shader_mutated": false,
+    "output_comparisons_per_arm": 1008,
+    "output_lanes": 6,
+    "prior_binding_run": 48959138577,
+    "prior_fma_run": 48957238722,
+    "prior_numeric_run": 48949238182,
+    "production": false,
+    "rebuilt_shader_compared": false,
+    "repeats": 3,
+    "runtime_descriptor_binding_verified": false,
+    "runtime_vertex_binding_verified": false,
+    "signed_zero_normalized": true,
+    "status": "OBSERVED_ORIGINAL_INSTRUMENTED_VERTEX_XFB",
+    "synthetic_vertex_and_descriptor_bindings": true,
+    "total_output_comparisons": 2016,
+    "uniform_identities": 32,
+    "unmodified_binary_executed": false,
+    "vertices_per_arm": 168,
+    "xfb_inverse_identity": true
+  },
+  "interpretation": "All 2016 observed finite normalized binary32 lanes equal both CPU models; this original 56-case population does not discriminate rounding modes. Changing unused bytes from zero to 0.125 made no observed difference. Only an instrumented copy of the original vertex instruction stream executed; not a full player, Android, final pixel or universal equivalence claim.",
+  "next": "Compare the isolated exact original-derived ordinal12 vertex instruction stream to the actual Android Vulkan shader-only Unity-compiled hybrid vertex stage. Re-authenticate the two named square matrix storage candidates and calibrated descriptor words; test all four per-matrix physical-copy/transpose hypotheses across asymmetric basis and mixed vectors with both unused-byte fills. Require authored orientation discrimination before acquiring original data. Do not alter original or rebuilt arithmetic or production; preserve all observed mismatches.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
