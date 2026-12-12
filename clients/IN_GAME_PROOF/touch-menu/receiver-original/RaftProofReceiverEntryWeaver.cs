@@ -224,6 +224,7 @@ namespace RaftIndependentProof
             if(e is ArgumentException)return "ArgumentException";
             if(e is InvalidOperationException)return "InvalidOperationException";
             if(e is KeyNotFoundException)return "KeyNotFoundException";
+            if(e is AssemblyResolutionException)return "AssemblyResolutionException";
             if(e is UnauthorizedAccessException)return "UnauthorizedAccessException";
             if(e is IOException)return "IOException";
             if(e is NotSupportedException)return "NotSupportedException";
@@ -266,6 +267,7 @@ namespace RaftIndependentProof
         }
         static string IoKind(Exception e)
         {
+            if(e is AssemblyResolutionException)return "assembly_resolution";
             if(e is UnauthorizedAccessException)return "access";
             if(!(e is IOException))return "non_io";
             // Only bounded classifications; never emit the original message.
@@ -380,9 +382,11 @@ namespace RaftIndependentProof
             string path=GetPlayerAssembly(report);
             string temp=path+".raft-entry.tmp";
             Need(!File.Exists(temp),"temporary_exists");
+            RaftProofCecilSiblingResolver resolver=null;
             try
             {
-                var read=new ReaderParameters{InMemory=true,ReadingMode=ReadingMode.Deferred,ReadSymbols=false};
+                resolver=new RaftProofCecilSiblingResolver(path);
+                var read=resolver.Reader();
                 string prior;
                 string[] other;
                 Stage("read_assembly");
@@ -437,6 +441,12 @@ namespace RaftIndependentProof
             }
             finally
             {
+                if(resolver!=null)
+                {
+                    Debug.Log("RAFT_RECEIVER_RESOLVER_STATS run="+plan.run+resolver.SafeCounts());
+                    try{resolver.Dispose();}
+                    catch(Exception){Debug.LogError("RAFT_RECEIVER_WEAVE_CLEANUP_FAILURE run="+plan.run);}
+                }
                 if(File.Exists(temp))
                 {
                     try{File.Delete(temp);}
