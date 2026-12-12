@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-13",
+  "conclusion": "success",
+  "artifact_digest_locally_verified": true,
+  "actual_observed": true,
+  "authored_controls_step_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "status": "ACTUAL_P03_SOURCE_LINEAR_STRICT_EDITOR_AND_ANDROID_BUNDLE_PARITY",
+  "run": 49036846739,
+  "job": 150833629142,
+  "head": "f5acb92bb1c972bbc619d3261ea1010d2248b8b7",
+  "artifact": 16644140313,
+  "artifact_size": 2508,
+  "artifact_digest": "sha256:a2aa258d6cdeaf35a1c919e57de2b6b8f5069c73d5016abd8eb55837975ae883",
+  "canonical_observed_json_digest": "sha256:77464aa906b8cf350dab376d520eda9d5f627eed616e82c0efa7757afc834cc7",
+  "artifact_members": {
+    "gt-p03-ab-safe.json": "77464aa906b8cf350dab376d520eda9d5f627eed616e82c0efa7757afc834cc7",
+    "gt-p03-ab-stage-safe.json": "0c9df63e6e4bba7cd5397f70a5fb4f14c5eca80f692bce866125c9f321661007",
+    "gt-p03-ab-settings-safe.json": "adbea599c39d1c04579d5f5290215247f5ff3d7fefd1bc9f589053cbbc4efc1c",
+    "gt-p03-native-safe.json": "e847614880b9c65fdaef7de5860489d0951be164e605e71c3d8561fee0482988",
+    "gt-p03-native-stage-safe.json": "5de05cf913c9e7863d9f44c4e89450151171add4d72fb8906db3638d61d2a4a2"
+  },
+  "source_blob": "5c107a536f18b342a08357b9defc0fc1d1f6de80",
+  "editor_blob": "d68f131a10744a26f273d3168bae5107fc991a21",
+  "workflow_blob": "04008b66dc34d7a514bfd5aeba1638bc6ebac8c9",
+  "runner_guard_run": 49036846545,
+  "runner_guard_job": 150833628010,
+  "runner_guard_pass": true,
+  "plan_guard_run": 49036846518,
+  "plan_guard_job": 150833628045,
+  "plan_guard_pass": true,
+  "observed": {
+    "XAPK": false,
+    "api_format_recovered": 5,
+    "api_format_regressed": 0,
+    "baseline": {
+      "active_color_space": 0,
+      "all_strict_exact": false,
+      "api_format_transitions": {
+        "100->101": 5,
+        "101->101": 4
+      },
+      "counts": {
+        "api_format_exact": 4,
+        "depth_exact": 9,
+        "dimensions_exact": 9,
+        "height_exact": 9,
+        "identity_exact": 9,
+        "mips_exact": 9,
+        "sampler_fields_exact": 54,
+        "strict_exact": 4,
+        "width_exact": 9
+      },
+      "diagnostic_bundle_built": false,
+      "graphics_device_type": 17,
+      "player_color_space": 0,
+      "readable": {
+        "readable_arrays": 1,
+        "readable_bytes_exact": 0,
+        "readable_subresources_compared": 0,
+        "readable_subresources_exact": 0
+      },
+      "serialized_format_transitions": {
+        "100->101": 5,
+        "101->101": 4
+      }
+    },
+    "baseline_reproduces_shape_format_rejection": true,
+    "device": false,
+    "distinct_color_space_intervention": true,
+    "exact_native_asset_bytes_unchanged": true,
+    "full_game_materials_imported": false,
+    "game": false,
+    "game_player_built": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "phase": "complete",
+    "production": false,
+    "settings_byte_changes": 1,
+    "source_linear": {
+      "active_color_space": 1,
+      "all_strict_exact": true,
+      "api_format_transitions": {
+        "100->100": 5,
+        "101->101": 4
+      },
+      "counts": {
+        "api_format_exact": 9,
+        "depth_exact": 9,
+        "dimensions_exact": 9,
+        "height_exact": 9,
+        "identity_exact": 9,
+        "mips_exact": 9,
+        "sampler_fields_exact": 54,
+        "strict_exact": 9,
+        "width_exact": 9
+      },
+      "diagnostic_bundle_built": true,
+      "graphics_device_type": 17,
+      "player_color_space": 1,
+      "readable": {
+        "readable_arrays": 1,
+        "readable_bytes_exact": 2796256,
+        "readable_subresources_compared": 22,
+        "readable_subresources_exact": 22
+      },
+      "serialized_format_transitions": {
+        "100->100": 5,
+        "101->101": 4
+      }
+    },
+    "source_linear_bundle": {
+      "arrays": 9,
+      "byte_multiset_ignore_format_exact": true,
+      "exact_full_inventory": 9,
+      "exact_full_multiset": true,
+      "exact_shape_format_payload": 9,
+      "exact_shape_payload_ignore_format": 9,
+      "exact_shape_payload_sampler_ignore_format": 9,
+      "payload_bytes": 72702656
+    },
+    "status": "OBSERVED_P03_ARRAY_COLOR_SPACE_AB",
+    "strict_editor_and_bundle_parity": true
+  },
+  "interpretation": "Local ZIP2508B verified SHA256/CRC and all5 canonical members. Controlled identical source assets, original B04-authenticated Linear one-byte ProjectSettings change and fresh import. Gamma converts all five BC3 SRGB enum100 to101 in both API and SerializedObject, four UNorm remain exact; geometry/identity/sampler already exact all9. Linear restores all9 exact, 1 readable inline array22/22 subresources2796256B exact. Eight unreadable arrays not CPU-read. Actual isolated Unity Android AssetBundle original payload+format+shape+sampler full multiset exact all9/72702656B, not device GPU or game. All copied asset/meta bytes unchanged. No format waiver."
+}

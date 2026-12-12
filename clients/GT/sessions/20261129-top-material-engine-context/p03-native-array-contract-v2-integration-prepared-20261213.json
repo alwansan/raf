@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_NATIVE_ARRAY_CONTRACT_V2_OPT_IN",
+  "base": "705bdac81ad4158c7f3ae550b9c39d098c9fcabc",
+  "source_blob": "205e99f5c79b16bc280cae67086310610c88d713",
+  "editor_blob": "14a55f068622b836f74ec769d508b0398696b824",
+  "workflow_blob": "958818a90870e0ab9a35299484fee412f1ad8b73",
+  "prior_linear_receipt_blob": "7c6c33373f3439f43449e6f679f893f68ca61f75",
+  "prior_b46_receipt_blob": "779fc61055c346e20370df7b9535e8e93d3b5d5f",
+  "planned_controls": 7,
+  "scope": "Opt-in standalone contract producer consumes same interfaces as future full build: pristine all82 owners, SHA-pinned provider ranges same-read, complete native+typetree inline/source join, exact class187 native asset/meta/GUID and all28 original material PPtr/UV slots, all52 populated layers and 72702656 bytes/572 private subresource SHA digests, source-authenticated Linear. Writes private V2 contract at existing Editor contract path in disposable project; no changes to V1 producer, B46, current Editor guard or full workflow. Compare new contract to prior independent native export contract, stage pristine 9-array-only Unity project and explicit pre-import source-linear settings, execute new V2 guard on Android target, no bundle or player repeat. Actual CI required; preserve device and game unverified. Next real Android Vulkan sampling, then review production integration.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
