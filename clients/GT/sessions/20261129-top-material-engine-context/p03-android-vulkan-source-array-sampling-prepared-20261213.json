@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ANDROID_VULKAN_ORIGINAL_BC3_SOURCE_ARRAY_SAMPLING",
+  "base": "93b090eca2e98b8ab0809e8ad3be9c8cba672505",
+  "source_blob": "4e2e299236cf23739f284b3baf767a2e74bf62b0",
+  "native_c_blob": "325915a4891fcce432230b1178cddc823c5f8d23",
+  "compute_shader_blob": "9ffa55668173fab4d70a6b3a5b4c63604871dfa7",
+  "guest_shell_blob": "b485e1b039316ce1dc6bf7b6f5d2661ea22c5af5",
+  "workflow_blob": "35544e2ab74ee28f6b1e2988fa3d93567025025b",
+  "prior_contract_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-contract-v2-actual-49039601969.json",
+  "prior_contract_receipt_blob": "e81b2dbccda74d52baa70f12016125b7d5179f81",
+  "lab_readonly_base": {
+    "commit": "1f20f39f2e967bef193892d22e523ef42a7aedf8",
+    "c_blob": "fe5fbeb33176d9d4f72d851c9ec492d81c494a8e",
+    "shell_blob": "84ea847b00dc2f10cbce80d68492ac508171c769",
+    "actual_authored_bc3_array_run": 46829177501,
+    "actual_authored_backend_run": 46827847902
+  },
+  "planned": {
+    "arrays": 9,
+    "layers": 52,
+    "subresources": 572,
+    "raw_bytes": 72702656,
+    "raw_guard_bytes": 9152,
+    "samples_per_pass": 7748,
+    "sample_passes": 2,
+    "sample_guard_words_per_pass": 2288,
+    "authored_controls": 8
+  },
+  "scope": "Reauthenticate all82 original owners and three stream providers via unchanged proven V2 CPU source recovery, private exact BC3 payloads. Android API35 x86_64 Vulkan lavapipe KVM guest direct BC3 SRGB/UNORM source upload into 9 real 2D-array VkImages full 11 mips each, all compressed bytes GPU transfer back with 16 guard bytes per subresource, independent host exact check. 4x4 sparse integer texelFetch grid per subresource (2x2 and1x1 for tiny mips), two independent submissions and exact repeated output, per-output guards, independent Pillow BC3 and explicit sRGB linear byte oracle; report exact and diagnostic <=2 RGB/<=1 alpha counts separately, do not imply exact or tolerance admission. No Unity bundle loaded, no original filtering/sampler gradients/runtime binding, no physical Adreno/device or game, no APK/XAPK; private guest inputs and all readbacks deleted before safe aggregate upload. Read-only QA source adapted, no QA branch writes. CI required.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Poll actual guest capability/transfer/sample result; if diagnostic discrepancy, identify format/component populations and continue; never infer physical GPU or in-game equivalence."
+}

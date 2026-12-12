@@ -1,0 +1,141 @@
+name: GT P03 original BC3 array direct Android Vulkan sampling (emulator)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-android-array-sampling.yml
+      - tools/gt_p03_android_array/**
+      - scripts/gt_p03_android_array_sampling.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-p03-android-array-sampling-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-storage:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_top_engine_cohort_payload
+            tools/gt_p03_android_array
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Verify exact existing receipt, helper pins and authored negative controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-array-inline-storage-actual-49029808895.json)" = 539f87a875cc61d1ff5d80ca5ed95211051cd796
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-array-ledger-correction-actual-49031816377.json)" = dd4caf798e6bcfe717a662439656b7a86866fd94
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object --no-filters -- scripts/gt_bc3_array_layout.py)" = b3b0f47748604e095b13013c5c6354f088d87ff1
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_layers.py)" = f9753824646fd512b55a7cacd798f89f67c15c28
+          test "$(git hash-object --no-filters -- scripts/gt_validate_bc3_array_slice_order.py)" = a2a5c421a7794a7a3c1a7805da0685d5b5e8af9d
+          test "$(git hash-object --no-filters -- scripts/gt_compare_original_bc3_to_flipbook_pixels.py)" = 74c305ead87b75586afc8e689912a0b34795a055
+          test "$(git hash-object --no-filters -- scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
+          python3 -B -m scripts.gt_recover_original_array_storage_v2 --selftest
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-contract-v2-actual-49039601969.json)" = e81b2dbccda74d52baa70f12016125b7d5179f81
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.c)" = 325915a4891fcce432230b1178cddc823c5f8d23
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.comp)" = 9ffa55668173fab4d70a6b3a5b4c63604871dfa7
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/guest.sh)" = b485e1b039316ce1dc6bf7b6f5d2661ea22c5af5
+          test "$(git hash-object --no-filters -- scripts/gt_p03_android_array_sampling.py)" = 4e2e299236cf23739f284b3baf767a2e74bf62b0
+          bash -n tools/gt_p03_android_array/guest.sh
+          python3 -B -m scripts.gt_p03_android_array_sampling --selftest
+      - name: Checkout only immutable original ZIP2 manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Authenticate 82 original owners and recover all nine complete array payloads
+        run: |
+          set -euo pipefail
+          timeout 3000s python3 -B -m scripts.gt_recover_original_array_storage_v2 \
+            --zip2-checkout zip2-original --work "$RUNNER_TEMP/gt-p03-source-storage" \
+            --out "$RUNNER_TEMP/gt-p03-storage-safe.json"
+      - name: Independently verify exact mixed source extent and full subresource decode census
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-storage-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P03_MIXED_SOURCE_ARRAY_STORAGE" and q["phase"]=="complete"
+          assert q["authenticated_owners"]==82 and q["authenticated_owner_bytes"]==819595355
+          assert q["storage_arrays"]=={"stream":8,"inline":1} and q["storage_layers"]=={"stream":50,"inline":2}
+          assert q["storage_payload_bytes"]=={"stream":69906400,"inline":2796256}
+          assert q["private_stage_arrays"]==9 and q["private_stage_bytes"]==sum(q["storage_payload_bytes"].values())==72702656
+          assert 1<=q["selected_stream_providers"]<=8 and 0<q["selected_stream_provider_bytes"]<=4*1024**3
+          assert q["format_counts"]=={"100":5,"101":4}
+          assert q["source_slice_order"]["slice_major_exact"]==9 and 0<=q["source_slice_order"]["mip_major_exact"]<9
+          assert q["subresources_by_storage"]=={"stream":550,"inline":22}
+          c=q["decoder_counts"]
+          assert c["top_layers"]==52 and c["mips"]==572 and c["lower_mips"]==520
+          assert c["raw_orientation"]+c["vertical_flip"]==572
+          assert c["pixels"]==52*sum(max(1,1024>>m)**2 for m in range(11))
+          assert q["source_top_layer_decoder_parity"] and q["all_source_bc3_mip_decoder_parity"] and q["all_source_storage_authenticated"]
+          for k in ("export_png_parity_verified_in_this_run","unity_import_verified","device_verified","original_payloads_published","original_identifiers_published","production","game","XAPK"):assert q[k] is False
+          print("GT_P03_MIXED_SOURCE_STORAGE_INDEPENDENT_PASS")
+          PY
+      - name: Prepare private exact original BC3 guest inputs
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p03_android_array_sampling --phase prepare --stage "$RUNNER_TEMP/gt-p03-source-storage/payloads" --private "$RUNNER_TEMP/gt-p03-android-private"
+      - name: Execute direct Vulkan upload, raw roundtrip and repeated sparse texelFetch in Android
+        run: |
+          set -euo pipefail
+          timeout -k 30s 2400s bash tools/gt_p03_android_array/guest.sh "$RUNNER_TEMP/gt-p03-android-private"
+      - name: Independently compare GPU readback and CPU BC3 oracle for every subresource
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p03_android_array_sampling --phase verify --stage "$RUNNER_TEMP/gt-p03-source-storage/payloads" --private "$RUNNER_TEMP/gt-p03-android-private" --out "$RUNNER_TEMP/gt-p03-android-array-safe.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-android-array-safe.json").read_text());c=q["counts"]
+          assert q["status"]=="OBSERVED_P03_ANDROID_VULKAN_SOURCE_ARRAY_SAMPLING"
+          assert q["arrays"]==9 and q["layers"]==52 and c["subresources"]==572 and c["raw_bytes"]==72702656
+          assert c["samples"]==52*(9*16+4+1)==7748
+          assert c["raw_guard_bytes"]==572*16 and c["sample_guard_words_per_repeat"]==572*4
+          assert q["all_gpu_raw_bytes_exact"] and q["all_raw_and_sample_guards_exact"] and q["two_sample_passes_byte_exact"]
+          assert q["all_samples_exact"]==(c["exact_rgba"]==c["samples"])
+          assert q["all_samples_within_diagnostic_bound"]==(c["within_diagnostic_bound"]==c["samples"])
+          assert 0<=c["exact_rgba"]<=c["within_diagnostic_bound"]<=c["samples"]
+          assert q["android_api"]==35 and q["guest_abi"]=="x86_64" and q["backend"]=="lavapipe" and q["android_emulator_vulkan_executed"]
+          for k in ("original_sampler_filtering_verified","original_material_binding_runtime_verified","physical_android_gpu_verified","device","game","production","XAPK","original_payloads_published","original_identifiers_published"):assert q[k] is False
+          print("GT_P03_ANDROID_ARRAY_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and staged array bytes before safe evidence upload
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-p03-source-storage" "$RUNNER_TEMP/gt-p03-android-private" zip2-original
+          rm -f "$RUNNER_TEMP/gt-p03-storage-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p03-source-storage" && test ! -e "$RUNNER_TEMP/gt-p03-android-private" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p03-storage-private.log"
+          echo GT_P03_PRIVATE_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p03-android-array-sampling-safe
+          path: |
+            ${{ runner.temp }}/gt-p03-storage-safe.json
+            ${{ runner.temp }}/gt-p03-android-array-safe.json
+          if-no-files-found: error
+          retention-days: 14
