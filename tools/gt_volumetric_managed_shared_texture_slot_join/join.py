@@ -67,10 +67,13 @@ def calibrate():
         return dict(name=n,value_kind=3 if shared else 2,draw_source_kind=3,
                     same_method=same,normal_cfg_dominates_pass12=dominates,
                     lifecycle={"conditional_field_relation":2 if shared else 0},source_relation=0)
-    f=Counter({MAIN:1,"Z":1})
-    q=classify_slots([row(MAIN,False,True,True),row("Z",True)],f,{MAIN:4})
+    # ASCII uppercase letters precede underscore; lowercase letters follow it.
+    f=Counter({MAIN:1,"z":1})
+    q=classify_slots([row(MAIN,False,True,True),row("z",True)],f,{MAIN:4})
     need(q["documented_source_key_sampled_slots"]==[0] and q["conditional_shared_field_setter_slots"]==[1] and q["distinct_key_pair"],"slot_fixture_distinct")
     need(q["documented_source_key_declared_property"] and q["documented_source_key_explicit_setter_dominates_pass12"],"slot_fixture_dominates")
+    q=classify_slots([row(MAIN,False,True,True),row("Z",True)],Counter({MAIN:1,"Z":1}),{MAIN:4})
+    need(q["documented_source_key_sampled_slots"]==[1] and q["conditional_shared_field_setter_slots"]==[0] and q["distinct_key_pair"],"slot_fixture_reverse_lexical_order")
     q=classify_slots([row(MAIN,True)],f,{})
     need(q["same_key_slots"]==[0] and not q["distinct_key_pair"] and not q["documented_source_key_declared_property"],"slot_fixture_same")
     q=classify_slots([row("A",True)],Counter({"A":1,"B":1}),{})
@@ -82,7 +85,7 @@ def calibrate():
         try:classify_slots(rs,fr,{})
         except ValueError:pass
         else:raise ValueError("slot_fixture_negative")
-    print("GT_SHARED_TEXTURE_SLOT_JOIN_CONTROLS_PASS=9",flush=True)
+    print("GT_SHARED_TEXTURE_SLOT_JOIN_CONTROLS_PASS=10",flush=True)
 
 def run(a):
     prior=json.loads(PRODUCER.read_text());chain=json.loads(CHAIN.read_text())
@@ -112,7 +115,7 @@ def run(a):
              prior_producer_run=48989869405,prior_host_chain_run=49002112712,
              managed_overload_definition_resolution_verified=sig["exact_definition_resolution_verified"],
              original_shader_objects=165,original_owners_rehashed=14,original_pass_ordinal=12,
-             authored_controls=9)
+             authored_controls=10)
     with a.slot_output.open("x") as fp:json.dump(q,fp,sort_keys=True,indent=2)
     print("GT_SHARED_TEXTURE_SLOT_JOIN_OBSERVED",flush=True)
 
@@ -126,5 +129,10 @@ if __name__=="__main__":
         if a.selftest:calibrate()
         else:run(a)
     except Exception as e:
-        print("GT_SHARED_TEXTURE_SLOT_JOIN_INCONCLUSIVE "+type(e).__name__,file=sys.stderr,flush=True)
+        # Source-free fixture failures can expose assertion labels. Actual
+        # source scans never export arbitrary exception strings or names.
+        if a.selftest:raise
+        label=str(e)
+        safe=label if isinstance(e,ValueError) and label.startswith("slot_") and label.isascii() and label.replace("_","").isalnum() and len(label)<=100 else type(e).__name__
+        print("GT_SHARED_TEXTURE_SLOT_JOIN_INCONCLUSIVE "+safe,file=sys.stderr,flush=True)
         raise SystemExit(2) from None

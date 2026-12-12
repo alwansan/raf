@@ -51,7 +51,7 @@ jobs:
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-fog-scene-state-actual-48978269585.json)" = 1342d14d846f084db112871fdff928a7783905d1
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json)" = 3cc959b43cb5df8b2ab004270686d322e70bab8b
           test "$(git hash-object --no-filters -- tools/gt_volumetric_managed_shared_texture_slot_join/Program.cs)" = c5a6a8a8e976439f76eacae1c8953bc47e0d7f13
-          test "$(git hash-object --no-filters -- tools/gt_volumetric_managed_shared_texture_slot_join/join.py)" = 495649cd4f8a8d72749ad663f9cb3a186141b0dc
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_managed_shared_texture_slot_join/join.py)" = 2fc421119443796b2bd7ff99b3776322ae7a75cb
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-shared-texture-producer-pass-actual-48989869405.json)" = 9909605bf9b0978a7e742b2abc0384b6746bef3a
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass3-pass12-host-chain-actual-49002112712.json)" = 6c734f74f4a210f00547a1c4bc62c7dcd167a1e3
           python3 -B -m tools.gt_volumetric_managed_shared_texture_slot_join.join --selftest
@@ -424,7 +424,7 @@ jobs:
           q=json.loads((root/"shared-slot-roles.json").read_text())
           assert q["status"]=="OBSERVED_ORIGINAL_SERIALIZED_SHARED_TEXTURE_SLOT_ROLES" and q["original_read"]
           assert q["slot_order"]=="lexicographic_original_serialized_fragment_name"
-          assert q["authored_controls"]==9 and q["original_shader_objects"]==165 and q["original_owners_rehashed"]==14 and q["original_pass_ordinal"]==12
+          assert q["authored_controls"]==10 and q["original_shader_objects"]==165 and q["original_owners_rehashed"]==14 and q["original_pass_ordinal"]==12
           assert q["exact_prior_producer_replay"] and q["exact_prior_name_value_writer_replay"]
           assert q["prior_producer_run"]==48989869405 and q["prior_host_chain_run"]==49002112712
           assert q["managed_overload_definition_resolution_verified"]==s["exact_definition_resolution_verified"]
