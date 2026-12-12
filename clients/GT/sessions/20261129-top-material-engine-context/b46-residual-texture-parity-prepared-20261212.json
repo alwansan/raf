@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_B46_RESIDUAL_TYPED_TARGET_AND_FULL_TEXTURE_PARITY",
+  "base": "69b6e8b8c6b29f9aa86c5a58eb371722a7a35a6e",
+  "prior_run": 49023829701,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-provider-reexport-actual-49023829701.json",
+  "prior_receipt_blob": "67930f95d4796a09a865c240810d78cdd462a646",
+  "source_blob": "f3738560d92d9ed536f426acd7bded48d9e89681",
+  "workflow_blob": "d7fbbbc5058814c9802a64b3178f0d80013ca18d",
+  "new_controls_planned": 13,
+  "scope": "Exact previous re-export replay before new work (private output deleted). Record actual first B46 reason, all global external per-target/slot failures and fixed class/extension/shape/fileID categories for four old unverified slots. Capture all283 exact source BC chains in <=124-range/128MiB batches,512MiB total, same whole provider pin; lower-mip decode, UnityPy/Pillow independent top mip, exact historical124 cohort parity, all target RGBA/flip/alpha/RGB/geometry categories. Bounded reversible ordinary PNG correction only for source usage0/importer type0/shape0 or1, dual decoder exact at canonical orientation, same dimensions and mismatch; max38 files/128MiB backup+new bytes. Preserve every meta and all other files, full physical Assets hash+directory snapshot, exact rollback, unchanged B46. No normal map rewrite, guard change, production or Unity.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "guard_relaxed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect exact B46 class reason and new 283 color partition; only carry forward source-authenticated repair candidates. Preserve other class blocker; no broad guard changes."
+}
