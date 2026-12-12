@@ -1,0 +1,612 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_COMPILED_VERTEX_Y_SIGN_EXACT_DIAGNOSTIC_PARITY_RUNTIME_CONVENTION_OPEN",
+  "run": 48963630850,
+  "job": 150598325017,
+  "head": "8edaaa2695d729b5cef7b3c1c5ee122168ea197d",
+  "conclusion": "success",
+  "artifact": 16612456094,
+  "artifact_digest": "sha256:4ed95d0d84509e4c6dd7a271b91d6227788a13989d471295bd3faac897cc56ba",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-vertex-y-sign-prepared.json",
+  "source_blob": "c81b6a467ee409d3ad379f071b032319924df33b",
+  "workflow_blob": "84787bd1405317afa4aa0da3b43a43cadb9fb429",
+  "prior_ab_run": 48962688454,
+  "prior_original_run": 48960017072,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48963630771,
+  "runner_guard_job": 150598324651,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48963630772,
+  "plan_guard_job": 150598324273,
+  "actual_observed": true,
+  "authored": {
+    "cases": 56,
+    "original_read": false,
+    "reference_position_census": {
+      "bounded_direct_y_negation_admitted": false,
+      "negate_operand": "not_admitted",
+      "no_intervening_barrier": false,
+      "other_position_stores": 0,
+      "position_store_events": 1,
+      "terminal_y_fnegate": false,
+      "unresolved_pointer_stores": 0,
+      "whole_position_stores": 1,
+      "whole_then_y_same_entry_block": false,
+      "y_component_stores": 0
+    },
+    "results": {
+      "negative_y": {
+        "candidate_fill_cross": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "fills": {
+          "dyadic": {
+            "diagnostic_negated_candidate_y": {
+              "basis_matches": 684,
+              "matches": 1008,
+              "mixed_matches": 324,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                168,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "raw": {
+              "basis_matches": 606,
+              "matches": 876,
+              "mixed_matches": 270,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                36,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "repeat_stable": true,
+            "y": {
+              "negated": 168,
+              "negative_reference": 39,
+              "negative_w_minus_y": 24,
+              "nonfinite": 0,
+              "positive_reference": 93,
+              "same": 36,
+              "w_minus_y": 36,
+              "zero_candidate": 36,
+              "zero_reference": 36
+            }
+          },
+          "zero": {
+            "diagnostic_negated_candidate_y": {
+              "basis_matches": 684,
+              "matches": 1008,
+              "mixed_matches": 324,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                168,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "raw": {
+              "basis_matches": 606,
+              "matches": 876,
+              "mixed_matches": 270,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                36,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "repeat_stable": true,
+            "y": {
+              "negated": 168,
+              "negative_reference": 39,
+              "negative_w_minus_y": 24,
+              "nonfinite": 0,
+              "positive_reference": 93,
+              "same": 36,
+              "w_minus_y": 36,
+              "zero_candidate": 36,
+              "zero_reference": 36
+            }
+          }
+        },
+        "reference_fill_cross": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "same_float_capabilities": true,
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "position_census": {
+          "bounded_direct_y_negation_admitted": true,
+          "negate_operand": "load_same_y",
+          "no_intervening_barrier": true,
+          "other_position_stores": 0,
+          "position_store_events": 2,
+          "terminal_y_fnegate": true,
+          "unresolved_pointer_stores": 0,
+          "whole_position_stores": 1,
+          "whole_then_y_same_entry_block": true,
+          "y_component_stores": 1
+        }
+      },
+      "unchanged": {
+        "candidate_fill_cross": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "fills": {
+          "dyadic": {
+            "diagnostic_negated_candidate_y": {
+              "basis_matches": 606,
+              "matches": 876,
+              "mixed_matches": 270,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                36,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "raw": {
+              "basis_matches": 684,
+              "matches": 1008,
+              "mixed_matches": 324,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                168,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "repeat_stable": true,
+            "y": {
+              "negated": 36,
+              "negative_reference": 39,
+              "negative_w_minus_y": 36,
+              "nonfinite": 0,
+              "positive_reference": 93,
+              "same": 168,
+              "w_minus_y": 24,
+              "zero_candidate": 36,
+              "zero_reference": 36
+            }
+          },
+          "zero": {
+            "diagnostic_negated_candidate_y": {
+              "basis_matches": 606,
+              "matches": 876,
+              "mixed_matches": 270,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                36,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "raw": {
+              "basis_matches": 684,
+              "matches": 1008,
+              "mixed_matches": 324,
+              "nonfinite_pairs": 0,
+              "per_lane_matches": [
+                168,
+                168,
+                168,
+                168,
+                168,
+                168
+              ]
+            },
+            "repeat_stable": true,
+            "y": {
+              "negated": 36,
+              "negative_reference": 39,
+              "negative_w_minus_y": 36,
+              "nonfinite": 0,
+              "positive_reference": 93,
+              "same": 168,
+              "w_minus_y": 24,
+              "zero_candidate": 36,
+              "zero_reference": 36
+            }
+          }
+        },
+        "reference_fill_cross": {
+          "basis_matches": 684,
+          "matches": 1008,
+          "mixed_matches": 324,
+          "nonfinite_pairs": 0,
+          "per_lane_matches": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168
+          ]
+        },
+        "same_float_capabilities": true,
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "position_census": {
+          "bounded_direct_y_negation_admitted": false,
+          "negate_operand": "not_admitted",
+          "no_intervening_barrier": false,
+          "other_position_stores": 0,
+          "position_store_events": 1,
+          "terminal_y_fnegate": false,
+          "unresolved_pointer_stores": 0,
+          "whole_position_stores": 1,
+          "whole_then_y_same_entry_block": false,
+          "y_component_stores": 0
+        }
+      }
+    },
+    "status": "AUTHORED_VERTEX_Y_SIGN_PASS",
+    "validated_modules": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_unity_compiled_candidate": true,
+    "adversarial": {
+      "candidate_fill_cross": {
+        "basis_matches": 684,
+        "matches": 1008,
+        "mixed_matches": 324,
+        "nonfinite_pairs": 0,
+        "per_lane_matches": [
+          168,
+          168,
+          168,
+          168,
+          168,
+          168
+        ]
+      },
+      "fills": {
+        "dyadic": {
+          "diagnostic_negated_candidate_y": {
+            "basis_matches": 684,
+            "matches": 1008,
+            "mixed_matches": 324,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              168,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "raw": {
+            "basis_matches": 612,
+            "matches": 882,
+            "mixed_matches": 270,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              42,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "repeat_stable": true,
+          "y": {
+            "negated": 168,
+            "negative_reference": 93,
+            "negative_w_minus_y": 24,
+            "nonfinite": 0,
+            "positive_reference": 33,
+            "same": 42,
+            "w_minus_y": 24,
+            "zero_candidate": 42,
+            "zero_reference": 42
+          }
+        },
+        "zero": {
+          "diagnostic_negated_candidate_y": {
+            "basis_matches": 684,
+            "matches": 1008,
+            "mixed_matches": 324,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              168,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "raw": {
+            "basis_matches": 612,
+            "matches": 882,
+            "mixed_matches": 270,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              42,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "repeat_stable": true,
+          "y": {
+            "negated": 168,
+            "negative_reference": 93,
+            "negative_w_minus_y": 24,
+            "nonfinite": 0,
+            "positive_reference": 33,
+            "same": 42,
+            "w_minus_y": 24,
+            "zero_candidate": 42,
+            "zero_reference": 42
+          }
+        }
+      },
+      "reference_fill_cross": {
+        "basis_matches": 684,
+        "matches": 1008,
+        "mixed_matches": 324,
+        "nonfinite_pairs": 0,
+        "per_lane_matches": [
+          168,
+          168,
+          168,
+          168,
+          168,
+          168
+        ]
+      },
+      "same_float_capabilities": true,
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    "all_diagnostic_corrected_outputs_match": true,
+    "all_y_negated": true,
+    "baseline": {
+      "candidate_fill_cross": {
+        "basis_matches": 684,
+        "matches": 1008,
+        "mixed_matches": 324,
+        "nonfinite_pairs": 0,
+        "per_lane_matches": [
+          168,
+          168,
+          168,
+          168,
+          168,
+          168
+        ]
+      },
+      "fills": {
+        "dyadic": {
+          "diagnostic_negated_candidate_y": {
+            "basis_matches": 684,
+            "matches": 1008,
+            "mixed_matches": 324,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              168,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "raw": {
+            "basis_matches": 570,
+            "matches": 840,
+            "mixed_matches": 270,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              0,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "repeat_stable": true,
+          "y": {
+            "negated": 168,
+            "negative_reference": 159,
+            "negative_w_minus_y": 0,
+            "nonfinite": 0,
+            "positive_reference": 9,
+            "same": 0,
+            "w_minus_y": 0,
+            "zero_candidate": 0,
+            "zero_reference": 0
+          }
+        },
+        "zero": {
+          "diagnostic_negated_candidate_y": {
+            "basis_matches": 684,
+            "matches": 1008,
+            "mixed_matches": 324,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              168,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "raw": {
+            "basis_matches": 570,
+            "matches": 840,
+            "mixed_matches": 270,
+            "nonfinite_pairs": 0,
+            "per_lane_matches": [
+              168,
+              0,
+              168,
+              168,
+              168,
+              168
+            ]
+          },
+          "repeat_stable": true,
+          "y": {
+            "negated": 168,
+            "negative_reference": 159,
+            "negative_w_minus_y": 0,
+            "nonfinite": 0,
+            "positive_reference": 9,
+            "same": 0,
+            "w_minus_y": 0,
+            "zero_candidate": 0,
+            "zero_reference": 0
+          }
+        }
+      },
+      "reference_fill_cross": {
+        "basis_matches": 684,
+        "matches": 1008,
+        "mixed_matches": 324,
+        "nonfinite_pairs": 0,
+        "per_lane_matches": [
+          168,
+          168,
+          168,
+          168,
+          168,
+          168
+        ]
+      },
+      "same_float_capabilities": true,
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    "candidate_binary_mutated": false,
+    "candidate_binary_unchanged": true,
+    "candidate_instruction_stream_executed": true,
+    "candidate_position_census": {
+      "bounded_direct_y_negation_admitted": true,
+      "negate_operand": "load_same_y",
+      "no_intervening_barrier": true,
+      "other_position_stores": 0,
+      "position_store_events": 2,
+      "terminal_y_fnegate": true,
+      "unresolved_pointer_stores": 0,
+      "whole_position_stores": 1,
+      "whole_then_y_same_entry_block": true,
+      "y_component_stores": 1
+    },
+    "cases_per_population": 56,
+    "device": false,
+    "exact_storage_replay": true,
+    "fills_per_population": 2,
+    "final_output_verified": false,
+    "game": false,
+    "instrumented_copies_only": true,
+    "original_binary_mutated": false,
+    "original_binary_unchanged": true,
+    "original_instruction_stream_executed": true,
+    "original_numeric_equivalence_verified": false,
+    "populations": 2,
+    "prior_ab_run": 48962688454,
+    "prior_copy_copy_exact_replay": true,
+    "prior_original_run": 48960017072,
+    "prior_storage_run": 48358857319,
+    "production": false,
+    "production_fix_verified": false,
+    "reference_position_census": {
+      "bounded_direct_y_negation_admitted": false,
+      "negate_operand": "not_admitted",
+      "no_intervening_barrier": false,
+      "other_position_stores": 0,
+      "position_store_events": 1,
+      "terminal_y_fnegate": false,
+      "unresolved_pointer_stores": 0,
+      "whole_position_stores": 1,
+      "whole_then_y_same_entry_block": false,
+      "y_component_stores": 0
+    },
+    "repeats": 3,
+    "runtime_matrix_orientation_verified": false,
+    "sign_diagnostic_only": true,
+    "status": "OBSERVED_COMPILED_VERTEX_Y_SIGN",
+    "synthetic_descriptor_bindings": true,
+    "total_output_comparisons": 4032,
+    "total_y_comparisons": 672,
+    "unity_projection_convention_verified": false
+  },
+  "interpretation": "Original-derived named SPIR-V is a validated DXBC -> vkd3d SPIR-V -> named HLSL -> glslang SPIR-V reference, not a raw original Android module. Actual Unity-compiled hybrid ordinal12 has a whole Position store followed by same-entry-block load of that Y scalar, typed OpFNegate, and store to the identical Y component, no intervening barrier, while reference has only one whole store. Exact prior copy/copy replay 1680/2016; new 1764/2016 raw; total 3444/4032 raw, 4032/4032 after diagnostic host sign reversal; all 672 Y comparisons exact normalized negation, including 84 zero comparisons. No shader bytes changed. This isolates a compiler/output-convention difference, not a proven game defect or reason to delete the flip. No runtime projection convention or fragment/pixel parity established.",
+  "next": "Run both uninstrumented vertex modules in a private software Vulkan offscreen rasterizer with identical diagnostic varying fragment stage, identical admitted synthetic matrices/attributes, and both positive and negative viewport heights. Authored known Y-negate/unchanged control and nontrivial tile coverage before acquiring original. Compare raw RGBA8 pixel coverage, exact pixel matches and mirrored rows; preserve both shader streams. If opposite viewport compensates, treat sign as a coordinate convention candidate, not a repair. Actual Unity viewport/culling/projection and original fragment/runtime textures still open.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
