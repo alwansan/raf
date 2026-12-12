@@ -1,0 +1,145 @@
+name: GT original all-scene fog profile census (NO UNITY NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-fog-scene-state.yml
+      - tools/gt_volumetric_fog_scene_state/audit.py
+permissions:
+  contents: read
+jobs:
+  fog-scene-source:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_fog_scene_state/audit.py
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_remaining_scene_lighting/pins.json
+            /scripts/b21_scene_lightmap_links.py
+            /clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json
+      - name: Authenticate prior results and exercise source-free profile partition
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_fog_scene_state/audit.py)" = d8318889c945308b0551963994487ed5b36d2c4a
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-fog-managed-source-actual-48977356933.json)" = 3cc959b43cb5df8b2ab004270686d322e70bab8b
+          test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
+          test "$(git hash-object tools/gt_remaining_scene_lighting/pins.json)" = 5113b42905333c70e7ba2c1aa2cdfc4b0f7f39c1
+          test "$(git hash-object scripts/b21_scene_lightmap_links.py)" = 5d8ae71825a16e41962e23dfc3e98b122a2cf001
+          python3 -B -m tools.gt_volumetric_fog_scene_state.audit --selftest
+          python3 -B -c 'from tools.gt_volumetric_fog_scene_state.audit import prior;prior()'
+      - name: Acquire exactly forty original scene sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-fog-scene-source
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/level0
+            /Raft/Raft_Data/level1
+            /Raft/Raft_Data/level2
+            /Raft/Raft_Data/level3
+            /Raft/Raft_Data/level4
+            /Raft/Raft_Data/level5
+            /Raft/Raft_Data/level6
+            /Raft/Raft_Data/level7
+            /Raft/Raft_Data/level8
+            /Raft/Raft_Data/level9
+            /Raft/Raft_Data/level10
+            /Raft/Raft_Data/level11
+            /Raft/Raft_Data/level12
+            /Raft/Raft_Data/level13
+            /Raft/Raft_Data/level14
+            /Raft/Raft_Data/level15
+            /Raft/Raft_Data/level16
+            /Raft/Raft_Data/level17
+            /Raft/Raft_Data/level18
+            /Raft/Raft_Data/level19
+            /Raft/Raft_Data/level20
+            /Raft/Raft_Data/level21
+            /Raft/Raft_Data/level22
+            /Raft/Raft_Data/level23
+            /Raft/Raft_Data/level24
+            /Raft/Raft_Data/level25
+            /Raft/Raft_Data/level26
+            /Raft/Raft_Data/level27
+            /Raft/Raft_Data/level28
+            /Raft/Raft_Data/level29
+            /Raft/Raft_Data/level30/part-00000
+            /Raft/Raft_Data/level30/part-00001
+            /Raft/Raft_Data/level31
+            /Raft/Raft_Data/level32
+            /Raft/Raft_Data/level33
+            /Raft/Raft_Data/level34/part-00000
+            /Raft/Raft_Data/level34/part-00001
+            /Raft/Raft_Data/level35
+            /Raft/Raft_Data/level36
+            /Raft/Raft_Data/level37
+            /Raft/Raft_Data/level38
+            /Raft/Raft_Data/level39
+      - name: Verify every native scene fog profile and exact source bytes
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m venv "$RUNNER_TEMP/gt-fog-scene-python"
+          py="$RUNNER_TEMP/gt-fog-scene-python/bin/python"
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0
+          mkdir -m 700 "$RUNNER_TEMP/gt-fog-scene-safe"
+          "$py" -B -m tools.gt_volumetric_fog_scene_state.audit --source .gt-fog-scene-source --output "$RUNNER_TEMP/gt-fog-scene-safe/aggregate.json"
+      - name: Independently reconcile source fog profile partitions
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-fog-scene-safe/aggregate.json").read_text())
+          assert d["status"]=="OBSERVED_ORIGINAL_FOG_SCENE_PROFILES" and d["prior_managed_run"]==48977356933
+          assert d["source_commit"]=="15964ea8f246b6e076ce26b60931ee2e1a9a2385" and d["manifest_blob"]=="4201fda426d80caba36c275ceaddb440b05c5b4e"
+          assert d["scene_count"]==d["authenticated_scenes"]==d["source_unchanged_scenes"]==d["original_render_settings104"]==40 and d["verified_bytes"]==233237972
+          assert d["known_field_groups"]==240 and d["known_numeric_lanes"]==280
+          e=d["enabled_scenes"];f=d["disabled_scenes"];assert e+f==40 and min(e,f)>=0
+          a,b=d["enabled_mode_counts"],d["disabled_mode_counts"];assert len(a)==len(b)==3 and sum(a)==e and sum(b)==f and d["mode_order"]==[1,2,3]
+          assert d["enabled_linear_ordered_ranges"]+d["enabled_linear_unordered_ranges"]==a[0]
+          assert d["enabled_exponential_nonnegative_density"]+d["enabled_exponential_negative_density"]==sum(a[1:])
+          assert 0<=d["disabled_nonzero_numeric_profiles"]<=f
+          assert 0<=d["distinct_enabled_effective_profile_candidates"]<=d["distinct_enabled_full_profiles"]<=e
+          assert 0<=d["distinct_disabled_full_profiles"]<=f
+          assert d["distinct_full_serialized_profiles"]==d["distinct_enabled_full_profiles"]+d["distinct_disabled_full_profiles"]
+          assert d["distinct_effective_profile_candidates"]==d["distinct_enabled_effective_profile_candidates"]+int(f>0)
+          assert len(d["distinct_per_numeric_lane"])==7 and all(1<=n<=40 for n in d["distinct_per_numeric_lane"])
+          for k in ("distinct_color_profiles","distinct_density_values","distinct_range_pairs"):assert 1<=d[k]<=40
+          assert d["distinct_density_values"]==d["distinct_per_numeric_lane"][4]
+          for k in ("disabled_profiles_retained","exact_binary32_profile_partition","exact_scene_identity"):assert d[k] is True
+          for k in ("original_runtime_fog_values_verified","engine_property_mapping_verified","actual_scene_export_reexecuted","private_values_ids_or_payload_exported","production","game","device","XAPK"):assert d[k] is False
+          print("GT_ORIGINAL_FOG_SCENE_INDEPENDENT_PASS")
+          PY
+      - name: Clean all private scene sources before upload
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- .gt-fog-scene-source "$RUNNER_TEMP/gt-fog-scene-python"
+          test ! -e .gt-fog-scene-source
+          echo GT_FOG_SCENE_PRIVATE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-original-fog-scene-profiles
+          path: ${{ runner.temp }}/gt-fog-scene-safe/aggregate.json
+          if-no-files-found: error
+          retention-days: 14

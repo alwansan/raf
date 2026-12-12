@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ORIGINAL_FOG_SCENE_PROFILES",
+  "base_head": "b5ba7b51641644dfc3de0652e19a839d62c53759",
+  "prior_managed_run": 48977356933,
+  "prior_receipt_blob": "3cc959b43cb5df8b2ab004270686d322e70bab8b",
+  "source": "tools/gt_volumetric_fog_scene_state/audit.py",
+  "source_blob": "d8318889c945308b0551963994487ed5b36d2c4a",
+  "workflow": ".github/workflows/raft-gt-volumetric-fog-scene-state.yml",
+  "planned_controls": 15,
+  "planned_scenes": 40,
+  "planned_bytes": 233237972,
+  "planned_field_groups": 240,
+  "planned_binary32_lanes": 280,
+  "scope": "All 40 original native class104 scene fog profiles, exact source manifest/Git tree/SHA before and after, enabled vs disabled, 3 fog modes, exact finite binary32 profile variation and mode-specific range/density candidates. No per-scene raw values, no Unity/export rerun, no engine name mapping or runtime/production/game/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
