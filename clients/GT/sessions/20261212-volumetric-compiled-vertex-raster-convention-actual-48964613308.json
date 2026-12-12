@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_COMPILED_VERTEX_RASTER_OPPOSITE_VIEWPORT_EXACT_DIAGNOSTIC_PARITY",
+  "run": 48964613308,
+  "job": 150601432036,
+  "head": "256f6bbdc7d3f53d530da806531704ebbae17d19",
+  "conclusion": "success",
+  "artifact": 16612294196,
+  "artifact_size": 2065,
+  "artifact_digest": "sha256:b01417e0c9104e476407cc5b51d1f49116c2ac967348e3dca1cad0bed05978ed",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-vertex-raster-convention-prepared.json",
+  "source_blob": "32dd268d96bc185d9ac823470bffcacfed6a5698",
+  "compose_blob": "67655c687e0e9ae9feff8c001c9a67b9f1785884",
+  "prior_y_sign_run": 48963630850,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48964613360,
+  "runner_guard_job": 150601430812,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48964613295,
+  "plan_guard_job": 150601430673,
+  "actual_observed": true,
+  "authored": {
+    "original_read": false,
+    "results": {
+      "negative_y": {
+        "actual_original_fragment_executed": false,
+        "cases": 56,
+        "culling_disabled": true,
+        "depth_test_disabled": true,
+        "draws_per_image": 56,
+        "height": 224,
+        "pixels_per_image": 57344,
+        "raw_pixel_payload_exported": false,
+        "repeat_bit_exact": {
+          "candidate_negative": true,
+          "candidate_positive": true,
+          "reference_negative": true,
+          "reference_positive": true
+        },
+        "same_diagnostic_fragment": true,
+        "synthetic_uniforms": true,
+        "tile_size": 32,
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "vertex_binaries_unmodified": true,
+        "width": 256,
+        "comparisons": {
+          "negative_negative": {
+            "coverage_equal_pixels": 48926,
+            "exact_rgba_pixels": 48926,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 7626,
+            "joint_exact_rgba_pixels": 7626,
+            "joint_max_abs_channel_difference": 0
+          },
+          "negative_positive": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          },
+          "positive_negative": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          },
+          "positive_positive": {
+            "coverage_equal_pixels": 48926,
+            "exact_rgba_pixels": 48926,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 7626,
+            "joint_exact_rgba_pixels": 7626,
+            "joint_max_abs_channel_difference": 0
+          }
+        },
+        "coverage": {
+          "candidate_negative": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          },
+          "candidate_positive": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          },
+          "reference_negative": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          },
+          "reference_positive": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          }
+        },
+        "within_shader_tile_mirror": {
+          "candidate": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          },
+          "reference": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          }
+        }
+      },
+      "unchanged": {
+        "actual_original_fragment_executed": false,
+        "cases": 56,
+        "culling_disabled": true,
+        "depth_test_disabled": true,
+        "draws_per_image": 56,
+        "height": 224,
+        "pixels_per_image": 57344,
+        "raw_pixel_payload_exported": false,
+        "repeat_bit_exact": {
+          "candidate_negative": true,
+          "candidate_positive": true,
+          "reference_negative": true,
+          "reference_positive": true
+        },
+        "same_diagnostic_fragment": true,
+        "synthetic_uniforms": true,
+        "tile_size": 32,
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "vertex_binaries_unmodified": true,
+        "width": 256,
+        "comparisons": {
+          "negative_negative": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          },
+          "negative_positive": {
+            "coverage_equal_pixels": 48926,
+            "exact_rgba_pixels": 48926,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 7626,
+            "joint_exact_rgba_pixels": 7626,
+            "joint_max_abs_channel_difference": 0
+          },
+          "positive_negative": {
+            "coverage_equal_pixels": 48926,
+            "exact_rgba_pixels": 48926,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 7626,
+            "joint_exact_rgba_pixels": 7626,
+            "joint_max_abs_channel_difference": 0
+          },
+          "positive_positive": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          }
+        },
+        "coverage": {
+          "candidate_negative": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          },
+          "candidate_positive": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          },
+          "reference_negative": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          },
+          "reference_positive": {
+            "covered_pixels": 11835,
+            "max_tile_coverage": 227,
+            "min_tile_coverage": 196,
+            "nonempty_tiles": 56
+          }
+        },
+        "within_shader_tile_mirror": {
+          "candidate": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          },
+          "reference": {
+            "coverage_equal_pixels": 57344,
+            "exact_rgba_pixels": 57344,
+            "joint_abs_channel_difference_sum": 0,
+            "joint_covered_pixels": 11835,
+            "joint_exact_rgba_pixels": 11835,
+            "joint_max_abs_channel_difference": 0
+          }
+        }
+      }
+    },
+    "status": "AUTHORED_VERTEX_RASTER_CONVENTION_PASS",
+    "validated_vertex_modules": 3
+  },
+  "observed": {
+    "actual_original_fragment_executed": false,
+    "cases": 56,
+    "culling_disabled": true,
+    "depth_test_disabled": true,
+    "draws_per_image": 56,
+    "height": 224,
+    "pixels_per_image": 57344,
+    "raw_pixel_payload_exported": false,
+    "repeat_bit_exact": {
+      "candidate_negative": true,
+      "candidate_positive": true,
+      "reference_negative": true,
+      "reference_positive": true
+    },
+    "same_diagnostic_fragment": true,
+    "synthetic_uniforms": true,
+    "tile_size": 32,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "vertex_binaries_unmodified": true,
+    "width": 256,
+    "XAPK": false,
+    "actual_unity_compiled_candidate": true,
+    "candidate_binary_unchanged": true,
+    "candidate_instruction_stream_executed": true,
+    "candidate_position_census": {
+      "bounded_direct_y_negation_admitted": true,
+      "negate_operand": "load_same_y",
+      "no_intervening_barrier": true,
+      "other_position_stores": 0,
+      "position_store_events": 2,
+      "terminal_y_fnegate": true,
+      "unresolved_pointer_stores": 0,
+      "whole_position_stores": 1,
+      "whole_then_y_same_entry_block": true,
+      "y_component_stores": 1
+    },
+    "comparisons": {
+      "negative_negative": {
+        "coverage_equal_pixels": 49944,
+        "exact_rgba_pixels": 49892,
+        "joint_abs_channel_difference_sum": 52,
+        "joint_covered_pixels": 7476,
+        "joint_exact_rgba_pixels": 7424,
+        "joint_max_abs_channel_difference": 1
+      },
+      "negative_positive": {
+        "coverage_equal_pixels": 57344,
+        "exact_rgba_pixels": 57344,
+        "joint_abs_channel_difference_sum": 0,
+        "joint_covered_pixels": 11176,
+        "joint_exact_rgba_pixels": 11176,
+        "joint_max_abs_channel_difference": 0
+      },
+      "positive_negative": {
+        "coverage_equal_pixels": 57344,
+        "exact_rgba_pixels": 57344,
+        "joint_abs_channel_difference_sum": 0,
+        "joint_covered_pixels": 11176,
+        "joint_exact_rgba_pixels": 11176,
+        "joint_max_abs_channel_difference": 0
+      },
+      "positive_positive": {
+        "coverage_equal_pixels": 49944,
+        "exact_rgba_pixels": 49892,
+        "joint_abs_channel_difference_sum": 52,
+        "joint_covered_pixels": 7476,
+        "joint_exact_rgba_pixels": 7424,
+        "joint_max_abs_channel_difference": 1
+      }
+    },
+    "coverage": {
+      "candidate_negative": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      },
+      "candidate_positive": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      },
+      "reference_negative": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      },
+      "reference_positive": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      }
+    },
+    "device": false,
+    "diagnostic_fragment_only": true,
+    "exact_storage_replay": true,
+    "final_output_verified": false,
+    "game": false,
+    "instrumented_copies_only": false,
+    "original_binary_unchanged": true,
+    "original_instruction_stream_executed": true,
+    "original_numeric_equivalence_verified": false,
+    "prior_original_run": 48960017072,
+    "prior_storage_run": 48358857319,
+    "prior_y_sign_exact_replay": true,
+    "prior_y_sign_run": 48963630850,
+    "production": false,
+    "production_fix_verified": false,
+    "reference_position_census": {
+      "bounded_direct_y_negation_admitted": false,
+      "negate_operand": "not_admitted",
+      "no_intervening_barrier": false,
+      "other_position_stores": 0,
+      "position_store_events": 1,
+      "terminal_y_fnegate": false,
+      "unresolved_pointer_stores": 0,
+      "whole_position_stores": 1,
+      "whole_then_y_same_entry_block": false,
+      "y_component_stores": 0
+    },
+    "runtime_matrix_orientation_verified": false,
+    "status": "OBSERVED_COMPILED_VERTEX_RASTER_CONVENTION",
+    "synthetic_descriptor_bindings": true,
+    "unity_projection_convention_verified": false,
+    "unity_runtime_viewport_verified": false,
+    "unmodified_vertex_binaries_executed": true,
+    "within_shader_tile_mirror": {
+      "candidate": {
+        "coverage_equal_pixels": 57344,
+        "exact_rgba_pixels": 57318,
+        "joint_abs_channel_difference_sum": 26,
+        "joint_covered_pixels": 11176,
+        "joint_exact_rgba_pixels": 11150,
+        "joint_max_abs_channel_difference": 1
+      },
+      "reference": {
+        "coverage_equal_pixels": 57344,
+        "exact_rgba_pixels": 57318,
+        "joint_abs_channel_difference_sum": 26,
+        "joint_covered_pixels": 11176,
+        "joint_exact_rgba_pixels": 11150,
+        "joint_max_abs_channel_difference": 1
+      }
+    }
+  },
+  "interpretation": "Actual byte-identical original-derived DXBC roundtrip and Unity-compiled vertex binaries executed with the same authored diagnostic fragment and synthetic two-matrix bindings. Each opposite-viewport pair exact RGBA57344/57344 incl11176 covered pixels, all 56 tiles nonempty; same-sign pairs exact49892/57344, coverage49944/57344, 52 one-channel unit differences on 7476 jointly covered pixels. Within-shader mirror coverage57344/57344, RGBA57318/57344. All repeats exact; zero validation errors/warnings. Opposite viewport compensates sign difference for tested synthetic raster; preserve shader arithmetic and do not infer actual Unity runtime viewport/projection, culling/depth, original fragment/texture or game parity.",
+  "next": "Authenticate exact original raster receipt and prior fragment serialized resource join. Derive independent raw SPIR-V fragment execution ABI for actual original-derived and Unity-compiled ordinal12: one selected float4 UBO member and two separate images/samplers, typed direct sampling operand modes, descriptor identity mapping, bounded uniform byte-use, output interface and unsupported operations. Source-free validated explicit/implicit LOD and swapped-name negative controls first. Use aggregate result to design real isolated full fragment raster with known textures, independent samplers and uniform inputs; no game claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

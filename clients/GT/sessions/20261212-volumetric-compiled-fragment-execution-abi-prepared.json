@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_COMPILED_FRAGMENT_EXECUTION_ABI",
+  "base_head": "256f6bbdc7d3f53d530da806531704ebbae17d19",
+  "prior_raster_run": 48964613308,
+  "prior_raster_receipt_blob": "e55851e4afe1f360fdc290641e81c34d79d36409",
+  "prior_storage_run": 48358857319,
+  "source": "tools/gt_volumetric_unity/compiled_fragment_execution_abi.py",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-fragment-execution-abi.yml",
+  "expected_named_image_sampler_pairs": 2,
+  "expected_named_float4_uniform_members": 1,
+  "expected_fragment_modules": 2,
+  "scope": "Re-authenticate previous exact isolated raster and matrix/storage diagnostic. Before original acquisition, independently validated source-free GLSL fragment modules with two named texture/sampler pairs, distinct implicit and explicit LOD, positive relocation, swapped-name graph-cardinality negative, wrong UBO offset negative. Then reconstruct actual Unity Android Vulkan hybrid13 ordinal12 shader-only bundle; inspect both actual fragment binaries, typed raw descriptor/read/sample/output ABI, per-name sample-mode/operand signature and uniform relative lanes. Report unsupported operations, not a GPU fragment execution or pixel parity claim. No source mutation/game/device/XAPK; aggregates only.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
