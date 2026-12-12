@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_AUTHORED_VERTEX_FMA_MODES_DIFFERENTIAL",
+  "run": 48957238722,
+  "job": 150577984083,
+  "head": "8e3d849fbfc77a8cdb26f053df72d759f1fcbfda",
+  "conclusion": "success",
+  "artifact": 16608969851,
+  "artifact_digest": "sha256:227a51929159a1116cf1239bccac14a8a8b14a307661a8a074b701da08312511",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-authored-vertex-fma-modes-prepared.json",
+  "source_blob": "d36b0e68eee90a9b15247c720fb1a1cd3c19ada6",
+  "prior_run": 48956383374,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48957238622,
+  "runner_guard_job": 150577983337,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48957238630,
+  "plan_guard_job": 150577983571,
+  "actual_observed": true,
+  "observed": {
+    "XAPK": false,
+    "arms": {
+      "decorated_fma": {
+        "capabilities": {
+          "cpu_vulkan": true,
+          "denorm_flush_float32_supported": false,
+          "denorm_preserve_float32_supported": false,
+          "rte_float32_supported": true,
+          "signed_zero_inf_nan_float32_supported": true,
+          "transform_feedback": true,
+          "validation_errors": 0,
+          "validation_warnings": 0
+        },
+        "categories": {
+          "common": 672,
+          "fused_only": 0,
+          "mixed_policy": 0,
+          "outside_models": 0,
+          "split_only": 336
+        },
+        "fused_model_matches": 672,
+        "groups": {
+          "exact": {
+            "common": 216,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          "multi": {
+            "common": 288,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          "single": {
+            "common": 168,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 336
+          }
+        },
+        "guard_bytes_intact": true,
+        "per_step": [
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          }
+        ],
+        "repeat_stable": true,
+        "single_position": {
+          "common": 0,
+          "fused_only": 0,
+          "mixed_policy": 0,
+          "outside_models": 0,
+          "split_only": 336
+        },
+        "split_model_matches": 1008,
+        "varying_matches": 336
+      },
+      "explicit_split": {
+        "capabilities": {
+          "cpu_vulkan": true,
+          "denorm_flush_float32_supported": false,
+          "denorm_preserve_float32_supported": false,
+          "rte_float32_supported": true,
+          "signed_zero_inf_nan_float32_supported": true,
+          "transform_feedback": true,
+          "validation_errors": 0,
+          "validation_warnings": 0
+        },
+        "categories": {
+          "common": 672,
+          "fused_only": 0,
+          "mixed_policy": 0,
+          "outside_models": 0,
+          "split_only": 336
+        },
+        "fused_model_matches": 672,
+        "groups": {
+          "exact": {
+            "common": 216,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          "multi": {
+            "common": 288,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          "single": {
+            "common": 168,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 336
+          }
+        },
+        "guard_bytes_intact": true,
+        "per_step": [
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          }
+        ],
+        "repeat_stable": true,
+        "single_position": {
+          "common": 0,
+          "fused_only": 0,
+          "mixed_policy": 0,
+          "outside_models": 0,
+          "split_only": 336
+        },
+        "split_model_matches": 1008,
+        "varying_matches": 336
+      },
+      "legacy_fma": {
+        "capabilities": {
+          "cpu_vulkan": true,
+          "denorm_flush_float32_supported": false,
+          "denorm_preserve_float32_supported": false,
+          "rte_float32_supported": true,
+          "signed_zero_inf_nan_float32_supported": true,
+          "transform_feedback": true,
+          "validation_errors": 0,
+          "validation_warnings": 0
+        },
+        "categories": {
+          "common": 480,
+          "fused_only": 0,
+          "mixed_policy": 0,
+          "outside_models": 192,
+          "split_only": 336
+        },
+        "fused_model_matches": 480,
+        "groups": {
+          "exact": {
+            "common": 216,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 0
+          },
+          "multi": {
+            "common": 96,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 192,
+            "split_only": 0
+          },
+          "single": {
+            "common": 168,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 336
+          }
+        },
+        "guard_bytes_intact": true,
+        "per_step": [
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          },
+          {
+            "common": 0,
+            "fused_only": 0,
+            "mixed_policy": 0,
+            "outside_models": 0,
+            "split_only": 48
+          }
+        ],
+        "repeat_stable": true,
+        "single_position": {
+          "common": 0,
+          "fused_only": 0,
+          "mixed_policy": 0,
+          "outside_models": 0,
+          "split_only": 336
+        },
+        "split_model_matches": 816,
+        "varying_matches": 336
+      }
+    },
+    "cases_per_arm": 56,
+    "cross_arm_bit_matches": {
+      "decorated_fma__explicit_split": 1008,
+      "legacy_fma__decorated_fma": 816,
+      "legacy_fma__explicit_split": 816
+    },
+    "device": false,
+    "device_float_controls_verified": false,
+    "exact_cases": 12,
+    "exact_host_rational_parity": true,
+    "explicit_split_control_pass": true,
+    "finite_normal_or_zero_only": true,
+    "game": false,
+    "matching_capabilities": true,
+    "multistep_cases": 16,
+    "original_numeric_equivalence_verified": false,
+    "original_source_acquired": false,
+    "original_spirv_executed": false,
+    "output_comparisons_per_arm": 1008,
+    "prior_run": 48956383374,
+    "production": false,
+    "signed_zero_normalized": true,
+    "single_cases": 28,
+    "single_position_comparisons_per_arm": 336,
+    "status": "AUTHORED_VERTEX_FMA_MODES_OBSERVED",
+    "total_output_comparisons": 3024,
+    "transport_controls_pass": true,
+    "vertices_per_arm": 168
+  },
+  "next": "Authenticate a private vertex ABI replay plan against the immutable original ordinal12 module: exact Input coordinates, selected Uniform root/member/array or matrix offsets with SPIRV-Cross reflection parity and descriptor block bounds, exact output stores/interface identities, all declared resources and Fma decorations. No original execution or decoration changes in this step. Only after these checks can an independently calibrated Xfb harness be generalized to the original module.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

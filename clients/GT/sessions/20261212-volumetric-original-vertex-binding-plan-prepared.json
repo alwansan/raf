@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ORIGINAL_VERTEX_BINDING_PLAN",
+  "base_head": "8e3d849fbfc77a8cdb26f053df72d759f1fcbfda",
+  "prior_numeric_run": 48949238182,
+  "prior_fma_run": 48957238722,
+  "prior_plan_guard": 48957238630,
+  "source": "tools/gt_volumetric_unity/original_vertex_binding_plan.py",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-vertex-binding-plan.yml",
+  "planned_authored_controls": 10,
+  "planned_authored_modules": 3,
+  "expected_input_identities": 5,
+  "expected_uniform_identities": 32,
+  "expected_output_lanes": 6,
+  "scope": "Re-acquire only the fourteen previously authorized immutable owners after source-free calibration. Replay the exact numeric certificate and independently reconcile selected Input, UBO layout and output store interfaces with raw SPIR-V and reflection; classify resource and decoration blockers rather than mutating or executing the original. Only aggregate counts leave the runner.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
