@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ISOLATED_UNITY_NATIVE_ARRAY_IMPORT_AND_ANDROID_BUNDLE",
+  "base": "261f2e780950fd6d8403864bbc460870b12402fc",
+  "prior_run": 49033926478,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-export-actual-49033926478.json",
+  "prior_receipt_blob": "e3924472cbf44cd0c896dcb260016298157eb849",
+  "source_blob": "8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e",
+  "editor_blob": "53327cf4dac04a99f025ba73e92978f761c038c6",
+  "workflow_blob": "0e7d651254d33a444b7e53c1fd59c70c6e920228",
+  "planned_controls": 8,
+  "scope": "License-gated Unity2021.3.45f2 same native-engine mutex; replay exact prior 89-file native exporter evidence, byte-copy only nine native class187 asset/meta pairs to disposable minimal Unity project, exact GUID/fileID/shape/graphics format/sampler; per-subresource source SHA256 comparisons for every readable array (explicit unreadable partition, no readability mutation). Build only private Android Vulkan-target AssetBundle, independent original-vs-packaged BC3 payload+shape and sampler multiset comparison 9/52/572/72702656B. No original game Material/scene import, no game Player APK/XAPK or device execution. Delete all private bytes before upload. Legacy production path untouched. CI/activation required, no local Unity test.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Check actual Unity import/bundle evidence and any license/serialization/readability blockers. If passed, prepare isolated Android Vulkan array sampling and evidence-bound legacy production contract updates."
+}

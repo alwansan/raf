@@ -1,0 +1,208 @@
+name: GT P03 isolated Unity array import and Android bundle parity
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-unity-array-bundle.yml
+      - scripts/gt_p03_private_unity_array_probe.py
+      - android-port/Experiments/GT/Editor/OriginalArrayStorageValidationV2.cs
+permissions:
+  contents: read
+concurrency:
+  group: raft-native-engine-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-array-export:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DOTNET_PROCESSOR_COUNT: '2'
+    steps:
+      - name: Require existing Unity activation before private source acquisition
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$UNITY_EMAIL" && test -n "$UNITY_PASSWORD" && { test -n "$UNITY_LICENSE" || test -n "$UNITY_SERIAL"; } || { echo "::error::Unity activation unavailable; no array bundle built."; exit 1; }
+          echo GT_P03_UNITY_ACTIVATION_AVAILABLE
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_top_engine_cohort_payload
+            android-port/Experiments/ExportLineage
+            android-port/Experiments/GT/Editor
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Pin successful source storage evidence and exact verifier dependencies
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-mixed-array-storage-actual-49032831228.json)" = 092b3c1815972f2a5c429e999c4e4775f625a550
+          test "$(git hash-object --no-filters -- scripts/gt_verify_original_native_array_export_v2.py)" = 7dd8cc803c63e95e682fd511242314ee43ff4862
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
+          test "$(git hash-object --no-filters -- scripts/gt_verify_native_array_mips.py)" = af73d466bf124202d2d331d8a7da23401d27b460
+          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
+          test "$(git hash-object --no-filters -- scripts/gt_full_original_export_texenvs.py)" = 537252b3d9b949c6bfe2ae2797cf6a4a4923fab8
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object --no-filters -- scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
+          test "$(git hash-object --no-filters -- scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object --no-filters -- android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          python3 -B -m scripts.gt_recover_original_array_storage_v2 --selftest
+          python3 -B -m scripts.gt_verify_original_native_array_export_v2 --selftest
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-export-actual-49033926478.json)" = e3924472cbf44cd0c896dcb260016298157eb849
+          test "$(git hash-object --no-filters -- scripts/gt_p03_private_unity_array_probe.py)" = 8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e
+          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/OriginalArrayStorageValidationV2.cs)" = 53327cf4dac04a99f025ba73e92978f761c038c6
+          python3 -B -m scripts.gt_p03_private_unity_array_probe --selftest
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Compile pinned exporter in native Class187 mode
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --native-texture-arrays
+          timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-p03-ar" > "$RUNNER_TEMP/gt-p03-build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/gt-p03-build.log"; exit 1; }
+          dotnet "$RUNNER_TEMP/gt-p03-ar/ExportLineage.dll" --probe-tool
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Stage exact 82 source owners and three original array providers, not full game input
+        run: |
+          set -euo pipefail
+          timeout 2400s python3 -B -m scripts.gt_verify_original_native_array_export_v2 --phase stage --zip2-checkout zip2-original --work "$RUNNER_TEMP/gt-p03-native" --out "$RUNNER_TEMP/gt-p03-native-stage-safe.json"
+      - name: Run genuine isolated native-array export with same-instance private lineage
+        env:
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-p03-native/private-trace.json
+        run: |
+          set -euo pipefail
+          if ! timeout 1500s dotnet "$RUNNER_TEMP/gt-p03-ar/ExportLineage.dll" "$RUNNER_TEMP/gt-p03-native/input/Raft" "$RUNNER_TEMP/gt-p03-native/project" > "$RUNNER_TEMP/gt-p03-native-export-private.log" 2>&1; then
+            python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-native-export-private.log"
+          s=p.read_text(errors="replace")
+          print("GT_P03_EXPORT_FAILURE "+json.dumps({"log_bytes":p.stat().st_size,"exception_types":sorted(set(re.findall(r"\b(?:System|AssetRipper)\.[A-Za-z.]+Exception\b",s))),"started":"Starting export" in s,"completed":"=== COMPLETED ===" in s},sort_keys=True))
+          PY
+            exit 1
+          fi
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          test -d "$RUNNER_TEMP/gt-p03-native/project/ExportedProject/Assets"
+      - name: Verify actual native BC3 bytes, original sampler and exact source Material bindings
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m scripts.gt_verify_original_native_array_export_v2 --phase verify --zip2-checkout zip2-original --work "$RUNNER_TEMP/gt-p03-native" --trace "$RUNNER_TEMP/gt-p03-native/private-trace.json" --out "$RUNNER_TEMP/gt-p03-native-safe.json"
+      - name: Independently verify source/native/private Editor contract counts
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          s=json.loads((t/"gt-p03-native-stage-safe.json").read_text());q=json.loads((t/"gt-p03-native-safe.json").read_text())
+          assert s["status"]=="STAGED_P03_NATIVE_ARRAY_SOURCE" and s["owners"]==82 and s["array_providers"]==3 and s["selected_input_files"]==89
+          assert q["status"]=="OBSERVED_P03_NATIVE_ARRAY_EXPORT_V2" and q["phase"]=="complete"
+          assert q["source_owners"]==82 and q["source_input_files"]==89 and q["source_input_bytes"]==s["input_bytes"]<=3*1024**3
+          assert q["native_arrays"]==q["private_contract_arrays"]==9 and q["exact_shape_fields"]==45 and q["exact_sampler_fields"]==54
+          assert q["source_payload_bytes"]=={"stream":69906400,"inline":2796256} and q["source_layers"]=={"stream":50,"inline":2}
+          assert q["exact_native_payload_bytes"]==s["private_array_bytes"]==72702656 and q["exact_native_mip_subresources"]==572
+          assert q["exact_source_material_refs"]==28 and q["inline_array_material_refs"]==20 and q["streamed_array_material_refs"]==8
+          assert q["private_contract_populated_layers"]==52 and q["private_contract_written"] and q["source_inputs_unchanged"] and q["native_class_and_guids_preserved"]
+          for k in ("full_game_input","full_b46_reexecuted","original_array_bytes_reencoded","unity_import_verified","device_verified","original_payloads_published","original_identifiers_published","production","game","XAPK"):assert q[k] is False
+          print("GT_P03_NATIVE_ARRAY_EXPORT_INDEPENDENT_PASS")
+          PY
+      - name: Stage only nine exact native array assets and private per-subresource digests
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p03_private_unity_array_probe --phase stage --work "$RUNNER_TEMP/gt-p03-native" --project "$GITHUB_WORKSPACE/gt-p03-array-unity" --editor android-port/Experiments/GT/Editor/OriginalArrayStorageValidationV2.cs --out "$RUNNER_TEMP/gt-p03-unity-stage-safe.json"
+      - name: Import exact nine arrays and build ONLY private Android AssetBundle
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: gt-p03-array-unity
+          targetPlatform: Android
+          buildMethod: RaftGT.OriginalArrayStorageValidationV2.Validate
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          customParameters: -job-worker-count 2
+          buildsPath: gt-p03-array-private-build
+      - name: Independently inspect Android bundle serialized BC3 and sampler data
+        run: |
+          set -euo pipefail
+          timeout 900s python3 -B -m scripts.gt_p03_private_unity_array_probe --phase verify --work "$RUNNER_TEMP/gt-p03-native" --project "$GITHUB_WORKSPACE/gt-p03-array-unity" --out "$RUNNER_TEMP/gt-p03-unity-safe.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          s=json.loads((t/"gt-p03-unity-stage-safe.json").read_text())
+          q=json.loads((t/"gt-p03-unity-safe.json").read_text())
+          assert s["status"]=="STAGED_P03_ISOLATED_UNITY_ARRAY_PROBE" and s["prior_native_export_exact"] and s["private_asset_copies_exact"]
+          assert s["arrays"]==9 and s["original_bytes"]==72702656 and s["subresources"]==572
+          assert q["status"]=="OBSERVED_P03_EDITOR_AND_ANDROID_BUNDLE_ARRAY_PARITY" and q["editor_import_verified"] and q["editor_version"]=="2021.3.45f2"
+          assert q["editor_arrays"]==q["android_bundle_arrays"]==q["editor_guid_file_id_exact"]==9
+          assert q["editor_layers"]==52 and q["editor_subresources"]==q["android_bundle_subresources"]==572
+          assert q["editor_shape_fields_exact"]==45 and q["editor_sampler_fields_exact"]==54
+          assert q["editor_readable_arrays"]+q["editor_unreadable_arrays"]==9
+          assert q["editor_exact_readable_subresources"]==q["editor_readable_subresources"]
+          assert q["editor_readable_subresources"]+q["editor_unreadable_subresources"]==572
+          assert q["android_bundle_payload_bytes"]==72702656 and q["android_bundle_exact_source_payload_multiset"] and q["android_bundle_exact_source_sampler_multiset"]
+          assert q["android_vulkan_target"] and 0<q["private_bundle_size"]<=256*1024**2
+          for k in ("full_game_materials_imported","game_player_built","device_render_verified","original_payloads_published","original_identifiers_published","production","game","device","XAPK"):assert q[k] is False
+          print("GT_P03_UNITY_AND_BUNDLE_INDEPENDENT_PASS")
+          PY
+      - name: Scrub private originals, native project, trace and Editor contract
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- "$GITHUB_WORKSPACE/gt-p03-array-unity" "$GITHUB_WORKSPACE/gt-p03-array-private-build"
+          rm -rf "$RUNNER_TEMP/gt-p03-native" "$RUNNER_TEMP/gt-p03-ar" ar-host zip2-original
+          rm -f "$RUNNER_TEMP/gt-p03-unity-stage-private.log" "$RUNNER_TEMP/gt-p03-unity-verify-private.log"
+          test ! -e "$GITHUB_WORKSPACE/gt-p03-array-unity" && test ! -e "$GITHUB_WORKSPACE/gt-p03-array-private-build"
+          rm -f "$RUNNER_TEMP/gt-p03-native-stage-private.log" "$RUNNER_TEMP/gt-p03-native-verify-private.log" "$RUNNER_TEMP/gt-p03-native-export-private.log" "$RUNNER_TEMP/gt-p03-build.log"
+          test ! -e "$RUNNER_TEMP/gt-p03-native" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p03-native-export-private.log"
+          echo GT_P03_NATIVE_PRIVATE_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p03-unity-array-bundle-safe
+          path: |
+            ${{ runner.temp }}/gt-p03-native-stage-safe.json
+            ${{ runner.temp }}/gt-p03-native-safe.json
+            ${{ runner.temp }}/gt-p03-unity-stage-safe.json
+            ${{ runner.temp }}/gt-p03-unity-safe.json
+          if-no-files-found: error
+          retention-days: 14
