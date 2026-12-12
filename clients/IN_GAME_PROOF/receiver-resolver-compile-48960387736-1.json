@@ -1,0 +1,75 @@
+{
+  "run_id": 48960387736,
+  "attempt": 1,
+  "job_id": 150587998074,
+  "head_sha": "bcd88e772b1459fba0534d839200c09bfd23d5fa",
+  "conclusion": "failure",
+  "first_failed_step": 7,
+  "actual_editor_exit_code": 1,
+  "first_unmet_gate": "AUTHORED_RESOLVER_COMPILER_CS0104",
+  "host_controls": 60,
+  "compiler_error_codes": {
+    "CS0104": 2
+  },
+  "probable_ambiguity": "Object.ReferenceEquals",
+  "compiler_site_confirmed": false,
+  "resolver_controls_executed": false,
+  "guest_skipped": true,
+  "observations": {
+    "EDITOR_DIAGNOSTICS": {
+      "cause_confirmed": false,
+      "compiler_error_codes": {
+        "CS0104": 2
+      },
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exception_type_counts": {},
+      "exit_code": 1,
+      "game_runtime": false,
+      "known_gate_failure_counts": {},
+      "last_expected_checkpoint": null,
+      "observed_signal_counts": {
+        "asset_import_signal": 325,
+        "batch_abort_signal": 1,
+        "domain_reload_signal": 1,
+        "execute_method_failure": 1,
+        "script_compilation_failure": 4,
+        "script_compile_signal": 4
+      },
+      "oversized_line_count": 0,
+      "run_bound_checkpoint_counts": {},
+      "run_id": "48960387736-1",
+      "scene_census": [],
+      "scene_failure_counts": {},
+      "sdk_transitions": [],
+      "unknown_gate_count": 0,
+      "white_mesh_repair_verified": false,
+      "wrong_run_marker_count": 0
+    },
+    "MENU_BUILD": {
+      "admitted_receivers": 0,
+      "annotations": 0,
+      "audit_unavailable_count": 0,
+      "build_marker_count": 0,
+      "malformed_count": 0,
+      "matching_buttons": 0,
+      "original_menu_handler_executed": false,
+      "run_id": "48960387736-1",
+      "status": "NO_ADMITTED_BUILD_ROUTE",
+      "unique_build_route_admitted": false,
+      "world_entry_verified": false,
+      "wrong_run_count": 0
+    }
+  },
+  "artifact": {
+    "id": 16611155810,
+    "size_in_bytes": 830,
+    "digest": "sha256:3de51c56427f7f85b8205c7c21877f318db233c5e039bea5fd55e8c657072262",
+    "zip_opened": false
+  },
+  "cleanup": "success",
+  "fixture_only": true,
+  "original_game": false,
+  "original_cause_confirmed": false,
+  "white_mesh_repair_verified": false
+}
