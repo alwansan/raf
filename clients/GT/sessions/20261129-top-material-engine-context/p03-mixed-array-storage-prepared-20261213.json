@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_MIXED_SOURCE_STORAGE_V2",
+  "base": "4608b2a42b4a0552e71957116eee131d4bf47cd9",
+  "prior_plan_run": 49031816377,
+  "prior_plan_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-array-ledger-correction-actual-49031816377.json",
+  "prior_plan_receipt_blob": "dd4caf798e6bcfe717a662439656b7a86866fd94",
+  "source_blob": "61fbd7294876c91aa4000a2066dd89a7e70b43ba",
+  "workflow_blob": "7d2046898bb71ea960f5aaa86910d73ce16b05b2",
+  "planned_authored_controls": 15,
+  "source_owner_scope": {
+    "count": 82,
+    "bytes": 819595355
+  },
+  "expected_source_arrays": {
+    "stream": 8,
+    "inline": 1,
+    "logical_layers": 52,
+    "streamed_layers": 50,
+    "inline_layers": 2,
+    "stream_bytes": 69906400,
+    "inline_bytes": 2796256,
+    "total_bytes": 72702656,
+    "subresources": 572,
+    "lower_mips": 520
+  },
+  "provider_acquisition_budget": 4294967296,
+  "private_payload_budget": 134217728,
+  "scope": "New opt-in corrected source-only private staging helper, leaving legacy production files unchanged. Exact ZIP2 commit/manifest, 82 source owners, complete native+typetree storage join, explicit empty streamed inline vectors or exact populated inline vector, eight streamed ranges same-read provider SHA, one inline exact vector, per-source private payload manifest + reread SHA. All52 top layers independent UnityPy array vs Pillow BC3 both layout candidates and all572 compressed subresources via two CPU decoders. No exporter output or Unity/device proof; no identifiers or bytes published. Actual CI required before replacing legacy full-export/native importer contract.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "If full source stage passes, use V2 manifest exact same-instance class187 trace to integrate private export comparison and Unity import contract, update legacy external-only assumptions with source-backed test before production path."
+}
