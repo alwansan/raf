@@ -1,0 +1,66 @@
+{
+  "schema": "wm02-activation-cross-layer-check-v1",
+  "date": "2026-12-12",
+  "parent": "7de22af397ece3fbe99596fb86c10aef335ade12",
+  "scope": "Actual Python collector and audit outputs connected to exact draft guard code using authored inputs only.",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_ubo_boundary_activation_contract.py",
+    "blob": "c615e248bfa085601f3f5e714b960d4562e2d802",
+    "bytes": 4495,
+    "sha256": "5350aed0a95b9c840fbe6f33196217331e1e31b0504dddfdd0e2f62be348dd3c"
+  },
+  "draft": {
+    "blob": "a9d55d3eb0e8ca1145e9dd5f73f0782616261c42",
+    "guard_source_transfer": [
+      {
+        "bytes": 277,
+        "fnv1a64": "23b6e24fe2d3eeb8"
+      },
+      {
+        "bytes": 1321,
+        "fnv1a64": "5b2b8e88ff66a94c"
+      }
+    ],
+    "method": "Local extraction fixture contained both exact guard snippets, matched length and FNV transfer checks to repository draft; script can read full draft in repo. Full YAML not executed."
+  },
+  "dependencies_verified_local_git_blobs": [
+    "7c8c6f3e9c057887db7b0e3a902cda42858088b6",
+    "7c6de6386a00676840bf847b82c3c77db75bb2d2",
+    "3eda4ae34af92c9fa04ec80b403fffa22964ac76",
+    "0e400d9579b466fe11ecfc68daf9e000a79469f1",
+    "07b02c7b265c240d8f8029af8eed9111f33c0702"
+  ],
+  "checks": {
+    "collector_stage_guard": true,
+    "actual_audit_output_verify_guard": true,
+    "incomplete_provenance_explicitly_accepted": true,
+    "unsupported_layout_rejected": true,
+    "passed": 4,
+    "exit": 0
+  },
+  "limitations": "Existing authored 31-route fixture, authored reflections and historical raster count as fixture context, not new original observation. Texture census completion wrapper and outer receipt authored. No active workflow change, dispatch, full Unity/Android runner or original source acquisition. No additional equivalent fixtures needed.",
+  "owner": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": [],
+    "artifacts": 0
+  },
+  "owner_log_status_at_inspection": "GitHub job logs API 404 BlobNotFound; unavailable, not evidence of failure",
+  "last_wm_automatic": {
+    "run": 48953179545,
+    "job": 150564969410,
+    "conclusion": "success",
+    "steps": 5,
+    "scope": "existing additive transaction controls, not diagnostic path"
+  },
+  "actual_workflow_executed": false,
+  "white_mesh_repair_verified": false,
+  "XAPK": false
+}
