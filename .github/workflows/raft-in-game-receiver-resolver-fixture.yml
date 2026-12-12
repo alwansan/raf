@@ -43,6 +43,7 @@ jobs:
           test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/RaftProofCecilResolverControl.cs")" = 0bfea34b4e450de49579e97c6dfd9ccc9ba37138
           test "$(git hash-object "$p/receiver-resolver-compile-48960387736-1.json")" = b1210b6134aa7a7aaaa7bd6c1503a5c723a1ff47
           test "$(git hash-object "$p/receiver-resolver-guest-48961164115-1.json")" = eabe1c23c947f5eeba0ce146ce99109de1c4464e
+          test "$(git hash-object "$p/receiver-resolver-maven-48963009197-1.json")" = a46e387a7691a33a27713fa4dfb2a48c554945b9
           test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/guest_startup_receipt.py")" = b31fb1250c9ecb28dc7b78fb924ee669f95814d3
           test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/private_touch_fixture_guest.sh")" = db78170fb4fd7b80cd307bbf6f95a33bd5f5b893
           test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/RaftProofReceiverEntryWeaver.cs")" = ef321a5adf84d3e26a45212ef999510daffd169e
@@ -190,7 +191,7 @@ jobs:
       - name: Check only official Maven endpoints before authored fixture build
         run: |
           set -euo pipefail
-          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host
+          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-12T10:42:31Z
           timeout --kill-after=5s 1800s docker run --rm --entrypoint /bin/bash -v "$GITHUB_WORKSPACE/clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh:/canary-probe.sh:ro" raft-independent-touch:local /canary-probe.sh editor_image
       - name: Build authored ARM64 IL2CPP Vulkan touch fixture
         id: build
