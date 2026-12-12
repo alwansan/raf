@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_AUTHORED_VERTEX_XFB",
+  "base_head": "44ed25bbf8cc7a4d589e182a24d7e5d7a101d219",
+  "prior_run": 48949238182,
+  "prior_receipt_blob": "7632b0c94159d05a742596f06dd7ac7444fc4a07",
+  "prior_plan_guard": 48954510209,
+  "source": [
+    "tools/gt_volumetric_unity/authored_vertex_xfb/fixture.py",
+    "tools/gt_volumetric_unity/authored_vertex_xfb/capture.cpp"
+  ],
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-vertex-xfb.yml",
+  "planned_cases": 56,
+  "planned_basis_cases": 37,
+  "planned_mixed_cases": 19,
+  "planned_vertices": 168,
+  "planned_output_comparisons": 1008,
+  "scope": "Authored SPIR-V Vulkan1.1 Xfb capture of actual Position and Varying with typed Location/Component and nonzero UBO offset/array stride/dynamic binding, host fmaf and exact rational binary32 oracle. Distinguish Fma from NoContraction separate cancellation; observed mismatch is a negative calibration, not original equivalence. Query float-control capabilities without claiming execution modes.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

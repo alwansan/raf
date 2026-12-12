@@ -1,0 +1,105 @@
+name: GT BilateralBlur authored vertex transform feedback (NO UNITY NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-volumetric-authored-vertex-xfb.yml'
+      - 'tools/gt_volumetric_unity/authored_vertex_xfb/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-volumetric-authored-vertex-xfb
+  cancel-in-progress: false
+jobs:
+  authored:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/authored_vertex_xfb/
+            /clients/GT/sessions/20261212-volumetric-original-output-numeric-output-replay-actual-48949238182.json
+      - name: Authenticate prior numeric replay and prepare authored module only
+        run: |
+          set -euo pipefail
+          umask 077
+          test ! -e Raft && test ! -e zip2-original
+          test "$(git hash-object clients/GT/sessions/20261212-volumetric-original-output-numeric-output-replay-actual-48949238182.json)" = 7632b0c94159d05a742596f06dd7ac7444fc4a07
+          p=tools/gt_volumetric_unity/authored_vertex_xfb
+          d="$RUNNER_TEMP/gt-authored-vertex-xfb"
+          python3 -B "$p/fixture.py" prepare --dir "$d"
+      - name: Install signed CPU Vulkan tools
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers spirv-tools
+          dpkg-query -W mesa-vulkan-drivers libvulkan1 vulkan-validationlayers
+      - name: Assemble and validate explicit output interface and bindings
+        run: |
+          set -euo pipefail
+          p=tools/gt_volumetric_unity/authored_vertex_xfb
+          d="$RUNNER_TEMP/gt-authored-vertex-xfb"
+          spirv-as --target-env vulkan1.1 "$d/capture.spvasm" -o "$d/capture.spv"
+          spirv-val --target-env vulkan1.1 "$d/capture.spv"
+          spirv-dis --raw-id "$d/capture.spv" -o "$d/check.spvasm"
+          test "$(grep -Ec 'OpExtInst .* Fma ' "$d/check.spvasm")" = 7
+          test "$(grep -c ' NoContraction' "$d/check.spvasm")" = 2
+          test "$(grep -c ' XfbStride 24' "$d/check.spvasm")" = 2
+          grep -Eq 'OpDecorate .* BuiltIn Position' "$d/check.spvasm"
+          grep -Eq 'OpDecorate .* Component 1' "$d/check.spvasm"
+          grep -Eq 'OpMemberDecorate .* 0 Offset 16' "$d/check.spvasm"
+          grep -Eq 'OpDecorate .* ArrayStride 16' "$d/check.spvasm"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$p/capture.cpp" -lvulkan -o "$d/probe"
+      - name: Capture real Position and Varying outputs before rasterization
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-authored-vertex-xfb"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS
+          timeout 120s "$d/probe" "$d"
+      - name: Compare binary32 output capture to exact rational and host Fma oracle
+        run: |
+          set -euo pipefail
+          p=tools/gt_volumetric_unity/authored_vertex_xfb
+          d="$RUNNER_TEMP/gt-authored-vertex-xfb"
+          python3 -B "$p/fixture.py" verify --dir "$d" --prior clients/GT/sessions/20261212-volumetric-original-output-numeric-output-replay-actual-48949238182.json --out "$RUNNER_TEMP/gt-authored-vertex-xfb-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          j=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-authored-vertex-xfb-safe.json").read_text())
+          assert (j["cases"],j["basis_cases"],j["mixed_cases"],j["vertices"],j["output_comparisons"])==(56,37,19,168,1008)
+          assert len(j["per_lane_matches"])==6 and sum(j["per_lane_matches"])==j["output_matches"]
+          assert all(0<=n<=168 for n in j["per_lane_matches"])
+          assert j["authored_capture_pass"]==(j["output_matches"]==1008 and j["fused_cancellation_matches"]==j["unfused_cancellation_matches"]==3)
+          assert j["exact_host_rational_parity"] and j["guard_bytes_intact"] and j["validation_errors"]==0
+          assert all(j[k] is False for k in ("original_source_acquired","original_spirv_executed","original_vertex_binding_verified","explicit_float_execution_modes","device_float_controls_verified","production","game","device","XAPK"))
+          print("GT_AUTHORED_VERTEX_XFB_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove authored module and raw input and capture bytes
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-authored-vertex-xfb"
+          test ! -e "$RUNNER_TEMP/gt-authored-vertex-xfb" && test ! -e Raft && test ! -e zip2-original
+          echo GT_AUTHORED_VERTEX_XFB_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-authored-vertex-xfb-safe
+          path: ${{ runner.temp }}/gt-authored-vertex-xfb-safe.json
+          if-no-files-found: error
+          retention-days: 14
