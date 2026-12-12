@@ -1,0 +1,87 @@
+{
+  "schema": "wm02-case2-ubo-boundary-activation-review-v1",
+  "date": "2026-12-12",
+  "scope": "Inert owner-review workflow patch only. Existing authorization boundary retained; no workflow file edited, trigger or dispatch. No new original acquisition.",
+  "base": {
+    "head": "d17d5cacaf4ab4d75117b1751bdf74f038429f97",
+    "path": ".github/workflows/raft-white-mesh-wm02-case2-uniform-metadata.yml",
+    "blob": "ab203329bdd17c9b10b8595f8dac429ef253af74"
+  },
+  "draft": {
+    "path": "tools/white_mesh_batch/raft-white-mesh-wm02-case2-ubo-boundary.draft.patch",
+    "blob": "a9d55d3eb0e8ca1145e9dd5f73f0782616261c42",
+    "bytes": 6824,
+    "hunks": 4,
+    "edited_anchors": 5,
+    "net_added_lines": 36,
+    "exact_pinned_source_diff_roundtrip": true,
+    "upload_allowlist_same_except_single_aggregate_receipt_rename": true,
+    "cleanup_byte_exact": true,
+    "stage_player_and_prepare_modes_unchanged": true,
+    "old_workflow_is_not_new_measurement": true
+  },
+  "proposed_scope": {
+    "preflight": "Run all five opt-in diagnostic unittest modules plus revised_history before source acquisition.",
+    "stage": "Existing one source acquisition with --ubo-layout-boundary; require 31 routes and 124 reflections, count stage catalog completeness (0..62). No original payload in artifact.",
+    "verify": "Existing Case2 same packet, same selected route, historical 440 white-to-black, strict A/B/A and layer-off/on, --ubo-layout-boundary verify only. Guard requires complete strict boundary and both stage results, matrix nonclaims, explicit supplemental semantic/default measurement booleans. Incomplete supplemental evidence stays incomplete, not forced success.",
+    "artifact": "Only rename selected aggregate receipt and artifact label; same allowlist and private cleanup.",
+    "nonclaims": "No original shader identity from storage shapes, effective UBO/texture values, original runtime parity or repair."
+  },
+  "local_readiness": {
+    "regression_tests_passed": 47,
+    "regression_exit": 0,
+    "exact_local_git_blobs": [
+      "3eda4ae34af92c9fa04ec80b403fffa22964ac76",
+      "7c6de6386a00676840bf847b82c3c77db75bb2d2",
+      "07b02c7b265c240d8f8029af8eed9111f33c0702",
+      "0e400d9579b466fe11ecfc68daf9e000a79469f1",
+      "7c8c6f3e9c057887db7b0e3a902cda42858088b6"
+    ],
+    "heredoc_syntax_checks": 2,
+    "guard_source_transfer_check": [
+      {
+        "bytes": 277,
+        "fnv1a64": "23b6e24fe2d3eeb8"
+      },
+      {
+        "bytes": 1321,
+        "fnv1a64": "5b2b8e88ff66a94c"
+      }
+    ],
+    "guard_control_cases": 14,
+    "guard_controls_passed": 14,
+    "guard_accepts_complete_and_explicitly_unresolved_supplements": true,
+    "guard_rejects_false_claims_wrong_counts_and_stage": true,
+    "fixture_only": true,
+    "full_yaml_parser_or_actionlint_executed": false,
+    "actual_workflow_executed": false
+  },
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": [],
+    "artifact_count": 0
+  },
+  "last_wm_additive": {
+    "run": 48952799622,
+    "job": 150563737270,
+    "head": "d17d5cacaf4ab4d75117b1751bdf74f038429f97",
+    "conclusion": "success",
+    "successful_steps": 5,
+    "scope": "existing additive repair transaction controls, not new diagnostics"
+  },
+  "gt_readonly_head": "fe1975960b4640d465dff14df780552becea1c0d",
+  "authorization": "Authorized workflow maintainer must verify exact pinned base, review and apply patch only if still appropriate. Applying to active workflow triggers existing push rule; do not additionally dispatch duplicate. No hidden activation or workaround.",
+  "limitations": [
+    "Local five-module tests and authored JSON guard controls only. Exact diff reconstruction and two heredoc syntax checks, not full YAML validation or actual runner execution.",
+    "Owner remains in full original Android player build at inspection; no terminal receipt/artifact. No in-game repair verified.",
+    "Existing workflow permission blocker unchanged. No active workflow changes, no other branch changes, no duplicate run, production build or XAPK."
+  ]
+}
