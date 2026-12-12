@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_B46_INLINE_VECTOR_STORAGE_DIAGNOSIS",
+  "base": "7161ec8ea6178bf94ce1f02e26a181041efd2fa5",
+  "prior_run": 49028814790,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-empty-array-geometry-actual-49028814790.json",
+  "prior_receipt_blob": "2bf5d6c0cf1aea9d011d90f85377bda37a42f9b1",
+  "source_blob": "9a32bce01e6c097a17a94324cadcd2a86be21f69",
+  "workflow_blob": "2ab4dc8d4122233bd215cdbf09e2b47a2801549f",
+  "retained_controls": 21,
+  "new_controls_planned": 13,
+  "scope": "Exact prior populated arm replay and old strict zero_native_inline rejection replay. Complete original typetree read, authenticated owner, explicit whitelisted serialized image vector length/type and native image_data representation, native/typetree declared size join, zero native+tree stream, exact BC3 extent. Distinguish explicit zero vector with declared size 0 or expected full extent from complete original inline bytes or unproved conflict. Empty case requires complete explicit zero vector and native empty/None corroboration; complete inline case requires exact vector byte agreement and dual all-layer pixel match. Both require existing atlas geometry, only two meta grid token edits, no image changes, full unchanged guard, rollback. Safe schema lengths/types only, no original byte disclosure. No claim of runtime initialization. If complete read/field join fails keep blocker.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "guard_relaxed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect safe native and typetree field lengths/states and actual result; separate structural B46 from original source pixels and runtime. Follow exact observed reason if unproved."
+}
