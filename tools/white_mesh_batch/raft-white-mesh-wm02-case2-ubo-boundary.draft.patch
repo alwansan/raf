@@ -6,7 +6,7 @@ diff --git a/.github/workflows/raft-white-mesh-wm02-case2-uniform-metadata.yml b
            python3 -m py_compile tools/white_mesh_batch/wm02_integrated_router.py tools/white_mesh_batch/wm02_active_scene_bundle_aba.py tools/white_mesh_batch/wm02_active_bundle_aba_contract.py
            python3 -B -m unittest tools.white_mesh_batch.wm02_integrated_router tools.white_mesh_batch.wm02_active_bundle_aba_contract tools.white_mesh_batch.wm02_active_scene_bundle_aba tools.white_mesh_batch.wm02_active_guest_raster_contract tools.white_mesh_batch.wm02_active_guest_transport tools.white_mesh_batch.wm02_active_batch_scope tools.white_mesh_batch.wm02_active_batch_trial tools.white_mesh_batch.wm02_case2_black_route tools.white_mesh_batch.wm02_case2_binding_inventory tools.white_mesh_batch.wm02_case2_uniform_metadata -v
 -          python3 -B -c "from tools.white_mesh_batch.wm02_case2_uniform_metadata import actual_history; actual_history()"
-+          python3 -B -m unittest tools.white_mesh_batch.wm02_ubo_layout_boundary tools.white_mesh_batch.wm02_ubo_boundary_sidecar tools.white_mesh_batch.wm02_ubo_semantic_provenance tools.white_mesh_batch.wm02_ubo_matrix_storage_candidates tools.white_mesh_batch.wm02_case2_texture_default_census -v
++          python3 -B -m unittest tools.white_mesh_batch.wm02_ubo_layout_boundary tools.white_mesh_batch.wm02_ubo_boundary_sidecar tools.white_mesh_batch.wm02_ubo_semantic_provenance tools.white_mesh_batch.wm02_ubo_matrix_storage_candidates tools.white_mesh_batch.wm02_case2_texture_default_census tools.white_mesh_batch.wm02_case2_sample_consumption -v
 +          python3 -B -c "from tools.white_mesh_batch.wm02_case2_uniform_metadata import actual_history,revised_history; actual_history(); revised_history()"
            python3 -B -m tools.white_mesh_batch.wm02_case2_black_route stage-player --uniform-metadata --player-stage "$RUNNER_TEMP/wm01-route-stage"
            bash -n "$RUNNER_TEMP/wm01-route-stage/wm01_integrated_raster_transport.sh"
@@ -28,7 +28,7 @@ diff --git a/.github/workflows/raft-white-mesh-wm02-case2-uniform-metadata.yml b
            python3 -B -m tools.white_mesh_batch.wm02_active_batch_trial router-stage-projection --stage "$RUNNER_TEMP/wm01-scope-safe/wm02-active-batch-router-stage.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/wm02-integrated-router-stage.json"
        - name: Build one private four-pass shader and two authored DXC calibration controls
          id: wm02_unity
-@@ -415,13 +424,40 @@
+@@ -415,13 +424,52 @@
            else
              orc=125
            fi
@@ -59,6 +59,18 @@ diff --git a/.github/workflows/raft-white-mesh-wm02-case2-uniform-metadata.yml b
 +          assert t["actual_default_texture_values_verified"] is False
 +          assert t["actual_gpu_descriptor_values_verified"] is False
 +          assert t["black_root_cause_verified"] is False
++          c=a["sample_consumption_audit"]
++          assert type(c["measurement_complete"]) is bool
++          assert c["static_core_non_sparse_only"] is True and c["direct_operand_only"] is True
++          for key in ("actual_sample_execution_verified","actual_gpu_descriptor_values_verified","black_root_cause_verified","game_runtime"):
++              assert c[key] is False
++          if c["measurement_complete"]:
++              assert c["prior_construction_multiset_exact"] is True
++              assert c["constructed_pairs"]==16
++              assert c["constructed_pairs_by_slot"]=={"saved_nonnull":6,"saved_null":4,"not_saved_exact_name":6}
++              assert sum(c["sample_sites_by_slot"].values())==sum(c["sample_site_kinds"].values())==c["recognized_sample_sites"]
++          else:
++              assert "recognized_sample_sites" not in c
 +          assert b["white_mesh_repair_verified"] is False and b["game_runtime"] is False and b["XAPK"] is False
 +          PY
            test "$trc" = 0 && test "$orc" = 0
@@ -71,7 +83,7 @@ diff --git a/.github/workflows/raft-white-mesh-wm02-case2-uniform-metadata.yml b
            path: |
              ${{ runner.temp }}/wm01-scope-safe/scope.json
              ${{ runner.temp }}/wm01-scope-safe/wm02-integrated-router-stage.json
-@@ -430,7 +466,7 @@
+@@ -430,7 +478,7 @@
              ${{ runner.temp }}/wm01-scope-safe/wm02-active-batch-trial-plan.json
              ${{ runner.temp }}/wm01-scope-safe/wm02-batch-2-prepare.json
              ${{ runner.temp }}/wm01-scope-safe/wm02-batch-2-verify.json
