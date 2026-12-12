@@ -1,0 +1,40 @@
+{
+  "run_id": 48963009197,
+  "attempt": 1,
+  "job_id": 150596333746,
+  "head_sha": "98fc360558f6a22411f5b1181282f244cad31352",
+  "conclusion": "failure",
+  "first_failed_step": 5,
+  "first_unmet_gate": "OFFICIAL_MAVEN_CENTRAL_RATE_LIMIT",
+  "host_controls": 60,
+  "startup_diagnostic_self_test_cases": 9,
+  "official_https_only": true,
+  "events": [
+    {
+      "at": "2026-12-12T10:27:30.1386607Z",
+      "event": "RAFT_NATIVE_MAVEN_PROBE scope=host repository=maven_central attempt=1 curl_exit=0 http=429"
+    },
+    {
+      "at": "2026-12-12T10:27:30.1425284Z",
+      "event": "RAFT_NATIVE_MAVEN_RATE_LIMIT scope=host repository=maven_central decision=WAIT wait_seconds=300 basis=MISSING"
+    },
+    {
+      "at": "2026-12-12T10:32:30.1750411Z",
+      "event": "RAFT_NATIVE_MAVEN_PROBE scope=host repository=maven_central attempt=2 curl_exit=0 http=429"
+    },
+    {
+      "at": "2026-12-12T10:32:30.1751707Z",
+      "event": "RAFT_NATIVE_MAVEN_RATE_LIMIT scope=host repository=maven_central decision=STOP_SECOND_429"
+    }
+  ],
+  "earliest_next_host_request": "2026-12-12T10:42:31Z",
+  "cooldown_policy": "single bounded retry after at least 600 seconds from second 429; never bypass",
+  "build_skipped": true,
+  "guest_skipped": true,
+  "artifact_count": 0,
+  "cleanup": "success",
+  "fixture_only": true,
+  "original_game": false,
+  "original_cause_confirmed": false,
+  "white_mesh_repair_verified": false
+}
