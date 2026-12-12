@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ORIGINAL_PRIVATE_FORMAL_ACTUAL_JOIN",
+  "base_head": "3e17349ec32ec6f019eb54ee7cfff54d03959acf",
+  "source": "tools/gt_volumetric_unity/original_output_private_formal_actual_join.py",
+  "source_blob": "d01c7f82bb610378bf1f130d70bc0426191323fc",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-private-formal-actual-join.yml",
+  "workflow_blob": "64d0153629ded17fe661292aed6b9f3d778f5f96",
+  "prior_run": 48942878056,
+  "prior_receipt_blob": "f4e2067bcb6badb4587ab52db96b671a4064338c",
+  "prior_plan_guard": 48942878034,
+  "planned_authored_controls": 11,
+  "planned_authored_modules": 11,
+  "scope": "Exact replay of three source Function formal lanes (2 possible alias,1 entry); unique typed caller actual identity, same-root and disjoint actual alias census, conservative entry block and caller lexical writer boundary; preserve62 edges,32 Uniform,2 Input. Anonymous aggregates, no admitted edges.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

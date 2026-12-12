@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS_ORIGINAL_PRIVATE_CALLER_SOURCE_LOAD",
+  "run": 48942878056,
+  "job": 150531790699,
+  "head": "3e17349ec32ec6f019eb54ee7cfff54d03959acf",
+  "conclusion": "success",
+  "artifact": 16602459953,
+  "artifact_digest": "sha256:16f57325a8d5d812c05775c23ee382bb9fdffab8af1bc76f69607eb5d433ae90",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-original-output-private-caller-source-load-prepared.json",
+  "source_blob": "6d1d94d0c7f1a26a5817d4a18a324feeb21a4c99",
+  "workflow_blob": "e82a588a2103d3a9a0e06b35f68d106c0ea36d0f",
+  "prior_run": 48940734676,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48942878012,
+  "runner_guard_job": 150531790603,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48942878034,
+  "plan_guard_job": 150531790679,
+  "plan_guard_tests": 11,
+  "authored": {
+    "status": "AUTHORED_PRIVATE_CALLER_SOURCE_LOAD_PASS",
+    "controls": 12,
+    "validated_vulkan11_modules": 12,
+    "original_read": false,
+    "original_edges_admitted": false
+  },
+  "actual_observed": true,
+  "observed": {
+    "XAPK": false,
+    "additional_memory_edges": 0,
+    "boundary_partition": {
+      "entry_without_writer": 1,
+      "possible_alias_store": 2
+    },
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 62,
+    "exact_input_lanes": 2,
+    "exact_prior_replay": true,
+    "exact_source_snapshots": 3,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "count": 2,
+        "observation": {
+          "caller_writer_exact": true,
+          "decision": "exact_source_snapshot",
+          "load_width": 2,
+          "source_boundary": "possible_alias_store",
+          "source_lane_exact": true,
+          "source_order_exact": true,
+          "source_path_depth": 1,
+          "source_pointer_form": "derived",
+          "source_root_kind": "formal",
+          "source_same_destination_root": false,
+          "source_skipped": 1,
+          "source_ssa_exact": true,
+          "source_storage": "Function",
+          "source_writer_definition": null,
+          "source_writer_path_depth": null
+        }
+      },
+      {
+        "count": 1,
+        "observation": {
+          "caller_writer_exact": true,
+          "decision": "exact_source_snapshot",
+          "load_width": 4,
+          "source_boundary": "entry_without_writer",
+          "source_lane_exact": true,
+          "source_order_exact": true,
+          "source_path_depth": 1,
+          "source_pointer_form": "derived",
+          "source_root_kind": "formal",
+          "source_same_destination_root": false,
+          "source_skipped": 2,
+          "source_ssa_exact": true,
+          "source_storage": "Function",
+          "source_writer_definition": null,
+          "source_writer_path_depth": null
+        }
+      }
+    ],
+    "lanes": 3,
+    "loads": 2,
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "partition": {
+      "exact_source_snapshot": 3
+    },
+    "prior_edges": 60,
+    "prior_exact_uniform_lanes": 32,
+    "prior_graph_unchanged": true,
+    "prior_run": 48940734676,
+    "private_visits": 6,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_CALLER_SOURCE_LOAD",
+    "unique_source_lanes": 3,
+    "unique_source_loads": 2
+  },
+  "next": "Join the three exact Function formal member lanes to typed unique caller actuals. Resolve only concrete local Function variables; compare same/different actual roots and typed paths for each preceding store, reject forwarded or unresolved pointers, calls, opaque operations and non-entry paths. Distinguish exact caller member/whole writer from other boundaries. No edge admission or runtime claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
