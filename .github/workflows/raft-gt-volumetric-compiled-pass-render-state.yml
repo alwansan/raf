@@ -477,8 +477,8 @@ jobs:
           d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/pass-render-state.json").read_text())
           assert d["status"]=="OBSERVED_COMPILED_PASS_RENDER_STATE" and d["prior_linked_raster_run"]==48974551101 and d["selected_ordinal"]==12
           g=d["group_equal"];active=[v for k,v in g.items() if k!="inactive_blend"]
-          assert d["group_count"]==len(g)==11 and d["equal_groups"]==sum(g.values())
-          assert d["active_group_count"]==len(active)==10 and d["equal_active_groups"]==sum(active)
+          assert d["group_count"]==len(g)==12 and d["equal_groups"]==sum(g.values())
+          assert d["active_group_count"]==len(active)==11 and d["equal_active_groups"]==sum(active)
           assert d["all_active_state_groups_equal"]==all(active) and d["inactive_serialized_blend_equal"]==g["inactive_blend"]
           for k in ("reference","candidate"):
               r=d[k];assert 1<=r["active_render_targets"]<=8 and r["active_render_targets"]==(8 if r["separate_target_blend"] else 1)
