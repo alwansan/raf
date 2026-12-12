@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_SHARED_PASS23_CONSTANT_TEXEL_OFFSET_SCOPE",
+  "base_head": "f8836677a9444313ec59de027d0917dc64c26e94",
+  "prior_fragment_run": 48992060138,
+  "prior_receipt_blob": "2c8ea114f7ec6ffc7050ef3adda691e915828b95",
+  "source": "tools/gt_volumetric_unity/compiled_shared_pass23_sample_offsets.py",
+  "source_blob": "3afbb05a9b3638141ca0bbe822d0d73ced6bb7f3",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-shared-pass23-sample-offsets.yml",
+  "planned_positive_constant_controls": 2,
+  "planned_negative_controls": 6,
+  "scope": "Exact previous blocked report canonical replay and previous pass12/boundary replays. Independent direct image/sampler root reconstruction, image opcode/mask categories and full ordinary float4 sample event partition. Admit implicit/explicit Lod/Grad plus exact ConstOffset signed int2 constant composite/null within guaranteed [-8,7]; no dynamic offset/fetch/gather or unsupported result inference. Authored actual Vulkan offset shader parity with moved uniform offset, six rejection controls. If all sample events and existing typed descriptor/vec4/byte bounds admit, conditional original named vs actual Android fragment numerical A/B with synthetic textures, same authored vertex, repeats/coverage/swap. Otherwise explicit blocker. No private values/names, runtime/game/device/XAPK proof. Actual CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_PASS23_ALL_FOUR_NAMED_STAGES_EXACT_FRAGMENT_SAMPLE_SCOPE_BLOCKED",
+  "run": 48992060138,
+  "job": 150688658008,
+  "head": "f8836677a9444313ec59de027d0917dc64c26e94",
+  "conclusion": "success",
+  "artifact": 16624750027,
+  "artifact_size": 6573,
+  "artifact_digest": "sha256:2acada39eec7ca01bad487d9000a52705a5ce6f0a577af949caa00b26aaf10c1",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "gt-volumetric-extra-pass-safe/linked-raster-ab.json",
+    "gt-linked-raster-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-boundary.json",
+    "gt-pass23-fragment-calibration.json",
+    "gt-volumetric-extra-pass-safe/shared-pass23-fragment-ab.json"
+  ],
+  "canonical_fragment_json_digest": "sha256:c6b0298f105ef5eb2e322dc06d187445a6fefef0a2ad90f71ef3f881eaaecf7c",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-fragment-ab-prepared.json",
+  "source_blob": "0cddbe82c48b26bb21c07965de19da66cfe8c3d3",
+  "workflow_blob": "0a31d672797687bc18d710c4139c4cd118e4fc9a",
+  "actual_observed": true,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48992059899,
+  "runner_guard_job": 150688656575,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48992059948,
+  "plan_guard_job": 150688657650,
+  "authored": {
+    "status": "AUTHORED_SHARED_PASS23_FRAGMENT_REMAP_PASS",
+    "negative_controls": 5,
+    "offset_equal": false,
+    "exact_named_edge_matches": 2,
+    "exact_components_per_fill": 57344,
+    "exact_total": 172032,
+    "three_fills": true
+  },
+  "observed": {
+    "status": "OBSERVED_SHARED_PASS23_NAMED_RECOVERY_CONDITIONAL_FRAGMENT_AB",
+    "exact_boundary_replay": true,
+    "actual_unity_android_vulkan_candidate": true,
+    "rows": [
+      {
+        "ordinal": 2,
+        "status": "BLOCKED_FRAGMENT_ABI",
+        "blocker": "pass23_frag_sample_scope",
+        "named_recovery_stage_rows": [
+          {
+            "candidate_compile": true,
+            "candidate_valid": true,
+            "interface_exact": true,
+            "named_candidate_constructed": true,
+            "resource_slots_exact": true,
+            "source_member_offsets_exact": 2,
+            "source_members_expected": 2,
+            "source_translation": true,
+            "stage": 1,
+            "status": "exact_named_candidate",
+            "texture_sampler_names_exact": 0,
+            "texture_sampler_names_expected": 0,
+            "texture_sampler_reflected": 0
+          },
+          {
+            "candidate_compile": true,
+            "candidate_valid": true,
+            "interface_exact": true,
+            "named_candidate_constructed": true,
+            "resource_slots_exact": true,
+            "source_member_offsets_exact": 1,
+            "source_members_expected": 1,
+            "source_translation": true,
+            "stage": 0,
+            "status": "exact_named_candidate",
+            "texture_sampler_names_exact": 4,
+            "texture_sampler_names_expected": 4,
+            "texture_sampler_reflected": 4
+          }
+        ],
+        "fragment_numeric_executed": false,
+        "admission": null,
+        "raster": null
+      },
+      {
+        "ordinal": 3,
+        "status": "BLOCKED_FRAGMENT_ABI",
+        "blocker": "pass23_frag_sample_scope",
+        "named_recovery_stage_rows": [
+          {
+            "candidate_compile": true,
+            "candidate_valid": true,
+            "interface_exact": true,
+            "named_candidate_constructed": true,
+            "resource_slots_exact": true,
+            "source_member_offsets_exact": 2,
+            "source_members_expected": 2,
+            "source_translation": true,
+            "stage": 1,
+            "status": "exact_named_candidate",
+            "texture_sampler_names_exact": 0,
+            "texture_sampler_names_expected": 0,
+            "texture_sampler_reflected": 0
+          },
+          {
+            "candidate_compile": true,
+            "candidate_valid": true,
+            "interface_exact": true,
+            "named_candidate_constructed": true,
+            "resource_slots_exact": true,
+            "source_member_offsets_exact": 1,
+            "source_members_expected": 1,
+            "source_translation": true,
+            "stage": 0,
+            "status": "exact_named_candidate",
+            "texture_sampler_names_exact": 4,
+            "texture_sampler_names_expected": 4,
+            "texture_sampler_reflected": 4
+          }
+        ],
+        "fragment_numeric_executed": false,
+        "admission": null,
+        "raster": null
+      }
+    ],
+    "numeric_ordinals": 0,
+    "exact_numeric_ordinals": 0,
+    "private_names_or_payload_exported": false
+  },
+  "interpretation": "Current-turn container verified actual ZIP SHA256 and parsed exact five members. Canonical fragment report digest verified. All four original named stage candidates compile and validate, preserve source members and reflected stage interfaces/resource slots; 6/6 named member offsets and 8/8 texture/sampler names. Both original ordinals blocked at pass23_frag_sample_scope before numeric draw. Authored moved-offset calibration 172032/172032 exact components and five rejected controls. Do not claim actual pass2/3 numeric equivalence. Pinned public vendor file has Sample(...,offset) in bilateral blur; this motivates offset census but is not proof of original or Android module instructions.",
+  "next": "Replay exact prior blocked report and inspect each actual module's opcode/mask categories. Independently reconstruct direct sampled-image roots; admit ordinary float4 implicit/Lod/Grad with constant 2D texel offset only if validated and bounded to guaranteed [-8,7] range, retain existing restrictions. Explicitly reject dynamic offsets and unsupported image forms. Authored real offset shaders and negative controls; only run actual fragment draws after all old non-sample gates and new full sample admission pass. Preserve prior artifacts, no game or device claims.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
