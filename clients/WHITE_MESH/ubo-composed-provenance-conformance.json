@@ -1,0 +1,121 @@
+{
+  "schema": "wm02-ubo-composed-provenance-conformance-v1",
+  "date": "2026-12-12",
+  "scope": "Correct a diagnostic catalog population defect reproduced by the pinned original source composer on authored HLSL, not a shader/game repair.",
+  "source_contract_verification": {
+    "task_shape_verified": true,
+    "source_layout_result_field_verified": true,
+    "callback_name_verified": true,
+    "retention_before_temp_cleanup_verified": true,
+    "router_rename_verified": true,
+    "read_reflection_signature_verified": true,
+    "source_blobs": {
+      "wm02_parameter_pinned_interface": "619e18981987168a6fe6d4a854d974b02d6b9f9d",
+      "wm01_direct_multi_parameters": "78c8af98aafd64c427837c0d8ad81decbf8d3c93",
+      "wm02_combined_pinned_layout": "4f4dfbcc9754b47d12154df01a45f90830c24401",
+      "wm02_integrated_router": "8486a5a2e17709c37b05093a9be3164db074ee61",
+      "wm02_case2_uniform_metadata": "069c670f428bc58f969bb3162e0862c3f467e790",
+      "reflection_reader": "b52cae6d2c5a620a7069cac46f9bc8f0281a0291",
+      "wm02_active_batch_trial": "9c60cc83c262a5f6d085a70472327ea164e04a08"
+    }
+  },
+  "actual_local_composer": {
+    "source_path": "scripts/gt_original_921_shaderlab.py",
+    "source_blob": "e20ab22d4d9001508112f558eed0d059785a1537",
+    "extracted_range": "TOP_LEVEL through combine_stages, trimmed trailing whitespace plus LF before def engine_route_keys",
+    "bytes": 5263,
+    "fnv1a64": "ccf7c173072fbfed",
+    "sha256": "81a2c351282fa17d5fe141debf8c576165ef51b9ee0a1929bf802156e66f12f0",
+    "method": "Fetched pinned source, independently matched extraction length and FNV-1a64 against connector extraction, executed actual unchanged extracted Python in namespace with re. FNV is a transfer check, not cryptographic authentication. Authored HLSL and source catalogs; no compiler invocation or original shader data.",
+    "before": {
+      "shared_block_emitted_members": 5,
+      "vertex_stage_predicted_members": 1,
+      "fragment_stage_predicted_members": 5
+    },
+    "after": {
+      "shared_block_emitted_members": 5,
+      "combined_catalog_members": 5,
+      "semantic": 1,
+      "padding": 4
+    },
+    "promotion": {
+      "actual_composer_promoted_shared_global": true,
+      "old_scopes_retained": 2,
+      "promoted_member_admitted_in_old_scopes": 0
+    },
+    "controls_passed": 2,
+    "actual_case2_occurrence_verified": false
+  },
+  "changes": [
+    {
+      "path": "tools/white_mesh_batch/wm02_ubo_semantic_provenance.py",
+      "before": "7db298374daf36f99ce2e04bbe4c266d5a38f023",
+      "after": "07b02c7b265c240d8f8029af8eed9111f33c0702",
+      "bytes": 14623,
+      "sha256": "87b9746443fb3b51e46948b035c8c9fb3d9e61a0247e78516169445043b9dce6"
+    },
+    {
+      "path": "tools/white_mesh_batch/wm02_ubo_boundary_sidecar.py",
+      "before": "752b05c6cae38ca8470b10fe471b575158c7c197",
+      "after": "7c6de6386a00676840bf847b82c3c77db75bb2d2",
+      "bytes": 18598,
+      "sha256": "9d943fd987cd3387f637a5e518cf8e5fdef6b73edc0e31253050731a66b9b2c3"
+    }
+  ],
+  "design": {
+    "combined": "Union both merged source-stage catalogs, intersect with exact generated combined.hlsl CB declaration name/offset. Padding requires scalar float and no source semantic name collision. Correct prefix exception for gt_/raft921_cb. No admission of promoted globals in old scopes; missing or renamed members unresolved. Parse only narrow emitted syntax, bounded 16 MiB read; duplicate blocks/members/offsets or malformed known block rejects supplemental classification. Combined catalog reflects shared declarations, not static stage usage.",
+    "strict_boundary_unchanged": true,
+    "supplemental_incomplete_preserved": true,
+    "private_names_exported": false,
+    "actual_uniform_values_verified": false,
+    "black_root_cause_verified": false
+  },
+  "local_controls": {
+    "semantic_provenance": 10,
+    "sidecar": 13,
+    "matrix_storage": 7,
+    "strict_boundary": 11,
+    "texture_defaults": 6,
+    "total": 47,
+    "failures": 0,
+    "errors": 0,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "separate_actual_composer_checks": 2,
+    "exact_uploaded_git_blobs_match_local": true,
+    "full_repository_dependency_import_executed": false
+  },
+  "activation_blocker": {
+    "workflow_path": ".github/workflows/raft-white-mesh-wm02-case2-uniform-metadata.yml",
+    "blob": "ab203329bdd17c9b10b8595f8dac429ef253af74",
+    "existing_stage_has_boundary_flag": false,
+    "existing_verify_uses": "--uniform-metadata",
+    "existing_dispatch_has_inputs": false,
+    "decision": "No old-run duplicate; current workflow would not exercise opt-in boundary. Existing workflow authorization restriction not bypassed."
+  },
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": [],
+    "artifacts": 0
+  },
+  "previous_wm_automatic_controls": 48951917526,
+  "gt_readonly_head": "fe1975960b4640d465dff14df780552becea1c0d",
+  "limitations": [
+    "The actual source composer was exercised on authored HLSL only; no original Case2 measurement, actual Unity/Vulkan execution, runtime binding or values. Not proof that the reproduced defect occurs in actual Case2.",
+    "Only static source contract checked for full lifecycle; local controls use authored data and exact extracted composer; full private runner path not exercised. Actual source compiler output needs authorized run.",
+    "No workflow edit or activation, no duplicate owner build, no other branch or production edits, no game repair or XAPK."
+  ]
+}

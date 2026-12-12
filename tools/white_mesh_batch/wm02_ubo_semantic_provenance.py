@@ -3,6 +3,7 @@ Use exact per-occurrence source layouts and the retained generator's naming rule
 Never publish source names, offsets, private layouts or coordinates.
 """
 from collections import Counter, defaultdict
+import re
 import unittest
 try:
     from tools.white_mesh_batch import wm02_ubo_layout_boundary as boundary
@@ -47,11 +48,53 @@ def catalog(buffers, stage, combined=False):
             off = index * 4
             if lane is not None or any(a <= off < z for a,z in struct_spans):
                 continue
-            n = (f'gt_{name}_pad{index}' if combined and name != '$Globals' else
+            n = (f'gt_{name}_pad{index}' if combined and name != '$Globals' and not name.startswith(('gt_', 'raft921_cb')) else
                  (prefix if combined else '') + stem + f'_pad{index}')
             need(n not in names); names.add(n); members.append([n,off,'padding'])
         rows.append(dict(block=block, members=members))
     return rows
+
+
+# Narrow grammar of the pinned composer output, not a general HLSL parser.
+BLOCK = re.compile(r"(?m)^cbuffer (?P<name>[A-Za-z_]\w*)[^\n{]*\{(?P<body>[^{}]*)\};")
+DECL = re.compile(r"(?P<type>(?:column_major |row_major )?[A-Za-z_]\w*) "
+                  r"(?P<var>[A-Za-z_]\w*)(?P<array>\[[0-9]+\])? : packoffset\(c(?P<reg>[0-9]+)(?:\.(?P<lane>[xyzw]))?\);")
+
+
+def composed_catalog(merged, text):
+    """Intersect the union of both stage catalogs with emitted CB declarations.
+
+    The composer shares declarations: one stage's longer translated span can
+    add padding to a shared block in the other stage. Promoted loose globals,
+    renamed/colliding members and unrecognized declarations are not inferred.
+    """
+    need(type(merged) is list and len(merged) == 2 and type(text) is str and 0 < len(text) <= 16*1024**2)
+    predicted = defaultdict(dict); semantic = set()
+    for stage, buffers in zip(('vert','frag'),merged,strict=True):
+        for b in catalog(buffers,stage,True):
+            rows = predicted[b['block']]
+            for n, off, kind in b['members']:
+                prev = rows.setdefault(n,(off,kind)); need(prev == (off,kind))
+                if kind == 'semantic': semantic.add(n)
+    out=[]; seen=set()
+    for match in BLOCK.finditer(text):
+        block=match['name']
+        if block not in predicted: continue
+        need(block not in seen);seen.add(block)
+        rows=[];members=set();offsets=set()
+        for line in match['body'].splitlines():
+            if not line.strip():continue
+            decl=DECL.fullmatch(line.strip());need(decl is not None)
+            n=decl['var'];off=16*boundary.number(int(decl['reg']))+4*'xyzw'.index(decl['lane'] or 'x')
+            need(n not in members and off not in offsets and off <= boundary.LIMIT);members.add(n);offsets.add(off)
+            candidate=predicted[block].get(n)
+            if candidate is None or candidate[0]!=off:continue
+            kind=candidate[1]
+            if kind=='padding' and (n in semantic or decl['type']!='float' or decl['array'] is not None):continue
+            rows.append([n,off,kind])
+        out.append(dict(block=block,members=rows))
+    # Missing/promotion/renaming stays unresolved; no claim of complete names.
+    return out
 
 
 def classify(ref, cat):
@@ -154,6 +197,34 @@ class Controls(unittest.TestCase):
         a=self.ref();a['ubos'].append(dict(a['ubos'][0],binding=1))
         b=self.ref('Other',('a','b','c','d'));cat=catalog(self.source(),'frag',True)
         self.assertEqual(bridge(classify(a,cat)[0],classify(b,cat)[0]),dict(unjoined_right_members=4))
+    def test_composed_union_and_emitted_declarations(self):
+        v=self.source();v[0].update(variant_size_bytes=32,original_named_lanes=[{}]*4+[None]*4)
+        f=self.source();f[0].update(variant_size_bytes=32,translated_register_span_bytes=32,original_named_lanes=[{}]*4+[None]*4)
+        # These authored declarations are the exact shape of the generated
+        # longer-span shared block; the actual composer control is separate.
+        text='cbuffer OriginalBlock {\nfloat4 OriginalColor : packoffset(c0.x);\n'+''.join(
+            f'float gt_OriginalBlock_pad{i} : packoffset(c1.{c});\n' for i,c in zip(range(4,8),'xyzw'))+'};\n'
+        self.assertEqual(len(catalog(v,'vert',True)[0]['members']),1)
+        q=composed_catalog([v,f],text)
+        self.assertEqual(len(q[0]['members']),5)
+        self.assertEqual(sum(m[2]=='padding' for m in q[0]['members']),4)
+        # A different type or offset cannot acquire generated padding provenance.
+        changed=text.replace('float gt_OriginalBlock_pad4','uint gt_OriginalBlock_pad4')
+        self.assertEqual(len(composed_catalog([v,f],changed)[0]['members']),4)
+        changed=text.replace('packoffset(c1.x)','packoffset(c2.x)')
+        self.assertEqual(len(composed_catalog([v,f],changed)[0]['members']),4)
+        self.assertEqual(composed_catalog([v,f],text.replace('OriginalBlock {','Other {')),[])
+    def test_composed_promotion_not_scope_match(self):
+        v=self.source('$Globals');f=self.source('$Globals')
+        text='cbuffer gt_vs_raft921_cb2_Globals {\nfloat gt_vs_raft921_cb2_pad1 : packoffset(c0.y);\n};\nfloat OriginalColor;'
+        self.assertEqual(composed_catalog([v,f],text),[dict(block='gt_vs_raft921_cb2_Globals',members=[['gt_vs_raft921_cb2_pad1',4,'padding']])])
+    def test_composed_excluded_prefix_and_malformed(self):
+        v=self.source('gt_OriginalBlock');f=self.source('gt_OriginalBlock')
+        self.assertIn(['gt_vs_raft921_cb2_pad1',4,'padding'],catalog(v,'vert',True)[0]['members'])
+        text='cbuffer gt_OriginalBlock {\nfloat gt_vs_raft921_cb2_pad1 : packoffset(c0.y);\n};\n'
+        self.assertEqual(composed_catalog([v,f],text)[0]['members'],[['gt_vs_raft921_cb2_pad1',4,'padding']])
+        for bad in (text+text,text.replace('packoffset(c0.y)','register(b0)'),text.replace('float gt_vs_raft921_cb2_pad1 : packoffset(c0.y);','float gt_vs_raft921_cb2_pad1 : packoffset(c0.y);\nfloat Duplicate : packoffset(c0.y);')):
+            with self.assertRaises(ValueError):composed_catalog([v,f],bad)
     def test_real_name_collision_rejected(self):
         a=self.source();a[0]['members'].append(dict(name='raft921_cb2_pad1',index=0))
         with self.assertRaises(ValueError):catalog(a,'frag')

@@ -165,6 +165,13 @@ def collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, resu
         k = tuple(sorted(full-fixed)); expected, = (x for x in lane['variants'] if tuple(x['keywords']) == k)
         stages = {}
         merged = merge([results[v], results[f]]) if merge is not None else None
+        composed = None
+        if merged is not None:
+            try:
+                hlsl = read(root/'combined'/f'pair-{j:04d}'/'combined.hlsl',16*1024**2).decode('utf-8')
+                composed = semantics.composed_catalog(merged,hlsl)
+            except (ValueError, KeyError, TypeError, IndexError, RecursionError, OverflowError, OSError):
+                pass
         for s, n, old, model, stage in (('vert',v,source['vs'],'0',1), ('frag',f,source['fs'],'4',0)):
             task, result = tasks[n], results[n]
             need(task[:3] == (n,pi,stage) and task[4]['ident'] == old['program_ref'])
@@ -176,8 +183,9 @@ def collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, resu
             stages[s] = dict(named=reflected(named,s,read_reflection),combined=reflected(combined,s,read_reflection))
             if merge is not None:
                 try:
+                    need(composed is not None)
                     provenance = dict(named=semantics.catalog(result['source_constant_buffer_layouts'],s),
-                                      combined=semantics.catalog(merged[0 if s=='vert' else 1],s,True))
+                                      combined=composed)
                     provenance_stages += 1
                 except (ValueError, KeyError, TypeError, IndexError, RecursionError, OverflowError):
                     provenance = None
@@ -271,6 +279,7 @@ class Controls(unittest.TestCase):
                 j=len(pairs);idx=names.index(variant['keywords'][0]); row={'pass':pi}
                 variant['modules']={}
                 d=combined/'combined'/f'pair-{j:04d}';d.mkdir(parents=True)
+                (d/'combined.hlsl').write_text('cbuffer PrivateBlock {\nfloat4 PrivateMember : packoffset(c0.x);\n};\n')
                 stage_numbers=[]
                 for s,model,st,label in (('vert','0',1,'vs'),('frag','4',0,'fs')):
                     n=len(tasks);stage_numbers.append(n);ident=(st,idx)
