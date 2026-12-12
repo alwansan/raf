@@ -16,6 +16,7 @@ from clients.IN_GAME_PROOF.menu_route_receipt import guest_receipt
 from private_original_touch_continuous import progress_gate,progress_classify
 from pointer_original_gate import audit_pointer
 from receiver_original_gate import audit_entry
+from input_lineage_original_gate import audit_lineage
 
 def ordered_subset(needle,haystack):
     # Each late row must occur in the retained order, including duplicates.
@@ -138,6 +139,8 @@ def main():
     publish("pointer-runtime-safe.json","RAFT_INDEPENDENT_ORIGINAL_POINTER",ptr)
     entry=audit_entry(full,admitted,run,admitted_pid,admitted_after,final,dispatch,read_safe("receiver-build-safe.json"),pg,ptr)
     publish("receiver-runtime-safe.json","RAFT_INDEPENDENT_ORIGINAL_RECEIVER",entry)
+    lineage=audit_lineage(full,admitted,run,admitted_pid,admitted_after,final,dispatch,ptr)
+    publish("input-lineage-runtime-safe.json","RAFT_INDEPENDENT_ORIGINAL_INPUT_LINEAGE",lineage)
 
 class Controls(unittest.TestCase):
     run_id="123-1"
