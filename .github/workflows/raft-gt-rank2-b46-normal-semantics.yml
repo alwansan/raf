@@ -1,0 +1,396 @@
+name: GT B46 original 53 DXT5nm source semantic census (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-rank2-b46-normal-semantics.yml
+      - tools/gt_rank2_b46_provider_reexport/normal_semantics.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-b46-provenance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  provenance:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only B21 scripts/W1/B02 SHA-locked staging source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/gt_rank2_b46_provider_reexport
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Verify authored provenance controls before source acquisition
+        run: |
+          set -euo pipefail
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 12 * 1024**3"
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
+          python3 -m py_compile tools/gt_rank2_b46_provenance/stage.py tools/gt_rank2_b46_provenance/audit.py tools/gt_rank2_b46_provenance/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_rank2_b46_provenance -p 'test_*.py' -v
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-actual-49022844960.json)" = 52e6c422f1deed6273f30f84b01c0d432e12af0b
+          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provider_reexport/audit.py)" = eda84828ae55917779d47c795d4ced58b99d7e24
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- tools/gt_top_resource_closure/sparse_checkout.py)" = 60b0a2605bd042f133dd2771a4d84ffb42656227
+          test "$(git hash-object --no-filters -- scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
+          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_missing_guid/census.py)" = 1ef82b9ed227e26e9ce537429fbd0b9279b28079
+          python3 -B -m tools.gt_rank2_b46_provider_reexport.audit --selftest
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-array-inline-storage-actual-49029808895.json)" = 539f87a875cc61d1ff5d80ca5ed95211051cd796
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-provider-reexport-actual-49023829701.json)" = 67930f95d4796a09a865c240810d78cdd462a646
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-residual-texture-parity-actual-49026723864.json)" = ba930757857359c9d32d5e780d27848ffa3eb9ef
+          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provider_reexport/normal_semantics.py)" = 61b15f72554fcecb977d4f1b0778a0763d2308d4
+          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provider_reexport/residual.py)" = aba1666d9256b1c3e624e5dfa05e1bf46f2591a7
+          test "$(git hash-object --no-filters -- scripts/t3_normalmap_dxt5_semantic.py)" = ada9e63cf75c989f72ffe847ac993973e9cdd0fc
+          test "$(git hash-object --no-filters -- scripts/b15_texture_sampler_parity.py)" = 0f5d3620b23ec29c3c9bff88e374107a49063cca
+          test "$(git hash-object --no-filters -- tools/gt_distinct_rank_shared_texture_export/audit.py)" = 51e9702d4cc08b0a3d84a4fcdc639479d0ca6cf6
+          python3 -B -m tools.gt_rank2_b46_provider_reexport.normal_semantics --selftest
+          test ! -e Raft
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-observation.patch)" = cda0cc76bcaa3e156a36fe86470170543d56fac5
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/test_b46_first_failure_real_helpers.py)" = b1ebb285e0553c009d7dd974be6538718e1441f7
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/actual-46669567547.json)" = eeadd698a451d3d56072647e600ee5b1ef209f87
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-real-helpers-local-20261202.json)" = 794fc617e023bf0775fd00637dfe11893eeb44fe
+          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provenance/audit.py)" = e5123e3b215498fa7acd07b5d87445bafdd15620
+          test "$(git hash-object --no-filters -- tools/gt_distinct_rank_texture_closure/audit.py)" = 7e9489d723ebf12966ee22f0a4580551498efb90
+          test "$(git hash-object --no-filters -- tools/gt_top_resource_closure/prestage.py)" = 56961dbb6cc07a02e012ec5f4e05c6a169f674b1
+          test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
+          test "$(git hash-object --no-filters -- scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          test "$(git hash-object --no-filters -- tools/gt_active_dummy_graphs/audit.py)" = c6e15c24504d1f961f2764f4161f52fa46e8e2da
+          test "$(git hash-object --no-filters -- tools/gt_top_resource_closure/probe.py)" = 7c6930b6cfd6560f89def401652edd1d6a33ae33
+          python3 -B clients/GT/sessions/20261129-top-material-engine-context/test_b46_first_failure_real_helpers.py --repo .
+          python3 -B - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/actual-46669567547.json"))
+          h=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-real-helpers-local-20261202.json"))
+          assert p["run"]==46669567547 and p["conclusion"]=="success" and p["artifact"]["zip_digest_verified"]
+          assert p["actual_report"]["exact_source_linked_texture2d_candidates"]==p["actual_report"]["unavailable_or_unsupported_candidates"]==283
+          assert p["actual_report"]["baseline"]["missing_slots"]==563
+          assert h["local_result"]["tests"]==6 and h["local_result"]["authored_comparisons"]==44
+          assert not h["patch_applied_to_branch"] and not h["guard_relaxed"]
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_rank2_b46_provenance.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Checkout immutable ZIP2 NINE SMALL original serialized providers (no LFS)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+            Raft/Raft_Data/globalgamemanagers
+            Raft/Raft_Data/globalgamemanagers.assets
+            Raft/Raft_Data/sharedassets6.assets
+            Raft/Raft_Data/sharedassets0.assets
+            Raft/Raft_Data/resources.assets
+      - name: Include exact plain original sharedassets1 provider with safe non-cone patterns
+        run: |
+          set -euo pipefail
+          # sharedassets0 is a ZIP2 multipart directory; sharedassets1 is a
+          # real plain asset. Cone sparse selectors cannot select a plain file.
+          git -C zip2-original sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/globalgamemanagers' \
+            '/Raft/Raft_Data/globalgamemanagers.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/resources.assets/*'
+          test -d zip2-original/Raft/Raft_Data/resources.assets
+          test -f zip2-original/Raft/Raft_Data/sharedassets1.assets
+          test -d zip2-original/Raft/Raft_Data/sharedassets0.assets
+      - name: Reconstruct in temporary staging with exact per-file size and SHA256
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess,os,json
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import ZIP2_SHA,stage
+          from scripts.b21_scene_lightmap_links import PIN
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b04_restore_original_color_settings import ORIGINAL_SIZE,ORIGINAL_SHA256
+          zip2=Path('zip2-original')
+          assert subprocess.check_output(['git','-C',str(zip2),'rev-parse','HEAD'],text=True).strip()==ZIP2_SHA
+          pins={'Raft_Data/'+name:v for name,v in PIN.items()}
+          pins.update({
+            'Raft_Data/globalgamemanagers':(ORIGINAL_SIZE,ORIGINAL_SHA256),
+            'Raft_Data/globalgamemanagers.assets': SHADER_OWNERS['globalgamemanagers.assets'],
+            'Raft_Data/sharedassets6.assets':SHADER_OWNERS['sharedassets6.assets'],
+            'Raft_Data/sharedassets0.assets':SHADER_OWNERS['sharedassets0.assets'],
+            'Raft_Data/sharedassets1.assets':SHADER_OWNERS['sharedassets1.assets'],
+            'Raft_Data/resources.assets':SHADER_OWNERS['resources.assets']
+          })
+          result=stage(zip2,Path(os.environ['RUNNER_TEMP'])/'b21-original',pins)
+          assert len(result['owners'])==12 and not result['lfs_used']
+          print('RAFT_T3_TWELVE_ORIGINAL_PROVIDERS_AUTHENTICATED=12')
+          PY
+      - name: Install pinned original serialized reader and verify source Light population
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import UnityPy
+          from scripts.b21_compare_export_lights import original_lights
+          root=Path(os.environ['RUNNER_TEMP'])/'b21-original/Raft_Data'
+          assert len(original_lights(root))==2
+          objs=[o for f in ('globalgamemanagers.assets','sharedassets6.assets') for o in UnityPy.load(str(root/f)).objects]
+          materials=sum(o.type.name=='Material' for o in objs)
+          shaders=sum(o.type.name=='Shader' for o in objs)
+          print(f'RAFT_B21_SMALL_EXPORT_GRAPH materials={materials} shaders={shaders} sourceLights=2')
+          assert materials>0 and shaders>0, 'Bounded source lacks exporter required graph; do not attempt empty export'
+          PY
+      - name: Stage exact referenced texture providers and export dependencies only
+        run: |
+          set -euo pipefail
+          timeout 2700s python3 -B -m tools.gt_distinct_rank_shared_texture_export.audit prepare \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --plan "$RUNNER_TEMP/gt-shared-texture-plan-private.json" \
+            --out "$RUNNER_TEMP/gt-shared-texture-prestage-safe.json"
+      - name: Run one bounded genuine source export with THREE same-instance private traces
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE: '1'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/b21-w1-private.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/b21-b02-private.json
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/gt-renderer-private.json
+        run: |
+          set -euo pipefail
+          if timeout 1200s dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" \
+               "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" \
+               > "$RUNNER_TEMP/b21-original-export-private.log" 2>&1; then
+            test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+            test -s "$RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE"
+            test -s "$RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE"
+            echo 'RAFT_B21_BOUNDED_GAME_EXPORT_COMPLETED=true'
+          else
+            python3 - <<'PY'
+          import os,json,re
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          raw=(root/'b21-original-export-private.log').read_text(errors='replace')
+          report={'actual_export_completed':False,'tool_exception_categories':sorted(set(re.findall(r'\b(?:System|AssetRipper)\.[A-Za-z.]+Exception\b',raw))),
+                  'trace_w1_created':(root/'b21-w1-private.json').is_file(),
+                  'trace_renderer_created':(root/'gt-renderer-private.json').is_file(),
+                  'private_log_bytes':len(raw.encode()),'android_render_executed':False}
+          (root/'t3-shader-parity-safe.json').write_text(json.dumps(report,sort_keys=True))
+          print('RAFT_B21_BOUNDED_EXPORT_INCONCLUSIVE '+json.dumps(report,sort_keys=True))
+          PY
+            exit 2
+          fi
+      - name: Apply exact first-failure observer only in disposable runner worktree
+        run: |
+          set -euo pipefail
+          git apply --check clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-observation.patch
+          git apply clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-observation.patch
+          test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provenance/audit.py)" = 9c07905e3de6b8bbbe12fb72a09ee13c569166df
+          python3 -m py_compile tools/gt_rank2_b46_provenance/audit.py
+      - name: Measure actual source pre-admission rejection categories
+        run: |
+          set -euo pipefail
+          timeout 900s python3 -B -m tools.gt_rank2_b46_provenance.audit \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --observe-candidate-rejections --out "$RUNNER_TEMP/gt-b46-provenance-safe.json"
+      - name: Independently verify exact historical baseline and new first-failure partition
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/actual-46669567547.json"))["actual_report"]
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-b46-provenance-safe.json").read_text())
+          counts=q.pop("candidate_rejection_first_failure_counts")
+          assert q==prior, "baseline_or_candidate_scope_drift"
+          assert set(counts)==set(["source_owner_or_object_lookup","texture_typetree_read","inline_or_stream_descriptor","candidate_shape","codec_or_mip_descriptor","declared_layout_length","stream_manifest_record","stream_local_availability","stream_provider_cap","stream_storage_or_extent","inline_length","other_pre_admission_exception"])
+          assert all(type(n) is int and n>=0 for n in counts.values()) and sum(counts.values())==283
+          assert q["exact_source_linked_texture2d_candidates"]==q["unavailable_or_unsupported_candidates"]==283
+          assert q["eligible_bounded_source_payload_candidates"]==q["authenticated_candidate_payloads"]==0
+          assert q["baseline"]==dict(missing_distinct_guids=287,missing_distinct_typed_targets=287,missing_material_files=172,missing_outside_selected_slots=563,missing_selected_slots=0,missing_slots=563)
+          assert not q["guard_relaxed"] and not q["asset_install_performed"] and not q["white_mesh_repair_verified"]
+          print("GT_B46_ORIGINAL_FIRST_FAILURE_PARTITION_PASS")
+          PY
+      - name: Add one exact missing provider and compare fresh source-bound export
+        run: |
+          set -euo pipefail
+          timeout 2700s python3 -B -m tools.gt_rank2_b46_provider_reexport.audit \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --baseline-report "$RUNNER_TEMP/gt-b46-provenance-safe.json" \
+            --runner "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --work "$RUNNER_TEMP/b46-provider-reexport" \
+            --out "$RUNNER_TEMP/gt-b46-provider-reexport-safe.json"
+      - name: Independently validate provider and exact old source slot partitions
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-b46-provider-reexport-safe.json").read_text())
+          assert q["prior_exact"] and q["source_candidate_count"]==283 and q["source_candidate_slots"]==559
+          assert q["descriptor_eligible_targets"]+q["descriptor_rejected_targets"]==283
+          assert q["before_baseline"]["missing_slots"]==563 and q["prior_first_failure_local_availability"]==283
+          for k in ("guard_relaxed","production","game","device","XAPK","unity_executed","original_payload_exported","original_identifiers_exported","asset_install_performed","white_mesh_repair_verified"):assert q[k] is False
+          if q["status"]=="OBSERVED_NO_BOUNDED_PROVIDER":
+              assert q["selected_provider_count"]==q["selected_targets"]==q["selected_slots"]==q["selected_capture_bytes"]==0
+              assert not q["reexport_performed"] and not q["provider_hash_verified"]
+          else:
+              assert q["status"]=="OBSERVED_ONE_PROVIDER_REEXPORT"
+              assert q["selected_provider_count"]==1 and 0<q["selected_provider_bytes"]<=2*1024**3
+              assert 0<q["selected_targets"]<=124 and 0<q["selected_slots"]<=559 and 0<q["selected_capture_bytes"]<=128*1024**2
+              assert q["provider_hash_verified"] and q["provider_hash_unchanged"] and q["reexport_performed"] and q["baseline_missing_multiset_unchanged"]
+              assert q["source_payloads_authenticated"]==q["source_top_mips_decoded"]==q["selected_targets"]
+              assert q["source_lower_mips_decoded"]>=0
+              assert q["old_source_edges_rejoined"]==563==q["old_slots_typed_resolved"]+q["old_slots_unverified"]+q["old_slots_still_missing"]
+              assert q["old_slots_still_missing"]==q["remaining_old_missing_source_slots"]
+              assert q["after_baseline"]["missing_slots"]==q["remaining_old_missing_source_slots"]+q["new_missing_source_slots"]
+              assert q["old_slots_typed_resolved"]==q["selected_slots_typed_resolved"]+q["other_old_slots_typed_resolved"]
+              assert 0<=q["selected_slots_typed_resolved"]<=q["selected_slots"] and 0<=q["selected_targets_typed_resolved"]<=q["selected_targets"]
+              assert q["export_png_exact_rgba_targets"]+q["export_png_different_rgba_targets"]+q["export_png_unproved_targets"]==q["selected_targets"]
+              assert q["export_png_exact_rgba_targets"]<=q["selected_targets_typed_resolved"] and q["after_b46_result"] in ("pass","missing_texture_guid","other_guard_rejection")
+          print("GT_B46_PROVIDER_REEXPORT_INDEPENDENT_PASS")
+          PY
+      - name: Compare 53 exact original DXT5nm normal maps against pinned exporter semantics
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_rank2_b46_provider_reexport.normal_semantics \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --work "$RUNNER_TEMP/b46-provider-reexport" --reexport-report "$RUNNER_TEMP/gt-b46-provider-reexport-safe.json" \
+            --out "$RUNNER_TEMP/gt-b46-normal-safe.json"
+      - name: Independently verify exact normal-map semantic and consumer-slot partitions
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-b46-normal-safe.json").read_text())
+          assert q["status"]=="OBSERVED_B46_NORMAL_SEMANTIC_CENSUS" and q["prior_exact"]
+          assert q["source_population"]=={"0":227,"3":53,"6":3}
+          assert q["normal_targets"]==q["dual_source_decoder_exact"]==53 and q["raw_modes"]=={"rgb_and_alpha":53}
+          assert set(q["semantic_states"])<= {"exact_semantic_rgba","semantic_mismatch","source_semantics_not_admitted"}
+          assert sum(q["semantic_states"].values())==sum(q["source_color_space"].values())==53
+          assert q["independent_transform_exact"]==53-q["semantic_states"].get("source_semantics_not_admitted",0)
+          assert 0<q["source_consumer_slots"]==sum(q["semantic_consumer_slots"].values())<=559
+          assert 0<q["source_capture_bytes"]<=256*1024**2 and q["source_capture_batches"]>0
+          assert q["transformed_pixel_coordinates"]>=max(q["transformed_rgb_mismatch_pixels"],q["transformed_alpha_mismatch_pixels"])>=0
+          if q["semantic_states"].get("semantic_mismatch",0)==0:assert q["transformed_rgb_mismatch_pixels"]==q["transformed_alpha_mismatch_pixels"]==0
+          assert q["source_provider_unchanged"] and q["b46_full_pass_from_prior_not_reexecuted"]
+          assert not q["asset_writes_performed"] and not q["normal_runtime_sampling_verified"]
+          for k in ("guard_relaxed","production","game","device","XAPK","unity_executed","original_payload_exported","original_identifiers_exported","asset_install_performed","white_mesh_repair_verified"):assert q[k] is False
+          print("GT_B46_NORMAL_SEMANTICS_INDEPENDENT_PASS")
+          PY
+      - name: Restore original audit and remove all private originals, export and traces
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/b46-provider-reexport" "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/gt-top-private-streams" "$RUNNER_TEMP/b21" ar-host zip2-original
+          rm -f "$RUNNER_TEMP/gt-b46-normal-private.log" "$RUNNER_TEMP/gt-b46-provider-private.log" "$RUNNER_TEMP/gt-shared-texture-plan-private.json" "$RUNNER_TEMP/gt-shared-texture-prepare-private.log" "$RUNNER_TEMP/b21-w1-private.json" "$RUNNER_TEMP/b21-b02-private.json" "$RUNNER_TEMP/gt-renderer-private.json" "$RUNNER_TEMP/b21-original-export-private.log" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/gt-b46-provenance-private.log"
+          if test -f tools/gt_rank2_b46_provenance/audit.py; then
+            oid="$(git hash-object --no-filters -- tools/gt_rank2_b46_provenance/audit.py)"
+            if test "$oid" = 9c07905e3de6b8bbbe12fb72a09ee13c569166df; then
+              git apply --reverse --check clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-observation.patch
+              git apply --reverse clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-observation.patch
+            fi
+            test "$(git hash-object --no-filters -- tools/gt_rank2_b46_provenance/audit.py)" = e5123e3b215498fa7acd07b5d87445bafdd15620
+          fi
+          test ! -e "$RUNNER_TEMP/b46-provider-reexport" && test ! -e "$RUNNER_TEMP/gt-b46-provider-private.log"
+          test ! -e "$RUNNER_TEMP/b21-original" && test ! -e "$RUNNER_TEMP/b21-private-export" && test ! -e zip2-original
+          echo GT_B46_FIRST_FAILURE_PRIVATE_CLEANUP_PASS
+      - name: Publish only independently checked safe observations
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-b46-normal-semantics-safe
+          path: |
+            ${{ runner.temp }}/gt-b46-normal-safe.json
+            ${{ runner.temp }}/gt-b46-provider-reexport-safe.json
+            ${{ runner.temp }}/gt-b46-provenance-safe.json
+            ${{ runner.temp }}/gt-shared-texture-prestage-safe.json
+          if-no-files-found: error
+          retention-days: 14

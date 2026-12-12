@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_B46_NORMALMAP_SEMANTIC_CENSUS",
+  "base": "b3100087dc7f0ccb1586c94738eb578d30976ddd",
+  "prior_run": 49029808895,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-array-inline-storage-actual-49029808895.json",
+  "prior_receipt_blob": "539f87a875cc61d1ff5d80ca5ed95211051cd796",
+  "source_blob": "61b15f72554fcecb977d4f1b0778a0763d2308d4",
+  "workflow_blob": "77afbd7675d7300d733ee3157366a892d445fc7c",
+  "planned_authored_controls": 7,
+  "exhaustive_z_byte_pairs": 65536,
+  "scope": "New source-only semantic test for all53 prior raw-mismatching DXT5nm normals. Re-export from exact same original provider closure because previous private inputs were erased; replay exact prior provider report, not all283 decode or array corrections. Source identity and original Material edge join, exact provider range in same SHA read, independent BC3 decode match, source declared usage3 and supported color-space0 before pinned BGRA UnpackNormal, independent integer square-root oracle for all XY pairs, exact transformed RGBA versus actual same-instance PNG, per-slot and target partition plus color space/importer/sampler observation. No image or asset writes, no runtime sampling or new B46 claim.",
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "actual_observed": false,
+  "guard_relaxed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "If normal semantic parity holds, move to exact Unity import/native BC3 normal sampling contract and Android render (not raw PNG replacement). Also repair historical external-only array recovery helpers before reusing in integration; source inline bytes discovered."
+}
