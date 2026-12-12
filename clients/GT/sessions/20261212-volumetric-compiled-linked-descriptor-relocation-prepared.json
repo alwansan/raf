@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_LINKED_REFERENCE_DESCRIPTOR_RELOCATION",
+  "base_head": "9ba58497191277e3c1140e5f59a1d0ffcdc4d5d7",
+  "prior_linked_abi_run": 48972671763,
+  "prior_receipt_blob": "eeb5153524a908395e6264ec6b0eca471b23b0d9",
+  "source": "tools/gt_volumetric_unity/compiled_linked_descriptor_relocation.py",
+  "source_blob": "f802d1484fe8cbd959bd29e7ce4dee7daf2cdb58",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-linked-descriptor-relocation.yml",
+  "planned_controls": 4,
+  "planned_authored_validated_modules": 4,
+  "planned_binding_operand_changes": 2,
+  "planned_matrix_byte_lanes": 32,
+  "planned_cases": 56,
+  "planned_raster_pixel_comparisons": 114688,
+  "scope": "Private original-derived vertex only. Relocate exactly two conflicting Binding operands within unchanged descriptor sets to disjoint available coordinates; inverse byte identity and independent instruction delta, exact typed matrix byte mapping, unmodified fragment and candidate. Reconcile prior linked ABI; compare original versus relocated vertex with identical authored fragment at each viewport sign and repeated full raster readback. Source-free positive/no-op/occupied-plan rejection before acquisition. No linked execution or production/runtime/game/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
