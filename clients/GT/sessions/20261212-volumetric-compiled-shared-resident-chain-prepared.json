@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ACTUAL_MODULE_RESIDENT_PASS3_PASS12_BRIDGE",
+  "base_head": "0c717ad86879b0d5b6e5de71d815a88bf9c33c4e",
+  "source": "tools/gt_volumetric_unity/compiled_shared_resident_chain.py",
+  "source_blob": "efb393d85e79a53a96d74329c3463eb1dfb29169",
+  "compose": "tools/gt_volumetric_unity/compiled_shared_resident_compose.py",
+  "compose_blob": "0f15fec612638abd59146980f2afbe5c4d8de9be",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-shared-resident-chain.yml",
+  "workflow_blob": "ac89d8b684a60975aa089aff63e871abce25683d",
+  "prior_receipts": [
+    {
+      "path": "clients/GT/sessions/20261212-volumetric-gpu-resident-half-chain-actual-49010387818.json",
+      "sha": "3d52924ac25eb2f642c211eeeb1ceb3d1c22f94f"
+    },
+    {
+      "path": "clients/GT/sessions/20261212-volumetric-compiled-shared-slot-edge-join-actual-49007369402.json",
+      "sha": "8a4ca72fc3ed00e4432c9445735f3c78d6846191"
+    },
+    {
+      "path": "clients/GT/sessions/20261212-volumetric-compiled-shared-pass3-pass12-host-chain-actual-49002112712.json",
+      "sha": "6c734f74f4a210f00547a1c4bc62c7dcd167a1e3"
+    }
+  ],
+  "prior_authored_artifact_locally_reverified": true,
+  "planned_coordinate_controls": 6,
+  "planned_arms": 4,
+  "planned_executions": 8,
+  "planned_copy_regions": 64,
+  "planned_actual_consumer_baseline_components": 44688,
+  "scope": "PREPARED actual-module resident bridge. Reuse pinned host49002112712, static slot0 49007369402, authored resident49010387818 (ZIP1067B/canonical reverified locally). Snapshot exact prior private producer/consumer inputs and generated runners; namespace and join on same software Vulkan VkDevice/graphics queue, two ordered submissions, 64 unique 1x1 image-copy regions to device-local optimal RGBA16F sampled Slot0, explicit transfer/shader barriers and synchronization validation. Consumer does not open or receive texture0.bin; compare raw half producer/gather and raw FP32 consumer to exact host baseline, four state/side arms twice, six coordinate controls, independent aggregate. Diagnostic readbacks after each queue wait, not single-submit or physical GPU proof. Source-free calibration required before original modules; CI pending, local native compilation not performed. No native runtime/layout/order/production/game/device/XAPK. Receipt sessions/20261212-volumetric-compiled-shared-resident-chain-prepared.json. G0–G6 open.",
+  "actual_observed": false,
+  "local_native_compiled": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
