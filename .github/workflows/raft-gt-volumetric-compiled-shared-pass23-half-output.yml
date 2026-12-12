@@ -1,0 +1,948 @@
+name: GT BilateralBlur Pass2 Pass3 half color attachment A/B (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-compiled-shared-pass23-half-output.yml
+      - tools/gt_volumetric_unity/compiled_shared_pass23_half_output.py
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        arm: [hybrid]
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_VOLUMETRIC_ARM: ${{ matrix.arm }}
+      GT_VOLUMETRIC_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/
+            /tools/gt_volumetric_unity/
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-linked-raster-actual-48995072971.json
+            /clients/GT/sessions/20261212-volumetric-managed-texture-allocation-arguments-actual-48987915189.json
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-vertex-merge-actual-48994074746.json
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-sample-offsets-actual-48993066806.json
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-fragment-ab-actual-48992060138.json
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-audit-actual-48991031612.json
+            /clients/GT/sessions/20261212-volumetric-managed-shared-texture-producer-pass-actual-48989869405.json
+            /clients/GT/sessions/20261212-volumetric-compiled-linked-half-input-actual-48988981267.json
+            /clients/GT/sessions/20261212-volumetric-compiled-linked-raster-ab-actual-48974551101.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json
+            /clients/GT/sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json
+            /clients/GT/sessions/20261209-volumetric-vendor-import-upgrade-actual-48299220503.json
+            /clients/GT/sessions/20261209-volumetric-vendor-preupgraded-bundle-actual-48306959548.json
+            /clients/GT/sessions/20261209-volumetric-hybrid-preupgraded-bundle-actual-48307989250.json
+            /clients/GT/sessions/20261209-volumetric-compiled-pass-ab-actual-48309904238.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json
+            /clients/GT/sessions/20261209-volumetric-parameter-layout-actual-48278589821.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-binding-join-actual-48285535506.json
+            /clients/GT/sessions/20261209-volumetric-extra-pass-named-candidate-actual-48287712898.json
+            /clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json
+            /clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json
+            /clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-output-actual-48346175854.json
+            /clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-join-actual-48348188234.json
+            /clients/GT/sessions/20261209-volumetric-authored-multi-matrix-ubo-actual-48350270664.json
+            /clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-reconciled-actual-48352306377.json
+            /clients/GT/sessions/20261212-volumetric-compiled-vertex-raster-convention-actual-48964613308.json
+            /clients/GT/sessions/20261212-volumetric-compiled-fragment-execution-abi-actual-48966401350.json
+            /clients/GT/sessions/20261212-volumetric-compiled-fragment-raster-fill-actual-48968235421.json
+            /clients/GT/sessions/20261212-volumetric-compiled-linked-stage-abi-actual-48972671763.json
+            /clients/GT/sessions/20261212-volumetric-compiled-linked-descriptor-relocation-actual-48973614768.json
+            /clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json
+            /clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-private-actual-48356650543.json
+      - name: Admit actual original topology and authenticate recovery tools
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-parameter-layout-actual-48278589821.json)" = a0114265dcfd37af6c7b999174999d473ef72bfb
+          test "$(git hash-object scripts/gt_original_volumetric_extra_pass.py)" = 2903c987717fc4394225d6e7089649de0d2d1b89
+          test "$(git hash-object scripts/a12_probe_original_blur_passes.py)" = 62a850c1f71e5aba12461ad64ec8027dd9987c1a
+          test "$(git hash-object scripts/gt_original_postfx_vendor_topology.py)" = af0708df9be8f5befbffe1aac98158ba914f4ba4
+          test "$(git hash-object scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          test "$(git hash-object scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          test "$(git hash-object scripts/a12_shader_parameter_decode.py)" = c057b630bfcab8d093ac77601b6e20d91215b20c
+          test "$(git hash-object scripts/a12r_dx11_cb_declarations.py)" = f21f24a0688ca9c5ee5cc6aa8d3cc300de143797
+          test "$(git hash-object scripts/a12r_190657_blur_cb_reflection.py)" = eed8126b3ee1900d2797f040fa52860a346c0044
+          test "$(git hash-object scripts/w1_depth_shaderlab.py)" = 10a6efbeea001607934973974182a3fe29a78429
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_parameter_layout.py)" = ee2742b73f323831ed81384109a4836ed32d9ac5
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_binding_join.py)" = d6721f7641f44e9b2ef210c571b3bb56c5f59a7d
+          test "$(git hash-object scripts/gt_original_921_cb_layout.py)" = 61f668c59055f453f05334438aef3a0b5665010b
+          test "$(git hash-object scripts/blur_cb_instruction.py)" = 98f7def870bf752a92deb324e3a84f1b09516e43
+          test "$(git hash-object scripts/blur_cb_operand.py)" = 08350d8ab5b9687f732400eaf03f4b43fb18a9b3
+          test "$(git hash-object scripts/t3_particle108_original_dxbc_declarations.py)" = cd344cb7ea1341465fc1e37e50afea9ee50dac6f
+          test "$(git hash-object scripts/t3_particle108_original_dxbc_operand_bindings.py)" = 717558c4ec5b6d7ba42422d98f86316e800bb98f
+          python3 -B -m scripts.gt_volumetric_extra_pass_parameter_layout --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-binding-join-actual-48285535506.json)" = d500975ae02dc28782befd1cff8f5a5627621160
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_named_candidate.py)" = b52bbcd3340da56c2d890b859ff709d370a0c3ba
+          test "$(git hash-object scripts/gt_original_921_cb_hlsl.py)" = 975bb92f79598b2c3179ee4fa301da1e29160e1f
+          test "$(git hash-object scripts/gt_resource_register_contract.py)" = 04e0d8e6f89794247b6d4c0a8ebdd558b724f20a
+          python3 -B -m scripts.gt_volumetric_extra_pass_binding_join --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-named-candidate-actual-48287712898.json)" = 88c9fe03813697ece191f5bd0e6551c079ecd20e
+          test "$(git hash-object scripts/gt_volumetric_extra_pass_integration.py)" = 02b965dfe0c28ea64a3287347fc1de5cf6dbebc0
+          test "$(git hash-object config/volumetric-shader-sources.json)" = badf1d551d418c989a6ef65612baccd6d63f5662
+          test "$(git hash-object scripts/gt_original_921_shaderlab.py)" = 33d08da56c3e11fb18f4ce511e8bfc17279edf67
+          test "$(git hash-object scripts/gt_original_921_semantics.py)" = cfcfb698e0d5aca84dc622cd2d29b66ac2b767a4
+          test "$(git hash-object scripts/restore_volumetric_shaders.py)" = 4b839799f83980945f2f56f8bb63edec94e3eb0b
+          test "$(git hash-object scripts/b49_shaderlab_pass_contract.py)" = b54d0174622de7da0d454a451e63023778696bb5
+          test "$(git hash-object scripts/t3_particle108_source_propstate.py)" = 0eeba8c40ff5a3ff77cd5c4ee625b5ecf307f8d1
+          test "$(git hash-object scripts/run_original_dxbc_translation_probe.py)" = 8640f32ab2835b542f70fc7e583096db499ec127
+          python3 -B -m scripts.gt_volumetric_extra_pass_named_candidate --selftest
+          python3 -B -m scripts.gt_volumetric_extra_pass_integration --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json)" = 917898a6c5765bf1aa783ed6435f01451a3c24f5
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricOrdinal12Probe.cs)" = 3ed875c463f813d3be10dfeeb5b45bd88ec73835
+          test "$(git hash-object tools/gt_volumetric_unity/private-editor.sh)" = c123874efa0437a39537b90ffd8fa030469811aa
+          test "$(git hash-object tools/gt_volumetric_unity/audit.py)" = e22e95cc574d6fdf2365f57dd75969542d220b9a
+          test "$(git hash-object scripts/gt_verify_921_shader_bundle.py)" = 1ca7907a7d0614acf733d9711a6eb68659e7eee1
+          test "$(git hash-object scripts/gt_decode_smolv.cpp)" = 4d6abc4ebab4b721f2e823895e15702535844256
+          python3 -B -m tools.gt_volumetric_unity.audit --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json)" = 51e5a8aecf5bc384a65d3c9662eebfd59869750c
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricHybridDiagnosis.cs)" = ab9fb6f4d9f043f46743d09a3ba08ba63e37bf92
+          test "$(git hash-object tools/gt_volumetric_unity/diagnostic-editor.sh)" = 1c35c01f50973d16e1b1fb3893d53be6aa8dc60b
+          test "$(git hash-object tools/gt_volumetric_unity/diagnose.py)" = da0dcb6ffbfede7b54fea528812e32fafc410c8b
+          python3 -B -m tools.gt_volumetric_unity.diagnose --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json)" = ecbe16b2d32cefe3237604bd83891b8e5afe017a
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricVendorByteProvenance.cs)" = 68d463ead29ee24d72814dbaece8a72511f61565
+          test "$(git hash-object tools/gt_volumetric_unity/byte_provenance.py)" = a92c6bff491ff3cad41dd1c89d8db773056f4e45
+          python3 -B -m tools.gt_volumetric_unity.byte_provenance --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-vendor-import-upgrade-actual-48299220503.json)" = 6660e58c385da58603616c195ba653bc40dfa7ae
+          test "$(git hash-object tools/gt_volumetric_unity/import_upgrade.py)" = ff7f1bdabf270c330ff5248b9e26f5b0d9f50ddc
+          test "$(git hash-object tools/gt_volumetric_unity/vendor_preupgraded_bundle.py)" = 30ab11925112c1e7f7e45fd60b630bd64dfd5644
+          python3 -B -m tools.gt_volumetric_unity.import_upgrade --selftest
+          python3 -B -m tools.gt_volumetric_unity.vendor_preupgraded_bundle --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-vendor-preupgraded-bundle-actual-48306959548.json)" = 105a61a4cd4c4598a8d65b311a00d5e06185bdcd
+          test "$(git hash-object tools/gt_volumetric_unity/VolumetricHybridByteProvenance.cs)" = d1cf5130fc66ea7fb50999d51a0e2c213ee2a7c0
+          test "$(git hash-object tools/gt_volumetric_unity/hybrid_preupgraded_bundle.py)" = 1e77aada1194c03f7d4f4fdbaf907cbf8a5d4c61
+          python3 -B -m tools.gt_volumetric_unity.hybrid_preupgraded_bundle --selftest
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-hybrid-preupgraded-bundle-actual-48307989250.json)" = 7e10f45efaf9619ac66ead24a48bbbf69e4595aa
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-pass-ab-actual-48309904238.json)" = 54ade6be74f052e8f429b011de617c92dbeaa6c9
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_pass_ab.py)" = fca8c7ee2e682238e497867aeadca2e1a9020d8d
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_reflection.py)" = b66d85caf00333ae5e31abe9e3aca9e00c5b82cb
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_serialized_binding_join.py)" = 821a0d0795f28896e077450a221ca6ac3716338b
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json)" = c70dd8948ec3d3a966a8c0c6543087d1d393f3a4
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json)" = c08c0bb91d7190daada265725748bb576536e488
+          test "$(git hash-object tools/gt_volumetric_unity/authored_same_type_lod_dataflow.py)" = d31df8b7cb367fd3c48e34ebab9f8b89930f0a70
+          test "$(git hash-object tools/gt_volumetric_unity/authored_packed_binding_canary.py)" = 1b4ba75473d6cb4a1536e07ed8ba15900ff4b04d
+          test "$(git hash-object tools/gt_volumetric_unity/authored_name_canary.py)" = fe13f6f2df0c43880b9ff4308d32af820aa8eda4
+          test "$(git hash-object tools/gt_volumetric_unity/authored_packed_shader_batch.py)" = 9701d9cad73975a916f3e382ad027a68f06bcd49
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-same-type-lod-dataflow-actual-48333360754.json").read_text())
+          assert a["run"]==48333360754 and a["conclusion"]=="success" and a["private_cleanup_pass"]
+          q=a["interpretation"]
+          assert q["same_type_pairs"]==12 and q["stage_set_binding_relation_images"]==q["stage_set_binding_relation_samplers"]==12
+          assert q["stage_set_binding_relation_ubos"]==q["ubo_rows"]==8
+          assert q["observed_stage_prefixes"]=={"vertex":"0x04000000","fragment":"0x08000000"}
+          assert q["observed_sets_by_family"]=={"image":[0],"sampler":[0],"ubo":[1]}
+          assert not q["general_decoder_proven"] and not q["original_binding_verified"]
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-reflection-actual-48311778224.json").read_text())
+          assert p["run"]==48311778224 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          assert p["interpretation"]["source_named_members_matched"]==p["interpretation"]["source_named_resources_matched"]==0
+          PY
+          python3 -B -m tools.gt_volumetric_unity.compiled_pass_ab --selftest
+          python3 -B -m tools.gt_volumetric_unity.compiled_reflection --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_name_canary --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_packed_binding_canary --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_packed_shader_batch --selftest
+          python3 -B -m tools.gt_volumetric_unity.authored_same_type_lod_dataflow --selftest
+          python3 -B -m tools.gt_volumetric_unity.compiled_serialized_binding_join --selftest
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_matrix_storage_join.py)" = d6c8a123766229cfc6d5b7d8a138b9a3bae57aad
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json)" = f13175f618bb7a0b7a8a353e994bb3ad2b221b9b
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json)" = de35a1ce0f0b5d0c1d8d8557cdeabd425895e908
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json)" = 8d7376bf247f70a8fde1f6dd98e25f6453bf797c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-output-actual-48346175854.json)" = 5f2b846e4df477783c65886ea6b42e4c35a3009e
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          def load(path,run):
+              r=json.loads(Path(path).read_text())
+              assert r["run"]==run and r["conclusion"]=="success" and r["private_cleanup_pass"]
+              assert not r["observed"]["runtime_parameter_semantics_verified"]
+              return r
+          j=load("clients/GT/sessions/20261209-volumetric-compiled-serialized-binding-join-actual-48335584384.json",48335584384)
+          v,f=j["observed"]["stage_rows"]
+          assert v["members"]["serialized_name_exact"]==v["members"]["matrix_or_other_unadmitted"]==2
+          assert f["members"]["complete_named_coordinate_candidate"] and f["resources"]["complete_named_coordinate_candidate"]
+          m=load("clients/GT/sessions/20261209-volumetric-authored-matrix-layout-actual-48342389633.json",48342389633)
+          assert m["interpretation"]["vec4_array4"]==6 and m["observed"]["unique_matrix_layout_candidates"]==0
+          a=load("clients/GT/sessions/20261209-volumetric-authored-matrix-element-access-actual-48344105888.json",48344105888)
+          assert a["interpretation"]["raw_index_relation_rows"]==8 and a["observed"]["bounded_positive_accesses"]==3
+          c=load("clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-output-actual-48346175854.json",48346175854)
+          assert c["observed"]["named_storage_candidates"]==8 and c["observed"]["bounded_positive_accesses"]==6
+          assert c["interpretation"]["vertex_varying_positive"]==2 and c["interpretation"]["vertex_position_positive"]==0
+          assert not c["observed"]["general_matrix_decoder_proven"]
+          rows=[s for p in c["observed"]["pass_rows"] for s in p["stages"]]
+          assert len(rows)==8
+          for s in rows:
+              assert s["named_storage_candidate"] and s["serialized"]["matrix"] and s["serialized"]["dim"]==4 and s["serialized"]["array_size"]==0
+              assert s["serialized_coordinate_equal"] and s["storage_candidate_count"]==1
+              assert s["storage"][s["storage_member"]]["vec4_array4"]
+          print("GT_MATRIX_SQUARE_STORAGE_CALIBRATION_PASS=8")
+          PY
+          python3 -B -m tools.gt_volumetric_unity.compiled_matrix_storage_join --selftest
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_matrix_storage_reconciled.py)" = 391a0ec9b0b13e8a8258136927478adae13e26b7
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-join-actual-48348188234.json)" = 58cb1ecd044e0ba91398379d448fecbef1d7589c
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-multi-matrix-ubo-actual-48350270664.json)" = 08b2f317dd95cd3180957c8cee1f8ae32559e16a
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.gt_volumetric_unity.compiled_matrix_storage_reconciled import observed_domain
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-join-actual-48348188234.json").read_text())
+          assert p["run"]==48348188234 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          v,f=p["observed"]["stage_rows"]
+          assert v["model"]==0 and v["matrix_storage"]["storage_candidates"]==1
+          assert len(v["matrix_storage"]["rows"])==2 and all(x["raw_vec4_array4"] and x["reflected_vec4_array4"] and x["typed_constant_load_path_count"]==4 for x in v["matrix_storage"]["rows"])
+          assert f["members"]["complete_named_coordinate_candidate"] and f["resources"]["complete_named_coordinate_candidate"]
+          d=observed_domain(json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-multi-matrix-ubo-actual-48350270664.json").read_text()))
+          assert d==frozenset({(0,1,1),(0,1,2),(0,1,3),(0,1,4),(4,1,0)})
+          print("GT_EMPIRICAL_MATRIX_UBO_DOMAIN_PASS=5")
+          PY
+          python3 -B -m tools.gt_volumetric_unity.compiled_matrix_storage_reconciled --selftest
+          test "$(git hash-object tools/gt_volumetric_unity/compiled_matrix_output_dependency.py)" = 749f2b037457b3bf715372bc603b699255d869ae
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-reconciled-actual-48352306377.json)" = 690bab5788781490fdc34f79217f09bc44d06990
+          test "$(git hash-object clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-private-actual-48356650543.json)" = e085bbe4734da0d59fd616789f61867b4e1371da
+          test "$(git hash-object tools/gt_volumetric_unity/authored_matrix_vertex_private.py)" = 4878238bb5f51dfecb7700be184974a1e6d6716c
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-matrix-storage-reconciled-actual-48352306377.json").read_text())
+          assert p["run"]==48352306377 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          v,f=p["observed"]["stage_rows"]
+          assert v["model"]==0 and v["matrix_storage"]["storage_candidates"]==2 and v["matrix_storage"]["identity_collisions"]==0
+          assert all(x["raw_vec4_array4"] and x["reflected_vec4_array4"] and x["typed_constant_load_path_count"]==4 and x["unresolved_member_load_count"]==0 for x in v["matrix_storage"]["rows"])
+          assert f["members"]["complete_named_coordinate_candidate"] and f["resources"]["complete_named_coordinate_candidate"]
+          p=json.loads(Path("clients/GT/sessions/20261209-volumetric-authored-matrix-vertex-private-actual-48356650543.json").read_text())
+          assert p["run"]==48356650543 and p["conclusion"]=="success" and p["private_cleanup_pass"]
+          q=p["observed"];i=p["interpretation"]
+          assert q["named_storage_candidates"]==q["bounded_positive_accesses"]==8
+          assert q["position_named_positive"]==2 and q["private_edge_count"]==16 and q["memory_edge_count"]==24
+          assert i["position_element_lanes"]==[[["position",0],["position",1],["position",2]]]*2
+          assert i["position_terminal_private_visits"]==0 and i["private_unadmitted_lanes"]==8
+          assert not q["runtime_parameter_semantics_verified"] and not q["original_binding_verified"]
+          print("GT_PRIVATE_POSITION_CALIBRATION_PASS=2")
+          PY
+          python3 -B -m tools.gt_volumetric_unity.authored_matrix_vertex_private --selftest
+          python3 -B -m tools.gt_volumetric_unity.compiled_matrix_output_dependency --selftest
+          bash -n tools/gt_volumetric_unity/diagnostic-editor.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Calibrate fragment typed descriptor and LOD identity before original acquisition
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-vertex-raster-convention-actual-48964613308.json)" = e55851e4afe1f360fdc290641e81c34d79d36409
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json)" = 48417a656047eca56ef7cdda68ae5cfb5daf0cde
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/original_vertex_binding_plan.py)" = 267fd6fca1ba9291217ccd562fdb37e74ba1fa99
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/original_vertex_xfb/replay.py)" = 6fdf462e26d65a6f72ae884dac08ed21d556568d
+          python3 -B -m tools.gt_volumetric_unity.compiled_fragment_execution_abi --calibrate --output "$RUNNER_TEMP/gt-fragment-execution-abi-calibration.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-fragment-execution-abi-calibration.json").read_text())
+          assert q["status"]=="AUTHORED_FRAGMENT_EXECUTION_ABI_PASS" and q["validated_modules"]==2 and not q["original_read"]
+          assert q["wrong_uniform_offset_rejected"] and q["positive"]["bounded_execution_abi_ready"]
+          assert q["positive"]["sample_signatures_equal"]==2 and q["swapped_name_negative"]["sample_signatures_equal"]==0
+          for d in ("reference","candidate"):
+              r=q["positive"][d]
+              assert r["descriptors"]==5 and r["direct_edges"]==r["sample_events"]==r["resolved_sample_events"]==2
+              assert r["sample_modes"]=={"implicit":1,"explicit_lod":1,"explicit_grad":0,"unsupported":0}
+              assert r["output_lanes_written"]==[0,1,2,3]
+              assert q["positive"][d+"_uniform"]["relative_lanes_read"]==[0,1,2,3]
+          print("GT_AUTHORED_FRAGMENT_EXECUTION_ABI_INDEPENDENT_PASS")
+          PY
+      - name: Calibrate linked stage interfaces and descriptor collision controls before original acquisition
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-fragment-raster-fill-actual-48968235421.json)" = 40a5bf2dbd7ec2754540f4720144731fda10d0b0
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_vertex_xfb_ab.py)" = 73889f2d1fc83390ae229e38612d879f20530c53
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_linked_stage_abi.py)" = 1c8625557aaa0d67939364378fe820740e053df4
+          python3 -B -m tools.gt_volumetric_unity.compiled_linked_stage_abi --calibrate --output "$RUNNER_TEMP/gt-linked-stage-abi-calibration.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-linked-stage-abi-calibration.json").read_text())
+          assert q["status"]=="AUTHORED_LINKED_ABI_PASS" and q["controls"]==7 and q["validated_modules"]==8 and not q["original_read"]
+          r=q["results"]
+          assert len(r)==7
+          for k in ("reference","candidate"):
+              assert r[k]["isolated_linked_abi_ready"] and r[k]["unique_descriptor_slots"]==7 and r[k]["uniform_slots"]==3
+          assert not r["wrong_location"]["location_component_width_match"]
+          assert r["wrong_interpolation"]["nondefault_interpolation_decorations"]==1
+          assert r["image_ubo_collision"]["incompatible_type_count_or_size_collisions"]==1
+          assert r["same_shape_model_collision"]["same_shape_unproven_sharing_collisions"]==1
+          assert all(not r[k]["isolated_linked_abi_ready"] for k in r if k not in ("reference","candidate"))
+          print("GT_AUTHORED_LINKED_ABI_INDEPENDENT_PASS")
+          PY
+      - name: Calibrate linked actual-stage raster runner with source-free modules
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-linked-descriptor-relocation-actual-48973614768.json)" = 2e70e424335deea9e9c8e11ebf19c2aa5e15cb3a
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_linked_raster_ab.py)" = b50a612cfc22c0ae76d43968d4c60a235f99f17b
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_audit.py)" = 33219d996bf0e2947b967dd321b1a61528df49bd
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_fragment_ab.py)" = 0cddbe82c48b26bb21c07965de19da66cfe8c3d3
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_sample_offsets.py)" = 3afbb05a9b3638141ca0bbe822d0d73ced6bb7f3
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_vertex_merge.py)" = 1249ac9c1f6f451225dcf8a8d7fd9e6a9d447691
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_linked_half_input.py)" = 94a6344cfce2f9afacbc2688e3e65706a9c81e46
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_linked_raster.py)" = 3cd88a4e63bb2a32dd1d567a7d5023a706f4342a
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_shared_pass23_half_output.py)" = a4189a96e4695eecafabe43a751224314ab901f2
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-linked-raster-actual-48995072971.json)" = 109e5ec28aa192119a2ec3d3dc0eadcba97b41ce
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-texture-allocation-arguments-actual-48987915189.json)" = 8b5983fc2c20020cfd9f55b25e7c6957463c7973
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-vertex-merge-actual-48994074746.json)" = 1c29071901be837adc2bcbb45e814f3e422e56c0
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-sample-offsets-actual-48993066806.json)" = a4036cb0bcad708fd0f473e838f80a9012e5c7c9
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-fragment-ab-actual-48992060138.json)" = 2c8ea114f7ec6ffc7050ef3adda691e915828b95
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-audit-actual-48991031612.json)" = d733118e91ef5ba35488c25f04c9df95e8736723
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-shared-texture-producer-pass-actual-48989869405.json)" = 9909605bf9b0978a7e742b2abc0384b6746bef3a
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-linked-half-input-actual-48988981267.json)" = ee4ee8795c8e3db2effe22b6d45ebc6025d33c09
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-linked-raster-ab-actual-48974551101.json)" = c24a165eaf8e5821fdbef357f540bf481a4f4c0e
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_pass_render_state.py)" = f73981b45a6916bd30d43cca5e5b95fe60b2b852
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_pass23_audit --selftest
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/original_vertex_xfb/linked_raster_compose.py)" = 9ad8fb20cbe4f61d955d10107297263ddac2aba8
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/compiled_linked_descriptor_relocation.py)" = f802d1484fe8cbd959bd29e7ce4dee7daf2cdb58
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/original_vertex_xfb/fragment_raster_compose.py)" = 0a99405d574adf55124961311c83cfe625948446
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS
+          python3 -B -m tools.gt_volumetric_unity.compiled_linked_raster_ab --calibrate --output "$RUNNER_TEMP/gt-linked-raster-calibration.json"
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_pass23_fragment_ab --calibrate --output "$RUNNER_TEMP/gt-pass23-fragment-calibration.json"
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_pass23_sample_offsets --calibrate --output "$RUNNER_TEMP/gt-pass23-offset-calibration.json"
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_pass23_vertex_merge --calibrate --output "$RUNNER_TEMP/gt-pass23-vertex-calibration.json"
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_pass23_half_output --calibrate --output "$RUNNER_TEMP/gt-pass23-linked-calibration.json" --half-output "$RUNNER_TEMP/gt-pass23-half-output-calibration.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-linked-raster-calibration.json").read_text())
+          assert d["status"]=="AUTHORED_LINKED_RASTER_AB_PASS" and d["validated_input_modules"]==4 and not d["original_read"]
+          assert d["cases"]==56 and d["reference_vertex_binding_operands_changed"]==2 and d["linked_pipeline_executed"]
+          for m in d["reference_candidate"].values():assert m["write_coverage_mismatch_pixels"]==m["nonfinite_pairs"]==0 and m["finite_abs_1e5_components"]==m["compared_components"]>0
+          assert d["wrong_viewport_negative"]["write_coverage_mismatch_pixels"]>0 and d["swapped_image_negative"]["max_finite_abs_difference"]>0.01
+          assert all(d["repeat_bit_exact"].values()) and d["validation_errors"]==d["validation_warnings"]==0
+          print("GT_AUTHORED_LINKED_RASTER_AB_INDEPENDENT_PASS")
+          PY
+      - name: Acquire only fourteen immutable original Shader-bearing owners
+        if: matrix.arm == 'hybrid'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2-volumetric
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets
+            /Raft/Raft_Data/sharedassets0.assets
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Reconstruct original ordinal12 private standalone and hybrid boundary
+        if: matrix.arm == 'hybrid'
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/gt-volumetric-extra-pass-safe" "$RUNNER_TEMP/gt-volumetric-private"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2-volumetric \
+            --input-root "$RUNNER_TEMP/gt-volumetric-original" --profile selected \
+            --byte-budget 600000000 \
+            --path "Raft_Data/globalgamemanagers.assets" \
+            --path "Raft_Data/resources.assets" \
+            --path "Raft_Data/sharedassets0.assets" \
+            --path "Raft_Data/sharedassets1.assets" \
+            --path "Raft_Data/sharedassets24.assets" \
+            --path "Raft_Data/sharedassets25.assets" \
+            --path "Raft_Data/sharedassets29.assets" \
+            --path "Raft_Data/sharedassets30.assets" \
+            --path "Raft_Data/sharedassets34.assets" \
+            --path "Raft_Data/sharedassets35.assets" \
+            --path "Raft_Data/sharedassets36.assets" \
+            --path "Raft_Data/sharedassets6.assets" \
+            --path "Raft_Data/sharedassets8.assets" \
+            --path "Raft_Data/sharedassets9.assets" \
+            --report "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          python3 -B -m scripts.gt_volumetric_extra_pass_integration \
+            --source "$RUNNER_TEMP/gt-volumetric-original" --zip2 .gt-zip2-volumetric \
+            --prior clients/GT/sessions/20261209-volumetric-extra-pass-named-candidate-actual-48287712898.json --bindings clients/GT/sessions/20261209-volumetric-extra-pass-binding-join-actual-48285535506.json --layout clients/GT/sessions/20261209-volumetric-parameter-layout-actual-48278589821.json --vendor config/volumetric-shader-sources.json --private "$RUNNER_TEMP/gt-volumetric-private" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/result.json"
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_pass23_fragment_ab --capture-original \
+            --source "$RUNNER_TEMP/gt-volumetric-original" --zip2 .gt-zip2-volumetric \
+            --packet "$RUNNER_TEMP/gt-volumetric-pass23-private" --run "$GT_VOLUMETRIC_RUN_ID"
+      - name: Stage authenticated exact pre-upgraded hybrid candidate and preserve raw inputs
+        run: |
+          set -euo pipefail
+          umask 077
+          test ! -e gt-volumetric-unity-project && test ! -e gt-volumetric-unity-private
+          mkdir -m 700 gt-volumetric-unity-private
+          mkdir -p gt-volumetric-unity-project/Assets/Editor gt-volumetric-unity-project/Packages gt-volumetric-unity-project/ProjectSettings
+          cp tools/gt_volumetric_unity/VolumetricHybridByteProvenance.cs gt-volumetric-unity-project/Assets/Editor/VolumetricHybridDiagnosis.cs
+          printf '%s\n' '{"dependencies":{}}' > gt-volumetric-unity-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-volumetric-unity-project/ProjectSettings/ProjectVersion.txt
+          mkdir -p "$RUNNER_TEMP/gt-volumetric-extra-pass-safe"
+          python3 -B - <<'PY'
+          import contextlib,hashlib,io,json,os
+          from pathlib import Path
+          from scripts.restore_volumetric_shaders import sources,download
+          from scripts.b49_shaderlab_pass_contract import pass_coverage
+          from tools.gt_volumetric_unity.import_upgrade import prediction
+          from tools.gt_volumetric_unity.hybrid_preupgraded_bundle import transform,verify,digest,check_topology
+          p=Path(os.environ["RUNNER_TEMP"])
+          prior=json.loads(Path("clients/GT/sessions/20261209-volumetric-extra-pass-unity-actual-48291113479.json").read_text())
+          assert prior["run"]==48291113479 and prior["conclusion"]=="failure" and prior["private_cleanup_pass"]
+          assert prior["observed"]["accepted_arms"]==1 and prior["standalone_unity_bundle_verified"] and not prior["hybrid_unity_bundle_verified"]
+          ab=json.loads(Path("clients/GT/sessions/20261209-volumetric-hybrid-diagnosis-actual-48292784373.json").read_text())
+          assert ab["run"]==48292784373 and ab["observed"]["comparison"]=="both_unaccepted"
+          assert all(not r["source_unchanged"] and r["source_digest_matched"] and r["bundle_exists"] for r in ab["observed"]["arms"])
+          arm=os.environ["GT_VOLUMETRIC_ARM"]
+          assert arm=="hybrid"
+          r=json.loads(Path("clients/GT/sessions/20261209-volumetric-extra-pass-integration-actual-48289326016.json").read_text())
+          actual=json.loads((p/"gt-volumetric-extra-pass-safe/result.json").read_text())
+          assert r["run"]==48289326016 and r["conclusion"]=="success" and r["private_cleanup_pass"]
+          assert actual==r["observed"] and actual["integration"]["status"]=="private_integration_constructed"
+          assert actual["integration"]["outside_ordinal12_unchanged"]
+          raw=(p/"gt-volumetric-private/hybrid-private.shader").read_bytes()
+          with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+              vendor,_=sources(json.loads(Path("config/volumetric-shader-sources.json").read_text()),download)
+          vendor_raw=vendor["Hidden/BilateralBlur"].encode("utf-8")
+          receipt=json.loads(Path("clients/GT/sessions/20261209-volumetric-vendor-import-upgrade-actual-48299220503.json").read_text())
+          assert receipt["run"]==48299220503 and receipt["private_cleanup_pass"]
+          observed=receipt["observed"]
+          assert observed["prediction"]["exact_predicted_import"] and observed["prediction"]["exact_predicted_reimport"] and observed["prediction"]["reimport_idempotent"]
+          assert observed["prediction"]["predicted_delta_bytes"]==81 and observed["pass_counts"]==[13,13]
+          accepted=json.loads(Path("clients/GT/sessions/20261209-volumetric-vendor-preupgraded-bundle-actual-48306959548.json").read_text())
+          assert accepted["run"]==48306959548 and accepted["private_cleanup_pass"]
+          assert accepted["observed"]["candidate_accepted"] and accepted["observed"]["stable_all_stages"]
+          assert accepted["observed"]["strict_gate_unchanged"]
+          hr=json.loads(Path("clients/GT/sessions/20261209-volumetric-hybrid-preupgraded-bundle-actual-48307989250.json").read_text())
+          ab2=json.loads(Path("clients/GT/sessions/20261209-volumetric-compiled-pass-ab-actual-48309904238.json").read_text())
+          assert hr["run"]==48307989250 and hr["private_cleanup_pass"] and hr["observed"]["candidate_accepted"]
+          assert ab2["run"]==48309904238 and ab2["private_cleanup_pass"] and ab2["observed"]["first12_equal_stage_routes"]==72
+          assert ab2["observed"]["first12_equal_passes"]==12 and ab2["observed"]["selected_ordinal12_raw_routes_equal"] is False
+          assert len(vendor_raw)==17364 and len(prediction(vendor_raw))==17445
+          original=raw
+          raw=transform(vendor_raw,original)
+          assert len(raw)-len(original)==81
+          for data in (vendor_raw,original,raw):check_topology(data)
+          pair={"run":os.environ["GT_VOLUMETRIC_RUN_ID"],"original_digest":digest(original),"candidate_digest":digest(raw),"vendor_digest":digest(vendor_raw)}
+          verify(vendor_raw,original,raw,pair,pair["run"])
+          coverage=pass_coverage(raw.decode("utf-8"))
+          assert coverage["subshader_pass_counts"]==[13] and coverage["all_subshaders_programmed"]
+          dest=Path("gt-volumetric-unity-private")
+          with (dest/"vendor-reference.private.shader").open("xb") as f:f.write(vendor_raw)
+          with (dest/"hybrid-before-upgrade.private.shader").open("xb") as f:f.write(original)
+          (dest/"upgrade-pair-private.json").write_text(json.dumps(pair))
+          refs={}
+          for stage in (1,0):
+              source=p/"gt-volumetric-private"/str(stage)/"named.spv"
+              assert source.is_file() and not source.is_symlink() and 20<=source.stat().st_size<=16*1024**2
+              data=source.read_bytes()
+              with (dest/("reference-"+str(stage)+".spv")).open("xb") as f:f.write(data)
+              refs[str(stage)]=hashlib.sha256(data).hexdigest()
+          (dest/"reference-digests-private.json").write_text(json.dumps({"run":pair["run"],"digests":refs}))
+          with (dest/"input-private.shader").open("xb") as f:f.write(raw)
+          (dest/"source-digests-private.json").write_text(json.dumps({"run":os.environ["GT_VOLUMETRIC_RUN_ID"],"arm":arm,"digest":hashlib.sha256(raw).hexdigest()}))
+          print("GT_VOLUMETRIC_DIAG_ARM_STAGED "+arm)
+          PY
+          rm -rf -- .gt-zip2-volumetric "$RUNNER_TEMP/gt-volumetric-original" "$RUNNER_TEMP/gt-volumetric-private"
+          rm -f -- "$RUNNER_TEMP/gt-volumetric-source-private.json"
+          test -z "$(find gt-volumetric-unity-project/Assets -name '*.shader' -print -quit)"
+          smolv="$RUNNER_TEMP/gt-volumetric-smolv"
+          mkdir "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+      - name: Require existing scoped Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo GT_VOLUMETRIC_EDITOR_ACTIVATION_INPUTS_MISSING
+            exit 2
+          fi
+      - name: Prepare pinned editor image and private log wrapper
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/volumetric-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/volumetric-docker"
+          cp tools/gt_volumetric_unity/diagnostic-editor.sh "$RUNNER_TEMP/volumetric-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/volumetric-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 180s docker build --pull=false --tag raft-gt-volumetric-editor:local "$RUNNER_TEMP/volumetric-docker" > "$RUNNER_TEMP/volumetric-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-gt-volumetric-editor:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+      - name: Observe one fresh Android Vulkan bundle arm with fixed diagnostics
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-volumetric-editor:local
+          projectPath: gt-volumetric-unity-project
+          targetPlatform: Android
+          buildMethod: RaftGT.VolumetricHybridDiagnosis.Validate
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtVolumetricRunId ${{ env.GT_VOLUMETRIC_RUN_ID }} -gtVolumetricArm ${{ matrix.arm }}
+      - name: Verify guarded observation and classify failure without private log export
+        if: always() && steps.unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-volumetric-unity-project gt-volumetric-unity-private
+          python3 -B -m tools.gt_volumetric_unity.compiled_matrix_output_dependency \
+            --calibration clients/GT/sessions/20261209-volumetric-authored-multi-matrix-ubo-actual-48350270664.json \
+            --private gt-volumetric-unity-private --project gt-volumetric-unity-project \
+            --decoder "$RUNNER_TEMP/gt-volumetric-smolv/decode" --run "$GT_VOLUMETRIC_RUN_ID" --arm "$GT_VOLUMETRIC_ARM" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/diagnosis.json"
+      - name: Observe exact original and Unity compiled fragment execution ABI
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m tools.gt_volumetric_unity.compiled_fragment_execution_abi \
+            --private gt-volumetric-unity-private --decoder "$RUNNER_TEMP/gt-volumetric-smolv/decode" \
+            --run "$GT_VOLUMETRIC_RUN_ID" --authored "$RUNNER_TEMP/gt-fragment-execution-abi-calibration.json" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/fragment-execution-abi.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/fragment-execution-abi.json").read_text())
+          assert d["status"]=="OBSERVED_COMPILED_FRAGMENT_EXECUTION_ABI" and d["prior_raster_run"]==48964613308 and d["validated_fragment_modules"]==2
+          assert d["selected_ordinal"]==12 and d["matched_image_sampler_pairs"]==len(d["named_image_sampler_pairs"])==2
+          assert d["sample_signatures_equal"]==sum(x["sample_signature_equal"] for x in d["named_image_sampler_pairs"])
+          ready=True
+          for k in ("reference","candidate"):
+              r=d[k];u=d[k+"_uniform"]
+              assert r["descriptors"]==5 and r["uniform_buffers"]==1 and r["separate_images"]==r["separate_samplers"]==r["direct_edges"]==2
+              assert sum(r["sample_modes"].values())==r["sample_events"]
+              assert 0<=r["resolved_sample_events"]<=r["sample_events"]
+              assert r["used_sample_edges"]<=2 and r["float4_sample_results"]==r["resolved_sample_events"]
+              assert sorted(set(u["relative_lanes_read"]))==u["relative_lanes_read"] and set(u["relative_lanes_read"])<={0,1,2,3}
+              assert u["unique_bytes_read"]==4*len(u["relative_lanes_read"])
+              assert u["all_uniform_loads_admitted"]==(u["outside_selected_member_loads"]==r["unresolved_uniform_load_events"]==0 and bool(u["relative_lanes_read"]))
+              ready=ready and r["sample_events"]==r["resolved_sample_events"]>0 and r["used_sample_edges"]==2 and not r["unsupported_image_events"] and r["output_lanes_written"]==[0,1,2,3] and r["unresolved_output_store_events"]==0 and r["builtin_input_count"]==r["builtin_output_count"]==0 and not r["discard_instructions"] and not r["depth_replacing"] and u["all_uniform_loads_admitted"]
+          assert d["bounded_execution_abi_ready"]==bool(ready)
+          for k in ("named_resource_join_complete","named_uniform_join_complete","exact_prior_storage_replay","actual_unity_compiled_candidate","original_derived_fragment_binary_preserved","candidate_fragment_binary_preserved"):assert d[k] is True
+          for k in ("private_names_or_payload_exported","actual_fragment_executed","fragment_numeric_equivalence_verified","runtime_texture_binding_verified","final_output_verified","production","game","device","XAPK"):assert d[k] is False
+          print("GT_COMPILED_FRAGMENT_EXECUTION_ABI_INDEPENDENT_PASS")
+          PY
+      - name: Execute both actual stages using proven reference-only binding relocation
+        run: |
+          set -euo pipefail
+          umask 077
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS
+          python3 -B -m tools.gt_volumetric_unity.compiled_linked_raster_ab \
+            --private gt-volumetric-unity-private --decoder "$RUNNER_TEMP/gt-volumetric-smolv/decode" \
+            --run "$GT_VOLUMETRIC_RUN_ID" --linked-calibration "$RUNNER_TEMP/gt-linked-stage-abi-calibration.json" \
+            --raster-calibration "$RUNNER_TEMP/gt-linked-raster-calibration.json" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/linked-raster-ab.json"
+          python3 -B - <<'PY'
+          import json,math,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/linked-raster-ab.json").read_text())
+          assert d["status"]=="OBSERVED_COMPILED_LINKED_RASTER_AB" and d["prior_relocation_run"]==48973614768 and d["prior_linked_abi_run"]==48972671763
+          assert tuple(d[k] for k in ("cases","width","height","pixels_per_image"))==(56,128,112,14336)
+          assert d["fill_arms"]==["zero","patterned"] and len(d["coverage"])==len(d["repeat_bit_exact"])==6
+          assert all(d["repeat_bit_exact"].values()) and set(d["nonempty_tiles"].values())=={56}
+          assert d["validation_errors"]==d["validation_warnings"]==0 and d["reference_vertex_binding_operands_changed"]==2
+          for c in d["coverage"].values():assert 16<c["distinct_finite_pixels"]<=c["finite_pixels"]==c["written_pixels"]<=14336
+          for m in list(d["reference_candidate"].values())+list(d["unselected_fragment_fill_cross"].values())+[d["wrong_viewport_negative"],d["swapped_image_negative"]]:
+              assert m["compared_components"]==4*m["joint_written_pixels"] and 0<m["joint_written_pixels"]<=14336
+              assert 0<=m["write_coverage_mismatch_pixels"]<=14336 and m["nonfinite_pairs"]==0
+              assert m["finite_exact_components"]==sum(m["per_lane_exact"])<=m["finite_abs_1e5_components"]<=m["compared_components"]
+              assert math.isfinite(m["max_finite_abs_difference"]) and math.isfinite(m["finite_squared_error"])
+          assert d["wrong_viewport_negative"]["write_coverage_mismatch_pixels"]>0 and d["swapped_image_negative"]["max_finite_abs_difference"]>0
+          assert d["synthetic_textures"]==2
+          for k in ("linked_pipeline_executed","reference_fragment_unchanged","candidate_pair_unchanged","distinct_dynamic_ubo_strides","dynamic_offsets_sorted_by_set_binding","stage_specific_descriptor_visibility","culling_disabled","depth_test_disabled","blend_disabled","nonconstant_vertex_uv","all_uniform_bytes_initialized","single_mip","exact_linked_abi_replay","reference_relocation_replayed","actual_unity_compiled_candidate"):assert d[k] is True
+          for k in ("raw_payload_exported","runtime_binding_verified","final_output_verified","original_binary_mutated","original_reference_pair_unmodified","general_numeric_equivalence_verified","production","game","device","XAPK"):assert d[k] is False
+          print("GT_COMPILED_LINKED_RASTER_AB_INDEPENDENT_PASS")
+          PY
+      - name: Compare original Pass2 and Pass3 to actual compiled Android Vulkan hybrid
+        run: |
+          set -euo pipefail
+          umask 077
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS
+          python3 -B -m tools.gt_volumetric_unity.compiled_shared_pass23_half_output \
+            --packet "$RUNNER_TEMP/gt-volumetric-pass23-private" --run "$GT_VOLUMETRIC_RUN_ID" \
+            --bundle gt-volumetric-unity-private/bundle/gtprobe --decoder "$RUNNER_TEMP/gt-volumetric-smolv/decode" \
+            --baseline "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/linked-raster-ab.json" \
+            --fragment-calibration "$RUNNER_TEMP/gt-pass23-fragment-calibration.json" \
+            --fragment-output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/shared-pass23-fragment-ab.json" \
+            --offset-calibration "$RUNNER_TEMP/gt-pass23-offset-calibration.json" \
+            --offset-output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/shared-pass23-offset-scope.json" \
+            --vertex-calibration "$RUNNER_TEMP/gt-pass23-vertex-calibration.json" \
+            --vertex-output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/shared-pass23-vertex-merge.json" \
+            --linked23-calibration "$RUNNER_TEMP/gt-pass23-linked-calibration.json" \
+            --linked23-output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/shared-pass23-linked-raster.json" \
+            --half-calibration "$RUNNER_TEMP/gt-pass23-half-output-calibration.json" \
+            --half-output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/shared-pass23-half-output.json" \
+            --output "$RUNNER_TEMP/gt-volumetric-extra-pass-safe/shared-pass23-boundary.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/shared-pass23-boundary.json").read_text())
+          assert q["status"]=="OBSERVED_ORIGINAL_VS_ANDROID_COMPILED_SHARED_PASS23_BOUNDARY" and (q["prior_managed_run"],q["prior_half_run"],q["prior_raster_run"])==(48989869405,48988981267,48974551101)
+          assert (q["original_owners_rehashed"],q["original_shader_objects"],q["original_owner_bytes"],q["original_pass_count"],q["candidate_pass_count"])==(14,165,488439356,13,13)
+          assert [r["ordinal"] for r in q["rows"]]==[2,3]
+          for r in q["rows"]:
+              a,b=r["original"],r["candidate"]
+              assert a["stage_columns"]==["vertex","fragment"] and len(a["translation_counts"])==len(b["stage_rows"])==2
+              for j,(m,c) in enumerate(zip(a["translation_counts"],b["stage_rows"])):
+                  n=a[("distinct_vertex_programs","distinct_fragment_programs")[j]]
+                  assert len(m)==5 and m[0]==n and all(type(v) is int and 0<=v<=n for v in m) and m[4]==m[1] and m[3]<=m[2]<=m[1]
+                  assert 1<=c["distinct_modules"]==c["validated_modules"]<=c["routes"]<=96
+                  assert 0<=c["empty_keyword_routes"]<=c["routes"] and c["unique_route_keys"]+c["duplicate_route_keys"]==c["routes"]
+              assert 0<=a["reflected_interface_matches"]<=a["paired_routes_both_reflected"]<=a["exact_paired_routes"]<=min(a["vertex_routes"],a["fragment_routes"])
+              assert 0<=b["reflected_interface_matches"]<=b["admitted_paired_routes"]<=b["common_route_keys"]<=min(x["unique_route_keys"] for x in b["stage_rows"])
+              assert [s["stage"] for s in r["stages"]]==["vertex","fragment"]
+              for j,s in enumerate(r["stages"]):
+                  for k in ("serialized_texture_names","serialized_member_names"):
+                      x=s[k];assert all(type(v) is int and v>=0 for v in x.values())
+                      assert x["original_names"]==x["unique_name_matches"]+x["original_only"]+x["ambiguous_common_names"]
+                      assert x["candidate_names"]==x["unique_name_matches"]+x["candidate_only"]+x["ambiguous_common_names"]
+                      assert x["unique_shape_equal"]<=x["unique_name_matches"]
+                  expected=a["translation_counts"][j][0]==a["translation_counts"][j][4]==1 and b["stage_rows"][j]["distinct_modules"]==1
+                  assert s["unique_module_comparison_admitted"]==expected
+                  u=s["unique_module_structural_comparison"]
+                  assert (u is not None)==expected
+                  if u is not None:
+                      assert u["resource_family_columns"]==["ubos","separate_images","separate_samplers","textures","images","ssbos"]
+                      assert len(u["original_resource_counts"])==len(u["candidate_resource_counts"])==len(u["resource_family_counts_equal"])==6
+                      assert u["resource_family_counts_equal"]==[a==b for a,b in zip(u["original_resource_counts"],u["candidate_resource_counts"])]
+                      for k in ("inputs","outputs"):
+                          t=u[k];assert 0<=t["location_type_equal"]<=min(t["expected"],t["actual"])
+                          assert t["exact"]==(t["location_type_equal"]==t["expected"]==t["actual"])
+              t=r["serialized_state"]
+              assert t["group_count"]==len(t["group_equal"])==12 and t["equal_groups"]==sum(t["group_equal"].values())
+              assert t["active_group_count"]==11 and t["equal_active_groups"]==sum(v for k,v in t["group_equal"].items() if k!="inactive_blend")
+              assert t["all_active_state_groups_equal"]==(t["equal_active_groups"]==11)
+          for k in ("ordinal12_exact_prior_raster_replayed","first12_candidate_vendor_derived","actual_unity_android_vulkan_candidate"):assert q[k] is True
+          for k in ("private_names_or_payload_exported","original_runtime_variant_selected","cross_platform_variant_identity_verified","original_fixed_state_executed","numeric_or_visual_equivalence_verified","runtime_texture_binding_verified","resource_contents_verified","production","game","device","XAPK"):assert q[k] is False
+          import hashlib,math
+          prior=json.load(open("clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-audit-actual-48991031612.json"))
+          assert "sha256:"+hashlib.sha256(json.dumps(q,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()==prior["canonical_boundary_json_digest"]
+          cal=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-pass23-fragment-calibration.json").read_text())
+          assert cal["status"]=="AUTHORED_SHARED_PASS23_FRAGMENT_REMAP_PASS" and cal["negative_controls"]==5 and not cal["original_read"]
+          assert not cal["admission"]["offset_equal"] and cal["admission"]["exact_named_edge_matches"]==2
+          assert all(m["finite_exact_components"]==m["compared_components"]==57344 and m["nonfinite_pairs"]==m["write_coverage_mismatch_pixels"]==0 for m in cal["raster"]["reference_candidate"].values())
+          f=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/shared-pass23-fragment-ab.json").read_text())
+          assert f["status"]=="OBSERVED_SHARED_PASS23_NAMED_RECOVERY_CONDITIONAL_FRAGMENT_AB" and f["prior_boundary_run"]==48991031612
+          assert [r["ordinal"] for r in f["rows"]]==[2,3] and f["exact_boundary_replay"] and f["actual_unity_android_vulkan_candidate"]
+          assert f["numeric_ordinals"]==sum(r["fragment_numeric_executed"] for r in f["rows"])
+          assert f["exact_numeric_ordinals"]==sum(r.get("all_tested_components_exact",False) for r in f["rows"])
+          assert 0<=f["exact_numeric_ordinals"]<=f["numeric_ordinals"]<=2
+          for r in f["rows"]:
+              assert [x["stage"] for x in r["named_recovery_stage_rows"]]==[1,0]
+              for x in r["named_recovery_stage_rows"]:
+                  if x["status"]=="exact_named_candidate":
+                      assert x["source_translation"] and x["candidate_valid"] and x["source_member_offsets_exact"]==x["source_members_expected"] and x["texture_sampler_names_exact"]==x["texture_sampler_names_expected"]==x["texture_sampler_reflected"]
+                      assert x["interface_exact"] and x["resource_slots_exact"]
+              if not r["fragment_numeric_executed"]:
+                  assert r["status"] in ("BLOCKED_FRAGMENT_ABI","BLOCKED_NAMED_OR_UNIQUE_MODULE") and r["admission"] is r["raster"] is None
+                  continue
+              assert r["status"]=="OBSERVED_BOUNDED_FRAGMENT_AB" and r["named_recovery_stage_rows"][1]["status"]=="exact_named_candidate"
+              a,b=r["admission"],r["raster"]
+              assert a["named_vec4_members"]==1 and a["exact_named_edge_matches"]==2 and a["original_serialized_offset_reflection_match"] and a["candidate_serialized_offset_reflection_match"]
+              assert type(a["offset_equal"]) is bool and a["bounded_uniform_loads"]==b["bounded_uniform_loads"]
+              assert b["validation_errors"]==b["validation_warnings"]==0 and all(b["repeat_bit_exact"].values()) and b["authored_vertex_identical"] and b["fragment_binaries_unmodified"]
+              assert (b["cases"],b["width"],b["height"],b["pixels_per_image"])==(56,128,112,14336) and b["fill_arms"]==["zero","dyadic","patterned"]
+              for m in b["reference_candidate"].values():
+                  assert m["compared_components"]==4*m["joint_written_pixels"] and 0<=m["joint_written_pixels"]<=14336
+                  assert 0<=m["finite_exact_components"]==sum(m["per_lane_exact"])<=m["finite_abs_1e5_components"]<=m["compared_components"]
+                  assert 0<=m["nonfinite_pairs"]<=m["compared_components"] and 0<=m["write_coverage_mismatch_pixels"]<=14336
+                  assert math.isfinite(m["max_finite_abs_difference"]) and math.isfinite(m["finite_squared_error"])
+              assert r["all_tested_components_exact"]==all(x["nonfinite_pairs"]==x["write_coverage_mismatch_pixels"]==0 and x["finite_exact_components"]==x["compared_components"]>0 for x in b["reference_candidate"].values())
+          for k in ("private_names_or_payload_exported","runtime_texture_binding_verified","original_vertex_numeric_verified","original_raw_dxbc_numeric_verified","general_numeric_equivalence_verified","original_resource_contents_verified","production","game","device","XAPK"):assert f[k] is False
+          previous=json.load(open("clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-fragment-ab-actual-48992060138.json"))
+          assert previous["run"]==48992060138 and previous["conclusion"]=="success" and previous["artifact_digest_locally_verified"]
+          assert "sha256:"+hashlib.sha256(json.dumps(f,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()==previous["canonical_fragment_json_digest"]
+          o=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-pass23-offset-calibration.json").read_text())
+          assert o["status"]=="AUTHORED_SHARED_PASS23_CONST_OFFSET_PASS" and o["negative_controls"]==6 and o["positive_constant_controls"]==2 and not o["original_read"]
+          assert o["admission"]["exact_sample_signatures"]==2 and not o["admission"]["offset_equal"]
+          assert all(m["finite_exact_components"]==m["compared_components"]==57344 and m["nonfinite_pairs"]==m["write_coverage_mismatch_pixels"]==0 for m in o["raster"]["reference_candidate"].values())
+          assert o["raster"]["validation_errors"]==o["raster"]["validation_warnings"]==0 and all(o["raster"]["repeat_bit_exact"].values())
+          g=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/shared-pass23-offset-scope.json").read_text())
+          assert g["status"]=="OBSERVED_SHARED_PASS23_SAMPLE_OFFSET_SCOPE" and g["prior_fragment_run"]==48992060138 and g["exact_prior_blocked_report_replayed"]
+          assert [r["ordinal"] for r in g["rows"]]==[2,3] and g["numeric_ordinals"]==sum(r["fragment_numeric_executed"] for r in g["rows"])
+          assert g["exact_numeric_ordinals"]==sum(r.get("all_tested_components_exact",False) for r in g["rows"])
+          assert 0<=g["exact_numeric_ordinals"]<=g["numeric_ordinals"]<=2
+          def sample_report(s):
+              n=s["legacy_sample_events"];res=s["resolved_events"];legacy=s["legacy_resolved_events"]
+              assert type(n) is type(res) is type(legacy) is int and 0<=legacy<=res<=n<=1000000
+              assert s["unsupported_events"]==n-res and sum(s["image_opcode_counts"].values())==n
+              assert sum(s["legacy_unsupported_image_events"].values())==n-legacy
+              assert sum(s["ordinary_mask_counts"].values())==sum(v for k,v in s["image_opcode_counts"].items() if k in ("87","88"))
+              assert s["mode_columns"]==["implicit","explicit_lod","explicit_grad","implicit_const_offset","explicit_lod_const_offset","explicit_grad_const_offset","unsupported"]
+              assert s["rejection_columns"]==["other_image_opcode","mask_or_operand_count","unresolved_edge","unsupported_result_type","offset_not_constant_int2","offset_outside_guaranteed_range"]
+              assert s["constant_offset_axis_columns"]==["zero","horizontal","vertical","both"]
+              m=s["mode_counts"];r=s["rejection_counts"];a=s["constant_offset_axis_counts"]
+              assert len(m)==7 and len(r)==6 and len(a)==4 and all(type(v) is int and v>=0 for v in m+r+a)
+              assert sum(m)==n and m[-1]==sum(r)==n-res and sum(a)==sum(m[3:6])
+              assert 0<=s["legacy_used_sample_edges"]<=s["used_sample_edges"]<=2
+              assert s["all_sample_events_admitted"]==(0<n==res<=128 and s["used_sample_edges"]==2)
+              assert s["direct_graph_replayed"] and s["guaranteed_offset_bounds_checked"] and not s["raw_offset_values_exported"]
+          for s in o["sample_reports"].values():
+              sample_report(s)
+              assert s["legacy_resolved_events"]==0 and s["resolved_events"]==2 and s["mode_counts"]==[0,0,0,1,1,0,0] and s["constant_offset_axis_counts"]==[0,0,0,2]
+          for r in g["rows"]:
+              assert r["legacy_blocker"]=="pass23_frag_sample_scope" and set(r["sample_reports"])<={"reference","candidate"}
+              for s in r["sample_reports"].values():sample_report(s)
+              if not r["fragment_numeric_executed"]:
+                  assert r["status"]=="BLOCKED_EXTENDED_SAMPLE_ABI" and r["admission"] is r["raster"] is None and isinstance(r["blocker"],str)
+                  continue
+              assert r["status"]=="OBSERVED_BOUNDED_OFFSET_FRAGMENT_AB" and set(r["sample_reports"])=={"reference","candidate"}
+              assert all(s["all_sample_events_admitted"] for s in r["sample_reports"].values())
+              a,b=r["admission"],r["raster"]
+              assert a["named_vec4_members"]==1 and a["exact_named_edge_matches"]==2 and a["original_serialized_offset_reflection_match"] and a["candidate_serialized_offset_reflection_match"] and a["bounded_uniform_loads"]==b["bounded_uniform_loads"]
+              assert b["validation_errors"]==b["validation_warnings"]==0 and all(b["repeat_bit_exact"].values()) and b["authored_vertex_identical"] and b["fragment_binaries_unmodified"]
+              assert (b["cases"],b["width"],b["height"],b["pixels_per_image"])==(56,128,112,14336)
+              for m in b["reference_candidate"].values():
+                  assert m["compared_components"]==4*m["joint_written_pixels"] and 0<=m["joint_written_pixels"]<=14336
+                  assert 0<=m["finite_exact_components"]==sum(m["per_lane_exact"])<=m["finite_abs_1e5_components"]<=m["compared_components"]
+                  assert math.isfinite(m["max_finite_abs_difference"]) and math.isfinite(m["finite_squared_error"])
+              assert r["all_tested_components_exact"]==all(x["nonfinite_pairs"]==x["write_coverage_mismatch_pixels"]==0 and x["finite_exact_components"]==x["compared_components"]>0 for x in b["reference_candidate"].values())
+          for k in ("private_names_or_payload_exported","runtime_texture_binding_verified","original_vertex_numeric_verified","original_raw_dxbc_numeric_verified","general_numeric_equivalence_verified","original_resource_contents_verified","production","game","device","XAPK"):assert g[k] is False
+          for k in ("actual_unity_android_vulkan_candidate","synthetic_textures","synthetic_sampler_states","constant_texel_offset_only"):assert g[k] is True
+          previous=json.load(open("clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-sample-offsets-actual-48993066806.json"))
+          assert previous["run"]==48993066806 and previous["artifact_digest_locally_verified"] and previous["conclusion"]=="success"
+          assert "sha256:"+hashlib.sha256(json.dumps(g,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()==previous["canonical_offset_json_digest"]
+          vcal=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-pass23-vertex-calibration.json").read_text())
+          assert vcal["status"]=="AUTHORED_SHARED_PASS23_VERTEX_MERGE_PASS" and vcal["negative_controls"]==4 and not vcal["original_read"]
+          v=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/shared-pass23-vertex-merge.json").read_text())
+          assert v["status"]=="OBSERVED_SHARED_PASS23_VERTEX_MERGE_SCOPE" and v["prior_offset_run"]==48993066806 and v["exact_prior_fragment_replay"]
+          assert [r["ordinal"] for r in v["rows"]]==[2,3] and v["numeric_ordinals"]==sum(r["vertex_numeric_executed"] for r in v["rows"])
+          assert v["raw_exact_ordinals"]==sum(bool(r["execution"] and r["execution"]["raw_orientation_candidates"]) for r in v["rows"])
+          assert v["y_normalized_exact_ordinals"]==sum(bool(r["execution"] and r["execution"]["y_normalized_orientation_candidates"]) for r in v["rows"])
+          assert 0<=v["raw_exact_ordinals"]<=v["numeric_ordinals"]<=2 and 0<=v["y_normalized_exact_ordinals"]<=v["numeric_ordinals"]
+          def vm(a,b):
+              assert a["named_matrices"]==a["exact_source_serialized_offsets"]==a["exact_candidate_coordinate_array_members"]==a["packed_domain_admitted"]==2
+              assert a["reference_ubos"]==2 and a["candidate_ubos"]==1 and a["physical_lanes"]==32 and a["disjoint_physical_lanes"] and not a["orientation_preselected"]
+              assert 0<=a["serialized_block_name_equal_count"]<=2 and 0<=a["serialized_offset_equal_count"]<=2
+              assert len(a["candidate_typed_constant_load_path_counts"])==2 and min(a["candidate_typed_constant_load_path_counts"])>0
+              assert (b["cases"],b["vertices_per_run"],b["output_components"],b["comparisons_per_fill"])==(56,168,6,1008)
+              assert b["fill_arms"]==["zero","dyadic"] and b["repeat_stable"] and b["validation_errors"]==b["validation_warnings"]==0 and b["xfb_inverse_identity"] and not b["arithmetic_instructions_modified"]
+              assert set(b["arms"])=={"copy_copy","copy_transpose","transpose_copy","transpose_transpose"}
+              def metric(m):
+                  assert len(m["per_lane_matches"])==6 and m["matches"]==sum(m["per_lane_matches"])==m["basis_matches"]+m["mixed_matches"] and 0<=m["matches"]+m["nonfinite_pairs"]<=1008
+              metric(b["reference_fill_cross"])
+              for x in b["arms"].values():
+                  metric(x["fill_cross"])
+                  for mode in ("raw","candidate_y_sign_normalized"):
+                      assert set(x[mode])=={"zero","dyadic"}
+                      for m in x[mode].values():metric(m)
+              for mode,key in (("raw","raw_orientation_candidates"),("candidate_y_sign_normalized","y_normalized_orientation_candidates")):
+                  hits={k for k,x in b["arms"].items() if all(m["matches"]==1008 and m["nonfinite_pairs"]==0 for m in x[mode].values()) and x["fill_cross"]["matches"]==1008 and b["reference_fill_cross"]["matches"]==1008}
+                  assert set(b[key])==hits
+          vm(vcal["admission"],vcal["execution"])
+          assert vcal["execution"]["raw_orientation_candidates"]==["transpose_transpose"] and not vcal["execution"]["y_normalized_orientation_candidates"]
+          for r in v["rows"]:
+              if r["vertex_numeric_executed"]:
+                  assert r["status"]=="OBSERVED_BOUNDED_VERTEX_MERGE_AB";vm(r["admission"],r["execution"])
+              else:assert r["status"]=="BLOCKED_VERTEX_MERGE_ABI" and r["admission"] is r["execution"] is None and isinstance(r["blocker"],str)
+          for k in ("private_names_or_payload_exported","runtime_matrix_upload_verified","linked_pass_executed","original_raw_dxbc_numeric_verified","general_numeric_equivalence_verified","production","game","device","XAPK"):assert v[k] is False
+          assert v["actual_unity_android_vulkan_candidate"]
+          old=json.load(open("clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-vertex-merge-actual-48994074746.json"))
+          assert old["run"]==48994074746 and old["artifact_digest_locally_verified"] and old["conclusion"]=="success"
+          assert "sha256:"+hashlib.sha256(json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()==old["canonical_vertex_json_digest"]
+          lcal=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-pass23-linked-calibration.json").read_text())
+          assert lcal["status"]=="AUTHORED_SHARED_PASS23_LINKED_RASTER_PASS" and not lcal["original_read"]
+          l=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-volumetric-extra-pass-safe/shared-pass23-linked-raster.json").read_text())
+          assert l["status"]=="OBSERVED_SHARED_PASS23_LINKED_RASTER_AB" and l["prior_vertex_run"]==48994074746 and l["exact_prior_vertex_replay"]
+          assert [r["ordinal"] for r in l["rows"]]==[2,3] and l["linked_ordinals"]==2
+          def lr(q,authored):
+              arms=["fp32_zero","fp32_patterned","half0","half1","half_both","stress_fp32","stress_half_both","stress_promoted_both"]
+              assert q["arm_columns"]==arms and set(q["reference_candidate"])==set(arms)
+              assert (q["cases"],q["width"],q["height"],q["pixels_per_image"])==(56,128,112,14336)
+              keys={s+"_"+a for s in ("reference","candidate") for a in arms}|{"wrong_viewport","swapped_images"}
+              assert set(q["coverage"])==set(q["nonempty_tiles"])==set(q["repeat_bit_exact"])==keys
+              assert all(q["repeat_bit_exact"].values()) and set(q["nonempty_tiles"].values())=={56} and q["validation_errors"]==q["validation_warnings"]==0
+              assert all(16<c["distinct_finite_pixels"]<=c["finite_pixels"]==c["written_pixels"]<=14336 for c in q["coverage"].values())
+              z=q["relocation"];before=z["before"];after=z["after"];c=q["candidate_descriptor_scope"]
+              assert before["vertex_uniform_buffers"]==after["vertex_uniform_buffers"]==2 and c["vertex_uniform_buffers"]==1
+              assert before["unique_slots"]+z["changed_binding_operands"]==after["unique_slots"]==7 and z["changed_binding_operands"]==before["cross_stage_collisions"]<=2
+              assert after["cross_stage_collisions"]==c["cross_stage_collisions"]==0 and c["unique_slots"]==6
+              assert z["changed_descriptor_sets"]==0 and z["inverse_byte_identity"] and z["independent_instruction_delta"] and z["exact_matrix_byte_lanes"]==32
+              assert q["opposite_viewport_signs"] is (not authored) and q["orientation"]==("transpose_transpose" if authored else "copy_copy")
+              assert q["synthetic_texture_dimensions"]==[8,8] and q["output_attachment_format"]=="VK_FORMAT_R32G32B32A32_SFLOAT" and q["half_sampled_format"]=="VK_FORMAT_R16G16B16A16_SFLOAT"
+              for k in ("reference_fragment_unchanged","candidate_pair_unchanged","single_mip","all_uniform_bytes_initialized","stage_specific_descriptor_visibility","dynamic_offsets_sorted_by_set_binding","linked_pipeline_executed","culling_disabled","depth_test_disabled","blend_disabled"):assert q[k] is True
+              metrics=list(q["reference_candidate"].values())+[q["wrong_viewport_negative"],q["swapped_image_negative"]]
+              for k in ("stress_storage_cross","stress_rounding_sensitivity","fragment_fill_cross"):
+                  assert set(q[k])=={"reference","candidate"};metrics.extend(q[k].values())
+              assert set(q["dyadic_storage_cross"])=={"reference","candidate"}
+              for x in q["dyadic_storage_cross"].values():
+                  assert set(x)=={"half0","half1","half_both"};metrics.extend(x.values())
+              for m in metrics:
+                  assert 0<=m["joint_written_pixels"]<=14336 and m["compared_components"]==4*m["joint_written_pixels"]
+                  assert 0<=m["finite_exact_components"]==sum(m["per_lane_exact"])<=m["finite_abs_1e5_components"]<=m["compared_components"]
+                  assert m["nonfinite_pairs"]==0 and 0<=m["write_coverage_mismatch_pixels"]<=14336 and math.isfinite(m["max_finite_abs_difference"]) and math.isfinite(m["finite_squared_error"])
+              return all(m["write_coverage_mismatch_pixels"]==m["nonfinite_pairs"]==0 and m["finite_exact_components"]==m["compared_components"]>0 for m in q["reference_candidate"].values())
+          lr(lcal,True)
+          assert lcal["relocation"]["changed_binding_operands"]==2
+          assert all(m["write_coverage_mismatch_pixels"]==0 and m["finite_abs_1e5_components"]==m["compared_components"]>0 for m in lcal["reference_candidate"].values())
+          assert lcal["wrong_viewport_negative"]["write_coverage_mismatch_pixels"]>0 and lcal["swapped_image_negative"]["max_finite_abs_difference"]>0.01
+          assert all(m["max_finite_abs_difference"]>0 for m in lcal["stress_rounding_sensitivity"].values())
+          for r in l["rows"]:
+              assert r["all_tested_components_exact"]==lr(r["raster"],False)
+              assert r["fragment_admission"]["bounded_uniform_loads"]==r["raster"]["bounded_uniform_loads"]
+          assert l["exact_linked_ordinals"]==sum(r["all_tested_components_exact"] for r in l["rows"]) and l["actual_unity_android_vulkan_candidate"]
+          for k in ("private_names_or_payload_exported","runtime_matrix_upload_verified","runtime_texture_binding_verified","original_raw_dxbc_numeric_verified","original_resource_contents_verified","original_fixed_state_executed","original_pass_chain_executed","general_numeric_equivalence_verified","production","game","device","XAPK"):assert l[k] is False
+          print("GT_SHARED_PASS23_LINKED_RASTER_INDEPENDENT_PASS")
+          print("GT_SHARED_PASS23_VERTEX_MERGE_INDEPENDENT_PASS")
+          print("GT_SHARED_PASS23_CONST_OFFSET_INDEPENDENT_PASS")
+          print("GT_SHARED_PASS23_NAMED_FRAGMENT_AB_INDEPENDENT_PASS")
+          print("GT_SHARED_PASS23_BOUNDARY_INDEPENDENT_PASS")
+          PY
+      - name: Independently validate half attachment aggregates and exact prior replay
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib,json,math,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          root=t/"gt-volumetric-extra-pass-safe"
+          old=json.load(open("clients/GT/sessions/20261212-volumetric-compiled-shared-pass23-linked-raster-actual-48995072971.json"))
+          prior=json.loads((root/"shared-pass23-linked-raster.json").read_text())
+          assert "sha256:"+hashlib.sha256(json.dumps(prior,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()==old["canonical_linked_json_digest"]
+          cal=json.loads((t/"gt-pass23-half-output-calibration.json").read_text())
+          obs=json.loads((root/"shared-pass23-half-output.json").read_text())
+          flags=("runtime_format_verified","runtime_texture_binding_verified","original_pass_chain_executed","original_resource_contents_verified","private_names_or_payload_exported","production","game","device","XAPK","general_numeric_equivalence_verified")
+          arms=("fp32_zero","fp32_patterned","half0","half1","half_both","stress_fp32","stress_half_both","stress_promoted_both")
+          keys={s+"_"+a for s in ("reference","candidate") for a in arms}|{"wrong_viewport","swapped_images"}
+          def metric(m):
+              n=m["compared_components"]
+              assert n==4*m["joint_written_pixels"] and 0<n<=57344
+              assert 0<=m["finite_exact_components"]==sum(m["per_lane_exact"])<=m["finite_abs_1e5_components"]<=n
+              assert m["nonfinite_pairs"]==0 and 0<=m["write_coverage_mismatch_pixels"]<=14336
+              assert math.isfinite(m["max_finite_abs_difference"]) and m["max_finite_abs_difference"]>=0
+              assert math.isfinite(m["finite_squared_error"]) and m["finite_squared_error"]>=0
+          def verify(q):
+              assert q["format"]=="VK_FORMAT_R16G16B16A16_SFLOAT" and q["baseline_format"]=="VK_FORMAT_R32G32B32A32_SFLOAT"
+              assert q["cases"]==56 and q["bytes_per_texel"]==8 and q["guard_bytes_each_end"]==32
+              assert q["repeat_raw_bit_exact"] and q["repeat_arms"]==18 and q["validation_errors"]==q["validation_warnings"]==0
+              assert q["identical_shader_inputs"] and q["candidate_pair_unchanged"] and q["reference_fragment_unchanged"] and q["host_rne_model_not_assumed"]
+              assert q["reference_binding_relocation"]["inverse_byte_identity"]
+              assert set(q["conversion"])==set(q["coverage"])==keys and set(q["reference_candidate"])==set(arms)
+              for k,c in q["conversion"].items():
+                  h,s=c["host_rne"],c["fp32_to_half"]
+                  metric(h);metric(s)
+                  n=h["compared_components"]
+                  assert n==s["compared_components"]==4*q["coverage"][k]["written_pixels"]
+                  assert h["write_coverage_mismatch_pixels"]==s["write_coverage_mismatch_pixels"]==0
+                  assert c["clear_pixels"]+q["coverage"][k]["written_pixels"]==14336
+                  assert h["finite_exact_components"]<=c["exact_or_adjacent_half_components"]<=n and 0<=c["max_half_code_distance"]<=65535
+                  assert (c["max_half_code_distance"]==0)==(h["finite_exact_components"]==n)
+              for m in q["reference_candidate"].values():metric(m)
+              metric(q["wrong_viewport_negative"]);metric(q["swapped_image_negative"])
+              assert q["wrong_viewport_negative"]["write_coverage_mismatch_pixels"]>0 and q["swapped_image_negative"]["max_finite_abs_difference"]>0.01
+              assert all(q["conversion"][s+"_stress_fp32"]["fp32_to_half"]["max_finite_abs_difference"]>0 for s in ("reference","candidate"))
+              exact=all(m["finite_exact_components"]==m["compared_components"] and m["write_coverage_mismatch_pixels"]==0 for m in q["reference_candidate"].values())
+              assert exact==q["all_tested_components_exact"]
+              assert all(q[k] is False for k in flags)
+              return exact
+          assert cal["status"]=="AUTHORED_SHARED_PASS23_HALF_OUTPUT_OBSERVED" and cal["encoding_controls"]==14 and not cal["original_read"]
+          verify(cal["raster"])
+          assert obs["status"]=="OBSERVED_SHARED_PASS23_HALF_OUTPUT_AB" and obs["exact_prior_linked_replay"]
+          assert obs["encoding_controls"]==14 and obs["linked_ordinals"]==2 and obs["actual_unity_android_vulkan_candidate"]
+          assert (obs["prior_run"],obs["producer_run"],obs["allocation_run"])==(48995072971,48989869405,48987915189)
+          assert [r["ordinal"] for r in obs["rows"]]==[2,3]
+          assert obs["exact_linked_ordinals"]==sum(verify(r["raster"]) for r in obs["rows"])
+          assert all(q[k] is False for q in (cal,obs) for k in flags)
+          print("GT_SHARED_PASS23_HALF_OUTPUT_INDEPENDENT_PASS")
+          PY
+      - name: Scrub all original inputs, private editor logs and bundle bytes
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-volumetric-unity-project gt-volumetric-unity-private
+          rm -rf -- "$RUNNER_TEMP/gt-volumetric-pass23-private"
+          test ! -e "$RUNNER_TEMP/gt-volumetric-pass23-private"
+          rm -rf -- .gt-zip2-volumetric "$RUNNER_TEMP/gt-volumetric-original" "$RUNNER_TEMP/gt-volumetric-private" "$RUNNER_TEMP/gt-volumetric-smolv" "$RUNNER_TEMP/volumetric-docker"
+          rm -f -- "$RUNNER_TEMP/gt-volumetric-source-private.json" "$RUNNER_TEMP/volumetric-image-pull.log" "$RUNNER_TEMP/volumetric-image-build.log"
+          docker image rm raft-gt-volumetric-editor:local >/dev/null 2>&1 || true
+          test ! -e gt-volumetric-unity-project && test ! -e gt-volumetric-unity-private
+          test ! -e .gt-zip2-volumetric && test ! -e "$RUNNER_TEMP/gt-volumetric-original" && test ! -e "$RUNNER_TEMP/gt-volumetric-private"
+          echo GT_VOLUMETRIC_UNITY_CLEANUP_PASS
+      - name: Publish only safe observation after cleanup
+        if: always() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-volumetric-compiled-shared-pass23-half-output
+          path: |
+            ${{ runner.temp }}/gt-linked-raster-calibration.json
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/linked-raster-ab.json
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/shared-pass23-boundary.json
+            ${{ runner.temp }}/gt-pass23-fragment-calibration.json
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/shared-pass23-fragment-ab.json
+            ${{ runner.temp }}/gt-pass23-offset-calibration.json
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/shared-pass23-offset-scope.json
+            ${{ runner.temp }}/gt-pass23-vertex-calibration.json
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/shared-pass23-vertex-merge.json
+            ${{ runner.temp }}/gt-pass23-linked-calibration.json
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/shared-pass23-linked-raster.json
+            ${{ runner.temp }}/gt-pass23-half-output-calibration.json
+            ${{ runner.temp }}/gt-volumetric-extra-pass-safe/shared-pass23-half-output.json
+          if-no-files-found: warn
+          retention-days: 14

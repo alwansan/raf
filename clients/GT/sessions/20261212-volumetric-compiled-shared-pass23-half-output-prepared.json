@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_SHARED_PASS23_LINKED_HALF_COLOR_ATTACHMENT",
+  "base_head": "489def6c0b89f5da941108f959925ae5b1383225",
+  "prior_linked_run": 48995072971,
+  "prior_receipt_blob": "109e5ec28aa192119a2ec3d3dc0eadcba97b41ce",
+  "managed_producer_run": 48989869405,
+  "managed_producer_receipt_blob": "9909605bf9b0978a7e742b2abc0384b6746bef3a",
+  "managed_allocation_run": 48987915189,
+  "managed_allocation_receipt_blob": "8b5983fc2c20020cfd9f55b25e7c6957463c7973",
+  "source": "tools/gt_volumetric_unity/compiled_shared_pass23_half_output.py",
+  "source_blob": "a4189a96e4695eecafabe43a751224314ab901f2",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-shared-pass23-half-output.yml",
+  "workflow_blob": "a2c122b36b6c5826010b9335d22db97cd153a44b",
+  "planned_encoding_controls": 14,
+  "planned_ordinals": [
+    2,
+    3
+  ],
+  "planned_cases": 56,
+  "planned_format_data_arms": 8,
+  "planned_repeat_arms_per_format_per_ordinal": 18,
+  "output_formats": [
+    "VK_FORMAT_R32G32B32A32_SFLOAT",
+    "VK_FORMAT_R16G16B16A16_SFLOAT"
+  ],
+  "scope": "PREPARED Pass2/3 linked real RGBA16F color attachment and guarded readback. Prior linked48995072971 canonical replay; managed Pass3 producer48989869405 and ARGBHalf allocation48987915189 pinned. Authored fixture plus14 encoding controls,8 inputs/data arms each pair,18 repeated images per format per ordinal, actual 8-byte/texel half readback with independent finite sentinel, coverage/raw-repeat/viewport/swap controls. Compare per-component host binary16 RNE and adjacent code distance without assuming rounding; preserve candidate arithmetic and FP32 reference. No runtime format, pass chain, binding, original resource, production/game/device/XAPK. Receipt sessions/20261212-volumetric-compiled-shared-pass23-half-output-prepared.json. Actual CI required; G0–G6 open.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
