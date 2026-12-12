@@ -382,10 +382,10 @@ namespace RaftIndependentProof
             string path=GetPlayerAssembly(report);
             string temp=path+".raft-entry.tmp";
             Need(!File.Exists(temp),"temporary_exists");
-            RaftProofCecilReportResolver resolver=null;
+            RaftProofCecilCompilerResolver resolver=null;
             try
             {
-                resolver=RaftProofCecilReportResolver.FromReport(path,Path.GetFullPath(Path.Combine(Application.dataPath,"..")),report);
+                resolver=RaftProofCecilCompilerResolver.FromReport(path,Path.GetFullPath(Path.Combine(Application.dataPath,"..")),report);
                 var read=resolver.Reader();
                 string prior;
                 string[] other;
@@ -445,6 +445,7 @@ namespace RaftIndependentProof
                 {
                     Debug.Log("RAFT_RECEIVER_RESOLVER_STATS run="+plan.run+resolver.SafeCounts());
                     Debug.Log("RAFT_RECEIVER_REPORT_SCOPE run="+plan.run+resolver.SafeScopeCounts());
+                    Debug.Log("RAFT_RECEIVER_COMPILER_SCOPE run="+plan.run+resolver.SafeCompilerCounts());
                     try{resolver.Dispose();}
                     catch(Exception){Debug.LogError("RAFT_RECEIVER_WEAVE_CLEANUP_FAILURE run="+plan.run);}
                 }
