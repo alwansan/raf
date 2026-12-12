@@ -95,7 +95,7 @@ namespace RaftIndependentProof
                         }
                     }
                 }
-                Debug.Log("RAFT_PROOF_POINTER_LINEAGE_STATE run="+run+" stage="+stage+
+                Debug.Log("RAFT_PROOF_INPUT_LINEAGE_STATE run="+run+" stage="+stage+
                     " lineage="+kind+" origin="+origin+" process_origin="+implementation+
                     " cache_state="+cache+" count="+count+" present="+B(present)+
                     " left="+B(left)+" eligible="+B(eligible)+" dragging="+B(dragging)+
@@ -105,7 +105,7 @@ namespace RaftIndependentProof
             }
             catch(Exception)
             {
-                Debug.Log("RAFT_PROOF_POINTER_LINEAGE_UNAVAILABLE run="+run+" stage="+stage);
+                Debug.Log("RAFT_PROOF_INPUT_LINEAGE_UNAVAILABLE run="+run+" stage="+stage);
             }
         }
     }
