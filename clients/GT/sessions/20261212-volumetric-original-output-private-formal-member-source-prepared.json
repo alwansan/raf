@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ORIGINAL_PRIVATE_FORMAL_MEMBER_SOURCE",
+  "base_head": "7380222d4589eab0383abbc864dc981b00ea7669",
+  "source": "tools/gt_volumetric_unity/original_output_private_formal_member_source.py",
+  "source_blob": "c5c39c2c0d39e3f24179cb98b85e3e87cd7a48d1",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-private-formal-member-source.yml",
+  "workflow_blob": "ccc6f09e1c2c5106880e2ce732caf44b6eecd04d",
+  "prior_run": 48944751469,
+  "prior_receipt_blob": "8d0c87e5abb3d579f567a9b084da5ebd447f784a",
+  "prior_plan_guard": 48944751317,
+  "planned_authored_controls": 12,
+  "planned_authored_modules": 12,
+  "scope": "Exact replay of three formal member actual entry lanes. Authenticate whole-root OpLoad snapshot and exact distinct local source member writer at snapshot time, classify SSA and verify direct vector OpLoad lane via isolated probe. Reject unsupported roots/paths, barriers, partial/aggregate writers. Preserve62/32/2. No new graph edges.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS_ORIGINAL_PRIVATE_FORMAL_ACTUAL_JOIN",
+  "run": 48944751469,
+  "job": 150537800958,
+  "head": "7380222d4589eab0383abbc864dc981b00ea7669",
+  "conclusion": "success",
+  "artifact": 16604560529,
+  "artifact_digest": "sha256:8a6cd98c3fcafbbd8ba3bff911f0f48227ffc7c89d992208df9b9a7ea59d9b16",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-original-output-private-formal-actual-join-prepared.json",
+  "source_blob": "d01c7f82bb610378bf1f130d70bc0426191323fc",
+  "workflow_blob": "64d0153629ded17fe661292aed6b9f3d778f5f96",
+  "prior_run": 48942878056,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48944751328,
+  "runner_guard_job": 150537800653,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48944751317,
+  "plan_guard_job": 150537800406,
+  "plan_guard_tests": 11,
+  "authored": {
+    "status": "AUTHORED_PRIVATE_FORMAL_ACTUAL_JOIN_PASS",
+    "controls": 11,
+    "validated_vulkan11_modules": 11,
+    "original_read": false,
+    "original_edges_admitted": false
+  },
+  "actual_observed": true,
+  "observed": {
+    "XAPK": false,
+    "additional_memory_edges": 0,
+    "caller_partition": {
+      "covering_store": 3
+    },
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 62,
+    "exact_actual_lanes": 3,
+    "exact_entry_lanes": 3,
+    "exact_input_lanes": 2,
+    "exact_prior_replay": true,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "count": 1,
+        "observation": {
+          "actual_kind": "local_variable",
+          "actual_root_exact": true,
+          "call_sites": 1,
+          "callee_skipped": 2,
+          "callee_writer_definition": null,
+          "caller_boundary": "covering_store",
+          "caller_skipped": 0,
+          "caller_writer_definition": "OpLoad",
+          "caller_writer_shape": "whole_root",
+          "decision": "exact_actual_entry",
+          "disjoint_concrete_stores": 0,
+          "disjoint_formal_stores": 0,
+          "load_width": 4,
+          "prior_boundary": "entry_without_writer",
+          "signature_exact": true
+        }
+      },
+      {
+        "count": 2,
+        "observation": {
+          "actual_kind": "local_variable",
+          "actual_root_exact": true,
+          "call_sites": 1,
+          "callee_skipped": 5,
+          "callee_writer_definition": null,
+          "caller_boundary": "covering_store",
+          "caller_skipped": 0,
+          "caller_writer_definition": "OpLoad",
+          "caller_writer_shape": "whole_root",
+          "decision": "exact_actual_entry",
+          "disjoint_concrete_stores": 1,
+          "disjoint_formal_stores": 0,
+          "load_width": 2,
+          "prior_boundary": "possible_alias_store",
+          "signature_exact": true
+        }
+      }
+    ],
+    "lanes": 3,
+    "loads": 2,
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "partition": {
+      "exact_actual_entry": 3
+    },
+    "prior_edges": 60,
+    "prior_exact_uniform_lanes": 32,
+    "prior_graph_unchanged": true,
+    "prior_run": 48942878056,
+    "private_visits": 6,
+    "production": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_FORMAL_ACTUAL_JOIN"
+  },
+  "next": "Authenticate the three whole-root caller OpLoad snapshots and exact typed source member writer at snapshot time. Resolve only distinct concrete Function roots and exact vector member path. Reject ambiguous, partial, whole-aggregate, untyped and cross-block writes or call barriers. Classify SSA source and locally verify direct same-type load candidates; no graph admission or runtime claim.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
