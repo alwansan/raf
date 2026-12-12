@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_LINKED_REFERENCE_DESCRIPTOR_RELOCATION_PASS",
+  "run": 48973614768,
+  "job": 150629831550,
+  "head": "341b70853102efe908954b60e4fa882de33bf911",
+  "conclusion": "success",
+  "artifact": 16615948978,
+  "artifact_size": 2240,
+  "artifact_digest": "sha256:c36e8635312d473edaf6f3e5d54b2210189a7de34c1aa225f14e4766098a0f4a",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-compiled-linked-descriptor-relocation-prepared.json",
+  "source_blob": "f802d1484fe8cbd959bd29e7ce4dee7daf2cdb58",
+  "workflow_blob": "c2b429ede774b393bfd27a49624ef1a354fa8e86",
+  "actual_observed": true,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48973614765,
+  "runner_guard_job": 150629830912,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48973614726,
+  "plan_guard_job": 150629830853,
+  "authored": {
+    "controls": 4,
+    "noop_exact": true,
+    "observed": {
+      "after": {
+        "bounded_descriptor_coordinates": true,
+        "cross_stage_collisions": 0,
+        "descriptor_count_one": true,
+        "dynamic_offset_order_unique": true,
+        "fragment_descriptor_count": 5,
+        "full_uniform_block_ranges_bounded": true,
+        "incompatible_type_count_or_size_collisions": 0,
+        "isolated_linked_abi_ready": true,
+        "location_component_width_match": true,
+        "nondefault_interpolation_decorations": 0,
+        "same_shape_unproven_sharing_collisions": 0,
+        "separate_images": 2,
+        "separate_samplers": 2,
+        "stage_exclusive_fragment_slots": 5,
+        "stage_exclusive_vertex_slots": 2,
+        "stage_visibility_plan_complete": true,
+        "uniform_slots": 3,
+        "unique_descriptor_slots": 7,
+        "vertex_descriptor_count": 2
+      },
+      "before": {
+        "bounded_descriptor_coordinates": true,
+        "cross_stage_collisions": 2,
+        "descriptor_count_one": true,
+        "dynamic_offset_order_unique": false,
+        "fragment_descriptor_count": 5,
+        "full_uniform_block_ranges_bounded": true,
+        "incompatible_type_count_or_size_collisions": 2,
+        "isolated_linked_abi_ready": false,
+        "location_component_width_match": true,
+        "nondefault_interpolation_decorations": 0,
+        "same_shape_unproven_sharing_collisions": 0,
+        "separate_images": 2,
+        "separate_samplers": 2,
+        "stage_exclusive_fragment_slots": 3,
+        "stage_exclusive_vertex_slots": 0,
+        "stage_visibility_plan_complete": false,
+        "uniform_slots": 1,
+        "unique_descriptor_slots": 5,
+        "vertex_descriptor_count": 2
+      },
+      "cases": 56,
+      "changed_binding_operands": 2,
+      "changed_descriptor_sets": 0,
+      "comparisons": {
+        "negative": {
+          "coverage_equal_pixels": 57344,
+          "exact_rgba_pixels": 57344,
+          "joint_abs_channel_difference_sum": 0,
+          "joint_covered_pixels": 11835,
+          "joint_exact_rgba_pixels": 11835,
+          "joint_max_abs_channel_difference": 0
+        },
+        "positive": {
+          "coverage_equal_pixels": 57344,
+          "exact_rgba_pixels": 57344,
+          "joint_abs_channel_difference_sum": 0,
+          "joint_covered_pixels": 11835,
+          "joint_exact_rgba_pixels": 11835,
+          "joint_max_abs_channel_difference": 0
+        }
+      },
+      "coverage": {
+        "after_negative": {
+          "covered_pixels": 11835,
+          "max_tile_coverage": 227,
+          "min_tile_coverage": 196,
+          "nonempty_tiles": 56
+        },
+        "after_positive": {
+          "covered_pixels": 11835,
+          "max_tile_coverage": 227,
+          "min_tile_coverage": 196,
+          "nonempty_tiles": 56
+        },
+        "before_negative": {
+          "covered_pixels": 11835,
+          "max_tile_coverage": 227,
+          "min_tile_coverage": 196,
+          "nonempty_tiles": 56
+        },
+        "before_positive": {
+          "covered_pixels": 11835,
+          "max_tile_coverage": 227,
+          "min_tile_coverage": 196,
+          "nonempty_tiles": 56
+        }
+      },
+      "diagnostic_fragment_only": true,
+      "exact_inverse_byte_identity": true,
+      "exact_matrix_byte_lanes": 32,
+      "fragment_binary_unchanged": true,
+      "independent_instruction_delta_verified": true,
+      "linked_pipeline_executed": false,
+      "pixels_per_image": 57344,
+      "private_coordinates_or_payload_exported": false,
+      "reference_input_bytes_unchanged": true,
+      "repeat_bit_exact": {
+        "after_negative": true,
+        "after_positive": true,
+        "before_negative": true,
+        "before_positive": true
+      },
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    "occupied_plan_rejected": true,
+    "original_read": false,
+    "status": "AUTHORED_LINKED_RELOCATION_PASS",
+    "validated_modules": 4
+  },
+  "observed": {
+    "after": {
+      "bounded_descriptor_coordinates": true,
+      "cross_stage_collisions": 0,
+      "descriptor_count_one": true,
+      "dynamic_offset_order_unique": true,
+      "fragment_descriptor_count": 5,
+      "full_uniform_block_ranges_bounded": true,
+      "incompatible_type_count_or_size_collisions": 0,
+      "isolated_linked_abi_ready": true,
+      "location_component_width_match": true,
+      "nondefault_interpolation_decorations": 0,
+      "same_shape_unproven_sharing_collisions": 0,
+      "separate_images": 2,
+      "separate_samplers": 2,
+      "stage_exclusive_fragment_slots": 5,
+      "stage_exclusive_vertex_slots": 2,
+      "stage_visibility_plan_complete": true,
+      "uniform_slots": 3,
+      "unique_descriptor_slots": 7,
+      "vertex_descriptor_count": 2
+    },
+    "before": {
+      "bounded_descriptor_coordinates": true,
+      "cross_stage_collisions": 2,
+      "descriptor_count_one": true,
+      "dynamic_offset_order_unique": false,
+      "fragment_descriptor_count": 5,
+      "full_uniform_block_ranges_bounded": true,
+      "incompatible_type_count_or_size_collisions": 2,
+      "isolated_linked_abi_ready": false,
+      "location_component_width_match": true,
+      "nondefault_interpolation_decorations": 0,
+      "same_shape_unproven_sharing_collisions": 0,
+      "separate_images": 2,
+      "separate_samplers": 2,
+      "stage_exclusive_fragment_slots": 3,
+      "stage_exclusive_vertex_slots": 0,
+      "stage_visibility_plan_complete": false,
+      "uniform_slots": 1,
+      "unique_descriptor_slots": 5,
+      "vertex_descriptor_count": 2
+    },
+    "cases": 56,
+    "changed_binding_operands": 2,
+    "changed_descriptor_sets": 0,
+    "comparisons": {
+      "negative": {
+        "coverage_equal_pixels": 57344,
+        "exact_rgba_pixels": 57344,
+        "joint_abs_channel_difference_sum": 0,
+        "joint_covered_pixels": 11176,
+        "joint_exact_rgba_pixels": 11176,
+        "joint_max_abs_channel_difference": 0
+      },
+      "positive": {
+        "coverage_equal_pixels": 57344,
+        "exact_rgba_pixels": 57344,
+        "joint_abs_channel_difference_sum": 0,
+        "joint_covered_pixels": 11176,
+        "joint_exact_rgba_pixels": 11176,
+        "joint_max_abs_channel_difference": 0
+      }
+    },
+    "coverage": {
+      "after_negative": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      },
+      "after_positive": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      },
+      "before_negative": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      },
+      "before_positive": {
+        "covered_pixels": 11176,
+        "max_tile_coverage": 241,
+        "min_tile_coverage": 166,
+        "nonempty_tiles": 56
+      }
+    },
+    "diagnostic_fragment_only": true,
+    "exact_inverse_byte_identity": true,
+    "exact_matrix_byte_lanes": 32,
+    "fragment_binary_unchanged": true,
+    "independent_instruction_delta_verified": true,
+    "linked_pipeline_executed": false,
+    "pixels_per_image": 57344,
+    "private_coordinates_or_payload_exported": false,
+    "reference_input_bytes_unchanged": true,
+    "repeat_bit_exact": {
+      "after_negative": true,
+      "after_positive": true,
+      "before_negative": true,
+      "before_positive": true
+    },
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "XAPK": false,
+    "actual_original_derived_vertex_diagnostic_executed": true,
+    "candidate_unchanged": true,
+    "device": false,
+    "exact_prior_linked_abi_replay": true,
+    "final_output_verified": false,
+    "game": false,
+    "original_binary_mutated": false,
+    "prior_linked_abi_run": 48972671763,
+    "production": false,
+    "runtime_binding_verified": false,
+    "status": "OBSERVED_LINKED_REFERENCE_DESCRIPTOR_RELOCATION"
+  },
+  "aggregate": {
+    "exact_rgba_pixels": 114688,
+    "compared_pixels": 114688,
+    "covered_exact_pixels": 22352,
+    "covered_compared_pixels": 22352
+  },
+  "interpretation": "Downloaded exact ZIP digest verified. Reference vertex diagnostic copy changes exactly two Binding operands, zero descriptor sets, inverse byte identity, 32 physical matrix lanes retained, both viewport signs 57344/57344 exact pixels each including 11176 covered. Seven separate slots, no collisions, stage-ready only. No linked actual fragment draw or engine/runtime proof.",
+  "next": "Execute both actual stages together on software Vulkan with the validated reversible reference-only vertex binding relocation, unchanged reference fragment and unchanged candidate pair, opposite viewport signs, full UBOs, two texture/sampler pairs, nonconstant per-vertex UV, wrong-sign and wrong-image controls. Keep no depth/cull/blend and synthetic inputs; report exact and tolerance counts, not general runtime or game parity.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_COMPILED_LINKED_RASTER_AB",
+  "base_head": "341b70853102efe908954b60e4fa882de33bf911",
+  "prior_relocation_run": 48973614768,
+  "prior_receipt_blob": "2e70e424335deea9e9c8e11ebf19c2aa5e15cb3a",
+  "source": "tools/gt_volumetric_unity/compiled_linked_raster_ab.py",
+  "source_blob": "b50a612cfc22c0ae76d43968d4c60a235f99f17b",
+  "compose": "tools/gt_volumetric_unity/original_vertex_xfb/linked_raster_compose.py",
+  "compose_blob": "9ad8fb20cbe4f61d955d10107297263ddac2aba8",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-linked-raster-ab.yml",
+  "planned_cases": 56,
+  "planned_images": 6,
+  "planned_repeated_draws": 12,
+  "planned_pixels_per_image": 14336,
+  "scope": "Both actual shader stages in one software Vulkan pipeline, reference-only validated reversible two Binding operand relocation, reference fragment and candidate pair unchanged. Three independently bound dynamic UBOs with distinct strides sorted by set/binding and stage-specific visibility; two synthetic image/sampler pairs, varying vertex UV, zero/patterned fragment UBO fills, opposite viewport signs, wrong-sign and swapped-image controls. Source-free authored parity and negative calibration before acquisition. Exact/tolerance and coverage metrics, no game/device/runtime parity or production/XAPK claim.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
