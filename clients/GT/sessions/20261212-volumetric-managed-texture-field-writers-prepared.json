@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_TEXTURE_FIELD_WRITERS_CALLER_SHAPES",
+  "base_head": "f0f75065924e74d3009dc353475d3bdbe7935e4f",
+  "prior_run": 48984974556,
+  "prior_receipt_blob": "7d45b4d083fb5e8419adacb0974ce4720ae8ed3f",
+  "scanner": "tools/gt_volumetric_managed_texture_field_writers/Program.cs",
+  "scanner_blob": "204d36a011692275e9515275475de0d3e9e52106",
+  "join": "tools/gt_volumetric_managed_texture_field_writers/join.py",
+  "join_blob": "ebfe73fc2fa721d93a4d063e83ff070055390cb4",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-texture-field-writers.yml",
+  "planned_controls": 109,
+  "retained_controls": 91,
+  "new_il_controls": 12,
+  "new_join_controls": 6,
+  "scope": "Replay all prior exact aggregates. Determine whether fragment field setter and draw source use same exact field definition (conditional only); partition source kinds by same/cross method, exact module direct stores and address sites, admitted same-owner stores and static producer categories. For different setter/draw method, count direct common caller pairs with normal CFG reach/dominance, transitive same-owner direct-call reachability. No virtual/delegate/native dispatch, alias, lifetime or runtime order proof. Private rows deleted; aggregate only; no production/game/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
