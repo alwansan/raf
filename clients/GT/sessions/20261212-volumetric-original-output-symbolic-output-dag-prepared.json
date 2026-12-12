@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_ORIGINAL_SYMBOLIC_OUTPUT_DAG",
+  "base_head": "2e9fe6dc26e4bcd382e676a11323fe886c032a29",
+  "source": "tools/gt_volumetric_unity/original_output_symbolic_output_dag.py",
+  "source_blob": "a5f0f1dfbeac168f519e4670ed0a9ed5923a7fe8",
+  "workflow": ".github/workflows/raft-gt-volumetric-original-output-symbolic-output-dag.yml",
+  "workflow_blob": "a9be2c4f131a94e97f800b4a4f6d08a2dec48edf",
+  "prior_run": 48947443254,
+  "prior_receipt_blob": "669c2ae9a0261bceff9fb30529613bd300e1d0ea",
+  "prior_plan_guard": 48947443099,
+  "planned_authored_controls": 8,
+  "planned_authored_modules": 6,
+  "scope": "Replay exact 65-edge graph, 5 direct vertex Input identities, 32 exact selected Uniform call projections. Construct bounded independent scalar-lane DAG with ordered operations, constant bits in private memory only, Fma broadcast and typed leaves; report exact endpoint/projection parity and unresolved/undefined counts, no exported expressions or value equivalence.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

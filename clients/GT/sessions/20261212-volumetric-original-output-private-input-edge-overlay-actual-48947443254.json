@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS_ORIGINAL_PRIVATE_INPUT_EDGE_OVERLAY",
+  "run": 48947443254,
+  "job": 150546489775,
+  "head": "2e9fe6dc26e4bcd382e676a11323fe886c032a29",
+  "conclusion": "success",
+  "artifact": 16604943498,
+  "artifact_digest": "sha256:8510e3223da5de56073dbcb16bba74a4b4dcbb24d8a7e2df3ae1fd7dd1bf9617",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-original-output-private-input-edge-overlay-prepared.json",
+  "source_blob": "9e5f97ac1beadc4eec3d371ae4e407f42b19348e",
+  "workflow_blob": "459af9b153bbb84996904388f0281cdf5db79568",
+  "prior_run": 48946532162,
+  "authored_calibration_independent_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48947443195,
+  "runner_guard_job": 150546489705,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48947443099,
+  "plan_guard_job": 150546489429,
+  "plan_guard_tests": 11,
+  "authored": {
+    "status": "AUTHORED_PRIVATE_INPUT_EDGE_OVERLAY_PASS",
+    "controls": 7,
+    "validated_vulkan11_modules": 7,
+    "original_read": false,
+    "original_edges_admitted": false
+  },
+  "actual_observed": true,
+  "observed": {
+    "XAPK": false,
+    "added_diagnostic_edges": 3,
+    "after": {
+      "call_lanes": 32,
+      "call_visits": 80,
+      "terminal_lanes": 5,
+      "terminal_visits": 14
+    },
+    "baseline_unchanged": true,
+    "before": {
+      "call_lanes": 32,
+      "call_visits": 80,
+      "terminal_lanes": 5,
+      "terminal_visits": 14
+    },
+    "blocked_lanes": 0,
+    "complete_call_effect_proven": false,
+    "device": false,
+    "diagnostic_overlay_edges": 65,
+    "exact_prior_replay": true,
+    "exact_sink_identity": true,
+    "final_output_verified": false,
+    "groups": [
+      {
+        "count": 2,
+        "observation": {
+          "decision": "exact_input_lane",
+          "explicit_component": false,
+          "input_decoration": "location",
+          "input_stage": "vertex",
+          "input_width": 2,
+          "interface_exact": true,
+          "load_width": 2,
+          "member_transfer_exact": true,
+          "private_snapshot_exact": true
+        }
+      },
+      {
+        "count": 1,
+        "observation": {
+          "decision": "exact_input_lane",
+          "explicit_component": false,
+          "input_decoration": "location",
+          "input_stage": "vertex",
+          "input_width": 4,
+          "interface_exact": true,
+          "load_width": 4,
+          "member_transfer_exact": true,
+          "private_snapshot_exact": true
+        }
+      }
+    ],
+    "immutable_base_edges": 60,
+    "new_input_identity_lanes": 3,
+    "numeric_equivalence_verified": false,
+    "original_binary_unchanged": true,
+    "original_edges_admitted": false,
+    "partition": {
+      "exact_input_lane": 3
+    },
+    "prior_edges": 62,
+    "prior_edges_preserved": true,
+    "prior_exact_uniform_lanes": 32,
+    "prior_input_identity_lanes": 2,
+    "prior_run": 48946532162,
+    "prior_target_and_call_identity": true,
+    "private_lanes": 3,
+    "private_visits": 6,
+    "production": false,
+    "runtime_vertex_binding_verified": false,
+    "status": "OBSERVED_ORIGINAL_PRIVATE_INPUT_EDGE_OVERLAY",
+    "supported_cycle_check_pass": true,
+    "total_input_identity_lanes": 5,
+    "unique_source_lanes": 3,
+    "unique_source_loads": 2
+  },
+  "next": "Construct a bounded typed scalar-lane expression DAG from the 65-edge diagnostic overlay and exact 32 selected Uniform return projections. Preserve ordered operands, Fma and broadcast, constant literal identity in runner memory only, exact vertex coordinates and original per-output terminal/call/target sets. Reject cycles, unknown operations and unproved endpoints; report anonymous coverage, not original expression or numeric values. Prepare for independently calibrated numerical replay.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
