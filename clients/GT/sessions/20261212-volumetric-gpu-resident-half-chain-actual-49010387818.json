@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_AUTHORED_GPU_RESIDENT_HALF_CHAIN",
+  "run": 49010387818,
+  "job": 150747844921,
+  "head": "ab4b64f7d07d25b5b40df6a37634315f5116ad8f",
+  "conclusion": "success",
+  "artifact": 16631963578,
+  "artifact_size": 1067,
+  "artifact_digest": "sha256:d7e92b6708b7f926465d015d1ed6e077f8e1fb0e6b8695ebc9d70f5ec2ab30d8",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "result.json"
+  ],
+  "canonical_observed_json_digest": "sha256:e94015dc790b95d29bd8747f90cf64e61a8e91483e5dfc2fb41645266cee8d9e",
+  "runner_blob": "6b5b5ffd0526917d2cc5d100dd06dde9b049120b",
+  "calibration_blob": "c7c67e18e1b31cbe74b2532548220e171a27d7b7",
+  "workflow_blob": "8d7e3ffeaf5e497a32be242eab717cb7bc9ae788",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-gpu-resident-half-chain-prepared.json",
+  "failed_receipt": "clients/GT/sessions/20261212-volumetric-gpu-resident-half-chain-failed-49009556899.json",
+  "prior_static_slot_receipt_blob": "8a4ca72fc3ed00e4432c9445735f3c78d6846191",
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 49010387841,
+  "runner_guard_job": 150747844947,
+  "plan_guard_pass": true,
+  "plan_guard_run": 49010387845,
+  "plan_guard_job": 150747845156,
+  "observed": {
+    "XAPK": false,
+    "actual_original_modules_executed": false,
+    "actual_unity_compiled_candidate": false,
+    "compared_all_components": 8192,
+    "components_per_plane": 256,
+    "consumer_format": "VK_FORMAT_R32G32B32A32_SFLOAT",
+    "copy_orders": [
+      "identity",
+      "reverse"
+    ],
+    "device": false,
+    "exact_all_components": 8192,
+    "exact_center_fp32_components": 2048,
+    "exact_copied_half_components": 2048,
+    "exact_midpoint_fp32_components": 2048,
+    "exact_producer_half_components": 2048,
+    "explicit_color_transfer_shader_barriers": true,
+    "game": false,
+    "gpu_resident_chain_executed": true,
+    "guard_bytes_per_region": 32,
+    "guard_regions_verified": 40,
+    "height": 8,
+    "host_payload_reupload": false,
+    "host_readback_after_fence_only": true,
+    "optimal_tiling_device_local_images": true,
+    "original_pass_chain_executed": false,
+    "original_read": false,
+    "original_resource_contents_verified": false,
+    "original_spatial_layout_verified": false,
+    "perturbations": {
+      "center_fp32": {
+        "reversed_changed": 256,
+        "state_changed": 256
+      },
+      "copied_half": {
+        "reversed_changed": 256,
+        "state_changed": 256
+      },
+      "midpoint_fp32": {
+        "reversed_changed": 224,
+        "state_changed": 256
+      },
+      "producer_half": {
+        "reversed_changed": 0,
+        "state_changed": 256
+      }
+    },
+    "physical_android_gpu_executed": false,
+    "prior_static_slot_run": 49007369402,
+    "producer_format": "VK_FORMAT_R16G16B16A16_SFLOAT",
+    "production": false,
+    "raw_capture_exported": false,
+    "repeated_arms": 4,
+    "rows": [
+      {
+        "exact_center_fp32": 512,
+        "exact_copied_half": 512,
+        "exact_midpoint_fp32": 512,
+        "exact_producer_half": 512,
+        "guards_verified": 10,
+        "order": "identity",
+        "raw_repeat_exact": true,
+        "state": 0,
+        "submissions": 2,
+        "validation_errors": 0,
+        "validation_warnings": 0
+      },
+      {
+        "exact_center_fp32": 512,
+        "exact_copied_half": 512,
+        "exact_midpoint_fp32": 512,
+        "exact_producer_half": 512,
+        "guards_verified": 10,
+        "order": "reverse",
+        "raw_repeat_exact": true,
+        "state": 0,
+        "submissions": 2,
+        "validation_errors": 0,
+        "validation_warnings": 0
+      },
+      {
+        "exact_center_fp32": 512,
+        "exact_copied_half": 512,
+        "exact_midpoint_fp32": 512,
+        "exact_producer_half": 512,
+        "guards_verified": 10,
+        "order": "identity",
+        "raw_repeat_exact": true,
+        "state": 1,
+        "submissions": 2,
+        "validation_errors": 0,
+        "validation_warnings": 0
+      },
+      {
+        "exact_center_fp32": 512,
+        "exact_copied_half": 512,
+        "exact_midpoint_fp32": 512,
+        "exact_producer_half": 512,
+        "guards_verified": 10,
+        "order": "reverse",
+        "raw_repeat_exact": true,
+        "state": 1,
+        "submissions": 2,
+        "validation_errors": 0,
+        "validation_warnings": 0
+      }
+    ],
+    "runs": 8,
+    "runtime_pass_order_verified": false,
+    "runtime_texture_binding_verified": false,
+    "same_logical_device_per_run": true,
+    "sampled_format": "VK_FORMAT_R16G16B16A16_SFLOAT",
+    "sampling_modes": [
+      "center",
+      "bilinear_midpoint"
+    ],
+    "single_graphics_queue_per_run": true,
+    "single_submit_per_run": true,
+    "software_vulkan_cpu_device": true,
+    "state_values": [
+      0,
+      1
+    ],
+    "status": "AUTHORED_GPU_RESIDENT_HALF_CHAIN_PASS",
+    "synchronization_validation_enabled": true,
+    "validated_authored_spirv_modules": 3,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "width": 8
+  },
+  "interpretation": "Source-free authored shaders, actual software Vulkan CPU implementation, one queue/device and submission per run. All 8192 bit-exact components, four raw repeat arms, 40 guard regions. State perturbation changes all 256 lanes in each plane; reversed copy changes 256 copied and center lanes, 224 midpoint lanes, no producer lanes. Independent Fraction oracle and synchronization validation pass; no original modules or physical Android GPU, not original runtime proof.",
+  "next": "Next: extend actual isolated Pass3→Pass12 to GPU-resident same-device RGBA16F image transfer into authenticated static Slot0. Reuse exact prior producer half and consumer raster/host chain receipts; select identical 64 written coordinates and explicit 64 disjoint 1x1 VkImageCopy regions for the same synthetic 8x8 gather, compare raw half producer/gather readback and all actual consumer RGBA32F components to the host-mediated baseline; repeat state perturbations and reference/candidate arms. First establish same-device pipeline/resource lifetimes, descriptor binding, barrier and copy-region controls; do not infer original runtime layout, binding, temporal ordering, physical Android GPU or complete restoration. No production/game/device/XAPK. G0–G6 open.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
