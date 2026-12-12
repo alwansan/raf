@@ -11,9 +11,11 @@ import tempfile
 import unittest
 try:
     from tools.white_mesh_batch import wm02_ubo_layout_boundary as boundary
+    from tools.white_mesh_batch import wm02_ubo_semantic_provenance as semantics
 except ModuleNotFoundError:
     # Standalone source-free controls, with the adjacent exact dependency.
     import wm02_ubo_layout_boundary as boundary
+    import wm02_ubo_semantic_provenance as semantics
 
 SIDECAR = 'ubo-boundary-private.json'
 LIMIT = 32 * 1024**2
@@ -105,8 +107,9 @@ def selected(root, rp, i, k):
     row, = (r for r in rows if (r['pass'], tuple(r['keywords'])) == (i, tuple(k)))
     need(set(row['stages']) == set(STAGES))
     for s in STAGES:
-        need(set(row['stages'][s]) == {'named', 'combined'})
-        for item in row['stages'][s].values():
+        need(set(row['stages'][s]) in ({'named', 'combined'}, {'named', 'combined', 'source_provenance'}))
+        for key in ('named', 'combined'):
+            item = row['stages'][s][key]
             need(re.fullmatch(r'[0-9a-f]{64}', item['sha256']))
             reflection_slice(item['reflection'], s)
     return row['stages']
@@ -118,7 +121,14 @@ def compare_selected(root, rp, i, k, refs):
     for s, ref in zip(STAGES, refs, strict=True):
         try:
             q = boundary.audit(s, row[s]['named']['reflection'], row[s]['combined']['reflection'], reflection_slice(ref, s))
-            results.append(dict(stage=s, measurement_complete=True, comparison=q))
+            result = dict(stage=s, measurement_complete=True, comparison=q)
+            if 'source_provenance' in row[s]:
+                try:
+                    result['semantic_provenance'] = semantics.audit(row[s]['named']['reflection'], row[s]['combined']['reflection'], ref, row[s]['source_provenance'])
+                    result['semantic_provenance_complete'] = True
+                except (ValueError, KeyError, TypeError, IndexError, RecursionError, OverflowError):
+                    result['semantic_provenance_complete'] = False
+            results.append(result)
         except (ValueError, KeyError, TypeError, IndexError, RecursionError, OverflowError):
             results.append(dict(stage=s, measurement_complete=False, reason='unsupported_reflection_layout'))
     return dict(stages=results, measurement_complete=all(r['measurement_complete'] for r in results),
@@ -130,14 +140,15 @@ def retain(parsed, pairs, orphans, tasks, pt, ot, results, dirs, temp, root, o, 
     # Called only within the original admitted composition hook, before temp cleanup.
     from tools.white_mesh_batch import wm02_integrated_router as router
     from scripts.t3_spirv_interface_name_drift import read_reflection
-    collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, results, dirs, temp, root, o, run)
+    from scripts.gt_original_921_shaderlab import paired_uniform_layouts
+    collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, results, dirs, temp, root, o, run, merge=paired_uniform_layouts)
 
 
-def collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, results, dirs, temp, root, o, run):
+def collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, results, dirs, temp, root, o, run, *, merge=None):
     raw, rp = packet(router.PRIVATE); need(rp['run_id'] == run)
     names, _, _ = router.prior.domains(parsed, pairs, orphans)
     need(len(pt) == len(pairs) == 31 and len(tasks) == len(results) == 70)
-    records = []; size = 0
+    records = []; size = 0; provenance_stages = 0
     for j, (pi, v, f) in enumerate(pt):
         source = pairs[j]; need(source['pass'] == pi)
         def full_key(x):
@@ -146,6 +157,7 @@ def collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, resu
         lane = rp['lanes'][pi]; fixed = set(lane['fixed_names']); need(fixed <= full)
         k = tuple(sorted(full-fixed)); expected, = (x for x in lane['variants'] if tuple(x['keywords']) == k)
         stages = {}
+        merged = merge([results[v], results[f]]) if merge is not None else None
         for s, n, old, model, stage in (('vert',v,source['vs'],'0',1), ('frag',f,source['fs'],'4',0)):
             task, result = tasks[n], results[n]
             need(task[:3] == (n,pi,stage) and task[4]['ident'] == old['program_ref'])
@@ -155,11 +167,20 @@ def collect(router, read_reflection, parsed, pairs, orphans, tasks, pt, ot, resu
             combined = root/'combined'/f'pair-{j:04d}'/(s+'.spv')
             need(packed(router.isolated.signature(combined)) == packed(expected['modules'][model]))
             stages[s] = dict(named=reflected(named,s,read_reflection),combined=reflected(combined,s,read_reflection))
+            if merge is not None:
+                try:
+                    provenance = dict(named=semantics.catalog(result['source_constant_buffer_layouts'],s),
+                                      combined=semantics.catalog(merged[0 if s=='vert' else 1],s,True))
+                    provenance_stages += 1
+                except (ValueError, KeyError, TypeError, IndexError, RecursionError, OverflowError):
+                    provenance = None
+                stages[s]['source_provenance'] = provenance
         row = {'pass':pi, 'keywords':list(k), 'stages':stages}
         size += len(packed(row)); need(size <= LIMIT-4096)
         records.append(row)
     save(router.PRIVATE, raw, rp, records)
     o.update(wm02_ubo_boundary_retained=True, wm02_ubo_boundary_routes=31, wm02_ubo_boundary_reflections=124)
+    if merge is not None:o['wm02_ubo_semantic_provenance_stage_catalogs'] = provenance_stages
 
 
 def audit_case2(*args, **kwargs):
@@ -234,7 +255,7 @@ class Controls(unittest.TestCase):
                 for s,model,st,label in (('vert','0',1,'vs'),('frag','4',0,'fs')):
                     n=len(tasks);stage_numbers.append(n);ident=(st,idx)
                     row[label]=dict(player_bucket=0,bucket_ordinal=n,program_ref=ident,original_variant_metadata=idx)
-                    tasks.append((n,pi,st,(pi,st,0,n),dict(ident=ident),None));results.append(dict(number=n,accepted=True,named_cb_offsets_exact=True))
+                    tasks.append((n,pi,st,(pi,st,0,n),dict(ident=ident),None));results.append(dict(number=n,accepted=True,named_cb_offsets_exact=True,source_constant_buffer_layouts=[dict(name='PrivateBlock',source_slot=2,variant_size_bytes=16,translated_register_span_bytes=16,members=[dict(name='PrivateMember',index=0)],structs=[],original_named_lanes=[{}]*4)]))
                     v=source/f'bound-{n:04d}';v.mkdir();(v/'varying-bound.spv').write_bytes(s.encode()+str(n).encode())
                     (d/(s+'.spv')).write_bytes(s.encode()+str(j).encode());variant['modules'][model]={'sig':digest((d/(s+'.spv')).read_bytes())}
                 pairs.append(row);pt.append((pi,*stage_numbers))
@@ -246,8 +267,12 @@ class Controls(unittest.TestCase):
         bad=list(tasks);bad[0]=tuple([0,0,0,*tasks[0][3:]])
         with self.assertRaises(ValueError):collect(*args[:5],bad,*args[6:])
         self.assertFalse((self.root/SIDECAR).exists())
-        collect(*args); self.assertEqual(args[-2]['wm02_ubo_boundary_reflections'],124)
+        collect(*args,merge=lambda rs:[r['source_constant_buffer_layouts'] for r in rs]); self.assertEqual(args[-2]['wm02_ubo_boundary_reflections'],124)
+        self.assertEqual(args[-2]['wm02_ubo_semantic_provenance_stage_catalogs'],62)
         q=compare_selected(self.root,self.rp,2,('K3',),[self.ref(s) for s in STAGES]);self.assertTrue(q['measurement_complete'])
+        self.assertTrue(all(r['semantic_provenance_complete'] for r in q['stages']))
+        self.assertTrue(all(r['semantic_provenance']['unity']=={'semantic_exact_name_offset':1} for r in q['stages']))
+        self.assertNotIn('Private',str(q))
     def test_symlink(self):
         self.seal();p=self.root/SIDECAR;p.rename(self.root/'other');p.symlink_to('other')
         with self.assertRaises(ValueError):selected(self.root,self.rp,0,('K0',))

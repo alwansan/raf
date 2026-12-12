@@ -1,0 +1,102 @@
+{
+  "schema": "wm02-ubo-semantic-padding-provenance-controls-v1",
+  "date": "2026-12-12",
+  "scope": "Source audit and local authored controls for separating semantic members from generator padding before interpreting unmatched Case2 reflection names. No new original shader or GPU evidence.",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_ubo_semantic_provenance.py",
+    "blob": "7db298374daf36f99ce2e04bbe4c266d5a38f023",
+    "bytes": 9811,
+    "sha256": "bd0535605fe5196eacc15b4444833b3bc4723cb1a55089ed3ce3e130347e8782"
+  },
+  "sidecar": {
+    "path": "tools/white_mesh_batch/wm02_ubo_boundary_sidecar.py",
+    "before": "1f288ba9f663acba3a46ae0568d6bcea2de2927e",
+    "after": "482b378a48cef19c1ae95e67930dc1d8b1dd76c6",
+    "bytes": 16606,
+    "sha256": "ead1456d88cb0567037a871f77799cb54f977861b84fea8f4d5446bbea23bc40"
+  },
+  "audited_generator": [
+    {
+      "path": "scripts/gt_original_921_cb_layout.py",
+      "blob": "61f668c59055f453f05334438aef3a0b5665010b",
+      "finding": "constant_buffer_lanes preserves holes and distinguishes original named component lanes"
+    },
+    {
+      "path": "scripts/gt_original_921_cb_hlsl.py",
+      "blob": "975bb92f79598b2c3179ee4fa301da1e29160e1f",
+      "finding": "rebind_constant_buffers synthesizes scalar raft921_cbN_padK for anonymous lanes in translated register span, separate nested struct padding"
+    },
+    {
+      "path": "scripts/gt_original_921_shaderlab.py",
+      "blob": "e20ab22d4d9001508112f558eed0d059785a1537",
+      "finding": "unity_resource_bindings renames padding for named or stage-global blocks; paired_uniform_layouts merges shared original named fields; combine_stages can promote shared globals. Do not infer semantic match by name spelling or arbitrary descriptor order."
+    }
+  ],
+  "historical_case2": {
+    "run": 48407892448,
+    "blob": "533b4f3d89dec4668ec58a53b2924cde4b829abe",
+    "unmatched_top_level_reflected_names": 402,
+    "semantic_members_unmatched_count_measured": false,
+    "padding_count_measured": false
+  },
+  "design": {
+    "source_catalog": "Use same admitted per-occurrence source_constant_buffer_layouts, original_named_lanes and translated register span, same paired_uniform_layouts function for combined stage. Exact original top-level names/offsets, distinguish deterministic generated gap names outside nested structs. No padding label solely from name regex.",
+    "comparison": "Exact buffer/type alias and offset for semantic name; padding additionally scalar float, no original-name collision. Shape-only bridge uses unique exact whole-layout candidates, no tie-break by position/coordinate across duplicate layouts. Reports unresolved/ambiguous and name scope drift; structural candidates never effective bindings.",
+    "integration": "Existing optional --ubo-layout-boundary stage path only. Private retained catalog per stage, same sidecar bound/cleanup/aggregate-only contract. If semantic classification unsupported, flag incomplete independently; earlier boundary measurement remains unchanged.",
+    "nested_provenance_complete": false,
+    "effective_values_verified": false
+  },
+  "controls": {
+    "new_semantic_tests": 7,
+    "new_semantic_passed": 7,
+    "sidecar_regression_passed": 12,
+    "boundary_regression_passed": 11,
+    "total_passed": 30,
+    "failures": 0,
+    "errors": 0,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "local_git_blob_matches": [
+      "7db298374daf36f99ce2e04bbe4c266d5a38f023",
+      "482b378a48cef19c1ae95e67930dc1d8b1dd76c6"
+    ],
+    "mock_population_routes": 31,
+    "mock_reflection_slices": 124,
+    "mock_source_catalogs": 62,
+    "fixtures_authored_not_original": true,
+    "tests": [
+      "gap provenance and stripped-name shape candidates",
+      "padding-like name with wrong offset rejected",
+      "named/global block scope",
+      "nested struct gaps excluded from top-level padding",
+      "nonfloat padding rejected",
+      "duplicate layouts not paired",
+      "real name collision rejected",
+      "existing sidecar controls with 62 authored provenance catalogs"
+    ]
+  },
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 25,
+    "active_steps": [
+      26
+    ],
+    "failed_steps": []
+  },
+  "gt_readonly_head": "fe1975960b4640d465dff14df780552becea1c0d",
+  "previous_auto_control_run": 48949463754,
+  "limitations": [
+    "No actual Case2 per-field padding population or semantic drift established. 402 is historical unmatched top-level reflection name count, not 402 missing semantic inputs.",
+    "Shape match cannot prove runtime UBO content or semantic identity. No nested member provenance or actual uploaded value proof.",
+    "New local tests use authored metadata/reflective records, not original private shader data or actual compiler execution; existing opt-in runner path not exercised end-to-end.",
+    "No workflow changed/activated, no bypass of existing workflow restriction, no other branch edits, owner duplicate, production, game repair or XAPK."
+  ],
+  "next": "Use exact same-run source/combined/guest private captures once authorized. Prioritize original owner terminal evidence; do not repeat equivalent authored tests."
+}
