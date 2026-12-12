@@ -174,6 +174,7 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/private_canary_maven_probe.sh)" = e5653c50ebde4453ee59f5adfd7aea4b9bd18ed2
           test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh)" = 5ed5d48f1bbdb32d920c69d8c505fdbc75dd7373
           test "$(git hash-object clients/IN_GAME_PROOF/maven-block-48523027868.json)" = b0a7be6a20979f8edb83562b6aa8ee9076d19522
+          test "$(git hash-object clients/IN_GAME_PROOF/maven-block-48989251701-1.json)" = 2f31250c50627b5b099a858265c52a40e8cddd66
           test "$(git hash-object clients/IN_GAME_PROOF/menu-original-object-48421731584.json)" = fbf8e4a00659d7a4520911997ac263bfb1130409
           test "$(git hash-object clients/IN_GAME_PROOF/component-android-48488629785.json)" = b96d51c50dd345154a9c07d94e6505ce85577485
           test "$(git hash-object clients/IN_GAME_PROOF/menu-integrated-48491389694.json)" = 8b28567373dd862b376e2f133a240a31ec974816
@@ -536,6 +537,15 @@ jobs:
           assert [(x['attempt'],x['curl_exit'],x['http']) for x in central]==[(1,0,429),(2,0,429),(3,0,429)]
           assert central[-1]['timestamp'].startswith('2026-12-10T10:16:17.')
           print('RAFT_NATIVE_MAVEN_PREVIOUS_BLOCK actual_http429=true original_source_absent=true')
+          blocked=load('maven-block-48989251701-1.json')
+          assert (blocked['run_id'],blocked['job_id'],blocked['head_sha'],blocked['first_failed_step'],blocked['failure'])==(48989251701,150679738299,'d4ad99c6113190238673a7963daed8e85f58a7e4',5,'MAVEN_CENTRAL_HTTP_429')
+          assert blocked['report_fixture_admission_pass'] and blocked['policy_self_test_cases']==12 and blocked['cleanup']=='success'
+          assert not blocked['original_source_acquisition_started'] and not blocked['native_build_started'] and not blocked['guest_executed'] and not blocked['original_mismatch_fixed'] and not blocked['white_mesh_repair_verified']
+          assert [(v['attempt'],v['curl_exit'],v['http']) for v in blocked['host_maven_rows']]==[(1,0,429),(2,0,429)]
+          assert blocked['host_maven_rows'][-1]['utc'].startswith('2026-12-12T15:11:12.')
+          assert blocked['policy'][0]['decision']=='WAIT' and blocked['policy'][0]['wait_seconds']==300 and blocked['policy'][0]['basis']=='MISSING' and blocked['policy'][1]['decision']=='STOP_SECOND_429'
+          assert blocked['earliest_next_host_probe_utc']=='2026-12-12T15:21:13Z'
+          print('RAFT_NATIVE_MAVEN_REPORT_RETRY prior_429=true cooldown_bound=true original_build_not_started=true')
           PY
           test "$(git hash-object android-port/Runtime/Platform/AndroidTestDiagnostics.cs)" = d508f2297ca48ea2955fd4dc20612e120d80a168
           test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
@@ -607,7 +617,7 @@ jobs:
         run: |
           set -euo pipefail
           bash clients/IN_GAME_PROOF/private_menu_audit_tools.sh
-          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-10T10:26:18Z
+          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-12T15:21:13Z
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
