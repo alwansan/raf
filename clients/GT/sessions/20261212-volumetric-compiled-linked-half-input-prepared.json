@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_LINKED_ACTUAL_STAGE_HALF_INPUT_RASTER",
+  "base_head": "2f981aec0bd4ca9ba644d431c1462a45659150ab",
+  "prior_allocation_run": 48987915189,
+  "prior_allocation_receipt_blob": "8b5983fc2c20020cfd9f55b25e7c6957463c7973",
+  "prior_raster_run": 48974551101,
+  "prior_raster_receipt_blob": "c24a165eaf8e5821fdbef357f540bf481a4f4c0e",
+  "source": "tools/gt_volumetric_unity/compiled_linked_half_input.py",
+  "source_blob": "94a6344cfce2f9afacbc2688e3e65706a9c81e46",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-linked-half-input.yml",
+  "planned_cases": 56,
+  "planned_new_arms": 11,
+  "planned_stage_pair_runs_per_calibration_or_actual": 44,
+  "scope": "Authored calibration before source acquisition; replay earlier compiled pair and exact baseline metrics, original reference vertex reversible two Binding relocation only. Real Vulkan RGBA16F sampled input masks first/second/both, RGBA32F controls with identical or host binary16-rounded bytes, non-dyadic synthetic HDR vs dyadic, same sampler states, complete initialized blocks, both original/actual stages, 22 images twice repeated per phase, 56 covered tiles, guard bytes, validation, per-lane comparison and independent metrics. Output remains RGBA32F; original field-to-edge slot and destination format not verified. No original game pixels/native runtime/device/XAPK, no general equivalence claim. Actual CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
