@@ -26,7 +26,7 @@ MAX_ROWS=20000
 MAX_BYTES=8*1024*1024
 MAX_LINE=16384
 FATAL=re.compile(r"\b(?:FATAL EXCEPTION|Fatal signal [0-9]+)\b")
-PROOF=("RAFT_PROOF_SCENE_WATCH_","RAFT_PROOF_MENU_ROUTE_","RAFT_PROOF_TARGET_","RAFT_PRIVATE_TOUCH_SAMPLE","RAFT_PROOF_MENU_PROGRESS_","RAFT_PROOF_POINTER_","RAFT_PROOF_RECEIVER_")
+PROOF=("RAFT_PROOF_SCENE_WATCH_","RAFT_PROOF_MENU_ROUTE_","RAFT_PROOF_TARGET_","RAFT_PRIVATE_TOUCH_SAMPLE","RAFT_PROOF_MENU_PROGRESS_","RAFT_PROOF_POINTER_","RAFT_PROOF_RECEIVER_","RAFT_PROOF_INPUT_LINEAGE_")
 
 def selected(line):
     m=LINE.fullmatch(line.rstrip("\r\n"))
@@ -238,6 +238,11 @@ class Controls(unittest.TestCase):
         self.assertFalse(selected(self.line("RAFT_PROOF_POINTER_READY run=123-1",TAG,42)))
         self.assertTrue(prefix_exact(p+"\n",p+"\n"+s+"\n",321))
         self.assertFalse(prefix_exact(p+"\n"+s+"\n",s+"\n"+p+"\n",321))
+    def test_input_lineage_retention(self):
+        for v in ("RAFT_PROOF_INPUT_LINEAGE_STATE run=123-1 stage=PRE_BEGIN",
+                  "RAFT_PROOF_INPUT_LINEAGE_UNAVAILABLE run=123-1 stage=PRE_BEGIN"):
+            self.assertTrue(selected(self.line(v)))
+            self.assertFalse(selected(self.line(v,TAG,42)))
     def test_receiver_retention(self):
         p=self.line("RAFT_PROOF_RECEIVER_READY run=123-1")
         s=self.line("RAFT_PROOF_RECEIVER_ENTRY run=123-1 count=1 exact_argument=true phase=2")
