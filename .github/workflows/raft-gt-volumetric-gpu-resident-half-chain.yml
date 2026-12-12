@@ -1,0 +1,116 @@
+name: GT authored GPU-resident half attachment transfer sample chain (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-gpu-resident-half-chain.yml
+      - tools/gt_volumetric_unity/gpu_resident_half_chain/**
+permissions:
+  contents: read
+jobs:
+  authored-resident-chain:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/gpu_resident_half_chain/
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-slot-edge-join-actual-49007369402.json
+      - name: Authenticate authored inputs and prior static slot receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/gpu_resident_half_chain/runner.cpp)" = 6b5b5ffd0526917d2cc5d100dd06dde9b049120b
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/gpu_resident_half_chain/calibrate.py)" = c7c67e18e1b31cbe74b2532548220e171a27d7b7
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-slot-edge-join-actual-49007369402.json)" = 6c132640994774ce48093ba262c7d69103a7d78d
+          python3 -B -m py_compile tools/gt_volumetric_unity/gpu_resident_half_chain/calibrate.py
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers glslang-tools spirv-tools
+      - name: Draw copy and sample in one synchronized Vulkan submission per arm
+        run: |
+          set -euo pipefail
+          umask 077
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS
+          mkdir -m 700 "$RUNNER_TEMP/gt-resident-safe"
+          python3 -B tools/gt_volumetric_unity/gpu_resident_half_chain/calibrate.py --work "$RUNNER_TEMP/gt-resident-work" --output "$RUNNER_TEMP/gt-resident-safe/result.json"
+      - name: Independently compare readbacks against integer producer and sampled interpolation oracle
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os,struct
+          from fractions import Fraction
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          work=root/"gt-resident-work"
+          r=json.loads((root/"gt-resident-safe/result.json").read_text())
+          assert r["status"]=="AUTHORED_GPU_RESIDENT_HALF_CHAIN_PASS" and r["prior_static_slot_run"]==49007369402
+          assert (r["width"],r["height"],r["components_per_plane"],r["validated_authored_spirv_modules"])==(8,8,256,3)
+          assert r["producer_format"]==r["sampled_format"]=="VK_FORMAT_R16G16B16A16_SFLOAT" and r["consumer_format"]=="VK_FORMAT_R32G32B32A32_SFLOAT"
+          assert r["sampling_modes"]==["center","bilinear_midpoint"] and r["copy_orders"]==["identity","reverse"] and r["state_values"]==[0,1]
+          assert r["runs"]==8 and r["repeated_arms"]==4 and r["guard_regions_verified"]==40 and r["guard_bytes_per_region"]==32
+          assert r["validation_errors"]==r["validation_warnings"]==0
+          for key in ("same_logical_device_per_run","single_graphics_queue_per_run","single_submit_per_run","gpu_resident_chain_executed","host_readback_after_fence_only","optimal_tiling_device_local_images","explicit_color_transfer_shader_barriers","synchronization_validation_enabled","software_vulkan_cpu_device"):assert r[key] is True
+          for key in ("original_read","actual_original_modules_executed","actual_unity_compiled_candidate","original_pass_chain_executed","original_spatial_layout_verified","runtime_texture_binding_verified","runtime_pass_order_verified","original_resource_contents_verified","physical_android_gpu_executed","raw_capture_exported","host_payload_reupload","production","game","device","XAPK"):assert r[key] is False
+          assert len(r["rows"])==4 and {(a["state"],a["order"]) for a in r["rows"]}=={(s,o) for s in (0,1) for o in ("identity","reverse")}
+          planes={}
+          for a in r["rows"]:
+              state,order=a["state"],a["order"]
+              assert a["submissions"]==2 and a["raw_repeat_exact"] and a["guards_verified"]==10 and a["validation_errors"]==a["validation_warnings"]==0
+              assert all(a[k]==512 for k in ("exact_producer_half","exact_copied_half","exact_center_fp32","exact_midpoint_fp32"))
+              raw=[(work/f"capture-{state}-{order}-{i}.bin").read_bytes() for i in (0,1)]
+              assert raw[0]==raw[1] and len(raw[0])==3232
+              b=raw[0]
+              assert all(b[s:s+32]==bytes([165])*32 for s in (0,544,1088,2144,3200))
+              src=struct.unpack_from("<256e",b,32)
+              copied=struct.unpack_from("<256e",b,576)
+              center=struct.unpack_from("<256f",b,1120)
+              mid=struct.unpack_from("<256f",b,2176)
+              for pixel in range(64):
+                  for lane in range(4):
+                      i=4*pixel+lane
+                      assert src[i]==Fraction(pixel+1+64*lane+256*state,512)
+                      p=(7-pixel//8)*8+pixel%8 if order=="reverse" else pixel
+                      assert copied[i]==src[4*p+lane] and center[i]==copied[i]
+                      x,y=pixel%8,pixel//8
+                      x1,y1=min(x+1,7),min(y+1,7)
+                      coords=(y*8+x,y*8+x1,y1*8+x,y1*8+x1)
+                      assert mid[i]==sum(Fraction(copied[4*c+lane]) for c in coords)/4
+              planes[state,order]=(src,copied,center,mid)
+          for k in ("producer_half","copied_half","center_fp32","midpoint_fp32"):assert r["exact_"+k+"_components"]==2048
+          assert r["exact_all_components"]==r["compared_all_components"]==8192
+          for i,k in enumerate(("producer_half","copied_half","center_fp32","midpoint_fp32")):
+              a,b,c=(planes[s,o][i] for s,o in ((0,"identity"),(1,"identity"),(0,"reverse")))
+              diff=dict(state_changed=sum(x!=y for x,y in zip(a,b)),reversed_changed=sum(x!=y for x,y in zip(a,c)))
+              assert diff==r["perturbations"][k] and diff["state_changed"]==256 and diff["reversed_changed"]==[0,256,256,224][i]
+          assert len(list(work.glob("capture-*.bin")))==8
+          print("GT_AUTHORED_GPU_RESIDENT_HALF_CHAIN_INDEPENDENT_PASS")
+          PY
+      - name: Remove all transient shader modules and raw readbacks
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-resident-work" tools/gt_volumetric_unity/gpu_resident_half_chain/__pycache__
+          test ! -e "$RUNNER_TEMP/gt-resident-work"
+          test ! -e tools/gt_volumetric_unity/gpu_resident_half_chain/__pycache__
+          echo GT_AUTHORED_GPU_RESIDENT_HALF_CHAIN_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-volumetric-authored-gpu-resident-half-chain
+          path: ${{ runner.temp }}/gt-resident-safe/result.json
+          if-no-files-found: error
+          retention-days: 14
