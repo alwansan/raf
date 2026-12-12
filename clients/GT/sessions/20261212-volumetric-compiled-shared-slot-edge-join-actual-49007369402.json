@@ -91,7 +91,7 @@
       "cross": {
         "compared": 44688,
         "exact": 44688,
-        "max_difference": 0,
+        "max_difference": 0.0,
         "rows": 4
       },
       "perturbation": {
@@ -103,7 +103,7 @@
       "storage": {
         "compared": 44688,
         "exact": 44688,
-        "max_difference": 0,
+        "max_difference": 0.0,
         "rows": 4
       }
     },

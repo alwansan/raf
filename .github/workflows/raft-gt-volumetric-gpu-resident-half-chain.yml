@@ -31,7 +31,7 @@ jobs:
           test ! -e Raft
           test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/gpu_resident_half_chain/runner.cpp)" = 6b5b5ffd0526917d2cc5d100dd06dde9b049120b
           test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/gpu_resident_half_chain/calibrate.py)" = c7c67e18e1b31cbe74b2532548220e171a27d7b7
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-slot-edge-join-actual-49007369402.json)" = 6c132640994774ce48093ba262c7d69103a7d78d
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-slot-edge-join-actual-49007369402.json)" = 8a4ca72fc3ed00e4432c9445735f3c78d6846191
           python3 -B -m py_compile tools/gt_volumetric_unity/gpu_resident_half_chain/calibrate.py
           sudo apt-get -o Acquire::Retries=3 update -qq
           sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers glslang-tools spirv-tools
