@@ -1,0 +1,199 @@
+{
+  "schema": "wm02-local-swiftshader-texture-ubo-discriminator-v1",
+  "date": "2026-12-12",
+  "scope": "actual authored Vulkan indexed sampled-image and UBO integer-product contrast, not original shader or real lighting",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_texture_ubo_discriminator.py",
+    "git_blob": "9a98cffcf03c05ef9e508774ef16916287429aef",
+    "bytes": 12297,
+    "sha256": "f46208bf8a0332a0b11ce5c9c5393fd8ebe340f3e87800a003058322535030c3"
+  },
+  "pins": {
+    "base_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230",
+    "validation_probe_blob": "7a92848fe4fde23c6b6f649952f3b1fb35ec5b09",
+    "icd_sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+    "driver_sha256": "f91e503370930e033672174b847940da23cbd751efa083b60a3d8c0a70baa97c",
+    "validation_layer_sha256": "f95921ba6d01419339a8a199bbe055e327ae0cf409128f1416cc0a7bf945411d"
+  },
+  "actual": {
+    "driver": "SwiftShader Device (Subzero)",
+    "validation_layer_spec": "1.4.335",
+    "validation_explicit": true,
+    "final_processes": 4,
+    "successful_processes": 4,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "empty_stderr_all": true,
+    "byte_identical_stdout_per_mode": true,
+    "validation_errors_total": 0,
+    "validation_warnings_total": 0,
+    "indexed_draws_per_process": 5,
+    "exact_words_per_process": 40,
+    "readback_bytes_per_process": 160,
+    "actual_indexed_draws_total": 20,
+    "exact_words_total": 160,
+    "readback_bytes_total": 640,
+    "baseline_rollback_exact": true,
+    "valid_image_descriptors": true,
+    "all_four_factorial_arms_exact": true,
+    "forward": {
+      "processes": 2,
+      "schedule": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "stdout_sha256": "877054f08ef76786fb3192ffa5f0b9ce7648ff41c58496484a2bf06812a4a457",
+      "readback_sha256": "295474c47507223a86d4760cdf323f021a3bb55aa2c9a264dacfe066e1de079b"
+    },
+    "reverse": {
+      "processes": 2,
+      "schedule": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "stdout_sha256": "70a4b520849cb51d1570fd0c45837a1d59b74617aedc10c3843abe1275f8725d",
+      "readback_sha256": "b63fbe4c2e5ead56b3ba598252c976f59271561c5749b5fb2d400219feafcba6"
+    },
+    "order_sensitive_readback_digest": true,
+    "order_independent_factorial_table_exact": true,
+    "authored_factorial_table": [
+      {
+        "texture": 1,
+        "ubo": 1,
+        "raw": [
+          17,
+          29,
+          43,
+          1
+        ],
+        "product": [
+          17,
+          29,
+          43,
+          1
+        ]
+      },
+      {
+        "texture": 0,
+        "ubo": 1,
+        "raw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "product": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "texture": 1,
+        "ubo": 0,
+        "raw": [
+          17,
+          29,
+          43,
+          1
+        ],
+        "product": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "texture": 0,
+        "ubo": 0,
+        "raw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "product": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "initial_control_limitation": "First reverse permutation exchanged only two observationally identical black-texture rows; corrected permutation moves distinct raw colored row and produces different actual digest. Final four processes only counted.",
+  "owner_read_only": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "workflow_blob": "ac1830cf3f502fbf94d2a5c1cd5c6da1a8ebdb90",
+    "status": "in_progress",
+    "successful_steps": 25,
+    "active_step": 26,
+    "failed_steps": 0,
+    "newly_successful_steps": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "step26_continue_on_error": true,
+    "strict_classifier_step": 27,
+    "guest_step": 29,
+    "target_observer_blob": "6e8891276f3cd320407d7052563e696e60341fe8",
+    "target_callback_explicitly_not_gpu_pixel_proof": true,
+    "aggregate_artifact_not_yet_admitted": true
+  },
+  "limitations": [
+    "Authored integer product only; no original Case2 values, actual real lighting or texture semantics verified.",
+    "Both texture descriptors valid; black placeholder is not a null descriptor or evidence that Unity uses that placeholder.",
+    "No observer layer, external SPIR-V validator, synchronization-validation feature, Lavapipe, Android, hardware, original game or white mesh repair.",
+    "No workflow manually launched, no changes to owner or GT branches, no XAPK."
+  ],
+  "next": "On admitted original Case2 data, distinguish actual selected shader, actual sampled texture identities/values, and actual effective numeric values before causal intervention; do not infer root cause from black output or transfer authored integer math to original shader. Owner full-game Case0 build remains separate."
+}
