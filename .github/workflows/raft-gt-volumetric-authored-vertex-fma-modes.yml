@@ -1,0 +1,135 @@
+name: GT BilateralBlur authored Fma rounding modes (NO UNITY NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-volumetric-authored-vertex-fma-modes.yml'
+      - 'tools/gt_volumetric_unity/authored_vertex_fma_modes/**'
+permissions:
+  contents: read
+concurrency:
+  group: gt-volumetric-authored-vertex-fma-modes
+  cancel-in-progress: false
+jobs:
+  authored:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/authored_vertex_fma_modes/
+            /tools/gt_volumetric_unity/authored_vertex_xfb/
+            /clients/GT/sessions/20261212-volumetric-authored-vertex-xfb-actual-48956383374.json
+      - name: Authenticate transport and calibrate rational and host oracles
+        run: |
+          set -euo pipefail
+          umask 077
+          test ! -e Raft && test ! -e zip2-original
+          p=tools/gt_volumetric_unity
+          test "$(git hash-object "$p/authored_vertex_xfb/fixture.py")" = 5d3d79a6ea503909cc59e9e8f97f2ca7b3930056
+          test "$(git hash-object "$p/authored_vertex_xfb/capture.cpp")" = c1d16318ca7ce7d0f86bbdad0cf1b9ea17dcdfe6
+          python3 -B "$p/authored_vertex_fma_modes/modes.py" prepare --dir "$RUNNER_TEMP/gt-authored-fma-modes"
+      - name: Install signed CPU Vulkan tools
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers spirv-tools
+          dpkg-query -W mesa-vulkan-drivers libvulkan1 vulkan-validationlayers
+      - name: Validate three authored SPIR-V arithmetic arms
+        run: |
+          set -euo pipefail
+          p=tools/gt_volumetric_unity
+          d="$RUNNER_TEMP/gt-authored-fma-modes"
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers "$p/authored_vertex_xfb/capture.cpp" -lvulkan -o "$d/probe"
+          for arm in legacy_fma decorated_fma explicit_split; do
+            a="$d/$arm"
+            spirv-as --target-env vulkan1.1 "$a/capture.spvasm" -o "$a/capture.spv"
+            spirv-val --target-env vulkan1.1 "$a/capture.spv"
+            spirv-dis --raw-id "$a/capture.spv" -o "$a/check.spvasm"
+            test "$(grep -c ' XfbStride 24' "$a/check.spvasm")" = 2
+            grep -Eq 'OpDecorate .* BuiltIn Position' "$a/check.spvasm"
+            grep -Eq 'OpDecorate .* Component 1' "$a/check.spvasm"
+            grep -Eq 'OpMemberDecorate .* 0 Offset 16' "$a/check.spvasm"
+            grep -Eq 'OpDecorate .* ArrayStride 16' "$a/check.spvasm"
+            case "$arm" in
+              legacy_fma)
+                test "$(grep -Ec 'OpExtInst .* Fma ' "$a/check.spvasm")" = 7
+                test "$(grep -c ' NoContraction' "$a/check.spvasm")" = 2 ;;
+              decorated_fma)
+                test "$(grep -Ec 'OpExtInst .* Fma ' "$a/check.spvasm")" = 7
+                test "$(grep -c ' NoContraction' "$a/check.spvasm")" = 9 ;;
+              explicit_split)
+                ! grep -Eq 'OpExtInst .* Fma ' "$a/check.spvasm"
+                test "$(grep -c ' NoContraction' "$a/check.spvasm")" = 16
+                test "$(grep -c ' OpFMul ' "$a/check.spvasm")" = 8
+                test "$(grep -c ' OpFAdd ' "$a/check.spvasm")" = 8 ;;
+            esac
+          done
+      - name: Capture three arithmetic arms on the same software Vulkan ICD
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-authored-fma-modes"
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS
+          for arm in legacy_fma decorated_fma explicit_split; do
+            timeout 120s "$d/probe" "$d/$arm"
+          done
+      - name: Classify actual rounding outcomes and preserve negative observations
+        run: |
+          set -euo pipefail
+          p=tools/gt_volumetric_unity
+          d="$RUNNER_TEMP/gt-authored-fma-modes"
+          python3 -B "$p/authored_vertex_fma_modes/modes.py" verify --dir "$d" --prior clients/GT/sessions/20261212-volumetric-authored-vertex-xfb-actual-48956383374.json --out "$RUNNER_TEMP/gt-authored-fma-modes-safe.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          j=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-authored-fma-modes-safe.json").read_text())
+          assert j["status"]=="AUTHORED_VERTEX_FMA_MODES_OBSERVED" and j["prior_run"]==48956383374
+          assert (j["cases_per_arm"],j["single_cases"],j["exact_cases"],j["multistep_cases"],j["vertices_per_arm"],j["total_output_comparisons"])==(56,28,12,16,168,3024)
+          cats={"common","fused_only","split_only","mixed_policy","outside_models"}
+          assert set(j["arms"])=={"legacy_fma","decorated_fma","explicit_split"}
+          for a in j["arms"].values():
+              c=a["categories"];s=a["single_position"]
+              assert set(c)==set(s)==cats and sum(c.values())==1008 and sum(s.values())==336
+              assert len(a["per_step"])==7 and all(set(x)==cats and sum(x.values())==48 for x in a["per_step"])
+              assert all(sum(x[k] for x in a["per_step"])==s[k] for k in cats)
+              assert {k:sum(v.values()) for k,v in a["groups"].items()}=={"single":504,"exact":216,"multi":288}
+              assert all(sum(g[k] for g in a["groups"].values())==c[k] for k in cats)
+              assert a["fused_model_matches"]==c["common"]+c["fused_only"]
+              assert a["split_model_matches"]==c["common"]+c["split_only"]
+              assert a["guard_bytes_intact"] and a["capabilities"]["validation_errors"]==0
+          assert j["explicit_split_control_pass"]==(j["arms"]["explicit_split"]["split_model_matches"]==1008)
+          assert j["transport_controls_pass"]==all(a["varying_matches"]==336 and a["groups"]["exact"]["common"]==216 and a["repeat_stable"] for a in j["arms"].values())
+          assert len(j["cross_arm_bit_matches"])==3 and all(0<=n<=1008 for n in j["cross_arm_bit_matches"].values())
+          assert j["exact_host_rational_parity"]
+          assert all(j[k] is False for k in ("original_source_acquired","original_spirv_executed","original_numeric_equivalence_verified","device_float_controls_verified","production","game","device","XAPK"))
+          print("GT_AUTHORED_FMA_MODES_INDEPENDENT_AGGREGATE_PASS")
+          PY
+      - name: Remove temporary authored modules and raw buffers
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-authored-fma-modes"
+          test ! -e "$RUNNER_TEMP/gt-authored-fma-modes" && test ! -e Raft && test ! -e zip2-original
+          echo GT_AUTHORED_FMA_MODES_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-authored-vertex-fma-modes-safe
+          path: ${{ runner.temp }}/gt-authored-fma-modes-safe.json
+          if-no-files-found: error
+          retention-days: 14

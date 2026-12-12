@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_AUTHORED_VERTEX_FMA_MODES",
+  "base_head": "447ea218abbb1bda8b2bf6a3367b9f5883ca6372",
+  "prior_run": 48956383374,
+  "prior_negative_receipt": "clients/GT/sessions/20261212-volumetric-authored-vertex-xfb-actual-48956383374.json",
+  "source": "tools/gt_volumetric_unity/authored_vertex_fma_modes/modes.py",
+  "workflow": ".github/workflows/raft-gt-volumetric-authored-vertex-fma-modes.yml",
+  "fixture_blob": "5d3d79a6ea503909cc59e9e8f97f2ca7b3930056",
+  "capture_blob": "c1d16318ca7ce7d0f86bbdad0cf1b9ea17dcdfe6",
+  "prior_plan_guard": 48956383282,
+  "planned_arms": [
+    "legacy_fma",
+    "decorated_fma",
+    "explicit_split"
+  ],
+  "planned_cases_per_arm": 56,
+  "planned_single_step_cases": 28,
+  "planned_exact_cases": 12,
+  "planned_multistep_cases": 16,
+  "planned_vertices_per_arm": 168,
+  "planned_output_comparisons_per_arm": 1008,
+  "planned_total_output_comparisons": 3024,
+  "planned_single_step_discriminating_position_comparisons_per_arm": 336,
+  "scope": "Source-free same actual Xfb Position/Varying interface; per-lane exact rational and host fmaf/split model, enumerate reachable mixed rounding policies without claiming exhaustive Vulkan precision guarantees. Keep raw mismatch counts, compare separate per-stage cancellations, repeat and guard bytes; no original shader or production mutation.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
