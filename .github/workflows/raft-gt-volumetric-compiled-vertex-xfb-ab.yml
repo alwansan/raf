@@ -241,12 +241,24 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test "$(git hash-object clients/GT/sessions/20261212-volumetric-original-vertex-xfb-actual-48960017072.json)" = f5afcc975af9bc389da98bd682dc1a2248b5058e
-          test "$(git hash-object clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json)" = 48417a656047eca56ef7cdda68ae5cfb5daf0cde
-          test "$(git hash-object tools/gt_volumetric_unity/original_vertex_xfb/replay.py)" = 6fdf462e26d65a6f72ae884dac08ed21d556568d
-          test "$(git hash-object tools/gt_volumetric_unity/original_vertex_xfb/compose.py)" = be7872e89870634d2b6d2f9f931f5d0cda29be
-          test "$(git hash-object tools/gt_volumetric_unity/original_vertex_binding_plan.py)" = 267fd6fca1ba9291217ccd562fdb37e74ba1fa99
-          test "$(git hash-object tools/gt_volumetric_unity/authored_vertex_xfb/capture.cpp)" = c1d16318ca7ce7d0f86bbdad0cf1b9ea17dcdfe6
+          verify_blob() {
+            local path="$1" expected="$2" actual tracked
+            if [[ ! "$expected" =~ ^[0-9a-f]{40}$ ]]; then echo "GT_AB_PIN_INVALID_LENGTH $path"; return 1; fi
+            if [[ ! -f "$path" || -L "$path" ]]; then echo "GT_AB_PIN_MISSING $path"; return 1; fi
+            if ! tracked="$(git rev-parse --verify "HEAD:$path")"; then echo "GT_AB_PIN_UNTRACKED $path"; return 1; fi
+            if [[ "$tracked" != "$expected" ]]; then echo "GT_AB_PIN_TREE_MISMATCH $path expected=$expected actual=$tracked"; return 1; fi
+            if ! actual="$(git hash-object --no-filters -- "$path")"; then echo "GT_AB_PIN_READ_FAILURE $path"; return 1; fi
+            if [[ "$actual" != "$expected" ]]; then echo "GT_AB_PIN_WORKTREE_MISMATCH $path expected=$expected actual=$actual"; return 1; fi
+            echo "GT_AB_PIN_PASS $path"
+          }
+          verify_blob 'clients/GT/sessions/20261212-volumetric-original-vertex-xfb-actual-48960017072.json' '8ba887a794fc2989f1904ab1d059a6fffb4c9433'
+          verify_blob 'clients/GT/sessions/20261209-volumetric-compiled-matrix-output-dependency-actual-48358857319.json' '48417a656047eca56ef7cdda68ae5cfb5daf0cde'
+          verify_blob 'tools/gt_volumetric_unity/original_vertex_xfb/replay.py' '6fdf462e26d65a6f72ae884dac08ed21d556568d'
+          verify_blob 'tools/gt_volumetric_unity/original_vertex_xfb/compose.py' 'be7872e89870634d2b6d2f2f9f931f5d0cda29be'
+          verify_blob 'tools/gt_volumetric_unity/original_vertex_binding_plan.py' '267fd6fca1ba9291217ccd562fdb37e74ba1fa99'
+          verify_blob 'tools/gt_volumetric_unity/authored_vertex_xfb/capture.cpp' 'c1d16318ca7ce7d0f86bbdad0cf1b9ea17dcdfe6'
+          verify_blob 'tools/gt_volumetric_unity/compiled_vertex_xfb_ab.py' '73889f2d1fc83390ae229e38612d879f20530c53'
+          echo GT_AB_ALL_SEVEN_PINS_PASS
           sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers
           export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
           test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"

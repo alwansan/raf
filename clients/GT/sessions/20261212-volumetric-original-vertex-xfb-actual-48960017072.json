@@ -10,7 +10,7 @@
   "artifact_digest_locally_verified": true,
   "prepared_receipt": "clients/GT/sessions/20261212-volumetric-original-vertex-xfb-prepared.json",
   "source_blob": "6fdf462e26d65a6f72ae884dac08ed21d556568d",
-  "compose_blob": "be7872e89870634d2b6d2f9f931f5d0cda29be",
+  "compose_blob": "be7872e89870634d2b6d2f2f9f931f5d0cda29be",
   "workflow_blob": "cda9b58c9a02b35e89862594b036555a5edca011",
   "prior_binding_run": 48959138577,
   "prior_numeric_run": 48949238182,
@@ -227,5 +227,15 @@
   "game": false,
   "device": false,
   "XAPK": false,
-  "all_gates_open": true
+  "all_gates_open": true,
+  "metadata_correction": {
+    "date": "2026-12-12",
+    "field": "compose_blob",
+    "previous": "be7872e89870634d2b6d2f9f931f5d0cda29be",
+    "corrected": "be7872e89870634d2b6d2f2f9f931f5d0cda29be",
+    "original_commit": "222fd16bb3f0e496481f99d4053c3d86bce5b319",
+    "verified_current_commit": "51093d559047e1a03dad0b540bd8ce18b5808fab",
+    "reason": "Correct a 38-character transcription of the immutable 40-character Git tree blob; only provenance metadata corrected. Observed results and artifact digest unchanged.",
+    "discovered_run": 48961724753
+  }
 }
