@@ -206,6 +206,10 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/receiver-collision-no-effect-48739143652-2.json)" = 5db230c38a88f0cf8884391db7529bb441f63e0b || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=receiver-collision-no-effect-48739143652-2.json' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-collision-fixture/RaftProofReceiverEntryWeaver.cs)" = 29450a7acb01e2350b5dfcecdebb8ebb54ba336a || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=touch-menu/receiver-collision-fixture/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-collision-fixture/RaftProofTouchFixtureReceiver.cs)" = 76e048c135a28d482121d7eefed2072b3150d890 || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=touch-menu/receiver-collision-fixture/RaftProofTouchFixtureReceiver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48746192968.json)" = bb05b9b8f0d5126e15a070aaebd19458398cd3b8 || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=clients/IN_GAME_PROOF/actual-48746192968.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-io-effect-48780867043-1.json)" = 8493db7dd8a0373e3f585167cbce013c837c4295 || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=clients/IN_GAME_PROOF/receiver-io-effect-48780867043-1.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-io-fixture/RaftProofReceiverEntryWeaver.cs)" = 015c3dac524ddbe48ac79a5935632c974ecdb12d || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-io-fixture/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object .github/workflows/raft-in-game-receiver-io-fixture.yml)" = 85eb420c11400b3d35442e23c96cf578954e9f8e || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=.github/workflows/raft-in-game-receiver-io-fixture.yml' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/click-dispatch/RaftProofPointerDispatch.cs)" = a65e5fc4e3b6d773496d2a20d0d0e3fa56b96360 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/click-dispatch/RaftProofPointerDispatch.cs' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/click-dispatch/pointer_dispatch_receipt.py)" = 8786f882e19c9fe61a4b027005f224f0b12a4190 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/click-dispatch/pointer_dispatch_receipt.py' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/pointer-original/RaftProofPointerDispatchEditor.cs)" = 0b33b53db33481ffabf35c08c1d65be7ee7624d7 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/pointer-original/RaftProofPointerDispatchEditor.cs' >&2; exit 1; }
@@ -216,7 +220,7 @@ jobs:
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofBuildEntry.cs)" = a8c021dd26e2fee5565b36c6cf5c2a3834a8ac6c || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofBuildEntry.cs' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofBuildGate.cs)" = c38909fe7faaa3b914e24400c88f416d09ee71e2 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofBuildGate.cs' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryEditor.cs)" = 4f117723c48fd28483fc3025fea53c4efa383765 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofReceiverEntryEditor.cs' >&2; exit 1; }
-          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs)" = ff182bc7030232f269e4b3c5785d40731702130e || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs)" = a355930076d59e8acf1ca0ad3c1215bfb56db77a || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverOriginalPlan.cs)" = 0fc96c61edacda6255ae86d322edd29fbcd08fa1 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofReceiverOriginalPlan.cs' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/continuous_runtime.py)" = 069f26ad261a81a362d2a2f4488ba45b530bea0b || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/continuous_runtime.py' >&2; exit 1; }
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/private_guest_continuous.sh)" = 0237ef32cba13fe8b6e493c17e0bdda6e09aaef5 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/private_guest_continuous.sh' >&2; exit 1; }
@@ -271,8 +275,34 @@ jobs:
           fixture=(p/'touch-menu/receiver-collision-fixture/RaftProofReceiverEntryWeaver.cs').read_text()
           def common(s):
               return s[s.index('        static string[] SnapshotOtherMethods('):s.index('        public void OnPostBuildPlayerScriptDLLs(')]
-          assert common(original)==common(fixture)
+          def snapshot(s):
+              return s[s.index('        static string[] SnapshotOtherMethods('):s.index('        static string ExceptionKind(')]
+          assert snapshot(original)==snapshot(fixture)
+          io_fixture=(p/'touch-menu/receiver-io-fixture/RaftProofReceiverEntryWeaver.cs').read_text()
+          assert common(original)==common(io_fixture)
           assert '.ToDictionary(x=>x.FullName' not in original and 'after.SequenceEqual(other,StringComparer.Ordinal)' in original
+          failed_io=json.loads((p/'actual-48746192968.json').read_text())
+          assert (failed_io['run_id'],failed_io['job_id'],failed_io['first_unmet_gate'],failed_io['failed_phase'],failed_io['exception_kind'])==(48746192968,149850271487,'ORIGINAL_RECEIVER_CECIL_WRITE_IO','write','IOException')
+          assert failed_io['guest_skipped'] and not failed_io['cause_confirmed'] and not failed_io['white_mesh_repair_verified']
+          f=json.loads((p/'receiver-io-effect-48780867043-1.json').read_text())
+          assert (f['run_id'],f['attempt'],f['job_id'],f['head_sha'],f['mode'],f['conclusion'])==(48780867043,1,149968625403,'9ebe0753e9a7c22836a8f3c5d7665ea9702ce4d1','effect','success')
+          assert f['fixture_only'] and not f['original_game'] and not f['original_cause_confirmed'] and not f['white_mesh_repair_verified']
+          assert f['host_controls']==60 and f['steps_success']==13 and f['cleanup']=='success' and f['common_snapshot_and_io_exact']
+          b=f['observations']['TOUCH_BUILD_PASS']
+          assert b['build_pass'] and b['weave_exact'] and not b['weave_gate_codes'] and b['exit_code']==0 and b['arm64_il2cpp']
+          assert b['collision_exact'] and b['final_exact'] and b['stages_exact'] and b['stage_count']==12 and b['callback_failure_count']==0
+          assert b['io_exact'] and b['io_control_exact'] and b['storage_exact'] and b['io_stage_count']==9 and b['io_failure_count']==0
+          assert 0<b['serialized_bytes']<=256*1024**2 and b['destination_free_bytes']>=b['serialized_bytes']+16*1024**2
+          assert b['reports']==[{'errors':0,'result':'Succeeded','warnings':0}]
+          plat=f['observations']['TOUCH_GUEST_PLATFORM']
+          assert plat['package_rehash_exact'] and plat['api']==30 and plat['guest_abi']=='x86_64' and plat['installed_primary_abi']=='arm64-v8a'
+          g=f['observations']['TOUCH_FIXTURE_PASS']
+          e=f['observations']['INDEPENDENT_RECEIVER_ENTRY']
+          assert g['android_observed'] and g['vulkan_observed'] and g['entry_observed'] and g['distinct_receiver_rejected'] and g['receiver_effect_observed']
+          assert g['receiver_calls']==g['taps']==g['touch_began']==g['touch_ended']==1 and g['touch_canceled']==0 and g['exact_argument'] and g['stable_pid']
+          assert e['admitted'] and e['target_entries']==e['exact_after_end']==e['other_receiver_entries']==1 and e['entries']==[{'exact_argument':True,'phase':2}]
+          assert not e['caller_identity_verified'] and not e['white_mesh_repair_verified']
+          print('RAFT_ORIGINAL_RECEIVER_IO_GATE actual_io_fixture=1 common_snapshot_and_io_exact=true original_cause_confirmed=false')
           # Existing gate and build entry differ by exactly the intended additive hooks.
           old=(p/'RaftProofBuildGate.cs').read_text()
           new=(p/'touch-menu/receiver-original/RaftProofBuildGate.cs').read_text()
@@ -796,7 +826,7 @@ jobs:
           gates=sorted(set(re.findall(r"RAFT_RECEIVER_(?:WEAVE|ORIGINAL_PLAN)_GATE ([a-z_]+)",s)))[:50]
           # Do not publish arbitrary original log text: fixed phase/type allowlists only.
           expected_stages=["callback","source","assembly_path","read_assembly","target_fingerprint","other_snapshot","insert","write","roundtrip","roundtrip_other_snapshot","install","applied"]
-          allowed_kinds={"BuildFailedException","ArgumentException","InvalidOperationException","KeyNotFoundException","IOException","NotSupportedException","NullReferenceException","OtherException"}
+          allowed_kinds={"BuildFailedException","ArgumentException","InvalidOperationException","KeyNotFoundException","UnauthorizedAccessException","IOException","NotSupportedException","NullReferenceException","OtherException"}
           stages=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_STAGE ")]
           failures=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_FAILURE ")]
           finals=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_FINAL ")]
@@ -823,6 +853,36 @@ jobs:
               else:final_invalid+=1
           stages_exact=stages==["RAFT_RECEIVER_WEAVE_STAGE run="+run+" phase="+p for p in expected_stages]
           final_exact=finals==["RAFT_RECEIVER_WEAVE_FINAL run="+run+" callbacks=1 applied=true copy_verified=true"]
+          expected_io=["serialize","space","create","persist","flush","closed","hash","replace","verify"]
+          io_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_IO ")]
+          io_exact=io_rows==["RAFT_RECEIVER_WEAVE_IO run="+run+" phase="+p for p in expected_io]
+          io_seen=[]
+          io_invalid=0
+          for row in io_rows:
+              m=re.fullmatch(r"RAFT_RECEIVER_WEAVE_IO run="+re.escape(run)+r" phase=([a-z_]+)",row)
+              if m and m[1] in expected_io:
+                  if len(io_seen)<32:io_seen.append(m[1])
+              else:io_invalid+=1
+          io_failures=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_IO_FAILURE ")]
+          io_failure_details=[]
+          io_failure_invalid=0
+          allowed_io_categories={"access","non_io","space","quota","read_only","sharing","missing","other_io"}
+          for row in io_failures:
+              m=re.fullmatch(r"RAFT_RECEIVER_WEAVE_IO_FAILURE run="+re.escape(run)+r" phase=([a-z_]+) category=([a-z_]+) hresult=([0-9a-f]{8})",row)
+              if m and m[1] in expected_io+["none"] and m[2] in allowed_io_categories:
+                  if len(io_failure_details)<16:io_failure_details.append({"phase":m[1],"category":m[2],"hresult":m[3]})
+              else:io_failure_invalid+=1
+          cleanup_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_CLEANUP_FAILURE ")]
+          cleanup_invalid=sum(x!="RAFT_RECEIVER_WEAVE_CLEANUP_FAILURE run="+run for x in cleanup_rows)
+          storage_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_STORAGE ")]
+          storage_matches=[re.fullmatch(r"RAFT_RECEIVER_WEAVE_STORAGE run="+re.escape(run)+r" output_bytes=([0-9]{1,12}) free_bytes=(-?[0-9]{1,18})",row) for row in storage_rows]
+          storage_details=[]
+          storage_invalid=0
+          for m in storage_matches:
+              if m and 0<int(m[1])<=256*1024**2 and -1<=int(m[2])<=2**63-1:
+                  if len(storage_details)<16:storage_details.append({"output_bytes":int(m[1]),"free_bytes":int(m[2])})
+              else:storage_invalid+=1
+          storage_exact=len(storage_rows)==1 and storage_invalid==0 and len(storage_details)==1 and storage_details[0]["free_bytes"]>=storage_details[0]["output_bytes"]+16*1024**2
           qr=dict(run_id=run,exact_receiver_annotation=marker("RAFT_PROOF_RECEIVER_BUILD","routes=1 annotated=1 input_injected=false"),
               exact_receiver_plan=marker("RAFT_RECEIVER_ORIGINAL_PLAN","scenes=40 exact_routes=1 scene_bytes_unchanged=true event_invoked=false") and marker("RAFT_RECEIVER_WEAVE_PLAN","exact_binding=true exact_source=true"),
               exact_receiver_weave=marker("RAFT_RECEIVER_WEAVE_PASS","exact_target=true original_body_preserved=true other_bodies_preserved=true inserted_calls=1"),
@@ -831,11 +891,16 @@ jobs:
               receiver_stage_count=len(stages),receiver_seen_phases=seen_phases[:32],receiver_stage_invalid=stage_invalid,
               receiver_callback_failure_count=len(failures),receiver_callback_failures=failure_details,receiver_callback_failure_invalid=failure_invalid,
               receiver_final_count=len(finals),receiver_final_details=final_details,receiver_final_invalid=final_invalid,
-              gate_codes=gates,fixture_run=48710946885,collision_fixture_run=48739143652,original_menu_handler_executed=False,white_mesh_repair_verified=False)
+              exact_receiver_io=io_exact,exact_receiver_storage=storage_exact,
+              receiver_io_stage_count=len(io_rows),receiver_io_seen_phases=io_seen,receiver_io_stage_invalid=io_invalid,
+              receiver_io_failure_count=len(io_failures),receiver_io_failures=io_failure_details,receiver_io_failure_invalid=io_failure_invalid,
+              receiver_io_cleanup_failure_count=len(cleanup_rows),receiver_io_cleanup_failure_invalid=cleanup_invalid,
+              receiver_storage_count=len(storage_rows),receiver_storage_details=storage_details,receiver_storage_invalid=storage_invalid,
+              gate_codes=gates,fixture_run=48710946885,collision_fixture_run=48739143652,io_fixture_run=48780867043,original_menu_handler_executed=False,white_mesh_repair_verified=False)
           (out.parent/"receiver-build-safe.json").write_text(json.dumps(qr,sort_keys=True)+"\n")
           print("RAFT_INDEPENDENT_RECEIVER_BUILD "+json.dumps(qr,sort_keys=True))
           assert rc==0 and q["prebuild"] and q["build_copy_target"] and q["postbuild"] and q["android_native_result_success"]
-          assert pointer and not gates and not failures and all(qr[k] for k in ("exact_receiver_annotation","exact_receiver_plan","exact_receiver_weave","exact_receiver_applied","exact_receiver_stages","exact_receiver_final")),"original_receiver_build_not_admitted"
+          assert pointer and not gates and not failures and not io_failures and not cleanup_rows and all(qr[k] for k in ("exact_receiver_annotation","exact_receiver_plan","exact_receiver_weave","exact_receiver_applied","exact_receiver_stages","exact_receiver_final","exact_receiver_io","exact_receiver_storage")),"original_receiver_build_not_admitted"
           assert exact, "original_component_annotation_not_admitted"
           touch=[x.strip() for x in s.splitlines() if x.strip().startswith("RAFT_PROOF_TOUCH_ROUTE_BUILD ")]
           expected_touch="RAFT_PROOF_TOUCH_ROUTE_BUILD run="+run+" routes=1 annotated=1 input_injected=false"
