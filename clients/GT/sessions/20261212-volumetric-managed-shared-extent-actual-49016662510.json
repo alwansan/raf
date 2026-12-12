@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_STATIC_HALF_CAMERA_EXTENT_FORMULA",
+  "run": 49016662510,
+  "job": 150768284912,
+  "head": "b0c83bda3aca295b1958c7108b54fcd258e2566f",
+  "conclusion": "success",
+  "artifact": 16635126047,
+  "artifact_size": 5094,
+  "artifact_digest": "sha256:7f480f991645eb5573fdc62bdd7482372df2a771d3e7dc12871c9110eb0f3f55",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "provider.json",
+    "name-join.json",
+    "value-producers.json",
+    "field-writers.json"
+  ],
+  "canonical_provider_digest": "sha256:2f7160ff53543ab7bc7227cec9d6053afdb240fab42b5aa6b3ce0b6ad3a50203",
+  "canonical_extent_digest": "sha256:edc781bf37ca89ae2ad8823a732a3dd4bf890b921f296916609446c1aedef2a0",
+  "source_blob": "c1584a376e505cccffd3f46c0989e2e7d500300c",
+  "workflow_blob": "35f7f1691edd18f82dd64b9c3f8af66dd85f5503",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-managed-shared-extent-prepared.json",
+  "actual_observed": true,
+  "authored_controls_passed": 11,
+  "retained_controls_passed": 138,
+  "exact_prior_replay_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 49016662426,
+  "runner_guard_job": 150768284884,
+  "plan_guard_pass": true,
+  "plan_guard_run": 49016662430,
+  "plan_guard_job": 150768284806,
+  "observed": {
+    "status": "STATIC_MATCHED_CAMERA_EXTENT_FORMULA",
+    "axis_columns": [
+      "width",
+      "height"
+    ],
+    "getter_columns": [
+      "unadmitted",
+      "pixel_width",
+      "pixel_height",
+      "scaled_pixel_width",
+      "scaled_pixel_height"
+    ],
+    "operation_columns": [
+      "unadmitted",
+      "signed_division",
+      "arithmetic_right_shift"
+    ],
+    "scale_columns": [
+      "unadmitted",
+      "identity",
+      "half",
+      "quarter",
+      "eighth",
+      "sixteenth"
+    ],
+    "reason_columns": [
+      "admitted",
+      "root_not_expression",
+      "unresolved_operands",
+      "unsupported_operation_or_factor",
+      "unresolved_camera_getter",
+      "wrong_axis",
+      "non_dominating_or_cyclic"
+    ],
+    "getter_categories": [
+      1,
+      2
+    ],
+    "operation_categories": [
+      1,
+      1
+    ],
+    "scale_categories": [
+      2,
+      2
+    ],
+    "reason_categories": [
+      0,
+      0
+    ],
+    "admitted_axes": 2,
+    "matched_camera_dimension_basis": true,
+    "matched_scale": true,
+    "positive_input_domain_only": true,
+    "raw_private_names_or_values_exported": false,
+    "camera_receiver_identity_verified": false,
+    "runtime_dimensions_verified": false,
+    "source_asset_camera_viewport_verified": false,
+    "native_spatial_layout_verified": false,
+    "runtime_binding_verified": false,
+    "production": false,
+    "game": false,
+    "device": false,
+    "XAPK": false
+  },
+  "interpretation": "Downloaded ZIP size/SHA256 and four members checked locally. Both axes exact public Camera pixel dimension getters followed by signed division by two in the admitted positive domain. Same scale and basis does not authenticate the camera receiver or actual dimensions/viewport.",
+  "next": "Authenticate both getter receiver operands from the exact fixed-point states, track typed owner field/local/argument/return-site provenance and conditional field writer census; then join camera source scene/viewport metadata if admissible. No runtime receiver/viewport/layout inference.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
