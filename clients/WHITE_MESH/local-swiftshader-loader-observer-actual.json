@@ -1,0 +1,210 @@
+{
+  "schema": "wm02-local-swiftshader-loader-observer-v1",
+  "date": "2026-12-12",
+  "scope": "Actual unmodified authored indexed multiset observer loaded by Vulkan loader on separate authored SwiftShader raster; not exact Lavapipe C++ canary or original Android game",
+  "source": {
+    "path": "tools/white_mesh_batch/wm02_descriptor_calibration/local_swiftshader_loader_observer.py",
+    "git_blob": "edfb1d53411dd19e99e8a6929a7da3af08cf7c8c",
+    "sha256": "78c839708ffe67f1ec9fce3b21402475af07874a49dbac1e61227574eb45c166",
+    "bytes": 9497
+  },
+  "pins": {
+    "observer": {
+      "blob": "9c7c5a8f65c202729af75dd0dc956a2ecf9f81c0",
+      "sha256": "007547ff69c8ede7d2f50632a119f8fad4cbdff4afe07b7fa1a54c9e26b49dda",
+      "bytes": 25622
+    },
+    "tracker_blob": "392fd97183366689b2375874c33a7bafd55a08aa",
+    "partial_plan_blob": "fd1e8e0add22a8d1d32f1364523cba9b157d6c35",
+    "generator_blob": "eaa5bb20a03ddf51eeb667afce7cd9f9ec3dac76",
+    "generated_tracker_blob": "62f19ffc2585507f11c6b9b9695518836db4a506",
+    "base_blob": "0a9a66b09e3d8b60c27e154dfba23ffaf532d230",
+    "barrier_blob": "7a92848fe4fde23c6b6f649952f3b1fb35ec5b09",
+    "icd_sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+    "driver_sha256": "f91e503370930e033672174b847940da23cbd751efa083b60a3d8c0a70baa97c",
+    "validation_layer_sha256": "f95921ba6d01419339a8a199bbe055e327ae0cf409128f1416cc0a7bf945411d"
+  },
+  "headers": {
+    "upstream": "KhronosGroup/Vulkan-Headers v1.3.290",
+    "core_upstream_blob": "62b079c83bb1dc59092cf55287c5f08a7df80ffd",
+    "layer_upstream_blob": "19d88fce4bac25a66ced1cb79a909dd702d2ab88",
+    "core_subset_blob": "c9fb72974036c98525981a5b764f9bae05b9ce1c",
+    "core_subset_sha256": "ba16327f7c32e3c462b4bf3c85dfb3c45fb4f1c3002037fe08e6be8345378966",
+    "layer_subset_blob": "cda4be985b413d55364cccc5684a8eeecc529da4",
+    "layer_subset_sha256": "3dc357751a6bd24b08fb5e093e36b4d4ad3f75844c87626688595df6c419ba61",
+    "include_wrapper_blob": "64d722d99705be482ce9feda412a873553c75eb6",
+    "full_sdk": false,
+    "scope": "Linux x86_64 only, incomplete reduced declarations, exact local build dependencies; Apache-2.0 license and copyright notice included"
+  },
+  "build": {
+    "compiler": "g++ C++17",
+    "flags": [
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-fvisibility=hidden",
+      "-Wl,-Bsymbolic"
+    ],
+    "source_unchanged": true,
+    "generated_header_isolated": true,
+    "initial_compile_exports": [
+      "vkGetInstanceProcAddr",
+      "vkGetDeviceProcAddr",
+      "vkNegotiateLoaderLayerInterfaceVersion"
+    ],
+    "initial_compile_binary_sha256": "e2f857bebc27008c8bc495ef5add2cd31d30b7074fa37cdef5495e73eb2a14f5",
+    "final_processes_rebuilt_independently": true,
+    "initial_on_probe_passed": true
+  },
+  "actual": {
+    "off": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "validation_explicit": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "indexed_draws_per_process": 2,
+      "partial_binds_per_process": 3,
+      "readback_bytes_per_process": 64,
+      "observer_explicit": false,
+      "observer_library_mapped": false,
+      "capture_admitted": false,
+      "snapshot_bytes": 0,
+      "snapshot_sha256": null,
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "stdout_sha256": "d3011bed032c464d7e543de9da3209b3f992b730f9b380bac6601f6e709c871d"
+    },
+    "on": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "validation_explicit": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "indexed_draws_per_process": 2,
+      "partial_binds_per_process": 3,
+      "readback_bytes_per_process": 64,
+      "observer_explicit": true,
+      "observer_library_mapped": true,
+      "capture_admitted": true,
+      "snapshot_bytes": 64,
+      "snapshot_sha256": "2928022c3ed32413efff07cef0581907e305b012d168e7f121443d9a4bd31b2b",
+      "snapshot_matches_readback": true,
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "stdout_sha256": "6c652b2b16afa86c569dcd2345f0eac0a4596fe54e5b43e47176a51bf54d1529"
+    },
+    "shifted": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "validation_explicit": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "indexed_draws_per_process": 2,
+      "partial_binds_per_process": 3,
+      "readback_bytes_per_process": 64,
+      "observer_explicit": true,
+      "observer_library_mapped": true,
+      "capture_admitted": true,
+      "snapshot_bytes": 64,
+      "snapshot_sha256": "6df40486aeaba18b89fdf04f45abe8efcaf06f6ae81e06065e52b90db4f6a9b1",
+      "snapshot_matches_readback": true,
+      "readback_sha256": "491c5b204b6d30be8077864b80430e7fb6ba800b98391aa5a3696216f1d46705",
+      "retained_set_dynamic_offset_before": 4096,
+      "retained_set_dynamic_offset_after": 0,
+      "stdout_sha256": "0894d33f2c7a6c3c6b6577d1d36b5314a7973ee59b18d17a895389325d690736"
+    },
+    "excluded": {
+      "processes": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical_stdout": true,
+      "empty_stderr": true,
+      "validation_explicit": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "indexed_draws_per_process": 2,
+      "partial_binds_per_process": 3,
+      "readback_bytes_per_process": 64,
+      "observer_explicit": true,
+      "observer_library_mapped": true,
+      "capture_admitted": false,
+      "snapshot_bytes": 0,
+      "snapshot_sha256": null,
+      "readback_sha256": "af9e52a7aae7e117568ef8c9ff3517e278c95f45345a346b76ec84215d8cf776",
+      "stdout_sha256": "44481cccd80f766648831696730d002094857c016b78063bc4af9a474c61407c"
+    }
+  },
+  "totals": {
+    "final_processes": 8,
+    "successful_processes": 8,
+    "actual_indexed_draws": 16,
+    "actual_readback_bytes": 512,
+    "actual_observer_snapshot_bytes_matched": 256,
+    "partial_binds": 24
+  },
+  "order": {
+    "normal_snapshot_draw_major": [
+      3,
+      7,
+      5,
+      7
+    ],
+    "normal_raster_attachment_major": [
+      3,
+      5,
+      7,
+      7
+    ],
+    "shifted_snapshot_draw_major": [
+      3,
+      6,
+      5,
+      6
+    ],
+    "shifted_raster_attachment_major": [
+      3,
+      5,
+      6,
+      6
+    ],
+    "snapshot_reorder": [
+      0,
+      2,
+      1,
+      3
+    ]
+  },
+  "limitations": [
+    "Core validation explicit in all arms; no synchronization-validation feature or external SPIR-V validator claim.",
+    "Actual observer capture verified only for separate authored Python two-attachment, single-submit, coherent host fixture; not required exact C++ Lavapipe canary or general interception.",
+    "Linux x86_64 reduced header declarations are not full SDK or general ABI proof; use only in pinned test.",
+    "No original case2 values, case10 raster, Android, hardware GPU, game repair or XAPK.",
+    "No manual workflow activation or other branch changes."
+  ],
+  "owner_readonly": {
+    "run_id": 48940648929,
+    "job_id": 150524518588,
+    "head": "ad4a8d6a5d7ec8af99221d7567261bd7f0e90dbf",
+    "status": "in_progress",
+    "successful_steps": 18,
+    "active_step": 19,
+    "failed_steps": 0
+  },
+  "next": "Retain actual local layer result as distinct evidence; prioritize original runtime and exact required Lavapipe/Android gates; do not repeat equivalent authored runs without a new discriminator."
+}
