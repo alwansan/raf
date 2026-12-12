@@ -75,10 +75,21 @@ namespace RaftIndependentProof
             using(var a=AssemblyDefinition.ReadAssembly(consumer,resolver.Reader()))
             using(var output=new MemoryStream())
             {
-                RequireConstant(a);a.Write(output);
+                RequireConstant(a);
+                var reference=System.Linq.Enumerable.Single(a.MainModule.AssemblyReferences,x=>x.Name==Dependency);
+                string originalIdentity=reference.FullName;
+                byte[] originalToken=(byte[])reference.PublicKeyToken.Clone();
+                a.Write(output);
                 Need(output.Length>0,"serialize");
                 output.Position=0;
-                using(var b=AssemblyDefinition.ReadAssembly(output,resolver.Reader()))RequireConstant(b);
+                using(var b=AssemblyDefinition.ReadAssembly(output,resolver.Reader()))
+                {
+                    RequireConstant(b);
+                    var roundtrip=System.Linq.Enumerable.Single(b.MainModule.AssemblyReferences,x=>x.Name==Dependency);
+                    Need(roundtrip.FullName==originalIdentity &&
+                        System.Linq.Enumerable.SequenceEqual(roundtrip.PublicKeyToken,originalToken),
+                        "roundtrip_reference_identity");
+                }
             }
         }
         static byte[] Token(string path)
