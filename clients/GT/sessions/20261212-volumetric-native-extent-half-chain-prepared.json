@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_AUTHORED_CONTIGUOUS_HALF_TO_FULL_EXTENT",
+  "base": "d763b7e481af13a5a69d68ec39369edbc52d9ae1",
+  "prior_runs": [
+    49018726201,
+    49016662510,
+    49012604074,
+    49010387818
+  ],
+  "prior_receipt": "clients/GT/sessions/20261212-volumetric-managed-camera-scene-join-actual-49018726201.json",
+  "prior_receipt_blob": "5237e76b4b1b952209cb1fcf903baab1663a1c9d",
+  "runner_blob": "b26414ca2efcc425bd89c2a85abfa59dc588eb17",
+  "calibration_blob": "8bfbbab7903318bdbb241df19edea107bafef7af",
+  "independent_blob": "a737823653b15cc7d288de160d868773aae8e0d4",
+  "workflow_blob": "d219fa45969d2d1b5967c99dcfbe5af890113da0",
+  "camera_extents": [
+    [
+      16,
+      16
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      17,
+      13
+    ]
+  ],
+  "half_extents": [
+    [
+      8,
+      8
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      8,
+      6
+    ]
+  ],
+  "planned_runs": 24,
+  "planned_exact_half_components": 10240,
+  "planned_full_components_within_bound": 42816,
+  "planned_guard_regions": 120,
+  "scope": "Source-free full viewport render to half-sized RGBA16F, one contiguous image copy positive arm, reverse-row negative, full-size RGBA32F consumer normalized coordinates and horizontal flip, state perturbation, independently computed Fraction bilinear oracle including conservative odd-extent precision bound, raw repeat and guard checks. No synthetic gather or host re-upload. Actual original modules not executed.",
+  "actual_observed": false,
+  "local_compilation_performed": false,
+  "local_vulkan_available": false,
+  "ci_required": true,
+  "original_spatial_layout_verified": false,
+  "runtime_texture_binding_verified": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Check source-free full extent calibration, then adapt actual Pass3/12 linked stages to full coverage and native-scale coordinate contracts or record precise blocker; no inferred native layout."
+}

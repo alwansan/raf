@@ -1,0 +1,75 @@
+name: GT contiguous half to full resolution viewport calibration (NO ORIGINAL NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-volumetric-native-extent-half-chain.yml
+      - tools/gt_volumetric_unity/native_extent_half_chain/**
+permissions:
+  contents: read
+jobs:
+  authored-resident-chain:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_volumetric_unity/native_extent_half_chain/
+            /clients/GT/sessions/20261212-volumetric-managed-camera-scene-join-actual-49018726201.json
+            /clients/GT/sessions/20261212-volumetric-managed-shared-extent-actual-49016662510.json
+            /clients/GT/sessions/20261212-volumetric-compiled-shared-resident-chain-actual-49012604074.json
+            /clients/GT/sessions/20261212-volumetric-gpu-resident-half-chain-actual-49010387818.json
+      - name: Authenticate authored inputs and prior static slot receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/native_extent_half_chain/runner.cpp)" = b26414ca2efcc425bd89c2a85abfa59dc588eb17
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/native_extent_half_chain/calibrate.py)" = 8bfbbab7903318bdbb241df19edea107bafef7af
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-camera-scene-join-actual-49018726201.json)" = 5237e76b4b1b952209cb1fcf903baab1663a1c9d
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-managed-shared-extent-actual-49016662510.json)" = 160894d3bad7673d7374b431d8587141bfccfd3f
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-compiled-shared-resident-chain-actual-49012604074.json)" = 03da81d8a77f01f28f882420345f5c55dcc649a4
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261212-volumetric-gpu-resident-half-chain-actual-49010387818.json)" = 3d52924ac25eb2f642c211eeeb1ceb3d1c22f94f
+          test "$(git hash-object --no-filters -- tools/gt_volumetric_unity/native_extent_half_chain/independent.py)" = a737823653b15cc7d288de160d868773aae8e0d4
+          python3 -B -m py_compile tools/gt_volumetric_unity/native_extent_half_chain/calibrate.py
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers glslang-tools spirv-tools
+      - name: Draw copy and sample in one synchronized Vulkan submission per arm
+        run: |
+          set -euo pipefail
+          umask 077
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES" && test -s "$VK_DRIVER_FILES"
+          export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          unset VK_LAYER_PATH VK_INSTANCE_LAYERS
+          mkdir -m 700 "$RUNNER_TEMP/gt-resident-safe"
+          python3 -B tools/gt_volumetric_unity/native_extent_half_chain/calibrate.py --work "$RUNNER_TEMP/gt-resident-work" --output "$RUNNER_TEMP/gt-resident-safe/result.json"
+      - name: Independent Fraction oracle for every full extent pixel
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_volumetric_unity/native_extent_half_chain/independent.py --work "$RUNNER_TEMP/gt-resident-work" --output "$RUNNER_TEMP/gt-resident-safe/result.json"
+      - name: Remove all transient shader modules and raw readbacks
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-resident-work" tools/gt_volumetric_unity/native_extent_half_chain/__pycache__
+          test ! -e "$RUNNER_TEMP/gt-resident-work"
+          test ! -e tools/gt_volumetric_unity/native_extent_half_chain/__pycache__
+          echo GT_AUTHORED_GPU_RESIDENT_HALF_CHAIN_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-volumetric-authored-contiguous-half-to-full-extent
+          path: ${{ runner.temp }}/gt-resident-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

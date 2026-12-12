@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_ONE_ORIGINAL_CAMERA_FULL_VIEWPORT_NULL_TARGET",
+  "run": 49018726201,
+  "job": 150774955701,
+  "head": "d763b7e481af13a5a69d68ec39369edbc52d9ae1",
+  "conclusion": "success",
+  "artifact": 16635961556,
+  "artifact_size": 6215,
+  "artifact_digest": "sha256:62549452280832180dd59280427c4e627509428dd64682892e43b9b9430f1668",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "provider.json",
+    "field-writers.json",
+    "name-join.json",
+    "value-producers.json",
+    "camera-scene-join.json"
+  ],
+  "canonical_provider_digest": "sha256:940c652babece036c728a53445905603e63153ee81930dd9f7231c08ef890f3c",
+  "canonical_scene_join_digest": "sha256:da255e758ad48a8fa25ab615da6b9a0b40a4f04e542db86f59613f27e7fc9670",
+  "source_blob": "be72c7d9fb1a09221f8fabd1ec10a6b1ad50d0dd",
+  "audit_blob": "3e1cf90881c9931b23be2898a43b5b5ed680f7bd",
+  "workflow_blob": "4871f7e2849b2a985975e2d8bda11c3895407327",
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-managed-camera-scene-join-prepared.json",
+  "actual_observed": true,
+  "retained_controls_passed": 159,
+  "managed_controls_passed": 1,
+  "python_controls_passed": 13,
+  "exact_prior_replay_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 49018726193,
+  "runner_guard_job": 150774955672,
+  "plan_guard_pass": true,
+  "plan_guard_run": 49018726139,
+  "plan_guard_job": 150774955413,
+  "component_receiver": {
+    "status": "OBSERVED_COMPONENT_CAMERA_RECEIVER",
+    "admitted_owner_stores": 1,
+    "exact_this_getcomponent_stores": 1,
+    "stores_dominating_normal_returns": 1,
+    "private_type_tuple_staged": true,
+    "runtime_component_identity_verified": false,
+    "raw_private_names_or_values_exported": false
+  },
+  "observed": {
+    "XAPK": false,
+    "authenticated_asset_owners": 14,
+    "authenticated_scenes": 40,
+    "catalog_script_headers": 3828,
+    "catalog_script_tuple_matches": 1,
+    "device": false,
+    "enabled_columns": [
+      "unknown",
+      "disabled",
+      "enabled"
+    ],
+    "enabled_counts": [
+      0,
+      0,
+      1
+    ],
+    "exact_matching_behaviours": 1,
+    "exact_this_getcomponent_stores": 1,
+    "external_provider_scope_complete": false,
+    "game": false,
+    "local_script_tuple_matches": 0,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "mono_behaviour_headers": 64772,
+    "native_spatial_layout_verified": false,
+    "original_resource_contents_verified": false,
+    "owner_columns": [
+      "unresolved_owner",
+      "unverified_backlink",
+      "zero_camera",
+      "multiple_cameras",
+      "unverified_camera_backlink",
+      "one_exact_local_camera"
+    ],
+    "owner_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "private_names_ids_or_values_exported": false,
+    "production": false,
+    "rect_columns": [
+      "unknown",
+      "full_normalized",
+      "partial_normalized",
+      "other_finite"
+    ],
+    "rect_counts": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "runtime_component_identity_verified": false,
+    "runtime_dimensions_verified": false,
+    "runtime_viewport_verified": false,
+    "scenes_with_exact_local_camera": 1,
+    "scenes_with_matching_behaviours": 1,
+    "script_columns": [
+      "unknown_header",
+      "invalid_pointer",
+      "local_unresolved",
+      "external_unresolved",
+      "resolved_nonmatch",
+      "exact_match"
+    ],
+    "script_counts": [
+      0,
+      1,
+      0,
+      0,
+      64770,
+      1
+    ],
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged_scenes": 40,
+    "status": "OBSERVED_BOUNDED_SOURCE_CAMERA_SCENE_JOIN",
+    "target_columns": [
+      "unknown",
+      "null",
+      "nonnull_serialized"
+    ],
+    "target_counts": [
+      0,
+      1,
+      0
+    ],
+    "verified_scene_bytes": 233237972
+  },
+  "interpretation": "Locally downloaded ZIP bytes and all five JSON members verified. Managed exact this receiver and store dominance. 40 source scenes/233237972 bytes,14 owners/3828 MonoScript headers, one exact matching script and one same-GameObject bidirectional camera join, enabled/full normalized viewport/null target. 64772 behaviour headers, one invalid pointer and zero unresolved local/external among admitted pointers. Scope is only admitted 14 providers and 40 scenes; not a global absence or runtime camera/viewport claim.",
+  "next": "Calibrate a full contiguous half-resolution producer to full-resolution normalized viewport consumer, including odd camera dimensions and full image copy (no 64-pixel synthetic gather). Use independent spatial oracle, sentinel/guards, reverse-copy/UV perturbation, and pin the scene and extent proofs. Then admit actual Pass3/12 modules only with compatible full coverage and authenticated input/coordinate contracts.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
