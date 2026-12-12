@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_BILATERALBLUR_NORMAL_CFG_LOCAL_PROVENANCE",
+  "base_head": "040a75012980b72617848cd045510e08e157d40b",
+  "prior_run": 48980070814,
+  "prior_receipt_blob": "d05ab540d9f814fac474b52cdf7ff76e7696c2b8",
+  "retained_scanner_blob": "fe69858234366d8a04781ca549bc0d141a47af3e",
+  "scanner": "tools/gt_volumetric_managed_pass_local_flow/Program.cs",
+  "scanner_blob": "8048066e642f2504ff5272a769a11d72a4e47e5d",
+  "workflow": ".github/workflows/raft-gt-volumetric-managed-pass-local-flow.yml",
+  "planned_controls": 30,
+  "scope": "Replay exact prior whole Assembly-CSharp aggregate; 18 retained +12 normal CFG controls. One owner type, finite normal stack/local abstract values with exact same-site merges, reject EH, argument mutations, unsupported flow, stack inconsistency or budget; escaped local addresses unadmitted. Direct exact Shader.Find, typed local stores/loads, Material(Shader), this/static exact owner field store candidates, conditional field load identity, explicit int12 operand and Material origin vs conditional field vs unresolved. Report unadmitted methods, field store/address counts across module. No exceptional paths, runtime alias/field contents/receiver identity or interprocedural flow; no Unity or player.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

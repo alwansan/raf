@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-12",
+  "status": "ACTUAL_BILATERALBLUR_MANAGED_PASS_CONSUMER_LOCAL_STORE_OWNER_PASS12",
+  "run": 48980070814,
+  "job": 150650595069,
+  "head": "040a75012980b72617848cd045510e08e157d40b",
+  "conclusion": "success",
+  "artifact": 16619028613,
+  "artifact_size": 770,
+  "artifact_digest": "sha256:50c833aa13f9623612786ba9ee742cbeb8f4a8f26dcebf45d74fff679313cb00",
+  "artifact_digest_locally_verified": true,
+  "prepared_receipt": "clients/GT/sessions/20261212-volumetric-managed-pass-consumer-prepared.json",
+  "initial_checkout_blocked_run": 48979220134,
+  "source_blob": "fe69858234366d8a04781ca549bc0d141a47af3e",
+  "workflow_blob": "d1f4dc5fee5423785ed6e08abe76308a26b950fa",
+  "actual_observed": true,
+  "authored_controls_passed": 18,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_pass": true,
+  "runner_guard_run": 48980070874,
+  "runner_guard_job": 150650594955,
+  "plan_guard_pass": true,
+  "plan_guard_run": 48980070815,
+  "plan_guard_job": 150650594902,
+  "providers_read": 151,
+  "target_type_definition_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "observed": {
+    "status": "OBSERVED_BILATERALBLUR_MANAGED_PASS_CONSUMER",
+    "methods": 19512,
+    "bodies": 19118,
+    "instructions": 491490,
+    "target_literal_sites": 1,
+    "target_owner_types": 1,
+    "target_literal_methods": 1,
+    "exact_find_literal_arguments": 1,
+    "consumer_columns": [
+      "material_ctor",
+      "exact_field_store",
+      "local_store",
+      "return",
+      "discard",
+      "other",
+      "control_boundary"
+    ],
+    "shader_result_consumers": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "direct_material_constructor_sites": 0,
+    "direct_material_result_consumers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "shader_field_definitions": 0,
+    "shader_field_load_sites": 0,
+    "shader_field_adjacent_material_constructors": 0,
+    "shader_field_constructor_consumers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "material_field_definitions": 0,
+    "material_field_load_sites": 0,
+    "material_field_store_sites": 0,
+    "pass_api_columns": [
+      "material_set_pass",
+      "graphics_blit",
+      "command_buffer_blit"
+    ],
+    "pass_api_admitted_calls": [
+      15,
+      68,
+      37
+    ],
+    "pass_api_unadmitted_candidate_calls": 39,
+    "pass_literal_calls": [
+      9,
+      55,
+      28
+    ],
+    "pass12_literal_calls": [
+      0,
+      1,
+      0
+    ],
+    "pass_all_minus1_literal_calls": [
+      0,
+      0,
+      0
+    ],
+    "other_literal_pass_calls": [
+      9,
+      54,
+      28
+    ],
+    "owner_type_pass_calls": [
+      0,
+      9,
+      3
+    ],
+    "owner_type_pass12_literals": [
+      0,
+      1,
+      0
+    ],
+    "exact_field_operand_literal_pass_candidates": [
+      0,
+      0,
+      0
+    ],
+    "exact_field_operand_pass12_candidates": [
+      0,
+      0,
+      0
+    ],
+    "exact_field_operand_other_pass_candidates": [
+      0,
+      0,
+      0
+    ],
+    "actual_field_contents_verified": false,
+    "full_stack_dataflow_verified": false,
+    "method_signature_resolution_verified": false,
+    "runtime_pass_selection_verified": false,
+    "scene_association_verified": false,
+    "private_names_or_IL_exported": false,
+    "production": false,
+    "game": false,
+    "device": false,
+    "XAPK": false
+  },
+  "interpretation": "Downloaded exact 770-byte ZIP SHA256 verified in current container; provider.json parsed. One direct exact Shader.Find argument and immediate local store; no adjacent constructor/field. 12 owner-type pass calls (9 Graphics.Blit,3 CommandBuffer.Blit); one literal12 Graphics.Blit in same owner type, globally unique within admitted shapes. 39 unadmitted API candidate calls. No exact material field join, runtime selection or field content proof.",
+  "next": "Replay whole exact prior aggregate before bounded normal-CFG local provenance. Track same-site Shader.Find result through typed locals, branch merges and exact Material(Shader) constructors, this/static field store candidates and exact pass operands. Unknown or unsupported paths stay unadmitted; field-load identity separate from runtime content; no original assembly execution.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
