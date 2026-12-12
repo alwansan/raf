@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_NATIVE_ARRAY_EXPORT_V2",
+  "base": "38c9b68f1eeae206ff72a0d1dffdecda6299fb21",
+  "prior_run": 49032831228,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-mixed-array-storage-actual-49032831228.json",
+  "prior_receipt_blob": "092b3c1815972f2a5c429e999c4e4775f625a550",
+  "source_blob": "7dd8cc803c63e95e682fd511242314ee43ff4862",
+  "workflow_blob": "0f24c86ef1a9de19a08fee7e94e2cd8c1c2f4eaa",
+  "planned_new_controls": 11,
+  "scope": "Actual isolated AssetRipper native-array export with source scope all82 owners, exactly3 array providers1415227312B and4 engine/settings files. Other streams deliberately omitted, not complete game input or B46 rerun. Exact source stage using proven V2 native+typetree descriptor, same-read stream hashes, explicit inline bytes, private payload manifest. Same-instance all9 class187 native .asset target GUID/fileID exact, bounded single YAML document, all original72702656 BC3 bytes and 45 shape/54 sampler fields, exact all28 original Material property/UV/PPtr slots (20 refer populated inline array), zero external array streams in output if present. Prepare private Editor V2 JSON contract with all52 populated layers and original payload extent, no Editor execution. No PNG reencoding, source changes or private publication. Original production workflow untouched; result still required.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Check actual native export and source material join; if blocked on incomplete dependencies, classify exact safe reason and add only required original providers. If native parity holds, isolated Unity import/bundle acceptance and update legacy production verifier+Editor contract only with proved V2 semantics."
+}

@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_ALL_NINE_MIXED_SOURCE_ARRAYS_FULL_CPU_DECODER_PARITY",
+  "run": 49032831228,
+  "job": 150820637601,
+  "head": "38c9b68f1eeae206ff72a0d1dffdecda6299fb21",
+  "conclusion": "success",
+  "artifact": 16641966044,
+  "artifact_size": 696,
+  "artifact_digest": "sha256:a1a40711d308a5a88228d90b02fc8803e806e8e6c9d8dcc6637eaead3f4acee6",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "gt-p03-storage-safe.json"
+  ],
+  "canonical_observed_json_digest": "sha256:2b96103d0313f5ef283ac6469b5b9ab6431ddb42bea308406e1885d4f28f6f98",
+  "source_blob": "61fbd7294876c91aa4000a2066dd89a7e70b43ba",
+  "workflow_blob": "7d2046898bb71ea960f5aaa86910d73ce16b05b2",
+  "actual_observed": true,
+  "authored_controls_step_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_run": 49032831290,
+  "runner_guard_job": 150820637930,
+  "runner_guard_pass": true,
+  "plan_guard_run": 49032831269,
+  "plan_guard_job": 150820637816,
+  "plan_guard_pass": true,
+  "observed": {
+    "XAPK": false,
+    "all_source_bc3_mip_decoder_parity": true,
+    "all_source_storage_authenticated": true,
+    "authenticated_owner_bytes": 819595355,
+    "authenticated_owners": 82,
+    "decoder_counts": {
+      "lower_mips": 520,
+      "mips": 572,
+      "pixels": 72701252,
+      "raw_orientation": 116,
+      "top_layers": 52,
+      "vertical_flip": 456
+    },
+    "device_verified": false,
+    "export_png_parity_verified_in_this_run": false,
+    "format_counts": {
+      "100": 5,
+      "101": 4
+    },
+    "game": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "phase": "complete",
+    "private_stage_arrays": 9,
+    "private_stage_bytes": 72702656,
+    "production": false,
+    "selected_stream_provider_bytes": 1415227312,
+    "selected_stream_providers": 3,
+    "source_slice_order": {
+      "mip_major_exact": 0,
+      "slice_major_exact": 9
+    },
+    "source_top_layer_decoder_parity": true,
+    "status": "OBSERVED_P03_MIXED_SOURCE_ARRAY_STORAGE",
+    "storage_arrays": {
+      "inline": 1,
+      "stream": 8
+    },
+    "storage_layers": {
+      "inline": 2,
+      "stream": 50
+    },
+    "storage_payload_bytes": {
+      "inline": 2796256,
+      "stream": 69906400
+    },
+    "subresources_by_storage": {
+      "inline": 22,
+      "stream": 550
+    },
+    "unity_import_verified": false
+  },
+  "interpretation": "Downloaded exact 696-byte ZIP SHA256 verified in container, CRC and canonical JSON verified. All82 pristine serialized owners819595355B, 3 exact providers1415227312B, 8 streamed arrays50 layers69906400B and1 inline array2 layers2796256B, all9 and52 source top layers exact independent decoder slice-major, mip-major none. All572 original compressed subresources independently CPU-decoded with exact orientation-aware RGBA (116 same orientation,456 vertical flip), 520 lower mips and72701252 pixel coordinates. This is source-only decoder parity, not a comparison to Unity import, PNG, Android GPU, production or game in this run. Private stage and originals cleaned.",
+  "next": "Verify genuine native Class187 export in same-instance private project, all 72702656 original compressed bytes and source sampler fields, all28 source Material references including20 inline-array refs, and prepare a private V2 Editor contract; isolate export from production build.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
