@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_PASS3_PASS12_HOST_MEDIATED_CHAIN",
+  "base_head": "4638557ddfea295f8780c37cc9ab40f87e2edf26",
+  "prior_producer_run": 48999110890,
+  "prior_receipt_blob": "01bca36d8ef157edc9bd0388cfb2fc3223b535d1",
+  "prior_consumer_run": 48974551101,
+  "managed_producer_run": 48989869405,
+  "managed_allocation_run": 48987915189,
+  "source": "tools/gt_volumetric_unity/compiled_shared_pass3_pass12_host_chain.py",
+  "source_blob": "461d388f25283bd635c210ec842cec5d9add5826",
+  "workflow": ".github/workflows/raft-gt-volumetric-compiled-shared-pass3-pass12-host-chain.yml",
+  "workflow_blob": "8dc33a130ea0f3383cdc2a3b4e9359f6bf0f185d",
+  "planned_gather_texels": 64,
+  "planned_candidate_slots": [
+    0,
+    1
+  ],
+  "planned_producer_states": [
+    "fp32_zero",
+    "stress_fp32"
+  ],
+  "planned_consumer_formats": [
+    "VK_FORMAT_R16G16B16A16_SFLOAT",
+    "VK_FORMAT_R32G32B32A32_SFLOAT"
+  ],
+  "planned_comparison_rows": 8,
+  "planned_storage_control_rows": 8,
+  "planned_perturbation_rows": 8,
+  "planned_repeated_arms": 16,
+  "planned_consumer_cases": 56,
+  "scope": "PREPARED Pass3→Pass12 host-mediated producer-consumer diagnostic. Exact previous Pass23 half output48999110890 canonical and independent Pass12 raster48974551101 replay, managed48989869405/48987915189 pinned. Gather64 common finite written Pass3 half texels without clear sentinel, preserve raw half lanes, synthetic8x8 spatial remap explicitly NOT original layout; independent producer perturbation, both candidate slot hypotheses with injected Bilinear, half vs host-promoted FP32,8 cross/8 storage/8 perturbation metric rows,16 repeated arms,56 consumer cases. No shared slot identity, GPU-resident chain, original spatial layout, actual runtime or production/game/device/XAPK. Receipt sessions/20261212-volumetric-compiled-shared-pass3-pass12-host-chain-prepared.json. Actual CI required; G0–G6 open.",
+  "actual_observed": false,
+  "original_slot_mapping_verified": false,
+  "gpu_resident_chain_executed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
