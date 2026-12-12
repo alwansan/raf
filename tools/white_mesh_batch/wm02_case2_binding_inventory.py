@@ -162,6 +162,8 @@ def audit(packet,rp,actual,rows,files,parsed,entries,material,*,uniform_audit=No
                 q["texture_default_audit"]=dict(t,measurement_complete=True)
             except (ValueError,KeyError,TypeError,IndexError,OverflowError):
                 q["texture_default_audit"]=dict(measurement_complete=False,actual_default_texture_values_verified=False,actual_gpu_descriptor_values_verified=False,black_root_cause_verified=False,game_runtime=False)
+            from tools.white_mesh_batch import wm02_case2_sample_consumption as sample_consumption
+            q["sample_consumption_audit"]=sample_consumption.optional_census(matches[0][1],fm,slots,sig[1]["sampled_pairs"])
         result["uniform_metadata_audit"]=q
     return result
 
