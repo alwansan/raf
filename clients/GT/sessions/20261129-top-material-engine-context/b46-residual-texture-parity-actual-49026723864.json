@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_B46_FULL_SOURCE_TEXTURE_PARITY_AND_RESIDUAL_TARGETS",
+  "run": 49026723864,
+  "job": 150800881163,
+  "head": "382b7c486791cfbcd92827fc496dfe55c1914dbc",
+  "conclusion": "success",
+  "artifact": 16638918254,
+  "artifact_size": 3064,
+  "artifact_digest": "sha256:6c687b54411a1e7fd77c7d88ca4477a6d3ec7f38d45dd3539805a762ed17e53a",
+  "artifact_digest_locally_verified": true,
+  "artifact_members": [
+    "gt-b46-residual-safe.json",
+    "gt-b46-provenance-safe.json",
+    "gt-b46-provider-reexport-safe.json",
+    "gt-shared-texture-prestage-safe.json"
+  ],
+  "canonical_observed_json_digest": "sha256:3cdf4a7da64f4f6b0f18ec9c5864501af9081391d465924f20efe6f222b7ec11",
+  "canonical_prior_json_digest": "sha256:6866c8c7f215981533bc9bacbfc0d4ab14416934370f0b840c08dbf2d5b6ccc8",
+  "source_blob": "aba1666d9256b1c3e624e5dfa05e1bf46f2591a7",
+  "workflow_blob": "0622e7175384ec75ff4a0d836f202b4c9f4025d7",
+  "actual_observed": true,
+  "authored_controls_step_pass": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_run": 49026723849,
+  "runner_guard_job": 150800880810,
+  "runner_guard_pass": true,
+  "plan_guard_run": 49026723868,
+  "plan_guard_job": 150800880718,
+  "plan_guard_pass": true,
+  "observed": {
+    "XAPK": false,
+    "after_b46_result": "reference_target_not_verified_texture",
+    "after_missing_slots": 0,
+    "asset_install_performed": false,
+    "baseline_missing_slots": 563,
+    "capture_batches": 3,
+    "corrected_rgba_exact": 0,
+    "device": false,
+    "dual_decoder_counts": {
+      "exact": 283
+    },
+    "exact_full_rollback": true,
+    "format_usage_importer_pixel_groups": {
+      "10|0|0|exact|dual_exact": 172,
+      "12|0|0|exact|dual_exact": 55,
+      "12|3|1|rgb_and_alpha|dual_exact": 53,
+      "12|6|0|exact|dual_exact": 3
+    },
+    "full_b46_first_reason": "reference_target_not_verified_texture",
+    "game": false,
+    "global_external_distinct_targets": 1425,
+    "global_external_slots": 2121,
+    "global_failed_external_slots": 24,
+    "global_failed_external_targets": 5,
+    "global_failure_reasons": {
+      "reference_target_not_verified_texture": 24
+    },
+    "guard_relaxed": false,
+    "historical_selected_modes": {
+      "exact": 86,
+      "rgb_and_alpha": 38
+    },
+    "ordinary_repair_eligible": 0,
+    "original_identifiers_exported": false,
+    "original_other_class_slots": 4,
+    "original_payload_exported": false,
+    "original_provider_unchanged": true,
+    "other_class_target_states": {
+      "187|.png|4|canonical_class_fileid|reference_target_not_verified_texture": 4
+    },
+    "phase": "complete",
+    "pixel_modes": {
+      "exact": 230,
+      "rgb_and_alpha": 53
+    },
+    "planned_reversible_png_corrections": 0,
+    "prior_exact": true,
+    "production": false,
+    "protected_file_bytes_unchanged": true,
+    "reversible_png_corrections": 0,
+    "source_capture_bytes": 258244320,
+    "source_lower_mips_decoded": 2735,
+    "source_payloads_authenticated": 283,
+    "source_top_mips_decoded": 283,
+    "source_usage_counts": {
+      "0": 227,
+      "3": 53,
+      "6": 3
+    },
+    "status": "OBSERVED_B46_RESIDUAL_TEXTURE_PARITY",
+    "texture_targets": 283,
+    "unity_executed": false,
+    "white_mesh_repair_verified": false
+  },
+  "interpretation": "Downloaded ZIP SHA256, CRC and all four JSON canonical digests independently verified. All283 source BC chains captured258244320B; dual decoders exact283,2735 lower mip decodes. 230 top-mip PNG exact; remaining53 are BC3 original usage3/importer type1 normal maps with RGB and alpha differences. No ordinary candidate or file edits. Normal map runtime equivalence remains unverified; never treat raw RGB mismatch alone as defect. 2121 external slots,1425 distinct targets,24 failures at5 targets; original4 other-class slots are class187 PNG shape4 fileID18700000. Exact remaining five target classes not yet observed. B46 reference_target_not_verified_texture, no missing GUIDs.",
+  "next": "Same bounded re-export required (private data scrubbed). Rejoin 5 failed targets and every24 failing source Material/TexEnv edges, admit only class187 PNG exact source geometry and all populated top-mip layer pixels via SHA-pinned slice-major BC3 and independent UnityPy; no invented empty payload or layer. Change only exact flipbookRows/Columns in disposable export, retain GUID and all other bytes, rerun unchanged B46, exact rollback. If target not eligible, retain reason and do not relax guard.",
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_B46_ARRAY_GRID_META_ONLY_TRANSACTION",
+  "base": "382b7c486791cfbcd92827fc496dfe55c1914dbc",
+  "prior_run": 49026723864,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-residual-texture-parity-actual-49026723864.json",
+  "prior_receipt_blob": "ba930757857359c9d32d5e780d27848ffa3eb9ef",
+  "source_blob": "119049c47e6d87b87482d374c1b87a6bf368890c",
+  "workflow_blob": "b8e08ff720d10c22338f5b81049a1eb37232dc67",
+  "planned_authored_controls": 10,
+  "scope": "Exact prior one-provider re-export, no replay of full283 chain decode. Rejoin five failed physical targets and24 references, classify all and verify source Material/UV pointer exact before admission. Class187 shape4 PNG fileID18700000 only, authentic source dimensions, BC3 extent and same-read provider SHA/range, all source layers via prior slice-major decoder and independent UnityPy with globally consistent orientations. No zero/absent payload substitution. Correct only two decimal tokens in exact .meta byte sequence; retain all other bytes and Material pointers, full unchanged B46 and target deltas, exact full rollback. Stop safely on unsupported/absent/ambiguous target. No additional source provider acquisition or Unity.",
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "guard_relaxed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect actual remaining target classes, grid eligibility, unchanged B46 full pass or residual. If full pass, move to actual production-bound integration prerequisites and isolated Android normal-map sampling for53 source usage3; no raw normal PNG overwrite."
+}
