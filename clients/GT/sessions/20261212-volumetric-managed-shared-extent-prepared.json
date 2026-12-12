@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-12",
+  "status": "PREPARED_STATIC_CAMERA_EXTENT_FORMULA",
+  "base": "6935e8699584c69de797790aa25b438de417fd52",
+  "source_blob": "c1584a376e505cccffd3f46c0989e2e7d500300c",
+  "workflow_blob": "35f7f1691edd18f82dd64b9c3f8af66dd85f5503",
+  "prior_runs": [
+    48987915189,
+    48989869405,
+    49007369402,
+    49012604074
+  ],
+  "source_free_controls": 11,
+  "retained_controls": 138,
+  "scope": "Fixed-point final operand witness; public Camera getter signature uniqueness; signed division or arithmetic shift for positive camera dimension, bounded scale category; axis, dominance and cycle checks. Exact earlier allocation and resource partitions replayed. Unsupported or ambiguous formulas remain explicit.",
+  "actual_observed": false,
+  "local_compilation_performed": false,
+  "ci_required": true,
+  "camera_receiver_identity_verified": false,
+  "source_asset_camera_viewport_verified": false,
+  "runtime_dimensions_verified": false,
+  "native_spatial_layout_verified": false,
+  "runtime_binding_verified": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Read actual result; if both axes admit a matched formula, authenticate original camera receiver and camera source scene/viewport metadata. Otherwise identify the exact blocked category or pivot to independent P04/P05 without repeating resident gather."
+}
