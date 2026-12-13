@@ -72,7 +72,7 @@ def self_test():
         assert not classify(parse(good.replace("calls=1","calls=2"),run,p),b,d)["ui_effect_observed"]
     assert not baseline(parse(pre.replace("hit=true","hit=false"),run,p))
     assert not baseline(parse(pre.replace("321 322","322 322"),run,p))
-    print("RAFT_TRAFFIC_ANDROID_SELF_TEST cases=9")
+    print("RAFT_TRAFFIC_ANDROID_SELF_TEST cases=11")
 def trial(run,case,root,d):
     adb("shell","am","force-stop",PKG)
     if adb("shell","pm","clear",PKG).strip()!="Success" or pid() is not None:raise RuntimeError("clean_start_failed")
@@ -92,7 +92,7 @@ def trial(run,case,root,d):
         if q["malformed_count"]:break
         if not baseline(q):time.sleep(1);continue
         png=d/(case+".png");png.write_bytes(adb("exec-out","screencap","-p",timeout=15,binary=True))
-        if tuple(png_size(png))!=tuple(q["size"]) or pid()!=live or not focus():time.sleep(1);continue
+        if png_size(png)!=tuple(q["size"]) or pid()!=live or not focus():time.sleep(1);continue
         w,h=q["size"];point=(w//2,h//2);b=q["samples"][-1];break
     publish(dict(run_id=run,trial=case,ready=bool(point),malformed_count=preq["malformed_count"] if preq else None,fixture_only=True),root/(case+"-ready.json"),"RAFT_TRAFFIC_ANDROID_PRE")
     if point is None:return dict(case_pass=False,trial=case,first_unmet_gate="READY"),live
