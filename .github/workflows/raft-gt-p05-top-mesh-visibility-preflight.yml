@@ -164,6 +164,7 @@ jobs:
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-import-actual-49105171919.json' 'e466165a39a27e3f416f42b8ebfd97588ccff3df'
           check_pin 'scripts/gt_p05_top_weighted_residual_mesh_visibility.py' 'e0ce4159de0a46ab820d3465a57945b2f2cb14ff'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-visibility-failed-49118830377.json' '77cb405b6796a6821d771e876f74c95143755222'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-visibility-editor-preflight-actual-49122067420.json' '9da2c2f7a6fc39615d7cdcb599ab4789100c4b00'
           python3 -B -m scripts.gt_p05_top_mesh_visibility_preflight selftest
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
@@ -317,9 +318,10 @@ jobs:
           assert q["status"]=="OBSERVED_P05_TOP_MESH_VISIBILITY_PREFLIGHT" and 0<=q["readbacks_verified"]<=4
           assert all(not q[k] for k in ("original_mesh_tested","original_material_tested","original_runtime_cause_verified","full_export","production","game","device","XAPK"))
           if q["source_shader_admission_observed"]:
-              assert q["old_shader_guard_pass"]==all(x["loaded"] and x["supported"] and not x["hasError"] and x["errors"]==0 and x["passCount"]==3 and x["forwardBaseIndex"]==0 for x in (q["native_shader"],q["clone_shader"]))
+              assert q["old_shader_guard_pass"]==all(x["loaded"] and x["supported"] and not x["hasError"] and x["errors"]==0 and x["passCount"]==3 and x["exactCaseForwardBaseCount"]==1 and x["forwardBaseIndex"]==0 for x in (q["native_shader"],q["clone_shader"]))
+              assert q["independent_subshader_editor_forwardbase_zero_each"]==all(x["loaded"] and x["supported"] and not x["hasError"] and x["errors"]==0 and x["passCount"]==x["materialPassCount"]==3 and x["activeSubshaderIndex"]==0 and x["subshaderInspectionCompleted"] and x["editorInspectionCompleted"] and x["activeDataPassCount"]==3 and x["subshaderIdOrCaseFoldMatches"]==x["editorIdOrCaseFoldMatches"]==1 and x["subshaderForwardBaseIndex"]==x["editorForwardBaseIndex"]==0 for x in (q["native_shader"],q["clone_shader"]))
           if q["synthetic_direct_control_pass"]:
-              assert q["readbacks_verified"]==4 and q["direct_repeat_byte_exact"] and all(x["covered"]>=32 and x["white"]>=32 and x["magenta"]==0 for x in q["authored_readbacks"].values())
+              assert q["authored_single_pass_zero_admitted"] and q["readbacks_verified"]==4 and q["direct_repeat_byte_exact"] and all(x["covered"]>=32 and x["white"]>=32 and x["magenta"]==0 for x in q["authored_readbacks"].values())
           print("GT_P05_TOP_MESH_PREFLIGHT_INDEPENDENT_PASS")
           PY
       - name: Scrub source, private project, raw readbacks and logs

@@ -13,6 +13,9 @@ public static class MipImportValidation {
  [Serializable] sealed class ShaderInfo {
   public bool loaded,supported,hasError;
   public int passCount,materialPassCount,errors,forwardBaseCount,forwardBaseIndex=-1;
+  public int exactCaseForwardBaseCount,activeIdMatches,activeCaseFoldMatches,activeNoneCount,subshaderCount,activeSubshaderIndex=-1,activeDataPassCount,subshaderIdOrCaseFoldMatches,editorIdOrCaseFoldMatches;
+  public int subshaderForwardBaseIndex=-1,editorForwardBaseIndex=-1;
+  public bool subshaderInspectionCompleted,editorInspectionCompleted;
  }
  [Serializable] sealed class Receipt {
   public string unityVersion,requestSha256,phase="admission",failureType;
@@ -27,8 +30,37 @@ public static class MipImportValidation {
   v.supported=shader.isSupported;v.hasError=ShaderUtil.ShaderHasError(shader);
   v.errors=ShaderUtil.GetShaderMessages(shader).Count(x=>x.severity.ToString()=="Error");
   v.passCount=shader.passCount;Need(v.passCount>=0&&v.passCount<=64);
-  for(int i=0;i<v.passCount;i++)if(shader.FindPassTagValue(i,new ShaderTagId("LightMode")).name=="ForwardBase"){
-   if(v.forwardBaseIndex<0)v.forwardBaseIndex=i;v.forwardBaseCount++;
+  var key=new ShaderTagId("LightMode");var forward=new ShaderTagId("ForwardBase");
+  for(int i=0;i<v.passCount;i++){
+   var tag=shader.FindPassTagValue(i,key);
+   bool exact=String.Equals(tag.name,"ForwardBase",StringComparison.Ordinal);
+   bool folded=String.Equals(tag.name,"ForwardBase",StringComparison.OrdinalIgnoreCase);
+   bool sameId=tag==forward;
+   if(exact)v.exactCaseForwardBaseCount++;
+   if(sameId)v.activeIdMatches++;
+   if(folded)v.activeCaseFoldMatches++;
+   if(tag==ShaderTagId.none)v.activeNoneCount++;
+   if(sameId||folded){if(v.forwardBaseIndex<0)v.forwardBaseIndex=i;v.forwardBaseCount++;}
+  }
+  v.subshaderCount=shader.subshaderCount;Need(v.subshaderCount>=0&&v.subshaderCount<=64);
+  var data=ShaderUtil.GetShaderData(shader);v.activeSubshaderIndex=data.ActiveSubshaderIndex;
+  if(v.activeSubshaderIndex>=0&&v.activeSubshaderIndex<v.subshaderCount){
+   int n=shader.GetPassCountInSubshader(v.activeSubshaderIndex);Need(n>=0&&n<=64);
+   for(int i=0;i<n;i++){
+    var tag=shader.FindPassTagValue(v.activeSubshaderIndex,i,key);
+    if(tag==forward||String.Equals(tag.name,"ForwardBase",StringComparison.OrdinalIgnoreCase)){if(v.subshaderForwardBaseIndex<0)v.subshaderForwardBaseIndex=i;v.subshaderIdOrCaseFoldMatches++;}
+   }
+   v.subshaderInspectionCompleted=true;
+  }
+  var active=data.ActiveSubshader;
+  if(active!=null){
+   v.activeDataPassCount=active.PassCount;Need(v.activeDataPassCount>=0&&v.activeDataPassCount<=64);
+   for(int i=0;i<v.activeDataPassCount;i++){
+    var pass=active.GetPass(i);Need(pass!=null);
+    var tag=pass.FindTagValue(key);
+    if(tag==forward||String.Equals(tag.name,"ForwardBase",StringComparison.OrdinalIgnoreCase)){if(v.editorForwardBaseIndex<0)v.editorForwardBaseIndex=i;v.editorIdOrCaseFoldMatches++;}
+   }
+   v.editorInspectionCompleted=true;
   }
   if(v.supported){var m=new Material(shader);try{v.materialPassCount=m.passCount;}finally{UnityEngine.Object.DestroyImmediate(m);}}
   return v;
@@ -59,7 +91,7 @@ public static class MipImportValidation {
   r.phase="native_inspection";r.native=Inspect(AssetDatabase.LoadAssetAtPath<Shader>(q.nativePath));
   r.phase="clone_inspection";r.clone=Inspect(AssetDatabase.LoadAssetAtPath<Shader>(q.clonePath));r.sourceInspected=true;
   r.phase="marker_inspection";var sh=AssetDatabase.LoadAssetAtPath<Shader>(q.markerPath);r.marker=Inspect(sh);r.markerInspected=true;
-  Need(r.marker.loaded&&r.marker.supported&&!r.marker.hasError&&r.marker.errors==0&&r.marker.forwardBaseCount==1&&r.marker.forwardBaseIndex>=0&&r.marker.forwardBaseIndex<r.marker.materialPassCount);
+  Need(r.marker.loaded&&r.marker.supported&&!r.marker.hasError&&r.marker.errors==0&&r.marker.passCount==1&&r.marker.materialPassCount==1);
   r.phase="scene";EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
   var go=GameObject.CreatePrimitive(PrimitiveType.Cube);var mesh=go.GetComponent<MeshFilter>().sharedMesh;var renderer=go.GetComponent<MeshRenderer>();
   var mat=new Material(sh);renderer.sharedMaterial=mat;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
@@ -69,8 +101,8 @@ public static class MipImportValidation {
   try{
    r.phase="draw";renderer.enabled=false;Draw(c,target,read,Path.Combine(output,"clear.rgba"),r);
    renderer.enabled=true;Draw(c,target,read,Path.Combine(output,"auto.rgba"),r);renderer.enabled=false;
-   Direct(c,target,read,Path.Combine(output,"direct.rgba"),r,mesh,go.transform.localToWorldMatrix,mat,r.marker.forwardBaseIndex);
-   Direct(c,target,read,Path.Combine(output,"direct2.rgba"),r,mesh,go.transform.localToWorldMatrix,mat,r.marker.forwardBaseIndex);
+   Direct(c,target,read,Path.Combine(output,"direct.rgba"),r,mesh,go.transform.localToWorldMatrix,mat,0);
+   Direct(c,target,read,Path.Combine(output,"direct2.rgba"),r,mesh,go.transform.localToWorldMatrix,mat,0);
   }finally{c.targetTexture=null;target.Release();UnityEngine.Object.DestroyImmediate(target);UnityEngine.Object.DestroyImmediate(read);UnityEngine.Object.DestroyImmediate(mat);UnityEngine.Object.DestroyImmediate(go);UnityEngine.Object.DestroyImmediate(camObj);}
   Need(r.draws==4);r.phase="complete";r.complete=true;
  }

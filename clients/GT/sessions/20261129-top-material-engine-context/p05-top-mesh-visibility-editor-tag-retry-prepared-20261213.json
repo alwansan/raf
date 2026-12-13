@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_MESH_VISIBILITY_TAG_INSPECTION_RETRY",
+  "base": "31f45bd518ff08d3bac419314f49e5fe39f7560a",
+  "prior_run": 49122067420,
+  "prior_receipt_blob": "9da2c2f7a6fc39615d7cdcb599ab4789100c4b00",
+  "scope": "Actual preflight proved the exact-case active pass tag guard false even for authored one-pass ForwardBase marker. Correct diagnostic only: independently report exact-case, ShaderTagId equality, ordinal-ignore-case, explicit active SubShader and ShaderUtil.GetShaderData ActiveSubshader pass tag observations and count consistency. Authored marker direct pass index 0 admitted independently by exact authored single-pass bytes plus actual supported passCount=materialPassCount=1, not tag predicate. Retain numeric readbacks and exact repeats before private cleanup. No native shader or HLSL edit; no full export, original Mesh/Material, runtime or game proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

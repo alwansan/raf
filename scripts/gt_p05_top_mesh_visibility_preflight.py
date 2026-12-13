@@ -7,6 +7,7 @@ import argparse,contextlib,hashlib,json,os,re,shutil,stat
 from pathlib import Path
 
 FAILED=Path("clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-visibility-failed-49118830377.json")
+TAG_FAILURE=Path("clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-visibility-editor-preflight-actual-49122067420.json")
 NAME=Path("clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-original-name-unity-actual-49104221101.json")
 EDITOR=Path("android-port/Experiments/GT/Editor/P05TopMeshVisibilityPreflight.cs")
 ARMS=("clear","auto","direct","direct2")
@@ -37,6 +38,8 @@ def prior():
     r=json.loads(FAILED.read_text());n=json.loads(NAME.read_text());q=n["observed"]
     need(r["run"]==49118830377 and r["conclusion"]=="failure" and r["failed_step"]==17 and r["editor_exit_code"]==2 and r["source_stage"]["all_source_hlsl_blocks_identical"] and not r["editor_readbacks_verified"],"failed_receipt")
     need(n["run"]==49104221101 and n["conclusion"]=="success" and n["independent_aggregate_pass"] and n["cleanup_pass"] and q["original_name_compile_verified"] and q["declaration_only_module_parity"],"native_receipt")
+    t=json.loads(TAG_FAILURE.read_text());o=t["observed"]
+    need(t["run"]==49122067420 and t["conclusion"]=="failure" and t["independent_aggregate_pass"] and t["cleanup_pass"] and o["phase"]=="marker_inspection" and o["failure_type"]=="InvalidOperationException" and o["readbacks_verified"]==0 and not o["old_shader_guard_pass"] and all(x["loaded"] and x["supported"] and x["errors"]==0 and x["forwardBaseCount"]==0 for x in (o["native_shader"],o["clone_shader"],o["authored_marker_shader"])),"tag_failure_receipt")
     return q["source_stage"]
 def stage(a):
     from scripts import gt_p05_top_weighted_residual_original_name_unity as native
@@ -55,7 +58,7 @@ def stage(a):
     req=dict(nativePath="Assets/GTNative0.shader",clonePath="Assets/GTVisibilityStateControl.shader",markerPath="Assets/GTVisibilityAuthoredControl.shader",width=SIZE,height=SIZE)
     rawreq=json.dumps(req,sort_keys=True,separators=(",",":")).encode();(a.project/"GTVisibilityPreflightRequest.json").write_bytes(rawreq)
     (a.project/"ProjectSettings/ProjectSettings.asset").write_text("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  serializedVersion: 26\n  m_ActiveColorSpace: 1\n")
-    return dict(status="STAGED_P05_TOP_MESH_VISIBILITY_PREFLIGHT",prior_failed_run=49118830377,prior_native_run=49104221101,exact_native_stage_replay=True,original_native_sha256=digest(raw),clone_sha256=digest(clone),marker_sha256=digest(marker.read_bytes()),request_sha256=digest(rawreq),all_source_hlsl_blocks_identical=True,expected_prior_guard_pass_count=3,expected_forwardbase_index=0,authored_geometry_only=True,full_export=False,game=False,device=False,XAPK=False,production=False)
+    return dict(status="STAGED_P05_TOP_MESH_VISIBILITY_PREFLIGHT",prior_failed_run=49118830377,prior_native_run=49104221101,exact_native_stage_replay=True,original_native_sha256=digest(raw),clone_sha256=digest(clone),marker_sha256=digest(marker.read_bytes()),request_sha256=digest(rawreq),all_source_hlsl_blocks_identical=True,expected_prior_guard_pass_count=3,expected_forwardbase_index=0,prior_tag_guard_failure_run=49122067420,marker_explicit_pass_zero_admitted_by_authored_single_pass=True,authored_geometry_only=True,full_export=False,game=False,device=False,XAPK=False,production=False)
 def read_private(root,relative,maximum):
     p=root/relative
     if not p.exists():return None
@@ -64,12 +67,21 @@ def read_private(root,relative,maximum):
     return p.read_bytes()
 def inspect_shader(q):
     need(isinstance(q,dict),"shader_receipt")
-    keys=("loaded","supported","hasError")
+    keys=("loaded","supported","hasError","subshaderInspectionCompleted","editorInspectionCompleted")
+    counts=("passCount","materialPassCount","errors","forwardBaseCount","exactCaseForwardBaseCount","activeIdMatches","activeCaseFoldMatches","activeNoneCount","subshaderCount","activeDataPassCount","subshaderIdOrCaseFoldMatches","editorIdOrCaseFoldMatches")
+    indices=("forwardBaseIndex","activeSubshaderIndex","subshaderForwardBaseIndex","editorForwardBaseIndex")
     need(all(type(q.get(k)) is bool for k in keys),"shader_booleans")
-    need(all(type(q.get(k)) is int and 0<=q[k]<=4096 for k in ("passCount","materialPassCount","errors","forwardBaseCount")),"shader_counts")
-    need(type(q.get("forwardBaseIndex")) is int and -1<=q["forwardBaseIndex"]<max(1,q["passCount"]) and q["forwardBaseCount"]<=q["passCount"],"shader_pass")
-    need((q["forwardBaseIndex"]==-1)==(q["forwardBaseCount"]==0),"shader_tag")
-    return {k:q[k] for k in (*keys,"passCount","materialPassCount","errors","forwardBaseCount","forwardBaseIndex")}
+    need(all(type(q.get(k)) is int and 0<=q[k]<=4096 for k in counts),"shader_counts")
+    need(all(type(q.get(k)) is int and -1<=q[k]<=4096 for k in indices),"shader_indices")
+    need(q["forwardBaseCount"]<=q["passCount"] and q["exactCaseForwardBaseCount"]<=q["activeCaseFoldMatches"]<=q["forwardBaseCount"] and q["activeIdMatches"]<=q["forwardBaseCount"] and q["activeNoneCount"]<=q["passCount"],"active_tag_counts")
+    need(q["forwardBaseCount"]<=q["activeIdMatches"]+q["activeCaseFoldMatches"],"active_tag_union")
+    for c,i,b in (("forwardBaseCount","forwardBaseIndex",q["passCount"]),("subshaderIdOrCaseFoldMatches","subshaderForwardBaseIndex",64),("editorIdOrCaseFoldMatches","editorForwardBaseIndex",q["activeDataPassCount"])):
+        need(q[c]<=b and -1<=q[i]<max(1,b) and (q[i]==-1)==(q[c]==0),"shader_tag")
+    need(q["activeSubshaderIndex"]<q["subshaderCount"] or not q["subshaderInspectionCompleted"],"active_subshader")
+    return {k:q[k] for k in (*keys,*counts,*indices)}
+
+def lane_confirmed(q):
+    return bool(q["loaded"] and q["supported"] and not q["hasError"] and q["errors"]==0 and q["passCount"]==q["materialPassCount"]==3 and q["activeSubshaderIndex"]==0 and q["subshaderInspectionCompleted"] and q["editorInspectionCompleted"] and q["activeDataPassCount"]==3 and q["subshaderIdOrCaseFoldMatches"]==q["editorIdOrCaseFoldMatches"]==1 and q["subshaderForwardBaseIndex"]==q["editorForwardBaseIndex"]==0)
 def coverage(a,b):
     need(len(a)==len(b)==SIZE*SIZE*4,"readback_extent")
     covered=white=magenta=0
@@ -102,9 +114,12 @@ def verify(a):
     if r.get("sourceInspected") is True:
         native=inspect_shader(r["native"]);clone=inspect_shader(r["clone"])
         result.update(source_shader_admission_observed=True,native_shader=native,clone_shader=clone)
-        result["old_shader_guard_pass"]=all(x["loaded"] and x["supported"] and not x["hasError"] and x["errors"]==0 and x["passCount"]==3 and x["forwardBaseIndex"]==0 for x in (native,clone))
-        result["unique_forwardbase_pass_each"]=all(x["forwardBaseCount"]==1 and x["forwardBaseIndex"]<x["materialPassCount"] for x in (native,clone))
-    if r.get("markerInspected") is True:result["authored_marker_shader"]=inspect_shader(r["marker"])
+        result["old_shader_guard_pass"]=all(x["loaded"] and x["supported"] and not x["hasError"] and x["errors"]==0 and x["passCount"]==3 and x["exactCaseForwardBaseCount"]==1 and x["forwardBaseIndex"]==0 for x in (native,clone))
+        result["unique_forwardbase_pass_each"]=all(x["forwardBaseCount"]==1 and 0<=x["forwardBaseIndex"]<x["materialPassCount"] for x in (native,clone))
+        result["independent_subshader_editor_forwardbase_zero_each"]=all(lane_confirmed(x) for x in (native,clone))
+    if r.get("markerInspected") is True:
+        result["authored_marker_shader"]=inspect_shader(r["marker"])
+        m=result["authored_marker_shader"];result["authored_single_pass_zero_admitted"]=bool(m["loaded"] and m["supported"] and not m["hasError"] and m["errors"]==0 and m["passCount"]==m["materialPassCount"]==1)
     reads={k:read_private(a.project,"ProbeResults/"+k+".rgba",SIZE*SIZE*4) for k in ARMS}
     present=sum(x is not None for x in reads.values());result["readbacks_verified"]=present
     need(type(r["draws"]) is int and 0<=r["draws"]<=4 and present==r["draws"],"readback_population")
@@ -136,7 +151,7 @@ def main():
         if a.uid is not None:os.chown(a.out,a.uid,a.gid);os.chmod(a.out,0o600)
         print("GT_P05_TOP_MESH_PREFLIGHT_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        allowed={"failed_receipt","native_receipt","native_stage_replay","native_shader_sha","editor_population","private_file","private_extent","shader_receipt","shader_booleans","shader_counts","shader_pass","shader_tag","readback_extent","stage_receipt","request_sha","shader_path","shader_bytes","editor_identity","readback_population","complete_scope","output_path"}
+        allowed={"failed_receipt","native_receipt","tag_failure_receipt","native_stage_replay","native_shader_sha","editor_population","private_file","private_extent","shader_receipt","shader_booleans","shader_counts","shader_indices","active_tag_counts","active_tag_union","active_subshader","shader_pass","shader_tag","readback_extent","stage_receipt","request_sha","shader_path","shader_bytes","editor_identity","readback_population","complete_scope","output_path"}
         print("GT_P05_TOP_MESH_PREFLIGHT_BLOCKED phase="+a.mode+" type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified"))
         raise SystemExit(2)
 if __name__=="__main__":main()
