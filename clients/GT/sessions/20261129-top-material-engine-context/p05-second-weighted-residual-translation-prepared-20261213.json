@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SECOND_WEIGHTED_RESIDUAL_PRIVATE_TRANSLATION",
+  "base": "faa1794336146d7a628c1a6974ef98d198688a61",
+  "rank": 2,
+  "prior_ranking_run": 49078007504,
+  "rank1_raw_install_run": 49092055701,
+  "rank1_property_join_run": 49093056883,
+  "parallel_rank1_material_values_run": 49094044349,
+  "parallel_rank1_at_observation": "step11 full export in progress after steps1-10 success",
+  "expected_source_materials": 5,
+  "expected_scene_slots": 1772,
+  "expected_all_owner_slots": 1772,
+  "expected_source_passes": 4,
+  "expected_source_stage_slots": 74,
+  "scope": "Distinct second exact source candidate; private stage translation only. Unique weighted historical-name/raw-shape cohort, source graph replay, no same-export GUID or current post-restorer recount.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
