@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_THIRD_NATIVE_ORIGINAL_NAME",
+  "base": "1b4af310ac6ae31ad2d52ff577550d45e23c15d1",
+  "prior_named_pairs_run": 49116713934,
+  "prior_receipt_blob": "9cd16fc00af2f697af3beba051d3849094fc6642",
+  "helper_pins": 76,
+  "scope": "Single private source replay; construct 41 routes from exact 74 original serialized stage records and 8 projected fragment reuse candidates. Native arm retains original shader declaration and real public keyword masks; only project a ShadowCaster constant unknown bit if authenticated as present in all four masks and projection bijective. Neutral control uses explicit diagnostic selectors and same source bodies. Unity Android Vulkan AssetBundles, independently compare 82 debug-stripped module sets and exact four-pass route sets. No original serialized keyword identity or runtime admission, material installation or device/game.",
+  "expected": {
+    "routes": [
+      16,
+      13,
+      8,
+      4
+    ],
+    "combined_entrypoints": 82,
+    "source_material_documents": 1,
+    "scene_slots": 919
+  },
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
