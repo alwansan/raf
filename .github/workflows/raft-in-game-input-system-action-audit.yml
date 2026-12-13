@@ -35,10 +35,11 @@ jobs:
           test "$(git hash-object "$p/module-runtime-49122350630-1.json")" = db977679bd283fe890649a60c9f4fff4547910d0
           test "$(git hash-object "$p/original-module-inventory-49124426504-1.json")" = 526184db89fb93718c55677ff7b10d027d3fa12f
           test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAudit.cs")" = 1e503eefac3abf1453bbb2f67103f8b3e591f7df
-          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAuditProbe.cs")" = 13b8501e9440de9e7a966f6981203c0ae01aa06c
+          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAuditProbe.cs")" = c6f84b68d9b23cbafbc63afe5b1cd5ba900d432d
           test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
           test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
           test "$(git hash-object "$p/input-system-action-49138080376-1.json")" = 357bc594c9279e4143aaa228219948c9dbbfbc42
+          test "$(git hash-object "$p/input-system-action-49139153323-1.json")" = 2a7225531bf7d8ff2af6a48aea5b296366253bd1
           python3 -B "$p/editor_diagnostics.py" --self-test
           bash -n "$p/private_canary_editor.sh"
           python3 -B - <<'PY'
@@ -63,7 +64,11 @@ jobs:
           f=json.loads((p/'input-system-action-49138080376-1.json').read_text())
           assert f['conclusion']=='failure' and not f['receipt']['editor_exit_zero'] and f['receipt']['observed_control_count']==0
           assert not f['interpretation']['root_cause_confirmed']
-          print('RAFT_INPUT_ACTION_PRIOR exact_receipts=true original_rebuild=false failure_diagnostics_added=true')
+          f2=json.loads((p/'input-system-action-49139153323-1.json').read_text())
+          d=f2['markers']['RAFT_INPUT_ACTION_FAILURE_DIAGNOSTIC']
+          assert f2['run_id']==49139153323 and f2['conclusion']=='failure'
+          assert d['authored_compiler_locations']==[dict(code='CS0104',column=21,count=2,known_symbols=['PackageInfo'],line=32,source='PROBE')]
+          print('RAFT_INPUT_ACTION_PRIOR exact_receipts=true original_rebuild=false failure_diagnostics_added=true package_info_qualified=true')
           PY
       - name: Prepare authored editor-only project and pinned private wrapper
         run: |
