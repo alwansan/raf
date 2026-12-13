@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_WEIGHTED_RESIDUAL_ORPHAN_PROJECTION",
+  "base": "975b34f8c7a865ca93b7b9f33369b5947a71a481",
+  "prior_unity_run": 49083101570,
+  "prior_named_route_run": 49082132310,
+  "parallel_same_export_run": 49084754602,
+  "parallel_same_export_job": 150987529112,
+  "parallel_same_export_observed_step": [
+    12
+  ],
+  "parallel_same_export_not_restarted": true,
+  "scope": "Authenticate the exact same private highest-weight source object using existing source-only graph replay; inventory all D3D11 records independently, compare eight vertex-only permutations against same-pass, same-bucket/tier fragment variants by exact/nearest one-bit subset; validate original DXBC varying registers/types/read masks and compile only unique compatible explicit candidate pairs. Preserve all orphans, independent blocked runtime plan; no new stage synthesis, no full-stage translation repeat, no runtime scope claim or production.",
+  "expected_source_pairs": [
+    8,
+    5,
+    8
+  ],
+  "expected_orphans": [
+    8,
+    0,
+    0
+  ],
+  "expected_source_stage_slots": 50,
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
