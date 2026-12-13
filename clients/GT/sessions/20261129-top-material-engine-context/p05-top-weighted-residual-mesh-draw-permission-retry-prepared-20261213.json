@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_MESH_DRAW_PRIVATE_HANDOFF_RETRY",
+  "base": "7a35f660562be7cc207eade18ff847a8de9a84e9",
+  "prior_failed_run": 49110916373,
+  "prior_failed_receipt_blob": "d244167b3839f69f857c7088a9918a7d7809b1f4",
+  "parallel_rank2_raw_install_run": 49113738043,
+  "parallel_rank2_status_at_observation": "in_progress",
+  "source_stage_preserved": true,
+  "change": "Workflow only: after isolated Unity finishes, authenticate stage request SHA; permit only exact 12 readbacks, editor receipt, request and 19 declared asset paths. Reject nonregular files, symlinks, hardlinks, path traversal and incorrect RGBA extents. Transfer ownership to host runner with mode 0600/0700, no broad chmod, do not expose private Unity logs. Existing independent pixel verifier, source stage, editor probe, camera/lighting and thresholds unchanged.",
+  "expected": {
+    "readbacks": 12,
+    "views": 3,
+    "staged_assets": 19,
+    "vertex_count": 10648,
+    "index_count": 15972
+  },
+  "exact_unreadable_path_verified": false,
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -158,6 +158,7 @@ jobs:
           check_pin 'scripts/gt_p05_top_weighted_residual_material_import.py' '87ca8ce8b122bca7a9a208d455443f7cd4718cb9'
           check_pin 'scripts/gt_verify_original_mesh_export.py' '77e6a626ac9542b6704ac1a46bc454ba7983e2bf'
           check_pin 'tools/gt_top_engine_mip_import/private-editor.sh' '445200bdb79aa8f2c7c43e9416b386e4263e0e88'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-draw-failed-49110916373.json' 'd244167b3839f69f857c7088a9918a7d7809b1f4'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-import-actual-49105171919.json' 'e466165a39a27e3f416f42b8ebfd97588ccff3df'
           python3 -B -m scripts.gt_p05_top_weighted_residual_mesh_draw selftest
           sudo apt-get update -qq
@@ -441,6 +442,70 @@ jobs:
         id: import_verify
         run: |
           set -euo pipefail
+          # The private Unity wrapper retains umask 077. Transfer only the
+          # authenticated readback inputs to this runner, never broaden access.
+          # No source asset content or verifier/threshold is modified.
+          sudo -n python3 -B - "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" "$(id -u)" "$(id -g)" "$RUNNER_TEMP/gt-p05-mesh-draw-stage-safe.json" <<'PY'
+          import hashlib,json,os,stat,sys
+          from pathlib import Path,PurePosixPath
+          phase="root"
+          try:
+              root=Path(sys.argv[1]);uid,gid=map(int,sys.argv[2:4]);stage=Path(sys.argv[4])
+              assert root.is_absolute() and root.name=="gt-p05-mesh-draw-project" and root.resolve(strict=True)==root and uid>0
+              directories={root};files={}
+              def check_dir(p):
+                  st=p.lstat()
+                  assert stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode)
+                  directories.add(p)
+              check_dir(root)
+              def record(relative,maximum,exact=None,required=True):
+                  rel=PurePosixPath(relative)
+                  assert type(relative) is str and relative==rel.as_posix() and not rel.is_absolute() and all(x not in (".","..","") for x in rel.parts) and "\\" not in relative
+                  p=root
+                  for component in rel.parts[:-1]:
+                      p=p/component
+                      if not p.exists() and not p.is_symlink() and not required:return None
+                      check_dir(p)
+                  p=root.joinpath(*rel.parts)
+                  if not p.exists() and not p.is_symlink() and not required:return None
+                  st=p.lstat()
+                  assert stat.S_ISREG(st.st_mode) and st.st_nlink==1 and 0<st.st_size<=maximum
+                  if exact is not None:assert st.st_size==exact
+                  assert p not in files
+                  files[p]=st.st_size
+                  return p
+              phase="request"
+              request=record("GTMeshDrawRequest.json",1024*1024)
+              s=json.loads(stage.read_text())
+              raw=request.read_bytes()
+              assert s["status"]=="STAGED_P05_TOP_ORIGINAL_MESH_DRAW" and hashlib.sha256(raw).hexdigest()==s["request_sha256"]
+              q=json.loads(raw)
+              assert q["width"]==q["height"]==192 and len(q["files"])==19
+              phase="readbacks"
+              record("ProbeResults/gt-mesh-draw.json",1024*1024)
+              for i in range(3):
+                  for arm in ("clear","a","b","a2"):
+                      record("ProbeResults/view-%d-%s.rgba"%(i,arm),192*192*4,192*192*4)
+              phase="staged_assets"
+              assets=[f["path"] for f in q["files"]]
+              assert len(set(assets))==19
+              for path in assets:
+                  assert PurePosixPath(path).parts[0]=="Assets"
+                  record(path,256*1024*1024,required=False)
+              phase="private_handoff"
+              # Apply ownership/mode to allowlist entries only. All readers remain
+              # runner-private; never chmod the whole tree or private Unity logs.
+              for p in sorted(directories,key=lambda x:len(x.parts)):
+                  os.chown(p,uid,gid,follow_symlinks=False);os.chmod(p,0o700)
+              for p,size in files.items():
+                  os.chown(p,uid,gid,follow_symlinks=False);os.chmod(p,0o600)
+                  st=p.lstat()
+                  assert st.st_uid==uid and st.st_gid==gid and stat.S_IMODE(st.st_mode)==0o600 and st.st_size==size
+              print("GT_P05_MESH_DRAW_PRIVATE_HANDOFF_PASS readbacks=12 files=%d"%(len(files),))
+          except Exception as e:
+              print("GT_P05_MESH_DRAW_PRIVATE_HANDOFF_BLOCKED phase="+phase+" type="+type(e).__name__)
+              raise SystemExit(2)
+          PY
           python3 -B -m scripts.gt_p05_top_weighted_residual_mesh_draw verify --probe "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" --staged "$RUNNER_TEMP/gt-p05-mesh-draw-stage-safe.json" --out "$RUNNER_TEMP/gt-p05-mesh-draw-safe.json"
           python3 -B - <<'PY'
           import json,os
