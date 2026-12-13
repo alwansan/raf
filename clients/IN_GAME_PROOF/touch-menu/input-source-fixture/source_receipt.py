@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 from clients.IN_GAME_PROOF.guest_receipt import LINE,RUN
-from clients.IN_GAME_PROOF.touch_menu_receipt import focus_exact
+from clients.IN_GAME_PROOF.touch_menu_receipt import FOCUS
 
 PKG="com.alwansan.raft.sourcefixture"
 COMP=PKG+"/.SourceActivity"
@@ -124,7 +124,13 @@ def self_test():
     assert not os_match(post,post,xy,"MOUSE",500)["android_recent_source_exact"]
     assert not os_match(pre,post.replace("00002002","00001002"),xy,"MOUSE",500)["android_recent_source_exact"]
     assert not os_match(pre,post.replace("age=50ms","age=8000ms"),xy,"MOUSE",500)["android_recent_source_exact"]
-    print("RAFT_SOURCE_FIXTURE_SELF_TEST cases=14")
+    focused="  mCurrentFocus=Window{123abc u0 "+PKG+"/.SourceActivity}\n"
+    assert fixture_focus_exact(focused)
+    assert not fixture_focus_exact(focused.replace(PKG,"com.alwansan.raft.androidtest"))
+    assert not fixture_focus_exact(focused+focused)
+    assert not fixture_focus_exact("  mCurrentFocus=null\n")
+    assert not fixture_focus_exact(focused.replace("u0 ","u10 "))
+    print("RAFT_SOURCE_FIXTURE_SELF_TEST cases=19")
 
 def adb(*args,timeout=20):
     p=subprocess.run(ADB+list(args),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
@@ -138,8 +144,15 @@ def pid():
     if p.returncode!=0 or not re.fullmatch(r"[1-9][0-9]*",s):raise RuntimeError("pid_query_failed")
     return int(s)
 
+def fixture_focus_exact(text):
+    # Shared game/Unity helper whitelists only androidtest and proofcanary.
+    # This independent native fixture admits exactly its own package, never
+    # broadens the original game's foreground gate.
+    fields=[x for x in text.splitlines() if x.strip().startswith("mCurrentFocus=")]
+    return len(fields)==1 and FOCUS.findall(text)==[PKG]
+
 def focus():
-    return focus_exact(adb("shell","dumpsys","window",timeout=12),PKG)
+    return fixture_focus_exact(adb("shell","dumpsys","window",timeout=12))
 
 def digest(path):
     with path.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
@@ -152,13 +165,28 @@ def trial(run,case,root):
     launch=adb("shell","am","start","-W","-n",COMP,"--es","run",run,"--es","trial",case,timeout=35)
     if not re.search(r"(?m)^Status: ok\s*$",launch):raise RuntimeError("launch_failed")
     d=time.monotonic()+40;p=None;point=None
+    stats=dict(run_id=run,trial=case,samples=0,pid_samples=0,focus_samples=0,
+        ready_peak=0,motion_peak=0,click_peak=0,malformed_peak=0,
+        stable_ready=False,dispatch_attempts=0,fixture_only=True,original_game=False)
+    live=None
     while time.monotonic()<d:
         p=pid()
-        if p and focus():
+        stats["samples"]+=1
+        if p:
+            stats["pid_samples"]+=1
+            if live is None:live=p
+            if live!=p:break
+            focused=focus()
+            stats["focus_samples"]+=int(focused)
             log=adb("logcat","-d","-v","threadtime")
             r,m,c,b,_=parse(log,run,case,p)
-            if len(r)==1 and not(m or c or b) and pid()==p:point=r[0][:2];break
+            for key,value in (("ready_peak",len(r)),("motion_peak",len(m)),("click_peak",len(c)),("malformed_peak",b)):
+                stats[key]=max(stats[key],value)
+            if focused and len(r)==1 and not(m or c or b) and pid()==p:
+                point=r[0][:2];stats["stable_ready"]=True;break
         time.sleep(.3)
+    (root/(case+"-readiness.json")).write_text(json.dumps(stats,sort_keys=True)+"\n")
+    print("RAFT_SOURCE_READINESS "+json.dumps(stats,sort_keys=True),flush=True)
     if point is None:raise RuntimeError("no_clean_ready_point")
     if not (0<point[0]<10000 and 0<point[1]<10000):raise RuntimeError("point_bound")
     before=adb("shell","dumpsys","input")
