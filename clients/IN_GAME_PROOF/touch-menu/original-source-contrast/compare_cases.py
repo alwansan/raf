@@ -29,13 +29,23 @@ def contrast(t,m,pt,pm,tt,mt,op,om,coords_t,coords_m,local,case_rc):
         and all(x.get("source_witness_admitted") and x.get("continuous_history_admitted") and x.get("android_source_transport_admitted")
             and x.get("original_game") and not x.get("physical_device_tested") for x in (t,m)))
     phases=bool(admitted and same_baseline and t.get("expected_unity_phases") and m.get("unity_mouse_without_touch"))
-    touch_negative=bool(phases and t.get("receiver_entries")==0 and t.get("other_receiver_entries")==0
+    touch_negative_independent=bool(t.get("source_witness_admitted") and t.get("continuous_history_admitted")
+        and t.get("android_source_transport_admitted") and t.get("expected_unity_phases")
+        and t.get("receiver_entries")==0 and t.get("other_receiver_entries")==0
         and t.get("after_samples")==6 and not t.get("ui_state_changed") and not t.get("target_scene_observed"))
+    touch_negative=bool(phases and touch_negative_independent)
+    mouse_coobserved=bool(admitted and same_baseline and m.get("unity_mouse_same_frame_edges")
+        and m.get("exact_unity_edge_pair_observed") and not m.get("unity_mouse_without_touch"))
+    both_edges=bool(phases or (mouse_coobserved and t.get("expected_unity_phases")))
     mouse_positive=bool(phases and m.get("exact_receiver_after_release") and m.get("receiver_entries")==1
         and m.get("other_receiver_entries")==0 and m.get("ui_state_changed") and m.get("after_samples",0)>=1)
     return dict(same_original_apk_obb_helper=exact_bytes,same_display_dimensions=same_dimensions,same_button_point=same_point,
         same_pre_input_ui_state=same_idle,same_unity_baseline=same_baseline,separate_clean_avds=bool(pt.get("clean_avd") and pm.get("clean_avd")),
-        source_comparison_admitted=admitted,both_unity_phases_admitted=phases,touch_no_effect_six_samples=touch_negative,
+        source_comparison_admitted=admitted,both_unity_phases_admitted=phases,
+        both_unity_edge_pairs_observed=both_edges,mouse_same_frame_edges_observed=mouse_coobserved,
+        mouse_same_frame_after_flags_entry_and_effect=bool(mouse_coobserved and m.get("exact_receiver_after_observed_edge_flags")
+            and m.get("receiver_entries")==1 and m.get("other_receiver_entries")==0 and m.get("ui_state_changed") and m.get("after_samples",0)>=1),
+        touch_no_effect_independently_verified=touch_negative_independent,touch_no_effect_six_samples=touch_negative,
         mouse_exact_entry_and_ui_effect=mouse_positive,mouse_only_response_observed=bool(touch_negative and mouse_positive),
         touch_unity_phases=bool(t.get("expected_unity_phases")),mouse_unity_phases=bool(m.get("unity_mouse_without_touch")),
         touch_receiver_entries=t.get("receiver_entries"),mouse_receiver_entries=m.get("receiver_entries"),
@@ -71,7 +81,15 @@ def self_test():
     assert not check(1,dict(m,unity_mouse_without_touch=False))["both_unity_phases_admitted"]
     assert not check(0,dict(t,baseline=dict(selectable=13)))["both_unity_phases_admitted"]
     assert not check()["white_mesh_repair_verified"]
-    print("RAFT_ORIGINAL_SOURCE_COMPARISON_SELF_TEST cases=12")
+    same=dict(m,unity_mouse_without_touch=False,unity_mouse_same_frame_edges=True,
+        exact_unity_edge_pair_observed=True,exact_receiver_after_release=False,exact_receiver_after_observed_edge_flags=True)
+    z=check(1,same)
+    assert z["source_comparison_admitted"] and z["both_unity_edge_pairs_observed"] and z["mouse_same_frame_edges_observed"]
+    assert z["mouse_same_frame_after_flags_entry_and_effect"] and not z["both_unity_phases_admitted"] and not z["mouse_only_response_observed"]
+    rejected=check(1,dict(m,source_witness_admitted=False))
+    assert rejected["touch_no_effect_independently_verified"] and not rejected["source_comparison_admitted"]
+    assert not check(1,dict(same,exact_unity_edge_pair_observed=False))["mouse_same_frame_edges_observed"]
+    print("RAFT_ORIGINAL_SOURCE_COMPARISON_SELF_TEST cases=15")
 
 def main():
     run=os.environ["WM01_LAYOUT_RUN_ID"]
