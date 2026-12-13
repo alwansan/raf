@@ -134,6 +134,13 @@ jobs:
           lfs: false
           fetch-depth: 1
           persist-credentials: true
+      - name: Verify admitted P03 V2 source and private native wiring before original acquisition
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/gt-p03-v2-venv"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -m pip install --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -m scripts.gt_p03_production_v2_integration --phase preflight
       - name: Run synthetic code-overlay tests before touching original data
         run: |
           python3 -m unittest discover -s tests -p test_w1_export_material_shaders.py -v
@@ -442,13 +449,21 @@ jobs:
             --private-export-trace "$RUNNER_TEMP/private-export-lineage.json" \
             --project "$RUNNER_TEMP/project/ExportedProject" \
             --out "$RUNNER_TEMP/gt-native-material-colors.json"
-          python3 -m scripts.gt_write_unity_array_import_contract \
-            --original-source "$original_owners" \
-            --native-stream-source "$RUNNER_TEMP/input/Raft_Data" \
-            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+          # V2 uses the admitted exact original payloads, including inline Class187.
+          # Keep the source-bound whole-tree audit and the Editor contract private.
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_split_source_bridge \
+            --source "$original_owners" \
+            --stream-source "$RUNNER_TEMP/input/Raft_Data" \
+            --original-settings "$RUNNER_TEMP/input/Raft_Data/globalgamemanagers" \
+            --checkout "$GITHUB_WORKSPACE/zip2-original" \
             --trace "$RUNNER_TEMP/private-export-lineage.json" \
             --project "$RUNNER_TEMP/project/ExportedProject" \
-            --report "$RUNNER_TEMP/gt-native-unity-array-import-contract.json"
+            --out "$RUNNER_TEMP/gt-native-p03-split-v2-safe.json"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_production_v2_integration --phase bind \
+            --project "$RUNNER_TEMP/project/ExportedProject" \
+            --report "$RUNNER_TEMP/gt-native-p03-split-v2-safe.json" \
+            --snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json"
+          rm -f "$RUNNER_TEMP/gt-p03-split-source-private.log"
           test -s "$RUNNER_TEMP/project/ExportedProject/Assets/Editor/RaftAndroid/GTOriginalArrayImportContract.json"
           # Compare all original Mesh buffers and layout with the same export.
           python3 -m scripts.gt_verify_original_mesh_export \
@@ -494,7 +509,7 @@ jobs:
             ${{ runner.temp }}/gt-native-mesh-export-geometry.json
             ${{ runner.temp }}/gt-native-material-colors.json
             ${{ runner.temp }}/gt-native-original-external-texture-links.json
-            ${{ runner.temp }}/gt-native-unity-array-import-contract.json
+            ${{ runner.temp }}/gt-native-p03-split-v2-safe.json
           if-no-files-found: ignore
           retention-days: 7
       - name: B04 restore original Linear color space in transient exported PlayerSettings
@@ -4140,6 +4155,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/project/ExportedProject/Assets/Editor/RaftAndroid"
           cp android-port/Editor/*.cs "$RUNNER_TEMP/project/ExportedProject/Assets/Editor/RaftAndroid/"
           cp android-port/Recovery/PropertyTextures/*.cs "$RUNNER_TEMP/project/ExportedProject/Assets/Editor/RaftAndroid/"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_production_v2_integration --phase stage \
+            --project "$RUNNER_TEMP/project/ExportedProject" \
+            --snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json"
       - name: Validate reconstructed editor project structure and GUID references
         shell: bash
         run: |
@@ -4200,6 +4218,9 @@ jobs:
           python3 -m scripts.b11_restore_original_color_gamuts \
             --original "$RUNNER_TEMP/input/Raft_Data/globalgamemanagers" \
             --project "$GITHUB_WORKSPACE/unity-candidate"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_production_v2_integration --phase verify \
+            --project "$GITHUB_WORKSPACE/unity-candidate" \
+            --snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json"
           du -sh "$GITHUB_WORKSPACE/unity-candidate"
           df -h /
       - name: T5 attest final native Android runtime source bytes (read-only)

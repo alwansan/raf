@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_SUPPLEMENTAL_SHADER_PROVIDER_BOUNDARY_PASS",
+  "run": 49066220336,
+  "job": 150929153122,
+  "head": "f48833ce2cb44c898421b1968d593a94e60538b2",
+  "conclusion": "success",
+  "artifact": 16655104720,
+  "artifact_bytes": 1055,
+  "artifact_api_sha256": "sha256:4b0a598145db7855ef2ad45549ce50e4961386180180eea2e7fcd28ab71a05a7",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "canonical_observed_json_digest": "sha256:4421d70dcda38d4651d4104889680d42cde9c6c0cb9a6479819b27e06bd8e61f",
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard_run": 49066220459,
+  "observed": {
+    "XAPK": false,
+    "authenticated_owner_bytes": 819595355,
+    "authenticated_owners": 82,
+    "device": false,
+    "full_export_executed": false,
+    "game": false,
+    "graph": {
+      "all_original_shaders": 165,
+      "all_shader_edges": {
+        "fallback_name_unresolved": 46,
+        "fallback_unique_name_candidate": 6,
+        "named_dependency_unique_name_candidate": 5,
+        "pointer_dependency_field_present": 165,
+        "shader_pointer_exact_external_owner": 3,
+        "shader_pointer_exact_local": 7,
+        "shader_pointer_external_owner_unresolved": 88
+      },
+      "candidate_closure_edges": {
+        "fallback_name_unresolved": 1,
+        "fallback_unique_name_candidate": 4,
+        "named_dependency_unique_name_candidate": 4,
+        "pointer_dependency_field_present": 9,
+        "shader_pointer_exact_local": 4,
+        "shader_pointer_external_owner_unresolved": 10
+      },
+      "duplicate_name_groups": 1,
+      "exact_closure_edges": {
+        "fallback_name_unresolved": 1,
+        "fallback_unique_name_candidate": 4,
+        "named_dependency_unique_name_candidate": 4,
+        "pointer_dependency_field_present": 9,
+        "shader_pointer_exact_local": 4,
+        "shader_pointer_external_owner_unresolved": 10
+      },
+      "extra_name_only_candidate_shaders": 0,
+      "named_identity_promoted_to_exact": false,
+      "pointer_closure_shaders": 9,
+      "pointer_plus_unique_name_candidate_closure_shaders": 9,
+      "root_pointer_self_edges": 0,
+      "root_shader_edges": {
+        "fallback_name_unresolved": 1,
+        "fallback_unique_name_candidate": 4,
+        "named_dependency_unique_name_candidate": 4,
+        "pointer_dependency_field_present": 5,
+        "shader_pointer_exact_local": 4,
+        "shader_pointer_external_owner_unresolved": 6
+      },
+      "root_shaders": 5,
+      "shader_dependency_runtime_verified": false,
+      "unique_name_candidate_edges": 7,
+      "unique_pointer_edges": 10,
+      "unique_shader_names": 163
+    },
+    "material_shader_pointer_resolved": 1540,
+    "material_shader_pointer_unresolved": 16,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_source_unchanged": true,
+    "phase": "complete",
+    "prior_graph_replay_except_invalid_name_count": true,
+    "production": false,
+    "source_array_materials": 24,
+    "source_array_shader_roots": 5,
+    "source_array_slots": 28,
+    "source_arrays": 9,
+    "source_materials": 1556,
+    "source_only": true,
+    "source_root_passes": 20,
+    "source_root_stage_slots": 874,
+    "source_root_unique_programs": 450,
+    "source_shader_roots_program_census_exact": true,
+    "status": "OBSERVED_P03_ORIGINAL_SHADER_DEPENDENCY_GRAPH",
+    "supplemental_provider_boundary": {
+      "aliases_promoted_to_exact": false,
+      "all_dependency_rows": {
+        "exact_path_shader_object": 88
+      },
+      "closure_dependency_rows": {
+        "exact_path_shader_object": 10
+      },
+      "native_runtime_resolution_verified": false,
+      "provider_bytes": 7683792,
+      "provider_count": 3,
+      "provider_object_counts": [
+        19,
+        54,
+        85
+      ],
+      "provider_shader_counts": [
+        0,
+        6,
+        54
+      ],
+      "root_dependency_rows": {
+        "exact_path_shader_object": 6
+      },
+      "supplemental_edges_added_to_prior_closure": false,
+      "unresolved_material_shader_rows": {
+        "exact_path_shader_object": 2,
+        "name_only_candidate_shader_object": 14
+      }
+    },
+    "unity_executed": false
+  },
+  "actual_observed": true,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "limitation": "88 exact path + Shader-class PathID matches, not native engine binding or recursively resolved supplemental dependency graph. 14 material aliases remain name-only candidates; 2 exact path matches. Old 82-owner closure retained. Corrected actual shader name count 163. 49066188054 superseded; not accepted as corrected proof."
+}

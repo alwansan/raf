@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "status": "WIRED_P03_PRODUCTION_V2_STATIC_CONTROLS_PENDING",
+  "base": "f48833ce2cb44c898421b1968d593a94e60538b2",
+  "prior_policy": 49064482259,
+  "prior_graph": 49066220336,
+  "prior_policy_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-production-shaped-array-policy-bundle-actual-49064482259.json",
+  "prior_policy_receipt_blob": "4a951bf2392961c800fe6a8c6c5f912b3d7c2c0d",
+  "prior_graph_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json",
+  "prior_graph_receipt_blob": "c7163b323f26dbf26070a364244e073197f1301e",
+  "prior_workflow_blob": "0309ad01ca7fe77587ff85355c830c485f631aa4",
+  "scope": "Actual production source wiring on authorized branch, no native request file change or build. Existing early V1 writer replaced by admitted split-source V2 and whole-tree check, exact prior aggregate; isolated pinned dependency venv, private source contract snapshot; unchanged shared AndroidNativeBuild and V1 for other lanes, exact two reversible call edits only on disposable production project; pre-policy and final post-SaveAssets guard, exact final staged copy verification. Source-free CI tests only, full final game Unity import not verified. No global anisotropy policy change.",
+  "actual_observed": false,
+  "production_source_wired": true,
+  "production_workflow_executed": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
