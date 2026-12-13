@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_THIRD_SOURCE_MATERIAL_PROPERTY_STAGE_JOIN",
+  "base": "3a6fa1a5e7802e9726bb2be9fa99aaf3a0129876",
+  "prior_run": 49118830308,
+  "prior_receipt_blob": "49d18e79419cfb0d4a45bed6c32b17a3e07d086f",
+  "helper_pins": 92,
+  "expected": {
+    "source_materials": 1,
+    "scene_slots": 919,
+    "all_owner_slots": 923,
+    "authored_properties": 13,
+    "stage_records": 74,
+    "per_pass_stage_records": [
+      24,
+      26,
+      16,
+      8
+    ]
+  },
+  "scope": "Replay byte-exact previously compiled native original-name/explicit candidate and source rank3 identity. Independently join one original source material's saved families and texture null/bound state to all 13 original declarations and 74 named source stage records, partition every texture/sampler/uniform occurrence and both shader declaration/default sets. Decode serialized material keyword/disabled-pass state separately, classify unsupported legacy schema without guessing, compare only projected pass keyword sets. No full export or runtime/visual inference; does not interfere with active mesh or pending rank2 full-export work.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
