@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_SAME_EXPORT_PREFLIGHT_PIN_FAILURE_RETRY_PREPARED",
+  "run": 49083993415,
+  "job": 150985113203,
+  "head": "88a200ed4749a05d41de8af903ae16dac2b734c2",
+  "conclusion": "failure",
+  "failed_step": 3,
+  "observed_exit_code": 1,
+  "artifact": null,
+  "pin_audit": {
+    "checked": 53,
+    "matching": 52,
+    "mismatch": {
+      "path": "scripts/gt_material_route_keyword_state.py",
+      "expected": "41acaf172defa25aa7324e8de5f1f1740ac68e",
+      "actual": "41acaf172defa25aa7324e8de5f1f1f1740ac68e"
+    },
+    "actual_helper_blob_verified": true
+  },
+  "cause": "Authored expected helper SHA had 38 characters instead of exact 40-character Git blob SHA; immutable committed tree comparison isolated the sole mismatched pin. Original source acquisition/export and keyword audit skipped.",
+  "repair": "Correct the truncated hash to the actual unchanged previously reviewed helper SHA; verify all 53 expected values against the immutable tree. Add fail-closed explicit path/expected/actual diagnostic for every authored pin; no weakened guard, helper, source or audit change.",
+  "cleanup_pass": true,
+  "prior_unity_run": 49083101570,
+  "prior_unity_pass_retained": true,
+  "runner_guard_run": 49083993358,
+  "plan_guard_run": 49083993351,
+  "source_acquisition": false,
+  "export_executed": false,
+  "selected_material_join_observed": false,
+  "retry_ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

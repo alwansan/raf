@@ -35,60 +35,76 @@ jobs:
       - name: Pin actual prior receipts and exact native export and guard dependencies
         run: |
           set -euo pipefail
+          check_pin() {
+            local path="$1" expected="$2" actual
+            if [[ ! "$expected" =~ ^[0-9a-f]{40}$ ]]; then
+              printf 'GT_PIN_INVALID_LENGTH path=%s\n' "$path"
+              return 1
+            fi
+            if ! actual="$(git hash-object --no-filters -- "$path")"; then
+              printf 'GT_PIN_READ_FAILED path=%s\n' "$path"
+              return 1
+            fi
+            if [ "$actual" != "$expected" ]; then
+              printf 'GT_PIN_MISMATCH path=%s expected=%s actual=%s\n' "$path" "$expected" "$actual"
+              return 1
+            fi
+          }
           python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
-          test "$(git hash-object --no-filters -- scripts/gt_p03_full_native_export_audit.py)" = 7ebb5a38b1846f90e6df56ca7023250ebb148516
-          test "$(git hash-object --no-filters -- scripts/gt_p03_source_bound_b46.py)" = e42c936478dc5e172021486d525fcf9caa7bc773
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-source-bound-b46-traversal-actual-49051656881.json)" = ee333141c209a844c8b7ec228796e6b22132a645
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-material-slot-import-actual-49050704587.json)" = c347ecbbbebfcca52058f9e1e8da611fdea8c62c
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-mixed-array-storage-actual-49032831228.json)" = 092b3c1815972f2a5c429e999c4e4775f625a550
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-unity-array-linear-bundle-actual-49036846739.json)" = 7c6c33373f3439f43449e6f679f893f68ca61f75
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-b46-targets-actual-49037673301.json)" = 779fc61055c346e20370df7b9535e8e93d3b5d5f
-          test "$(git hash-object --no-filters -- scripts/gt_verify_original_native_array_export_v2.py)" = 7dd8cc803c63e95e682fd511242314ee43ff4862
-          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
-          test "$(git hash-object --no-filters -- scripts/gt_verify_native_array_mips.py)" = af73d466bf124202d2d331d8a7da23401d27b460
-          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
-          test "$(git hash-object --no-filters -- scripts/gt_full_original_export_texenvs.py)" = 537252b3d9b949c6bfe2ae2797cf6a4a4923fab8
-          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
-          test "$(git hash-object --no-filters -- scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
-          test "$(git hash-object --no-filters -- scripts/gt_native_array_contract_v2.py)" = 9c3cdcb1de33d866c363c1c5e49ab0ac97143eae
-          test "$(git hash-object --no-filters -- scripts/gt_p03_native_array_b46_target_probe.py)" = 5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98
-          test "$(git hash-object --no-filters -- scripts/gt_p03_private_unity_array_probe.py)" = 8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e
-          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
-          test "$(git hash-object --no-filters -- scripts/gt_zip2_export_resources.py)" = 3b1f047b99686d6fe1c12f506c071f2d45d344e9
-          test "$(git hash-object --no-filters -- scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
-          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
-          test "$(git hash-object --no-filters -- scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
-          test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
-          test "$(git hash-object --no-filters -- scripts/b04_restore_original_color_settings.py)" = ada921dc53b667f531e6787f38ae6bc97ea4171f
-          test "$(git hash-object --no-filters -- scripts/probe_w2_color_space_settings.py)" = 417193c4ca05c33331ceeb81009c328777e3b783
-          test "$(git hash-object --no-filters -- scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
-          test "$(git hash-object --no-filters -- android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
-          test "$(git hash-object --no-filters -- android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
-          test "$(git hash-object --no-filters -- android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
-          test "$(git hash-object --no-filters -- scripts/gt_p03_split_source_bridge.py)" = 13c8e28d197d5427231e37cb1436f051da64bbbb
-          test "$(git hash-object --no-filters -- scripts/fetch_verified_mesh_ranges.py)" = 1cf9241dc66a6ddb850f95b9b7aa59882d384566
-          test "$(git hash-object --no-filters -- scripts/inline_verified_mesh_ranges.py)" = c5aba062fecf29ca0f681b7055961ccbb60a45ba
-          test "$(git hash-object --no-filters -- scripts/audit_original_mesh_positions.py)" = 460eaf143834e65076d8009c8f133989cda2f190
-          test "$(git hash-object --no-filters -- config/mesh-stream-ranges.json)" = 1f5c1bc39490c037583553615e6d7c31570a7eb5
-          test "$(git hash-object --no-filters -- scripts/gt_patch_bc3_export_decoder.py)" = d38b8c698cbc834a499cb5457edf86112064ccdc
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json)" = 0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-production-shaped-array-policy-bundle-actual-49064482259.json)" = 4a951bf2392961c800fe6a8c6c5f912b3d7c2c0d
-          test "$(git hash-object --no-filters -- scripts/gt_p03_shader_dependency_graph.py)" = 756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab
-          test "$(git hash-object --no-filters -- scripts/verify_export_lineage.py)" = e1304ef81abfa2c8c9e33c5509d68c75e743dd12
-          test "$(git hash-object --no-filters -- scripts/gt_p05_original_renderer_shader_fanout.py)" = 7967afd305483b9353b2a018070cd981387b412e
-          test "$(git hash-object --no-filters -- scripts/gt_p05_full_original_shader_program_census.py)" = f6ff14321231a4acc55d342f1e7beff0d1c67216
-          test "$(git hash-object --no-filters -- scripts/gt_p03_supplemental_material_export_join.py)" = 13438f52269458be7b16f71f9d769d4cbdc33bb3
-          test "$(git hash-object --no-filters -- scripts/t3_audit_exported_material_programs.py)" = add696ec8bc1f480cce805bf00f10644d189b872
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-supplemental-material-same-export-join-actual-49068686716.json)" = ebefa1f7ed084509b3749cb58ae41c26fcae310b
-          test "$(git hash-object --no-filters -- scripts/gt_p05_weighted_same_export_shader_priority.py)" = a8736b49cdf38704eff6f62fb2da85d120a2439f
-          test "$(git hash-object --no-filters -- scripts/gt_p05_historical_post23_weighted_residual.py)" = 8c67c22371209b812ff1d35e6103205e39c63c93
-          test "$(git hash-object --no-filters -- scripts/gt_p05_top_weighted_residual_translation.py)" = 109f5924b773a7c0dc441aa054316b2da2e377df
-          test "$(git hash-object --no-filters -- scripts/b43_material_keyword_fidelity.py)" = f1ec0fe2e2eae256abd37c4befc91311db2d65e2
-          test "$(git hash-object --no-filters -- scripts/gt_material_route_keyword_state.py)" = 41acaf172defa25aa7324e8de5f1f1740ac68e
-          test "$(git hash-object --no-filters -- scripts/gt_original_921_all_variants.py)" = 3ab23da40c1cfd8e77af5721e4bdd3d72fe749a9
-          test "$(git hash-object --no-filters -- scripts/gt_original_921_keyword_routes.py)" = 1672c7e9ad6698c2703d57dc30c760f4bd4a41af
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-weighted-same-export-shader-priority-actual-49075483588.json)" = eb55a0ddcb3c37162214c18b7c83587e3c7952e0
-          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-unity-actual-49083101570.json)" = 7440adeda6ee37593b987a9ec7fa4b8d71e6997e
+          check_pin 'scripts/gt_p03_full_native_export_audit.py' '7ebb5a38b1846f90e6df56ca7023250ebb148516'
+          check_pin 'scripts/gt_p03_source_bound_b46.py' 'e42c936478dc5e172021486d525fcf9caa7bc773'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-source-bound-b46-traversal-actual-49051656881.json' 'ee333141c209a844c8b7ec228796e6b22132a645'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-material-slot-import-actual-49050704587.json' 'c347ecbbbebfcca52058f9e1e8da611fdea8c62c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-mixed-array-storage-actual-49032831228.json' '092b3c1815972f2a5c429e999c4e4775f625a550'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-unity-array-linear-bundle-actual-49036846739.json' '7c6c33373f3439f43449e6f679f893f68ca61f75'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-b46-targets-actual-49037673301.json' '779fc61055c346e20370df7b9535e8e93d3b5d5f'
+          check_pin 'scripts/gt_verify_original_native_array_export_v2.py' '7dd8cc803c63e95e682fd511242314ee43ff4862'
+          check_pin 'scripts/gt_recover_original_array_storage_v2.py' '61fbd7294876c91aa4000a2066dd89a7e70b43ba'
+          check_pin 'scripts/gt_verify_native_array_mips.py' 'af73d466bf124202d2d331d8a7da23401d27b460'
+          check_pin 'scripts/gt_external_original_texture_links.py' '43ea561b4719303ec42892af2e5c1b4156afcee4'
+          check_pin 'scripts/gt_full_original_export_texenvs.py' '537252b3d9b949c6bfe2ae2797cf6a4a4923fab8'
+          check_pin 'scripts/b05_verify_material_texenv_bindings.py' '730550c9851e3ce974ee97037c489eba1e7347d5'
+          check_pin 'scripts/verify_exported_material_texture_links.py' '26e2a4166fda46bbfee6d413376c0aa021589aa3'
+          check_pin 'scripts/gt_native_array_contract_v2.py' '9c3cdcb1de33d866c363c1c5e49ab0ac97143eae'
+          check_pin 'scripts/gt_p03_native_array_b46_target_probe.py' '5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98'
+          check_pin 'scripts/gt_p03_private_unity_array_probe.py' '8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e'
+          check_pin 'scripts/gt_zip2_payloads.py' '71e76236e5709e55c96251b60c050005c1be0515'
+          check_pin 'scripts/gt_zip2_export_resources.py' '3b1f047b99686d6fe1c12f506c071f2d45d344e9'
+          check_pin 'scripts/stage_export_managed_providers.py' 'd4412311e6b0b84c531dfa9937499ca6a42857a6'
+          check_pin 'scripts/gt_stage_serialized_owners.py' '76db7a879bed01ab1cbcaa96161d22715f0fc8b2'
+          check_pin 'scripts/gt_particle108_source_pixel_parity.py' '7cc1c8069cb76038ea40c7222719fcb2f8bc9537'
+          check_pin 'tools/gt_top_engine_cohort_payload/mip_census.py' '3f7294e303457685a84050ffffcd7b2a2a9d64bc'
+          check_pin 'scripts/b04_restore_original_color_settings.py' 'ada921dc53b667f531e6787f38ae6bc97ea4171f'
+          check_pin 'scripts/probe_w2_color_space_settings.py' '417193c4ca05c33331ceeb81009c328777e3b783'
+          check_pin 'scripts/patch_export_lineage.py' '25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38'
+          check_pin 'android-port/Experiments/ExportLineage/RaftExportLineage.cs' '4b84a325bb1766583adb4ba6cfd9a23225f23bb9'
+          check_pin 'android-port/Experiments/ExportLineage/Program.cs' 'aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d'
+          check_pin 'android-port/Experiments/ExportLineage/ExportLineage.csproj' '7e3fd92ce4f1b093780266c619c46b7871513f66'
+          check_pin 'scripts/gt_p03_split_source_bridge.py' '13c8e28d197d5427231e37cb1436f051da64bbbb'
+          check_pin 'scripts/fetch_verified_mesh_ranges.py' '1cf9241dc66a6ddb850f95b9b7aa59882d384566'
+          check_pin 'scripts/inline_verified_mesh_ranges.py' 'c5aba062fecf29ca0f681b7055961ccbb60a45ba'
+          check_pin 'scripts/audit_original_mesh_positions.py' '460eaf143834e65076d8009c8f133989cda2f190'
+          check_pin 'config/mesh-stream-ranges.json' '1f5c1bc39490c037583553615e6d7c31570a7eb5'
+          check_pin 'scripts/gt_patch_bc3_export_decoder.py' 'd38b8c698cbc834a499cb5457edf86112064ccdc'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json' '0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-production-shaped-array-policy-bundle-actual-49064482259.json' '4a951bf2392961c800fe6a8c6c5f912b3d7c2c0d'
+          check_pin 'scripts/gt_p03_shader_dependency_graph.py' '756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab'
+          check_pin 'scripts/verify_export_lineage.py' 'e1304ef81abfa2c8c9e33c5509d68c75e743dd12'
+          check_pin 'scripts/gt_p05_original_renderer_shader_fanout.py' '7967afd305483b9353b2a018070cd981387b412e'
+          check_pin 'scripts/gt_p05_full_original_shader_program_census.py' 'f6ff14321231a4acc55d342f1e7beff0d1c67216'
+          check_pin 'scripts/gt_p03_supplemental_material_export_join.py' '13438f52269458be7b16f71f9d769d4cbdc33bb3'
+          check_pin 'scripts/t3_audit_exported_material_programs.py' 'add696ec8bc1f480cce805bf00f10644d189b872'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-supplemental-material-same-export-join-actual-49068686716.json' 'ebefa1f7ed084509b3749cb58ae41c26fcae310b'
+          check_pin 'scripts/gt_p05_weighted_same_export_shader_priority.py' 'a8736b49cdf38704eff6f62fb2da85d120a2439f'
+          check_pin 'scripts/gt_p05_historical_post23_weighted_residual.py' '8c67c22371209b812ff1d35e6103205e39c63c93'
+          check_pin 'scripts/gt_p05_top_weighted_residual_translation.py' '109f5924b773a7c0dc441aa054316b2da2e377df'
+          check_pin 'scripts/b43_material_keyword_fidelity.py' 'f1ec0fe2e2eae256abd37c4befc91311db2d65e2'
+          check_pin 'scripts/gt_material_route_keyword_state.py' '41acaf172defa25aa7324e8de5f1f1f1740ac68e'
+          check_pin 'scripts/gt_original_921_all_variants.py' '3ab23da40c1cfd8e77af5721e4bdd3d72fe749a9'
+          check_pin 'scripts/gt_original_921_keyword_routes.py' '1672c7e9ad6698c2703d57dc30c760f4bd4a41af'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-weighted-same-export-shader-priority-actual-49075483588.json' 'eb55a0ddcb3c37162214c18b7c83587e3c7952e0'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-unity-actual-49083101570.json' '7440adeda6ee37593b987a9ec7fa4b8d71e6997e'
+          echo GT_P05_TOP_SAME_EXPORT_ALL_53_PINS_PASS
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_weighted_residual_same_export_material.py").read_text())'
           python3 -B -m scripts.gt_p05_weighted_same_export_shader_priority --selftest
           python3 -B -m scripts.gt_p05_top_weighted_residual_same_export_material --selftest
