@@ -132,8 +132,11 @@ def adb(*args,timeout=20):
     return p.stdout.decode("utf-8",errors="replace")
 
 def pid():
-    s=adb("shell","pidof",PKG,timeout=8).strip()
-    return int(s) if re.fullmatch(r"[1-9][0-9]*",s) else None
+    p=subprocess.run(ADB+["shell","pidof",PKG],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=8)
+    s=p.stdout.decode("ascii",errors="ignore").strip()
+    if p.returncode==1 and not s and not p.stderr.strip():return None
+    if p.returncode!=0 or not re.fullmatch(r"[1-9][0-9]*",s):raise RuntimeError("pid_query_failed")
+    return int(s)
 
 def focus():
     return focus_exact(adb("shell","dumpsys","window",timeout=12),PKG)
