@@ -17,6 +17,11 @@ from tools.gt_full_b46_native_arrays.shader_consumers import property_kind
 PRIOR=Path("clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json")
 def need(ok,reason):
     if not ok:raise ValueError(reason)
+def typed_pointer(value):
+    need(type(value) is dict and set(value)=={"m_FileID","m_PathID"},"shader_pointer_schema")
+    f,p=value["m_FileID"],value["m_PathID"]
+    need(type(f) is int and type(p) is int and 0<=f<2**31 and -2**63<=p<2**63 and (p!=0 or f==0),"shader_pointer_schema")
+    return f,p
 def resolve(owner,ptr,tables):
     f,p=ptr
     if p==0:return None,"null"
@@ -40,7 +45,7 @@ def shader_meta(tree):
     else:
         counts["pointer_dependency_field_present"]+=1
         for d in deps:
-            try:ptrs.append(_original_pointer(d))
+            try:ptrs.append(typed_pointer(d))
             except ValueError:counts["pointer_dependency_row_unsupported"]+=1
     fallback=p.get("m_FallbackName")
     if fallback is None:counts["fallback_field_absent"]+=1
@@ -70,7 +75,7 @@ def shader_meta(tree):
             pair=named_pair(row)
             try:
                 need(pair is not None and isinstance(pair[0],str),"nonmodifiable_texture_row")
-                textures.append(_original_pointer(pair[1]))
+                textures.append(typed_pointer(pair[1]))
             except ValueError:counts["nonmodifiable_texture_row_unsupported"]+=1
     return dict(name=p["m_Name"],ptrs=ptrs,named=named,pass_names=pass_names,textures=textures,schema=dict(counts))
 def closure(roots,edges):
@@ -135,6 +140,11 @@ def selftest():
     assert not q["named_identity_promoted_to_exact"]
     m=shader_meta({"m_ParsedForm":{"m_Name":"x","m_FallbackName":"f","m_Dependencies":[("a","b"),{"from":"a","to":"c"},{}],"m_SubShaders":[{"m_Passes":[{"m_UseName":"u/P","m_Name":"P"}]}]},"m_Dependencies":[{"m_FileID":0,"m_PathID":1},{}],"m_NonModifiableTextures":[("x",{"m_FileID":0,"m_PathID":2})]})
     assert len(m["named"])==4 and len(m["ptrs"])==len(m["textures"])==1 and m["schema"]["pointer_dependency_row_unsupported"]==m["schema"]["named_dependency_row_unsupported"]==1
+    assert typed_pointer({"m_FileID":1,"m_PathID":-9})==(1,-9)
+    for bad in ({"m_FileID":1,"m_PathID":0},{"m_FileID":True,"m_PathID":1},{"m_FileID":0,"m_PathID":2**63}):
+        try:typed_pointer(bad)
+        except ValueError:pass
+        else:raise AssertionError("invalid typed pointer admitted")
     print("GT_P03_SHADER_DEPENDENCY_AUTHORED_CONTROLS_PASS")
 def actual(a,out):
     import UnityPy
@@ -160,7 +170,7 @@ def actual(a,out):
                 shaders[k]=shader_meta(obj.read_typetree())
             elif typ=="Material":
                 t=obj.read_typetree(check_read=False)
-                materials[k]=(_original_pointer(t["m_Shader"]),normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]))
+                materials[k]=(typed_pointer(t["m_Shader"]),normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]))
             elif typ in ("Texture2D","Texture2DArray","Texture3D","Cubemap","CubemapArray","RenderTexture"):
                 textures.add(k)
                 if typ=="Texture2DArray":arrays.add(k)
@@ -214,5 +224,9 @@ def main():
         with (a.out.parent/"gt-p03-shader-dependency-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):actual(a,out)
         with a.out.open("x") as f:json.dump(out,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P03_SHADER_DEPENDENCY_SAFE "+json.dumps(out,sort_keys=True))
-    except Exception as e:print("GT_P03_SHADER_DEPENDENCY_BLOCKED phase="+out["phase"]+" type="+type(e).__name__);raise SystemExit(2)
+    except Exception as e:
+        safe={"prior_shader_census","owners_budget","owners_stage","owner_pin","duplicate_shader","parsed_shader_name","shader_pointer_schema","source_population","array_root_shader_missing","root_population","source_property","root_program_replay","source_mutation"}
+        code=str(e) if str(e) in safe else "unclassified"
+        print("GT_P03_SHADER_DEPENDENCY_BLOCKED phase="+out["phase"]+" type="+type(e).__name__+" code="+code)
+        raise SystemExit(2)
 if __name__=="__main__":main()

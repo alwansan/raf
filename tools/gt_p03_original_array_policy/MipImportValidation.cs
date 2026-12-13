@@ -98,6 +98,38 @@ using RaftAndroid.Editor;
             Need(readable==1,"ReadabilityDrift");
             q.unchangedSnapshots++;
         }
+        private static void MovePrivateOriginals()
+        {
+            string project=Directory.GetParent(Application.dataPath).FullName;
+            string priv=Path.Combine(project,"PrivateOriginal");
+            string arrays=Path.Combine(Application.dataPath,"Arrays");
+            Need(Directory.Exists(priv)&&Directory.Exists(Path.Combine(priv,"Arrays"))&&!Directory.Exists(arrays)&&!File.Exists(ContractPath),"PrivateStage");
+            Need(File.Exists(Path.Combine(priv,"contract.json"))&&Directory.GetFiles(Path.Combine(priv,"Arrays")).Length==18,"PrivateStage");
+            Directory.Move(Path.Combine(priv,"Arrays"),arrays);
+            File.Move(Path.Combine(priv,"contract.json"),ContractPath);
+            Directory.Delete(priv);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+        }
+        private static void Preflight(Safe q)
+        {
+            string project=Directory.GetParent(Application.dataPath).FullName;
+            Need(!Directory.Exists(Path.Combine(project,"PrivateOriginal"))&&!Directory.Exists(Path.Combine(Application.dataPath,"Arrays"))&&!File.Exists(ContractPath),"PreflightSourceFree");
+            Directory.CreateDirectory("Assets/AuthoredControls");
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            const string test="Assets/AuthoredControls/preflight.png";
+            Png(test,32,32);
+            AndroidTextureBudget.Apply();AndroidTextureBudget.CompressUncompressedColour();
+            q.smallControlChanged=Importer(test).GetPlatformTextureSettings("Android").format==TextureImporterFormat.ASTC_4x4;
+            Need(q.smallControlChanged,"PreflightPolicy");
+            string dir=Path.Combine(project,"ProbeResults/preflight-bundle");
+            Directory.CreateDirectory(dir);
+            var m=BuildPipeline.BuildAssetBundles(dir,new[]{new AssetBundleBuild{assetBundleName="gt-preflight",assetNames=new[]{test}}},
+                BuildAssetBundleOptions.ForceRebuildAssetBundle|BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ChunkBasedCompression,BuildTarget.Android);
+            string file=Path.Combine(dir,"gt-preflight");
+            q.privateBundleBytes=File.Exists(file)?new FileInfo(file).Length:0;
+            Need(m!=null&&q.privateBundleBytes>0,"PreflightBundle");
+            q.status="OBSERVED_P03_ORIGINAL_POLICY_ENTRY_PREFLIGHT";q.phase="complete";
+        }
         public static void Run()
         {
             var q=new Safe{unityVersion=Application.unityVersion,graphicsDevice=SystemInfo.graphicsDeviceType.ToString()};int exit=1;
@@ -114,7 +146,12 @@ using RaftAndroid.Editor;
                 var apis=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
                 q.androidVulkanOnly=apis.Length==1&&apis[0]==GraphicsDeviceType.Vulkan;
                 Need(q.androidVulkanOnly,"AndroidVulkan");
-                q.phase="original_import";LoadArrays(q);
+                if(Array.IndexOf(Environment.GetCommandLineArgs(),"-gtPolicyPreflight")>=0)
+                {
+                    q.phase="source_free_preflight";Preflight(q);
+                    File.WriteAllText(result,JsonUtility.ToJson(q,true));EditorApplication.Exit(0);return;
+                }
+                q.phase="private_original_import";MovePrivateOriginals();LoadArrays(q);
                 Directory.CreateDirectory("Assets/AuthoredControls");AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 const string large="Assets/AuthoredControls/large.png",small="Assets/AuthoredControls/small.png";
                 Png(large,4096,32);Png(small,32,32);
@@ -150,7 +187,7 @@ using RaftAndroid.Editor;
             catch(Exception e)
             {
                 q.failureType=e.GetType().Name;
-                var codes=new HashSet<string>{"OriginalPopulation","ReadabilityDrift","AndroidVulkan","BundleMissing","Environment","AuthoredEnum","AuthoredFormat","AuthoredReadable","AuthoredIdentity","AuthoredPopulation","PngImporter","SnapshotCount","ArrayOrContractDrift","UnreadableAfterPolicy","WrongRejection","LargeControlAdmission","SmallControlAdmission","BudgetPositiveControl","CompressionPositiveControl","EvidenceCounts","FalseAcceptance","MissingContractAccepted","SourceLinear","Contract","ContractRow","GuidPath","Identity","ShapeFormat","Sampler","SubresourceOrder","SubresourceSize","ReadableBytes","PayloadSize","StorageClass","Population"};
+                var codes=new HashSet<string>{"PrivateStage","PreflightSourceFree","PreflightPolicy","PreflightBundle","OriginalPopulation","ReadabilityDrift","AndroidVulkan","BundleMissing","Environment","AuthoredEnum","AuthoredFormat","AuthoredReadable","AuthoredIdentity","AuthoredPopulation","PngImporter","SnapshotCount","ArrayOrContractDrift","UnreadableAfterPolicy","WrongRejection","LargeControlAdmission","SmallControlAdmission","BudgetPositiveControl","CompressionPositiveControl","EvidenceCounts","FalseAcceptance","MissingContractAccepted","SourceLinear","Contract","ContractRow","GuidPath","Identity","ShapeFormat","Sampler","SubresourceOrder","SubresourceSize","ReadableBytes","PayloadSize","StorageClass","Population"};
                 q.failureCode=codes.Contains(e.Message)?e.Message:"Unclassified";
                 Debug.LogError("GT_P03_ARRAY_POLICY_BLOCKED phase="+q.phase+" type="+q.failureType+" reason="+q.failureCode);
             }

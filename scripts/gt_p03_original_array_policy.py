@@ -60,9 +60,15 @@ def stage(a):
     private={"expected":expected,"snapshot":capture(p)}
     need(len(private["snapshot"])==19 and sum(x["length"] for x in expected)==72702656,"policy_stage_count")
     with a.private.open("x") as f:json.dump(private,f,sort_keys=True)
+    # No original data is inside Assets during license activation or other
+    # non-target Editor calls. The guarded executeMethod imports it privately.
+    pending=p/"PrivateOriginal";pending.mkdir(mode=0o700)
+    (p/"Assets/Arrays").rename(pending/"Arrays")
+    (p/v2.RELATIVE).rename(pending/"contract.json")
+    need(not (p/"Assets/Arrays").exists() and not (p/v2.RELATIVE).exists(),"policy_private_stage")
     return dict(status="STAGED_P03_SHAPED_ORIGINAL_ARRAY_POLICY",original_arrays=9,original_slots=28,subresources=572,source_bytes=72702656,
         exact_full_export_replay=True,source_authentic_contract_copy=True,private_native_asset_and_meta_copies_exact=True,
-        source_linear_applied=True,isolated_project=True,full_game_imported=False,production=False,game=False,device=False,XAPK=False)
+        source_linear_applied=True,original_assets_outside_assets_until_guarded_entry=True,isolated_project=True,full_game_imported=False,production=False,game=False,device=False,XAPK=False)
 def verify(a):
     admission();p=a.probe;d=full.read(a.private);q=full.read(p/"ProbeResults/array-policy-safe.json")
     need(q["status"]=="OBSERVED_P03_ORIGINAL_ARRAY_POLICY_V2" and q["phase"]=="complete" and q["unityVersion"]=="2021.3.45f2" and q["androidTarget"] and q["linear"] and q["androidVulkanOnly"],"policy_editor")

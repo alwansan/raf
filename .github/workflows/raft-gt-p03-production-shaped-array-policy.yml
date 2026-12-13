@@ -104,9 +104,83 @@ jobs:
           w=Path(".github/workflows/raft-gt-p03-production-shaped-array-policy.yml").read_text()
           p=Path("tools/gt_top_engine_mip_import/private-editor.sh").read_text()
           assert "namespace " not in c and c.count("public static class MipImportValidation")==1 and c.count("public static void Run()")==1
-          assert w.count("buildMethod: MipImportValidation.Run")==1 and "== MipImportValidation.Run" in p
+          assert sum(line.strip()=="buildMethod: "+"MipImportValidation.Run" for line in w.splitlines())==2 and "== MipImportValidation.Run" in p
           print("GT_P03_ORIGINAL_POLICY_PRIVATE_ENTRY_EXACT")
           PY
+      - name: Prepare pinned Android Editor and private log wrapper
+        run: |
+          set -euo pipefail
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          mkdir -m 700 gt-mip-import-private
+          mkdir "$RUNNER_TEMP/gt-p03-policy-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-p03-policy-docker/"
+          cat > "$RUNNER_TEMP/gt-p03-policy-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 900s docker pull "$base"
+          timeout 600s docker build --pull=false --tag "$GT_POLICY_IMAGE" "$RUNNER_TEMP/gt-p03-policy-docker"
+      - name: Stage exact Editor entry and policies without originals
+        run: |
+          set -euo pipefail
+          p=gt-p03-original-policy-preflight
+          mkdir -p "$p/Assets/Editor/RaftAndroid" "$p/Packages" "$p/ProjectSettings" "$p/ProbeResults"
+          cp android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs "$p/Assets/Editor/RaftAndroid/"
+          cp android-port/Editor/AndroidTextureBudget.cs android-port/Editor/AndroidColourTexturePolicy.cs "$p/Assets/Editor/RaftAndroid/"
+          cp tools/gt_p03_original_array_policy/MipImportValidation.cs "$p/Assets/Editor/RaftAndroid/"
+          printf '%s\n' '{"dependencies":{}}' > "$p/Packages/manifest.json"
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > "$p/ProjectSettings/ProjectVersion.txt"
+          printf '%s\n' '%YAML 1.1' '%TAG !u! tag:unity3d.com,2011:' '--- !u!129 &1' 'PlayerSettings:' '  serializedVersion: 26' '  m_ActiveColorSpace: 1' > "$p/ProjectSettings/ProjectSettings.asset"
+          test ! -e zip2-original && test ! -e "$p/PrivateOriginal" && test ! -e "$p/Assets/Arrays"
+      - name: Execute same private entry on authored source-free project before original acquisition
+        id: preflight_editor
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-p03-original-policy:local
+          projectPath: gt-p03-original-policy-preflight
+          targetPlatform: Android
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          customParameters: -job-worker-count 2 -gtPolicyPreflight -gtMipRunId ${{ env.GT_MIP_RUN_ID }}-preflight -gtMipPrivate /github/workspace/gt-mip-import-private
+          buildsPath: gt-p03-original-policy-preflight-build
+      - name: Verify source-free private entry, actual ASTC conversion and bundle before source acquisition
+        if: always() && steps.preflight_editor.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-p03-original-policy-preflight gt-mip-import-private
+          test "$(cat gt-mip-import-private/editor-output-private)" = "$GT_MIP_RUN_ID-preflight"
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          log=Path("gt-mip-import-private/editor.log")
+          raw=log.read_text(errors="replace") if log.is_file() else ""
+          print("GT_P03_PRIVATE_ENTRY_COMPILER_CODES",sorted(set(re.findall(r"\berror (CS[0-9]{4})\b",raw))))
+          p=Path("gt-p03-original-policy-preflight/ProbeResults/array-policy-safe.json")
+          assert p.is_file(),"source-free entry report absent"
+          q=json.loads(p.read_text())
+          print("GT_P03_ORIGINAL_POLICY_PREFLIGHT_PHASE",q["phase"],q["failureType"],q["failureCode"])
+          assert q["status"]=="OBSERVED_P03_ORIGINAL_POLICY_ENTRY_PREFLIGHT" and q["phase"]=="complete"
+          assert q["androidTarget"] and q["linear"] and q["androidVulkanOnly"] and q["smallControlChanged"]
+          assert q["arrays"]==q["guardPasses"]==q["sourceBytes"]==0 and q["privateBundleBytes"]>0
+          assert not any(q[k] for k in ("gamePlayerBuilt","deviceVerified","productionWorkflowExecuted","production","game","XAPK"))
+          print("GT_P03_ORIGINAL_POLICY_PRIVATE_ENTRY_RUNTIME_PASS")
+          PY
+          test '${{ steps.preflight_editor.outcome }}' = success
+          sudo rm -rf -- gt-p03-original-policy-preflight gt-p03-original-policy-preflight-build gt-mip-import-private
+          mkdir -m 700 gt-mip-import-private
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -128,23 +202,6 @@ jobs:
           timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-p03-full-ar" > "$RUNNER_TEMP/gt-p03-full-build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/gt-p03-full-build.log"; exit 1; }
           dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" --probe-tool
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
-      - name: Prepare pinned Android Editor and private log wrapper
-        run: |
-          set -euo pipefail
-          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
-          mkdir -m 700 gt-mip-import-private
-          mkdir "$RUNNER_TEMP/gt-p03-policy-docker"
-          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-p03-policy-docker/"
-          cat > "$RUNNER_TEMP/gt-p03-policy-docker/Dockerfile" <<'DOCKERFILE'
-          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
-          USER root
-          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
-          COPY private-editor.sh /opt/gt-private-bin/unity-editor
-          RUN chmod 0755 /opt/gt-private-bin/unity-editor
-          ENV PATH=/opt/gt-private-bin:$PATH
-          DOCKERFILE
-          timeout 900s docker pull "$base"
-          timeout 600s docker build --pull=false --tag "$GT_POLICY_IMAGE" "$RUNNER_TEMP/gt-p03-policy-docker"
       - name: Immutable full original graphics ZIP2 checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -274,8 +331,11 @@ jobs:
           test "$(cat gt-mip-import-private/editor-output-private)" = "$GT_MIP_RUN_ID"
           if test '${{ steps.editor.outcome }}' != success; then
             python3 -B - <<'PY'
-          import json
+          import json,re
           from pathlib import Path
+          logs=[Path("gt-mip-import-private")/name for name in ("editor.log","editor-stdout.log")]
+          raw="\n".join(p.read_text(errors="replace") for p in logs if p.is_file())
+          print("GT_P03_ORIGINAL_POLICY_EDITOR_COMPILER_CODES",sorted(set(re.findall(r"\berror (CS[0-9]{4})\b",raw))))
           p=Path("gt-p03-original-policy/ProbeResults/array-policy-safe.json")
           if p.is_file():
               q=json.loads(p.read_text());print("GT_P03_ORIGINAL_POLICY_EDITOR_BLOCKED",q["phase"],q["failureType"],q["failureCode"])
@@ -290,7 +350,7 @@ jobs:
           p=Path(os.environ["RUNNER_TEMP"])
           s=json.loads((p/"gt-p03-policy-stage-safe.json").read_text())
           q=json.loads((p/"gt-p03-policy-bundle-safe.json").read_text())
-          assert s["exact_full_export_replay"] and s["source_authentic_contract_copy"] and s["source_linear_applied"]
+          assert s["exact_full_export_replay"] and s["source_authentic_contract_copy"] and s["source_linear_applied"] and s["original_assets_outside_assets_until_guarded_entry"]
           assert s["original_arrays"]==q["original_bundle_arrays"]==9 and s["source_bytes"]==q["original_bundle_bytes"]==72702656
           assert s["subresources"]==q["original_bundle_subresources"]==572
           assert q["exact_bundle_shape_format_payload_sampler_multiset"] and q["source_array_assets_metas_contract_exact_after_editor"]
@@ -303,11 +363,11 @@ jobs:
         id: cleanup
         run: |
           set -euo pipefail
-          sudo rm -rf -- "$GITHUB_WORKSPACE/gt-p03-original-policy" "$GITHUB_WORKSPACE/gt-p03-original-policy-private-build" "$GITHUB_WORKSPACE/gt-mip-import-private"
+          sudo rm -rf -- "$GITHUB_WORKSPACE/gt-p03-original-policy" "$GITHUB_WORKSPACE/gt-p03-original-policy-private-build" "$GITHUB_WORKSPACE/gt-p03-original-policy-preflight" "$GITHUB_WORKSPACE/gt-p03-original-policy-preflight-build" "$GITHUB_WORKSPACE/gt-mip-import-private"
           rm -rf -- "$RUNNER_TEMP/gt-p03-policy-docker" "$RUNNER_TEMP/gt-p03-full-private" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original Raft
           docker image rm "$GT_POLICY_IMAGE" >/dev/null 2>&1 || true
           rm -f -- "$RUNNER_TEMP/gt-p03-policy-private-inventory.json" "$RUNNER_TEMP/gt-p03-original-policy-stage-private.log" "$RUNNER_TEMP/gt-p03-original-policy-verify-private.log"
-          test ! -e gt-p03-original-policy && test ! -e gt-mip-import-private && test ! -e "$RUNNER_TEMP/gt-p03-policy-private-inventory.json"
+          test ! -e gt-p03-original-policy && test ! -e gt-p03-original-policy-preflight && test ! -e gt-p03-original-policy-preflight-build && test ! -e gt-mip-import-private && test ! -e "$RUNNER_TEMP/gt-p03-policy-private-inventory.json"
           rm -f -- "$RUNNER_TEMP/gt-p03-full-build.log" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" "$RUNNER_TEMP/gt-p03-full-native-source-private.log" "$RUNNER_TEMP/gt-p03-full-native-audit-private.log" "$RUNNER_TEMP/gt-p03-shaped-input-private.log" "$RUNNER_TEMP/gt-p03-split-source-private.log"
           test ! -e "$RUNNER_TEMP/gt-p03-full-private" && test ! -e "$RUNNER_TEMP/gt-p03-full-ar" && test ! -e zip2-original && test ! -e Raft
           test ! -e "$RUNNER_TEMP/gt-p03-shaped-input-private.log" && test ! -e "$RUNNER_TEMP/gt-p03-split-source-private.log"

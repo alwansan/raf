@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_PREFLIGHT_BLOCKERS_RETRY_PREPARED",
+  "runs": [
+    {
+      "run": 49061945478,
+      "job": 150915348903,
+      "head": "aba4ffa56f0bc8a585d70bbfad7e78b828652a95",
+      "conclusion": "failure",
+      "successful_steps": 16,
+      "original_source_full_replay": true,
+      "original_arrays_staged": 9,
+      "source_bytes": 72702656,
+      "source_slots": 28,
+      "subresources": 572,
+      "editor_report_absent": true,
+      "private_cleanup_pass": true,
+      "precise_editor_failure_unknown": true,
+      "static_entry_mismatch": true
+    },
+    {
+      "run": 49061996455,
+      "job": 150920980850,
+      "head": "6358f2d823a2f163f3d3fe0701c86d2bfdda5b63",
+      "conclusion": "failure",
+      "failed_step": 4,
+      "source_acquired": false,
+      "reason": "Self-referential textual entry count matched the assertion itself; count actual stripped YAML lines instead.",
+      "private_cleanup_pass": true
+    },
+    {
+      "run": 49063658877,
+      "job": 150920853549,
+      "head": "a7fbad7e72ae5579ac72cfd73303b0c0953db76d",
+      "conclusion": "failure",
+      "failed_step": 3,
+      "source_acquired": false,
+      "reason": "ModuleNotFoundError: tools.gt_rank2_b46_provider_export via existing shader census transitive imports.",
+      "private_cleanup_pass": true
+    }
+  ],
+  "retry": {
+    "original_policy": "Actual source-free same private Unity entry before source acquisition, ASTC authored PNG and private tiny Android bundle, no original assets inside Assets until protected executeMethod, bounded compiler codes only; all original gates retained.",
+    "shader_graph": "All tools and config sparse checkout (20.4MB tracked tool files), existing census controls then new dependency graph controls, typed signed Shader PPtr preserves original identity, safe classifier. No source acquired before preflight."
+  },
+  "actual_retry_observed": false,
+  "game": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

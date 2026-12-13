@@ -25,8 +25,8 @@ jobs:
           lfs: false
           sparse-checkout: |
             scripts
-            tools/gt_top_engine_cohort_payload
-            tools/gt_full_b46_native_arrays
+            tools
+            config
             clients/GT/sessions/20261129-top-material-engine-context
       - name: Verify exact existing receipt, helper pins and authored negative controls
         run: |
@@ -39,6 +39,7 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
           test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
+          python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
           python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
       - name: Checkout only immutable original ZIP2 manifest
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
