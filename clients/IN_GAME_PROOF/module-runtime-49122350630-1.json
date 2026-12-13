@@ -1,0 +1,546 @@
+{
+  "run_id": 49122350630,
+  "job_id": 151106291188,
+  "head_sha": "e1d20af91c69b813359a6e266968675b7e9f3658",
+  "workflow_blob": "0f9d184afcaff67532e2162ea7e1387db2743b81",
+  "conclusion": "success",
+  "main_steps_passed": 13,
+  "artifact": {
+    "id": 16679981807,
+    "size_bytes": 6675,
+    "digest": "sha256:a298c5d8eea524125d53574dfa10b4b46bf65f94e54eb3f3f9c878340b705e35",
+    "archive_opened": false
+  },
+  "markers": {
+    "TOUCH_BUILD_PASS": [
+      {
+        "annotation_count": 1,
+        "apk_present": true,
+        "apk_sha256": "8acaf79c9627825ed9ed2cbebd4e45abe845a2a6cde4b6a5289b9c2c6141b8e7",
+        "arm64_il2cpp": true,
+        "build_pass": true,
+        "build_pass_count": 1,
+        "callback_failure_count": 0,
+        "collision_exact": true,
+        "compiler_control_exact": true,
+        "compiler_scope_counts": {
+          "compiler_admitted": 157,
+          "compiler_attempts": 0,
+          "compiler_duplicates": 0,
+          "compiler_excluded": 1,
+          "compiler_graph_exact": 1,
+          "compiler_hits": 0,
+          "compiler_overlap": 0,
+          "compiler_rows": 158
+        },
+        "compiler_scope_exact": true,
+        "destination_free_bytes": 79461588992,
+        "exit_code": 0,
+        "final_exact": true,
+        "fixture_only": true,
+        "io_control_exact": true,
+        "io_exact": true,
+        "io_failure_count": 0,
+        "io_stage_count": 9,
+        "mode": "effect",
+        "original_game": false,
+        "phases": [
+          "SCENE",
+          "ANNOTATE",
+          "SETTINGS",
+          "BUILD"
+        ],
+        "report_control_exact": true,
+        "report_scope_counts": {
+          "absent_candidate": 0,
+          "ambiguous": 0,
+          "candidate_mismatch": 0,
+          "culture_mismatch": 0,
+          "name_mismatch": 0,
+          "other_mismatch": 0,
+          "report_admitted": 274,
+          "report_dll_rows": 274,
+          "report_duplicates": 0,
+          "report_excluded": 0,
+          "report_hits": 0,
+          "retargetable_mismatch": 0,
+          "sibling_hits": 0,
+          "token_mismatch": 0,
+          "unsafe_candidate": 0,
+          "version_mismatch": 0
+        },
+        "report_scope_exact": true,
+        "reports": [
+          {
+            "errors": 0,
+            "result": "Succeeded",
+            "warnings": 0
+          }
+        ],
+        "resolver_control_exact": true,
+        "resolver_counts": {
+          "cached": 0,
+          "hits": 0,
+          "identity_mismatch": 0,
+          "missing": 0,
+          "read_failures": 0,
+          "rejected": 0,
+          "requests": 0
+        },
+        "resolver_exact": true,
+        "run_id": "49122350630-1",
+        "serialized_bytes": 40448,
+        "stage_count": 12,
+        "stages_exact": true,
+        "storage_exact": true,
+        "weave_exact": true,
+        "weave_gate_codes": []
+      }
+    ],
+    "TOUCH_GUEST_PLATFORM": [
+      {
+        "api": 30,
+        "fixture_only": true,
+        "guest_abi": "x86_64",
+        "installed_primary_abi": "arm64-v8a",
+        "original_game": false,
+        "package_rehash_exact": true,
+        "requested_gpu": "lavapipe",
+        "shell_uid": 2000
+      }
+    ],
+    "UNITY_SOURCE_TRIAL": [
+      {
+        "after": [
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 1,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 2,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 3,
+            "wrong": 0
+          }
+        ],
+        "android_recent_source_exact": true,
+        "android_vulkan_menu_admitted": true,
+        "case_pass": true,
+        "clean_start": true,
+        "decoy_calls": 1,
+        "dispatch_attempts": 1,
+        "edges": [
+          {
+            "calls": 0,
+            "frame": 881,
+            "hit": true,
+            "mode": "TOUCH",
+            "phase": "DOWN",
+            "touches": 1
+          },
+          {
+            "calls": 0,
+            "frame": 881,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "DOWN",
+            "touches": 1
+          },
+          {
+            "calls": 0,
+            "frame": 883,
+            "hit": true,
+            "mode": "TOUCH",
+            "phase": "UP",
+            "touches": 1
+          },
+          {
+            "calls": 0,
+            "frame": 883,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "UP",
+            "touches": 1
+          }
+        ],
+        "exact_receiver_after_release": true,
+        "exact_receiver_entries": 1,
+        "expected_unity_phases": true,
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "instrumentation_receipt": {
+          "down_transport": true,
+          "empty_roots": 0,
+          "failure": "NONE",
+          "other_roots": 0,
+          "receipt_valid": true,
+          "scope_exact": true,
+          "scope_samples": 1,
+          "stage": "COMPLETE",
+          "up_transport": true,
+          "verified": true
+        },
+        "instrumentation_transport_verified": true,
+        "malformed_count": 0,
+        "module_runtime": {
+          "fixture_only": true,
+          "independent_raycast_not_dispatch": true,
+          "malformed_count": 0,
+          "module_metadata_exact": true,
+          "module_pre_ready": false,
+          "module_runtime_admitted": true,
+          "observations": [
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 2,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "NONE",
+              "stable": true,
+              "stage": "READY",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 881,
+              "hit": "true",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "NONE",
+              "stable": true,
+              "stage": "TOUCH_DOWN",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 881,
+              "hit": "true",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "NONE",
+              "stable": true,
+              "stage": "MOUSE_DOWN",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 883,
+              "hit": "true",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "TOUCH_UP",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 883,
+              "hit": "true",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "MOUSE_UP",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 911,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "AFTER1",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 941,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "AFTER2",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 971,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "AFTER3",
+              "status": "EXACT_VIRTUAL_SLOT"
+            }
+          ],
+          "original_game": false,
+          "process_execution_verified": false
+        },
+        "mouse_edges": 2,
+        "native_fixture_receiver_calls": 1,
+        "negative_controls_admitted": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "point_admitted": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "receiver_entries": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49122350630-1",
+        "synthetic_source": true,
+        "touch_edges": 2,
+        "trial": "touch",
+        "ui_effect_observed": true,
+        "unity_mouse_without_touch": false,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false
+      },
+      {
+        "after": [
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 1,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 2,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 3,
+            "wrong": 0
+          }
+        ],
+        "android_recent_source_exact": true,
+        "android_vulkan_menu_admitted": true,
+        "case_pass": true,
+        "clean_start": true,
+        "decoy_calls": 1,
+        "dispatch_attempts": 1,
+        "edges": [
+          {
+            "calls": 0,
+            "frame": 947,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "DOWN",
+            "touches": 0
+          },
+          {
+            "calls": 0,
+            "frame": 950,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "UP",
+            "touches": 0
+          }
+        ],
+        "exact_receiver_after_release": true,
+        "exact_receiver_entries": 1,
+        "expected_unity_phases": true,
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "instrumentation_receipt": {
+          "down_transport": true,
+          "empty_roots": 1,
+          "failure": "NONE",
+          "other_roots": 0,
+          "receipt_valid": true,
+          "scope_exact": true,
+          "scope_samples": 2,
+          "stage": "COMPLETE",
+          "up_transport": true,
+          "verified": true
+        },
+        "instrumentation_transport_verified": true,
+        "malformed_count": 0,
+        "module_runtime": {
+          "fixture_only": true,
+          "independent_raycast_not_dispatch": true,
+          "malformed_count": 0,
+          "module_metadata_exact": true,
+          "module_pre_ready": false,
+          "module_runtime_admitted": true,
+          "observations": [
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 2,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "NONE",
+              "stable": true,
+              "stage": "READY",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 947,
+              "hit": "true",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "NONE",
+              "stable": true,
+              "stage": "MOUSE_DOWN",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 950,
+              "hit": "true",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "MOUSE_UP",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 979,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "AFTER1",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 1009,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "AFTER2",
+              "status": "EXACT_VIRTUAL_SLOT"
+            },
+            {
+              "current": true,
+              "declaration": "INHERITED",
+              "frame": 1039,
+              "hit": "NA",
+              "lineage": "DERIVED_STANDALONE",
+              "module_origin": "PLAYER_SCRIPT",
+              "process_origin": "UGUI",
+              "selected": "TARGET",
+              "stable": true,
+              "stage": "AFTER3",
+              "status": "EXACT_VIRTUAL_SLOT"
+            }
+          ],
+          "original_game": false,
+          "process_execution_verified": false
+        },
+        "mouse_edges": 2,
+        "native_fixture_receiver_calls": 1,
+        "negative_controls_admitted": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "point_admitted": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "receiver_entries": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49122350630-1",
+        "synthetic_source": true,
+        "touch_edges": 0,
+        "trial": "mouse",
+        "ui_effect_observed": true,
+        "unity_mouse_without_touch": true,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false
+      }
+    ],
+    "UNITY_SOURCE_COMPARISON": [
+      {
+        "apk_sha256": "8acaf79c9627825ed9ed2cbebd4e45abe845a2a6cde4b6a5289b9c2c6141b8e7",
+        "clean_starts": true,
+        "comparison_pass": true,
+        "distinct_processes": true,
+        "fixture_only": true,
+        "helper_sha256": "af9f1d238517af5066eaac1100015da4d316a02179eb06e6e4da464347c079b2",
+        "mouse_case_pass": true,
+        "mouse_without_touch": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "run_id": "49122350630-1",
+        "same_installed_bytes": true,
+        "touch_case_pass": true,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false
+      }
+    ]
+  },
+  "cleanup_pass": true,
+  "original_game": false,
+  "process_execution_verified": false,
+  "white_mesh_repair_verified": false
+}
