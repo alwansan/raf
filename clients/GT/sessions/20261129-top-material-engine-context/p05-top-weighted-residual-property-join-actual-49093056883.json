@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_ORIGINAL_MATERIAL_PROPERTY_STAGE_JOIN",
+  "run": 49093056883,
+  "job": 151013704754,
+  "head": "dafd233255c4fbf3ab1bf843912604929a371066",
+  "conclusion": "success",
+  "artifact": 16666904395,
+  "artifact_zip_bytes": 1029,
+  "artifact_sha256": "e6396ea192ebf002366a0bfcda9d182dc17b11e04908beb64f9470124251b966",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49093056455,
+  "plan_run": 49093056679,
+  "observed": {
+    "XAPK": false,
+    "anonymous_material_observations": [
+      {
+        "all_owner_slots": 3542,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 9,
+          "undeclared_saved_entries": 27,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 2,
+        "declared_texture_saved_null": 1,
+        "sampler_resource_occurrences": {
+          "declared_matching_saved_family": 50,
+          "not_declared": 39
+        },
+        "saved_family_counts": {
+          "color": 4,
+          "float": 29,
+          "int": 0,
+          "texture": 3,
+          "texture_bound": 2
+        },
+        "scene_slots": 3541,
+        "texture_resource_occurrences": {
+          "declared_matching_saved_family": 50,
+          "not_declared": 47
+        },
+        "top_level_uniform_occurrences": {
+          "declared_matching_saved_family": 129,
+          "not_declared": 534
+        }
+      },
+      {
+        "all_owner_slots": 3548,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 9,
+          "undeclared_saved_entries": 27,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 2,
+        "declared_texture_saved_null": 1,
+        "sampler_resource_occurrences": {
+          "declared_matching_saved_family": 50,
+          "not_declared": 39
+        },
+        "saved_family_counts": {
+          "color": 4,
+          "float": 29,
+          "int": 0,
+          "texture": 3,
+          "texture_bound": 2
+        },
+        "scene_slots": 3547,
+        "texture_resource_occurrences": {
+          "declared_matching_saved_family": 50,
+          "not_declared": 47
+        },
+        "top_level_uniform_occurrences": {
+          "declared_matching_saved_family": 129,
+          "not_declared": 534
+        }
+      },
+      {
+        "all_owner_slots": 3634,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 9,
+          "undeclared_saved_entries": 27,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 2,
+        "declared_texture_saved_null": 1,
+        "sampler_resource_occurrences": {
+          "declared_matching_saved_family": 50,
+          "not_declared": 39
+        },
+        "saved_family_counts": {
+          "color": 4,
+          "float": 29,
+          "int": 0,
+          "texture": 3,
+          "texture_bound": 2
+        },
+        "scene_slots": 3633,
+        "texture_resource_occurrences": {
+          "declared_matching_saved_family": 50,
+          "not_declared": 47
+        },
+        "top_level_uniform_occurrences": {
+          "declared_matching_saved_family": 129,
+          "not_declared": 534
+        }
+      }
+    ],
+    "candidate_property_names_types_defaults_matched_each": 9,
+    "candidate_property_parity_arms": 2,
+    "declared_families": {
+      "color": 1,
+      "float": 5,
+      "texture": 3
+    },
+    "declared_properties": 9,
+    "device": false,
+    "exact_prior_native_candidate_replay": true,
+    "game": false,
+    "material_declared_partition": {
+      "absent": 0,
+      "cross_family_names": 0,
+      "matched": 27,
+      "undeclared_saved_entries": 81,
+      "wrong_family_entries": 0,
+      "wrong_family_only": 0
+    },
+    "nested_uniform_member_occurrences": 94,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "postrestorer_dummy_status_verified": false,
+    "prior_native_run": 49090239032,
+    "prior_same_export_run": 49084754602,
+    "production": false,
+    "sampler_resource_occurrences": 89,
+    "scene_slot_weighted_partition": {
+      "absent": 0,
+      "cross_family_names": 0,
+      "matched": 96489,
+      "undeclared_saved_entries": 289467,
+      "wrong_family_entries": 0,
+      "wrong_family_only": 0
+    },
+    "selected_source_materials": 3,
+    "source_all_owner_slots": 10724,
+    "source_names_only_for_resource_join": true,
+    "source_only": true,
+    "source_scene_slots": 10721,
+    "source_texture_payload_or_runtime_binding_verified": false,
+    "stage_records": 50,
+    "status": "OBSERVED_P05_ORIGINAL_MATERIAL_PROPERTY_STAGE_JOIN",
+    "texture_resource_occurrences": 97,
+    "top_level_uniform_occurrences": 663,
+    "undeclared_resource_engine_binding_not_inferred": true,
+    "unsaved_default_possible_not_evaluated": true
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
