@@ -33,7 +33,7 @@ jobs:
           test "$(git hash-object "$p/input-lineage-effect-49034188722-1.json")" = e2e5f0fd9e3dfd97223ce6f30bfa626e5a82fc0c
           test "$(git hash-object "$d/AndroidManifest.xml")" = 3c30e410ddeef79c8824dae2f43d802b3d3532d0
           test "$(git hash-object "$d/SourceActivity.java")" = 0eba53431ada3acc54b4b534908f1c8c16a2de36
-          test "$(git hash-object "$d/source_receipt.py")" = 2257d09b8a2319a3c54c1ca1774915d266a38582
+          test "$(git hash-object "$d/source_receipt.py")" = 4648fd60cc996a361812bfe5cc8b6a089d143157
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/source_receipt.py" --self-test
           python3 -B - <<'PY'
           import json
