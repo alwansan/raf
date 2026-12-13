@@ -1,0 +1,72 @@
+name: GT P03 source-bound B46 full traversal authored controls (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-source-bound-b46.yml
+      - scripts/gt_p03_source_bound_b46.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-p03-source-bound-b46-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_top_engine_cohort_payload
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Pin prior actual evidence and immutable legacy and source-bound helpers
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3
+          test "$(git hash-object --no-filters -- scripts/gt_p03_source_bound_b46.py)" = e42c936478dc5e172021486d525fcf9caa7bc773
+          test "$(git hash-object --no-filters -- scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
+          test "$(git hash-object --no-filters -- scripts/gt_p03_native_array_b46_target_probe.py)" = 5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98
+          test "$(git hash-object --no-filters -- scripts/gt_verify_original_native_array_export_v2.py)" = 7dd8cc803c63e95e682fd511242314ee43ff4862
+          test "$(git hash-object --no-filters -- scripts/gt_native_array_contract_v2.py)" = 9c3cdcb1de33d866c363c1c5e49ab0ac97143eae
+          test "$(git hash-object --no-filters -- scripts/gt_p03_private_unity_array_probe.py)" = 8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e
+          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object --no-filters -- scripts/gt_full_original_export_texenvs.py)" = 537252b3d9b949c6bfe2ae2797cf6a4a4923fab8
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-material-slot-import-actual-49050704587.json)" = c347ecbbbebfcca52058f9e1e8da611fdea8c62c
+          test ! -e Raft && test ! -e zip2-original
+      - name: Run unchanged target controls and full traversal authored controls
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p03_native_array_b46_target_probe --selftest
+          python3 -B -m scripts.gt_p03_source_bound_b46 --selftest --out "$RUNNER_TEMP/gt-p03-source-bound-b46-authored-safe.json"
+      - name: Verify safe receipt and no original source checkout
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-source-bound-b46-authored-safe.json").read_text())
+          assert q==dict(status="OBSERVED_P03_AUTHORED_SOURCE_BOUND_B46_TRAVERSAL",authored_controls=14,legacy_traversal_exact_except_explicit_bound_branches=True,
+                         legacy_generic_limit=4194304,legacy_native2d_limit=16777216,source_free=True,
+                         actual_original_full_export_audited=False,production=False,game=False,device=False,XAPK=False)
+          assert not Path("Raft").exists() and not Path("zip2-original").exists()
+          print("GT_P03_SOURCE_BOUND_B46_INDEPENDENT_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-p03-source-bound-b46-authored-safe
+          path: ${{ runner.temp }}/gt-p03-source-bound-b46-authored-safe.json
+          if-no-files-found: error
+          retention-days: 14

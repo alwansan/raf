@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_SOURCE_BOUND_B46_FULL_TRAVERSAL",
+  "base": "0f62a619a6c986cc744fb00886c3ab56ab0cf095",
+  "prior_material_import_run": 49050704587,
+  "prior_material_import_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-material-slot-import-actual-49050704587.json",
+  "workflow_blob": "ed3655353cc8cf80862e55b02e787b49f9603b2d",
+  "script_blob": "e42c936478dc5e172021486d525fcf9caa7bc773",
+  "actual_material_import_receipt_blob": "c347ecbbbebfcca52058f9e1e8da611fdea8c62c",
+  "unchanged_legacy_guard_blob": "26e2a4166fda46bbfee6d413376c0aa021589aa3",
+  "planned": {
+    "source_free_first": true,
+    "authored_new_controls": 14,
+    "retained_candidate_controls": 14,
+    "generic_read_limit": 4194304,
+    "native_texture2d_read_limit": 16777216,
+    "actual_authority_arrays": 9,
+    "actual_authority_slots": 28,
+    "actual_authority_bytes": 72702656
+  },
+  "scope": "New opt-in whole-tree B46 traversal, preserves exact legacy traversal except explicit source-bound Class187 branches, verified by reverse substitution and original blob pin. Require original immutable source payload, exact GUID/fileID/type2 and target/meta snapshot, exact per-GUID slot population; reject unknown external or embedded arrays, wrong type, extra/missing slots, changed payload/meta, and preserve unrelated legacy target rejection. Source-free whole-tree positive/negative controls run first without Unity/source checkout; actual-mode authority reauthenticates all 82 owners and provider ranges, exact same-export original TexEnv slots and V2 subresource contract. Actual full original export audit not yet launched. No generic limits change, legacy guard or production workflow replacement, no Unity, player, game, physical device, XAPK.",
+  "actual_observed": false,
+  "ci_required": true,
+  "actual_original_full_export_audited": false,
+  "local_new_controls_executed": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
