@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 namespace RaftAndroid.Editor
 {
     // Authored-only native-array fixture. Storage labels are synthetic.
@@ -37,8 +38,8 @@ namespace RaftAndroid.Editor
         }
         [Serializable] private sealed class Safe
         {
-            public string status="INCONCLUSIVE",phase="admission",failureType,unityVersion;
-            public int arrays,layers,subresources,readableArrays,guardPasses,rejections,unchangedSnapshots;
+            public string status="INCONCLUSIVE",phase="admission",failureType,failureCode,unityVersion,graphicsDevice;
+            public int arrays,layers,subresources,readableArrays,guardPasses,rejections,unchangedSnapshots,expectedFormat,observedFormat,observedMipCount,formatChecks;
             public long authoredBytes;
             public bool androidTarget,linear,largeControlChanged,smallControlChanged,smallUnaffectedByBudget,largeUnaffectedByCompression;
             public bool sourceFree=true,gamePlayerBuilt,deviceVerified,productionWorkflowExecuted,production,game,XAPK;
@@ -58,15 +59,21 @@ namespace RaftAndroid.Editor
             for(int a=0;a<depths.Length;a++)
             {
                 bool linear=(a%2)==0;
+                // Unity GraphicsFormat BC3 sRGB=100 and UNorm=101.
+                // Named enum prevents a second hand-coded reversal.
+                var format=linear?GraphicsFormat.RGBA_DXT5_UNorm:GraphicsFormat.RGBA_DXT5_SRGB;
+                Need((int)GraphicsFormat.RGBA_DXT5_SRGB==100&&(int)GraphicsFormat.RGBA_DXT5_UNorm==101,"AuthoredEnum");
+                q.expectedFormat=(int)format;
                 var t=new Texture2DArray(1024,1024,depths[a],TextureFormat.DXT5,true,linear);
                 t.filterMode=FilterMode.Bilinear;t.anisoLevel=1;t.mipMapBias=0;
                 t.wrapModeU=TextureWrapMode.Repeat;t.wrapModeV=TextureWrapMode.Clamp;t.wrapModeW=TextureWrapMode.Repeat;
                 var row=new Row{width=1024,height=1024,depth=depths[a],mipmap_count=11,
-                    graphics_format=linear?100:101,native_file_id=18700000,has_original_source_pixels=true,
+                    graphics_format=(int)format,native_file_id=18700000,has_original_source_pixels=true,
                     source_storage=a==8?"inline":"stream",
                     source_sampler=new Sampler{m_FilterMode=1,m_Aniso=1,m_MipBias=0,m_WrapU=0,m_WrapV=1,m_WrapW=0},
                     subresources=new Subresource[depths[a]*11]};
-                Need((int)t.graphicsFormat==row.graphics_format&&t.mipmapCount==11,"AuthoredFormat");
+                q.observedFormat=(int)t.graphicsFormat;q.observedMipCount=t.mipmapCount;
+                Need(t.graphicsFormat==format&&t.mipmapCount==11,"AuthoredFormat");q.formatChecks++;
                 for(int l=0;l<depths[a];l++)for(int m=0;m<11;m++)
                 {
                     int d=Math.Max(1,1024>>m),n=((d+3)/4)*((d+3)/4)*16;
@@ -133,7 +140,7 @@ namespace RaftAndroid.Editor
         }
         public static void Run()
         {
-            var q=new Safe{unityVersion=Application.unityVersion};int exit=1;
+            var q=new Safe{unityVersion=Application.unityVersion,graphicsDevice=SystemInfo.graphicsDeviceType.ToString()};int exit=1;
             string result=Path.Combine(Directory.GetParent(Application.dataPath).FullName,"ProbeResults","array-policy-safe.json");
             Directory.CreateDirectory(Path.GetDirectoryName(result));
             try
@@ -141,6 +148,7 @@ namespace RaftAndroid.Editor
                 q.androidTarget=EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android;
                 q.linear=(int)PlayerSettings.colorSpace==1&&(int)QualitySettings.activeColorSpace==1;
                 Need(q.androidTarget&&q.linear&&q.unityVersion=="2021.3.45f2","Environment");
+                EditorUserBuildSettings.androidBuildSubtarget=MobileTextureSubtarget.ASTC;
                 q.phase="authored_fixture";MakeArrays(q);
                 Directory.CreateDirectory("Assets/AuthoredControls");AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 const string large="Assets/AuthoredControls/large.png",small="Assets/AuthoredControls/small.png";
@@ -171,7 +179,13 @@ namespace RaftAndroid.Editor
                 Check(q,snap);Need(q.guardPasses==5&&q.rejections==4&&q.unchangedSnapshots==5,"EvidenceCounts");
                 q.status="OBSERVED_P03_AUTHORED_ARRAY_POLICY_V2";q.phase="complete";exit=0;
             }
-            catch(Exception e){q.failureType=e.GetType().Name;Debug.LogError("GT_P03_ARRAY_POLICY_BLOCKED phase="+q.phase+" type="+q.failureType);}
+            catch(Exception e)
+            {
+                q.failureType=e.GetType().Name;
+                var codes=new HashSet<string>{"Environment","AuthoredEnum","AuthoredFormat","AuthoredReadable","AuthoredIdentity","AuthoredPopulation","PngImporter","SnapshotCount","ArrayOrContractDrift","UnreadableAfterPolicy","WrongRejection","LargeControlAdmission","SmallControlAdmission","BudgetPositiveControl","CompressionPositiveControl","EvidenceCounts","FalseAcceptance","MissingContractAccepted","SourceLinear","Contract","ContractRow","GuidPath","Identity","ShapeFormat","Sampler","SubresourceOrder","SubresourceSize","ReadableBytes","PayloadSize","StorageClass","Population"};
+                q.failureCode=codes.Contains(e.Message)?e.Message:"Unclassified";
+                Debug.LogError("GT_P03_ARRAY_POLICY_BLOCKED phase="+q.phase+" type="+q.failureType+" reason="+q.failureCode);
+            }
             string safe=JsonUtility.ToJson(q,true);File.WriteAllText(result,safe);Debug.Log("GT_P03_ARRAY_POLICY_SAFE "+JsonUtility.ToJson(q));EditorApplication.Exit(exit);
         }
     }

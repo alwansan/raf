@@ -105,10 +105,11 @@ jobs:
           p=Path("gt-p03-array-policy-authored/ProbeResults/array-policy-safe.json")
           assert p.is_file()
           q=json.loads(p.read_text())
-          print("GT_P03_ARRAY_POLICY_PHASE",q["phase"],q.get("failureType"))
+          print("GT_P03_ARRAY_POLICY_PHASE",q["phase"],q.get("failureType"),q.get("failureCode"),q.get("expectedFormat"),q.get("observedFormat"),q.get("observedMipCount"))
           assert q["status"]=="OBSERVED_P03_AUTHORED_ARRAY_POLICY_V2" and q["phase"]=="complete"
           assert q["unityVersion"]=="2021.3.45f2" and q["androidTarget"] and q["linear"] and q["sourceFree"]
           assert (q["arrays"],q["layers"],q["subresources"],q["readableArrays"],q["authoredBytes"])==(9,52,572,9,72702656)
+          assert q["formatChecks"]==9 and q["observedFormat"]==q["expectedFormat"]==101 and q["observedMipCount"]==11
           assert q["guardPasses"]==q["unchangedSnapshots"]==5 and q["rejections"]==4
           assert all(q[k] for k in ("largeControlChanged","smallControlChanged","smallUnaffectedByBudget","largeUnaffectedByCompression"))
           assert all(not q[k] for k in ("gamePlayerBuilt","deviceVerified","productionWorkflowExecuted","production","game","XAPK"))
