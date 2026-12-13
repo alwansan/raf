@@ -68,7 +68,9 @@ namespace RaftIndependentProof
                 Check(run,"TOUCH_CLICK",RaftProofInputSystemActionAudit.Describe(rc,touch,false),"OBSERVED",true,1,1,false);
                 Check(run,"WRONG_DELTA",RaftProofInputSystemActionAudit.Describe(rd,mouse,true),"OBSERVED",true,0,1,true);
                 Check(run,"WRONG_RIGHT",RaftProofInputSystemActionAudit.Describe(rr,mouse,false),"OBSERVED",true,0,1,true);
-                Check(run,"OTHER_DEVICE",RaftProofInputSystemActionAudit.Describe(rt,mouse,false),"OBSERVED",true,0,0,true);
+                var other=RaftProofInputSystemActionAudit.Describe(rt,mouse,false);
+                Need(other.sourceControls==0);
+                Check(run,"OTHER_DEVICE",other,"OBSERVED",true,0,0,true);
                 map.Disable();
                 Check(run,"DISABLED_CLICK",RaftProofInputSystemActionAudit.Describe(rc,touch,false),"OBSERVED",false,1,1,false);
             }
