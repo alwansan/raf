@@ -86,6 +86,7 @@ jobs:
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-fourth-weighted-residual-property-join-actual-49130247069.json)" = 029c2ad1a70c108dd7a978bb04cbbb3cfb39dc4f
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-fifth-weighted-residual-translation-routes-actual-49132335614.json)" = b36f8ac2e826d8f546fd9164c37c71c558ebf8b2
           python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-fifth-weighted-residual-named-pairs-failed-49133453818.json)" = 5e81e88bb552d690feecf257cd04d5bf173e8eca
           python3 -B -m scripts.gt_p05_fifth_weighted_residual_named_pairs --selftest
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools

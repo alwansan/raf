@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_FIFTH_NAMED_PAIRS_POPULATION_RETRY",
+  "base": "1ef2942097459e2b7455d02d32e52b4fbed33d0a",
+  "prior_failed_run": 49133453818,
+  "prior_failure_receipt_blob": "5e81e88bb552d690feecf257cd04d5bf173e8eca",
+  "prior_translation_run": 49132335614,
+  "expected": {
+    "programs": 48,
+    "stage_slots": 60,
+    "exact_pairs": 26,
+    "projected_pairs": 8,
+    "combined_entrypoints": 68,
+    "pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Untagged",
+      "ShadowCaster"
+    ]
+  },
+  "scope": "Fix inherited hardcoded 58-program folder guard only for rank5, retain exact key and DXBC identity and required HLSL/SPIR-V files. Authored positive 48-folder control, negative 47/58 and corrupted-byte controls. Report bounded inner named analysis error separately after immutable prior source replay rather than swallowing it in outer route audit. No production or runtime proof. CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

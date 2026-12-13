@@ -2,7 +2,7 @@
 """Rank-five authenticated exact and candidate-only projected named Vulkan pairs.
 No stage sharing admission, Unity, production install, game or device claim.
 """
-import argparse,contextlib,json
+import argparse,contextlib,json,tempfile
 from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
@@ -13,7 +13,7 @@ from scripts import gt_original_921_all_variants as av
 from scripts import gt_original_921_keyword_routes as kr
 from scripts.w1_recover_depth_passes import variant_key
 from scripts.gt_keyword_candidate_plan import mode_of
-from scripts.gt_p05_second_weighted_residual_named_pairs import choose,directory_map,route_test
+from scripts.gt_p05_second_weighted_residual_named_pairs import choose,route_test
 
 need=fifth.need
 PROOF=Path("clients/GT/sessions/20261129-top-material-engine-context/p05-fifth-weighted-residual-translation-routes-actual-49132335614.json")
@@ -27,6 +27,25 @@ def prior():
     need(q["rank"]==5 and q["source_candidate"]==fifth.previous()["anonymous_priority"][4] and q["all_original_stages_roundtrip_valid"] and q["route_audit_completed"] and q["source_unique_programs"]==48 and q["source_stage_slots"]==60,"prior_translation")
     need(a["metadata_states"]=={"decoded":60} and a["distinct_decoded_parameter_blobs"]==29 and a["projection_population"]=={"unique_one_bit_orphan_superset":8} and [p["exact_pairs"] for p in a["passes"]]==PAIRS and [p["source_pass_mode"] for p in a["passes"]]==MODES and all(p["exact_signature"]["compatible"]==p["exact_pairs"] for p in a["passes"]) and all(o["signature"]=="compatible" for p in a["passes"] for o in p["anonymous_orphan_observations"]),"prior_routes")
     return q
+
+def map_programs(programs,private,distinct,expected):
+    need(type(expected) is int and expected==48,"rank5_program_guard")
+    need(len(programs)==len(distinct)==expected,"private_program_population")
+    folders={}
+    for i,((st,h),code) in enumerate(programs.items()):
+        key=(st,h.hex());d=private/("program-%03d"%i)
+        need(key in distinct and distinct[key]["source_code"]==code and (d/"source.dxbc").read_bytes()==code and (d/"private.hlsl").is_file() and (d/"roundtrip.spv").is_file(),"private_program_identity")
+        folders[key]=d
+    need(set(folders)==set(distinct) and len(folders)==expected,"private_program_population")
+    return folders
+
+def directory_map(tree,private,distinct):
+    pc=second.pc;_,passes=pc.pass_slots(tree)
+    table=[pc.records(s) for platform,s in pc.decoded_platforms(tree) if platform==4]
+    need(len(table)==1,"table")
+    items=[(st,pc.linked_program(meta,table[0],st)[0]) for row in passes for _,st,_,_,meta in row]
+    programs,_=second.dedup_programs(items)
+    return map_programs(programs,private,distinct,prior()["source_unique_programs"])
 
 def analyze(tree,private):
     pc=second.pc;parsed=tree["m_ParsedForm"]
@@ -63,19 +82,44 @@ def analyze(tree,private):
 
 def selftest():
     fifth.selftest();named.selftest();prior()
+    import hashlib
+    programs={};distinct={}
+    with tempfile.TemporaryDirectory(prefix="gt-rank5-map-control-") as td:
+        root=Path(td)
+        for i in range(48):
+            code=("authored fixture %d"%i).encode();st=i%2;h=hashlib.sha256(code).digest()
+            programs[st,h]=code;distinct[st,h.hex()]={"source_code":code}
+            d=root/("program-%03d"%i);d.mkdir()
+            (d/"source.dxbc").write_bytes(code);(d/"private.hlsl").write_text("fixture");(d/"roundtrip.spv").write_bytes(b"fixture")
+        need(len(map_programs(programs,root,distinct,48))==48,"rank5_fixture")
+        for expected in (47,58):
+            try:map_programs(programs,root,distinct,expected)
+            except ValueError:pass
+            else:raise AssertionError("incorrect rank admitted")
+        (root/"program-047"/"source.dxbc").write_bytes(b"mismatch")
+        try:map_programs(programs,root,distinct,48)
+        except ValueError as e:need(str(e)=="private_program_identity","rank5_fixture")
+        else:raise AssertionError("wrong bytes admitted")
+    print("GT_P05_FIFTH_PROGRAM_MAP_CONTROLS_PASS")
     print("GT_P05_FIFTH_NAMED_PAIRS_CONTROLS_PASS")
 
 def actual(a):
-    p=prior();captured=[];original=fifth.audit_tree
+    p=prior();captured=[];blocked=[];original=fifth.audit_tree
     def capture(tree,translated):
         need(all(p[k]==v for k,v in translated.items()),"translation_replay")
         routes=original(tree,translated)
         need(routes==p["route_audit"],"route_replay")
-        captured.append(analyze(tree,a.work/"private-translation"))
+        try:
+            captured.append(analyze(tree,a.work/"private-translation"))
+        except (ValueError,RuntimeError,KeyError,IndexError,TypeError,AttributeError,OverflowError,OSError) as e:
+            allowed={"table","source_pass_population","keyword_routes","projection_ambiguous","projection_identity","projection_bit","orphan_role","rank5_program_guard","private_program_population","private_program_identity","authenticated_original_921_variant_population_drift","original_keyword_scope_requires_explicit_routing","keyword_route_collision_across_original_tiers_or_buckets","unmatched_stage_cannot_be_routed_by_original_keywords"}
+            blocked.append(str(e) if str(e) in allowed else "named_analysis_"+type(e).__name__)
         return routes
     with patch.object(fifth,"audit_tree",side_effect=capture):
         q=fifth.actual(a)
-    need(q==p and len(captured)==1,"full_rank5_replay")
+    need(q==p,"full_rank5_replay")
+    if blocked:raise ValueError(blocked[0])
+    need(len(captured)==1,"capture_population")
     # Preserve prior exact source evidence and add only the actual candidate results.
     q.update(captured[0]);q.update(status="OBSERVED_P05_FIFTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",prior_route_run=49132335614,exact_rank5_translation_route_replay=True)
     return q
@@ -91,7 +135,7 @@ def main():
         with a.out.open("x") as f:json.dump(q,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P05_FIFTH_NAMED_PAIRS_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        allowed={"prior_receipt","prior_translation","prior_routes","translation_replay","route_replay","full_rank5_replay","paths"}
+        allowed={"prior_receipt","prior_translation","prior_routes","translation_replay","route_replay","full_rank5_replay","capture_population","table","source_pass_population","keyword_routes","projection_ambiguous","projection_identity","projection_bit","orphan_role","rank5_program_guard","private_program_population","private_program_identity","authenticated_original_921_variant_population_drift","original_keyword_scope_requires_explicit_routing","keyword_route_collision_across_original_tiers_or_buckets","unmatched_stage_cannot_be_routed_by_original_keywords","named_analysis_ValueError","named_analysis_RuntimeError","named_analysis_KeyError","named_analysis_IndexError","named_analysis_TypeError","named_analysis_AttributeError","named_analysis_OverflowError","named_analysis_OSError","paths"}
         print("GT_P05_FIFTH_NAMED_PAIRS_BLOCKED type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified"))
         raise SystemExit(2)
 if __name__=="__main__":main()
