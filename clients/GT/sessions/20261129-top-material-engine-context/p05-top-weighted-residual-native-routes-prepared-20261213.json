@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_NATIVE_SOURCE_ROUTE_CANDIDATES",
+  "base": "bfce94e510b6d7a2c5ad3103013586912e540011",
+  "prior_run": 49087478293,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-engine-bundle-actual-49087478293.json",
+  "scope": "Replay named exact original shader, prior source shader hash, all 50 bindings. Compose 21 exact and 8 original vertex/projected existing fragment candidate pairs; keep each original stage record, no fabricated fragment. Same 29 paired bodies in explicit-selector control vs strict native fwdbase/fwdadd (without fullshadows)/prepassfinal plus instancing. Compile both entries for each route via host; attempt private Android Vulkan bundles separately, no forced variant collection. Inspect complete keyword sets and decode/spirv-val modules, compare debug-stripped module hash sets per source route+stage, preserve failures and forbid runtime activation.",
+  "expected_routes": [
+    16,
+    5,
+    8
+  ],
+  "source_exact_pairs": 21,
+  "projected_pairs": 8,
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

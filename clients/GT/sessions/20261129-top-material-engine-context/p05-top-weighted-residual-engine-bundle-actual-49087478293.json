@@ -1,0 +1,383 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_ACTUAL_ENGINE_BUNDLE_MASKS",
+  "run": 49087478293,
+  "job": 150996217619,
+  "head": "bfce94e510b6d7a2c5ad3103013586912e540011",
+  "conclusion": "success",
+  "artifact": 16665201237,
+  "artifact_zip_bytes": 1854,
+  "artifact_sha256": "1b24ab2499c678b901fa125451cb75f78eb12f28c19b4fa7902d99b97a1e952c",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_guard_run": 49087478226,
+  "plan_guard_run": 49087478240,
+  "offline_adapter_run": 49087478368,
+  "observed": {
+    "XAPK": false,
+    "android_vulkan_only": true,
+    "authored_shader_count": 6,
+    "bundle_sha256": "38bbdc159b70c3d34985715ab20be28fb414def675c4de2d22abbc1e916ed7ff",
+    "default_material_count": 6,
+    "device": false,
+    "forced_variant_collection": false,
+    "game": false,
+    "instanced_material_count": 4,
+    "observations": [
+      {
+        "arm": "explicit_untagged",
+        "both_stages": {
+          "exact_source_universe_masks": 32,
+          "full_keyword_sets": 32,
+          "outside_source_exact": 16,
+          "outside_source_projected": 16,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 8,
+          "projected_masks": 32,
+          "projected_missing": 0,
+          "projected_present": 8,
+          "sets_with_extra_keywords": 0
+        },
+        "combined_fragment_table": true,
+        "decoded_blob_count": 32,
+        "fragment": {
+          "exact_source_universe_masks": 32,
+          "full_keyword_sets": 32,
+          "outside_source_exact": 16,
+          "outside_source_projected": 16,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 8,
+          "projected_masks": 32,
+          "projected_missing": 0,
+          "projected_present": 8,
+          "sets_with_extra_keywords": 0
+        },
+        "pass_index": 0,
+        "rows_without_required_execution_model": {
+          "fs": 0,
+          "vs": 0
+        },
+        "serialized_rows": {
+          "fs": 96,
+          "vs": 96
+        },
+        "vertex": {
+          "exact_source_universe_masks": 32,
+          "full_keyword_sets": 32,
+          "outside_source_exact": 16,
+          "outside_source_projected": 16,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 8,
+          "projected_masks": 32,
+          "projected_missing": 0,
+          "projected_present": 8,
+          "sets_with_extra_keywords": 0
+        }
+      },
+      {
+        "arm": "engine_tagged",
+        "both_stages": {
+          "exact_source_universe_masks": 16,
+          "full_keyword_sets": 16,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 8,
+          "projected_masks": 16,
+          "projected_missing": 0,
+          "projected_present": 8,
+          "sets_with_extra_keywords": 0
+        },
+        "combined_fragment_table": true,
+        "decoded_blob_count": 16,
+        "fragment": {
+          "exact_source_universe_masks": 16,
+          "full_keyword_sets": 16,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 8,
+          "projected_masks": 16,
+          "projected_missing": 0,
+          "projected_present": 8,
+          "sets_with_extra_keywords": 0
+        },
+        "pass_index": 0,
+        "rows_without_required_execution_model": {
+          "fs": 0,
+          "vs": 0
+        },
+        "serialized_rows": {
+          "fs": 48,
+          "vs": 48
+        },
+        "vertex": {
+          "exact_source_universe_masks": 16,
+          "full_keyword_sets": 16,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 8,
+          "projected_masks": 16,
+          "projected_missing": 0,
+          "projected_present": 8,
+          "sets_with_extra_keywords": 0
+        }
+      },
+      {
+        "arm": "explicit_untagged",
+        "both_stages": {
+          "exact_source_universe_masks": 32,
+          "full_keyword_sets": 32,
+          "outside_source_exact": 27,
+          "outside_source_projected": 27,
+          "paired_exact": 5,
+          "paired_missing": 0,
+          "paired_present": 5,
+          "projected_exact": 0,
+          "projected_masks": 32,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        },
+        "combined_fragment_table": true,
+        "decoded_blob_count": 32,
+        "fragment": {
+          "exact_source_universe_masks": 32,
+          "full_keyword_sets": 32,
+          "outside_source_exact": 27,
+          "outside_source_projected": 27,
+          "paired_exact": 5,
+          "paired_missing": 0,
+          "paired_present": 5,
+          "projected_exact": 0,
+          "projected_masks": 32,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        },
+        "pass_index": 1,
+        "rows_without_required_execution_model": {
+          "fs": 0,
+          "vs": 0
+        },
+        "serialized_rows": {
+          "fs": 96,
+          "vs": 96
+        },
+        "vertex": {
+          "exact_source_universe_masks": 32,
+          "full_keyword_sets": 32,
+          "outside_source_exact": 27,
+          "outside_source_projected": 27,
+          "paired_exact": 5,
+          "paired_missing": 0,
+          "paired_present": 5,
+          "projected_exact": 0,
+          "projected_masks": 32,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        }
+      },
+      {
+        "arm": "engine_tagged",
+        "both_stages": {
+          "exact_source_universe_masks": 5,
+          "full_keyword_sets": 13,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 5,
+          "paired_missing": 0,
+          "paired_present": 5,
+          "projected_exact": 0,
+          "projected_masks": 5,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 8
+        },
+        "combined_fragment_table": true,
+        "decoded_blob_count": 13,
+        "fragment": {
+          "exact_source_universe_masks": 5,
+          "full_keyword_sets": 13,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 5,
+          "paired_missing": 0,
+          "paired_present": 5,
+          "projected_exact": 0,
+          "projected_masks": 5,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 8
+        },
+        "pass_index": 1,
+        "rows_without_required_execution_model": {
+          "fs": 0,
+          "vs": 0
+        },
+        "serialized_rows": {
+          "fs": 39,
+          "vs": 39
+        },
+        "vertex": {
+          "exact_source_universe_masks": 5,
+          "full_keyword_sets": 13,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 5,
+          "paired_missing": 0,
+          "paired_present": 5,
+          "projected_exact": 0,
+          "projected_masks": 5,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 8
+        }
+      },
+      {
+        "arm": "explicit_untagged",
+        "both_stages": {
+          "exact_source_universe_masks": 8,
+          "full_keyword_sets": 8,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 0,
+          "projected_masks": 8,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        },
+        "combined_fragment_table": true,
+        "decoded_blob_count": 8,
+        "fragment": {
+          "exact_source_universe_masks": 8,
+          "full_keyword_sets": 8,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 0,
+          "projected_masks": 8,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        },
+        "pass_index": 2,
+        "rows_without_required_execution_model": {
+          "fs": 0,
+          "vs": 0
+        },
+        "serialized_rows": {
+          "fs": 24,
+          "vs": 24
+        },
+        "vertex": {
+          "exact_source_universe_masks": 8,
+          "full_keyword_sets": 8,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 0,
+          "projected_masks": 8,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        }
+      },
+      {
+        "arm": "engine_tagged",
+        "both_stages": {
+          "exact_source_universe_masks": 8,
+          "full_keyword_sets": 8,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 0,
+          "projected_masks": 8,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        },
+        "combined_fragment_table": true,
+        "decoded_blob_count": 8,
+        "fragment": {
+          "exact_source_universe_masks": 8,
+          "full_keyword_sets": 8,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 0,
+          "projected_masks": 8,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        },
+        "pass_index": 2,
+        "rows_without_required_execution_model": {
+          "fs": 0,
+          "vs": 0
+        },
+        "serialized_rows": {
+          "fs": 24,
+          "vs": 24
+        },
+        "vertex": {
+          "exact_source_universe_masks": 8,
+          "full_keyword_sets": 8,
+          "outside_source_exact": 0,
+          "outside_source_projected": 0,
+          "paired_exact": 8,
+          "paired_missing": 0,
+          "paired_present": 8,
+          "projected_exact": 0,
+          "projected_masks": 8,
+          "projected_missing": 0,
+          "projected_present": 0,
+          "sets_with_extra_keywords": 0
+        }
+      }
+    ],
+    "original_keyword_scope_verified": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_shader_binary_compiled_here": false,
+    "original_stage_sharing_verified": false,
+    "prior_compiler_run": 49086648355,
+    "production": false,
+    "source_stage_exact": true,
+    "status": "OBSERVED_P05_ACTUAL_ENGINE_BUNDLE_MASKS",
+    "unity_version": "2021.3.45f2"
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
