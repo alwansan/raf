@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SIXTH_MATERIAL_PROPERTY_STAGE_JOIN",
+  "base": "b7ec057c11081cc4dd65988dbf1992a711a74feb",
+  "prior_native_run": 49141978836,
+  "prior_receipt_blob": "b1c23ed1826e2e5f16d55139ca91a00664991bcb",
+  "expected": {
+    "source_materials": 5,
+    "scene_slots": 66,
+    "all_owner_slots": 80,
+    "declared_properties_each": 9,
+    "declared_material_classifications": 45,
+    "stage_records": 74,
+    "stage_records_by_pass": [
+      24,
+      26,
+      16,
+      8
+    ],
+    "exact_routes_by_pass": [
+      8,
+      13,
+      8,
+      4
+    ],
+    "orphan_routes_by_pass": [
+      8,
+      0,
+      0,
+      0
+    ],
+    "source_shadow_fixed_bit_count": 0
+  },
+  "helper_pins": 93,
+  "scope": "Replay exact native and explicit shader bytes; compare all five original Materials, original declarations, names/types/defaults, saved families, bound/null texture references and original stage resource records. Independently classify absent/wrong-family and undeclared saved entries without assuming completeness. Observe serialized keywords separately from runtime mapping. No Unity rerun, shared export, same-export GUID, texture payload, game/device/production.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
