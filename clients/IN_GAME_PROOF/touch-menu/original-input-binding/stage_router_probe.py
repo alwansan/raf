@@ -17,7 +17,8 @@ def instrument(s,run):
             // Diagnostics only; never change the input event or routing.
             try
             {
-                if(proofRouteCount>=32)return;
+                if(proofRouteCount>=33)return;
+                if(proofRouteCount==32){outcome="OVERFLOW";phase="UNKNOWN";}
                 UnityEngine.Debug.Log("RAFT_PROOF_BINDING_ROUTER run='''+run+'''"+" seq="+(++proofRouteCount)+" outcome="+outcome+" phase="+phase);
             }
             catch(System.Exception){}
@@ -40,8 +41,29 @@ def instrument(s,run):
          '                ProofRoute("UI_PRESERVED",proofPhase);\n                return; // sticky ownership preserves controller/editor drags')
     once("            input.handled = true;\n            if (phase == TouchPhase.Began)",
          '            input.handled = true;\n            ProofRoute("GAMEPLAY_CONSUMED",proofPhase);\n            if (phase == TouchPhase.Began)')
+    once("            InputSystem.onBeforeUpdate += BeforeInput;",
+         '            InputSystem.onBeforeUpdate += BeforeInput;\n            ProofRoute("SUBSCRIBED","UNKNOWN");')
+    once("            InputSystem.onEvent -= OnEvent; InputSystem.onBeforeUpdate -= BeforeInput;",
+         '            InputSystem.onEvent -= OnEvent; InputSystem.onBeforeUpdate -= BeforeInput;\n            ProofRoute("UNSUBSCRIBED","UNKNOWN");')
     return s
 def main():
+    if len(sys.argv)==3 and sys.argv[1]=="--self-test":
+        raw=Path(sys.argv[2]).read_bytes()
+        assert blob(raw)==PIN
+        s=raw.decode("utf-8")
+        a=instrument(s,"123-1")
+        assert a==instrument(s,"123-1") and a!=s
+        assert a.count("input.handled = true;")==s.count("input.handled = true;")==2
+        for t in ("OwnedUi(point)","uiTouches.Add(id)","uiTouches.Contains(id)","uiTouches.Remove(id)","gesture.Begin(id, point.x, point.y, input.time)","gesture.End(id, point.x, point.y, input.time, phase == TouchPhase.Canceled)","InputSystem.QueueStateEvent(mouse, state)","Input.simulateMouseWithTouches = false;"):
+            assert a.count(t)==s.count(t)==1
+        for t in ("UI_PRESERVED","GAMEPLAY_CONSUMED","SUSPENDED","ALREADY_HANDLED","DECODE_UNAVAILABLE","NON_STATE","ZERO_ID","SUBSCRIBED","UNSUBSCRIBED","OVERFLOW"):
+            assert a.count('"'+t+'"')==1
+        for bad,run in ((s+" ","123-1"),(s,"bad")):
+            try:instrument(bad,run)
+            except ValueError:pass
+            else:raise AssertionError("unadmitted_patch")
+        print("RAFT_ROUTER_PATCH_SELF_TEST exact_source=true deterministic=true bounded=true")
+        return
     source,target,run=sys.argv[1:]
     raw=Path(source).read_bytes()
     if blob(raw)!=PIN or Path(target).read_bytes()!=raw:raise ValueError("copy_identity")
