@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_ELEVENTH_WEIGHTED_RESIDUAL_TRANSLATION_ROUTES",
+  "base": "fccbcb7d9954203c43aac5ed7019b0a91fbc623e",
+  "prior_property_join_run": 49165404395,
+  "prior_receipt_blob": "c27dbe1bbbe3e0611d90f4a1a526d76dbfda5bc3",
+  "prior_priority_run": 49078007504,
+  "expected": {
+    "rank": 11,
+    "source_materials": 4,
+    "used_source_materials": 4,
+    "scene_slots": 13,
+    "all_owner_slots": 16,
+    "source_passes": 2,
+    "source_stage_slots": 20
+  },
+  "helper_pins": 44,
+  "scope": "Exact historical weighted source graph and fanout replay; require unique eleventh target distinct from first ten. Adapt source translation and independent route census to 2 passes and 20 stages; do not assume pass modes, stage distribution, program population, orphan compatibility or parameter counts. Authenticate DXBC, validate Vulkan1.1/HLSL roundtrip, check raw inventory and stage metadata. Signed Ubuntu-only tools. No Unity, full export or runtime admission.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
