@@ -1,0 +1,110 @@
+name: GT P05 all original Shader48 program census (SOURCE ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p05-full-original-shader-program-census.yml
+      - scripts/gt_p05_full_original_shader_program_census.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-p05-full-shader-program-census-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-storage:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools
+            config
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Verify exact existing receipt, helper pins and authored negative controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_consumers.py)" = d89421694f7b492ce5b050282c7dab244a3f9d73
+          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json)" = bee7bb9be13951779b0ed0f62ab6b3e10a670862
+          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json)" = c7163b323f26dbf26070a364244e073197f1301e
+          python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
+          test "$(git hash-object --no-filters -- scripts/gt_p03_shader_dependency_graph.py)" = 756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json)" = 0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e
+          python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
+          python3 -B -m scripts.gt_p05_full_original_shader_program_census --selftest
+      - name: Checkout only immutable original ZIP2 manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Replay original graph and census every Shader48 source program with exact material weights
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_full_original_shader_program_census --checkout "$GITHUB_WORKSPACE/zip2-original" --work "$RUNNER_TEMP/gt-p05-full-shader-census" --out "$RUNNER_TEMP/gt-p05-full-shader-census-safe.json"
+      - name: Independently verify coverage and all material and stage partitions
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-full-shader-census-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P05_FULL_ORIGINAL_SHADER_PROGRAM_CENSUS"
+          assert q["prior_graph_replay_exact"] and q["original_source_unchanged"] and q["source_only"]
+          assert (q["source_owner_files"],q["source_owner_bytes"],q["source_materials"],q["source_exact_material_links"],q["unresolved_material_aliases"],q["source_array_slots"],q["source_closure_shaders"])==(85,827279147,1556,1542,14,28,12)
+          c=q["cohorts"]
+          for key,n in (("all",225),("original_82",165),("supplemental_3",60),("array_roots",5),("array_dependency_only",7),("outside_array_closure",213)):
+              x=c[key]
+              assert x["shader_objects"]==sum(x["status_counts"].values())==n
+              assert sum(x["weighted_material_status_counts"].values())==x["direct_material_links"]
+              assert x["program_observations"]+sum(x["unproven_schema_reasons"].values())==n
+              assert sum(x["source_stage_counts"].values())==sum(x["stage_link_states"].values())==x["source_stage_slots"]==x["linked_stage_slots"]+x["unlinked_stage_slots"]
+              assert x["linked_stage_slots"]==x["stage_link_states"].get("linked_exact_stage_dxbc",0)
+              assert 0<=x["distinct_linked_stage_programs"]<=x["linked_stage_slots"]
+          for k in ("shader_objects","direct_material_links","source_passes","source_stage_slots","linked_stage_slots","unlinked_stage_slots","program_observations"):
+              assert c["all"][k]==c["original_82"][k]+c["supplemental_3"][k]==c["array_roots"][k]+c["array_dependency_only"][k]+c["outside_array_closure"][k]
+          r=c["array_roots"]
+          assert (r["source_passes"],r["source_stage_slots"],r["linked_stage_slots"],r["distinct_linked_stage_programs"])==(20,874,874,450)
+          assert c["all"]["direct_material_links"]==1542
+          weights=q["linked_program_gap_material_weights"]
+          assert weights==sorted(weights,reverse=True) and all(type(x) is int and x>0 for x in weights)
+          assert sum(weights)==1542-c["all"]["weighted_material_status_counts"].get("all_serialized_slots_linked",0)
+          assert all(not q[k] for k in ("shader_program_android_equivalence_verified","material_runtime_binding_verified","original_identifiers_published","original_payloads_published","unity_executed","production","game","device","XAPK"))
+          print("GT_P05_FULL_SHADER_PROGRAM_CENSUS_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and staged array bytes before safe evidence upload
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-p05-full-shader-census" zip2-original
+          rm -f "$RUNNER_TEMP/gt-p05-full-shader-census-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-full-shader-census" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p05-full-shader-census-private.log"
+          echo GT_P03_PRIVATE_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p05-full-shader-census-safe
+          path: ${{ runner.temp }}/gt-p05-full-shader-census-safe.json
+          if-no-files-found: error
+          retention-days: 14

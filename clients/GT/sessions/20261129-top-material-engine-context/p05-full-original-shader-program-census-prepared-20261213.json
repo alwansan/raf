@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_ALL_ORIGINAL_SHADER48_PROGRAM_CENSUS",
+  "base": "b4907e91e5ef2b67a099d37be57c34dc346662f4",
+  "prior_run": 49067826587,
+  "prior_blob": "0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e",
+  "concurrent_supplemental_export_run": 49068686716,
+  "concurrent_supplemental_export_job": 150936927235,
+  "concurrent_observed_step": 11,
+  "scope": "Independent source-only inventory for 225 original Shader48 objects (165+60); exact entire prior authenticated 85-file graph replay; read all program storage/pass/stage/serialized variant tables with existing bounded DXBC stage index linker; classify empty/schema/budget/unlinked separately; compare roots 20 passes/874 linked slots/450 unique, partition 12-shader dependency closure and outside, rank anonymous exact direct Material weight gaps across1542 proven source references, retain 14 unresolved aliases. No original identifiers/programs published, no exported Dummy count or Android shader equivalence inferred. No production changes, no Unity or player.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
