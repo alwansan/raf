@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_AUTHORED_EXHAUSTIVE_BC3_ALPHA_CALIBRATION_PASS",
+  "run": 49046124090,
+  "job": 150863831741,
+  "head": "91bf64571e3e71c563011f26478ea51d1d6ad6b4",
+  "artifact": 16647113547,
+  "artifact_bytes": 949051,
+  "artifact_digest": "sha256:deb978b771a9a9641548c66bf3ec4efee42891696fbfbf05f59db2bbd84548a2",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "canonical_observed_json_digest": "sha256:d8637fde3c6e54868bef2a6eb6a1243fbfc0667c7faa6589591a958fa3e237df",
+  "observed": {
+    "XAPK": false,
+    "android_api": 35,
+    "authored_source_digest": "sha256:93936464cd37d7088b18c6a738eca0d02bce3b5b89ec7d157ccfba1f2d861984",
+    "backend": "lavapipe",
+    "by_format": {
+      "100": {
+        "endpoint": {
+          "alpha_float_is_normalized_integer_code": 131072,
+          "cases": 131072,
+          "ceil_code": 131072,
+          "floor_code": 131072,
+          "nearest_code": 131072,
+          "negative_error": 0,
+          "outside_two_ideal": 0,
+          "positive_error": 32256,
+          "within_one_ideal": 131072,
+          "within_two_ideal": 131072,
+          "zero_error": 98816
+        },
+        "five": {
+          "alpha_float_is_normalized_integer_code": 131584,
+          "cases": 131584,
+          "ceil_code": 1024,
+          "floor_code": 95106,
+          "nearest_code": 43056,
+          "negative_error": 130560,
+          "outside_two_ideal": 0,
+          "positive_error": 252,
+          "within_one_ideal": 120810,
+          "within_two_ideal": 131584,
+          "zero_error": 772
+        },
+        "fixed": {
+          "alpha_float_is_normalized_integer_code": 65792,
+          "cases": 65792,
+          "ceil_code": 65792,
+          "floor_code": 65792,
+          "nearest_code": 65792,
+          "negative_error": 0,
+          "outside_two_ideal": 0,
+          "positive_error": 0,
+          "within_one_ideal": 65792,
+          "within_two_ideal": 65792,
+          "zero_error": 65792
+        },
+        "seven": {
+          "alpha_float_is_normalized_integer_code": 195840,
+          "cases": 195840,
+          "ceil_code": 78400,
+          "floor_code": 142999,
+          "nearest_code": 143352,
+          "negative_error": 116422,
+          "outside_two_ideal": 0,
+          "positive_error": 57230,
+          "within_one_ideal": 195568,
+          "within_two_ideal": 195840,
+          "zero_error": 22188
+        }
+      },
+      "101": {
+        "endpoint": {
+          "alpha_float_is_normalized_integer_code": 131072,
+          "cases": 131072,
+          "ceil_code": 131072,
+          "floor_code": 131072,
+          "nearest_code": 131072,
+          "negative_error": 0,
+          "outside_two_ideal": 0,
+          "positive_error": 32256,
+          "within_one_ideal": 131072,
+          "within_two_ideal": 131072,
+          "zero_error": 98816
+        },
+        "five": {
+          "alpha_float_is_normalized_integer_code": 131584,
+          "cases": 131584,
+          "ceil_code": 1024,
+          "floor_code": 95106,
+          "nearest_code": 43056,
+          "negative_error": 130560,
+          "outside_two_ideal": 0,
+          "positive_error": 252,
+          "within_one_ideal": 120810,
+          "within_two_ideal": 131584,
+          "zero_error": 772
+        },
+        "fixed": {
+          "alpha_float_is_normalized_integer_code": 65792,
+          "cases": 65792,
+          "ceil_code": 65792,
+          "floor_code": 65792,
+          "nearest_code": 65792,
+          "negative_error": 0,
+          "outside_two_ideal": 0,
+          "positive_error": 0,
+          "within_one_ideal": 65792,
+          "within_two_ideal": 65792,
+          "zero_error": 65792
+        },
+        "seven": {
+          "alpha_float_is_normalized_integer_code": 195840,
+          "cases": 195840,
+          "ceil_code": 78400,
+          "floor_code": 142999,
+          "nearest_code": 143352,
+          "negative_error": 116422,
+          "outside_two_ideal": 0,
+          "positive_error": 57230,
+          "within_one_ideal": 195568,
+          "within_two_ideal": 195840,
+          "zero_error": 22188
+        }
+      }
+    },
+    "case_population": {
+      "endpoint": 131072,
+      "five": 131584,
+      "fixed": 65792,
+      "seven": 195840
+    },
+    "device": false,
+    "endpoint_fixed_controls_pass": true,
+    "endpoint_pairs": 65536,
+    "fixture_bytes": 1048576,
+    "format_arms": 2,
+    "format_equal_alpha_float_bits": {
+      "endpoint": 131072,
+      "five": 131584,
+      "fixed": 65792,
+      "seven": 195840
+    },
+    "game": false,
+    "guest_abi": "x86_64",
+    "max_abs_alpha_code_error": {
+      "100": {
+        "endpoint": 0.00001895427703857422,
+        "five": 1.5999961853027287,
+        "fixed": 0,
+        "seven": 1.2857190242835443
+      },
+      "101": {
+        "endpoint": 0.00001895427703857422,
+        "five": 1.5999961853027287,
+        "fixed": 0,
+        "seven": 1.2857190242835443
+      }
+    },
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_residual_join_verified": false,
+    "original_threshold_unchanged": true,
+    "output_guard_words_per_repeat": 4,
+    "physical_android_gpu_verified": false,
+    "pixels_per_format": 1048576,
+    "prior_run": 49045241212,
+    "production": false,
+    "raw_guard_bytes_per_arm": 16,
+    "raw_guards_exact": true,
+    "raw_roundtrip_exact": true,
+    "repeat_arms": 4,
+    "repeat_bits_exact": true,
+    "rgb_sentinel_exact": true,
+    "source_free": true,
+    "spatial_duplicate_alpha_exact": true,
+    "status": "OBSERVED_P03_AUTHORED_EXHAUSTIVE_BC3_ALPHA_CALIBRATION",
+    "table_digests": {
+      "authored-alpha-floatbits-100.bin": "sha256:166c1847f35e1b422b22df077ecf9295a0475707d2ed07e698aa976a31f76849",
+      "authored-alpha-floatbits-101.bin": "sha256:166c1847f35e1b422b22df077ecf9295a0475707d2ed07e698aa976a31f76849"
+    },
+    "table_layout": "uint32 little-endian floatBitsToUint(alpha), index=(a1*256+a0)*8+code; authored only",
+    "unique_cases_per_format": 524288
+  },
+  "authored_tables_locally_verified": true,
+  "authored_table_bytes_each": 2097152,
+  "authored_tables_byte_equal": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_run": 49046124059,
+  "plan_guard_run": 49046124006,
+  "runner_guard_pass": true,
+  "plan_guard_pass": true,
+  "controls_passed": 8,
+  "original_residual_join_verified": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Pin exact calibration archive and canonical aggregate/table digests. Replay previous original source and float differential unchanged, independently decode private BC3 endpoint/index at each sampled texel and compare table float bits in both formats. Partition the two prior residuals separately; no threshold change or private values exported."
+}

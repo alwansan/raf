@@ -7,8 +7,10 @@ on:
       - tools/gt_p03_android_array/**
       - scripts/gt_p03_android_array_sampling.py
       - scripts/gt_p03_bc3_alpha_differential.py
+      - scripts/gt_p03_bc3_alpha_table_join.py
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: raft-gt-p03-android-array-sampling-${{ github.ref }}
   cancel-in-progress: false
@@ -58,6 +60,19 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p03_bc3_alpha_differential.py)" = f36a301123f3e5b1939ee27dd69b87e987872faa
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-source-array-sampling-actual-49044312730.json)" = 619f7014e22bc13adf43f1307d0347b04e6f6716
           python3 -B -m scripts.gt_p03_bc3_alpha_differential --selftest
+          test "$(git hash-object --no-filters -- scripts/gt_p03_bc3_alpha_table_join.py)" = f2df7774c9fbd4970c4c379b6d5b707d86455110
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-bc3-alpha-exhaustive-calibration-actual-49046124090.json)" = 9e67f49c81ccfa50320cee1cfabcd231837d81ea
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-bc3-alpha-differential-actual-49045241212.json)" = 64852d478ea24da3e9b454a5aa7969db76acffed
+          python3 -B -m scripts.gt_p03_bc3_alpha_table_join --selftest
+      - name: Download exact authored calibration archive and verify immutable identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 180 --max-filesize 1048576 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/gt-p03-alpha-calibration.zip" 'https://api.github.com/repos/alwansan/raf/actions/artifacts/16647113547/zip'
+          test "$(stat -c %s "$RUNNER_TEMP/gt-p03-alpha-calibration.zip")" = 949051
+          echo "deb978b771a9a9641548c66bf3ec4efee42891696fbfbf05f59db2bbd84548a2  $RUNNER_TEMP/gt-p03-alpha-calibration.zip" | sha256sum -c -
+
       - name: Checkout only immutable original ZIP2 manifest
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -149,23 +164,49 @@ jobs:
           for k in ("alpha_cause_confirmed","original_sampler_filtering_verified","original_material_binding_runtime_verified","unity_bundle_runtime","physical_android_gpu_verified","device","game","production","XAPK","original_payloads_published","original_identifiers_published"): assert q[k] is False
           print("GT_P03_ALPHA_INDEPENDENT_PASS")
           PY
+      - name: Join private original alpha samples to independently authored calibration table
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p03_bc3_alpha_table_join --stage "$RUNNER_TEMP/gt-p03-source-storage/payloads" --private "$RUNNER_TEMP/gt-p03-android-private" --calibration "$RUNNER_TEMP/gt-p03-alpha-calibration.zip" --differential "$RUNNER_TEMP/gt-p03-alpha-safe.json" --out "$RUNNER_TEMP/gt-p03-alpha-join-safe.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-alpha-join-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P03_ORIGINAL_ALPHA_AUTHORED_TABLE_JOIN" and q["prior_run"]==49045241212 and q["calibration_run"]==49046124090 and q["calibration_artifact"]==16647113547
+          assert q["calibration_archive_verified"] and q["calibration_tables_verified"] and q["prior_differential_canonical_exact"]
+          assert (q["arrays"],q["layers"],q["subresources"],q["source_bytes"])==(5,27,297,37749456)
+          a,r=q["all_samples"],q["prior_alpha_residuals"]
+          assert a["samples"]==4023 and r["samples"]==2 and r["interpolation_seven"]==2
+          assert a["actual_quantized_pillow_outside_bound"]==r["actual_quantized_pillow_outside_bound"]==2
+          assert set(a)==set(r)
+          for k in a: assert type(a[k]) is int and type(r[k]) is int and 0<=r[k]<=min(2,a[k])<=a[k]<=4023
+          for c in (a,r):
+              assert sum(c[k] for k in ("endpoint","interpolation_seven","interpolation_five","fixed"))==c["samples"]
+              assert c["both_table_bit_exact"]<=min(c["srgb_table_bit_exact"],c["unorm_table_bit_exact"])
+          assert q["all_sample_float_bits_reproduced"]==(a["both_table_bit_exact"]==4023)
+          assert q["both_prior_residuals_reproduced"]==(r["both_table_bit_exact"]==r["baseline_quantization_reproduced"]==r["table_quantized_pillow_outside_bound"]==2)
+          assert q["original_threshold_unchanged"]
+          for k in ("decoder_source_implementation_authenticated","original_sampler_filtering_verified","original_material_binding_runtime_verified","physical_android_gpu_verified","original_payloads_published","original_identifiers_published","device","game","production","XAPK"): assert q[k] is False
+          print("GT_P03_ALPHA_TABLE_JOIN_INDEPENDENT_PASS")
+          PY
       - name: Remove all private source and staged array bytes before safe evidence upload
         if: always()
         id: cleanup
         run: |
           set -euo pipefail
           rm -rf "$RUNNER_TEMP/gt-p03-source-storage" "$RUNNER_TEMP/gt-p03-android-private" zip2-original
-          rm -f "$RUNNER_TEMP/gt-p03-storage-private.log"
-          test ! -e "$RUNNER_TEMP/gt-p03-source-storage" && test ! -e "$RUNNER_TEMP/gt-p03-android-private" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p03-storage-private.log"
+          rm -f "$RUNNER_TEMP/gt-p03-storage-private.log" "$RUNNER_TEMP/gt-p03-alpha-calibration.zip"
+          test ! -e "$RUNNER_TEMP/gt-p03-source-storage" && test ! -e "$RUNNER_TEMP/gt-p03-android-private" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p03-storage-private.log" && test ! -e "$RUNNER_TEMP/gt-p03-alpha-calibration.zip"
           echo GT_P03_PRIVATE_CLEANUP_PASS
       - name: Publish safe aggregate only
         if: success() && steps.cleanup.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: gt-p03-android-array-alpha-differential-safe
+          name: gt-p03-android-array-alpha-calibration-join-safe
           path: |
             ${{ runner.temp }}/gt-p03-storage-safe.json
             ${{ runner.temp }}/gt-p03-android-array-safe.json
             ${{ runner.temp }}/gt-p03-alpha-safe.json
+            ${{ runner.temp }}/gt-p03-alpha-join-safe.json
           if-no-files-found: error
           retention-days: 14
