@@ -463,6 +463,13 @@ jobs:
             --project "$RUNNER_TEMP/project/ExportedProject" \
             --report "$RUNNER_TEMP/gt-native-p03-split-v2-safe.json" \
             --snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_postrestorer_array_retention --phase capture \
+            --project "$RUNNER_TEMP/project/ExportedProject" \
+            --source "$original_owners" --stream-source "$RUNNER_TEMP/input/Raft_Data" \
+            --original-settings "$RUNNER_TEMP/input/Raft_Data/globalgamemanagers" \
+            --checkout "$GITHUB_WORKSPACE/zip2-original" --trace "$RUNNER_TEMP/private-export-lineage.json" \
+            --contract-snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json" \
+            --snapshot "$RUNNER_TEMP/gt-native-p03-postrestorer-private.json"
           rm -f "$RUNNER_TEMP/gt-p03-split-source-private.log"
           test -s "$RUNNER_TEMP/project/ExportedProject/Assets/Editor/RaftAndroid/GTOriginalArrayImportContract.json"
           # Compare all original Mesh buffers and layout with the same export.
@@ -3948,8 +3955,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m scripts.verify_exported_material_texture_links \
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_postrestorer_array_retention --phase audit \
             --project "$RUNNER_TEMP/project/ExportedProject" \
+            --contract-snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json" \
+            --snapshot "$RUNNER_TEMP/gt-native-p03-postrestorer-private.json" \
             | tee "$RUNNER_TEMP/t5-native-material-texture-links.txt"
       - name: Record actual water source contract before the first strict authenticity gate
         shell: bash
@@ -4221,6 +4230,11 @@ jobs:
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_production_v2_integration --phase verify \
             --project "$GITHUB_WORKSPACE/unity-candidate" \
             --snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_postrestorer_array_retention --phase verify \
+            --project "$GITHUB_WORKSPACE/unity-candidate" \
+            --contract-snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json" \
+            --snapshot "$RUNNER_TEMP/gt-native-p03-postrestorer-private.json"
+          rm -f "$RUNNER_TEMP/gt-native-p03-postrestorer-private.json"
           du -sh "$GITHUB_WORKSPACE/unity-candidate"
           df -h /
       - name: T5 attest final native Android runtime source bytes (read-only)

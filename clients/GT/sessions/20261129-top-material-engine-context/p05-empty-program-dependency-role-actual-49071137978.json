@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_EMPTY_PROGRAM_DEPENDENCY_ROLE",
+  "run": 49071137978,
+  "job": 150944723545,
+  "head": "a003e7dccff5064aa956644c5edd5d0dd818e77b",
+  "conclusion": "success",
+  "artifact": 16658351971,
+  "artifact_bytes": 844,
+  "artifact_sha256": "701c36c929395e00359e98331ebe4b8b770ac90aa9046504895c7c8535c846ce",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "canonical_observed_json_digest": "sha256:2c2b228f0c7c3ffac6f9428290bf3c53b535fb40040c0511ea615c1f71d6cc8e",
+  "observed": {
+    "XAPK": false,
+    "android_program_equivalence_verified": false,
+    "device": false,
+    "game": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_source_unchanged": true,
+    "prior_transitive_boundary_replay_exact": true,
+    "production": false,
+    "program_recovered": false,
+    "role": {
+      "affected_array_slots": 8,
+      "affected_material_root_shaders": 4,
+      "affected_material_shortest_pointer_distance_counts": {
+        "1": 4
+      },
+      "affected_materials": 4,
+      "empty_shader_distinct_named_candidate_objects": 0,
+      "empty_shader_exact_outgoing_shader_objects": 0,
+      "empty_shader_named_candidate_classification": {},
+      "empty_shader_outgoing_exact_program_status_counts": {},
+      "empty_shader_structure": {
+        "fallback_name_present": false,
+        "named_dependency_rows": 0,
+        "pass_metadata": {},
+        "passes": 0,
+        "serialized_shader_dependency_rows": 0,
+        "serialized_stage_slots": 0,
+        "storage_table_counts": {
+          "d3d11_entries": 0,
+          "decoded_platform_tables": 1,
+          "program_table_entries": 0
+        },
+        "subshaders": 1
+      },
+      "incoming_all_named_candidate_classification": {
+        "fallback_pointer_corroborated_all_serialized_slots_linked": 5,
+        "fallback_unresolved_name": 1,
+        "named_dependency_pointer_corroborated_all_serialized_slots_linked": 11
+      },
+      "incoming_exact_dependency_shader_objects": 10,
+      "incoming_named_target_match_counts": {},
+      "named_identity_promoted": false,
+      "runtime_fallback_or_usepass_activation_verified": false
+    },
+    "source_array_slots": 28,
+    "source_exact_material_links": 1542,
+    "source_only": true,
+    "source_shader_objects": 225,
+    "status": "OBSERVED_P05_EMPTY_PROGRAM_DEPENDENCY_ROLE",
+    "unity_executed": false
+  },
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard": 49071137894,
+  "plan_guard": 49071137928,
+  "actual_observed": true,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

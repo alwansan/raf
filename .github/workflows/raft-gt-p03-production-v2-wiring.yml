@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/raft-gt-p03-production-v2-wiring.yml
       - scripts/gt_p03_production_v2_integration.py
+      - scripts/gt_p03_postrestorer_array_retention.py
       - .github/workflows/raft-unity-editor-android-import.yml
 permissions:
   contents: read
@@ -20,6 +21,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             scripts
+            tools/gt_top_engine_cohort_payload
             .github/workflows
             android-port/Editor
             android-port/Experiments/GT/Editor
@@ -27,7 +29,20 @@ jobs:
       - name: Check actual proof pins and exercise authored private staging only
         run: |
           set -euo pipefail
-          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
           test ! -e Raft && test ! -e zip2-original
           python3 -B -m scripts.gt_p03_production_v2_integration --phase selftest
+          python3 -B -m scripts.gt_p03_postrestorer_array_retention --phase selftest
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import yaml
+          p=Path(".github/workflows/raft-unity-editor-android-import.yml")
+          t=p.read_text();q=yaml.load(t,Loader=yaml.BaseLoader)
+          assert q["on"]["push"]["paths"]==[".github/raft-native-build-request.json"]
+          anchors=["gt_p03_postrestorer_array_retention --phase "+p for p in ("capture","audit","verify")]
+          assert all(t.count(x)==1 for x in anchors)
+          assert t.index(anchors[0])<t.index('rm -rf -- "$original_owners"')<t.index(anchors[1])<t.index(anchors[2])<t.rindex("RaftAndroid.Editor.AndroidNativeBuild.Build")
+          assert "gt-native-p03-postrestorer-private.json" not in "\n".join(l for l in t.splitlines() if "${{ runner.temp }}" in l)
+          print("GT_P03_POSTRESTORER_WIRING_ORDER_PASS")
+          PY
           test ! -e Raft && test ! -e zip2-original
