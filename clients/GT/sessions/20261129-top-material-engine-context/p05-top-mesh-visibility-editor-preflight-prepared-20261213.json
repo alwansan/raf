@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_MESH_VISIBILITY_EDITOR_PREFLIGHT",
+  "base": "c56f98d2648ec961e0a21beaad4fb9e73fde3854",
+  "prior_failed_run": 49118830377,
+  "prior_failed_receipt_blob": "77cb405b6796a6821d771e876f74c95143755222",
+  "prior_native_run": 49104221101,
+  "scope": "No full export. Replay exact source native original-name Shader bytes from immutable manifest, preserve all HLSL in diagnostic state clone, inspect actual active SubShader passCount, material passCount, support/error state and exact ForwardBase tag indices in same Unity 2021.3 Linux software Vulkan editor. Separately draw authored marker cube by auto renderer and exact explicit command buffer with repeat (4 readbacks); verify numeric positive control only. Always sanitize bounded receipt and retain safe failure counts before private cleanup, even after Unity exits 2. No actual original mesh/material, game or Android visibility proof.",
+  "actual_observed": false,
+  "full_export": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
