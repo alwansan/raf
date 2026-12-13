@@ -16,7 +16,7 @@ namespace RaftIndependentProof
             foreach(var x in scope.Value)if(ReferenceEquals(x,d))return "INCLUDED";
             return "EXCLUDED";
         }
-        static string Scope(InputActionReference r,InputDevice d)
+        internal static string Scope(InputActionReference r,InputDevice d)
         {
             if(!r || r.action==null)return " map=NA asset=NA action_mask=false map_mask=false asset_mask=false";
             var a=r.action;var m=a.actionMap;var asset=m==null?null:m.asset;
