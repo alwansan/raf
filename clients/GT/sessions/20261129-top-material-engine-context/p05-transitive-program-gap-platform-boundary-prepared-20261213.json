@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TRANSITIVE_PROGRAM_GAP_PLATFORM_BOUNDARY",
+  "base": "bda07efdab59416e0a62de3675389ab51250ffa7",
+  "prior_census_run": 49069471967,
+  "prior_join_run": 49068686716,
+  "scope": "Replay complete authenticated 225-Shader census and exact 85-file source; diagnose 67 rejected D3D11 stage slots on 6 supplemental objects by exact serialized index/container/stage boundaries, retain other-platform same-index candidates without promotion; 8 non-full objects include 1 empty and 1 schema gap. Compute exact pointer closure per all Shader roots, weighted by 1542 direct Material pointers and 28 array slots; deduplicate within each root, no named edges or 14 font alias promotion, no runtime activation inferred. Source-only, no export, Unity, production or XAPK.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

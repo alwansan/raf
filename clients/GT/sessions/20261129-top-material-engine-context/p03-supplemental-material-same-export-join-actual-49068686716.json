@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-13",
+  "conclusion": "success",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "log_canonical_matches_local_archive": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "run": 49068686716,
+  "job": 150936927235,
+  "head": "baa67d2a",
+  "artifact": 16656419784,
+  "artifact_bytes": 1695,
+  "artifact_sha256": "d22bb74579d4e3f27e0007280c0bbe348df518bb6f1c02e9e7b5da0e872682ee",
+  "canonical_digests": {
+    "observed": "sha256:6b3b694bc351b0c7b3b22fc7b125888f148fb1a2fe063e4b246bb46b8ee87faf",
+    "source": "sha256:68aba70be0f93a46887659ad9219f826a67fe86782ab6e02671790b24d647db8",
+    "shape": "sha256:e0c6448a9b2ee8146df2027953d2808b0a4c3df14cd18d722a623d5d7dd1a391"
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_export_material_documents": 1536,
+    "cohorts": {
+      "exact_path": {
+        "assignment_rows": {
+          "engine_material_redirect_no_yaml": 2
+        },
+        "selected": 2,
+        "shader_target_kinds": {
+          "engine_pointer": 2
+        },
+        "source_trace_rows": {
+          "candidate_source_identity_matches_trace": 2
+        }
+      },
+      "name_only_alias": {
+        "assignment_rows": {
+          "exact_font_bytes_importer_no_yaml_shader": 14
+        },
+        "selected": 14,
+        "shader_target_kinds": {
+          "engine_pointer": 14
+        },
+        "source_trace_rows": {
+          "candidate_source_identity_matches_trace": 14
+        }
+      }
+    },
+    "device": false,
+    "exact_prior_full_input_shape": true,
+    "game": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "production": false,
+    "production_workflow_executed": false,
+    "same_export_trace_observed": true,
+    "shader_program_or_runtime_binding_verified": false,
+    "source_alias_promoted_to_native_identity": false,
+    "source_and_project_unchanged": true,
+    "source_materials": 1556,
+    "source_owner_files": 85,
+    "source_pointer_rows": {
+      "exact_path_shader_object": 2,
+      "name_only_candidate_shader_object": 14,
+      "prior_owner_exact": 1540
+    },
+    "source_shader_objects": 225,
+    "status": "OBSERVED_P03_SUPPLEMENTAL_MATERIAL_SAME_EXPORT_JOIN",
+    "unity_executed": false
+  },
+  "source": {
+    "XAPK": false,
+    "all_pinned_source_files_verified": true,
+    "device": false,
+    "game": false,
+    "graphics_bytes": 7532909297,
+    "graphics_files": 134,
+    "managed_files": 151,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "production": false,
+    "source_manifest_immutable": true,
+    "status": "OBSERVED_P03_FULL_NATIVE_EXPORT_INPUT_SHA",
+    "total_files": 285
+  },
+  "shape": {
+    "XAPK": false,
+    "all_nonheader_inputs_exact": true,
+    "all_pristine_owners_exact": true,
+    "cache_removed": true,
+    "changed_working_headers": 14,
+    "device": false,
+    "empty_original_meshes": 1,
+    "finite_meshes": 4707,
+    "game": false,
+    "git_lfs_used": false,
+    "initial_graphics_files": 134,
+    "inlined_meshes": 2464,
+    "local_stream_providers": 14,
+    "managed_files": 151,
+    "mesh_position_population": 4708,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "pristine_owners": 82,
+    "pristine_settings_exact": true,
+    "production": false,
+    "production_workflow_executed": false,
+    "remote_range_bytes": 0,
+    "status": "OBSERVED_P03_PRODUCTION_SHAPED_PRIVATE_INPUT",
+    "unchanged_nonheader_files": 202,
+    "unchanged_original_objects": 1206692,
+    "verified_range_bytes": 695019600
+  },
+  "runner_guard": 49068686719,
+  "plan_guard": 49068686678
+}

@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-13",
+  "conclusion": "success",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "log_canonical_matches_local_archive": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "run": 49069471967,
+  "job": 150939422654,
+  "head": "bda07efdab59416e0a62de3675389ab51250ffa7",
+  "artifact": 16657367919,
+  "artifact_bytes": 1518,
+  "artifact_sha256": "9249bdb314385a1c2bcec37565fb403129a7336cd83da4d7ebe7eb38103ab6e6",
+  "canonical_observed_json_digest": "sha256:a17177b6f2532296e7115ec80d234f5e2b1060cfd17b0fc37ea68811fb0c1c3f",
+  "observed": {
+    "XAPK": false,
+    "cohorts": {
+      "all": {
+        "direct_material_links": 1542,
+        "distinct_linked_stage_programs": 8655,
+        "linked_stage_slots": 19253,
+        "program_observations": 224,
+        "program_table_states": {
+          "d3d11_table_observed": 224
+        },
+        "shader_objects": 225,
+        "source_passes": 669,
+        "source_platform_enum_presence": {
+          "4": 225,
+          "5": 6,
+          "9": 6,
+          "14": 6,
+          "15": 6,
+          "18": 6
+        },
+        "source_platform_unknown": 0,
+        "source_stage_counts": {
+          "progFragment": 9228,
+          "progGeometry": 1,
+          "progVertex": 10091
+        },
+        "source_stage_slots": 19320,
+        "source_subshaders": 284,
+        "stage_link_states": {
+          "linked_exact_stage_dxbc": 19253,
+          "stage_record_unproven": 67
+        },
+        "status_counts": {
+          "all_serialized_slots_linked": 217,
+          "no_serialized_slots": 1,
+          "program_schema_or_budget_unproven": 1,
+          "some_slots_unproven": 6
+        },
+        "unlinked_stage_slots": 67,
+        "unproven_schema_reasons": {
+          "subshader_schema": 1
+        },
+        "variant_pair_states": {
+          "ambiguous_permutation": 51,
+          "no_serialized_stage_slots": 10,
+          "unique_linked_vertex_fragment": 8119,
+          "unpaired_permutation": 2698
+        },
+        "weighted_material_status_counts": {
+          "all_serialized_slots_linked": 1542,
+          "no_serialized_slots": 0,
+          "program_schema_or_budget_unproven": 0,
+          "some_slots_unproven": 0
+        }
+      },
+      "array_dependency_only": {
+        "direct_material_links": 1,
+        "distinct_linked_stage_programs": 455,
+        "linked_stage_slots": 886,
+        "program_observations": 7,
+        "program_table_states": {
+          "d3d11_table_observed": 7
+        },
+        "shader_objects": 7,
+        "source_passes": 24,
+        "source_platform_enum_presence": {
+          "4": 7
+        },
+        "source_platform_unknown": 0,
+        "source_stage_counts": {
+          "progFragment": 407,
+          "progVertex": 479
+        },
+        "source_stage_slots": 886,
+        "source_subshaders": 7,
+        "stage_link_states": {
+          "linked_exact_stage_dxbc": 886
+        },
+        "status_counts": {
+          "all_serialized_slots_linked": 6,
+          "no_serialized_slots": 1
+        },
+        "unlinked_stage_slots": 0,
+        "unproven_schema_reasons": {},
+        "variant_pair_states": {
+          "unique_linked_vertex_fragment": 407,
+          "unpaired_permutation": 72
+        },
+        "weighted_material_status_counts": {
+          "all_serialized_slots_linked": 1,
+          "no_serialized_slots": 0
+        }
+      },
+      "array_roots": {
+        "direct_material_links": 91,
+        "distinct_linked_stage_programs": 450,
+        "linked_stage_slots": 874,
+        "program_observations": 5,
+        "program_table_states": {
+          "d3d11_table_observed": 5
+        },
+        "shader_objects": 5,
+        "source_passes": 20,
+        "source_platform_enum_presence": {
+          "4": 5
+        },
+        "source_platform_unknown": 0,
+        "source_stage_counts": {
+          "progFragment": 401,
+          "progVertex": 473
+        },
+        "source_stage_slots": 874,
+        "source_subshaders": 5,
+        "stage_link_states": {
+          "linked_exact_stage_dxbc": 874
+        },
+        "status_counts": {
+          "all_serialized_slots_linked": 5
+        },
+        "unlinked_stage_slots": 0,
+        "unproven_schema_reasons": {},
+        "variant_pair_states": {
+          "unique_linked_vertex_fragment": 401,
+          "unpaired_permutation": 72
+        },
+        "weighted_material_status_counts": {
+          "all_serialized_slots_linked": 91
+        }
+      },
+      "original_82": {
+        "direct_material_links": 1540,
+        "distinct_linked_stage_programs": 8018,
+        "linked_stage_slots": 17656,
+        "program_observations": 165,
+        "program_table_states": {
+          "d3d11_table_observed": 165
+        },
+        "shader_objects": 165,
+        "source_passes": 506,
+        "source_platform_enum_presence": {
+          "4": 165
+        },
+        "source_platform_unknown": 0,
+        "source_stage_counts": {
+          "progFragment": 8450,
+          "progVertex": 9206
+        },
+        "source_stage_slots": 17656,
+        "source_subshaders": 188,
+        "stage_link_states": {
+          "linked_exact_stage_dxbc": 17656
+        },
+        "status_counts": {
+          "all_serialized_slots_linked": 165
+        },
+        "unlinked_stage_slots": 0,
+        "unproven_schema_reasons": {},
+        "variant_pair_states": {
+          "no_serialized_stage_slots": 10,
+          "unique_linked_vertex_fragment": 7579,
+          "unpaired_permutation": 2498
+        },
+        "weighted_material_status_counts": {
+          "all_serialized_slots_linked": 1540
+        }
+      },
+      "outside_array_closure": {
+        "direct_material_links": 1450,
+        "distinct_linked_stage_programs": 8148,
+        "linked_stage_slots": 17493,
+        "program_observations": 212,
+        "program_table_states": {
+          "d3d11_table_observed": 212
+        },
+        "shader_objects": 213,
+        "source_passes": 625,
+        "source_platform_enum_presence": {
+          "4": 213,
+          "5": 6,
+          "9": 6,
+          "14": 6,
+          "15": 6,
+          "18": 6
+        },
+        "source_platform_unknown": 0,
+        "source_stage_counts": {
+          "progFragment": 8420,
+          "progGeometry": 1,
+          "progVertex": 9139
+        },
+        "source_stage_slots": 17560,
+        "source_subshaders": 272,
+        "stage_link_states": {
+          "linked_exact_stage_dxbc": 17493,
+          "stage_record_unproven": 67
+        },
+        "status_counts": {
+          "all_serialized_slots_linked": 206,
+          "program_schema_or_budget_unproven": 1,
+          "some_slots_unproven": 6
+        },
+        "unlinked_stage_slots": 67,
+        "unproven_schema_reasons": {
+          "subshader_schema": 1
+        },
+        "variant_pair_states": {
+          "ambiguous_permutation": 51,
+          "no_serialized_stage_slots": 10,
+          "unique_linked_vertex_fragment": 7311,
+          "unpaired_permutation": 2554
+        },
+        "weighted_material_status_counts": {
+          "all_serialized_slots_linked": 1450,
+          "program_schema_or_budget_unproven": 0,
+          "some_slots_unproven": 0
+        }
+      },
+      "supplemental_3": {
+        "direct_material_links": 2,
+        "distinct_linked_stage_programs": 737,
+        "linked_stage_slots": 1597,
+        "program_observations": 59,
+        "program_table_states": {
+          "d3d11_table_observed": 59
+        },
+        "shader_objects": 60,
+        "source_passes": 163,
+        "source_platform_enum_presence": {
+          "4": 60,
+          "5": 6,
+          "9": 6,
+          "14": 6,
+          "15": 6,
+          "18": 6
+        },
+        "source_platform_unknown": 0,
+        "source_stage_counts": {
+          "progFragment": 778,
+          "progGeometry": 1,
+          "progVertex": 885
+        },
+        "source_stage_slots": 1664,
+        "source_subshaders": 96,
+        "stage_link_states": {
+          "linked_exact_stage_dxbc": 1597,
+          "stage_record_unproven": 67
+        },
+        "status_counts": {
+          "all_serialized_slots_linked": 52,
+          "no_serialized_slots": 1,
+          "program_schema_or_budget_unproven": 1,
+          "some_slots_unproven": 6
+        },
+        "unlinked_stage_slots": 67,
+        "unproven_schema_reasons": {
+          "subshader_schema": 1
+        },
+        "variant_pair_states": {
+          "ambiguous_permutation": 51,
+          "unique_linked_vertex_fragment": 540,
+          "unpaired_permutation": 200
+        },
+        "weighted_material_status_counts": {
+          "all_serialized_slots_linked": 2,
+          "no_serialized_slots": 0,
+          "program_schema_or_budget_unproven": 0,
+          "some_slots_unproven": 0
+        }
+      }
+    },
+    "device": false,
+    "game": false,
+    "linked_program_gap_material_weights": [],
+    "material_runtime_binding_verified": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_source_unchanged": true,
+    "prior_graph_replay_exact": true,
+    "production": false,
+    "shader_program_android_equivalence_verified": false,
+    "source_array_materials": 24,
+    "source_array_slots": 28,
+    "source_closure_shaders": 12,
+    "source_exact_material_links": 1542,
+    "source_materials": 1556,
+    "source_only": true,
+    "source_owner_bytes": 827279147,
+    "source_owner_files": 85,
+    "status": "OBSERVED_P05_FULL_ORIGINAL_SHADER_PROGRAM_CENSUS",
+    "unity_executed": false,
+    "unresolved_material_aliases": 14
+  },
+  "source_only": true,
+  "runner_guard": 49069471841,
+  "plan_guard": 49069471843
+}
