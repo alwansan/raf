@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "OBSERVED_P03_PRODUCTION_V2_WIRING_AUTHORED_PASS_WITH_LEGACY_TEST_MISMATCH",
+  "run": 49067054787,
+  "job": 150931724063,
+  "head": "d6ca38b7f8cffe50f935e9368fe9f7ca29905037",
+  "conclusion": "success",
+  "authored_staging_controls_pass": true,
+  "source_free": true,
+  "unity_executed": false,
+  "player_built": false,
+  "runner_guard_run": 49067054721,
+  "plan_guard_run": 49067054690,
+  "production_input_guard_run": 49067054672,
+  "unit_preflight_run": 49067054864,
+  "related_failure": {
+    "run": 49067054673,
+    "job": 150931724150,
+    "conclusion": "failure",
+    "reason": "Three legacy static assertions still require V1 invocation/report rather than admitted split-source V2. CSharp V1 stub compile succeeded and 15 prior test groups passed; exact final counts not inferred. Existing V1 unit fixtures retained. No runtime failure proven."
+  },
+  "production_source_wired": true,
+  "production_workflow_executed": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

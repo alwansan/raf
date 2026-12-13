@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_EXPANDED_EXACT_POINTER_CLOSURE_AND_ALIAS_METADATA",
+  "base": "d6ca38b7f8cffe50f935e9368fe9f7ca29905037",
+  "prior_run": 49066220336,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json",
+  "prior_receipt_blob": "c7163b323f26dbf26070a364244e073197f1301e",
+  "scope": "Replay entire corrected 85-file prior source report exactly including archive-verified canonical digest. Extend source-only graph to 225 original Shader objects, explicitly count unavailable supplemental typetrees/schema, admit 88 exact normalized supplemental-path + Shader PathID rows while preserving prior owner resolution, cycle-safe traversal and independent monotone fixed point. Partition 1556 material shader pointers; inspect 14 alias FileIdentifier GUID/type metadata against exact-path cohorts without promotion, zero GUID not identity. 2 exact path material rows. No names/identifiers/payloads published; no source or production resource mutation, Unity/game/device/XAPK.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

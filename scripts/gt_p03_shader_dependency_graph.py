@@ -3,7 +3,7 @@
 
 No ShaderLab name guesses promoted to object identity. Only aggregate counts.
 """
-import argparse,contextlib,gc,json,shutil,subprocess,unittest
+import argparse,contextlib,gc,hashlib,json,shutil,subprocess,unittest,uuid
 from collections import Counter,defaultdict
 from pathlib import Path
 from scripts import gt_zip2_payloads as zip2
@@ -17,6 +17,7 @@ PRIOR=Path("clients/GT/sessions/20261129-top-material-engine-context/full-array-
 GRAPH_PRIOR=Path("clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json")
 SUPPLEMENTAL=("Resources/unity default resources","Resources/unity_builtin_extra","globalgamemanagers")
 SUPPLEMENTAL_BYTES=7683792
+EXPANDED_PRIOR=Path("clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json")
 def need(ok,reason):
     if not ok:raise ValueError(reason)
 def typed_pointer(value):
@@ -164,6 +165,127 @@ def supplemental_boundary(shaders,materials,tables,provider_types,roots):
         all_dependency_rows=dep(shaders),root_dependency_rows=dep(roots),closure_dependency_rows=dep(exact),
         unresolved_material_shader_rows=dict(m),aliases_promoted_to_exact=False,
         supplemental_edges_added_to_prior_closure=False,native_runtime_resolution_verified=False)
+def external_metadata(ref):
+    # FileIdentifier GUID/type metadata is observational only; no native
+    # engine alias contract is inferred from a zero GUID or a matching basename.
+    g=getattr(ref,"guid",None)
+    if isinstance(g,uuid.UUID):g=g.bytes
+    elif isinstance(g,str):
+        try:g=uuid.UUID(g).bytes
+        except (ValueError,AttributeError):g=None
+    elif isinstance(g,bytearray):g=bytes(g)
+    if not isinstance(g,bytes) or len(g)!=16:g=None
+    typ=getattr(ref,"type",None)
+    if type(typ) is not int:typ=getattr(typ,"value",None)
+    if type(typ) is not int or not 0<=typ<2**31:typ=None
+    return g,typ
+def exact_supplemental(owner,ptr,tables,provider_types):
+    if supplemental_pointer(owner,ptr,tables,provider_types)!="exact_path_shader_object":return None
+    raw=tables[owner][ptr[0]-1].replace("\\","/")
+    matches=[p for p in SUPPLEMENTAL if raw in (p,"Raft_Data/"+p)]
+    need(len(matches)==1,"expanded_provider_identity")
+    return matches[0],ptr[1]
+def expanded_graph(shaders,extra,materials,tables,metadata,provider_types,roots):
+    known={**shaders,**extra}
+    need(len(known)==len(shaders)+len(extra),"expanded_collision")
+    confirmed={k:set() for k in known};rows={};exact_provider_metadata=defaultdict(set)
+    def remember(owner,ptr,target):
+        if ptr[0]>0 and target[0] in SUPPLEMENTAL:
+            exact_provider_metadata[target[0]].add(metadata[owner][ptr[0]-1])
+    def admit(owner,ptr):
+        target,how=resolve(owner,ptr,tables)
+        if target in known:return target,"local" if how=="local" else "prior_external_owner"
+        target=exact_supplemental(owner,ptr,tables,provider_types)
+        if target is not None:
+            need(target in extra,"expanded_provider_identity")
+            remember(owner,ptr,target)
+            return target,"supplemental_exact_path"
+        if how=="external_owner_unresolved":return None,supplemental_pointer(owner,ptr,tables,provider_types)
+        return None,how if how=="null" or target is None and how=="external_index_out_of_range" else "target_not_shader"
+    for k,meta in known.items():
+        c=Counter()
+        if meta is None:c["shader_metadata_unavailable"]=1
+        else:
+            c.update(meta["schema"])
+            for ptr in meta["ptrs"]:
+                target,how=admit(k[0],ptr)
+                c["dependency_"+how]+=1
+                if target is not None:confirmed[k].add(target)
+        rows[k]=c
+    root_set=set(roots);exact=closure(root_set,confirmed)
+    # Independent monotone fixed-point traversal over the same admitted edges.
+    fixed=set(root_set)
+    while True:
+        nxt=fixed|{v for k in fixed for v in confirmed[k]}
+        if nxt==fixed:break
+        fixed=nxt
+    need(fixed==exact and exact<=known.keys(),"expanded_closure_replay")
+    old_edges={k:{t for ptr in m["ptrs"] if (t:=resolve(k[0],ptr,tables)[0]) in shaders} for k,m in shaders.items()}
+    old=closure(root_set,old_edges);need(old<=exact,"expanded_prior_closure")
+    material_rows=Counter();pending=[]
+    for k,(ptr,_) in materials.items():
+        target,how=admit(k[0],ptr)
+        if target is not None:material_rows["resolved_"+how]+=1
+        else:
+            material_rows["unresolved_"+how]+=1
+            if how=="name_only_candidate_shader_object":pending.append((k[0],ptr))
+    # The exact-path cohort above supplies a private comparison, not permission
+    # to identify aliases. Keep aliases unresolved even on nonzero GUID/type equality.
+    aliases=Counter()
+    for owner,ptr in pending:
+        raw=tables[owner][ptr[0]-1].replace("\\","/")
+        candidates=[p for p in SUPPLEMENTAL if raw.rsplit("/",1)[-1].casefold()==p.rsplit("/",1)[-1].casefold()]
+        need(len(candidates)==1,"expanded_alias_partition")
+        g,typ=metadata[owner][ptr[0]-1]
+        witness=exact_provider_metadata[candidates[0]]
+        if g is None or typ is None:code="metadata_unavailable"
+        elif not any(g):code="zero_guid_not_identity"
+        elif (g,typ) in witness:code="nonzero_guid_type_exact_path_cohort_match_candidate"
+        elif any(x==g for x,_ in witness):code="nonzero_guid_type_disagrees"
+        else:code="nonzero_guid_without_exact_path_cohort_match"
+        aliases[code]+=1
+    def aggregate(keys):
+        c=Counter()
+        for k in keys:c.update(rows[k])
+        return dict(c)
+    missing={k for k,v in known.items() if v is None}
+    return dict(known_shader_objects=len(known),original_owner_shaders=len(shaders),supplemental_shader_objects=len(extra),
+        supplemental_metadata_readable=len(extra)-len(missing),supplemental_metadata_unavailable=len(missing),
+        prior_pointer_closure_shaders=len(old),expanded_pointer_closure_shaders=len(exact),
+        added_supplemental_closure_shaders=len(exact&extra.keys()),added_original_owner_closure_shaders=len((exact-old)&shaders.keys()),
+        closure_metadata_unavailable=len(exact&missing),closure_fixed_point_exact=True,
+        all_original_owner_rows=aggregate(shaders),all_supplemental_rows=aggregate(extra),expanded_closure_rows=aggregate(exact),
+        expanded_unique_pointer_edges=sum(map(len,confirmed.values())),material_pointer_rows=dict(material_rows),
+        material_alias_metadata_rows=dict(aliases),alias_rows_promoted=0,shaderlab_name_edges_admitted=0,
+        native_engine_binding_verified=False)
+def expanded_controls():
+    from types import SimpleNamespace
+    p=SUPPLEMENTAL[0];a=("level0",1);b=("level0",2);x=(p,8);y=(p,9);z=(p,10)
+    def row(ptrs):return dict(ptrs=ptrs,schema={})
+    shaders={a:row([(1,8),(2,10),(3,8),(1,999)]),b:row([])}
+    extra={x:row([(0,9)]),y:row([(1,2),(0,8),(0,10)]),z:None}
+    tables={"level0":[p,"library/unity default resources","Resources/../unity default resources"],p:["level0"]}
+    good=b"\x01"*16;zero=b"\x00"*16
+    metadata={"level0":[(good,0),(good,0),(zero,0)],p:[(zero,0)]}
+    types={k:{} for k in SUPPLEMENTAL};types[p]={8:"Shader",9:"Shader",10:"Shader",999:"Texture2D"}
+    materials={("level0",11):((1,8),{}),("level0",12):((2,10),{}),("level0",13):((0,2),{})}
+    q=expanded_graph(shaders,extra,materials,tables,metadata,types,{a})
+    assert q["expanded_pointer_closure_shaders"]==5 and q["prior_pointer_closure_shaders"]==1
+    assert q["added_supplemental_closure_shaders"]==3 and q["added_original_owner_closure_shaders"]==1
+    assert q["closure_metadata_unavailable"]==1 and q["closure_fixed_point_exact"]
+    assert q["material_pointer_rows"]=={"resolved_supplemental_exact_path":1,"unresolved_name_only_candidate_shader_object":1,"resolved_local":1}
+    assert q["material_alias_metadata_rows"]=={"nonzero_guid_type_exact_path_cohort_match_candidate":1} and not q["alias_rows_promoted"]
+    assert q["all_original_owner_rows"]["dependency_invalid_external_path"]==1 and q["all_original_owner_rows"]["dependency_exact_path_nonshader_object"]==1
+    assert external_metadata(SimpleNamespace(guid=uuid.UUID(bytes=good),type=0))==(good,0)
+    assert external_metadata(SimpleNamespace(guid=good.hex(),type=1))==(good,1)
+    assert external_metadata(SimpleNamespace(guid="bad",type=True))==(None,None)
+    metadata["level0"][1]=(zero,0)
+    assert expanded_graph(shaders,extra,materials,tables,metadata,types,{a})["material_alias_metadata_rows"]=={"zero_guid_not_identity":1}
+    metadata["level0"][1]=(good,2)
+    assert expanded_graph(shaders,extra,materials,tables,metadata,types,{a})["material_alias_metadata_rows"]=={"nonzero_guid_type_disagrees":1}
+    metadata["level0"][1]=(None,None)
+    assert expanded_graph(shaders,extra,materials,tables,metadata,types,{a})["material_alias_metadata_rows"]=={"metadata_unavailable":1}
+    print("GT_P03_EXPANDED_SHADER_CLOSURE_CONTROLS_PASS")
 def selftest():
     def row(name,ptrs=(),named=(),passes=(),textures=()):
         return dict(name=name,ptrs=ptrs,named=named,pass_names=passes,textures=textures,schema={})
@@ -198,6 +320,7 @@ def selftest():
         assert supplemental_pointer("level0",(1,9),{"level0":[raw]},ps)==want
     print("GT_P03_SHADER_DEPENDENCY_AUTHORED_CONTROLS_PASS")
     print("GT_P03_SUPPLEMENTAL_PROVIDER_CONTROLS_PASS")
+    expanded_controls()
 def actual(a,out):
     import UnityPy
     h=json.loads(PRIOR.read_text());q=h["observed"]
@@ -215,12 +338,13 @@ def actual(a,out):
     st=zip2.stage(a.checkout,a.work/"owners",rels+extras,byte_budget=1024**3)
     need(st["files_selected"]==85 and st["original_bytes_verified"]==size+SUPPLEMENTAL_BYTES,"owners_stage")
     root=a.work/"owners/Raft/Raft_Data"
-    shaders={};materials={};tables={};textures=set();arrays=set()
+    shaders={};materials={};tables={};metadata={};textures=set();arrays=set()
     out["phase"]="source_graph_scan"
     for owner in sorted(OWNERS):
         path=root/owner
         need(zip2.fingerprint(path)==pins["Raft_Data/"+owner][1:],"owner_pin")
         env=UnityPy.load(str(path));tables[owner]=[r.path for r in env.file.externals]
+        metadata[owner]=[external_metadata(r) for r in env.file.externals]
         for pid,obj in env.file.objects.items():
             k=(owner,pid);typ=obj.type.name
             if typ=="Shader":
@@ -270,13 +394,24 @@ def actual(a,out):
     old_graph=prior["observed"]["graph"]
     need({k:v for k,v in graph.items() if k!="unique_shader_names"}=={k:v for k,v in old_graph.items() if k!="unique_shader_names"} and 1<=graph["unique_shader_names"]<=165,"prior_graph_replay")
     out["phase"]="supplemental_provider_boundary"
-    provider_types={}
+    provider_types={};extra={};extra_tables={};extra_metadata={};extra_read=Counter()
     for p in SUPPLEMENTAL:
         path=root/p
         need(zip2.fingerprint(path)==pins["Raft_Data/"+p][1:],"supplemental_provider_pins")
         env=UnityPy.load(str(path))
         need(env.file is not None and isinstance(env.file.objects,dict),"supplemental_provider_schema")
         provider_types[p]={pid:obj.type.name for pid,obj in env.file.objects.items()}
+        extra_tables[p]=[r.path for r in env.file.externals]
+        extra_metadata[p]=[external_metadata(r) for r in env.file.externals]
+        for pid,obj in env.file.objects.items():
+            if obj.type.name!="Shader":continue
+            k=(p,pid)
+            try:tree=obj.read_typetree()
+            except Exception:
+                extra[k]=None;extra_read["typetree_unavailable"]+=1;continue
+            try:extra[k]=shader_meta(tree);extra_read["parsed"]+=1
+            except (ValueError,TypeError,KeyError,AttributeError):
+                extra[k]=None;extra_read["shader_schema_unavailable"]+=1
         del env;gc.collect()
     boundary=supplemental_boundary(shaders,materials,tables,provider_types,set(roots))
     need([sum(boundary[k].values()) for k in ("all_dependency_rows","root_dependency_rows","closure_dependency_rows","unresolved_material_shader_rows")]==[88,6,10,16],"supplemental_partition")
@@ -289,6 +424,16 @@ def actual(a,out):
         original_source_unchanged=True,source_only=True,full_export_executed=False,original_identifiers_published=False,original_payloads_published=False,
         unity_executed=False,game=False,device=False,production=False,XAPK=False)
     old=prior["observed"];need({k:v for k,v in out.items() if k not in ("graph","prior_graph_replay_except_invalid_name_count","supplemental_provider_boundary")}=={k:v for k,v in old.items() if k!="graph"},"prior_graph_replay")
+    fresh=json.loads(EXPANDED_PRIOR.read_text())
+    canonical=lambda q:"sha256:"+hashlib.sha256(json.dumps(q,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()
+    need(fresh["run"]==49066220336 and fresh["conclusion"]=="success" and fresh["artifact_digest_locally_verified"] and fresh["artifact_crc_verified"] and canonical(out)==fresh["canonical_observed_json_digest"] and out==fresh["observed"],"expanded_prior_replay")
+    out["phase"]="expanded_shader_closure"
+    need(len(extra)==60 and sum(extra_read.values())==60,"expanded_population")
+    result=expanded_graph(shaders,extra,materials,{**tables,**extra_tables},{**metadata,**extra_metadata},provider_types,set(roots))
+    need(result["all_original_owner_rows"]["dependency_supplemental_exact_path"]==88 and result["material_pointer_rows"]["resolved_supplemental_exact_path"]==2 and result["material_pointer_rows"]["unresolved_name_only_candidate_shader_object"]==14 and sum(result["material_pointer_rows"].values())==1556 and sum(result["material_alias_metadata_rows"].values())==14,"expanded_partition")
+    need(result["supplemental_metadata_readable"]==extra_read["parsed"],"expanded_population")
+    result["supplemental_read_states"]=dict(extra_read)
+    out["expanded_shader_graph"]=result;out["phase"]="complete"
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true")
     for k in ("checkout","work","out"):p.add_argument("--"+k,type=Path)
@@ -300,7 +445,7 @@ def main():
         with a.out.open("x") as f:json.dump(out,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P03_SHADER_DEPENDENCY_SAFE "+json.dumps(out,sort_keys=True))
     except Exception as e:
-        safe={"prior_shader_census","owners_budget","owners_stage","owner_pin","duplicate_shader","parsed_shader_name","shader_pointer_schema","source_population","array_root_shader_missing","root_population","source_property","root_program_replay","source_mutation","supplemental_provider_pins","supplemental_sparse_checkout","prior_graph_receipt","prior_graph_replay","supplemental_provider_schema","supplemental_partition"}
+        safe={"prior_shader_census","owners_budget","owners_stage","owner_pin","duplicate_shader","parsed_shader_name","shader_pointer_schema","source_population","array_root_shader_missing","root_population","source_property","root_program_replay","source_mutation","supplemental_provider_pins","supplemental_sparse_checkout","prior_graph_receipt","prior_graph_replay","supplemental_provider_schema","supplemental_partition","expanded_provider_identity","expanded_collision","expanded_closure_replay","expanded_prior_closure","expanded_alias_partition","expanded_prior_replay","expanded_population","expanded_partition"}
         code=str(e) if str(e) in safe else "unclassified"
         print("GT_P03_SHADER_DEPENDENCY_BLOCKED phase="+out["phase"]+" type="+type(e).__name__+" code="+code)
         raise SystemExit(2)

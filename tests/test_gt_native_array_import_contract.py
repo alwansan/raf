@@ -6,11 +6,14 @@ B46 Material and shader gates. No XAPK launch or changes to scene/asset data.
 """
 import unittest
 from pathlib import Path
+from scripts import gt_p03_production_v2_integration as integration
 
 ROOT=Path(__file__).resolve().parents[1]
 WORKFLOW=ROOT/".github/workflows/raft-unity-editor-android-import.yml"
 EDITOR=ROOT/"android-port/Editor/AndroidNativeBuild.cs"
 GUARD=ROOT/"android-port/Editor/OriginalTextureArrayImportGuard.cs"
+V2=ROOT/"android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs"
+BRIDGE=ROOT/"scripts/gt_p03_split_source_bridge.py"
 
 
 class GTNativeArrayImportContractTests(unittest.TestCase):
@@ -19,6 +22,8 @@ class GTNativeArrayImportContractTests(unittest.TestCase):
         cls.workflow=WORKFLOW.read_text(encoding="utf-8")
         cls.editor=EDITOR.read_text(encoding="utf-8")
         cls.guard=GUARD.read_text(encoding="utf-8")
+        cls.v2=V2.read_text(encoding="utf-8")
+        cls.bridge=BRIDGE.read_text(encoding="utf-8")
 
     def test_source_authentic_array_stage_in_actual_native_lane_before_all_material_checks(self):
         body=self.workflow
@@ -38,13 +43,22 @@ class GTNativeArrayImportContractTests(unittest.TestCase):
               "      - name: GT publish native array and Material",1)[0]
         self.assertNotIn("continue-on-error",stage)
         self.assertIn("--mesh-lineage --native-texture-arrays",body)
-        self.assertIn("scripts.gt_write_unity_array_import_contract",stage)
+        self.assertNotIn("scripts.gt_write_unity_array_import_contract",stage)
+        self.assertIn("scripts.gt_p03_split_source_bridge",stage)
+        self.assertIn("scripts.gt_p03_production_v2_integration --phase bind",stage)
+        self.assertIn('sum(consumers.values())==28',self.bridge)
+        self.assertIn('len(raw)==9 and sum(map(len,raw.values()))==72702656',self.bridge)
+        self.assertIn('contract["exact_source_slots"]==28',self.bridge)
+        self.assertIn('contract["subresources"]==572',self.bridge)
+        self.assertIn('need(full.unchanged_except_contract',self.bridge)
         self.assertIn("zip2-original/RAFT_FILE_MANIFEST.tsv",stage)
         self.assertIn("$RUNNER_TEMP/private-export-lineage.json",stage)
         self.assertIn('scripts.gt_stage_serialized_owners',stage)
         self.assertIn('--source zip2-original/Raft/Raft_Data',stage)
-        self.assertIn('--original-source "$original_owners"',stage)
-        self.assertIn('--native-stream-source "$RUNNER_TEMP/input/Raft_Data"',stage)
+        self.assertIn('--source "$original_owners"',stage)
+        self.assertIn('--stream-source "$RUNNER_TEMP/input/Raft_Data"',stage)
+        self.assertIn('--original-settings "$RUNNER_TEMP/input/Raft_Data/globalgamemanagers"',stage)
+        self.assertIn('--checkout "$GITHUB_WORKSPACE/zip2-original"',stage)
         self.assertIn('rm -rf -- "$original_owners"',stage)
         self.assertNotIn('gt_repair_array_flipbook_importers',stage)
 
@@ -73,9 +87,16 @@ class GTNativeArrayImportContractTests(unittest.TestCase):
         stage=self.workflow.split("      - name: GT verify nine native Texture2DArray assets",1)[1].split(
               "      - name: GT publish native array and Material",1)[0]
         self.assertIn('--project "$RUNNER_TEMP/project/ExportedProject"',stage)
-        self.assertIn('gt-native-unity-array-import-contract.json',stage)
-        self.assertLess(stage.index('scripts.gt_write_unity_array_import_contract'),
+        self.assertIn('gt-native-p03-split-v2-safe.json',stage)
+        self.assertIn('gt-native-p03-v2-private-snapshot.json',stage)
+        self.assertLess(stage.index('scripts.gt_p03_split_source_bridge'),
+                        stage.index('scripts.gt_p03_production_v2_integration --phase bind'))
+        self.assertLess(stage.index('scripts.gt_p03_production_v2_integration --phase bind'),
                         stage.index('rm -rf -- "$original_owners"'))
+        upload=self.workflow.split("      - name: GT publish native array and Material",1)[1].split("      - name:",1)[0]
+        self.assertIn("gt-native-p03-split-v2-safe.json",upload)
+        self.assertNotIn("GTOriginalArrayImportContract.json",upload)
+        self.assertNotIn("gt-native-p03-v2-private-snapshot.json",upload)
         self.assertNotIn("continue-on-error",stage)
         self.assertNotIn("|| true",stage)
 
@@ -103,7 +124,26 @@ class GTNativeArrayImportContractTests(unittest.TestCase):
         self.assertIn("originalPixelLayers != 50",self.guard)
         self.assertIn("throw new BuildFailedException",self.guard)
         self.assertIn("Unity Editor 2021.3.45f2 Android import and compile",self.workflow)
-        self.assertIn("scripts.gt_write_unity_array_import_contract",self.workflow)
+        self.assertNotIn("scripts.gt_write_unity_array_import_contract",self.workflow)
+        self.assertIn("scripts.gt_p03_split_source_bridge",self.workflow)
+        raw=EDITOR.read_bytes()
+        staged=integration.transform(raw)
+        self.assertEqual(staged.count(integration.NEW),2)
+        self.assertNotIn(integration.OLD,staged)
+        self.assertEqual(staged.replace(integration.FINAL,integration.SAVE).replace(integration.NEW,integration.OLD),raw)
+        self.assertLess(staged.index(integration.NEW),staged.index(b"AndroidTextureBudget.Apply();"))
+        self.assertLess(staged.index(integration.FINAL),staged.index(b"BuildPipeline.BuildPlayer("))
+        for token in ("GT_ORIGINAL_UNITY_TEXTURE2DARRAY_IMPORT_CONTRACT_V2","AssetDatabase.TryGetGUIDAndLocalFileIdentifier",
+                      "AssetDatabase.LoadAssetAtPath<Texture2DArray>","t.mipmapCount==row.mipmap_count",
+                      "(int)t.graphicsFormat==row.graphics_format","q.samplerFieldsExact==54",
+                      "q.guidFileIdsExact==9","q.sourceBytes==72702656","q.subresources==572",
+                      "q.readableSubresources==q.exactReadableSubresources","ReadableBytes","SourceLinear"):
+            self.assertIn(token,self.v2)
+        body=self.workflow
+        self.assertLess(body.index("scripts.gt_p03_production_v2_integration --phase stage"),
+                        body.index("scripts.gt_p03_production_v2_integration --phase verify"))
+        self.assertLess(body.index("scripts.gt_p03_production_v2_integration --phase verify"),
+                        body.rindex("RaftAndroid.Editor.AndroidNativeBuild.Build"))
         self.assertIn("test -s \"$RUNNER_TEMP/project/ExportedProject/Assets/Editor/RaftAndroid/GTOriginalArrayImportContract.json\"",self.workflow)
 
     def test_existing_T5_build_request_gates_and_shader_water_acceptance_unchanged(self):

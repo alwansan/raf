@@ -41,6 +41,7 @@ jobs:
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json)" = bee7bb9be13951779b0ed0f62ab6b3e10a670862
           test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json)" = c7163b323f26dbf26070a364244e073197f1301e
           python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
           python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
       - name: Checkout only immutable original ZIP2 manifest
@@ -76,7 +77,7 @@ jobs:
           old=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json").read_text())["observed"]
           assert q["prior_graph_replay_except_invalid_name_count"]
           assert {k:v for k,v in g.items() if k!="unique_shader_names"}=={k:v for k,v in old["graph"].items() if k!="unique_shader_names"}
-          assert {k:v for k,v in q.items() if k not in ("graph","prior_graph_replay_except_invalid_name_count","supplemental_provider_boundary")}=={k:v for k,v in old.items() if k!="graph"}
+          assert {k:v for k,v in q.items() if k not in ("graph","prior_graph_replay_except_invalid_name_count","supplemental_provider_boundary","expanded_shader_graph")}=={k:v for k,v in old.items() if k!="graph"}
           b=q["supplemental_provider_boundary"]
           assert (b["provider_count"],b["provider_bytes"])==(3,7683792)
           assert len(b["provider_object_counts"])==len(b["provider_shader_counts"])==3
@@ -84,6 +85,20 @@ jobs:
           for k,n in (("all_dependency_rows",88),("root_dependency_rows",6),("closure_dependency_rows",10),("unresolved_material_shader_rows",16)):
               assert sum(b[k].values())==n and all(type(v) is int and v>0 for v in b[k].values())
           for k in ("aliases_promoted_to_exact","supplemental_edges_added_to_prior_closure","native_runtime_resolution_verified"):assert not b[k]
+          fresh=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json").read_text())["observed"]
+          assert {k:v for k,v in q.items() if k!="expanded_shader_graph"}==fresh
+          e=q["expanded_shader_graph"]
+          assert (e["known_shader_objects"],e["original_owner_shaders"],e["supplemental_shader_objects"])==(225,165,60)
+          assert e["supplemental_metadata_readable"]+e["supplemental_metadata_unavailable"]==60
+          assert sum(e["supplemental_read_states"].values())==60
+          assert e["prior_pointer_closure_shaders"]==9 and 9<=e["expanded_pointer_closure_shaders"]<=225
+          assert e["expanded_pointer_closure_shaders"]==9+e["added_supplemental_closure_shaders"]+e["added_original_owner_closure_shaders"]
+          assert e["closure_metadata_unavailable"]<=e["supplemental_metadata_unavailable"] and e["closure_fixed_point_exact"]
+          assert e["all_original_owner_rows"]["dependency_supplemental_exact_path"]==88
+          m=e["material_pointer_rows"]
+          assert sum(m.values())==1556 and m["resolved_supplemental_exact_path"]==2 and m["unresolved_name_only_candidate_shader_object"]==14
+          assert sum(e["material_alias_metadata_rows"].values())==14
+          assert e["alias_rows_promoted"]==e["shaderlab_name_edges_admitted"]==0 and not e["native_engine_binding_verified"]
           assert q["source_only"] and q["original_source_unchanged"]
           for k in ("full_export_executed","original_identifiers_published","original_payloads_published","unity_executed","game","device","production","XAPK"):assert not q[k]
           print("GT_P03_SHADER_DEPENDENCY_INDEPENDENT_PASS")

@@ -41,6 +41,9 @@ on:
       - tests/test_gt_write_unity_array_import_contract.py
       - android-port/Editor/OriginalTextureArrayImportGuard.cs
       - android-port/Editor/AndroidNativeBuild.cs
+      - android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs
+      - scripts/gt_p03_production_v2_integration.py
+      - scripts/gt_p03_split_source_bridge.py
       - android-port/Tests/OriginalArrayImportGuard/OriginalArrayImportGuard.csproj
       - android-port/Tests/OriginalArrayImportGuard/UnityEditorSourceFreeContractStubs.cs
       - .github/workflows/raft-unity-editor-android-import.yml
@@ -68,6 +71,7 @@ jobs:
             tests
             .github/workflows
             android-port/Editor
+            android-port/Experiments/GT/Editor
             android-port/Tests/OriginalArrayImportGuard
       - uses: actions/setup-dotnet@v4
         with:
