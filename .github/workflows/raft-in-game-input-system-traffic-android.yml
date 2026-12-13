@@ -35,7 +35,8 @@ jobs:
           test "$(git hash-object "$p/module-runtime-49122350630-1.json")" = db977679bd283fe890649a60c9f4fff4547910d0
           test "$(git hash-object "$p/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs")" = fabf0c44c544743687447b0737587cd0469b18bc
           test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs")" = 9c8a3ce4df84e8e7f33915818344c68e893e85c4
-          test "$(git hash-object "$d/RaftProofTrafficFixture.cs")" = 8fb6febd0997b5afe41fcc85923697afbe2d342b
+          test "$(git hash-object "$d/RaftProofTrafficFixture.cs")" = 4028fe4e4f3b7ecb2fdacf3e68bda933050b73cb
+          test "$(git hash-object "$p/input-system-traffic-android-49144665816-1.json")" = 5c572e3e4586aefa594621dd8dd9b4d02ccb199b
           test "$(git hash-object "$d/RaftProofTrafficBuild.cs")" = f39ff7f3424bf8027f9a69f3b49443eaad649b2d
           test "$(git hash-object "$d/traffic_driver.py")" = ad1e70452d795ab747cc7a2d6cd0c2478571b7a6
           test "$(git hash-object "$d/private_touch_fixture_guest.sh")" = aeeb1396f0692072f34a4e717af9e72531f38c76
@@ -71,7 +72,11 @@ jobs:
           assert r['conclusion']=='success' and r['markers']['UNITY_SOURCE_COMPARISON'][0]['comparison_pass'] and not r['original_game']
           d=p/'touch-menu/input-system-traffic-android'
           assert (d/'private_touch_fixture_guest.sh').read_text().replace('touch-menu/input-system-traffic-android/traffic_driver.py','touch-menu/module-runtime-audit/unity_source_driver.py')==(p/'touch-menu/module-runtime-audit/private_touch_fixture_guest.sh').read_text()
-          print('RAFT_TRAFFIC_ANDROID_PRIOR exact_receipts=true editor_nonplay_inconclusive=true previous_transport=true original_game=false')
+          f=json.loads((p/'input-system-traffic-android-49144665816-1.json').read_text())
+          assert f['run_id']==49144665816 and f['conclusion']=='failure'
+          assert f['markers']['RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS']['compiler_error_codes']=={'CS1739':4}
+          assert not f['markers']['RAFT_TRAFFIC_ANDROID_BUILD_DIAGNOSTIC']['apk_present']
+          print('RAFT_TRAFFIC_ANDROID_PRIOR exact_receipts=true editor_nonplay_inconclusive=true previous_transport=true original_game=false prior_compiler_rejection=true')
           PY
       - name: Prepare only authored Unity project and pinned editor
         run: |
@@ -146,6 +151,25 @@ jobs:
           reports=[dict(result=m[1],errors=int(m[2]),warnings=int(m[3])) for m in reports if m]
           apk=d/'builds/TouchFixture.apk'
           q=dict(run_id=run,fixture_only=True,original_game=False,input_exact=input_exact,phase_exact=phase_exact,pass_exact=pass_exact,reports=reports,exit_code=editor['exit_code'],apk_present=apk.is_file(),build_pass=False)
+          files={'RaftProofTrafficFixture.cs':'FIXTURE','RaftProofTrafficBuild.cs':'BUILD','RaftProofInputSystemTraffic.cs':'OBSERVER','RaftProofModuleProcessAudit.cs':'CLASSIFIER'}
+          symbols=('AddAction','expectedControlType','expectedControlLayout','InputSystemUIInputModule','InputActionReference','InputActionAsset','activeInputHandler','SerializedObject','BuildPlayer','ENABLE_INPUT_SYSTEM')
+          locs={}
+          for f in (d/'editor.log',d/'editor-stdout.log'):
+              if not f.is_file():continue
+              with f.open(errors='replace') as stream:
+                  for line in stream:
+                      if len(line)>1048576:continue
+                      m=re.search(r'\berror\s+(CS[0-9]{4})\b',line)
+                      if not m:continue
+                      for filename,label in files.items():
+                          loc=re.search(re.escape(filename)+r'\(([0-9]{1,5}),([0-9]{1,5})\)',line)
+                          if loc:
+                              syms=tuple(v for v in symbols if re.search(r'\b'+re.escape(v)+r'\b',line))
+                              k=(label,int(loc[1]),int(loc[2]),m[1],syms)
+                              if k in locs or len(locs)<64:locs[k]=locs.get(k,0)+1
+                              break
+          q['authored_compiler_locations']=[dict(source=k[0],line=k[1],column=k[2],code=k[3],known_symbols=list(k[4]),count=v) for k,v in sorted(locs.items())]
+          (safe/'build-diagnostic.json').write_text(json.dumps(q,sort_keys=True)+'\n')
           print('RAFT_TRAFFIC_ANDROID_BUILD_DIAGNOSTIC '+json.dumps(q,sort_keys=True))
           assert input_exact and phase_exact and pass_exact and editor['exit_code']==0 and apk.is_file()
           assert len(reports)==1 and reports[0]['result']=='Succeeded' and reports[0]['errors']==0
