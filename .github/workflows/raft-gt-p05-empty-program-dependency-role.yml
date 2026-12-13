@@ -1,0 +1,105 @@
+name: GT P05 source empty-program dependency role (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p05-empty-program-dependency-role.yml
+      - scripts/gt_p05_empty_program_dependency_role.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-p05-full-shader-program-census-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-storage:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools
+            config
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Verify exact existing receipt, helper pins and authored negative controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_consumers.py)" = d89421694f7b492ce5b050282c7dab244a3f9d73
+          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json)" = bee7bb9be13951779b0ed0f62ab6b3e10a670862
+          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json)" = c7163b323f26dbf26070a364244e073197f1301e
+          python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
+          test "$(git hash-object --no-filters -- scripts/gt_p03_shader_dependency_graph.py)" = 756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json)" = 0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e
+          python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
+          test "$(git hash-object --no-filters -- scripts/gt_p05_full_original_shader_program_census.py)" = f6ff14321231a4acc55d342f1e7beff0d1c67216
+          test "$(git hash-object --no-filters -- scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
+          test "$(git hash-object --no-filters -- scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          python3 -B -m scripts.gt_p05_full_original_shader_program_census --selftest
+          test "$(git hash-object --no-filters -- scripts/gt_p05_transitive_program_gap_boundary.py)" = a9de0f9c3cc2ac7ad924d979f4a3058682c3a3b4
+          python3 -B -m scripts.gt_p05_transitive_program_gap_boundary --selftest
+          python3 -B -m scripts.gt_p05_empty_program_dependency_role --selftest
+      - name: Checkout only immutable original ZIP2 manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Authenticate exact source and classify the only reachable empty shader role
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_empty_program_dependency_role --checkout "$GITHUB_WORKSPACE/zip2-original" --work "$RUNNER_TEMP/gt-p05-empty-program-role" --out "$RUNNER_TEMP/gt-p05-empty-program-role-safe.json"
+      - name: Independently verify exact impacted cohort and keep named candidates separate
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-empty-program-role-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P05_EMPTY_PROGRAM_DEPENDENCY_ROLE" and q["prior_transitive_boundary_replay_exact"] and q["source_only"] and q["original_source_unchanged"]
+          assert (q["source_shader_objects"],q["source_exact_material_links"],q["source_array_slots"])==(225,1542,28)
+          r=q["role"];assert r["affected_materials"]==4 and r["affected_array_slots"]==8 and 1<=r["affected_material_root_shaders"]<=4
+          assert sum(r["affected_material_shortest_pointer_distance_counts"].values())==4 and all(int(k)>0 for k in r["affected_material_shortest_pointer_distance_counts"])
+          assert r["incoming_exact_dependency_shader_objects"]>0
+          s=r["empty_shader_structure"];assert s["serialized_stage_slots"]==0 and s["subshaders"]>0
+          assert sum(v for k,v in s["pass_metadata"].items() if k.startswith("pass_type_enum_"))==s["passes"]
+          assert sum(r["empty_shader_outgoing_exact_program_status_counts"].values())==r["empty_shader_exact_outgoing_shader_objects"]
+          assert not r["named_identity_promoted"] and not r["runtime_fallback_or_usepass_activation_verified"]
+          assert not any(q[k] for k in ("program_recovered","android_program_equivalence_verified","original_identifiers_published","original_payloads_published","unity_executed","production","game","device","XAPK"))
+          print("GT_P05_EMPTY_PROGRAM_DEPENDENCY_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and staged array bytes before safe evidence upload
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-p05-empty-program-role" zip2-original
+          rm -f "$RUNNER_TEMP/gt-p05-empty-program-role-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-empty-program-role" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p05-empty-program-role-private.log"
+          echo GT_P03_PRIVATE_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p05-empty-program-role-safe
+          path: ${{ runner.temp }}/gt-p05-empty-program-role-safe.json
+          if-no-files-found: error
+          retention-days: 14

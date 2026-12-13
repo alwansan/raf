@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_EMPTY_PROGRAM_DEPENDENCY_ROLE",
+  "base": "11e33a6a64892ae2d494a8dc8c98a8be784785d0",
+  "prior_run": 49070349133,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-transitive-program-gap-platform-boundary-actual-49070349133.json",
+  "scope": "Replay exact prior 225-Shader source graph and 67-gap census, narrow to sole program-empty shader reached from exact Material roots; 4 direct Material roots' reference rows/8 array slots, shortest pointer route counts, incoming and outgoing pointer vs fallback/named dependency/UsePass candidates, actual pass type and program-table structure. No raw names, IDs, program bytes; no candidate promotion, inferred runtime activation, or production edits.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
