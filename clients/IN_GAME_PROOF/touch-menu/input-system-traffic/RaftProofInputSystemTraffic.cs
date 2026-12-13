@@ -38,23 +38,45 @@ namespace RaftIndependentProof
                     !RaftProofModuleProcessAudit.CurrentExact(system,module)){invalid=true;return;}
                 pointRef=module.point;clickRef=module.leftClick;
                 point=pointRef?pointRef.action:null;click=clickRef?clickRef.action:null;
-                if(!Stable()){invalid=true;return;}
-                // Subscribe only; never enable or change an action, binding or device.
-                subscribed=true;
-                InputSystem.onEvent+=Raw;
-                point.performed+=Point;point.canceled+=Point;
-                click.performed+=Click;click.canceled+=Click;
+                Attach();
             }
             catch(Exception){invalid=true;Dispose();}
         }
+        // Editor-only authored action-map calibration. This constructor is
+        // absent from the Android player. It never claims a live UI module.
+#if UNITY_EDITOR
+        readonly bool authoredEditor;
+        internal RaftProofInputSystemTraffic(InputActionReference p,InputActionReference c)
+        {
+            authoredEditor=true;pointRef=p;clickRef=c;
+            try
+            {
+                point=pointRef?pointRef.action:null;click=clickRef?clickRef.action:null;
+                Attach();
+            }
+            catch(Exception){invalid=true;Dispose();}
+        }
+#endif
+        void Attach()
+        {
+            if(!Stable()){invalid=true;return;}
+            // Subscribe only; never enable or change an action, binding or device.
+            subscribed=true;
+            InputSystem.onEvent+=Raw;
+            point.performed+=Point;point.canceled+=Point;
+            click.performed+=Click;click.canceled+=Click;
+        }
         bool Stable()
         {
+            if(!pointRef || !clickRef || point==null || click==null ||
+                ReferenceEquals(point,click) || !ReferenceEquals(pointRef.action,point) ||
+                !ReferenceEquals(clickRef.action,click) || !point.enabled || !click.enabled)return false;
+#if UNITY_EDITOR
+            if(authoredEditor)return UnityEngine.Application.isBatchMode && !UnityEngine.Application.isPlaying;
+#endif
             return RaftProofModuleProcessAudit.CurrentExact(system,module) &&
-                module.GetType()==typeof(InputSystemUIInputModule) && pointRef && clickRef &&
-                module.point==pointRef && module.leftClick==clickRef &&
-                point!=null && click!=null && !ReferenceEquals(point,click) &&
-                ReferenceEquals(pointRef.action,point) && ReferenceEquals(clickRef.action,click) &&
-                point.enabled && click.enabled;
+                module.GetType()==typeof(InputSystemUIInputModule) &&
+                module.point==pointRef && module.leftClick==clickRef;
         }
         Row Get(InputDevice d)
         {
