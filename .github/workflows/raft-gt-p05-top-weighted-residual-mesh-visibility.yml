@@ -160,6 +160,7 @@ jobs:
           check_pin 'tools/gt_top_engine_mip_import/private-editor.sh' '445200bdb79aa8f2c7c43e9416b386e4263e0e88'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-draw-failed-49110916373.json' 'd244167b3839f69f857c7088a9918a7d7809b1f4'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-draw-actual-49114709891.json' '92873f00e3229b6a70349f1fc60b046dfe6d6dfb'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-visibility-editor-tag-retry-actual-49122928476.json' '140beeb715bfb4c05549268fc3d25ea1cdbb5088'
           check_pin 'scripts/gt_p05_top_weighted_residual_mesh_draw.py' '806b70c0652bcfdfc2dced402436fb4a5ee288cb'
           check_pin 'android-port/Experiments/GT/Editor/P05TopMeshDrawProbe.cs' '2ebe99a74add08d10be1c70fb641718b8f3b30d0'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-import-actual-49105171919.json' 'e466165a39a27e3f416f42b8ebfd97588ccff3df'
@@ -441,6 +442,47 @@ jobs:
             -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
             -gtMipPrivate /github/workspace/gt-mip-import-private
           buildsPath: gt-p05-mesh-draw-private-build
+      - name: Retain bounded editor phase and failure evidence before private cleanup
+        id: editor_receipt
+        if: always() && steps.full_audit.outcome == 'success'
+        run: |
+          set -euo pipefail
+          sudo -n python3 -B - "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" "$GITHUB_WORKSPACE/gt-mip-import-private" "$RUNNER_TEMP/gt-p05-mesh-draw-stage-safe.json" "$RUNNER_TEMP/gt-p05-mesh-draw-editor-safe.json" "$(id -u)" "$(id -g)" <<'PY'
+          import json,os,re,stat,sys
+          from pathlib import Path
+          root,private,stage,out=map(Path,sys.argv[1:5]);uid,gid=map(int,sys.argv[5:7])
+          def read(base,relative,limit):
+              p=base/relative
+              if not p.exists():return None
+              st=p.lstat()
+              assert p.resolve().is_relative_to(base.resolve()) and stat.S_ISREG(st.st_mode) and st.st_nlink==1 and 0<st.st_size<=limit
+              return p.read_bytes()
+          raw=read(root,"ProbeResults/gt-mesh-draw.json",1024*1024)
+          s=json.loads(stage.read_text())
+          q=dict(status="OBSERVED_P05_TOP_MESH_VISIBILITY_EDITOR_PHASE",editor_receipt_present=raw is not None,complete=False,draws=None,views=None,phase=None,failure_type=None,request_identity_verified=False,production=False,game=False,device=False,XAPK=False)
+          if raw is not None:
+              r=json.loads(raw)
+              q["request_identity_verified"]=r.get("requestSha256")==s["request_sha256"]
+              for k in ("softwareVulkan","linear","identityMatches","meshShapeMatches","nativeForwardBaseVerified","stateForwardBaseVerified","complete"):
+                  assert type(r[k]) is bool
+                  q[k]=r[k]
+              for k,n in (("draws",30),("views",3)):
+                  assert type(r[k]) is int and 0<=r[k]<=n
+                  q[k]=r[k]
+              phases={"admission","identity","scene","forwardbase","draw","complete"}
+              kinds={None,"","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException","NullReferenceException","UnityException","IOException","NotSupportedException","FileNotFoundException"}
+              q["phase"]=r["phase"] if r["phase"] in phases else "other"
+              q["failure_type"]=r.get("failureType") if r.get("failureType") in kinds else "other"
+              if q["complete"]:assert q["request_identity_verified"] and q["nativeForwardBaseVerified"] and q["stateForwardBaseVerified"] and q["draws"]==30 and q["views"]==3
+          else:
+              log=read(private,"editor.log",64*1024*1024)
+              q["private_log_present"]=log is not None
+              q["csharp_error_occurrences"]=len(re.findall(rb"\berror CS[0-9]{4}\b",log or b""))
+              q["shader_error_occurrences"]=len(re.findall(rb"Shader error in ",log or b""))
+          with out.open("x") as f:json.dump(q,f,sort_keys=True,indent=2);f.write("\n")
+          os.chown(out,uid,gid);os.chmod(out,0o600)
+          print("GT_P05_TOP_MESH_VISIBILITY_EDITOR_PHASE_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
+          PY
       - name: Independently classify fixed-camera visibility and preserve evidence scope
         id: import_verify
         run: |
@@ -517,6 +559,7 @@ jobs:
           assert q["status"]=="OBSERVED_P05_TOP_MESH_VISIBILITY" and q["software_vulkan_editor"] and q["linux_editor_not_android"] and q["original_mesh_material_object_identity_verified"]
           assert s["source_renderer_meshfilter_material_join"] and s["same_export_material_and_mesh_trace"] and s["source_mesh_geometry_exact"] and s["source_asset_inventory_unchanged"]
           assert s["state_control_forwardbase_only"] and s["all_source_hlsl_blocks_identical"] and s["original_shader_unchanged"] and q["diagnostic_state_only"]
+          assert q["forwardbase_zero_three_lanes_verified"] and s["prior_tag_preflight_run"]==49122928476
           assert q["draw_count"]==30 and len(q["views"])==3 and q["staged_files_compared"]==20 and q["all_staged_files_unchanged"]
           expected={"a","b","a2","state","direct-a","direct-b","direct-b2","direct-state","direct-state2"}
           for i,r in enumerate(q["views"]):
@@ -562,6 +605,7 @@ jobs:
             ${{ runner.temp }}/gt-p05-native-stage-safe.json
             ${{ runner.temp }}/gt-p05-mesh-draw-stage-safe.json
             ${{ runner.temp }}/gt-p05-mesh-draw-safe.json
+            ${{ runner.temp }}/gt-p05-mesh-draw-editor-safe.json
           if-no-files-found: error
           retention-days: 14
       - name: Require actual full weighted export join rather than partial proof
@@ -570,4 +614,5 @@ jobs:
           test '${{ steps.full_export.outcome }}' = success
           test '${{ steps.full_audit.outcome }}' = success
           test '${{ steps.unity_import.outcome }}' = success
+          test '${{ steps.editor_receipt.outcome }}' = success
           test '${{ steps.import_verify.outcome }}' = success

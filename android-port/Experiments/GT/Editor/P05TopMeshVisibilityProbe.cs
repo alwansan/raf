@@ -19,13 +19,28 @@ public static class MipImportValidation {
  }
  [Serializable] sealed class Receipt {
   public string unityVersion,requestSha256,phase="admission",failureType;
-  public bool softwareVulkan,linear,identityMatches,meshShapeMatches,complete;
+  public bool softwareVulkan,linear,identityMatches,meshShapeMatches,complete,nativeForwardBaseVerified,stateForwardBaseVerified;
   public int views,draws;
  }
  static void Need(bool x){if(!x)throw new InvalidOperationException("P05MeshDrawGuard");}
  static string Hash(byte[] b){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(b)).Replace("-","").ToLowerInvariant();}
  static bool Identity(UnityEngine.Object o,string guid,long fid){
   string g;long id;return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out g,out id)&&String.Equals(g,guid,StringComparison.OrdinalIgnoreCase)&&id==fid;
+ }
+ static bool ForwardBaseZero(Shader shader,Material material){
+  if(shader==null||material==null||material.shader!=shader||shader.passCount!=3||material.passCount!=3)return false;
+  var data=ShaderUtil.GetShaderData(shader);var active=data.ActiveSubshader;
+  if(data.ActiveSubshaderIndex!=0||shader.subshaderCount<1||active==null||active.PassCount!=3||shader.GetPassCountInSubshader(0)!=3)return false;
+  var key=new ShaderTagId("LightMode");var expected=new ShaderTagId("ForwardBase");
+  int a=0,b=0,c=0;bool zero=false;
+  for(int i=0;i<3;i++){
+   var t=shader.FindPassTagValue(i,key);var u=shader.FindPassTagValue(0,i,key);var v=active.GetPass(i).FindTagValue(key);
+   bool x=t==expected||String.Equals(t.name,"ForwardBase",StringComparison.OrdinalIgnoreCase);
+   bool y=u==expected||String.Equals(u.name,"ForwardBase",StringComparison.OrdinalIgnoreCase);
+   bool z=v==expected||String.Equals(v.name,"ForwardBase",StringComparison.OrdinalIgnoreCase);
+   if(x)a++;if(y)b++;if(z)c++;if(i==0)zero=x&&y&&z;
+  }
+  return zero&&a==1&&b==1&&c==1;
  }
  static void Draw(Camera c,RenderTexture target,Texture2D read,string path,Receipt r){
   c.Render();var old=RenderTexture.active;
@@ -65,8 +80,12 @@ public static class MipImportValidation {
   renderer.sharedMaterial=mat;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;renderer.lightProbeUsage=LightProbeUsage.Off;renderer.reflectionProbeUsage=ReflectionProbeUsage.Off;
   var a=new Material(mat);a.shader=dummy;
   var stateShader=AssetDatabase.LoadAssetAtPath<Shader>(q.statePath);Need(stateShader!=null&&stateShader.isSupported&&!ShaderUtil.ShaderHasError(stateShader)&&stateShader.passCount==shader.passCount&&shader.passCount==3);
-  Need(shader.FindPassTagValue(0,new ShaderTagId("LightMode")).name=="ForwardBase"&&stateShader.FindPassTagValue(0,new ShaderTagId("LightMode")).name=="ForwardBase");
+  r.phase="forwardbase";
   var state=new Material(mat);state.shader=stateShader;
+  r.nativeForwardBaseVerified=ForwardBaseZero(shader,mat);
+  r.stateForwardBaseVerified=ForwardBaseZero(stateShader,state);
+  Need(r.nativeForwardBaseVerified&&r.stateForwardBaseVerified&&a.passCount>=1);
+  r.phase="scene";
   RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.45f,.45f,.45f);RenderSettings.fog=false;RenderSettings.skybox=null;
   var lightObj=new GameObject("GT authored directional");var light=lightObj.AddComponent<Light>();light.type=LightType.Directional;light.intensity=1;light.color=Color.white;light.shadows=LightShadows.None;
   lightObj.transform.rotation=Quaternion.Euler(42,-31,0);

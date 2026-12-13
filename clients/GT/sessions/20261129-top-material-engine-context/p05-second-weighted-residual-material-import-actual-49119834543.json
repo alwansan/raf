@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_SECOND_ORIGINAL_MATERIAL_IMPORT",
+  "run": 49119834543,
+  "job": 151103081630,
+  "head": "3a6fa1a5e7802e9726bb2be9fa99aaf3a0129876",
+  "conclusion": "success",
+  "artifact": 16679243533,
+  "artifact_zip_bytes": 4584,
+  "artifact_sha256": "9baafe703f98dd4031e9e9864162709a9084cf0bf5e2418ad112f8379e3a4c77",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49119834454,
+  "plan_run": 49119834432,
+  "offline_run": 49119834442,
+  "observed": {
+    "XAPK": false,
+    "all_imported_identity_and_saved_values_match": true,
+    "android_vulkan_only": true,
+    "device": false,
+    "editor_entry_files_matched": 36,
+    "editor_import_only": true,
+    "game": false,
+    "material_imports": [
+      {
+        "boundTextures": 7,
+        "colors": 5,
+        "exception": false,
+        "floats": 25,
+        "identityMatches": 1,
+        "ints": 0,
+        "loaded": true,
+        "nullTextures": 2,
+        "ordinal": 0,
+        "savedPropertyPopulationMatches": true,
+        "shaderMatches": 1,
+        "uv": 9
+      },
+      {
+        "boundTextures": 5,
+        "colors": 2,
+        "exception": false,
+        "floats": 24,
+        "identityMatches": 1,
+        "ints": 0,
+        "loaded": true,
+        "nullTextures": 4,
+        "ordinal": 1,
+        "savedPropertyPopulationMatches": true,
+        "shaderMatches": 1,
+        "uv": 9
+      },
+      {
+        "boundTextures": 6,
+        "colors": 5,
+        "exception": false,
+        "floats": 25,
+        "identityMatches": 1,
+        "ints": 0,
+        "loaded": true,
+        "nullTextures": 3,
+        "ordinal": 2,
+        "savedPropertyPopulationMatches": true,
+        "shaderMatches": 1,
+        "uv": 9
+      },
+      {
+        "boundTextures": 6,
+        "colors": 5,
+        "exception": false,
+        "floats": 25,
+        "identityMatches": 1,
+        "ints": 0,
+        "loaded": true,
+        "nullTextures": 3,
+        "ordinal": 3,
+        "savedPropertyPopulationMatches": true,
+        "shaderMatches": 1,
+        "uv": 9
+      },
+      {
+        "boundTextures": 5,
+        "colors": 5,
+        "exception": false,
+        "floats": 25,
+        "identityMatches": 1,
+        "ints": 0,
+        "loaded": true,
+        "nullTextures": 4,
+        "ordinal": 4,
+        "savedPropertyPopulationMatches": true,
+        "shaderMatches": 1,
+        "uv": 9
+      }
+    ],
+    "original_default_texture_evaluated": false,
+    "original_texture_payload_equivalence_verified": false,
+    "postrestorer_recount_verified": false,
+    "production": false,
+    "runtime_shader_keyword_mapping_verified": false,
+    "runtime_uniform_upload_verified": false,
+    "shader_errors": 0,
+    "shader_guid_fileid_matches": 1,
+    "shader_supported_by_editor": true,
+    "source_stage": {
+      "XAPK": false,
+      "copied_asset_meta_files": 36,
+      "device": false,
+      "distinct_texture_guids": 12,
+      "exact_material_source_export_values": true,
+      "expected_by_material": [
+        {
+          "boundTextures": 7,
+          "colors": 5,
+          "floats": 25,
+          "identityMatches": 1,
+          "ints": 0,
+          "nullTextures": 2,
+          "shaderMatches": 1,
+          "uv": 9
+        },
+        {
+          "boundTextures": 5,
+          "colors": 2,
+          "floats": 24,
+          "identityMatches": 1,
+          "ints": 0,
+          "nullTextures": 4,
+          "shaderMatches": 1,
+          "uv": 9
+        },
+        {
+          "boundTextures": 6,
+          "colors": 5,
+          "floats": 25,
+          "identityMatches": 1,
+          "ints": 0,
+          "nullTextures": 3,
+          "shaderMatches": 1,
+          "uv": 9
+        },
+        {
+          "boundTextures": 6,
+          "colors": 5,
+          "floats": 25,
+          "identityMatches": 1,
+          "ints": 0,
+          "nullTextures": 3,
+          "shaderMatches": 1,
+          "uv": 9
+        },
+        {
+          "boundTextures": 5,
+          "colors": 5,
+          "floats": 25,
+          "identityMatches": 1,
+          "ints": 0,
+          "nullTextures": 4,
+          "shaderMatches": 1,
+          "uv": 9
+        }
+      ],
+      "expected_totals": {
+        "boundTextures": 29,
+        "colors": 22,
+        "floats": 124,
+        "identityMatches": 5,
+        "ints": 0,
+        "nullTextures": 16,
+        "shaderMatches": 5,
+        "uv": 45
+      },
+      "game": false,
+      "original_shader_name_sha_verified": true,
+      "prior_raw_install_run": 49115798745,
+      "production": false,
+      "request_sha256": "def67d1d2d9e16baf90fb30c61398e6674447991c83d1a36cf62d398504f4426",
+      "same_export_guid_verified": true,
+      "selected_materials": 5,
+      "source_all_owner_slots": 1772,
+      "source_asset_inventory_unchanged": true,
+      "source_scene_slots": 1772,
+      "source_value_audit": {
+        "XAPK": false,
+        "anonymous_material_observations": [
+          {
+            "color": {
+              "compared": 2,
+              "export": 2,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 2
+            },
+            "float32": {
+              "compared": 24,
+              "export": 24,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 24
+            },
+            "int32": {
+              "compared": 0,
+              "export": 0,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 0
+            },
+            "texture_pointer_partition": {
+              "exact_external_trace_meta": 5,
+              "extra_slot": 0,
+              "null_exact": 4
+            },
+            "texture_uv": {
+              "compared": 9,
+              "export": 9,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 9
+            }
+          },
+          {
+            "color": {
+              "compared": 5,
+              "export": 5,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 5
+            },
+            "float32": {
+              "compared": 25,
+              "export": 25,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 25
+            },
+            "int32": {
+              "compared": 0,
+              "export": 0,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 0
+            },
+            "texture_pointer_partition": {
+              "exact_external_trace_meta": 5,
+              "extra_slot": 0,
+              "null_exact": 4
+            },
+            "texture_uv": {
+              "compared": 9,
+              "export": 9,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 9
+            }
+          },
+          {
+            "color": {
+              "compared": 5,
+              "export": 5,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 5
+            },
+            "float32": {
+              "compared": 25,
+              "export": 25,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 25
+            },
+            "int32": {
+              "compared": 0,
+              "export": 0,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 0
+            },
+            "texture_pointer_partition": {
+              "exact_external_trace_meta": 6,
+              "extra_slot": 0,
+              "null_exact": 3
+            },
+            "texture_uv": {
+              "compared": 9,
+              "export": 9,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 9
+            }
+          },
+          {
+            "color": {
+              "compared": 5,
+              "export": 5,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 5
+            },
+            "float32": {
+              "compared": 25,
+              "export": 25,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 25
+            },
+            "int32": {
+              "compared": 0,
+              "export": 0,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 0
+            },
+            "texture_pointer_partition": {
+              "exact_external_trace_meta": 6,
+              "extra_slot": 0,
+              "null_exact": 3
+            },
+            "texture_uv": {
+              "compared": 9,
+              "export": 9,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 9
+            }
+          },
+          {
+            "color": {
+              "compared": 5,
+              "export": 5,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 5
+            },
+            "float32": {
+              "compared": 25,
+              "export": 25,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 25
+            },
+            "int32": {
+              "compared": 0,
+              "export": 0,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 0
+            },
+            "texture_pointer_partition": {
+              "exact_external_trace_meta": 7,
+              "extra_slot": 0,
+              "null_exact": 2
+            },
+            "texture_uv": {
+              "compared": 9,
+              "export": 9,
+              "extra": 0,
+              "mismatches": 0,
+              "missing": 0,
+              "source": 9
+            }
+          }
+        ],
+        "color_tolerance": "rel2e-6_abs2e-5",
+        "device": false,
+        "float32_bits_compared": true,
+        "game": false,
+        "original_identifiers_published": false,
+        "original_payloads_published": false,
+        "original_runtime_keyword_mapping_verified": false,
+        "postrestorer_dummy_status_verified": false,
+        "production": false,
+        "raw_export_only": true,
+        "saved_value_totals": {
+          "color": {
+            "compared": 22,
+            "export": 22,
+            "extra": 0,
+            "mismatches": 0,
+            "missing": 0,
+            "source": 22
+          },
+          "float32": {
+            "compared": 124,
+            "export": 124,
+            "extra": 0,
+            "mismatches": 0,
+            "missing": 0,
+            "source": 124
+          },
+          "int32": {
+            "compared": 0,
+            "export": 0,
+            "extra": 0,
+            "mismatches": 0,
+            "missing": 0,
+            "source": 0
+          },
+          "texture_uv": {
+            "compared": 45,
+            "export": 45,
+            "extra": 0,
+            "mismatches": 0,
+            "missing": 0,
+            "source": 45
+          }
+        },
+        "selected_source_materials": 5,
+        "source_all_owner_slots": 1772,
+        "source_default_texture_evaluated": false,
+        "source_scene_slots": 1772,
+        "status": "OBSERVED_P05_SECOND_MATERIAL_VALUE_AND_TEXTURE_TRACE",
+        "texture_payload_or_imported_object_identity_verified": false,
+        "texture_pointer_partition": {
+          "exact_external_trace_meta": 29,
+          "extra_slot": 0,
+          "null_exact": 16
+        },
+        "texture_pointer_trace_and_physical_meta_only": true,
+        "uv_tolerance": "rel1e-6_abs1e-6"
+      },
+      "status": "STAGED_P05_SECOND_ORIGINAL_MATERIAL_IMPORT"
+    },
+    "staged_files_changed_by_editor": 0,
+    "staged_files_missing_after_editor": 0,
+    "status": "OBSERVED_P05_SECOND_ORIGINAL_MATERIAL_IMPORT",
+    "totals": {
+      "boundTextures": 29,
+      "colors": 22,
+      "floats": 124,
+      "identityMatches": 5,
+      "ints": 0,
+      "nullTextures": 16,
+      "shaderMatches": 5,
+      "uv": 45
+    },
+    "unity_version": "2021.3.45f2"
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
