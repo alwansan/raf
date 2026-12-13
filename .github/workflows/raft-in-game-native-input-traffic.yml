@@ -1,0 +1,1380 @@
+name: RAFT independent original Android live Input System traffic
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-native-input-traffic.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-native-player-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 360
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github/workflows
+            android-port
+            Raft/Raft_Data/StreamingAssets
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            clients/IN_GAME_PROOF
+            Raft/Raft_Data/Managed
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+            tools/gt_fire34_live_pipeline
+            tools/gt_fire34_loader_compat
+      # Source-free streaming patch correction verified in 48119852347 (26/26).
+      - name: Require actual Android touch calibration and validate additive original traffic tools
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          n="$p/touch-menu/original-input-system-traffic"
+          d="$p/touch-menu/original-source-contrast"
+          test "$(git hash-object "$p/input-system-traffic-android-49145540703-1.json")" = d4732763912201672089b2c4380896565a3a056c
+          test "$(git hash-object "$p/actual-source-49095397531-1.json")" = a156204157a4b4bf1060a812a9b6450117c1bb17
+          test "$(git hash-object "$p/original-module-inventory-49124426504-1.json")" = 526184db89fb93718c55677ff7b10d027d3fa12f
+          test "$(git hash-object "$p/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs")" = fabf0c44c544743687447b0737587cd0469b18bc
+          test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs")" = 9c8a3ce4df84e8e7f33915818344c68e893e85c4
+          test "$(git hash-object "$n/RaftProofOriginalTraffic.cs")" = 6117333886393232ff5d46d5b7bea7f719789eb2
+          test "$(git hash-object "$n/RaftProofOriginalSourceContrast.cs")" = 178c5a0705416d59ef01c35490b9a3a2de2f0e2f
+          test "$(git hash-object "$n/traffic_gate.py")" = 885c8b4142d54b8a46ebfcda88b19270a470a984
+          test "$(git hash-object "$n/continuous_runtime.py")" = 790908ae3d852fba2060e0e720dbef6afdb2f637
+          test "$(git hash-object "$n/private_original_continuous_audit.py")" = 0cf7a89f2924e2873aa1c0a5eb7e931c061a53c2
+          test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$n/traffic_gate.py" --self-test)" = 'RAFT_ORIGINAL_TRAFFIC_SELF_TEST cases=18'
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$n/continuous_runtime.py" self-test
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/$d" python3 -B "$n/private_original_continuous_audit.py" --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          a=json.loads((p/'input-system-traffic-android-49145540703-1.json').read_text())
+          t,m=a['markers']['RAFT_TRAFFIC_ANDROID_TRIAL']
+          c=a['markers']['RAFT_TRAFFIC_ANDROID_COMPARISON'][0]
+          assert a['run_id']==49145540703 and a['conclusion']=='failure'
+          assert t['trial']=='touch' and t['case_pass'] and t['source_actions_observed'] and t['ui_effect_observed']
+          assert m['trial']=='mouse' and m['android_recent_source_exact'] and not m['source_raw_observed'] and not m['case_pass']
+          assert c['same_installed_bytes'] and c['distinct_processes'] and not c['comparison_pass']
+          assert not t['original_game'] and not t['physical_device_tested']
+          q=json.loads((p/'actual-source-49095397531-1.json').read_text())
+          assert q['conclusion']=='success'
+          for r in q['markers']['ORIGINAL_SOURCE_RUNTIME']:
+              assert r['source_witness_admitted'] and r['exact_unity_edge_pair_observed'] and r['receiver_entries']==0 and not r['ui_state_changed']
+          n=p/'touch-menu/original-input-system-traffic';d=p/'touch-menu/original-source-contrast'
+          for f in (n/'RaftProofOriginalTraffic.cs',n/'RaftProofOriginalSourceContrast.cs'):
+              assert all(t not in f.read_text() for t in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','Input.ResetInputAxes(','.Enable(','.Disable(','QueueStateEvent(','InputSystem.Update(','.handled='))
+          a=(n/'private_original_continuous_audit.py').read_text()
+          a=a.replace('from traffic_gate import audit as audit_traffic\n','').replace('    traffic=audit_traffic(full,admitted,run,admitted_pid,case,final,dispatch,result)\n    publish("traffic-runtime-safe.json","RAFT_INDEPENDENT_ORIGINAL_TRAFFIC_RUNTIME",traffic)\n','')
+          assert a==(d/'private_original_continuous_audit.py').read_text()
+          print('RAFT_ORIGINAL_TRAFFIC_PRIOR touch_fixture_positive=true mouse_fixture_transport_only=true prior_original_negative=true source_preserved=true host_controls=18')
+          PY
+      - name: Verify original scene evidence and nonexportable target discriminator controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 texture2ddecoder==1.0.6
+          python3 -B -m unittest tools.white_mesh_batch.wm01_preserved_consumer_hierarchy_gap tools.white_mesh_batch.wm01_preserved_consumer_scene_scope tools.white_mesh_batch.wm01_preserved_consumer_stage_gap tools.white_mesh_batch.wm01_preserved_consumer_keyword_routes tools.white_mesh_batch.wm01_preserved_consumer_source_bridge tools.white_mesh_batch.wm01_preserved_normal_consumer tools.white_mesh_batch.wm01_astc_normal_export_transaction tools.white_mesh_batch.wm01_astc_selective_binding tools.white_mesh_batch.wm01_astc_normal_bundle tools.white_mesh_batch.wm01_astc_normal_mip tools.white_mesh_batch.wm01_native_normal_chain tools.white_mesh_batch.wm01_first_cohort_native_normal_stage tools.white_mesh_batch.wm01_scene_export_join -v
+          python3 -B clients/IN_GAME_PROOF/full_scene_admission.py --self-test
+          python3 -B clients/IN_GAME_PROOF/full_project_join.py --self-test
+          python3 -B clients/IN_GAME_PROOF/selected_trace.py
+          python3 -B clients/IN_GAME_PROOF/full_scene_reader.py
+          python3 -B -m clients.IN_GAME_PROOF.install_candidate --self-test
+          python3 -B -m py_compile clients/IN_GAME_PROOF/recover_joined_candidate.py clients/IN_GAME_PROOF/native_lineage.py
+          for script in stage_native_project.sh private_native_editor.sh private_guest_smoke.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
+          python3 -c 'from clients.IN_GAME_PROOF.native_lineage import render; from pathlib import Path; assert len(render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()))>4000'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('clients/IN_GAME_PROOF/actual-48119960790.json').read_text())
+          assert p['conclusion']=='success' and p['join']['full_export_geometry_exact'] and p['install']['exactly_one_renderer_slot_changed']
+          assert p['recovery']['candidate_keys']==564 and p['install']['game_runtime'] is False
+          PY
+          # Reproduce the failed builtin ownership input contract before acquiring any game bytes.
+          python3 - <<'PY'
+          import hashlib,tempfile
+          from pathlib import Path
+          from scripts.w1_full_engine_sources import pins
+          from scripts.w1_stage_zip2_owners import PINS,stage,fingerprint
+          shader=pins()
+          overlap=set(shader)&set(PINS)
+          missing=set(PINS)-set(shader)
+          assert len(shader)==14 and len(overlap)==2 and len(missing)==2
+          assert all('/Resources/' in p for p in missing)
+          assert all(shader[p]==PINS[p] for p in overlap)
+          shell=Path('clients/IN_GAME_PROOF/stage_native_project.sh').read_text()
+          assert shell.index('py engine_sources scripts.w1_full_engine_sources') < shell.index('py engine_builtin_owners scripts.w1_stage_zip2_owners') < shell.index('py builtin_shaders scripts.restore_builtin_shaders')
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t)/'source'; dest=Path(t)/'dest'
+              root.mkdir()
+              fake={}
+              rows=['kind\tbytes\tsha256\tmode\trelative_path_under_Raft']
+              for i,p in enumerate(sorted(set(shader)|set(PINS))):
+                  payload=('synthetic fixture %d'%i).encode()
+                  source=root/'Raft'/p
+                  source.parent.mkdir(parents=True,exist_ok=True); source.write_bytes(payload)
+                  fake[p]=(len(payload),hashlib.sha256(payload).hexdigest())
+                  rows.append('plain\t%d\t%s\t100644\t%s'%(*fake[p],p))
+              (root/'RAFT_FILE_MANIFEST.tsv').write_text('\n'.join(rows)+'\n')
+              first=stage(root,dest,{p:fake[p] for p in shader})
+              assert len(first['owners'])==14 and all(not (dest/p).exists() for p in missing)
+              second=stage(root,dest,{p:fake[p] for p in PINS})
+              assert len(second['owners'])==4 and sum(x['cache_hit'] for x in second['owners'])==2
+              assert all(fingerprint(dest/p)==fake[p] for p in fake)
+          print('RAFT_INDEPENDENT_BUILTIN_OWNER_INPUT_FIX sourceFree=true shaderOwners=14 missingResources=2 verifiedUnion=16')
+          PY
+          python3 clients/IN_GAME_PROOF/guest_receipt.py --self-test
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --self-test
+          # Exact SDK transition and scene fixture verified in run 48242671098.
+          # Bind fixture-head inputs; the full owner integration is exercised in this run.
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildGate.cs)" = f0c23cf67eed557628b2ea712f8ca06112fb1f30
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneProbe.cs)" = ca7b9e2e2d5afd1db0aeb0d37f2acbd61d8bf2e4
+          test "$(git hash-object clients/IN_GAME_PROOF/editor_diagnostics.py)" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
+          test "$(git hash-object clients/IN_GAME_PROOF/full_scene_reader.py)" = 5b2603445daf90adb4c26f17c22911f54ee74e78
+          test "$(git hash-object clients/IN_GAME_PROOF/full_project_join.py)" = 9492a769c4f375ebb5a5a5bdb4243b6284273b63
+          test "$(git hash-object clients/IN_GAME_PROOF/install_candidate.py)" = 095701afcbd8d76289efc8cabd7ce36e7d097855
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofTargetObserver.cs)" = 6e8891276f3cd320407d7052563e696e60341fe8
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofBuildEntry.cs)" = 8a95e65d5dd98636c16e877a88eece64bde5aea1
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSdkTransition.cs)" = 7db8544073d0b5f9bc505c2e67f4270a5cb903cc
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSdkTransitionProbe.cs)" = 906e6c6b9407cf75c53cfac603a99f60db9e0ae4
+          test "$(git hash-object clients/IN_GAME_PROOF/stage_owner_hooks.py)" = 86e62be76ce80ce59d48511e09befbce1fbee2c6
+          test "$(git hash-object android-port/Editor/AndroidNativeBuild.cs)" = 978009fd9658df98de57adf612ae0efa625f1bc4
+          test "$(git hash-object android-port/Editor/SdkScriptBindingResolver.cs)" = 5daf4c7d13162c6cce483cec358a66bafe873944
+          test "$(git hash-object android-port/Editor/SdkScriptBindingCore.cs)" = 6a1f8ffacaa24dc82cfb525f17066946c9871bc3
+          python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --self-test
+          echo 'RAFT_INDEPENDENT_SDK_TRANSITION_SOURCE_MATCH run=48242671098 fixtureOnly=true'
+          # Actual pinned editor fixture PASS 48292813918; no synthetic fixtures
+          # are copied into the private original build. Preserve every prior gate.
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatch.cs)" = 15c1f084c3f316e2eec13851906d47284f082044
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofSceneWatchProbe.cs)" = 9fa791a2dad7cced09b84c722c12944bd32dc132
+          test "$(git hash-object clients/IN_GAME_PROOF/stage_scene_watch_config.py)" = 252eb8542d2c0d29563e5710ebffed5757db4018
+          test "$(git hash-object clients/IN_GAME_PROOF/scene_watch_receipt.py)" = 46813274d4d1b615600452c71107331fa99f115b
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRoute.cs)" = e80c95086cb162a7061c8f9e71f3bb56fdf6f403
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteEditor.cs)" = 5854fa3012c0791eddf46ed05ed4ca5ffa185002
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteFixtureReceiver.cs)" = 1f906bfcd11a401a3df0e4856ff25b835ba21800
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuRouteProbe.cs)" = 97b8bb22fd1fddddd9f27ad1fde62dd91d82c8a0
+          test "$(git hash-object clients/IN_GAME_PROOF/menu_route_receipt.py)" = 74f0909ccea847b4721b57913654198b2b41ba7a
+          test "$(git hash-object clients/IN_GAME_PROOF/owner_startup_receipt.py)" = cc0b4498b063a8f10b00bc535d1b788a69473118
+          test "$(git hash-object clients/IN_GAME_PROOF/private_guest_smoke.sh)" = 0e1569634988ccb38bbdaf8aeb0e96cc578d44bd
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs)" = 1f7c41580e43d126a922e3509857e4a020387ccb
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs)" = 656fc6d932da22ee03d959735ef8cea41c9387fd
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteIntegratedProbe.cs)" = 408889f8eec30646836b92eb99743e82d8862cc8
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs)" = fc291ace1d471b3f30da0e641c9df0077338bc79
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs)" = a0501de277d4bf664c5ad8fb682a0383040fae89
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs)" = 70a82d23402bde9db24aa8f1949b19c9818a944e
+          test "$(git hash-object clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs)" = d06e87ac683a59b7aa83e52e280ae90588f0fe66
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_native_editor.sh)" = f8492eb9306b712a0053f3a673703748f40545d5
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_guest_smoke.sh)" = 9664ffed0f5d9048099b8109ca1c8a6a7df47e1b
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_obb_stage.sh)" = 1b604433f9b545dbe13889fe083fa53c7bccbcdf
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48492864408.json)" = 23eeaed8dca13bf0e1642dcfeb9741b8610ac2c0
+          test "$(git hash-object clients/IN_GAME_PROOF/obb-fixture-48521561724.json)" = 5ca6c773a18b3d1b5aa083500298bed63cd6f0b3
+          test "$(git hash-object clients/IN_GAME_PROOF/private_menu_audit_tools.sh)" = f6ce2b50bd299807a1f7a3353caeb8361c6ce1ba
+          test "$(git hash-object clients/IN_GAME_PROOF/private_canary_maven_probe.sh)" = e5653c50ebde4453ee59f5adfd7aea4b9bd18ed2
+          test "$(git hash-object clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh)" = 5ed5d48f1bbdb32d920c69d8c505fdbc75dd7373
+          test "$(git hash-object clients/IN_GAME_PROOF/maven-block-48523027868.json)" = b0a7be6a20979f8edb83562b6aa8ee9076d19522
+          test "$(git hash-object clients/IN_GAME_PROOF/maven-block-48989251701-1.json)" = 2f31250c50627b5b099a858265c52a40e8cddd66
+          test "$(git hash-object clients/IN_GAME_PROOF/menu-original-object-48421731584.json)" = fbf8e4a00659d7a4520911997ac263bfb1130409
+          test "$(git hash-object clients/IN_GAME_PROOF/component-android-48488629785.json)" = b96d51c50dd345154a9c07d94e6505ce85577485
+          test "$(git hash-object clients/IN_GAME_PROOF/menu-integrated-48491389694.json)" = 8b28567373dd862b376e2f133a240a31ec974816
+          test "$(git hash-object clients/IN_GAME_PROOF/vulkan-api-compare-48361577825-2.json)" = 6259bc592fd087254261024160223415e9f21ecd
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48524910326.json)" = ea317c28155eec3a964518b24a3d28cbc0841e94
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-host-48577800043.json)" = 43b8ecbf9a497eda7634bb916085bd6d615f70da
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-android-48578758975.json)" = f0a4b8c6d7c2809c48e2be77c223030913d08382
+          test "$(git hash-object clients/IN_GAME_PROOF/touch_menu_receipt.py)" = b1f16de4149d34ce927c27e52c3ef1e093e58a20
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/RaftProofAndroidDisplay.cs)" = 01ec203fb7d0bf67242b28ba2a8dd4e8f9296625
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/RaftProofMenuTouchWitness.cs)" = bcd023f79beea986686bf7e36862f3e5da18b8f8
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/RaftProofMenuTouchEditor.cs)" = b47e1aeea171f125aae59734570d47a0394c3871
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_native_editor.sh)" = f10909a8f567a20c00e85407a6c2b09f871fb948
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_touch_driver.py)" = 0b64ce61e61a8af73b0c097954d1814809a04756
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_guest_smoke.sh)" = 3d54cd51c8c637e8e5df4e459da3b4471a877e6d
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48582574496.json)" = a093f500f4e307b7f79466ee91d566e61389d0be
+          test "$(git hash-object clients/IN_GAME_PROOF/retention-48625170786.json)" = 4f3849553dc9ba575ba3b967726af404e2bbb740
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/continuous_runtime.py)" = e3a24d78dce5d75b9dedb0518439697807aa5894
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_touch_continuous.py)" = 7b086c6908a0bd5283ff9bdc8f3c87b99b3d3fd5
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_original_continuous_audit.py)" = 0b2dd4fc0f30c3e4e5cd9721c3dcac9f06b63863
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh)" = 9b104cba8021547cd24350f4380ec5785e12333d
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48628228628.json)" = 182ce4f641c1e26fe982558b7cf7950e4ccb4304
+          test "$(git hash-object clients/IN_GAME_PROOF/progression-android-48669217101.json)" = 1051e2f7227d4a93ca8e11aa8be8243b84129de4
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48672331350.json)" = 036599bbccc35f8920d518de2111c08ea8992eed || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=actual-48672331350.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/pointer-android-48705615412.json)" = 198013e2e2e23aed1ee3300cccf0ed1b2132d9d0 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=pointer-android-48705615412.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/pointer-original-host-48709490067.json)" = 5a0da0495bb1401e92c15275c9d19be1579ece49 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=pointer-original-host-48709490067.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-android-effect-48710946885-1.json)" = 890af05261bfa1a43e135c2cd830aa8fa72f52e5 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=receiver-android-effect-48710946885-1.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-android-no-effect-48710946885-2.json)" = f5a0967f2d7d72de13f2c27f2716d251cc972b20 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=receiver-android-no-effect-48710946885-2.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48717004792.json)" = d18ce2b4179ce505270ebe9002e0d9fe3eef1a19 || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=actual-48717004792.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-collision-effect-48739143652-1.json)" = 860b7952377c5a7c621ef4509b68fc768f0c1223 || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=receiver-collision-effect-48739143652-1.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-collision-no-effect-48739143652-2.json)" = 5db230c38a88f0cf8884391db7529bb441f63e0b || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=receiver-collision-no-effect-48739143652-2.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-collision-fixture/RaftProofReceiverEntryWeaver.cs)" = 29450a7acb01e2350b5dfcecdebb8ebb54ba336a || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=touch-menu/receiver-collision-fixture/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-collision-fixture/RaftProofTouchFixtureReceiver.cs)" = 76e048c135a28d482121d7eefed2072b3150d890 || { echo 'RAFT_RECEIVER_COLLISION_PIN_MISMATCH file=touch-menu/receiver-collision-fixture/RaftProofTouchFixtureReceiver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48746192968.json)" = bb05b9b8f0d5126e15a070aaebd19458398cd3b8 || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=clients/IN_GAME_PROOF/actual-48746192968.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-io-effect-48780867043-1.json)" = 8493db7dd8a0373e3f585167cbce013c837c4295 || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=clients/IN_GAME_PROOF/receiver-io-effect-48780867043-1.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-io-fixture/RaftProofReceiverEntryWeaver.cs)" = 015c3dac524ddbe48ac79a5935632c974ecdb12d || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-io-fixture/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object .github/workflows/raft-in-game-receiver-io-fixture.yml)" = 85eb420c11400b3d35442e23c96cf578954e9f8e || { echo 'RAFT_RECEIVER_IO_PIN_MISMATCH file=.github/workflows/raft-in-game-receiver-io-fixture.yml' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48940648929.json)" = 1e3c2016d460d7da2c8264ccb2dbe19d7c06cd57 || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=clients/IN_GAME_PROOF/actual-48940648929.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48965681276.json)" = 6848278aeaeb494ec70ef6895f08fded1ff798e0 || { echo 'RAFT_RECEIVER_REPORT_PIN_MISMATCH file=clients/IN_GAME_PROOF/actual-48965681276.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-report-effect-48987326088-1.json)" = 9595b8be67d6701b5986a973399c48962fbdc5d0 || { echo 'RAFT_RECEIVER_REPORT_PIN_MISMATCH file=clients/IN_GAME_PROOF/receiver-report-effect-48987326088-1.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-report-resolver/RaftProofCecilReportResolver.cs)" = b657667a581aef83636b28b30786bb7ae472ebf1 || { echo 'RAFT_RECEIVER_REPORT_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-report-resolver/RaftProofCecilReportResolver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-report-fixture/RaftProofCecilReportControl.cs)" = 15c3772cb85f255f0a544e53061ab963f052d35f || { echo 'RAFT_RECEIVER_REPORT_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-report-fixture/RaftProofCecilReportControl.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-report-fixture/RaftProofReceiverEntryWeaver.cs)" = 98631858b42f580686bcb5484f6c4b74b298f7dc || { echo 'RAFT_RECEIVER_REPORT_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-report-fixture/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object .github/workflows/raft-in-game-receiver-report-fixture.yml)" = 215390b05fd02d87ec945a53b7354ba361bf69e1 || { echo 'RAFT_RECEIVER_REPORT_PIN_MISMATCH file=.github/workflows/raft-in-game-receiver-report-fixture.yml' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-48990207587.json)" = 06b7089334d3973dcc4b995392f6e6856fbb5f50 || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=clients/IN_GAME_PROOF/actual-48990207587.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-compiler-effect-49011969854-1.json)" = b3e9fc9b8f640882748680a94c166db96b8a9b2c || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=clients/IN_GAME_PROOF/receiver-compiler-effect-49011969854-1.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-compiler-resolver/RaftProofCecilCompilerResolver.cs)" = 95dd9ad737c444a75602bcefeee884aae29b7078 || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-compiler-resolver/RaftProofCecilCompilerResolver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/RaftProofCecilCompilerControl.cs)" = 4d6c049897c962cb56f0ddbd07c629bff84af353 || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/RaftProofCecilCompilerControl.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/RaftProofReceiverEntryWeaver.cs)" = 3b53e116a04959c5ecc97684cb3d2b058d4449c3 || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/guest_launch_receipt.py)" = 9d9d8918ddcaf58f48027135bcfcd63f5f09583d || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/guest_launch_receipt.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/private_touch_fixture_guest.sh)" = ea7564c46bd427871088db9312a6d94e2fb55977 || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-compiler-fixture/private_touch_fixture_guest.sh' >&2; exit 1; }
+          test "$(git hash-object .github/workflows/raft-in-game-receiver-compiler-fixture.yml)" = 99eac7d7ffd64024c3c4357f5f4c6ed5ec22bd25 || { echo 'RAFT_RECEIVER_COMPILER_PIN_MISMATCH file=.github/workflows/raft-in-game-receiver-compiler-fixture.yml' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/receiver-resolver-effect-48963868141-1.json)" = 05f50b5c81522826848188fbf89af7c7e911bed1 || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=clients/IN_GAME_PROOF/receiver-resolver-effect-48963868141-1.json' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-resolver/RaftProofCecilSiblingResolver.cs)" = 5e2212edb33afdfde72982bbe18a787a63927c64 || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-resolver/RaftProofCecilSiblingResolver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/RaftProofReceiverEntryWeaver.cs)" = ef321a5adf84d3e26a45212ef999510daffd169e || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/RaftProofCecilResolverControl.cs)" = 0bfea34b4e450de49579e97c6dfd9ccc9ba37138 || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/RaftProofCecilResolverControl.cs' >&2; exit 1; }
+          test "$(git hash-object .github/workflows/raft-in-game-receiver-resolver-fixture.yml)" = 9b6e159928504f52b163a54395b2f1af149ae9ef || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=.github/workflows/raft-in-game-receiver-resolver-fixture.yml' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/guest_startup_receipt.py)" = b31fb1250c9ecb28dc7b78fb924ee669f95814d3 || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/guest_startup_receipt.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/private_touch_fixture_guest.sh)" = db78170fb4fd7b80cd307bbf6f95a33bd5f5b893 || { echo 'RAFT_RECEIVER_RESOLVER_PIN_MISMATCH file=clients/IN_GAME_PROOF/touch-menu/receiver-resolver-fixture/private_touch_fixture_guest.sh' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/click-dispatch/RaftProofPointerDispatch.cs)" = a65e5fc4e3b6d773496d2a20d0d0e3fa56b96360 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/click-dispatch/RaftProofPointerDispatch.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/click-dispatch/pointer_dispatch_receipt.py)" = 8786f882e19c9fe61a4b027005f224f0b12a4190 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/click-dispatch/pointer_dispatch_receipt.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/pointer-original/RaftProofPointerDispatchEditor.cs)" = 0b33b53db33481ffabf35c08c1d65be7ee7624d7 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/pointer-original/RaftProofPointerDispatchEditor.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/pointer-original/pointer_original_gate.py)" = 6b1f997fc420d12340dfd2adb9f0312cc48c3437 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/pointer-original/pointer_original_gate.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-entry/RaftProofReceiverEntry.cs)" = 0bedb026a46a10bbfe59be0d35f2bac21dc2b332 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-entry/RaftProofReceiverEntry.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-entry/RaftProofReceiverEntryWeaver.cs)" = 212d3c8e4c83b2d661b42caeb67405d105dfaa8d || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-entry/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-entry/receiver_entry_receipt.py)" = fd9124616ddebfd60093ecac88cb508bd9781db1 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-entry/receiver_entry_receipt.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofBuildEntry.cs)" = a8c021dd26e2fee5565b36c6cf5c2a3834a8ac6c || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofBuildEntry.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofBuildGate.cs)" = c38909fe7faaa3b914e24400c88f416d09ee71e2 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofBuildGate.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryEditor.cs)" = 4f117723c48fd28483fc3025fea53c4efa383765 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofReceiverEntryEditor.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs)" = ac731aa96d1af1c87ffa341307268aec8620c050 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverOriginalPlan.cs)" = 0fc96c61edacda6255ae86d322edd29fbcd08fa1 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/RaftProofReceiverOriginalPlan.cs' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/continuous_runtime.py)" = 92a7ce9b04d58d338316cd6591327f27e019e0d8 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/continuous_runtime.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/private_guest_continuous.sh)" = 0237ef32cba13fe8b6e493c17e0bdda6e09aaef5 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/private_guest_continuous.sh' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/private_native_editor.sh)" = 717481d5a57b3dc8e4f6c5edcc3b5d30f92c7222 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/private_native_editor.sh' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/private_original_continuous_audit.py)" = 9df18d42dff764600a74a81e3c24f7fbad10b605 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/private_original_continuous_audit.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/private_original_touch_continuous.py)" = e2e73f113488563589fc70cde80287c799e00fc2 || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/private_original_touch_continuous.py' >&2; exit 1; }
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/receiver_original_gate.py)" = c118b491296437032b5837040057633f22f5f2ba || { echo 'RAFT_RECEIVER_ORIGINAL_PIN_MISMATCH file=touch-menu/receiver-original/receiver_original_gate.py' >&2; exit 1; }
+          bash -n clients/IN_GAME_PROOF/touch-menu/receiver-original/private_native_editor.sh
+          bash -n clients/IN_GAME_PROOF/touch-menu/receiver-original/private_guest_continuous.sh
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/click-dispatch/pointer_dispatch_receipt.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/pointer-original/pointer_original_gate.py
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-entry/receiver_entry_receipt.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-original/receiver_original_gate.py
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-original/continuous_runtime.py self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-original/private_original_touch_continuous.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-original/private_original_continuous_audit.py --self-test
+          test "$(git hash-object clients/IN_GAME_PROOF/actual-49013930776.json)" = b733d58aaf75a1eb8c71900e87a8c9862ded85b0
+          test "$(git hash-object clients/IN_GAME_PROOF/input-lineage-effect-49034188722-1.json)" = e2e5f0fd9e3dfd97223ce6f30bfa626e5a82fc0c
+          test "$(git hash-object .github/workflows/raft-in-game-input-lineage-fixture.yml)" = e24b3f79d100dc4d2cce005b7bf4cc8e2ddbadd9
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/input-module-lineage/RaftProofPointerLineage.cs)" = ef04dc75ab45cbcd116005b406eec90228f532ec
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/input-module-lineage/RaftProofPointerDispatch.cs)" = 517922d0356e71579a0be92a4f9320d8a8e99f40
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/input-module-lineage/RaftProofDerivedStandalone.cs)" = d02eadaada78a6315a4cf80c28835c1c5ee02be8
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/input-module-lineage/RaftProofTouchFixtureBuild.cs)" = bb7783bde41c5b75fb53faaa246f8b082537d300
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/input-module-lineage/pointer_lineage_receipt.py)" = 21c8993e5c4d3c5bac6f39bff541e4e504200923
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/input-module-lineage/private_touch_fixture_driver.py)" = 8792121332a17446a833323bda7b9e08e3401519
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/input-module-lineage/private_touch_fixture_guest.sh)" = 4885e88629c1541ef31eccf7463a89a641edddc2
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/input_lineage_original_gate.py)" = 826ef66f4239f25ac03bf76570791ce96dc65c84
+          test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/input-module-lineage/pointer_lineage_receipt.py --self-test)" = 'RAFT_INPUT_LINEAGE_SELF_TEST cases=12'
+          test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/receiver-original/input_lineage_original_gate.py --self-test)" = 'RAFT_ORIGINAL_INPUT_LINEAGE_GATE_SELF_TEST cases=13'
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-48672331350.json').read_text())
+          assert q['conclusion']=='success' and q['continuous']['original_history_admitted']
+          assert q['menu_progression']['status']=='EXACT_TOUCH_PHASES_NO_OBSERVED_UI_STATE_CHANGE'
+          assert not q['original_handler_execution_confirmed'] and not q['white_mesh_repair_verified']
+          h=json.loads((p/'pointer-original-host-48709490067.json').read_text())
+          assert h['conclusion']=='success' and h['host_controls']==65 and h['host_only']
+          for mode,attempt,name in [('effect',1,'receiver-android-effect-48710946885-1.json'),('no_effect',2,'receiver-android-no-effect-48710946885-2.json')]:
+              f=json.loads((p/name).read_text())
+              assert f['run_id']==48710946885 and f['run_attempt']==attempt and f['mode']==mode and f['conclusion']=='success'
+              assert f['fixture_only'] and not f['original_game'] and f['successful_steps']==13 and f['host_controls']==60
+              assert f['build']['weave_exact'] and not f['build']['weave_gate_codes'] and f['platform']['package_rehash_exact']
+              assert f['entry']['admitted'] and f['entry']['exact_after_end']==f['entry']['target_entries']==f['entry']['other_receiver_entries']==1
+              assert f['touch']['receiver_calls']==1 and f['touch']['vulkan_observed'] and f['touch']['distinct_receiver_rejected']
+              assert f['progression']['ui_state_changed']==(mode=='effect') and f['touch']['receiver_effect_observed']==(mode=='effect')
+              assert not f['entry']['caller_identity_verified'] and not f['white_mesh_repair_verified']
+          failed=json.loads((p/'actual-48717004792.json').read_text())
+          assert failed['run_id']==48717004792 and failed['first_unmet_gate']=='ORIGINAL_RECEIVER_WEAVE_OR_CALLBACK'
+          assert failed['guest_skipped'] and not failed['cause_confirmed'] and not failed['white_mesh_repair_verified']
+          for mode,attempt,job,name in [('effect',1,149826781072,'receiver-collision-effect-48739143652-1.json'),('no_effect',2,149839862490,'receiver-collision-no-effect-48739143652-2.json')]:
+              f=json.loads((p/name).read_text())
+              assert (f['run_id'],f['attempt'],f['job_id'],f['head_sha'],f['mode'],f['conclusion'])==(48739143652,attempt,job,'848dd36352bf5ba63e97ef88ec97959978962978',mode,'success')
+              assert f['fixture_only'] and not f['original_game'] and not f['original_cause_confirmed'] and not f['white_mesh_repair_verified']
+              assert f['host_controls']==60 and f['steps_success']==13 and f['cleanup']=='success'
+              b=f['observations']['TOUCH_BUILD_PASS']
+              assert b['build_pass'] and b['weave_exact'] and not b['weave_gate_codes'] and b['exit_code']==0
+              assert b['collision_exact'] and b['final_exact'] and b['stages_exact'] and b['stage_count']==12 and b['callback_failure_count']==0
+              assert f['observations']['TOUCH_GUEST_PLATFORM']['package_rehash_exact']
+              g=f['observations']['TOUCH_FIXTURE_PASS']
+              assert g['android_observed'] and g['vulkan_observed'] and g['entry_observed'] and g['distinct_receiver_rejected']
+              assert g['receiver_calls']==g['taps']==1 and g['exact_argument'] and g['stable_pid'] and g['receiver_effect_observed']==(mode=='effect')
+          original=(p/'touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs').read_text()
+          fixture=(p/'touch-menu/receiver-collision-fixture/RaftProofReceiverEntryWeaver.cs').read_text()
+          def common(s):
+              return s[s.index('        static string[] SnapshotOtherMethods('):s.index('        public void OnPostBuildPlayerScriptDLLs(')]
+          def snapshot(s):
+              return s[s.index('        static string[] SnapshotOtherMethods('):s.index('        static string ExceptionKind(')]
+          assert snapshot(original)==snapshot(fixture)
+          io_fixture=(p/'touch-menu/receiver-io-fixture/RaftProofReceiverEntryWeaver.cs').read_text()
+          resolver_fixture=(p/'touch-menu/receiver-resolver-fixture/RaftProofReceiverEntryWeaver.cs').read_text()
+          assert common(original)==common(resolver_fixture)
+          assert common(original).replace('            if(e is AssemblyResolutionException)return "AssemblyResolutionException";\n','').replace('            if(e is AssemblyResolutionException)return "assembly_resolution";\n','')==common(io_fixture)
+          assert 'var read=resolver.Reader();' in original and 'var read=resolver.Reader();' in resolver_fixture
+          assert 'RaftProofCecilResolverControl.Run(plan.run);' not in original and 'RaftProofCecilResolverControl.Run(plan.run);' in resolver_fixture
+          assert '.ToDictionary(x=>x.FullName' not in original and 'after.SequenceEqual(other,StringComparer.Ordinal)' in original
+          failed_io=json.loads((p/'actual-48746192968.json').read_text())
+          assert (failed_io['run_id'],failed_io['job_id'],failed_io['first_unmet_gate'],failed_io['failed_phase'],failed_io['exception_kind'])==(48746192968,149850271487,'ORIGINAL_RECEIVER_CECIL_WRITE_IO','write','IOException')
+          assert failed_io['guest_skipped'] and not failed_io['cause_confirmed'] and not failed_io['white_mesh_repair_verified']
+          f=json.loads((p/'receiver-io-effect-48780867043-1.json').read_text())
+          assert (f['run_id'],f['attempt'],f['job_id'],f['head_sha'],f['mode'],f['conclusion'])==(48780867043,1,149968625403,'9ebe0753e9a7c22836a8f3c5d7665ea9702ce4d1','effect','success')
+          assert f['fixture_only'] and not f['original_game'] and not f['original_cause_confirmed'] and not f['white_mesh_repair_verified']
+          assert f['host_controls']==60 and f['steps_success']==13 and f['cleanup']=='success' and f['common_snapshot_and_io_exact']
+          b=f['observations']['TOUCH_BUILD_PASS']
+          assert b['build_pass'] and b['weave_exact'] and not b['weave_gate_codes'] and b['exit_code']==0 and b['arm64_il2cpp']
+          assert b['collision_exact'] and b['final_exact'] and b['stages_exact'] and b['stage_count']==12 and b['callback_failure_count']==0
+          assert b['io_exact'] and b['io_control_exact'] and b['storage_exact'] and b['io_stage_count']==9 and b['io_failure_count']==0
+          assert 0<b['serialized_bytes']<=256*1024**2 and b['destination_free_bytes']>=b['serialized_bytes']+16*1024**2
+          assert b['reports']==[{'errors':0,'result':'Succeeded','warnings':0}]
+          plat=f['observations']['TOUCH_GUEST_PLATFORM']
+          assert plat['package_rehash_exact'] and plat['api']==30 and plat['guest_abi']=='x86_64' and plat['installed_primary_abi']=='arm64-v8a'
+          g=f['observations']['TOUCH_FIXTURE_PASS']
+          e=f['observations']['INDEPENDENT_RECEIVER_ENTRY']
+          assert g['android_observed'] and g['vulkan_observed'] and g['entry_observed'] and g['distinct_receiver_rejected'] and g['receiver_effect_observed']
+          assert g['receiver_calls']==g['taps']==g['touch_began']==g['touch_ended']==1 and g['touch_canceled']==0 and g['exact_argument'] and g['stable_pid']
+          assert e['admitted'] and e['target_entries']==e['exact_after_end']==e['other_receiver_entries']==1 and e['entries']==[{'exact_argument':True,'phase':2}]
+          assert not e['caller_identity_verified'] and not e['white_mesh_repair_verified']
+          print('RAFT_ORIGINAL_RECEIVER_IO_GATE actual_io_fixture=1 common_snapshot_and_io_exact=true original_cause_confirmed=false')
+          missing=json.loads((p/'actual-48940648929.json').read_text())
+          assert (missing['run_id'],missing['job_id'],missing['failed_phase'],missing['category'],missing['hresult'])==(48940648929,150524518588,'serialize','missing','80070002')
+          assert missing['guest_skipped'] and not missing['cause_confirmed'] and not missing['white_mesh_repair_verified']
+          f=json.loads((p/'receiver-resolver-effect-48963868141-1.json').read_text())
+          assert (f['run_id'],f['attempt'],f['job_id'],f['head_sha'],f['conclusion'])==(48963868141,1,150599082692,'3647810c72a92bcc1718f7522f004bb3b28be908','success')
+          assert f['successful_steps']==13 and f['host_controls']==60 and f['startup_diagnostic_self_test_cases']==9 and f['cleanup']=='success'
+          assert f['fixture_only'] and not f['original_game'] and not f['original_cause_confirmed'] and not f['white_mesh_repair_verified']
+          b=f['observations']['TOUCH_BUILD_PASS']
+          assert b['build_pass'] and b['weave_exact'] and not b['weave_gate_codes'] and b['exit_code']==0 and b['arm64_il2cpp']
+          assert b['collision_exact'] and b['final_exact'] and b['stages_exact'] and b['stage_count']==12 and b['callback_failure_count']==0
+          assert b['io_exact'] and b['io_control_exact'] and b['storage_exact'] and b['io_stage_count']==9 and b['io_failure_count']==0
+          assert b['resolver_control_exact'] and b['resolver_exact'] and b['resolver_counts']==dict.fromkeys(('requests','hits','cached','missing','identity_mismatch','rejected','read_failures'),0)
+          assert 0<b['serialized_bytes']<=256*1024**2 and b['destination_free_bytes']>=b['serialized_bytes']+16*1024**2
+          assert b['reports']==[{'errors':0,'result':'Succeeded','warnings':0}]
+          plat=f['observations']['TOUCH_GUEST_PLATFORM']
+          assert plat['package_rehash_exact'] and plat['api']==30 and plat['guest_abi']=='x86_64' and plat['installed_primary_abi']=='arm64-v8a'
+          g=f['observations']['TOUCH_FIXTURE_PASS']
+          e=f['observations']['INDEPENDENT_RECEIVER_ENTRY']
+          assert g['android_observed'] and g['vulkan_observed'] and g['entry_observed'] and g['distinct_receiver_rejected'] and g['receiver_effect_observed']
+          assert g['receiver_calls']==g['taps']==g['touch_began']==g['touch_ended']==1 and g['touch_canceled']==0 and g['exact_argument'] and g['stable_pid']
+          assert e['admitted'] and e['target_entries']==e['exact_after_end']==e['other_receiver_entries']==1 and e['entries']==[{'exact_argument':True,'phase':2}]
+          assert not e['caller_identity_verified'] and not e['white_mesh_repair_verified']
+          assert f['observations']['INDEPENDENT_MENU_PROGRESSION']['ui_state_changed']
+          print('RAFT_ORIGINAL_RECEIVER_RESOLVER_GATE actual_resolver_fixture=1 common_weaver_exact=true original_cause_confirmed=false')
+          failed=json.loads((p/'actual-48965681276.json').read_text())
+          assert (failed['run_id'],failed['job_id'],failed['head_sha'],failed['conclusion'],failed['first_failed_step'])==(48965681276,150604813398,'7d2841fa3ffdb3dd67af0a4a8fb88271df303794','failure',27)
+          r=failed['markers']['RECEIVER_BUILD']
+          assert r['receiver_resolver_details']==[dict(requests=1,hits=0,cached=0,missing=0,identity_mismatch=1,rejected=0,read_failures=0)]
+          assert r['receiver_callback_failures']==[dict(kind='AssemblyResolutionException',phase='write')]
+          assert r['receiver_io_failures']==[dict(category='assembly_resolution',hresult='80070002',phase='serialize')]
+          assert failed['interpretation']['current_mismatch_confirmed'] and not failed['interpretation']['original_guest_executed']
+          report_fixture=(p/'touch-menu/receiver-report-fixture/RaftProofReceiverEntryWeaver.cs').read_text()
+          assert common(original)==common(report_fixture)
+          original_report_form=original.replace('RaftProofCecilCompilerResolver resolver=null;','RaftProofCecilReportResolver resolver=null;').replace('resolver=RaftProofCecilCompilerResolver.FromReport','resolver=RaftProofCecilReportResolver.FromReport').replace('                    Debug.Log("RAFT_RECEIVER_COMPILER_SCOPE run="+plan.run+resolver.SafeCompilerCounts());\n','')
+          for token in ('RaftProofCecilReportResolver resolver=null;','resolver=RaftProofCecilReportResolver.FromReport(path,Path.GetFullPath(Path.Combine(Application.dataPath,"..")),report);','Debug.Log("RAFT_RECEIVER_REPORT_SCOPE run="+plan.run+resolver.SafeScopeCounts());'):
+              assert original_report_form.count(token)==report_fixture.count(token)==1
+          assert 'RaftProofCecilReportControl.Run(plan.run);' not in original and 'RaftProofCecilReportControl.Run(plan.run);' in report_fixture
+          f=json.loads((p/'receiver-report-effect-48987326088-1.json').read_text())
+          assert (f['run_id'],f['attempt'],f['job_id'],f['head_sha'],f['conclusion'])==(48987326088,1,150673705631,'f8e529764f6237d1b578a947c53558076a2595a2','success')
+          assert f['successful_steps']==13 and f['host_controls']==60 and f['startup_diagnostic_self_test_cases']==9 and f['cleanup']=='success'
+          assert f['fixture_only'] and not f['original_game'] and f['original_identity_mismatch_confirmed'] and not f['original_mismatch_fixed'] and f['authored_report_alternate_control_pass'] and not f['white_mesh_repair_verified']
+          b=f['observations']['TOUCH_BUILD_PASS']
+          assert b['build_pass'] and b['weave_exact'] and not b['weave_gate_codes'] and b['exit_code']==0 and b['arm64_il2cpp']
+          assert b['collision_exact'] and b['final_exact'] and b['stages_exact'] and b['stage_count']==12 and b['callback_failure_count']==0
+          assert b['io_exact'] and b['io_control_exact'] and b['storage_exact'] and b['io_stage_count']==9 and b['io_failure_count']==0
+          assert b['resolver_control_exact'] and b['resolver_exact'] and b['resolver_counts']==dict.fromkeys(('requests','hits','cached','missing','identity_mismatch','rejected','read_failures'),0)
+          assert b['report_control_exact'] and b['report_scope_exact'] and b['report_scope_counts']['report_dll_rows']==b['report_scope_counts']['report_admitted']==274
+          assert all(v==0 for k,v in b['report_scope_counts'].items() if k not in ('report_dll_rows','report_admitted'))
+          assert 0<b['serialized_bytes']<=256*1024**2 and b['destination_free_bytes']>=b['serialized_bytes']+16*1024**2
+          assert b['reports']==[{'errors':0,'result':'Succeeded','warnings':0}]
+          plat=f['observations']['TOUCH_GUEST_PLATFORM']
+          assert plat['package_rehash_exact'] and plat['api']==30 and plat['guest_abi']=='x86_64' and plat['installed_primary_abi']=='arm64-v8a'
+          g=f['observations']['TOUCH_FIXTURE_PASS']
+          e=f['observations']['INDEPENDENT_RECEIVER_ENTRY']
+          assert g['android_observed'] and g['vulkan_observed'] and g['entry_observed'] and g['distinct_receiver_rejected'] and g['receiver_effect_observed']
+          assert g['receiver_calls']==g['taps']==g['touch_began']==g['touch_ended']==1 and g['touch_canceled']==0 and g['exact_argument'] and g['stable_pid']
+          assert e['admitted'] and e['target_entries']==e['exact_after_end']==e['other_receiver_entries']==1 and e['entries']==[{'exact_argument':True,'phase':2}]
+          assert not e['caller_identity_verified'] and not e['white_mesh_repair_verified']
+          assert f['observations']['INDEPENDENT_MENU_PROGRESSION']['ui_state_changed']
+          print('RAFT_ORIGINAL_RECEIVER_REPORT_GATE actual_report_fixture=1 exact_report_resolver=true actual_identity_mismatch=true original_mismatch_fixed=false')
+          failed=json.loads((p/'actual-48990207587.json').read_text())
+          assert (failed['run_id'],failed['job_id'],failed['head_sha'],failed['conclusion'],failed['first_failed_step'])==(48990207587,150682766818,'aeea6be4216a97786e8841b62bcf3f6c340bb0d9','failure',27)
+          r=failed['markers']['RECEIVER_BUILD']
+          assert r['exact_receiver_report_scope'] and not r['exact_receiver_resolver']
+          assert r['receiver_resolver_details']==[dict(requests=1,hits=0,cached=0,missing=0,identity_mismatch=1,rejected=0,read_failures=0)]
+          assert r['receiver_callback_failures']==[dict(kind='AssemblyResolutionException',phase='write')]
+          assert r['receiver_io_failures']==[dict(category='assembly_resolution',hresult='80070002',phase='serialize')]
+          assert r['receiver_report_scope_details']==[dict(absent_candidate=0,ambiguous=0,candidate_mismatch=1,culture_mismatch=0,name_mismatch=0,other_mismatch=0,report_admitted=300,report_dll_rows=300,report_duplicates=0,report_excluded=0,report_hits=0,retargetable_mismatch=0,sibling_hits=0,token_mismatch=1,unsafe_candidate=0,version_mismatch=0)]
+          assert failed['interpretation']['current_token_mismatch_confirmed'] and not failed['interpretation']['original_guest_executed'] and not failed['interpretation']['white_mesh_repair_verified']
+          compiler_fixture=(p/'touch-menu/receiver-compiler-fixture/RaftProofReceiverEntryWeaver.cs').read_text()
+          assert common(original)==common(compiler_fixture)==common(report_fixture)
+          assert compiler_fixture.replace('            RaftProofCecilCompilerControl.Run(plan.run);\n','').replace('RaftProofCecilCompilerResolver resolver=null;','RaftProofCecilReportResolver resolver=null;').replace('resolver=RaftProofCecilCompilerResolver.FromReport','resolver=RaftProofCecilReportResolver.FromReport').replace('                    Debug.Log("RAFT_RECEIVER_COMPILER_SCOPE run="+plan.run+resolver.SafeCompilerCounts());\n','')==report_fixture
+          for token in ('RaftProofCecilCompilerResolver resolver=null;','resolver=RaftProofCecilCompilerResolver.FromReport(path,Path.GetFullPath(Path.Combine(Application.dataPath,"..")),report);','Debug.Log("RAFT_RECEIVER_COMPILER_SCOPE run="+plan.run+resolver.SafeCompilerCounts());'):
+              assert original.count(token)==compiler_fixture.count(token)==1
+          assert 'RaftProofCecilCompilerControl.Run(plan.run);' not in original
+          f=json.loads((p/'receiver-compiler-effect-49011969854-1.json').read_text())
+          assert (f['run_id'],f['attempt'],f['job_id'],f['head_sha'],f['workflow_blob'],f['conclusion'])==(49011969854,1,150753153945,'26fccfe2ef1bc807b63f3bbfed8e4a8457c1339e','99eac7d7ffd64024c3c4357f5f4c6ed5ec22bd25','success')
+          assert f['successful_steps']==13 and f['host_controls']==60 and f['startup_diagnostic_self_test_cases']==9 and f['launch_detail_self_test_cases']==10 and f['cleanup']=='success'
+          assert f['fixture_only'] and not f['original_game'] and f['original_token_mismatch_confirmed'] and not f['original_mismatch_fixed'] and f['authored_compiler_alternate_control_pass'] and not f['white_mesh_repair_verified']
+          b=f['observations']['TOUCH_BUILD_PASS']
+          assert b['build_pass'] and b['weave_exact'] and not b['weave_gate_codes'] and b['exit_code']==0 and b['arm64_il2cpp']
+          assert b['collision_exact'] and b['final_exact'] and b['stages_exact'] and b['stage_count']==12 and b['callback_failure_count']==0
+          assert b['io_exact'] and b['io_control_exact'] and b['storage_exact'] and b['io_stage_count']==9 and b['io_failure_count']==0
+          assert b['resolver_control_exact'] and b['resolver_exact'] and b['resolver_counts']==dict.fromkeys(('requests','hits','cached','missing','identity_mismatch','rejected','read_failures'),0)
+          assert b['report_control_exact'] and b['report_scope_exact'] and b['report_scope_counts']['report_dll_rows']==b['report_scope_counts']['report_admitted']==274
+          assert b['compiler_control_exact'] and b['compiler_scope_exact'] and b['compiler_scope_counts']==dict(compiler_admitted=157,compiler_attempts=0,compiler_duplicates=0,compiler_excluded=1,compiler_graph_exact=1,compiler_hits=0,compiler_overlap=0,compiler_rows=158)
+          assert 0<b['serialized_bytes']<=256*1024**2 and b['destination_free_bytes']>=b['serialized_bytes']+16*1024**2
+          assert b['reports']==[dict(errors=0,result='Succeeded',warnings=0)]
+          plat=f['observations']['TOUCH_GUEST_PLATFORM']
+          assert plat['package_rehash_exact'] and plat['api']==30 and plat['guest_abi']=='x86_64' and plat['installed_primary_abi']=='arm64-v8a'
+          launch=f['observations']['TOUCH_LAUNCH_RESULT']
+          assert launch['run_id']=='49011969854-1' and launch['launch_attempts']==1 and launch['launch_exit']==0 and not launch['launch_timeout']
+          assert all(launch[k] for k in ('declared_exact','resolve_exact','status_ok','activity_exact','launch_admitted'))
+          assert launch['warning_rows']==launch['error_rows']==0
+          g=f['observations']['TOUCH_FIXTURE_PASS']
+          e=f['observations']['INDEPENDENT_RECEIVER_ENTRY']
+          assert g['android_observed'] and g['vulkan_observed'] and g['entry_observed'] and g['distinct_receiver_rejected'] and g['receiver_effect_observed']
+          assert g['receiver_calls']==g['taps']==g['touch_began']==g['touch_ended']==1 and g['touch_canceled']==0 and g['exact_argument'] and g['stable_pid']
+          assert e['admitted'] and e['target_entries']==e['exact_after_end']==e['other_receiver_entries']==1 and e['entries']==[dict(exact_argument=True,phase=2)]
+          assert not e['caller_identity_verified'] and not e['white_mesh_repair_verified']
+          assert f['observations']['INDEPENDENT_MENU_PROGRESSION']['ui_state_changed']
+          print('RAFT_ORIGINAL_RECEIVER_COMPILER_GATE actual_compiler_fixture=1 token_mismatch_confirmed=true exact_compiler_resolver=true original_mismatch_fixed=false')
+          actual=json.loads((p/'actual-49013930776.json').read_text())
+          assert (actual['run_id'],actual['job_id'],actual['head_sha'],actual['conclusion'])==(49013930776,150759480444,'55cfb10ccd85a2c9f65d42b99adc3137f13944cf','success')
+          assert actual['interpretation']['original_token_mismatch_fixed'] and actual['interpretation']['original_native_build_pass'] and actual['interpretation']['original_guest_executed']
+          assert not actual['interpretation']['underlying_module_type_confirmed'] and not actual['interpretation']['menu_input_cause_confirmed'] and not actual['interpretation']['white_mesh_repair_verified']
+          m=actual['markers']; ptr=m['ORIGINAL_POINTER']; entry=m['ORIGINAL_RECEIVER']
+          assert ptr['admitted'] and ptr['status']=='POINTER_CACHE_UNSUPPORTED_OR_UNAVAILABLE' and len(ptr['states'])==4
+          assert all(v['module']=='OTHER' and not v['cache'] and not v['input_override'] for v in ptr['states'])
+          assert entry['admitted'] and entry['target_entries']==0 and entry['touch_begin_observed'] and entry['touch_end_observed']
+          assert m['SCENE_WATCH']['vulkan_observed'] and not m['SCENE_WATCH']['target_scene_seen']
+          fixture=json.loads((p/'input-lineage-effect-49034188722-1.json').read_text())
+          assert (fixture['run_id'],fixture['job_id'],fixture['head_sha'],fixture['workflow_blob'],fixture['conclusion'])==(49034188722,150825003944,'cab194a397999ef0201c1bcfd41a8c580d4f9359','e24b3f79d100dc4d2cce005b7bf4cc8e2ddbadd9','success')
+          assert fixture['successful_steps']==13 and fixture['host_lineage_control_groups']==12 and fixture['cleanup']=='success'
+          assert fixture['fixture_only'] and not fixture['original_game'] and not fixture['original_module_type_confirmed'] and not fixture['original_menu_cause_confirmed'] and not fixture['white_mesh_repair_verified']
+          o=fixture['observations']; legacy=o['INDEPENDENT_POINTER_DISPATCH']; lineage=o['INDEPENDENT_INPUT_LINEAGE']; e=o['INDEPENDENT_RECEIVER_ENTRY']; t=o['TOUCH_FIXTURE_PASS']
+          assert o['TOUCH_BUILD_PASS']['build_pass'] and o['TOUCH_BUILD_PASS']['compiler_scope_exact'] and o['TOUCH_BUILD_PASS']['weave_exact']
+          assert o['TOUCH_GUEST_PLATFORM']['package_rehash_exact'] and o['TOUCH_GUEST_PLATFORM']['api']==30
+          assert legacy['admitted'] and legacy['status']=='POINTER_CACHE_UNSUPPORTED_OR_UNAVAILABLE' and len(legacy['states'])==4
+          assert all(v['module']=='OTHER' and not v['cache'] for v in legacy['states'])
+          assert lineage['admitted'] and lineage['status']=='EXACT_INHERITED_PRESS_ELIGIBLE_RELEASED' and lineage['row_count']==4
+          assert all(v['lineage']=='DERIVED_STANDALONE' and v['origin']=='PLAYER_SCRIPT' and v['process_origin']=='UGUI' and v['cache_state']=='READABLE' for v in lineage['states'])
+          assert lineage['exact_press_after_begin'] and lineage['pre_release_click_conditions_observed'] and lineage['cache_removed_after_release']
+          assert not lineage['click_dispatch_verified'] and not lineage['original_menu_handler_executed']
+          assert e['admitted'] and e['target_entries']==e['exact_after_end']==e['other_receiver_entries']==1
+          assert t['taps']==t['receiver_calls']==t['touch_began']==t['touch_ended']==1 and t['touch_canceled']==0 and t['receiver_effect_observed'] and t['vulkan_observed']
+          assert o['INDEPENDENT_MENU_PROGRESSION']['ui_state_changed']
+          d=p/'touch-menu/input-module-lineage'
+          assert (d/'RaftProofPointerDispatch.cs').read_text().replace('            RaftProofPointerLineage.Observe(runId,stage,system,module,finger,route.expectedButton.gameObject);\n','')==(p/'touch-menu/click-dispatch/RaftProofPointerDispatch.cs').read_text()
+          for name in ('RaftProofPointerLineage.cs','RaftProofPointerDispatch.cs'):
+              for token in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene('):
+                  assert token not in (d/name).read_text()
+          # Reconstruct old collector and audit exactly; only bounded marker retention and receipt publication are additive.
+          import hashlib
+          def blob(s):
+              b=s.encode()
+              return hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
+          collector=(p/'touch-menu/receiver-original/continuous_runtime.py').read_text()
+          start=collector.index('    def test_input_lineage_retention(self):')
+          end=collector.index('    def test_receiver_retention(self):',start)
+          assert blob((collector[:start]+collector[end:]).replace(',"RAFT_PROOF_INPUT_LINEAGE_"',''))=='069f26ad261a81a362d2a2f4488ba45b530bea0b'
+          audit=(p/'touch-menu/receiver-original/private_original_continuous_audit.py').read_text()
+          assert blob(audit.replace('from input_lineage_original_gate import audit_lineage\n','').replace('    lineage=audit_lineage(full,admitted,run,admitted_pid,admitted_after,final,dispatch,ptr)\n    publish("input-lineage-runtime-safe.json","RAFT_INDEPENDENT_ORIGINAL_INPUT_LINEAGE",lineage)\n',''))=='f566dd3e76dea136bd3bfb8849993772edb750aa'
+          print('RAFT_ORIGINAL_INPUT_LINEAGE_GATE original_token_fixed=true derived_fixture_pass=true exact_additive_observation=true original_module_unconfirmed=true')
+          # Existing gate and build entry differ by exactly the intended additive hooks.
+          old=(p/'RaftProofBuildGate.cs').read_text()
+          new=(p/'touch-menu/receiver-original/RaftProofBuildGate.cs').read_text()
+          assert new.replace('            RaftProofReceiverOriginalPlan.Prepare(run);\n','')==old
+          old=(p/'RaftProofBuildEntry.cs').read_text()
+          new=(p/'touch-menu/receiver-original/RaftProofBuildEntry.cs').read_text()
+          assert new.replace('                RaftProofReceiverEntryWeaver.RequireApplied(run);\n                UnityEngine.Debug.Log("RAFT_RECEIVER_ORIGINAL_APPLIED run="+run+" copy_verified=true instrumentation_applied=true");\n','')==old
+          print('RAFT_ORIGINAL_RECEIVER_GATE actual_receiver_fixtures=2 original_handler_unconfirmed=true host_controls=72')
+          print('RAFT_ORIGINAL_RECEIVER_COLLISION_GATE actual_collision_fixtures=2 common_snapshot_exact=true original_cause_confirmed=false')
+          PY
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/RaftProofMenuProgression.cs)" = d3982dae226643bd554be33573079c2ab51cd4c5
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/menu_progression_receipt.py)" = cc66404ca8474fba81271b8e31589845f5a167d0
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/RaftProofMenuProgressionEditor.cs)" = b1f7225eaedea9118a922ed271abd7fb5921aaa9
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_native_editor.sh)" = 635742e6718e30acc393423ed83e70828613fc08
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/continuous_runtime.py)" = 93d5e21eef445d1a8f043104a24136b3529a5f57
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_touch_continuous.py)" = 331c10f1f4fb2474942c1b57d3899a8819c76513
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_continuous_audit.py)" = d4b55748a9f3fe0eeed5d67e57b615ab88d7194a
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/progression-original/private_guest_continuous.sh)" = 1f452a7b0c27e522cdd7b7987f1f447691cc0e78
+          bash -n clients/IN_GAME_PROOF/touch-menu/progression-original/private_native_editor.sh
+          bash -n clients/IN_GAME_PROOF/touch-menu/progression-original/private_guest_continuous.sh
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/menu_progression_receipt.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/progression-original/continuous_runtime.py self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_touch_continuous.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/progression-original/private_original_continuous_audit.py --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-48628228628.json').read_text())
+          f=json.loads((p/'progression-android-48669217101.json').read_text())
+          assert q['run_id']==48628228628 and q['job_id']==149444719895 and q['conclusion']=='success' and q['successful_steps']==38
+          assert q['continuous']['original_history_admitted'] and q['continuous']['barrier_count']==62 and q['continuous']['selected_rows']==678
+          assert q['touch']['dispatch_attempts']==1 and q['touch']['tap_transport_success'] and q['watch']['admitted'] and q['watch']['vulkan_observed']
+          assert q['watch']['game_camera_callback_frames']==1200 and not q['watch']['target_scene_seen'] and q['first_unmet_gate']=='ORIGINAL_MENU_POST_TOUCH_PROGRESSION'
+          assert not q['original_handler_execution_confirmed'] and not q['world_entry_verified'] and not q['white_mesh_repair_verified']
+          assert f['run_id']==48669217101 and f['job_id']==149590444141 and f['conclusion']=='success' and f['successful_steps']==13 and f['host_controls']==36 and f['cleanup']
+          assert f['fixture_only'] and not f['original_game'] and f['progression_witness_blob']=='d3982dae226643bd554be33573079c2ab51cd4c5' and f['progression_classifier_blob']=='cc66404ca8474fba81271b8e31589845f5a167d0'
+          assert f['build']['build_pass'] and f['platform']['api']==30 and f['platform']['package_rehash_exact'] and f['touch']['vulkan_observed'] and f['touch']['receiver_calls']==1
+          g=f['progression']
+          assert all(g[k] for k in ('admitted','unity_touch_began','unity_touch_ended','began_exact_hit','ended_exact_hit','argument_activated','selectable_set_changed'))
+          assert not g['unity_touch_canceled'] and g['baseline']['selectable']==1 and g['after_samples']==3 and all(x['selectable']==3 and x['added']==2 and x['removed']==0 for x in g['after'])
+          assert not g['original_menu_handler_executed'] and not f['world_entry_verified'] and not f['white_mesh_repair_verified']
+          for name in ('RaftProofMenuProgression.cs','progression-original/RaftProofMenuProgressionEditor.cs'):
+              s=(p/'touch-menu'/name).read_text()
+              for token in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','.AddListener('):
+                  assert token not in s
+          print('RAFT_ORIGINAL_MENU_PROGRESSION_GATE actual_original_history=true actual_android_fixture=true host_controls=47 original_handler_unconfirmed=true')
+          PY
+          bash -n clients/IN_GAME_PROOF/touch-menu/private_guest_continuous.sh
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/continuous_runtime.py self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/private_original_touch_continuous.py --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/private_original_continuous_audit.py --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-48582574496.json').read_text())
+          assert q['run_id']==48582574496 and q['job_id']==149280066515 and q['conclusion']=='success' and q['successful_steps']==38
+          assert q['native']['android_native_result_success'] and q['touch_build']['exact_touch_annotation'] and q['obb']['original_obb_staged']
+          assert q['touch']['dispatch_attempts']==1 and q['touch']['tap_transport_success'] and q['touch']['pre_scene_watch_admitted'] and q['touch']['pre_vulkan_observed']
+          assert q['runtime']['package_pid_stable_across_snapshot'] and q['runtime']['process_fatal_log_count']==0
+          assert not q['watch']['admitted'] and q['watch']['ready_count']==0 and q['watch']['malformed_count']==3 and q['menu_guest']['ready_count']==0
+          assert q['early_markers_missing_from_final_snapshot'] and not q['logcat_rollover_cause_confirmed']
+          assert not q['world_entry_verified'] and not q['white_mesh_repair_verified'] and q['first_unmet_gate']=='POST_TOUCH_CONTINUOUS_RUNTIME_EVIDENCE'
+          c=json.loads((p/'retention-48625170786.json').read_text())
+          assert c['run_id']==48625170786 and c['job_id']==149433807563 and c['conclusion']=='success' and c['successful_steps']==10 and c['cleanup']
+          assert c['collector_blob']=='e3a24d78dce5d75b9dedb0518439697807aa5894' and c['host_controls']==[11,13,12,13]
+          v=c['probe']
+          assert v['fixture_only'] and v['api']==30 and v['guest_abi']=='x86_64' and v['shell_uid']==2000
+          assert all(v[k] for k in ('early_snapshot_exact','late_snapshot_lost_early','late_snapshot_late_exact','continuous_early_late_exact','barriers_exact','capture_complete'))
+          assert v['noise_messages']==1536 and v['barrier_count']==7 and v['selected_rows']==9 and v['selected_bytes']==996
+          assert not v['logcat_configuration_changed'] and not v['original_game'] and not v['input_injected'] and not c['original_rollover_cause_confirmed'] and not c['world_entry_verified'] and not c['white_mesh_repair_verified']
+          print('RAFT_ORIGINAL_CONTINUOUS_GATE prior_actual_touch=true prior_final_history_missing=true actual_android_retention_fixture=true original_cause_not_confirmed=true new_host_controls=32')
+          PY
+          bash -n clients/IN_GAME_PROOF/touch-menu/private_native_editor.sh
+          bash -n clients/IN_GAME_PROOF/touch-menu/private_guest_smoke.sh
+          python3 -B -m clients.IN_GAME_PROOF.touch_menu_receipt --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B clients/IN_GAME_PROOF/touch-menu/private_original_touch_driver.py --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          def load(n):return json.loads((p/n).read_text())
+          q=load('actual-48524910326.json')
+          assert q['run_id']==48524910326 and q['job_id']==149076972172 and q['conclusion']=='success'
+          assert q['native']['android_native_result_success'] and q['component']['exact_component_annotation']
+          assert q['obb']['original_obb_staged'] and q['obb']['guest_sha_exact'] and q['obb']['shell_uid_restored'] and not q['obb']['policy_changed']
+          assert q['runtime']['original_game_started'] and q['runtime']['package_pid_stable_across_snapshot'] and q['runtime']['process_fatal_log_count']==0
+          assert q['watch']['admitted'] and q['watch']['vulkan_observed'] and q['watch']['game_camera_callback_frames']==120 and not q['watch']['target_scene_seen']
+          assert q['menu_guest']['menu_route_ready_admitted'] and not q['menu_guest']['input_injected'] and not q['world_entry_verified']
+          h=load('touch-host-48577800043.json')
+          assert h['run_id']==48577800043 and h['job_id']==149262939091 and h['conclusion']=='success' and len(h['touch_cases'])==len(h['menu_cases'])==12 and h['host_only']
+          t=load('touch-android-48578758975.json')
+          assert t['run_id']==48578758975 and t['job_id']==149266355627 and t['conclusion']=='success' and t['successful_steps']==13 and t['cleanup']
+          assert t['build']['arm64_il2cpp'] and t['build']['reports']==[{'errors':0,'result':'Succeeded','warnings':0}] and t['menu']['unique_build_route_admitted']
+          a=t['platform'];assert a['api']==30 and a['guest_abi']=='x86_64' and a['installed_primary_abi']=='arm64-v8a' and a['package_rehash_exact'] and a['shell_uid']==2000 and a['requested_gpu']=='lavapipe'
+          g=t['point'];assert g['sample_count']==54 and g['blocked_count']==52 and g['malformed_count']==g['wrong_run_count']==0
+          assert all(g[k] for k in ('touch_point_admitted','stable_two_samples','dimensions_exact','fresh','foreground_exact','menu_route_ready','pid_stable'))
+          v=t['touch'];assert v['fixture_only'] and not v['original_game'] and v['vulkan_observed'] and v['android_observed'] and v['stable_pid'] and v['overlay_blocked'] and v['disabled_blocked'] and v['exact_argument']
+          assert v['taps']==v['receiver_calls']==v['touch_began']==v['touch_ended']==1 and v['touch_canceled']==0
+          assert not v['original_menu_handler_executed'] and not v['world_entry_verified'] and not v['white_mesh_repair_verified']
+          for name in ('RaftProofAndroidDisplay.cs','RaftProofMenuTouchWitness.cs','RaftProofMenuTouchEditor.cs'):
+              source=(p/'touch-menu'/name).read_text()
+              for prohibited in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','.SetActive('):
+                  assert prohibited not in source
+          print('RAFT_ORIGINAL_TOUCH_GATE prior_original_vulkan_menu=true actual_android_touch_fixture=true host_controls=24 new_original_driver_controls=10 input_not_yet_dispatched=true')
+          PY
+          for script in integrated-menu/private_native_editor.sh integrated-menu/private_guest_smoke.sh integrated-menu/private_obb_stage.sh integrated-menu/private_native_maven_probe.sh private_menu_audit_tools.sh private_canary_maven_probe.sh; do bash -n "clients/IN_GAME_PROOF/$script"; done
+          test "$(bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh --self-test)" = 'RAFT_NATIVE_MAVEN_POLICY_SELF_TEST cases=12 network=false'
+          echo 'RAFT_NATIVE_MAVEN_POLICY_SELF_TEST cases=12 network=false'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('clients/IN_GAME_PROOF')
+          def load(name): return json.loads((root/name).read_text())
+          original=load('menu-original-object-48421731584.json')
+          assert original['conclusion']=='success' and original['object']['admitted']
+          assert original['object']['object']==[{'assignable':True,'compatible':1,'gate':'EXACT_OBJECT_SIGNATURE','named':1,'original_script':True,'scope':'SAME_SCENE','type':'COMPONENT','unity_exact':True}]
+          assert not original['object']['event_invoked'] and not original['game_runtime']
+          android=load('component-android-48488629785.json')
+          assert android['run_id']==48488629785 and android['component']['admitted'] and android['fixture_only'] and not android['original_game']
+          assert android['platform']['primary_abi_exact'] and android['platform']['managed_file_exact']
+          assert all(android['component'][k]['admitted'] and not android['component'][k]['event_invoked'] for k in ('continuous','late_snapshot'))
+          fixture=load('menu-integrated-48491389694.json')
+          assert fixture['run_id']==48491389694 and fixture['conclusion']=='success' and fixture['host_tests']==58 and not fixture['game_runtime']
+          assert fixture['integrated']=={'rows':['LEGACY','OPT_OUT','COMPONENT','DUPLICATE_ANNOTATION','SWAPPED_ARGUMENT','OFF','WRONG_TYPE','NO_LEGACY_FALLBACK','RESTORED','RELOADED'],'malformed':0,'fixture_only':True}
+          compare=load('vulkan-api-compare-48361577825-2.json')
+          assert compare['run_id']==48361577825 and compare['attempt']==2 and compare['conclusion']=='success' and not compare['original_game']
+          assert [(r['api'],r['arm']) for r in compare['rows']]==[(30,'VKX64'),(30,'VK'),(35,'VKX64'),(35,'VK')]
+          for row in compare['rows']:
+              p=row['platform']; expected=row['api']==30
+              assert p['primary_abi_exact'] and p['pid_stable'] and row['package_rehash_exact']
+              assert p['requested_emulator_gpu']=='lavapipe' and p['lifecycle']['scene_watch']['vulkan_observed']==expected
+              assert all(row['runtime'][k]['native_lifecycle_admitted']==expected and row['runtime'][k]['unity_lifecycle_admitted']==expected for k in ('continuous','late_snapshot'))
+          previous=load('actual-48492864408.json')
+          assert previous['run_id']==48492864408 and previous['first_failed_step']==29 and previous['native']['android_native_result_success'] and previous['component']['exact_component_annotation']
+          assert previous['failure']=={'phase':'obb_directory','exit_code':1,'error':'PERMISSION_DENIED','original_launch_reached':False,'obb_pushed':False}
+          assert previous['platform']['android_api']==30 and previous['pkg']['obb_bytes']==2328107340 and not previous['game_runtime']
+          obb=load('obb-fixture-48521561724.json')
+          assert obb['run_id']==48521561724 and obb['attempt']==1 and obb['job_id']==149065328431 and obb['conclusion']=='success'
+          assert obb['fixture_only'] and not obb['original_game'] and obb['api']==30 and obb['requested_gpu']=='lavapipe' and obb['target_sdk']==35
+          assert obb['stage_helper_blob']=='1b604433f9b545dbe13889fe083fa53c7bccbcdf'
+          assert obb['ordinary_shell_mkdir_denied'] and obb['stage_passes']==2 and obb['guest_sha_exact'] and obb['shell_uid_restored'] and not obb['policy_changed'] and obb['cleanup']
+          phases="api qemu debug build_type shell_uid package debug_root root_reconnect root_uid backing_parent scoped_directory directory_owner directory_mode obb_push file_owner file_mode labels guest_sha256 debug_unroot shell_reconnect restored_shell_uid".split()
+          assert obb['stages']==[{'phase':p,'exit':0} for p in phases]
+          assert obb['app_receipts']==[{'arm':a,'bytes':b,'stable_pid':True,'exact_sha':True,'app_uid':True,'getObbDir':True} for a,b in [('SMALL',65536),('LARGE',2328107340)]]
+          assert not obb['game_runtime'] and not obb['white_mesh_repair_verified']
+          print('RAFT_INDEPENDENT_ORIGINAL_COMPONENT_GATE prior_original_exact=true android_component=true integrated_fixture=true api30_vulkan_fixture=true original_runtime=false')
+          print('RAFT_INDEPENDENT_OBB_GATE prior_permission_denied=true full_size_fixture=true app_read_exact=true stage_helper_pinned=true original_runtime=false')
+          blocked=load('maven-block-48523027868.json')
+          assert blocked['run_id']==48523027868 and blocked['first_failed_step']==5 and blocked['failure']=='MAVEN_CENTRAL_HTTP_429'
+          assert blocked['obb_gate_pass'] and blocked['translation_tools_pass'] and blocked['cleanup'] and not blocked['original_acquisition_reached']
+          central=[x for x in blocked['host_maven_rows'] if x['repository']=='maven_central']
+          assert [(x['attempt'],x['curl_exit'],x['http']) for x in central]==[(1,0,429),(2,0,429),(3,0,429)]
+          assert central[-1]['timestamp'].startswith('2026-12-10T10:16:17.')
+          print('RAFT_NATIVE_MAVEN_PREVIOUS_BLOCK actual_http429=true original_source_absent=true')
+          blocked=load('maven-block-48989251701-1.json')
+          assert (blocked['run_id'],blocked['job_id'],blocked['head_sha'],blocked['first_failed_step'],blocked['failure'])==(48989251701,150679738299,'d4ad99c6113190238673a7963daed8e85f58a7e4',5,'MAVEN_CENTRAL_HTTP_429')
+          assert blocked['report_fixture_admission_pass'] and blocked['policy_self_test_cases']==12 and blocked['cleanup']=='success'
+          assert not blocked['original_source_acquisition_started'] and not blocked['native_build_started'] and not blocked['guest_executed'] and not blocked['original_mismatch_fixed'] and not blocked['white_mesh_repair_verified']
+          assert [(v['attempt'],v['curl_exit'],v['http']) for v in blocked['host_maven_rows']]==[(1,0,429),(2,0,429)]
+          assert blocked['host_maven_rows'][-1]['utc'].startswith('2026-12-12T15:11:12.')
+          assert blocked['policy'][0]['decision']=='WAIT' and blocked['policy'][0]['wait_seconds']==300 and blocked['policy'][0]['basis']=='MISSING' and blocked['policy'][1]['decision']=='STOP_SECOND_429'
+          assert blocked['earliest_next_host_probe_utc']=='2026-12-12T15:21:13Z'
+          print('RAFT_NATIVE_MAVEN_REPORT_RETRY prior_429=true cooldown_bound=true original_build_not_started=true')
+          PY
+          test "$(git hash-object android-port/Runtime/Platform/AndroidTestDiagnostics.cs)" = d508f2297ca48ea2955fd4dc20612e120d80a168
+          test "$(git hash-object android-port/Runtime/Platform/PersistentDiagnosticLog.cs)" = 9cc35f1ac9ce73bd241c7107d1b7cda58fcb5942
+          test "$(git hash-object config/runtime-operation-traces.json)" = 1411e6dd1233bec2a055b0c6b74a1e958d239fba
+          test "$(git hash-object scripts/instrument_android_runtime_operations.py)" = 7b86f90562382a6e5d83bfaf64d13014dd994901
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --self-test
+          python3 -B -m clients.IN_GAME_PROOF.scene_watch_receipt --self-test
+          python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt self-test
+          python3 -B -m clients.IN_GAME_PROOF.owner_startup_receipt --self-test
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-48243562956.json').read_text())
+          assert q['run']==48243562956 and q['conclusion']=='success'
+          assert q['editor']['android_native_result_success'] is True
+          assert q['guest']['status']=='NO_ADMITTED_STABLE_CALLBACKS'
+          assert q['guest']['target_ready_count']==0 and q['guest']['white_mesh_repair_verified'] is False
+          print('RAFT_INDEPENDENT_REACHABILITY_SOURCE_MATCH fixtureRun=48292813918 priorNativeRun=48243562956 distinctRuntimeObservation=true')
+          PY
+          # Check the original-managed, owner native and independent native copy contracts
+          # before spending time acquiring or exporting private game inputs.
+          python3 -m scripts.t5_validate_runtime_staging_parity
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil,tempfile
+          from scripts.t5_validate_runtime_staging_parity import verify,verify_staged_runtime_bytes,MANAGED_HELPER,NATIVE_WORKFLOW,RUNTIME_DIR,COPY_LINE
+          managed=MANAGED_HELPER.read_text(encoding='utf-8')
+          owner=NATIVE_WORKFLOW.read_text(encoding='utf-8')
+          independent=Path('clients/IN_GAME_PROOF/stage_native_project.sh').read_text(encoding='utf-8')
+          source_copy='cp "android-port/Runtime/Platform/$name" "$root/Assets/RaftAndroid/Platform/"'
+          assert independent.count(source_copy)==1
+          # Adapt the one independent literal destination for the unchanged strict parser.
+          names=verify(managed,owner,RUNTIME_DIR)
+          assert len(names)==18 and verify(managed,independent.replace(source_copy,COPY_LINE),RUNTIME_DIR)==names
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t)
+              dest=root/'Assets/RaftAndroid/Platform'
+              dest.mkdir(parents=True)
+              for name in names:
+                  shutil.copy2(RUNTIME_DIR/name,dest/name)
+              assert verify_staged_runtime_bytes(RUNTIME_DIR,root,names)==names
+              p=dest/names[0]
+              with p.open('ab') as stream: stream.write(b'\n// negative fixture\n')
+              try:
+                  verify_staged_runtime_bytes(RUNTIME_DIR,root,names)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('staged byte drift accepted')
+          print('RAFT_INDEPENDENT_RUNTIME_PARITY_PREFLIGHT sourceFree=true matchedNames=18 actualSupportBytes=true driftRejected=true')
+          PY
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 45 * 1024**3"
+      - name: Admit actual no-effect touch and successful independent Unity source contrast
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          d="$p/touch-menu/original-source-contrast"
+          e="$p/touch-menu/input-source-explicit"
+          test "$(git hash-object "$p/actual-49036196295.json")" = 8352831856321e10882c2f35221c9051c4d7a9dc
+          test "$(git hash-object "$p/actual-source-49068237102-1.json")" = 52ff6265295911a4b3ac7513a313213ac6a6f3c9
+          test "$(git hash-object "$p/source-frame-audit-49095325055-1.json")" = c1667e9be722d4469e14ee8e336f07b336ababa7
+          test "$(git hash-object "$p/unity-source-contrast-49065800389-1.json")" = 194b637ffc6e68970d3f3b27dd03f1724987ebf8
+          test "$(git hash-object "$p/input-source-explicit-49064803015-1.json")" = e8caf758f6883454a93bdb865e0b4aa419ee806f
+          test "$(git hash-object "$e/AndroidManifest.xml")" = 51eab4f8b3b078b75e760c30c1910418fb0743de
+          test "$(git hash-object "$e/SourceInstrumentation.java")" = a28c00e38f9829bd111d0e093c4ebfd91ca77b18
+          test "$(git hash-object "$e/source_receipt.py")" = 6191e0463402303c8d2faf3c9ab5fb27ba3b1442
+          test "$(git hash-object "$d/RaftProofOriginalSourceContrast.cs")" = d9822ff16d69cdc96e9b82571bbe160f25986c77
+          test "$(git hash-object "$d/RaftProofOriginalSourceContrastEditor.cs")" = 527de0ec4a4532421220e2c51d5efac9fc4d023b
+          test "$(git hash-object "$d/SourceInstrumentation.java")" = 35420190b90103e45d5966e609e338bd6bd7152d
+          test "$(git hash-object "$d/continuous_runtime.py")" = 502935e998c9464475764ddb887db27a8c2e8f79
+          test "$(git hash-object "$d/source_gate.py")" = 0a8c8cd2a954518fa1dd16c4585accf8cf5655ee
+          test "$(git hash-object "$d/private_original_touch_continuous.py")" = 80839ac6fa4eb680060d64db60babbab4551d1c5
+          test "$(git hash-object "$d/private_original_continuous_audit.py")" = 68e6d62a9ed0f594f7b76debf3d99b7e85e988c6
+          test "$(git hash-object "$d/private_guest_continuous.sh")" = 2bb91a9c42bf369cce39dedb0c4e92eba89ec590
+          test "$(git hash-object "$d/compare_cases.py")" = 6289b6fd874864848223f9894ca2b7dc776cff48
+          test "$(git hash-object "$d/run_comparison.sh")" = 72d4eb3c37e6ba334b56f583d099a6ffef7b63f7
+          bash -n "$d/private_guest_continuous.sh"
+          bash -n "$d/run_comparison.sh"
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$e/source_receipt.py" --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/continuous_runtime.py" self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/private_original_touch_continuous.py" --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/private_original_continuous_audit.py" --self-test
+          test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/source_gate.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_GATE_SELF_TEST cases=23'
+          test "$(python3 -B "$d/compare_cases.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_COMPARISON_SELF_TEST cases=15'
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-49036196295.json').read_text())
+          assert (q['run_id'],q['job_id'],q['head_sha'],q['conclusion'])==(49036196295,150831503714,'f6dfaf97c08eef98a1cb63f2a61415ee380c3369','success')
+          m=q['markers']
+          assert m['MENU_PROGRESSION']['unity_touch_began'] and m['MENU_PROGRESSION']['unity_touch_ended'] and not m['MENU_PROGRESSION']['ui_state_changed']
+          assert m['ORIGINAL_RECEIVER']['target_entries']==0 and not m['SCENE_WATCH']['target_scene_seen']
+          assert m['ORIGINAL_INPUT_LINEAGE']['admitted'] and all(s['lineage']=='OTHER_BASE' and s['cache_state']=='UNSUPPORTED' for s in m['ORIGINAL_INPUT_LINEAGE']['states'])
+          assert not q['interpretation']['menu_input_cause_confirmed'] and not q['interpretation']['mouse_or_gamepad_reference_tested']
+          a=json.loads((p/'unity-source-contrast-49065800389-1.json').read_text())
+          assert (a['run_id'],a['job_id'],a['head_sha'],a['conclusion'])==(49065800389,150927705658,'93fe99fbaf0e4034f5e639b0e01967cae135406d','success')
+          c=a['markers']['UNITY_SOURCE_COMPARISON'][0]
+          assert c['same_installed_bytes'] and c['distinct_processes'] and c['comparison_pass'] and c['mouse_without_touch']
+          t,m=a['markers']['UNITY_SOURCE_TRIAL']
+          assert t['trial']=='touch' and m['trial']=='mouse'
+          assert all(v['case_pass'] and v['expected_unity_phases'] and v['exact_receiver_after_release'] and v['ui_effect_observed'] and v['android_recent_source_exact'] for v in (t,m))
+          assert t['touch_edges']==t['mouse_edges']==m['mouse_edges']==2 and m['touch_edges']==0
+          assert not c['original_game'] and not c['physical_device_tested']
+          d=p/'touch-menu/original-source-contrast'
+          e=p/'touch-menu/input-source-explicit'
+          assert (d/'SourceInstrumentation.java').read_text().replace('TARGET="com.alwansan.raft.androidtest"','TARGET="com.alwansan.raft.sourcefixture"')==(e/'SourceInstrumentation.java').read_text()
+          for name in ('RaftProofOriginalSourceContrast.cs','RaftProofOriginalSourceContrastEditor.cs'):
+              s=(d/name).read_text()
+              assert all(token not in s for token in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','Input.simulateMouseWithTouches=','Input.ResetInputAxes('))
+          for name in ('private_original_touch_continuous.py','private_original_continuous_audit.py','source_gate.py','compare_cases.py'):
+              compile((d/name).read_text(),name,'exec')
+          old=json.loads((p/'actual-source-49068237102-1.json').read_text())
+          assert (old['run_id'],old['job_id'],old['head_sha'],old['conclusion'])==(49068237102,150935503747,'dba118f5c7224728cc98c5e24cbd7897b357c8d2','failure')
+          t,m=old['markers']['ORIGINAL_SOURCE_RUNTIME']
+          assert t['source_witness_admitted'] and t['expected_unity_phases'] and t['receiver_entries']==0 and t['after_samples']==6 and not t['ui_state_changed']
+          assert not m['source_witness_admitted'] and m['malformed_count']==7 and m['unity_mouse_edges']==1 and m['android_source_transport_admitted']
+          assert not old['interpretation']['mouse_rejection_reason_confirmed']
+          frame=json.loads((p/'source-frame-audit-49095325055-1.json').read_text())
+          assert (frame['run_id'],frame['job_id'],frame['head_sha'],frame['conclusion'])==(49095325055,151020896207,'8e94d869b8cf94b9ca9458bd4b717e791ba3b6cd','success')
+          assert frame['source_controls']==23 and frame['comparison_controls']==15
+          replay=frame['replay']
+          assert replay['authored_records_only'] and replay['old_malformed']==7 and replay['old_mouse_edges']==1
+          assert replay['new_malformed']==0 and replay['new_mouse_edges']==2 and replay['new_after_samples']==6
+          assert replay['distinct_frame_claim_rejected'] and replay['missing_up_rejected'] and replay['regressing_frame_rejected'] and replay['distinct_frame_admitted']
+          assert not replay['original_mouse_rejection_cause_confirmed'] and not replay['original_game_tested']
+          print('RAFT_ORIGINAL_SOURCE_HOST prior_actual_touch_no_effect=true unity_independent_mouse_admitted=true original_helper_scope_only_delta=true no_input_mutation=true')
+          print('RAFT_ORIGINAL_SOURCE_FRAME_HOST authored_replay_admitted=true same_frame_distinct_claim_separated=true prior_original_cause_unknown=true')
+          PY
+      - name: Require recorded actual original Vulkan census and corrected scope controls before source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/WHITE_MESH/actual-47981811057.json").read_text())
+          assert (p["run_id"],p["job_id"],p["head_sha"],p["conclusion"],p["successful_steps"]) == (47981811057,147192656268,"12c4a47e58d80412f07a7a169e060bdf7055ddf0","success",39)
+          q=p["observation"]
+          assert q["status"] == "OBSERVED_FOUR_CASE_FACTORIAL_COLOR_CONTRIBUTION_CENSUS"
+          assert (q["case_count"],q["private_frames"],q["actual_scene_loads"],q["actual_exposed_slots_exact"]) == (4,448,28,252)
+          assert q["exact_repeat_rollback"] and q["game_runtime"] is False and q["white_mesh_repair_verified"] is False
+          c=p["related_controls"]["preserved_consumer"]
+          assert (c["run_id"],c["job_id"],c["head_sha"],c["conclusion"],c["tests"],c["source_free"]) == (47985630295,147205266404,"d678254289926aa8b58adfb6ab5da844475f74c5","success",4,True)
+          PY
+      - name: Verify official translation tools and Maven connectivity before original acquisition
+        run: |
+          set -euo pipefail
+          bash clients/IN_GAME_PROOF/private_menu_audit_tools.sh
+          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-12T15:21:13Z
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_rank2_b46_provenance.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Reproduce only exact private case0 source identity needed for complete export
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/in-game-private"
+          timeout 6300s python3 -B -m clients.IN_GAME_PROOF.full_scene_admission --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --tool "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-scene-context.json" --private-plan "$RUNNER_TEMP/in-game-private/locator.json" --capture-candidate-materials
+      - name: Release bounded export and source staging after retaining exact private locator
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/in-game-private/locator.json"
+          sudo rm -rf wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Compose the separate native exporter after bounded selection (public tool only)
+        run: |
+          set -euo pipefail
+          git -C ar-host restore --worktree -- Source
+          rm -f ar-host/Source/AssetRipper.Export.UnityProjects/RaftExportLineage.cs
+          mkdir -p "$RUNNER_TEMP/native-lineage"
+          python3 -m clients.IN_GAME_PROOF.native_lineage --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$RUNNER_TEMP/native-lineage/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/native-lineage/RaftExportLineage.cs" --native-texture-arrays
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/native-lineage-compiled" > "$RUNNER_TEMP/native-lineage-build.log" 2>&1 || { tail -60 "$RUNNER_TEMP/native-lineage-build.log"; exit 1; }
+          dotnet "$RUNNER_TEMP/native-lineage-compiled/ExportLineage.dll" --probe-tool >/dev/null
+      - name: Checkout immutable complete graphics source under existing permissions
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage authenticated full managed and 134 graphics inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          python3 -m scripts.stage_export_managed_providers --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" --destination "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed"
+          test -s "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed/Assembly-CSharp.dll"
+          test ! -e "$RUNNER_TEMP/in-game-private/input/Raft_Data/Managed/PlayFab_o.dll"
+          python3 -m scripts.gt_zip2_export_resources --zip2-checkout .gt-zip2 --input-root "$RUNNER_TEMP/in-game-private/input/Raft_Data" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/in-game-private/restore.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"in-game-private/restore.json").read_text())
+          assert q["original_resources_verified"]==134
+          assert q["original_bytes_materialized_or_reused"]==7532909297
+          assert q["git_lfs_used"] is False and q["original_payload_sha256_and_size_verified"]
+          print("IN_GAME_FULL_INPUTS_AUTHENTICATED=134")
+          PY
+      - name: Preserve verified serialized owners and restore native mesh ranges before export
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          python3 -m scripts.gt_stage_serialized_owners --source .gt-zip2/Raft/Raft_Data --manifest .gt-zip2/RAFT_FILE_MANIFEST.tsv --destination "$d/pristine" --report "$d/pristine-safe.json"
+          python3 -m scripts.fetch_verified_mesh_ranges --manifest config/mesh-stream-ranges.json --source-root "$d/input/Raft_Data" --cache "$d/verified-ranges" > "$d/mesh-range-private.log" 2>&1
+          python3 -m scripts.inline_verified_mesh_ranges --root "$d/input/Raft_Data" --manifest config/mesh-stream-ranges.json --cache "$d/verified-ranges" > "$d/mesh-inline-private.log" 2>&1
+          python3 -m scripts.audit_original_mesh_positions --root "$d/input/Raft_Data" --manifest config/mesh-stream-ranges.json > "$d/mesh-position-private.log" 2>&1
+          echo RAFT_INDEPENDENT_NATIVE_MESH_RANGES_VERIFIED=true
+      - name: Export full original game project with native arrays and same-instance target lineage
+        env:
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/in-game-private/w1.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/in-game-private/b02.json
+          RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE: '1'
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/in-game-private/renderer.json
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/in-game-private/mesh.json
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          DOTNET_PROCESSOR_COUNT: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 1800s dotnet "$RUNNER_TEMP/native-lineage-compiled/ExportLineage.dll" "$d/input" "$d/project" --full-install > "$d/export.private.log" 2>&1 || {
+            python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"in-game-private/export.private.log"
+          s=p.read_text(errors="replace")
+          print("IN_GAME_FULL_EXPORT_FAILED "+json.dumps(dict(log_bytes=len(s.encode()),loading_started="Processing loaded assets" in s,export_started="Starting export" in s,exception_type_count=len(set(re.findall(r"(?:System|AssetRipper)\.[A-Za-z.]+Exception",s)))),sort_keys=True))
+          PY
+            exit 1
+          }
+          test -s "$d/w1.json" && test -s "$d/b02.json" && test -s "$d/renderer.json" && test -s "$d/mesh.json"
+          test -d "$d/project/ExportedProject/Assets"
+          test -d "$d/project/ExportedProject/ProjectSettings"
+          python3 -m scripts.verify_assetripper_script_import --log "$d/export.private.log"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Recheck previously admitted translation tools before restoration
+        run: |
+          set -euo pipefail
+          for tool in vkd3d-compiler glslangValidator spirv-val spirv-dis spirv-cross g++; do command -v "$tool" >/dev/null; done
+          python3 -c 'import cryptography; assert cryptography.__version__=="50.0.2"'
+      - name: Stage real original gameplay, native array, SDK, water and FMOD prerequisites with every guard intact
+        env:
+          FMOD_ANDROID_RUNTIME_KEY: ${{ secrets.FMOD_ANDROID_RUNTIME_KEY }}
+        run: bash clients/IN_GAME_PROOF/stage_native_project.sh
+      - name: Rejoin exact target after native restoration and before isolated candidate installation
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 600s python3 -B -m clients.IN_GAME_PROOF.full_project_join --locator "$d/locator.json" --restore "$d/restore.json" --source "$d/pristine" --project "$d/project/ExportedProject" --w1 "$d/w1.json" --b02 "$d/b02.json" --renderer "$d/renderer.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/full-project-join.json" --private-joined-plan "$d/joined.json"
+      - name: Recover source-bound candidate only after the complete original scene join succeeds
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          test -s "$d/joined.json"
+          timeout 5400s python3 -B -m clients.IN_GAME_PROOF.recover_joined_candidate --source "$d/pristine" --locator "$d/locator.json" --join "$d/joined.json" --destination "$d/candidate" --out "$RUNNER_TEMP/wm01-scope-safe/recovered-candidate.json" --run-id "$WM01_LAYOUT_RUN_ID"
+      - name: Install isolated candidate into exactly one original full scene renderer
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          timeout 600s python3 -B -m clients.IN_GAME_PROOF.install_candidate --project "$d/project/ExportedProject" --join "$d/joined.json" --packet "$d/candidate/input.json" --shader "$d/candidate/candidate.shader" --installed-plan "$d/installed.json" --out "$RUNNER_TEMP/wm01-scope-safe/candidate-install.json" --run-id "$WM01_LAYOUT_RUN_ID"
+      - name: Stage the tested observer and private build entry after installation
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/in-game-private"
+          root="$d/project/ExportedProject"
+          mkdir -p "$root/Assets/RaftIndependentProof/Editor"
+          cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/touch-menu/RaftProofAndroidDisplay.cs clients/IN_GAME_PROOF/touch-menu/RaftProofMenuTouchWitness.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/touch-menu/RaftProofMenuTouchEditor.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/touch-menu/RaftProofMenuProgression.cs clients/IN_GAME_PROOF/touch-menu/original-input-system-traffic/RaftProofOriginalSourceContrast.cs clients/IN_GAME_PROOF/touch-menu/original-input-system-traffic/RaftProofOriginalTraffic.cs clients/IN_GAME_PROOF/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs clients/IN_GAME_PROOF/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/touch-menu/original-source-contrast/RaftProofOriginalSourceContrastEditor.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/touch-menu/progression-original/RaftProofMenuProgressionEditor.cs "$root/Assets/RaftIndependentProof/Editor/"
+          cp clients/IN_GAME_PROOF/touch-menu/input-module-lineage/RaftProofPointerDispatch.cs clients/IN_GAME_PROOF/touch-menu/input-module-lineage/RaftProofPointerLineage.cs clients/IN_GAME_PROOF/touch-menu/receiver-entry/RaftProofReceiverEntry.cs "$root/Assets/RaftIndependentProof/"
+          cp clients/IN_GAME_PROOF/touch-menu/pointer-original/RaftProofPointerDispatchEditor.cs clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryEditor.cs clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverOriginalPlan.cs clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofReceiverEntryWeaver.cs clients/IN_GAME_PROOF/touch-menu/receiver-compiler-resolver/RaftProofCecilCompilerResolver.cs "$root/Assets/RaftIndependentProof/Editor/"
+          python3 -B - "$root/Packages/manifest.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);q=json.loads(p.read_text())
+          dep=q['dependencies'];name='com.unity.nuget.mono-cecil'
+          assert dep.get('com.unity.inputsystem')=='1.7.0', 'original_input_package_mismatch'
+          assert name not in dep or dep[name]=='1.10.2'
+          if name not in dep:
+              dep[name]='1.10.2'
+              p.write_text(json.dumps(q,indent=2,ensure_ascii=False)+'\n')
+          print('RAFT_RECEIVER_CECIL_PACKAGE exact_version=1.10.2')
+          PY
+          for fixture in RaftProofTouchFixtureReceiver.cs RaftProofTouchFixtureControl.cs RaftProofTouchFixtureBuild.cs RaftProofCecilResolverControl.cs RaftProofCecilReportControl.cs RaftProofCecilSiblingResolver.cs RaftProofCecilReportResolver.cs RaftProofCecilCompilerControl.cs RaftProofDerivedStandalone.cs; do
+            test -z "$(find "$root/Assets" -name "$fixture" -print -quit)"
+          done
+          python3 -B clients/IN_GAME_PROOF/stage_scene_watch_config.py --plan "$d/installed.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$root/Assets/RaftIndependentProof/RaftProofSceneWatchConfig.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/RaftProofMenuRouteFixtureReceiver.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuRouteProbe.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofSceneWatchProbe.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/Editor/RaftProofMenuRouteIntegratedProbe.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/RaftProofMenuObjectFixtureReceiver.cs"
+          test ! -e "$root/Assets/RaftIndependentProof/RaftProofComponentAndroidCanary.cs"
+          python3 -B clients/IN_GAME_PROOF/stage_owner_hooks.py --project "$root"
+          cp clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofBuildGate.cs clients/IN_GAME_PROOF/touch-menu/receiver-original/RaftProofBuildEntry.cs clients/IN_GAME_PROOF/RaftProofSdkTransition.cs tools/white_mesh_batch/Wm01IntegratedOriginalBuild.cs "$root/Assets/RaftIndependentProof/Editor/"
+          test ! -e proof-native-project && test ! -e proof-native-private
+          mkdir -m 700 proof-native-private
+          cp "$d/installed.json" proof-native-private/installed.json
+          cp "$d/candidate/input.json" proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/component-route-opt-in
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/touch-route-opt-in
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/menu-progression-opt-in
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/pointer-dispatch-opt-in
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/receiver-entry-opt-in
+          mv "$root" proof-native-project
+          # No source or candidate bytes retained outside the private build.
+          sudo rm -rf "$d" .gt-zip2 zip2-original ar-host "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled"
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+      - name: Prepare the pinned private Unity Android editor
+        run: |
+          set -euo pipefail
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/native-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/native-private-docker"
+          cp clients/IN_GAME_PROOF/touch-menu/receiver-original/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/native-private-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-native-proof:local "$RUNNER_TEMP/native-private-docker" > "$RUNNER_TEMP/native-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-independent-native-proof:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+          test "$(df -Pk /mnt | awk 'NR==2 {print $4}')" -gt 16777216
+          sudo fallocate -l 12G /mnt/raft-independent-proof.swap
+          sudo chmod 600 /mnt/raft-independent-proof.swap
+          sudo mkswap /mnt/raft-independent-proof.swap >/dev/null
+          sudo swapon /mnt/raft-independent-proof.swap
+      - name: Check official Maven endpoints inside the pinned original editor image
+        run: |
+          set -euo pipefail
+          timeout --kill-after=5s 1800s docker run --rm --entrypoint /bin/bash -v "$GITHUB_WORKSPACE/clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh:/canary-probe.sh:ro" raft-independent-native-proof:local /canary-probe.sh editor_image
+      - name: Build the full original Android player through the unchanged native build gates
+        id: unity_native
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-native-proof:local
+          projectPath: proof-native-project
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          androidExportType: androidPackage
+          buildName: RaftIndependentProof
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Classify the real native player result without printing original editor logs
+        if: always() && (steps.unity_native.outcome == 'success' || steps.unity_native.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-native-project
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/wm01-scope-safe/editor-diagnostics-safe.json"
+          python3 -B -m clients.IN_GAME_PROOF.menu_route_receipt build --log proof-native-private/editor.log --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-scope-safe/menu-build-safe.json"
+          python3 - <<'PY'
+          import collections,json,os,re
+          from pathlib import Path
+          d=Path("proof-native-private");p=d/"editor.log";s=p.read_text(errors="replace") if p.is_file() else ""
+          e=d/"editor-exit-code";rc=int(e.read_text()) if e.is_file() else None
+          q=dict(editor_entered=(d/"editor-entered").is_file(),exit_code=rc,editor_log_present=p.is_file(),prebuild="RAFT_PROOF_GATE_PREBUILD" in s,build_copy_target="RAFT_PROOF_GATE_BUILD_COPY_TARGET" in s,postbuild="RAFT_PROOF_GATE_POSTBUILD" in s,compiler_error_codes=dict(collections.Counter(re.findall(r"\berror (CS[0-9]{4})\b",s))),gate_failure_codes=sorted(set(re.findall(r"RAFT_PROOF_GATE ([a-z_]+)",s)))[:50],sdk_validation="RAFT_SDK_VALIDATION_COMPLETE" in s,android_native_result_success="RAFT_ANDROID_NATIVE_RESULT result=Succeeded" in s,game_runtime=False,white_mesh_repair_verified=False,APK_delivered=False,XAPK=False)
+          out=Path(os.environ["RUNNER_TEMP"])/"wm01-scope-safe/native-player-safe.json"
+          out.write_text(json.dumps(q,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_NATIVE_PLAYER "+json.dumps(q,sort_keys=True))
+          # Exact measured Component route only; legacy success must not substitute.
+          run=os.environ["WM01_LAYOUT_RUN_ID"]
+          menu=json.loads((out.parent/"menu-build-safe.json").read_text())
+          markers=[x.strip() for x in s.splitlines() if x.strip().startswith("RAFT_PROOF_COMPONENT_ROUTE_ANNOTATED ")]
+          expected="RAFT_PROOF_COMPONENT_ROUTE_ANNOTATED run="+run+" mode=COMPONENT input_injected=false"
+          exact=markers==[expected] and menu["run_id"]==run and menu["unique_build_route_admitted"]
+          route=dict(run_id=run,marker_count=len(markers),exact_component_annotation=exact,original_menu_handler_executed=False,world_entry_verified=False,white_mesh_repair_verified=False)
+          (out.parent/"component-build-safe.json").write_text(json.dumps(route,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_COMPONENT_BUILD "+json.dumps(route,sort_keys=True))
+          # Fixed diagnostic summaries are published even on an editor failure.
+          lines=[x.strip() for x in s.splitlines()]
+          def marker(prefix,suffix):
+              return [x for x in lines if x.startswith(prefix+" ")]==[prefix+" run="+run+" "+suffix]
+          pointer=marker("RAFT_PROOF_POINTER_BUILD","routes=1 annotated=1 input_injected=false")
+          qpnt=dict(run_id=run,exact_pointer_annotation=pointer,fixture_run=48705615412,original_menu_handler_executed=False,white_mesh_repair_verified=False)
+          (out.parent/"pointer-build-safe.json").write_text(json.dumps(qpnt,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_POINTER_BUILD "+json.dumps(qpnt,sort_keys=True))
+          gates=sorted(set(re.findall(r"RAFT_RECEIVER_(?:WEAVE|ORIGINAL_PLAN)_GATE ([a-z_]+)",s)))[:50]
+          # Do not publish arbitrary original log text: fixed phase/type allowlists only.
+          expected_stages=["callback","source","assembly_path","read_assembly","target_fingerprint","other_snapshot","insert","write","roundtrip","roundtrip_other_snapshot","install","applied"]
+          allowed_kinds={"BuildFailedException","ArgumentException","InvalidOperationException","KeyNotFoundException","UnauthorizedAccessException","AssemblyResolutionException","IOException","NotSupportedException","NullReferenceException","OtherException"}
+          stages=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_STAGE ")]
+          failures=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_FAILURE ")]
+          finals=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_FINAL ")]
+          seen_phases=[]
+          stage_invalid=0
+          for row in stages:
+              prefix="RAFT_RECEIVER_WEAVE_STAGE run="+run+" phase="
+              phase=row[len(prefix):] if row.startswith(prefix) else ""
+              if phase in expected_stages:seen_phases.append(phase)
+              else:stage_invalid+=1
+          failure_details=[]
+          failure_invalid=0
+          for row in failures:
+              m=re.fullmatch(r"RAFT_RECEIVER_WEAVE_FAILURE run="+re.escape(run)+r" phase=([a-z_]+) kind=([A-Za-z]+)",row)
+              if m and m[1] in expected_stages and m[2] in allowed_kinds:
+                  if len(failure_details)<16:failure_details.append({"phase":m[1],"kind":m[2]})
+              else:failure_invalid+=1
+          final_details=[]
+          final_invalid=0
+          for row in finals:
+              m=re.fullmatch(r"RAFT_RECEIVER_WEAVE_FINAL run="+re.escape(run)+r" callbacks=([0-9]{1,4}) applied=(true|false) copy_verified=(true|false)",row)
+              if m:
+                  if len(final_details)<16:final_details.append({"callbacks":int(m[1]),"applied":m[2]=="true","copy_verified":m[3]=="true"})
+              else:final_invalid+=1
+          stages_exact=stages==["RAFT_RECEIVER_WEAVE_STAGE run="+run+" phase="+p for p in expected_stages]
+          final_exact=finals==["RAFT_RECEIVER_WEAVE_FINAL run="+run+" callbacks=1 applied=true copy_verified=true"]
+          expected_io=["serialize","space","create","persist","flush","closed","hash","replace","verify"]
+          io_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_IO ")]
+          io_exact=io_rows==["RAFT_RECEIVER_WEAVE_IO run="+run+" phase="+p for p in expected_io]
+          io_seen=[]
+          io_invalid=0
+          for row in io_rows:
+              m=re.fullmatch(r"RAFT_RECEIVER_WEAVE_IO run="+re.escape(run)+r" phase=([a-z_]+)",row)
+              if m and m[1] in expected_io:
+                  if len(io_seen)<32:io_seen.append(m[1])
+              else:io_invalid+=1
+          io_failures=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_IO_FAILURE ")]
+          io_failure_details=[]
+          io_failure_invalid=0
+          allowed_io_categories={"access","non_io","space","quota","read_only","sharing","missing","other_io","assembly_resolution"}
+          for row in io_failures:
+              m=re.fullmatch(r"RAFT_RECEIVER_WEAVE_IO_FAILURE run="+re.escape(run)+r" phase=([a-z_]+) category=([a-z_]+) hresult=([0-9a-f]{8})",row)
+              if m and m[1] in expected_io+["none"] and m[2] in allowed_io_categories:
+                  if len(io_failure_details)<16:io_failure_details.append({"phase":m[1],"category":m[2],"hresult":m[3]})
+              else:io_failure_invalid+=1
+          cleanup_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_CLEANUP_FAILURE ")]
+          cleanup_invalid=sum(x!="RAFT_RECEIVER_WEAVE_CLEANUP_FAILURE run="+run for x in cleanup_rows)
+          storage_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_WEAVE_STORAGE ")]
+          storage_matches=[re.fullmatch(r"RAFT_RECEIVER_WEAVE_STORAGE run="+re.escape(run)+r" output_bytes=([0-9]{1,12}) free_bytes=(-?[0-9]{1,18})",row) for row in storage_rows]
+          storage_details=[]
+          storage_invalid=0
+          for m in storage_matches:
+              if m and 0<int(m[1])<=256*1024**2 and -1<=int(m[2])<=2**63-1:
+                  if len(storage_details)<16:storage_details.append({"output_bytes":int(m[1]),"free_bytes":int(m[2])})
+              else:storage_invalid+=1
+          storage_exact=len(storage_rows)==1 and storage_invalid==0 and len(storage_details)==1 and storage_details[0]["free_bytes"]>=storage_details[0]["output_bytes"]+16*1024**2
+          resolver_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_RESOLVER_STATS ")]
+          resolver_matches=[re.fullmatch(r"RAFT_RECEIVER_RESOLVER_STATS run="+re.escape(run)+r" requests=([0-9]{1,9}) hits=([0-9]{1,9}) cached=([0-9]{1,9}) missing=([0-9]{1,9}) identity_mismatch=([0-9]{1,9}) rejected=([0-9]{1,9}) read_failures=([0-9]{1,9})",row) for row in resolver_rows]
+          resolver_keys=("requests","hits","cached","missing","identity_mismatch","rejected","read_failures")
+          resolver_details=[dict(zip(resolver_keys,map(int,m.groups()))) for m in resolver_matches[:16] if m]
+          resolver_invalid=sum(m is None for m in resolver_matches)
+          resolver_exact=len(resolver_rows)==1 and resolver_invalid==0 and len(resolver_details)==1
+          if resolver_exact:
+              v=resolver_details[0]
+              resolver_exact=v["requests"]==v["hits"]+v["cached"] and all(v[k]==0 for k in ("missing","identity_mismatch","rejected","read_failures"))
+          scope_keys=("report_dll_rows","report_admitted","report_excluded","report_duplicates","sibling_hits","report_hits","candidate_mismatch","version_mismatch","culture_mismatch","token_mismatch","retargetable_mismatch","name_mismatch","other_mismatch","ambiguous","unsafe_candidate","absent_candidate")
+          scope_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_REPORT_SCOPE ")]
+          scope_pattern=r"RAFT_RECEIVER_REPORT_SCOPE run="+re.escape(run)+"".join(" "+k+r"=([0-9]{1,9})" for k in scope_keys)
+          scope_matches=[re.fullmatch(scope_pattern,row) for row in scope_rows]
+          scope_details=[dict(zip(scope_keys,map(int,m.groups()))) for m in scope_matches[:16] if m]
+          scope_invalid=sum(m is None for m in scope_matches)
+          compiler_keys=("compiler_graph_exact","compiler_rows","compiler_admitted","compiler_excluded","compiler_duplicates","compiler_attempts","compiler_hits","compiler_overlap")
+          compiler_rows=[x for x in lines if x.startswith("RAFT_RECEIVER_COMPILER_SCOPE ")]
+          compiler_pattern=r"RAFT_RECEIVER_COMPILER_SCOPE run="+re.escape(run)+"".join(" "+k+r"=([0-9]{1,9})" for k in compiler_keys)
+          compiler_matches=[re.fullmatch(compiler_pattern,row) for row in compiler_rows]
+          compiler_details=[dict(zip(compiler_keys,map(int,m.groups()))) for m in compiler_matches[:16] if m]
+          compiler_invalid=sum(m is None for m in compiler_matches)
+          compiler_exact=len(compiler_rows)==1 and compiler_invalid==0 and len(compiler_details)==1 and len(resolver_details)==1
+          if compiler_exact:
+              c=compiler_details[0]
+              compiler_exact=c["compiler_graph_exact"]==1 and 1<=c["compiler_admitted"]<=c["compiler_rows"]<=4096 and c["compiler_rows"]==c["compiler_admitted"]+c["compiler_excluded"]+c["compiler_duplicates"] and c["compiler_hits"]<=c["compiler_attempts"]<=resolver_details[0]["requests"]
+          scope_exact=len(scope_rows)==1 and scope_invalid==0 and len(scope_details)==1 and len(resolver_details)==1 and compiler_exact
+          if scope_exact:
+              v=scope_details[0]
+              scope_exact=1<=v["report_admitted"]<=v["report_dll_rows"]<=4096 and v["report_dll_rows"]==v["report_admitted"]+v["report_excluded"]+v["report_duplicates"] and v["sibling_hits"]+v["report_hits"]+compiler_details[0]["compiler_hits"]==resolver_details[0]["hits"] and v["ambiguous"]==v["unsafe_candidate"]==0
+          qr=dict(run_id=run,exact_receiver_annotation=marker("RAFT_PROOF_RECEIVER_BUILD","routes=1 annotated=1 input_injected=false"),
+              exact_receiver_plan=marker("RAFT_RECEIVER_ORIGINAL_PLAN","scenes=40 exact_routes=1 scene_bytes_unchanged=true event_invoked=false") and marker("RAFT_RECEIVER_WEAVE_PLAN","exact_binding=true exact_source=true"),
+              exact_receiver_weave=marker("RAFT_RECEIVER_WEAVE_PASS","exact_target=true original_body_preserved=true other_bodies_preserved=true inserted_calls=1"),
+              exact_receiver_applied=marker("RAFT_RECEIVER_ORIGINAL_APPLIED","copy_verified=true instrumentation_applied=true"),
+              exact_receiver_stages=stages_exact,exact_receiver_final=final_exact,
+              receiver_stage_count=len(stages),receiver_seen_phases=seen_phases[:32],receiver_stage_invalid=stage_invalid,
+              receiver_callback_failure_count=len(failures),receiver_callback_failures=failure_details,receiver_callback_failure_invalid=failure_invalid,
+              receiver_final_count=len(finals),receiver_final_details=final_details,receiver_final_invalid=final_invalid,
+              exact_receiver_io=io_exact,exact_receiver_storage=storage_exact,exact_receiver_resolver=resolver_exact,
+              receiver_resolver_count=len(resolver_rows),receiver_resolver_details=resolver_details,receiver_resolver_invalid=resolver_invalid,
+              exact_receiver_report_scope=scope_exact,receiver_report_scope_count=len(scope_rows),receiver_report_scope_details=scope_details,receiver_report_scope_invalid=scope_invalid,
+              exact_receiver_compiler_scope=compiler_exact,receiver_compiler_scope_count=len(compiler_rows),receiver_compiler_scope_details=compiler_details,receiver_compiler_scope_invalid=compiler_invalid,
+              receiver_io_stage_count=len(io_rows),receiver_io_seen_phases=io_seen,receiver_io_stage_invalid=io_invalid,
+              receiver_io_failure_count=len(io_failures),receiver_io_failures=io_failure_details,receiver_io_failure_invalid=io_failure_invalid,
+              receiver_io_cleanup_failure_count=len(cleanup_rows),receiver_io_cleanup_failure_invalid=cleanup_invalid,
+              receiver_storage_count=len(storage_rows),receiver_storage_details=storage_details,receiver_storage_invalid=storage_invalid,
+              gate_codes=gates,fixture_run=48710946885,collision_fixture_run=48739143652,io_fixture_run=48780867043,resolver_fixture_run=48963868141,report_fixture_run=48987326088,compiler_fixture_run=49011969854,original_menu_handler_executed=False,white_mesh_repair_verified=False)
+          (out.parent/"receiver-build-safe.json").write_text(json.dumps(qr,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_RECEIVER_BUILD "+json.dumps(qr,sort_keys=True))
+          assert rc==0 and q["prebuild"] and q["build_copy_target"] and q["postbuild"] and q["android_native_result_success"]
+          assert pointer and not gates and not failures and not io_failures and not cleanup_rows and all(qr[k] for k in ("exact_receiver_annotation","exact_receiver_plan","exact_receiver_weave","exact_receiver_applied","exact_receiver_stages","exact_receiver_final","exact_receiver_io","exact_receiver_storage","exact_receiver_resolver","exact_receiver_report_scope","exact_receiver_compiler_scope")),"original_receiver_build_not_admitted"
+          assert exact, "original_component_annotation_not_admitted"
+          touch=[x.strip() for x in s.splitlines() if x.strip().startswith("RAFT_PROOF_TOUCH_ROUTE_BUILD ")]
+          expected_touch="RAFT_PROOF_TOUCH_ROUTE_BUILD run="+run+" routes=1 annotated=1 input_injected=false"
+          exact_touch=touch==[expected_touch]
+          qtouch=dict(run_id=run,marker_count=len(touch),exact_touch_annotation=exact_touch,fixture_run=48578758975,input_injected=False,original_menu_handler_executed=False,white_mesh_repair_verified=False)
+          (out.parent/"touch-build-safe.json").write_text(json.dumps(qtouch,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_TOUCH_BUILD "+json.dumps(qtouch,sort_keys=True))
+          assert exact_touch, "original_touch_annotation_not_admitted"
+          progress=[x.strip() for x in s.splitlines() if x.strip().startswith("RAFT_PROOF_MENU_PROGRESSION_BUILD ")]
+          expected_progress="RAFT_PROOF_MENU_PROGRESSION_BUILD run="+run+" routes=1 annotated=1 input_injected=false"
+          exact_progress=progress==[expected_progress]
+          qp=dict(run_id=run,marker_count=len(progress),exact_progression_annotation=exact_progress,fixture_run=48669217101,input_injected=False,original_menu_handler_executed=False,white_mesh_repair_verified=False)
+          (out.parent/"progression-build-safe.json").write_text(json.dumps(qp,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_PROGRESSION_BUILD "+json.dumps(qp,sort_keys=True))
+          assert exact_progress, "original_progression_annotation_not_admitted"
+          source=[x.strip() for x in s.splitlines() if x.strip().startswith("RAFT_PROOF_SOURCE_BUILD ")]
+          source_exact=source==["RAFT_PROOF_SOURCE_BUILD run="+run+" routes=1 annotated=1 input_injected=false"]
+          qs=dict(run_id=run,marker_count=len(source),exact_source_annotation=source_exact,unity_fixture_run=49065800389,input_injected=False,white_mesh_repair_verified=False)
+          (out.parent/"source-build-safe.json").write_text(json.dumps(qs,sort_keys=True)+"\n")
+          print("RAFT_INDEPENDENT_SOURCE_BUILD "+json.dumps(qs,sort_keys=True))
+          assert source_exact,"original_source_annotation_not_admitted"
+          PY
+          test '${{ steps.unity_native.outcome }}' = success
+      - name: Reclaim the private editor project before same-run Android guest observation
+        run: |
+          set -euo pipefail
+          sudo rm -rf proof-native-project
+          sudo swapon --show
+          sudo swapoff /mnt/raft-independent-proof.swap
+          sudo rm -f /mnt/raft-independent-proof.swap
+          docker image rm raft-independent-native-proof:local >/dev/null 2>&1 || true
+      - name: Compare original touch and mouse with passive traffic observations
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF/touch-menu
+          n="$p/original-input-system-traffic"
+          d="$p/original-source-contrast"
+          # Overlay only the disposable runner's diagnostic collectors after the original build.
+          # Retain the proven guest wrapper, dispatch ledger and comparison unchanged.
+          cp "$n/continuous_runtime.py" "$n/private_original_continuous_audit.py" "$n/traffic_gate.py" "$d/"
+          test "$(git hash-object "$d/continuous_runtime.py")" = 790908ae3d852fba2060e0e720dbef6afdb2f637
+          test "$(git hash-object "$d/private_original_continuous_audit.py")" = 0cf7a89f2924e2873aa1c0a5eb7e931c061a53c2
+          test "$(git hash-object "$d/traffic_gate.py")" = 885c8b4142d54b8a46ebfcda88b19270a470a984
+          timeout --kill-after=30s 6300s bash "$d/run_comparison.sh"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'wm01-scope-safe'
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          for case in ('touch','mouse'):
+              r=json.loads((p/case/'traffic-runtime-safe.json').read_text())
+              assert r['run_id']==run and r['trial']==case and r['original_game']
+              assert r['traffic_history_admitted'] and r['complete_six_after_samples'] and not r['malformed_count']
+              assert not r['white_mesh_repair_verified'] and not r['per_event_causality_verified']
+          print('RAFT_ORIGINAL_TRAFFIC_DIAGNOSTIC_COMPLETE both_source_histories=true original_game=true repair_claim=false')
+          PY
+      - name: Publish only bounded aggregate receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-independent-native-input-traffic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wm01-scope-safe/full-scene-context.json
+            ${{ runner.temp }}/wm01-scope-safe/full-project-join.json
+            ${{ runner.temp }}/wm01-scope-safe/recovered-candidate.json
+            ${{ runner.temp }}/wm01-scope-safe/candidate-install.json
+            ${{ runner.temp }}/wm01-scope-safe/native-player-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/editor-diagnostics-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/menu-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/component-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/progression-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/pointer-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/receiver-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/source-build-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/source-comparison-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/package-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/scene-watch-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/guest-environment-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/obb-stage-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/menu-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/owner-startup-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/touch-point-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/pre-touch-scene-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/touch-dispatch-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/touch-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/continuous-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/pre-touch-menu-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/menu-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/pre-touch-pointer-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/pointer-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/pre-touch-receiver-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/receiver-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/input-lineage-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/source-package-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/source-transport-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/source-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/touch/traffic-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/package-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/scene-watch-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/guest-environment-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/obb-stage-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/menu-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/owner-startup-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/touch-point-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/pre-touch-scene-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/touch-dispatch-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/touch-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/continuous-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/pre-touch-menu-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/menu-progression-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/pre-touch-pointer-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/pointer-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/pre-touch-receiver-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/receiver-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/input-lineage-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/source-package-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/source-transport-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/source-runtime-safe.json
+            ${{ runner.temp }}/wm01-scope-safe/mouse/traffic-runtime-safe.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove all original inputs, private locator, full project and logs
+        if: always()
+        run: |
+          sudo swapoff /mnt/raft-independent-proof.swap 2>/dev/null || true
+          sudo rm -f /mnt/raft-independent-proof.swap
+          sudo rm -rf proof-native-project proof-native-private wm01-astc-transfer-private wm01-normal-native-private wm01-normal-astc-private wm01-normal-astc-project zip2-original .gt-zip2 ar-host "$RUNNER_TEMP/in-game-private" "$RUNNER_TEMP/wm01-scope-safe" "$RUNNER_TEMP/b21" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/native-lineage" "$RUNNER_TEMP/native-lineage-compiled" "$RUNNER_TEMP/native-private-docker" "$RUNNER_TEMP/native-lineage-build.log" "$RUNNER_TEMP/native-image-build.log" "$RUNNER_TEMP/native-image-pull.log" "$RUNNER_TEMP/menu-audit-tools-private"
