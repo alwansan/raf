@@ -1,0 +1,127 @@
+name: GT P05 top weighted residual named routes and private ShaderLab (NO UNITY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p05-top-weighted-residual-named-routes.yml
+      - scripts/gt_p05_top_weighted_residual_named_routes.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-p05-top-residual-named-routes-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-storage:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools
+            config
+            clients/GT/sessions/20261129-top-material-engine-context
+            clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322
+      - name: Verify exact existing receipt, helper pins and authored negative controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_consumers.py)" = d89421694f7b492ce5b050282c7dab244a3f9d73
+          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json)" = bee7bb9be13951779b0ed0f62ab6b3e10a670862
+          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json)" = c7163b323f26dbf26070a364244e073197f1301e
+          python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
+          test "$(git hash-object --no-filters -- scripts/gt_p03_shader_dependency_graph.py)" = 756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json)" = 0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e
+          python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
+          test "$(git hash-object --no-filters -- scripts/gt_p05_full_original_shader_program_census.py)" = f6ff14321231a4acc55d342f1e7beff0d1c67216
+          test "$(git hash-object --no-filters -- scripts/gt_p05_transitive_program_gap_boundary.py)" = a9de0f9c3cc2ac7ad924d979f4a3058682c3a3b4
+          test "$(git hash-object --no-filters -- scripts/b03_original_renderer_materials.py)" = 58f25940697add7de42c480c2e61bb30caad7fa8
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-full-original-shader-program-census-actual-49069471967.json)" = 4de0cc8c58fed7a74be8bcd983a5550357bf3cea
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-empty-program-dependency-role-actual-49071137978.json)" = d89c6fbaa85e2ed59f1fad2ab7fd779344f80149
+          python3 -B -m scripts.gt_p05_full_original_shader_program_census --selftest
+          test "$(git hash-object --no-filters -- scripts/gt_p05_original_renderer_shader_fanout.py)" = 7967afd305483b9353b2a018070cd981387b412e
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-quality.json)" = e84301e716f4dfdcb7966a3b74654de893cbb435
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-summary-safe.json)" = 079e4f87592e3ce91f08e99386b36b7a9002df79
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/artifact-provenance.json)" = 3e94e8126ab2856d88fec7a24e87823e8042238b
+          python3 -B -m scripts.gt_p05_original_renderer_shader_fanout --selftest
+          test "$(git hash-object --no-filters -- scripts/gt_p05_historical_post23_weighted_residual.py)" = 8c67c22371209b812ff1d35e6103205e39c63c93
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-historical-post23-weighted-residual-actual-49078007504.json)" = 26e0282d51f262b8bf9dddc398fb041cee4e5a6c
+          test "$(git hash-object --no-filters -- scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_weighted_residual_translation.py)" = 109f5924b773a7c0dc441aa054316b2da2e377df
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-private-translation-actual-49080619662.json)" = a85206109b08e65dcd1c162b05c22169316b57b1
+          test "$(git hash-object --no-filters -- scripts/gt_original_921_all_variants.py)" = 3ab23da40c1cfd8e77af5721e4bdd3d72fe749a9
+          test "$(git hash-object --no-filters -- scripts/gt_original_921_keyword_routes.py)" = 1672c7e9ad6698c2703d57dc30c760f4bd4a41af
+          test "$(git hash-object --no-filters -- scripts/gt_original_921_shaderlab.py)" = 33d08da56c3e11fb18f4ce511e8bfc17279edf67
+          test "$(git hash-object --no-filters -- scripts/gt_keyword_candidate_plan.py)" = 82ad01eb4887298eae81bd6cc0f6f5e96930d4e5
+          python3 -B -m scripts.gt_p05_top_weighted_residual_named_routes --selftest
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Checkout only immutable original ZIP2 manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Replay exact translation and privately reconstruct named stage routes
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_top_weighted_residual_named_routes --checkout "$GITHUB_WORKSPACE/zip2-original" --work "$RUNNER_TEMP/gt-p05-top-residual-named-routes" --out "$RUNNER_TEMP/gt-p05-top-residual-named-routes-safe.json"
+      - name: Independently verify exact route counts and safe partial boundary
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-top-residual-named-routes-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P05_TOP_WEIGHTED_RESIDUAL_NAMED_ROUTES" and q["exact_translation_replay"] and q["original_source_unchanged"]
+          assert (q["source_stage_slots"],q["source_unique_programs"],q["source_candidate"]["scene_slots"])==(50,36,10721)
+          phases=["source_pairs","keyword_routes","routed_stage_replay","source_property_state","named_stage_binding","diagnostic_shaderlab","diagnostic_entrypoints"]
+          done=q["completed_phases"];assert done==phases[:len(done)] and len(done)<=len(phases)
+          assert q["blocked_phase"]==(phases[len(done)] if len(done)<len(phases) else None)
+          if len(done)>=1:
+              assert q["exact_pairs_by_pass"]==[8,5,8] and q["unmatched_vertex_by_pass"]==[8,0,0] and q["distinct_programs_rejoined"]==36 and q["exact_source_pass_tags_verified"]
+          if len(done)>=2:assert q["keyword_route_counts"]==[8,5,8] and q["unmatched_keyword_counts"]==[8,0,0]
+          if len(done)>=3:assert q["routed_stage_binary_exact"]==42
+          if len(done)>=4:assert q["source_render_states_serialized"]==3
+          if len(done)>=5:
+              x=q["named_binding_counts"]
+              assert x["original_variant_stages_with_parameter_records"]==x["resource_rebound_stages_verified_spirv_identical_excluding_debug"]==x["named_constant_buffer_candidate_stages_vulkan11_valid"]==50
+          assert q["diagnostic_shaderlab_composed"]==(len(done)>=6) and q["diagnostic_entrypoints_validated"]==(42 if len(done)==7 else 0)
+          assert all(not q[k] for k in ("runtime_keyword_mapping_verified","orphan_fragment_synthesized","same_export_residual_guid_identity_verified","current_postrestorer_recount_verified","numeric_or_visual_equivalence","original_identifiers_published","original_payloads_published","unity_executed","production","game","device","XAPK"))
+          print("GT_P05_NAMED_ROUTES_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and staged array bytes before safe evidence upload
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-p05-top-residual-named-routes" zip2-original
+          rm -f "$RUNNER_TEMP/gt-p05-top-residual-named-routes-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-top-residual-named-routes" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p05-top-residual-named-routes-private.log"
+          echo GT_P03_PRIVATE_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p05-top-residual-named-routes-safe
+          path: ${{ runner.temp }}/gt-p05-top-residual-named-routes-safe.json
+          if-no-files-found: error
+          retention-days: 14

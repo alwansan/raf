@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_WEIGHTED_RESIDUAL_NAMED_ROUTES",
+  "base": "174dfd067b2bb02328decd339b8bd4105220ad0d",
+  "prior_run": 49080619662,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-private-translation-actual-49080619662.json",
+  "source_exact_passes": 3,
+  "source_stage_slots": 50,
+  "source_unique_programs": 36,
+  "expected_exact_pairs_by_pass": [
+    8,
+    5,
+    8
+  ],
+  "expected_vertex_orphans_by_pass": [
+    8,
+    0,
+    0
+  ],
+  "scope": "Replay entire translation report with identical source and private programs; independently enumerate exact 21 pairs and eight VS-only variants; validate all 42 selected keyword-route stages against raw roundtrip; source properties, original render states and LightMode from serialized tags only; exact 50 stage parameter/resource/CB/semantic binding; attempt isolated diagnostic-only ShaderLab 42 entrypoints using private selector dimensions only. Retain safe partial phase on blockers; no runtime route promotion, Unity, GUID installation, production, game, device, XAPK.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
