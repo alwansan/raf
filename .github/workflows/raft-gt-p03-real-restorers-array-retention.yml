@@ -1,0 +1,247 @@
+name: GT P03 actual selected restorers array retention (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-real-restorers-array-retention.yml
+      - scripts/gt_p03_real_restorers_array_retention.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-zip2-real-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-native-export:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DOTNET_PROCESSOR_COUNT: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            config
+            tools/gt_top_engine_cohort_payload
+            android-port/Experiments/ExportLineage
+            android-port/Editor
+            android-port/Experiments/GT/Editor
+            clients/GT/sessions/20261129-top-material-engine-context
+            Raft/Raft_Data/Managed
+      - name: Pin actual prior receipts and exact native export and guard dependencies
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          test "$(git hash-object --no-filters -- scripts/gt_p03_full_native_export_audit.py)" = 7ebb5a38b1846f90e6df56ca7023250ebb148516
+          test "$(git hash-object --no-filters -- scripts/gt_p03_source_bound_b46.py)" = e42c936478dc5e172021486d525fcf9caa7bc773
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-source-bound-b46-traversal-actual-49051656881.json)" = ee333141c209a844c8b7ec228796e6b22132a645
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-material-slot-import-actual-49050704587.json)" = c347ecbbbebfcca52058f9e1e8da611fdea8c62c
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-mixed-array-storage-actual-49032831228.json)" = 092b3c1815972f2a5c429e999c4e4775f625a550
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-unity-array-linear-bundle-actual-49036846739.json)" = 7c6c33373f3439f43449e6f679f893f68ca61f75
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-b46-targets-actual-49037673301.json)" = 779fc61055c346e20370df7b9535e8e93d3b5d5f
+          test "$(git hash-object --no-filters -- scripts/gt_verify_original_native_array_export_v2.py)" = 7dd8cc803c63e95e682fd511242314ee43ff4862
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
+          test "$(git hash-object --no-filters -- scripts/gt_verify_native_array_mips.py)" = af73d466bf124202d2d331d8a7da23401d27b460
+          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4
+          test "$(git hash-object --no-filters -- scripts/gt_full_original_export_texenvs.py)" = 537252b3d9b949c6bfe2ae2797cf6a4a4923fab8
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object --no-filters -- scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
+          test "$(git hash-object --no-filters -- scripts/gt_native_array_contract_v2.py)" = 9c3cdcb1de33d866c363c1c5e49ab0ac97143eae
+          test "$(git hash-object --no-filters -- scripts/gt_p03_native_array_b46_target_probe.py)" = 5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98
+          test "$(git hash-object --no-filters -- scripts/gt_p03_private_unity_array_probe.py)" = 8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_export_resources.py)" = 3b1f047b99686d6fe1c12f506c071f2d45d344e9
+          test "$(git hash-object --no-filters -- scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object --no-filters -- scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
+          test "$(git hash-object --no-filters -- scripts/b04_restore_original_color_settings.py)" = ada921dc53b667f531e6787f38ae6bc97ea4171f
+          test "$(git hash-object --no-filters -- scripts/probe_w2_color_space_settings.py)" = 417193c4ca05c33331ceeb81009c328777e3b783
+          test "$(git hash-object --no-filters -- scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object --no-filters -- android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object --no-filters -- android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object --no-filters -- android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object --no-filters -- scripts/gt_p03_split_source_bridge.py)" = 13c8e28d197d5427231e37cb1436f051da64bbbb
+          test "$(git hash-object --no-filters -- scripts/fetch_verified_mesh_ranges.py)" = 1cf9241dc66a6ddb850f95b9b7aa59882d384566
+          test "$(git hash-object --no-filters -- scripts/inline_verified_mesh_ranges.py)" = c5aba062fecf29ca0f681b7055961ccbb60a45ba
+          test "$(git hash-object --no-filters -- scripts/audit_original_mesh_positions.py)" = 460eaf143834e65076d8009c8f133989cda2f190
+          test "$(git hash-object --no-filters -- config/mesh-stream-ranges.json)" = 1f5c1bc39490c037583553615e6d7c31570a7eb5
+          test "$(git hash-object --no-filters -- scripts/gt_patch_bc3_export_decoder.py)" = d38b8c698cbc834a499cb5457edf86112064ccdc
+          python3 -B -m scripts.gt_p03_real_restorers_array_retention --preflight
+          python3 -B -m scripts.gt_p03_full_native_export_audit --selftest
+          python3 -B -c 'from scripts.gt_p03_production_shaped_input import admission;admission();print("GT_P03_SHAPED_ADMISSION_PASS")'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Compile pinned exporter in native Class187 mode
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --mesh-lineage --native-texture-arrays --compute-lineage
+          python3 -m scripts.gt_patch_bc3_export_decoder --tool-source ar-host
+          echo "186108e478686524b4703dc7280015bd8eb58cd0939b4e270c4114c69c8d755a  ar-host/Source/AssetRipper.Export.Modules.Textures/TextureConverter.cs" | sha256sum -c -
+          timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-p03-full-ar" > "$RUNNER_TEMP/gt-p03-full-build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/gt-p03-full-build.log"; exit 1; }
+          dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" --probe-tool
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable full original graphics ZIP2 checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage canonical managed providers and all 134 original graphics files
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/gt-p03-full-private"
+          root="$RUNNER_TEMP/gt-p03-full-private/original/Raft_Data"
+          python3 -B -m scripts.stage_export_managed_providers --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" --destination "$root/Managed"
+          test -s "$root/Managed/Assembly-CSharp.dll"
+          test ! -e "$root/Managed/PlayFab_o.dll"
+          timeout 2400s python3 -B -m scripts.gt_zip2_export_resources --zip2-checkout zip2-original --input-root "$root" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" > "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" 2>&1
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-resource-stage-private.json").read_text())
+          assert q["original_resources_verified"]==134 and q["original_bytes_materialized_or_reused"]==7532909297
+          assert q["git_lfs_used"] is False and q["original_payload_sha256_and_size_verified"]
+          print("GT_P03_FULL_GRAPHICS_STAGE_PASS")
+          PY
+      - name: Authenticate every full graphics and canonical managed input before export
+        id: source_auth
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m scripts.gt_p03_full_native_export_audit --phase source --source "$RUNNER_TEMP/gt-p03-full-private/original/Raft_Data" --checkout "$GITHUB_WORKSPACE/zip2-original" --out "$RUNNER_TEMP/gt-p03-full-native-input-safe.json"
+      - name: Recreate production Mesh inlining with independent pristine serialized owner root
+        id: shape
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          timeout 3600s python3 -B -m scripts.gt_p03_production_shaped_input --source "$d/original/Raft_Data" --owners "$d/pristine" --checkout "$GITHUB_WORKSPACE/zip2-original" --cache "$d/mesh-cache" --manifest "$GITHUB_WORKSPACE/config/mesh-stream-ranges.json" --source-receipt "$RUNNER_TEMP/gt-p03-full-native-input-safe.json" --out "$RUNNER_TEMP/gt-p03-shaped-input-safe.json"
+      - name: Actual full-install native export from Mesh-inlined private working copy
+        id: full_export
+        env:
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/gt-p03-full-private/mesh-trace.json
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-p03-full-private/trace.json
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          if ! timeout 1800s dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" "$d/original" "$d/export" --full-install > "$d/export.log" 2>&1; then
+            python3 -B - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-private/export.log"
+          s=p.read_text(errors="replace")
+          print("GT_P03_FULL_EXPORT_FAILURE "+json.dumps({"log_bytes":p.stat().st_size,"exception_types":sorted(set(re.findall(r"\b(?:System|AssetRipper)\.[A-Za-z.]+Exception\b",s))),"started":"Starting export" in s,"completed":"=== COMPLETED ===" in s},sort_keys=True))
+          PY
+            exit 2
+          fi
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          test -d "$d/export/ExportedProject/Assets"
+          echo GT_P03_FULL_NATIVE_EXPORT_COMPLETED
+      - name: Execute V2 and whole-tree B46 bridge against actual split-source export
+        id: full_audit
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          timeout 3600s python3 -B -m scripts.gt_p03_split_source_bridge --project "$d/export/ExportedProject" --source "$d/pristine" --stream-source "$d/original/Raft_Data" --original-settings "$d/pristine/globalgamemanagers" --checkout "$GITHUB_WORKSPACE/zip2-original" --trace "$d/trace.json" --out "$RUNNER_TEMP/gt-p03-shaped-split-bridge-safe.json"
+      - name: Independently verify source shape and split whole-tree result
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          s=json.loads((t/"gt-p03-full-native-input-safe.json").read_text())
+          p=json.loads((t/"gt-p03-shaped-input-safe.json").read_text())
+          q=json.loads((t/"gt-p03-shaped-split-bridge-safe.json").read_text())
+          assert (s["graphics_files"],s["graphics_bytes"],s["managed_files"],s["total_files"])==(134,7532909297,151,285)
+          assert p["status"]=="OBSERVED_P03_PRODUCTION_SHAPED_PRIVATE_INPUT" and p["all_pristine_owners_exact"] and p["all_nonheader_inputs_exact"]
+          assert (p["pristine_owners"],p["local_stream_providers"],p["verified_range_bytes"],p["inlined_meshes"],p["mesh_position_population"])==(82,14,695019600,2464,4708)
+          assert p["finite_meshes"]+p["empty_original_meshes"]==4708 and p["remote_range_bytes"]==0 and p["cache_removed"]
+          assert q["status"]=="OBSERVED_P03_SPLIT_SOURCE_V2_B46" and q["source_roots_distinct"] and q["settings_pin_verified"] and q["authority_reverse_exact"]
+          assert (q["arrays"],q["layers"],q["subresources"],q["source_bytes"],q["source_slots"])==(9,52,572,72702656,28)
+          assert q["all_original_assets_unchanged_except_private_contract"]
+          assert q["full_bound_guard"]["export_texture_guid_target_integrity_verified"] and not q["full_bound_guard"]["ready_for_build"]
+          for v in (p,q):
+              assert all(v[k] is False for k in ("production_workflow_executed","production","game","device","XAPK","original_payloads_published","original_identifiers_published"))
+          assert not q["unity_executed"]
+          print("GT_P03_SHAPED_SPLIT_INDEPENDENT_PASS")
+          PY
+      - name: Execute actual source-bound retention across four selected production CPU restorers and private final staging
+        id: real_retention
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          timeout 3600s python3 -B -m scripts.gt_p03_real_restorers_array_retention --project "$d/export/ExportedProject" --source "$d/pristine" --stream-source "$d/original/Raft_Data" --original-settings "$d/pristine/globalgamemanagers" --checkout "$GITHUB_WORKSPACE/zip2-original" --trace "$d/trace.json" --source-report "$RUNNER_TEMP/gt-p03-full-native-input-safe.json" --shape-report "$RUNNER_TEMP/gt-p03-shaped-input-safe.json" --bridge-report "$RUNNER_TEMP/gt-p03-shaped-split-bridge-safe.json" --work "$d" --out "$RUNNER_TEMP/gt-p03-real-restorers-retention-safe.json"
+      - name: Independently verify actual selected restorer coverage and exact array retention
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"gt-p03-real-restorers-retention-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P03_REAL_SELECTED_RESTORERS_ARRAY_RETENTION" and q["phase"]=="complete"
+          assert q["selected_restorers_executed"]==4 and q["prior_full_shape_and_bridge_replayed"] and q["private_candidate_relocation_verified"] and q["exact_final_array_meta_slot_uv_contract_retained"]
+          assert q["exact_array_slot_retention_boundaries"]==["after_capture","after_b04","after_b11","after_scene_reembed","after_fmod","after_late_audit","after_editor_staging"]
+          assert q["capture"]["arrays"]==q["audit"]["arrays"]==q["final"]["arrays"]==9
+          assert q["capture"]["slots"]==q["audit"]["slots"]==q["final"]["slots"]==28
+          assert q["b04"]["parity_after"] and q["b04"]["original_color_space"]==1 and q["b11"]["parity_after"]
+          assert q["scene_reembed"]["installed_object_fingerprints_verified"] and q["scene_reembed"]["source_meta_bytes_preserved"]
+          assert q["fmod"]["platforms"]==15 and q["fmod"]["asset_meta_files"]==30 and q["fmod"]["asset_and_meta_bytes_unchanged"]
+          g=q["audit"]["whole_tree"]
+          assert g["export_texture_guid_target_integrity_verified"] and not g["ready_for_build"]
+          assert g["texture_slots"]==g["null_slots"]+g["resolved_local_texture_refs"]+g["local_embedded_texture_refs"]+g["builtin_unverified_refs"]
+          assert all(not q[k] for k in ("full_production_restorer_sequence_executed","unity_executed","production_workflow_executed","production","game","device","XAPK","original_identifiers_published","original_payloads_published"))
+          print("GT_P03_REAL_SELECTED_RESTORERS_RETENTION_INDEPENDENT_PASS")
+          PY
+      - name: Scrub all original input copies, full export, traces and private logs
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-p03-full-private" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original Raft
+          rm -f -- "$RUNNER_TEMP/gt-p03-full-build.log" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" "$RUNNER_TEMP/gt-p03-full-native-source-private.log" "$RUNNER_TEMP/gt-p03-full-native-audit-private.log" "$RUNNER_TEMP/gt-p03-shaped-input-private.log" "$RUNNER_TEMP/gt-p03-split-source-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p03-full-private" && test ! -e "$RUNNER_TEMP/gt-p03-full-ar" && test ! -e zip2-original && test ! -e Raft
+          test ! -e "$RUNNER_TEMP/gt-p03-shaped-input-private.log" && test ! -e "$RUNNER_TEMP/gt-p03-split-source-private.log"
+          echo GT_P03_FULL_NATIVE_EXPORT_PRIVATE_CLEANUP_PASS
+      - name: Publish only safe source and classified full-export evidence
+        if: always() && steps.cleanup.outcome == 'success' && steps.source_auth.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p03-real-restorers-retention-safe
+          path: |
+            ${{ runner.temp }}/gt-p03-full-native-input-safe.json
+            ${{ runner.temp }}/gt-p03-shaped-input-safe.json
+            ${{ runner.temp }}/gt-p03-shaped-split-bridge-safe.json
+            ${{ runner.temp }}/gt-p03-real-restorers-retention-safe.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require actual strict full-tree pass rather than partial proof
+        if: always() && steps.source_auth.outcome == 'success'
+        run: |
+          test '${{ steps.full_export.outcome }}' = success
+          test '${{ steps.full_audit.outcome }}' = success
+          test '${{ steps.real_retention.outcome }}' = success

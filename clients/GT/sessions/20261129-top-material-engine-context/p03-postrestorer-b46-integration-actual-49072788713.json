@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_B46_RETENTION_INTEGRATION_CONTROLS",
+  "run": 49072788713,
+  "job": 150949967645,
+  "head": "f8ff2024686e30fdbb494794b76fb62a6d9b1fbc",
+  "conclusion": "success",
+  "legacy_fixture_tests_passed": 41,
+  "integration_tests_passed": 6,
+  "total_tests_passed": 47,
+  "prior_failed_run": 49072035841,
+  "prior_authored_retention_run": 49072035860,
+  "runner_guard": 49072788600,
+  "plan_guard": 49072788606,
+  "actual_original_restorers_executed": false,
+  "source_free": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

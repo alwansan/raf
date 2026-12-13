@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ACTUAL_SELECTED_RESTORERS_RETENTION",
+  "base": "f8ff2024686e30fdbb494794b76fb62a6d9b1fbc",
+  "prior_actual_policy_run": 49064482259,
+  "prior_authored_retention_run": 49072035860,
+  "prior_corrected_B46_run": 49072788713,
+  "scope": "Full private native Class187 export, exact 285 input/mesh-shaped/bridge aggregate replay; actual source-bound 9 arrays/28 slots capture; actual B04 Linear, B11 sRGB, scene-owned asset reembed, FMOD layout, exact retention at 7 boundaries, late whole-tree audit, exact reversible Editor V2 stage, relocate private candidate without copying, final guard. Only selected four CPU restorers, not full production sequence, no shader restorer or Unity execution. Safe failure phase retained, originals and private snapshots scrubbed before artifacts.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
