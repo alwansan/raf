@@ -169,6 +169,25 @@ jobs:
           timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-p03-full-ar" > "$RUNNER_TEMP/gt-p03-full-build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/gt-p03-full-build.log"; exit 1; }
           dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" --probe-tool
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable manifest checkout dedicated to source candidate replay
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-native-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Recreate byte-exact previously compiled original-stage candidate privately
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_top_weighted_residual_native_routes stage --checkout "$GITHUB_WORKSPACE/zip2-native-original" --work "$RUNNER_TEMP/gt-p05-native" --project "$RUNNER_TEMP/gt-p05-raw-candidate" --out "$RUNNER_TEMP/gt-p05-native-stage-safe.json"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-native" zip2-native-original
+          rm -f -- "$RUNNER_TEMP/gt-p05-native-stage-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-native" && test ! -e zip2-native-original && test ! -e zip2-original
       - name: Immutable full original graphics ZIP2 checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -182,13 +201,27 @@ jobs:
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
             /Raft/Raft_Data/**
-      - name: Recreate byte-exact previously compiled original-stage candidate privately
+      - name: Check full checkout includes every manifest-selected graphics source part
         run: |
           set -euo pipefail
-          timeout 4500s python3 -B -m scripts.gt_p05_top_weighted_residual_native_routes stage --checkout "$GITHUB_WORKSPACE/zip2-original" --work "$RUNNER_TEMP/gt-p05-native" --project "$RUNNER_TEMP/gt-p05-raw-candidate" --out "$RUNNER_TEMP/gt-p05-native-stage-safe.json"
-          rm -rf -- "$RUNNER_TEMP/gt-p05-native"
-          rm -f -- "$RUNNER_TEMP/gt-p05-native-stage-private.log"
-          test ! -e "$RUNNER_TEMP/gt-p05-native"
+          python3 -B - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          from scripts.gt_zip2_export_resources import choose
+          from scripts.gt_zip2_payloads import manifest,source_parts,SourceFailure
+          root=Path("zip2-original").absolute()
+          records=manifest(root);names=choose(records,"full")
+          assert len(names)==134 and sum(records[n][1] for n in names)==7532909297
+          failures=Counter();parts=0
+          allowed={"zip2_plain_file_missing_or_wrong_size","zip2_split_directory_missing","zero_length_split_original","zip2_split_parts_missing_duplicate_or_extra","unsafe_split_readme","zip2_split_part_size_mismatch"}
+          for n in names:
+              kind,size,_=records[n]
+              try:parts+=len(source_parts(root/"Raft"/n,kind,size))
+              except SourceFailure as e:failures[str(e) if str(e) in allowed else "other_source_failure"]+=1
+          print("GT_P05_FULL_CHECKOUT_PART_CENSUS "+json.dumps({"planned_resources":len(names),"available_resources":len(names)-sum(failures.values()),"available_parts":parts,"failures":dict(failures)},sort_keys=True))
+          assert not failures
+          PY
       - name: Stage canonical managed providers and all 134 original graphics files
         run: |
           set -euo pipefail
@@ -197,7 +230,19 @@ jobs:
           python3 -B -m scripts.stage_export_managed_providers --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" --destination "$root/Managed"
           test -s "$root/Managed/Assembly-CSharp.dll"
           test ! -e "$root/Managed/PlayFab_o.dll"
-          timeout 2400s python3 -B -m scripts.gt_zip2_export_resources --zip2-checkout zip2-original --input-root "$root" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" > "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" 2>&1
+          if ! timeout 2400s python3 -B -m scripts.gt_zip2_export_resources --zip2-checkout zip2-original --input-root "$root" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" > "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" 2>&1; then
+            python3 -B - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-resource-stage-private.log"
+          s=p.read_text(errors="replace") if p.is_file() else ""
+          allowed={"zip2_plain_file_missing_or_wrong_size","zip2_split_directory_missing","zero_length_split_original","zip2_split_parts_missing_duplicate_or_extra","unsafe_split_readme","zip2_split_part_size_mismatch","insufficient_space_for_authentic_graphics_stage","original_resource_sha256_or_size_mismatch","original_resource_exceeds_manifest_size","original_graphics_profile_exceeds_budget","refuse_overwrite_nonoriginal_export_input","zip2_reference_changed_before_commit","original_graphics_target_appeared","graphics_destination_pointer_changed"}
+          found=re.findall(r"(?m)^(?:scripts\.gt_zip2_payloads\.)?SourceFailure: ([a-z_]+)$",s)
+          label=found[-1] if found and found[-1] in allowed else "unclassified"
+          print("GT_P05_FULL_GRAPHICS_STAGE_BLOCKED code="+label)
+          PY
+            exit 2
+          fi
           python3 -B - <<'PY'
           import json,os
           from pathlib import Path
@@ -268,9 +313,9 @@ jobs:
         id: cleanup
         run: |
           set -euo pipefail
-          rm -rf -- "$RUNNER_TEMP/gt-p03-full-private" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original Raft
+          rm -rf -- "$RUNNER_TEMP/gt-p03-full-private" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original zip2-native-original Raft
           rm -f -- "$RUNNER_TEMP/gt-p03-full-build.log" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" "$RUNNER_TEMP/gt-p03-full-native-source-private.log" "$RUNNER_TEMP/gt-p03-full-native-audit-private.log" "$RUNNER_TEMP/gt-p03-shaped-input-private.log" "$RUNNER_TEMP/gt-p03-split-source-private.log"
-          test ! -e "$RUNNER_TEMP/gt-p03-full-private" && test ! -e "$RUNNER_TEMP/gt-p03-full-ar" && test ! -e zip2-original && test ! -e Raft
+          test ! -e "$RUNNER_TEMP/gt-p03-full-private" && test ! -e "$RUNNER_TEMP/gt-p03-full-ar" && test ! -e zip2-original && test ! -e zip2-native-original && test ! -e Raft
           test ! -e "$RUNNER_TEMP/gt-p03-shaped-input-private.log" && test ! -e "$RUNNER_TEMP/gt-p03-split-source-private.log"
           rm -rf -- "$RUNNER_TEMP/gt-p05-raw-candidate" "$RUNNER_TEMP/gt-p05-native"
           rm -f -- "$RUNNER_TEMP/gt-p05-raw-install-private.log" "$RUNNER_TEMP/gt-p05-native-stage-private.log"
