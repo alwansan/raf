@@ -29,7 +29,7 @@ namespace RaftIndependentProof
                 EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android);
             Debug.Log("RAFT_PROOF_CHECKPOINT_ENTRY run="+run);
             var t=typeof(InputSystemUIInputModule);
-            var pkg=PackageInfo.FindForAssembly(t.Assembly);
+            var pkg=UnityEditor.PackageManager.PackageInfo.FindForAssembly(t.Assembly);
             var m=RaftProofModuleProcessAudit.Describe(t);
             Need(pkg!=null && pkg.name=="com.unity.inputsystem" && pkg.version=="1.7.0" &&
                 t.Assembly==typeof(InputSystem).Assembly && t.Assembly.GetName().Name=="Unity.InputSystem" &&
