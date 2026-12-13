@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SECOND_MATERIAL_SOURCE_EXPORT_AND_UNITY_IMPORT",
+  "base": "df4b15cc7e54e6f4e6b26beb0758eaf9bef8bdc4",
+  "prior_raw_install_run": 49115798745,
+  "prior_receipt_blob": "e0520168850f767b0e201314aea225b240734799",
+  "helper_pins": 129,
+  "source_scene_slots": 1772,
+  "selected_materials": 5,
+  "scope": "Single full native export: exact rank2 original-name candidate SHA, source Material21 trace joins and original texture target class+meta, exact scalar float32 bits and integer values, RGBA and UV tolerance and null/external texture lineage; derive request counts from actual source/export parity. Only stage isolated Material/metas, restored Shader original GUID and exact referenced exported texture asset/metas if no mismatch. Import all five in Unity Android Vulkan and verify actual objects and saved values including ints. No invented counts, original runtime mapping, texture payload/pixel or game proof. Shared full export concurrency, do not cancel rank1 visibility diagnostic.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_THIRD_NATIVE_ORIGINAL_NAME",
+  "run": 49118830308,
+  "job": 151095200483,
+  "head": "df4b15cc7e54e6f4e6b26beb0758eaf9bef8bdc4",
+  "conclusion": "success",
+  "artifact": 16677464549,
+  "artifact_zip_bytes": 2003,
+  "artifact_sha256": "26113c59ff6013cd3ff4038111788fa0227632ac56bbfb0cd78595bebc00353b",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49118830422,
+  "plan_run": 49118830262,
+  "observed": {
+    "XAPK": false,
+    "all_four_native_passes_module_parity": true,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "compiled": true,
+        "errors": 0,
+        "passes": [
+          {
+            "both_stages": 16,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": true,
+            "pass_ordinal": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 13,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": true,
+            "pass_ordinal": 1,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 8,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": true,
+            "pass_ordinal": 2,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 4,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": true,
+            "pass_ordinal": 3,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "arm": 1,
+        "compiled": true,
+        "errors": 0,
+        "passes": [
+          {
+            "both_stages": 16,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 13,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 1,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 8,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 2,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 4,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 3,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "both_full_exact": true,
+    "common_route_stage_entries": 82,
+    "device": false,
+    "different_debug_stripped_module_sets": 0,
+    "equal_debug_stripped_module_sets": 82,
+    "game": false,
+    "original_materials_staged": false,
+    "original_name_compile_verified": true,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_shadow_serialized_keyword_identity_verified": false,
+    "original_stage_sharing_verified": false,
+    "per_pass_module_parity": [
+      {
+        "common": 32,
+        "equal": 32,
+        "pass_ordinal": 0
+      },
+      {
+        "common": 26,
+        "equal": 26,
+        "pass_ordinal": 1
+      },
+      {
+        "common": 16,
+        "equal": 16,
+        "pass_ordinal": 2
+      },
+      {
+        "common": 8,
+        "equal": 8,
+        "pass_ordinal": 3
+      }
+    ],
+    "production": false,
+    "same_export_guid_verified": false,
+    "source_stage": {
+      "XAPK": false,
+      "device": false,
+      "exact_source_translation_route_replay": true,
+      "expected_routes": [
+        16,
+        13,
+        8,
+        4
+      ],
+      "explicit_control_same_source_bodies": true,
+      "game": false,
+      "host_entrypoints": 82,
+      "named_reflected_offsets": 981,
+      "native_pass_count": 4,
+      "original_source_name_verified": true,
+      "prior_named_pairs_run": 49116713934,
+      "production": false,
+      "request_sha256": "24019135ac68b71caff9408b66d691c8a731b5e46710a7cfacb7c23b03983ab9",
+      "shader_sha256": [
+        "000c91b1a9f8595478a1db4995ef62d36777dcbb09e258973ceb4a6d0b285b67",
+        "b6dd9af47c283cbb0bfd4002d1a65153c78cc74e97dbf170db218804f47cfbe9"
+      ],
+      "shadow_projection_bijective": true,
+      "source_bit_present_in_all_four": false,
+      "source_exact_pairs": 33,
+      "source_projected_pairs": 8,
+      "source_properties": 13,
+      "source_shadow_fixed_bit_count": 0,
+      "source_shadow_public_masks_direct": true,
+      "source_stage_slots": 74,
+      "source_unique_programs": 58,
+      "status": "STAGED_P05_THIRD_NATIVE_ORIGINAL_NAME"
+    },
+    "status": "OBSERVED_P05_THIRD_NATIVE_ORIGINAL_NAME",
+    "unity_version": "2021.3.45f2"
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
