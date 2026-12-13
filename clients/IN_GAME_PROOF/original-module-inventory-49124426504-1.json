@@ -1,0 +1,681 @@
+{
+  "schema": 1,
+  "run_id": 49124426504,
+  "job_id": 151112836439,
+  "head_sha": "c1808261d5731eb27477132aa299f18003845b06",
+  "workflow_blob": "ffc6cc827bcac71dcaa64fbea50df023fda1a1d2",
+  "conclusion": "success",
+  "main_steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "name": "Verify original scene evidence and nonexportable target discriminator controls",
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "name": "Require actual menu diagnostic fixture and previous original menu rejection",
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "name": "Require recorded actual original Vulkan census and corrected scope controls before source",
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "name": "Admit actual Android live metadata and exact original inventory sources",
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "name": "Install and verify required tools before acquiring original inputs",
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "name": "Run actions/setup-dotnet@v4",
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "name": "Obtain exact public AssetRipperCLI source",
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "name": "Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout",
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "name": "Checkout exact immutable ZIP2 manifest only",
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "name": "Reproduce only exact private case0 source identity needed for complete export",
+      "conclusion": "success"
+    },
+    {
+      "number": 13,
+      "name": "Release bounded export and source staging after retaining exact private locator",
+      "conclusion": "success"
+    },
+    {
+      "number": 14,
+      "name": "Compose the separate native exporter after bounded selection (public tool only)",
+      "conclusion": "success"
+    },
+    {
+      "number": 15,
+      "name": "Checkout immutable complete graphics source under existing permissions",
+      "conclusion": "success"
+    },
+    {
+      "number": 16,
+      "name": "Stage authenticated full managed and 134 graphics inputs",
+      "conclusion": "success"
+    },
+    {
+      "number": 17,
+      "name": "Preserve verified serialized owners and restore native mesh ranges before export",
+      "conclusion": "success"
+    },
+    {
+      "number": 18,
+      "name": "Export full original game project with native arrays and same-instance target lineage",
+      "conclusion": "success"
+    },
+    {
+      "number": 19,
+      "name": "Run actions/setup-dotnet@v4",
+      "conclusion": "success"
+    },
+    {
+      "number": 20,
+      "name": "Stage real original gameplay, native array, SDK, water and FMOD prerequisites with every guard intact",
+      "conclusion": "success"
+    },
+    {
+      "number": 21,
+      "name": "Rejoin exact target after native restoration and before isolated candidate installation",
+      "conclusion": "success"
+    },
+    {
+      "number": 22,
+      "name": "Stage only the tested editor-only menu audit in the authenticated original export",
+      "conclusion": "success"
+    },
+    {
+      "number": 23,
+      "name": "Prepare the pinned private Unity Android editor",
+      "conclusion": "success"
+    },
+    {
+      "number": 24,
+      "name": "Inspect original menu receivers and serialized input modules in the editor only",
+      "conclusion": "success"
+    },
+    {
+      "number": 25,
+      "name": "Admit bounded original prebuild menu receiver diagnostic only",
+      "conclusion": "success"
+    },
+    {
+      "number": 26,
+      "name": "Admit serialized module inventory separately from live Process evidence",
+      "conclusion": "success"
+    },
+    {
+      "number": 27,
+      "name": "Publish only bounded editor-only receipts",
+      "conclusion": "success"
+    },
+    {
+      "number": 28,
+      "name": "Remove all original inputs, private locator, full project and logs",
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16685962035,
+    "size_bytes": 3950,
+    "digest": "sha256:2020023817e9846334a95a785a99847e7482e93d84be81fd8e4e25d85b715001",
+    "archive_opened": false
+  },
+  "markers": {
+    "RAFT_INDEPENDENT_ORIGINAL_MENU_OBJECT": {
+      "admitted": true,
+      "build_player": false,
+      "editor_only": true,
+      "event_invoked": false,
+      "game_runtime": false,
+      "object": [
+        {
+          "assignable": true,
+          "compatible": 1,
+          "gate": "EXACT_OBJECT_SIGNATURE",
+          "named": 1,
+          "original_script": true,
+          "scope": "SAME_SCENE",
+          "type": "COMPONENT",
+          "unity_exact": true
+        }
+      ],
+      "object_mode_reproduced": true,
+      "old_gate_reproduced": true,
+      "original_project": true,
+      "run_id": "49124426504-1",
+      "white_mesh_repair_verified": false
+    },
+    "RAFT_INDEPENDENT_ORIGINAL_MENU_SIGNATURE": {
+      "admitted": true,
+      "build_player": false,
+      "editor_only": true,
+      "event_invoked": false,
+      "game_runtime": false,
+      "old_gate_reproduced": true,
+      "original_project": true,
+      "run_id": "49124426504-1",
+      "signature": [
+        {
+          "compatible": -1,
+          "gate": "OBJECT_MODE_UNSUPPORTED",
+          "legacy": 0,
+          "mode": "OBJECT",
+          "named": 1,
+          "original_script": false,
+          "unity_exact": false
+        }
+      ],
+      "white_mesh_repair_verified": false
+    },
+    "RAFT_INDEPENDENT_ORIGINAL_MENU_AUDIT": {
+      "admitted": true,
+      "build_copy_observed": false,
+      "build_player": false,
+      "editor_only": true,
+      "event_invoked": false,
+      "game_runtime": false,
+      "gate_counts": {
+        "METHOD_SIGNATURE": 1
+      },
+      "listener_count_histogram": {
+        "1": 1
+      },
+      "malformed": 0,
+      "original_project": true,
+      "owner_sdk_validation_markers": 1,
+      "run_id": "49124426504-1",
+      "summary": {
+        "admitted": 0,
+        "dirty": 0,
+        "matched": 1,
+        "preloaded": 0,
+        "scenes": 40,
+        "unavailable": 0
+      },
+      "white_mesh_repair_verified": false,
+      "wrong_run": 0
+    },
+    "RAFT_ORIGINAL_MODULE_INVENTORY": {
+      "admitted": true,
+      "build_player": false,
+      "editor_only": true,
+      "game_runtime": false,
+      "lineage_counts": {
+        "OTHER_BASE": 2
+      },
+      "live_current_verified": false,
+      "malformed": 0,
+      "menu_module_count": 1,
+      "menu_static_active_candidate_count": 0,
+      "menu_static_exact_mapping_count": 0,
+      "module_map_counts": {
+        "NO_EXACT_MAPPING": 2
+      },
+      "module_rows": [
+        {
+          "active_systems": 1,
+          "declaration": "SELF",
+          "enabled": false,
+          "hierarchy": true,
+          "lineage": "OTHER_BASE",
+          "menu": true,
+          "module_map": "NO_EXACT_MAPPING",
+          "module_origin": "OTHER_ASSEMBLY",
+          "ordinal": 1,
+          "process_map": "NO_EXACT_MAPPING",
+          "process_origin": "OTHER_ASSEMBLY",
+          "scene": 0,
+          "status": "EXACT_VIRTUAL_SLOT",
+          "systems": 1
+        },
+        {
+          "active_systems": 1,
+          "declaration": "SELF",
+          "enabled": true,
+          "hierarchy": true,
+          "lineage": "OTHER_BASE",
+          "menu": false,
+          "module_map": "NO_EXACT_MAPPING",
+          "module_origin": "OTHER_ASSEMBLY",
+          "ordinal": 1,
+          "process_map": "NO_EXACT_MAPPING",
+          "process_origin": "OTHER_ASSEMBLY",
+          "scene": 1,
+          "status": "EXACT_VIRTUAL_SLOT",
+          "systems": 1
+        }
+      ],
+      "original_project": true,
+      "process_execution_verified": false,
+      "process_map_counts": {
+        "NO_EXACT_MAPPING": 2
+      },
+      "run_id": "49124426504-1",
+      "scene_rows": [
+        {
+          "active_systems": 1,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": true,
+          "modules": 1,
+          "scene": 0,
+          "systems": 1
+        },
+        {
+          "active_systems": 1,
+          "associated_active": 1,
+          "enabled_active": 1,
+          "menu": false,
+          "modules": 1,
+          "scene": 1,
+          "systems": 1
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 2,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 3,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 4,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 5,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 6,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 7,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 8,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 9,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 10,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 11,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 12,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 13,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 14,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 15,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 16,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 17,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 18,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 19,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 20,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 21,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 22,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 23,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 24,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 25,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 26,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 27,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 28,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 29,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 30,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 31,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 32,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 33,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 34,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 35,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 36,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 37,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 38,
+          "systems": 0
+        },
+        {
+          "active_systems": 0,
+          "associated_active": 0,
+          "enabled_active": 0,
+          "menu": false,
+          "modules": 0,
+          "scene": 39,
+          "systems": 0
+        }
+      ],
+      "status_counts": {
+        "EXACT_VIRTUAL_SLOT": 2
+      },
+      "summary": {
+        "menu_scenes": 1,
+        "modules": 2,
+        "scenes": 40,
+        "systems": 2
+      },
+      "white_mesh_repair_verified": false,
+      "wrong_run": 0
+    }
+  },
+  "cleanup_pass": true,
+  "interpretation": {
+    "original_project": true,
+    "editor_only": true,
+    "all_40_scenes_observed": true,
+    "menu_event_system_enabled": true,
+    "menu_serialized_module_disabled": true,
+    "non_menu_serialized_module_enabled": true,
+    "exact_virtual_slot_both": true,
+    "exact_package_type_unverified": true,
+    "package_outside_inventory_scope_possible": true,
+    "runtime_current_identity_unverified": true,
+    "static_disabled_is_not_runtime_disabled_proof": true,
+    "process_execution_verified": false,
+    "menu_input_cause_confirmed": false,
+    "physical_device_tested": false,
+    "world_entry_verified": false,
+    "white_mesh_repair_verified": false
+  }
+}
