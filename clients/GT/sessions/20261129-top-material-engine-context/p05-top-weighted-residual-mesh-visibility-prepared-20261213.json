@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_MESH_VISIBILITY_DIAGNOSTIC",
+  "base": "2f4a821044b9afe0ede3a4c45b1097de5ac6158f",
+  "prior_run": 49114709891,
+  "prior_receipt_blob": "92873f00e3229b6a70349f1fc60b046dfe6d6dfb",
+  "prior_observed_baseline_coverage": [
+    197,
+    198,
+    102
+  ],
+  "prior_restored_coverage": [
+    0,
+    0,
+    0
+  ],
+  "scope": "Fresh authenticated source mesh/material same-export lineage, same geometry counts and authored camera/light, preserve original shader bytes. Compare automatic renderer A/B/A, automatic ForwardBase state-only clone, explicit pass-zero dummy/original/clone with repeats through camera command buffer. Override only ForwardBase raster state in a separately named diagnostic clone; all HLSL blocks unchanged. Measure 30 private readbacks, not proof of original in-game cause or production fix.",
+  "expected": {
+    "views": 3,
+    "readbacks": 30,
+    "staged_files": 20
+  },
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

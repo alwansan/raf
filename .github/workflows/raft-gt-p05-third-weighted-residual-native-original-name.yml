@@ -112,6 +112,7 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_second_weighted_residual_fixed_shadow.py)" = d075a981ae1beb6de76fa95fa98f63d1534c596e
           test "$(git hash-object --no-filters -- scripts/restore_builtin_shaders.py)" = fd5b3e5765da38b95c59c7ac6ae69a5eece3bd0c
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-named-pairs-actual-49116713934.json)" = 9cd16fc00af2f697af3beba051d3849094fc6642
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-native-original-name-failed-49117740927.json)" = 6beca28bb8a6ef3733162ca4d41c0710666ddfa4
           python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
           python3 -B -m scripts.gt_p05_third_weighted_residual_native_original_name selftest
           sudo apt-get update -qq
@@ -171,7 +172,7 @@ jobs:
           assert q["status"]=="OBSERVED_P05_THIRD_NATIVE_ORIGINAL_NAME" and q["android_vulkan_only"]
           assert s["expected_routes"]==[16,13,8,4] and s["source_exact_pairs"]==33 and s["source_projected_pairs"]==8 and s["host_entrypoints"]==82 and s["native_pass_count"]==4
           assert s["prior_named_pairs_run"]==49116713934 and s["exact_source_translation_route_replay"] and s["original_source_name_verified"] and s["explicit_control_same_source_bodies"] and s["source_stage_slots"]==74 and s["source_unique_programs"]==58
-          assert s["source_shadow_fixed_bit_count"]==1 and s["shadow_projection_bijective"] and s["source_bit_present_in_all_four"]
+          assert s["source_shadow_fixed_bit_count"] in (0,1) and s["shadow_projection_bijective"] and s["source_bit_present_in_all_four"]==(s["source_shadow_fixed_bit_count"]==1) and s["source_shadow_public_masks_direct"]==(s["source_shadow_fixed_bit_count"]==0)
           assert len(q["arms"])==2
           full=True
           for i,r in enumerate(q["arms"]):

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_THIRD_NATIVE_MASK_SCHEMA_RETRY",
+  "base": "2f4a821044b9afe0ede3a4c45b1097de5ac6158f",
+  "prior_failed_run": 49117740927,
+  "prior_failed_receipt_blob": "6beca28bb8a6ef3733162ca4d41c0710666ddfa4",
+  "change": "Rank3 own ShadowCaster universe is three keywords, not rank2 four. Use direct four distinct public masks if exact source universe is three and includes instancing; retain authenticated bijective constant-bit projection only if required. Record actual fixed-bit count, direct-mask flag and inner safe exception category, preserve source bodies and strict independent decoder. No assumed original runtime keyword mapping.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

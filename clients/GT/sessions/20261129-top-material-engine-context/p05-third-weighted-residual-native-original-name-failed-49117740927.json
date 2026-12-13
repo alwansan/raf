@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-13",
+  "status": "BLOCKED_P05_THIRD_NATIVE_ORIGINAL_NAME_SOURCE_REPLAY",
+  "run": 49117740927,
+  "job": 151091792512,
+  "head": "2f4a821044b9afe0ede3a4c45b1097de5ac6158f",
+  "conclusion": "failure",
+  "failed_step": 5,
+  "error_type": "ValueError",
+  "error_code": "source_replay",
+  "cleanup_pass": true,
+  "independent_aggregate_pass": false,
+  "runner_run": 49117740842,
+  "plan_run": 49117740822,
+  "artifact": null,
+  "unity_executed": false,
+  "prior_rank3_named_run": 49116713934,
+  "confirmed_source_rank3_keyword_universe_sizes": [
+    5,
+    9,
+    3,
+    3
+  ],
+  "confirmed_prior_rank2_keyword_universe_sizes": [
+    5,
+    9,
+    3,
+    4
+  ],
+  "source_defect": "Rank3 wrapper reused rank2-only projection requiring four source ShadowCaster keywords including one unknown constant bit; rank3 prior named receipt reports three distinct source ShadowCaster keywords. Exact swallowed inner exception not observed.",
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

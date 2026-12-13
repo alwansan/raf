@@ -38,6 +38,14 @@ def previous():
     need(q["rank"]==3 and q["source_candidate"]==translation["source_candidate"] and q["exact_rank3_translation_route_replay"] and q["all_candidate_pairs_compiled"] and q["source_exact_pairs_by_pass"]==EXACT and q["source_pass_modes"]==MODES and q["summary"]["exact"]["compiled_pairs"]==33 and q["summary"]["projected"]["compiled_pairs"]==8 and q["common_removed_keyword"] and q["distinct_projected_fragment_routes"]==q["distinct_projected_fragment_programs"]==8,"named_scope")
     return translation,q
 
+def shadow_masks(keys):
+    masks=[frozenset(k) for k in keys]
+    need(len(masks)==4 and len(set(masks))==4,"shadow_population")
+    universe=set().union(*masks)
+    if len(universe)==3 and universe<=public.PUBLIC and "INSTANCING_ON" in universe:
+        return [sorted(k) for k in masks],0
+    return fixed.projection(keys,public.PUBLIC),1
+
 def wrappers(layout,parsed,exact,orphans,bodies,private):
     name=parsed["m_Name"]
     need(type(name) is str and bool(name) and name!=CONTROL and exported_shader_identity(layout)==name and re.fullmatch(r'[^"\\\x00-\x1f\x7f]+',name) is not None,"source_name")
@@ -49,7 +57,7 @@ def wrappers(layout,parsed,exact,orphans,bodies,private):
     for o in orphans:
         need(o["pass"]==0,"projected_pass");keys[0].append(sorted(keywords(o["variant"],names)))
     need([len(x) for x in keys]==COUNTS and all(len({tuple(k) for k in x})==len(x) for x in keys),"projected_population")
-    keys[3]=fixed.projection(keys[3],public.PUBLIC)
+    keys[3],fixed_bits=shadow_masks(keys[3])
     parts=layout.split("// Original stage programs attach here")
     need(len(parts)==5 and [len(r) for r in bodies]==COUNTS,"layout")
     native=parts[0];control=parts[0]
@@ -63,7 +71,7 @@ def wrappers(layout,parsed,exact,orphans,bodies,private):
     need(n==1 and exported_shader_identity(native)==name and exported_shader_identity(control)==CONTROL and all(s.count("#error Unmapped_original_keyword_set")==4 and len(s.encode())<=64*1024*1024 for s in (native,control)),"wrapper")
     sl.verify_entrypoints(native,private,routes=keys)
     sl.verify_entrypoints(control,private,routes=[[prior.selector(p,i) for i in range(c)] for p,c in enumerate(COUNTS)])
-    return [native.encode(),control.encode()],keys
+    return [native.encode(),control.encode()],keys,fixed_bits
 
 def stage(a):
     translation,admitted=previous();saved=[];original=third.audit_tree
@@ -99,13 +107,26 @@ def stage(a):
         need(ranges["source_original_Range_nonzero_unused_fourth_lane_count"]==ranges["source_original_Range_inverted_lower_upper_count"]==0,"range_contract")
         layout,details=kr.shaderlab_layout(parsed,passes,expected_property_count=len(props),allow_out_of_range_defaults=ranges["source_original_Range_default_outside_lower_upper_count"]>0)
         need(details["original_render_states_serialized"]==4,"layout_states")
-        shaders,keys=wrappers(layout,parsed,exact,orphans,extended,private)
-        saved.append((shaders,keys,len(props),counts["named_constant_buffer_reflected_offsets_verified"]))
+        shaders,keys,fixed_bits=wrappers(layout,parsed,exact,orphans,extended,private)
+        saved.append((shaders,keys,len(props),counts["named_constant_buffer_reflected_offsets_verified"],fixed_bits))
         return routes
-    with patch.object(third,"audit_tree",side_effect=capture):
+    captured_errors=[]
+    def classified_capture(tree,translated):
+        try:return capture(tree,translated)
+        except Exception as e:
+            # third.actual classifies and catches some exceptions. Preserve a
+            # bounded, anonymous code before that outer catch can hide it.
+            known={"translation_replay","route_replay","table","source_topology","named_population","stage_rows","exact_rows","projection_identity","projection_population","range_contract","layout_states","source_name","exact_keyword_pair","exact_population","projected_population","shadow_population","fixed_bit_scope","nonbijective_projection","public_native_scope","public_projection","wrapper","layout","route_population","route_guard","original_921_property_count_drift"}
+            captured_errors.append((type(e).__name__,str(e) if str(e) in known else "unclassified"))
+            raise
+    with patch.object(third,"audit_tree",side_effect=classified_capture):
         q=third.actual(a)
+    if captured_errors:
+        kind,code=captured_errors[0]
+        print("GT_P05_THIRD_NATIVE_STAGE_CLASSIFIED type="+kind+" code="+code)
+        raise ValueError("classified_stage_block")
     need(q==translation and len(saved)==1,"source_replay")
-    shaders,keys,props,offsets=saved[0]
+    shaders,keys,props,offsets,fixed_bits=saved[0]
     need(not a.project.exists() and not a.project.is_symlink() and a.project.parent.is_dir(),"project")
     for d in ("Assets/Editor","Packages","ProjectSettings"):(a.project/d).mkdir(parents=True,exist_ok=False)
     for i,s in enumerate(shaders):(a.project/("Assets/GTNative%d.shader"%i)).write_bytes(s)
@@ -114,7 +135,7 @@ def stage(a):
     shutil.copyfile(prior.EDITOR,a.project/"Assets/Editor/P05SecondUnityPairsProbe.cs")
     (a.project/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (a.project/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    return dict(status="STAGED_P05_THIRD_NATIVE_ORIGINAL_NAME",prior_named_pairs_run=49116713934,exact_source_translation_route_replay=True,original_source_name_verified=True,explicit_control_same_source_bodies=True,expected_routes=COUNTS,source_exact_pairs=33,source_projected_pairs=8,source_stage_slots=74,source_unique_programs=58,source_properties=props,named_reflected_offsets=offsets,native_pass_count=4,host_entrypoints=82,source_shadow_fixed_bit_count=1,shadow_projection_bijective=True,source_bit_present_in_all_four=True,shader_sha256=[sha(s) for s in shaders],request_sha256=sha(request),production=False,game=False,device=False,XAPK=False)
+    return dict(status="STAGED_P05_THIRD_NATIVE_ORIGINAL_NAME",prior_named_pairs_run=49116713934,exact_source_translation_route_replay=True,original_source_name_verified=True,explicit_control_same_source_bodies=True,expected_routes=COUNTS,source_exact_pairs=33,source_projected_pairs=8,source_stage_slots=74,source_unique_programs=58,source_properties=props,named_reflected_offsets=offsets,native_pass_count=4,host_entrypoints=82,source_shadow_fixed_bit_count=fixed_bits,shadow_projection_bijective=True,source_bit_present_in_all_four=fixed_bits==1,source_shadow_public_masks_direct=fixed_bits==0,shader_sha256=[sha(s) for s in shaders],request_sha256=sha(request),production=False,game=False,device=False,XAPK=False)
 
 def verify(a):
     previous();s=json.loads(a.staged.read_text())
@@ -145,7 +166,7 @@ def verify(a):
 def selftest():
     named.selftest();previous()
     f=[["FIXED","SHADOWS_DEPTH"],["FIXED","SHADOWS_CUBE"],["FIXED","SHADOWS_DEPTH","INSTANCING_ON"],["FIXED","SHADOWS_CUBE","INSTANCING_ON"]]
-    need(len(fixed.projection(f,public.PUBLIC))==4,"projection_control")
+    need(shadow_masks(f)[1]==1 and shadow_masks([sorted(set(k)-{"FIXED"}) for k in f])[1]==0,"projection_control")
     try:fixed.projection(f[:3]+[["SHADOWS_CUBE","INSTANCING_ON"]],public.PUBLIC)
     except ValueError:pass
     else:raise AssertionError("invalid projection admitted")
@@ -162,7 +183,7 @@ def main():
         with a.out.open("x") as f:json.dump(q,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P05_THIRD_NATIVE_ORIGINAL_NAME_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        allowed={"named_receipt","named_scope","translation_replay","route_replay","source_replay","source_name","exact_keyword_pair","exact_population","projected_population","fixed_bit_scope","nonbijective_projection","public_native_scope","wrapper","project","stage_receipt","request_sha","request_scope","editor_receipt","shader_sha","bundle_sha","paths"}
+        allowed={"named_receipt","named_scope","translation_replay","route_replay","source_replay","classified_stage_block","source_name","exact_keyword_pair","exact_population","projected_population","fixed_bit_scope","nonbijective_projection","public_native_scope","wrapper","project","stage_receipt","request_sha","request_scope","editor_receipt","shader_sha","bundle_sha","paths"}
         print("GT_P05_THIRD_NATIVE_ORIGINAL_NAME_BLOCKED phase="+a.mode+" type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified"))
         raise SystemExit(2)
 if __name__=="__main__":main()
