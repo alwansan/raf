@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_THIRTEENTH_WEIGHTED_RESIDUAL_TRANSLATION_ROUTES",
+  "base": "4952f1418f33a906624784db91c1bb8c07810523",
+  "prior_property_run": 49177145967,
+  "prior_receipt_blob": "4f09891cd16503106ee1d41bf37400b56124e4dd",
+  "expected": {
+    "rank": 13,
+    "source_materials": 1,
+    "used_source_materials": 1,
+    "scene_slots": 6,
+    "all_owner_slots": 6,
+    "source_passes": 2,
+    "source_stage_slots": 20
+  },
+  "helper_pins": 46,
+  "scope": "Replay exact historical ranking after rank12 property result, preserve rank13 versus equally weighted rank14 ordering and distinct 2-pass/20-stage versus 4-pass/70-stage source shape. Authenticate and translate original DXBC; independently reconcile linkage, unique programs, Vulkan1.1 HLSL roundtrip and route/parameter/raw inventory. No assumption about actual modes or pairs. Signed Ubuntu apt; no Unity, production, game, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

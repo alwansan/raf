@@ -1,0 +1,2155 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_FRAGMENT_ALPHA_SOURCE",
+  "run": 49177146035,
+  "job": 151281178037,
+  "head": "4952f1418f33a906624784db91c1bb8c07810523",
+  "conclusion": "success",
+  "artifact": 16702323257,
+  "artifact_zip_bytes": 1593,
+  "artifact_sha256": "d6c2cfe3d8305e9b8703006deb0ccde3197b824439ab4d06700a9eab94b39ca1",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49177146053,
+  "plan_run": 49177145948,
+  "observed": {
+    "XAPK": false,
+    "actual_final_alpha_verified": false,
+    "device": false,
+    "exact_output_contract_and_trace_replay": true,
+    "game": false,
+    "host_compiler_only": true,
+    "original_runtime_cause_verified": false,
+    "output_value_equivalence_verified": false,
+    "prior_trace_run": 49176103740,
+    "production": false,
+    "rows": [
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 0,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 1,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 2,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 3,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 4,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 5,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 6,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 7,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 8,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 9,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 10,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 11,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 12,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 13,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 14,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "named_combined_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "original_translated": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            },
+            {
+              "alpha_literal_class": "one",
+              "destination": "alpha",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "unresolved",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [
+            {
+              "direct_call_pointer_arguments": 0,
+              "has_initializer": false,
+              "initializer_alpha_class": "unresolved",
+              "writer_count": 2,
+              "writers": [
+                {
+                  "alpha_literal_class": "unresolved",
+                  "destination": "whole",
+                  "entry_function": true,
+                  "write_kind": "store"
+                },
+                {
+                  "alpha_literal_class": "one",
+                  "destination": "alpha",
+                  "entry_function": true,
+                  "write_kind": "store"
+                }
+              ]
+            }
+          ],
+          "static_writer_census_only": true
+        },
+        "route_ordinal": 15,
+        "visible_marker_host": {
+          "actual_final_alpha_verified": false,
+          "output_writes": [
+            {
+              "alpha_literal_class": "one",
+              "destination": "whole",
+              "entry_function": true
+            }
+          ],
+          "private_load_roots": [],
+          "static_writer_census_only": true
+        }
+      }
+    ],
+    "selected_runtime_route_verified": false,
+    "source_routes": 16,
+    "static_only": true,
+    "status": "OBSERVED_P05_TOP_FRAGMENT_ALPHA_SOURCE",
+    "unity_executed": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
