@@ -1,0 +1,75 @@
+{
+  "run_id": 49138080376,
+  "job_id": 151156382004,
+  "head_sha": "f46ae924176b6655c79427bc28edbe6d5f557520",
+  "workflow_blob": "ab0f7ac171f8094df8b42f92c0610e94ef1fcc8c",
+  "conclusion": "failure",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "failure"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16686053970,
+    "size_bytes": 366,
+    "digest": "sha256:54c8ba46891e59f65f3182118af88c674caf07f65081fb37d7751119fe8abf92",
+    "archive_opened": false
+  },
+  "receipt": {
+    "admitted": false,
+    "android_runtime": false,
+    "complete_exact": false,
+    "editor_exit_zero": false,
+    "editor_only": true,
+    "event_injected": null,
+    "fixture_only": true,
+    "observed_control_count": 0,
+    "ordered_exact_controls": 0,
+    "original_game": false,
+    "original_live_module_verified": false,
+    "original_menu_repair_verified": false,
+    "package_exact": false,
+    "package_version": null,
+    "process_invoked": null,
+    "run_id": "49138080376-1",
+    "white_mesh_repair_verified": false
+  },
+  "cleanup_pass": true,
+  "interpretation": {
+    "fixture_only": true,
+    "first_rejected_gate": "editor_exit_nonzero_no_ordered_controls",
+    "root_cause_confirmed": false,
+    "private_editor_log_deleted": true,
+    "original_game": false,
+    "original_menu_repair_verified": false
+  }
+}
