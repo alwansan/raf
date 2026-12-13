@@ -1,0 +1,38 @@
+{
+  "schema": "raft-native-input-source-fixture-readiness-v1",
+  "run_id": 49062427365,
+  "job_id": 150916908665,
+  "head_sha": "519c8827b5cfd9f5728ad3c4c65a0f861615de2f",
+  "workflow_blob": "6699f515e1d60d838d11e771dfab6501b5761cfe",
+  "conclusion": "failure",
+  "host_control_cases": 14,
+  "host_control_pass": true,
+  "native_authored_package_build_pass": true,
+  "guest_comparison_pass": false,
+  "first_failed_step": 5,
+  "first_failure": "no_clean_ready_point",
+  "artifact_count": 0,
+  "cleanup_pass": true,
+  "source_receipt_blob": "2257d09b8a2319a3c54c1ca1774915d266a38582",
+  "inspection": {
+    "shared_helper_blob": "b1f16de4149d34ce927c27e52c3ef1e093e58a20",
+    "shared_package_allowlist": [
+      "com.alwansan.raft.androidtest",
+      "com.alwansan.raft.proofcanary"
+    ],
+    "fixture_package": "com.alwansan.raft.sourcefixture",
+    "fixture_package_rejected_unconditionally": true,
+    "fix_commit": "8508da60384f78793b41b2f490b88c10e42c33b6",
+    "fix_blob": "4648fd60cc996a361812bfe5cc8b6a089d143157",
+    "fixture_only_foreground_gate": true,
+    "original_shared_helper_unchanged": true,
+    "new_host_control_cases": 5,
+    "fix_runtime_verified": false
+  },
+  "dispatch_attempts": 0,
+  "source_contrast_verified": false,
+  "unity_observed": false,
+  "original_game": false,
+  "white_mesh_repair_verified": false,
+  "physical_device_tested": false
+}
