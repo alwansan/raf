@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/raft-gt-p05-top-mesh-discard-diagnostic.yml
       - scripts/gt_p05_top_mesh_discard_diagnostic.py
+      - scripts/gt_p05_top_discard_workflow_controls.py
       - android-port/Experiments/GT/Editor/P05TopMeshDiscardProbe.cs
 permissions:
   contents: read
@@ -173,9 +174,15 @@ jobs:
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-stage-split-actual-49135580862.json' '65f67bb85b8baabbc6f284651a1259c11216ea8f'
           check_pin 'scripts/gt_p05_top_fragment_termination_audit.py' '07b8d4a1110e7e2cd50d697c4edc06134ec3e7bb'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-termination-audit-actual-49146351807.json' '548248088babd7345dbe17fb40b12ae2d5cfee4e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-discard-diagnostic-failed-49147432493.json' '86136402cc5aada203b9069950cc346d5ed57f14'
           python3 -B -m scripts.gt_p05_top_mesh_discard_diagnostic selftest
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          python3 -B -m scripts.gt_p05_top_discard_workflow_controls
+          # These four tools are Ubuntu packages. Do not let unrelated third-party
+          # runner repositories block the job, and keep signature verification on.
+          test -r /etc/apt/sources.list.d/ubuntu.sources
+          apt_source=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_source[@]}" update -qq
+          sudo apt-get "${apt_source[@]}" install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
           python3 -B -m scripts.gt_p03_full_native_export_audit --selftest
           python3 -B -c 'from scripts.gt_p03_production_shaped_input import admission;admission();print("GT_P03_SHAPED_ADMISSION_PASS")'
       - name: Prepare licensed editor software Vulkan image with private log guard
@@ -473,7 +480,7 @@ jobs:
               return p.read_bytes()
           raw=read(root,"ProbeResults/gt-mesh-draw.json",1024*1024)
           s=json.loads(stage.read_text())
-          q=dict(status="OBSERVED_P05_TOP_MESH_STAGE_SPLIT_EDITOR_PHASE",editor_receipt_present=raw is not None,complete=False,draws=None,views=None,phase=None,failure_type=None,request_identity_verified=False,production=False,game=False,device=False,XAPK=False)
+          q=dict(status="OBSERVED_P05_TOP_MESH_DISCARD_DIAGNOSTIC_EDITOR_PHASE",editor_receipt_present=raw is not None,complete=False,draws=None,views=None,phase=None,failure_type=None,request_identity_verified=False,production=False,game=False,device=False,XAPK=False)
           if raw is not None:
               r=json.loads(raw)
               q["request_identity_verified"]=r.get("requestSha256")==s["request_sha256"]
@@ -537,7 +544,7 @@ jobs:
               request=record("GTMeshDrawRequest.json",1024*1024)
               s=json.loads(stage.read_text())
               raw=request.read_bytes()
-              assert s["status"]=="STAGED_P05_TOP_MESH_STAGE_SPLIT" and hashlib.sha256(raw).hexdigest()==s["request_sha256"]
+              assert s["status"]=="STAGED_P05_TOP_MESH_DISCARD_DIAGNOSTIC" and hashlib.sha256(raw).hexdigest()==s["request_sha256"]
               q=json.loads(raw)
               assert q["width"]==q["height"]==192 and len(q["files"])==23
               phase="readbacks"
@@ -570,7 +577,7 @@ jobs:
           import json,os
           from pathlib import Path
           q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-mesh-draw-safe.json").read_text());s=q["source_stage"]
-          assert q["status"]=="OBSERVED_P05_TOP_MESH_STAGE_SPLIT" and q["software_vulkan_editor"] and q["linux_editor_not_android"] and q["original_mesh_material_object_identity_verified"]
+          assert q["status"]=="OBSERVED_P05_TOP_MESH_DISCARD_DIAGNOSTIC" and q["software_vulkan_editor"] and q["linux_editor_not_android"] and q["original_mesh_material_object_identity_verified"]
           assert s["source_renderer_meshfilter_material_join"] and s["same_export_material_and_mesh_trace"] and s["source_mesh_geometry_exact"] and s["source_asset_inventory_unchanged"]
           assert s["state_control_forwardbase_only"] and s["all_source_hlsl_blocks_identical"] and s["original_shader_unchanged"] and q["diagnostic_only"] and s["original_vertex_body_preserved"] and s["diagnostic_fragment_entry_only"] and s["reference_unity_clip_transform"] and q["compiler_optimization_may_change"]
           assert q["forwardbase_zero_three_lanes_verified"] and s["prior_tag_preflight_run"]==49122928476

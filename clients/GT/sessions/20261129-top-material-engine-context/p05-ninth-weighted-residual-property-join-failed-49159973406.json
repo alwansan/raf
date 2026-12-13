@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "BLOCKED_P05_NINTH_PROPERTY_JOIN_RUNNER_APT",
+  "run": 49159973406,
+  "job": 151226332384,
+  "head": "d6a2ef295500f278f0b645bbd2fe1d971b20109c",
+  "conclusion": "failure",
+  "runner_run": 49159973312,
+  "plan_run": 49159973251,
+  "failed_step": 3,
+  "prior_pins_and_controls_pass": true,
+  "private_source_checkout_executed": false,
+  "material_join_executed": false,
+  "artifact": null,
+  "cleanup_pass": true,
+  "blocker": {
+    "phase": "apt_update",
+    "repository": "https://packages.microsoft.com/ubuntu/24.04/prod",
+    "http_status": 403,
+    "exit_code": 100,
+    "scope": "Unrelated Microsoft package repository; required translation packages come from Ubuntu. No weakening signature validation."
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
