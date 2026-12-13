@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_TOP_WEIGHTED_RESIDUAL_SAME_EXPORT_MATERIAL",
+  "run": 49084754602,
+  "job": 150987529112,
+  "head": "975b34f8c7a865ca93b7b9f33369b5947a71a481",
+  "conclusion": "success",
+  "artifact": 16663819557,
+  "artifact_zip_bytes": 1990,
+  "artifact_sha256": "d6690da56123c9148a3c2df40ed8d0477968b9d4b470204a9241536c6c54d170",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_guard_run": 49084754645,
+  "plan_guard_run": 49084754603,
+  "observed": {
+    "XAPK": false,
+    "anonymous_material_route_observations": [
+      {
+        "disabled_passes": 0,
+        "invalid_keywords": 1,
+        "invalid_outside_shader_table": 1,
+        "pass_observations": [
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 0,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 8,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 8,
+            "valid_keywords_in_pass_universe": 0
+          },
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 0,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 0,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 5,
+            "valid_keywords_in_pass_universe": 0
+          },
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 1,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 0,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 8,
+            "valid_keywords_in_pass_universe": 0
+          }
+        ],
+        "valid_keywords": 0,
+        "valid_outside_shader_table": 0
+      },
+      {
+        "disabled_passes": 0,
+        "invalid_keywords": 1,
+        "invalid_outside_shader_table": 1,
+        "pass_observations": [
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 0,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 8,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 8,
+            "valid_keywords_in_pass_universe": 0
+          },
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 0,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 0,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 5,
+            "valid_keywords_in_pass_universe": 0
+          },
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 1,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 0,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 8,
+            "valid_keywords_in_pass_universe": 0
+          }
+        ],
+        "valid_keywords": 0,
+        "valid_outside_shader_table": 0
+      },
+      {
+        "disabled_passes": 0,
+        "invalid_keywords": 1,
+        "invalid_outside_shader_table": 1,
+        "pass_observations": [
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 0,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 8,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 8,
+            "valid_keywords_in_pass_universe": 0
+          },
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 0,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 0,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 5,
+            "valid_keywords_in_pass_universe": 0
+          },
+          {
+            "exact_projected_orphan_count": 0,
+            "exact_projected_paired_count": 1,
+            "invalid_keywords_in_pass_universe": 0,
+            "orphan_intersect_serialized_invalid_count": 0,
+            "orphan_superset_of_serialized_valid_count": 0,
+            "paired_intersect_serialized_invalid_count": 0,
+            "paired_superset_of_serialized_valid_count": 8,
+            "valid_keywords_in_pass_universe": 0
+          }
+        ],
+        "valid_keywords": 0,
+        "valid_outside_shader_table": 0
+      }
+    ],
+    "device": false,
+    "exact_full_raw_weighted_replay": true,
+    "exact_same_raw_export_shader48_guid_verified": true,
+    "exact_selected_material_trace_yaml_joins": 3,
+    "game": false,
+    "material_keyword_lane_totals": {
+      "disabled_pass": 0,
+      "invalid_keyword": 3,
+      "valid_keyword": 0
+    },
+    "numeric_or_visual_equivalence": false,
+    "original_identifiers_published": false,
+    "original_keyword_scope_verified": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_source_and_export_unchanged": true,
+    "postrestorer_dummy_status_verified": false,
+    "prior_unity_run": 49083101570,
+    "prior_weighted_export_run": 49075483588,
+    "production": false,
+    "raw_export_only": true,
+    "selected_raw_dummy_shader_guid_count": 1,
+    "selected_raw_yaml_material_documents": 3,
+    "selected_serialized_keyword_pass_parity": 3,
+    "selected_source_all_owner_slots": 10724,
+    "selected_source_material_documents": 3,
+    "selected_source_scene_slots": 10721,
+    "shader_declared_keyword_count": 25,
+    "shader_keyword_flag_population": {
+      "0": 25
+    },
+    "source_exact_pairs_by_pass": [
+      8,
+      5,
+      8
+    ],
+    "source_material_keyword_projection_only": true,
+    "source_pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred"
+    ],
+    "source_unique_programs": 36,
+    "status": "OBSERVED_P05_TOP_WEIGHTED_RESIDUAL_SAME_EXPORT_MATERIAL",
+    "unity_executed": false,
+    "unmatched_vertex_by_pass": [
+      8,
+      0,
+      0
+    ]
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

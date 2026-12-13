@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_TOP_WEIGHTED_RESIDUAL_ORPHAN_PROJECTION",
+  "run": 49085707588,
+  "job": 150990534177,
+  "head": "bef3d2b23b0d7a81c3c6d4c572cdfeadade66e53",
+  "conclusion": "success",
+  "artifact": 16664720539,
+  "artifact_zip_bytes": 1397,
+  "artifact_sha256": "1f9ec6fce21db54f95b0b89f9b6d03da29ab8133046ec0ef9e58037505916ad4",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_guard_run": 49085707549,
+  "plan_guard_run": 49085707498,
+  "observed": {
+    "XAPK": false,
+    "all_source_programs_in_raw_inventory": true,
+    "anonymous_orphan_observations": [
+      {
+        "candidate_named_offsets": 39,
+        "compatible_varying_records": 5,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      },
+      {
+        "candidate_named_offsets": 39,
+        "compatible_varying_records": 5,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      },
+      {
+        "candidate_named_offsets": 41,
+        "compatible_varying_records": 6,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      },
+      {
+        "candidate_named_offsets": 43,
+        "compatible_varying_records": 5,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      },
+      {
+        "candidate_named_offsets": 43,
+        "compatible_varying_records": 5,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      },
+      {
+        "candidate_named_offsets": 45,
+        "compatible_varying_records": 6,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      },
+      {
+        "candidate_named_offsets": 51,
+        "compatible_varying_records": 6,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      },
+      {
+        "candidate_named_offsets": 55,
+        "compatible_varying_records": 6,
+        "explicit_candidate_compiled": true,
+        "nearest_count": 1,
+        "projection": "unique_one_bit_subset",
+        "removed_keyword_count": 1,
+        "same_scope_fragments": 8,
+        "signature_compatible": true
+      }
+    ],
+    "current_postrestorer_recount_verified": false,
+    "declared_keyword_count": 25,
+    "device": false,
+    "distinct_projected_fragment_programs": 6,
+    "exact_paired_signature_controls": 21,
+    "exact_paired_varying_records": 112,
+    "exact_priority_replay": true,
+    "explicit_candidate_entrypoints_compiled": 16,
+    "explicit_candidate_pairs_compiled": 8,
+    "game": false,
+    "keyword_flag_population": {
+      "0": 25
+    },
+    "numeric_or_visual_equivalence": false,
+    "one_common_removed_keyword": true,
+    "one_to_one_eight_fragment_projection": true,
+    "original_identifiers_published": false,
+    "original_keyword_scope_verified": false,
+    "original_missing_fragment_recovered": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_signature_compatible_candidates": 8,
+    "original_source_unchanged": true,
+    "original_stage_sharing_verified": false,
+    "prior_named_route_run": 49082132310,
+    "prior_run": 49078007504,
+    "prior_unity_run": 49083101570,
+    "private_source_candidate_unique": true,
+    "production": false,
+    "production_admission_blocked": true,
+    "projection_population": {
+      "unique_one_bit_subset": 8
+    },
+    "raw_d3d11_distinct_programs": 36,
+    "raw_d3d11_program_entries_by_stage": {
+      "0": 21,
+      "1": 29
+    },
+    "raw_d3d11_record_count": 77,
+    "raw_distinct_unlinked_fragment_programs": 0,
+    "raw_distinct_unlinked_vertex_programs": 0,
+    "raw_multi_program_records": 0,
+    "raw_unlinked_entries_by_stage": {},
+    "repeated_full_stage_translation": false,
+    "runtime_plan_blocked_reasons": [
+      [
+        "instancing_pragma_semantics_unproved",
+        "source_scope_and_pass_semantics_unproved",
+        "sparse_or_missing_empty_keyword_lattice",
+        "unmatched_stage_semantics_unproved"
+      ],
+      [
+        "source_scope_and_pass_semantics_unproved",
+        "sparse_or_missing_empty_keyword_lattice"
+      ],
+      [
+        "instancing_pragma_semantics_unproved",
+        "source_scope_and_pass_semantics_unproved"
+      ]
+    ],
+    "runtime_plan_status": "BLOCKED_PRIVATE_CANDIDATE",
+    "same_export_residual_guid_identity_verified": false,
+    "source_candidate": {
+      "all_owner_renderers": 10724,
+      "all_owner_slots": 10724,
+      "anonymous_raw_shape_matches": 1,
+      "historical_material_documents": 3,
+      "original_name_candidates": 1,
+      "scene_renderers": 10721,
+      "scene_slots": 10721,
+      "source_material_documents": 3,
+      "source_passes": 3,
+      "source_program_state": "all_serialized_slots_linked",
+      "source_stage_slots": 50,
+      "state": "unique_name_weight_and_raw_shape_candidate",
+      "used_source_material_documents": 3
+    },
+    "source_exact_pairs_by_pass": [
+      8,
+      5,
+      8
+    ],
+    "source_only": true,
+    "source_orphans_by_pass": [
+      8,
+      0,
+      0
+    ],
+    "source_pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred"
+    ],
+    "source_stage_slots": 50,
+    "source_unique_programs": 36,
+    "status": "OBSERVED_P05_TOP_WEIGHTED_RESIDUAL_ORPHAN_PROJECTION",
+    "unique_one_bit_projected_candidates": 8,
+    "unity_executed": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
