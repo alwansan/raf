@@ -1,0 +1,2708 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_FRAGMENT_OUTPUT_CONTRACT",
+  "run": 49173212136,
+  "job": 151268616843,
+  "head": "430931d612da1f52b43b0b0bd1de8420faddd2e9",
+  "conclusion": "success",
+  "artifact": 16701136956,
+  "artifact_zip_bytes": 1763,
+  "artifact_sha256": "6544bb2588a8745ed9314198a02619eef34eedc101713cea49f04e86ab67f1a5",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49173212034,
+  "plan_run": 49173212037,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "exact_discard_candidate_replay": true,
+    "exact_prior_termination_replay": true,
+    "exact_routes": 8,
+    "game": false,
+    "host_compiler_only": true,
+    "original_runtime_cause_verified": false,
+    "output_signature_differences_from_original": {
+      "discard_bypass_host": 0,
+      "named_combined_host": 0,
+      "raw_hlsl_roundtrip": 0,
+      "visible_marker_host": 0
+    },
+    "output_value_equivalence_verified": false,
+    "prior_discard_run": 49161164139,
+    "prior_termination_run": 49146351807,
+    "production": false,
+    "projected_routes": 8,
+    "rows": [
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 0,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 1,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 2,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 3,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 4,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 5,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 6,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 7,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 8,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 9,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 10,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 11,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 12,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 13,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 14,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "named_combined_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "original_translated": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 1,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        },
+        "route_ordinal": 15,
+        "visible_marker_host": {
+          "color0_count": 1,
+          "depth_output_count": 0,
+          "entry_output_count": 1,
+          "execution_modes": [
+            "OriginUpperLeft"
+          ],
+          "nonzero_color_location_count": 0,
+          "other_execution_mode_count": 0,
+          "outputs": [
+            {
+              "builtin": null,
+              "component": null,
+              "copy_memory": 0,
+              "derived_store": 0,
+              "direct_store": 1,
+              "entry_interface": true,
+              "index": null,
+              "location": 0,
+              "member_decorations": 0,
+              "value_type": {
+                "bits": 32,
+                "kind": "vector",
+                "lanes": 4,
+                "scalar": "float"
+              }
+            }
+          ],
+          "samplemask_output_count": 0,
+          "unclassified_output_count": 0,
+          "unresolved_output_pointer_stores": 0
+        }
+      }
+    ],
+    "selected_runtime_route_verified": false,
+    "source_routes": 16,
+    "static_only": true,
+    "status": "OBSERVED_P05_TOP_FRAGMENT_OUTPUT_CONTRACT",
+    "totals": {
+      "discard_bypass_host": {
+        "routes_with_color0": 16,
+        "routes_with_depth_output": 0,
+        "routes_with_samplemask_output": 0,
+        "routes_with_unresolved_output": 0
+      },
+      "named_combined_host": {
+        "routes_with_color0": 16,
+        "routes_with_depth_output": 0,
+        "routes_with_samplemask_output": 0,
+        "routes_with_unresolved_output": 0
+      },
+      "original_translated": {
+        "routes_with_color0": 16,
+        "routes_with_depth_output": 0,
+        "routes_with_samplemask_output": 0,
+        "routes_with_unresolved_output": 0
+      },
+      "raw_hlsl_roundtrip": {
+        "routes_with_color0": 16,
+        "routes_with_depth_output": 0,
+        "routes_with_samplemask_output": 0,
+        "routes_with_unresolved_output": 0
+      },
+      "visible_marker_host": {
+        "routes_with_color0": 16,
+        "routes_with_depth_output": 0,
+        "routes_with_samplemask_output": 0,
+        "routes_with_unresolved_output": 0
+      }
+    },
+    "unity_executed": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
