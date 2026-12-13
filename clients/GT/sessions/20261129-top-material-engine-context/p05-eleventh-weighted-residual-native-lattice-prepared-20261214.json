@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_ELEVENTH_NATIVE_LATTICE",
+  "base": "aa967b2f6613a86ceccd7d487671c68e40397464",
+  "prior_blocked_run": 49168585095,
+  "prior_receipt_blob": "d0cf2501b36a113acad29bec24d50aca4cac95e9",
+  "helper_pins": 89,
+  "scope": "Exact prior blocked source replay including both candidate bytes and request SHA; privately replace both HLSL bodies with fully authored markers while preserving all nonprogram ShaderLab layout and exact compiler directives. Retain original fail-closed shader untouched in its existing script. Unity2021.3.45f2 Android Vulkan isolated marker bundle only. Decode actual emitted vertex/fragment keyword masks, execution models, expected missing and extra counts; anonymous bit masks only, explicit control check. Does not prove offending original mask or repair; no original program staged in Unity, no player/device/full export.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

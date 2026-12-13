@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-14",
+  "status": "BLOCKED_P05_ELEVENTH_NATIVE_ORIGINAL_NAME_UNMAPPED_KEYWORD_SET",
+  "run": 49168585095,
+  "job": 151253806245,
+  "head": "aa967b2f6613a86ceccd7d487671c68e40397464",
+  "conclusion": "success",
+  "candidate_admission": "blocked",
+  "artifact": 16699341395,
+  "artifact_zip_bytes": 1889,
+  "artifact_sha256": "d90bbd4551c5b79c3ad179554770d559428c7422c510a324379eb7fdb0507d82",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49168584995,
+  "plan_run": 49168585035,
+  "observed": {
+    "XAPK": false,
+    "all_two_native_passes_module_parity": false,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "checkpoint": "check",
+        "compiled": false,
+        "errors": 1
+      },
+      {
+        "arm": 1,
+        "compiled": true,
+        "errors": 0,
+        "passes": [
+          {
+            "both_stages": 6,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 5,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 1,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "both_full_exact": false,
+    "common_route_stage_entries": 0,
+    "device": false,
+    "different_debug_stripped_module_sets": 0,
+    "equal_debug_stripped_module_sets": 0,
+    "game": false,
+    "original_materials_staged": false,
+    "original_name_compile_verified": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_stage_sharing_verified": false,
+    "per_pass_module_parity": [
+      {
+        "common": 0,
+        "equal": 0,
+        "pass_ordinal": 0
+      },
+      {
+        "common": 0,
+        "equal": 0,
+        "pass_ordinal": 1
+      }
+    ],
+    "production": false,
+    "same_export_guid_verified": false,
+    "source_stage": {
+      "XAPK": false,
+      "device": false,
+      "exact_source_translation_route_replay": true,
+      "expected_routes": [
+        6,
+        5
+      ],
+      "explicit_control_same_source_bodies": true,
+      "forwardadd_without_fullshadows": true,
+      "game": false,
+      "host_entrypoints": 22,
+      "named_reflected_offsets": 257,
+      "native_pass_count": 2,
+      "original_source_name_verified": true,
+      "prior_named_pairs_run": 49167495116,
+      "production": false,
+      "request_sha256": "7149d4955ec4d5357446e11f6ca6fe9658ce5827677efa0b92d11c5050c887b6",
+      "shader_sha256": [
+        "b41c4d95d078fcaa836e84cc60c6405b927807a29d0e3c2acf73c0f751ab7ddd",
+        "88e26bba34aa41aa033f5f695148c86253e42e169b37587d8e4891d7d2a193d4"
+      ],
+      "source_deferred_absent": true,
+      "source_exact_pairs": 9,
+      "source_projected_pairs": 2,
+      "source_properties": 8,
+      "source_shadowcaster_absent": true,
+      "source_stage_slots": 20,
+      "source_unique_programs": 19,
+      "status": "STAGED_P05_ELEVENTH_NATIVE_ORIGINAL_NAME"
+    },
+    "status": "OBSERVED_P05_ELEVENTH_NATIVE_ORIGINAL_NAME",
+    "unity_version": "2021.3.45f2"
+  },
+  "blocker": {
+    "native_arm": 0,
+    "checkpoint": "check",
+    "shader_errors": 1,
+    "guard": "Unmapped_original_keyword_set",
+    "guard_log_occurrences": 2,
+    "guard_line": 5852,
+    "offending_pass_verified": false,
+    "offending_mask_verified": false,
+    "explicit_arm_all_routes_verified": true,
+    "host_entrypoints_verified": 22,
+    "original_runtime_mapping_verified": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
