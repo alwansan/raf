@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ORIGINAL_MATERIAL_TEXENV_UNITY_IMPORT",
+  "base": "9679cdcd440e7ccb0ce5f9cb6f45baed9060f989",
+  "prior_load_run": 49048914238,
+  "prior_load_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-array-material-load-actual-49048914238.json",
+  "workflow_blob": "34186ce1ea567bbfcaa7c3514a9158547aad4fa5",
+  "verify_script_blob": "15fae21b4a3967fbbcf1cb9789e111310513f534",
+  "editor_blob": "77da7f9997eaeb3279e7cf349c2b67aaead8e744",
+  "actual_load_receipt_blob": "a5f37e49d9a40ee3d8af7d7ed715b02200941645",
+  "planned": {
+    "source_arrays": 9,
+    "source_slots": 28,
+    "material_population": "derived from exact same-instance traced Material PPtrs",
+    "source_native_and_v2_replay_exact": true,
+    "serialized_pointer_and_uv_checks": 28,
+    "shader_api_visibility_classification": true,
+    "source_free_controls": 6
+  },
+  "scope": "New isolated Unity Editor import of actual same-export Material documents and exact .meta, no synthetic replacement shader or material. Reuse pinned verified 82-owner native source/export/V2 staging. Select exactly 28 previously source-proved array TexEnv slots using the private same-export trace, require all nine arrays; copy standalone selected Materials and available direct ShaderLab files with original GUIDs and exact byte snapshots. Classify actual Unity Material identity, SerializedObject TexEnv name uniqueness, PPtr and float32 UV exactness; separately compare actual shader GUID/fileID and declared Texture2DArray API visibility, pointer and UV. Incomplete shader dependency scope explicitly retained. No draw, shader execution, original game runtime, Android player or physical GPU, production integration or XAPK. Actual CI required.",
+  "local_execution_of_new_probe": false,
+  "actual_observed": false,
+  "ci_required": true,
+  "original_material_draw_verified": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
