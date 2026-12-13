@@ -1,0 +1,209 @@
+{
+  "schema": "raft-native-input-source-fixture-v1",
+  "run_id": 49063084505,
+  "job_id": 150919027224,
+  "head_sha": "d002108c3f0020ffb6f8bc04636df5cc7b1b9d87",
+  "workflow_blob": "036bb450084435c619ca31677df93cc08f007886",
+  "source_blob": "4648fd60cc996a361812bfe5cc8b6a089d143157",
+  "conclusion": "success",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    }
+  ],
+  "host_controls": 19,
+  "artifact": {
+    "id": 16654482136,
+    "size_bytes": 2111,
+    "digest": "sha256:b691c89ae11e79fb431be1af278267b83242ca325c9f5053fb8f90b52ac8c745",
+    "archive_opened": false
+  },
+  "markers": {
+    "READINESS": [
+      {
+        "click_peak": 0,
+        "dispatch_attempts": 0,
+        "fixture_only": true,
+        "focus_samples": 1,
+        "malformed_peak": 0,
+        "motion_peak": 0,
+        "original_game": false,
+        "pid_samples": 1,
+        "ready_peak": 1,
+        "run_id": "49063084505-1",
+        "samples": 1,
+        "stable_ready": true,
+        "trial": "touch"
+      },
+      {
+        "click_peak": 0,
+        "dispatch_attempts": 0,
+        "fixture_only": true,
+        "focus_samples": 1,
+        "malformed_peak": 0,
+        "motion_peak": 0,
+        "original_game": false,
+        "pid_samples": 1,
+        "ready_peak": 1,
+        "run_id": "49063084505-1",
+        "samples": 1,
+        "stable_ready": true,
+        "trial": "mouse"
+      }
+    ],
+    "TRIAL": [
+      {
+        "android_activity_source_exact": true,
+        "android_recent_source_exact": true,
+        "clean_start": true,
+        "dispatch_attempts": 1,
+        "expected_source": "TOUCHSCREEN",
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "malformed_count": 0,
+        "motion_count": 2,
+        "mouse_primary_down_confirmed": false,
+        "mouse_tool_confirmed": false,
+        "native_button_click_count": 1,
+        "native_button_click_observed": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49063084505-1",
+        "states": [
+          {
+            "action": "DOWN",
+            "channel": "TOUCH_DISPATCH",
+            "hit": true,
+            "primary": false,
+            "single": true,
+            "source": "TOUCHSCREEN",
+            "tool": "UNKNOWN"
+          },
+          {
+            "action": "UP",
+            "channel": "TOUCH_DISPATCH",
+            "hit": true,
+            "primary": false,
+            "single": true,
+            "source": "TOUCHSCREEN",
+            "tool": "UNKNOWN"
+          }
+        ],
+        "synthetic_source": true,
+        "transport_exit_zero": true,
+        "trial": "touch",
+        "unity_observed": false,
+        "white_mesh_repair_verified": false
+      },
+      {
+        "android_activity_source_exact": true,
+        "android_recent_source_exact": true,
+        "clean_start": true,
+        "dispatch_attempts": 1,
+        "expected_source": "MOUSE",
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "malformed_count": 0,
+        "motion_count": 2,
+        "mouse_primary_down_confirmed": false,
+        "mouse_tool_confirmed": false,
+        "native_button_click_count": 1,
+        "native_button_click_observed": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49063084505-1",
+        "states": [
+          {
+            "action": "DOWN",
+            "channel": "TOUCH_DISPATCH",
+            "hit": true,
+            "primary": false,
+            "single": true,
+            "source": "MOUSE",
+            "tool": "UNKNOWN"
+          },
+          {
+            "action": "UP",
+            "channel": "TOUCH_DISPATCH",
+            "hit": true,
+            "primary": false,
+            "single": true,
+            "source": "MOUSE",
+            "tool": "UNKNOWN"
+          }
+        ],
+        "synthetic_source": true,
+        "transport_exit_zero": true,
+        "trial": "mouse",
+        "unity_observed": false,
+        "white_mesh_repair_verified": false
+      }
+    ],
+    "COMPARISON": [
+      {
+        "android_recent_queue_both": true,
+        "apk_sha256": "fdd3a3cbd3f8be9c6c5f62261ce2eef98ded0f7be356e92a69c51d22255b03b9",
+        "clean_starts": true,
+        "distinct_processes": true,
+        "fixture_only": true,
+        "mouse_primary_down_confirmed": false,
+        "mouse_tool_confirmed": false,
+        "native_mouse_click": true,
+        "native_touch_click": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "run_id": "49063084505-1",
+        "same_installed_apk": true,
+        "source_contrast_verified": true,
+        "unity_observed": false,
+        "white_mesh_repair_verified": false
+      }
+    ]
+  },
+  "interpretation": {
+    "android_queue_source_contrast": true,
+    "android_activity_source_contrast": true,
+    "native_button_click_both": true,
+    "mouse_source_label_only": true,
+    "mouse_tool_and_primary_verified": false,
+    "physical_device_tested": false,
+    "unity_mouse_path_verified": false,
+    "original_game_comparison_verified": false,
+    "white_mesh_repair_verified": false,
+    "decision": "Calibrate explicit Android mouse tool and primary button state with a separate source-only helper; use the actual Android input dispatcher, no handler invocation; only then verify Unity mouse semantics."
+  },
+  "cleanup_pass": true
+}
