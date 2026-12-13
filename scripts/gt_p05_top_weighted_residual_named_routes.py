@@ -126,7 +126,7 @@ def selftest():
     base.selftest();previous()
     def row(i,mode):
         tags=[] if mode is None else [("LIGHTMODE",mode)]
-        return dict(subshader=0,pass=i,matched_pairs=PAIRS[i],unmatched_vertex=ORPHANS[i],unmatched_fragment=0,original_state={"m_Tags":{"tags":tags}})
+        return {"subshader":0,"pass":i,"matched_pairs":PAIRS[i],"unmatched_vertex":ORPHANS[i],"unmatched_fragment":0,"original_state":{"m_Tags":{"tags":tags}}}
     p=[row(0,"FORWARDBASE"),row(1,"ForwardAdd"),row(2,"ShadowCaster")]
     assert source_modes(p)==("ForwardBase","ForwardAdd","ShadowCaster")
     assert source_modes([row(0,None),p[1],p[2]])[0]=="Untagged"

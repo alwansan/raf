@@ -67,6 +67,7 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_original_921_keyword_routes.py)" = 1672c7e9ad6698c2703d57dc30c760f4bd4a41af
           test "$(git hash-object --no-filters -- scripts/gt_original_921_shaderlab.py)" = 33d08da56c3e11fb18f4ce511e8bfc17279edf67
           test "$(git hash-object --no-filters -- scripts/gt_keyword_candidate_plan.py)" = 82ad01eb4887298eae81bd6cc0f6f5e96930d4e5
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_weighted_residual_named_routes.py").read_text())'
           python3 -B -m scripts.gt_p05_top_weighted_residual_named_routes --selftest
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
