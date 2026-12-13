@@ -1,0 +1,36 @@
+{
+  "schema": "raft-source-frame-audit-v1",
+  "run_id": 49095325055,
+  "job_id": 151020896207,
+  "head_sha": "8e94d869b8cf94b9ca9458bd4b717e791ba3b6cd",
+  "workflow_blob": "114a7fb9bcab589ea22ac1b6c56d779d1bf7cd55",
+  "conclusion": "success",
+  "main_steps_passed": 5,
+  "prior_original_run": 49068237102,
+  "source_controls": 23,
+  "comparison_controls": 15,
+  "replay": {
+    "authored_records_only": true,
+    "distinct_frame_admitted": true,
+    "distinct_frame_claim_rejected": true,
+    "missing_up_rejected": true,
+    "new_after_samples": 6,
+    "new_malformed": 0,
+    "new_mouse_edges": 2,
+    "old_malformed": 7,
+    "old_mouse_edges": 1,
+    "original_game_tested": false,
+    "original_mouse_rejection_cause_confirmed": false,
+    "regressing_frame_rejected": true,
+    "same_frame_observed": true,
+    "white_mesh_repair_verified": false
+  },
+  "interpretation": {
+    "parser_correction_verified": true,
+    "original_mouse_rejection_cause_confirmed": false,
+    "original_mouse_response_verified": false,
+    "original_game_tested": false,
+    "physical_device_tested": false,
+    "white_mesh_repair_verified": false
+  }
+}
