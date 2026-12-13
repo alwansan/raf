@@ -1,0 +1,142 @@
+# Staged outside .github/workflows: intentionally not runnable until prior original census is reviewed.
+name: RAFT independent source-free Input System action metadata audit
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-input-system-action-audit.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-input-system-action-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Admit exact prior metadata/runtime receipts and new action controls
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-source-49095397531-1.json")" = a156204157a4b4bf1060a812a9b6450117c1bb17
+          test "$(git hash-object "$p/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs")" = fabf0c44c544743687447b0737587cd0469b18bc
+          test "$(git hash-object "$p/module-metadata-49121338267-1.json")" = e2447eaab21ec3ca834cc1c824c884a541796234
+          test "$(git hash-object "$p/module-runtime-49122350630-1.json")" = db977679bd283fe890649a60c9f4fff4547910d0
+          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAudit.cs")" = 1e503eefac3abf1453bbb2f67103f8b3e591f7df
+          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAuditProbe.cs")" = 13b8501e9440de9e7a966f6981203c0ae01aa06c
+          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
+          bash -n "$p/private_canary_editor.sh"
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-source-49095397531-1.json').read_text())
+          assert q['run_id']==49095397531 and q['job_id']==151021127692 and q['conclusion']=='success'
+          assert len(q['main_steps'])==32 and all(s['conclusion']=='success' for s in q['main_steps'])
+          p=Path('clients/IN_GAME_PROOF')
+          e=json.loads((p/'module-metadata-49121338267-1.json').read_text())
+          r=json.loads((p/'module-runtime-49122350630-1.json').read_text())
+          assert e['conclusion']=='success' and e['receipt']['admitted'] and e['receipt']['ordered_exact_controls']==10
+          assert r['conclusion']=='success' and r['markers']['UNITY_SOURCE_COMPARISON'][0]['comparison_pass']
+          assert not r['original_game'] and not r['process_execution_verified']
+          print('RAFT_INPUT_ACTION_PRIOR exact_receipts=true original_rebuild=false')
+          PY
+      - name: Prepare authored editor-only project and pinned private wrapper
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p proof-canary/Assets/Editor proof-canary/ProjectSettings proof-canary/Packages proof-native-private "$RUNNER_TEMP/module-safe"
+          printf 'm_EditorVersion: 2021.3.45f2\n' > proof-canary/ProjectSettings/ProjectVersion.txt
+          printf '{"dependencies":{"com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > proof-canary/Packages/manifest.json
+          cp clients/IN_GAME_PROOF/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs clients/IN_GAME_PROOF/touch-menu/input-system-action-audit/*.cs proof-canary/Assets/Editor/
+          test "$(find proof-canary/Assets/Editor -type f -name '*.cs' | wc -l)" = 3
+          printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
+          cp proof-native-private/installed.json proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/module-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/module-docker"
+          cp clients/IN_GAME_PROOF/private_canary_editor.sh "$RUNNER_TEMP/module-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/module-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-module:local "$RUNNER_TEMP/module-docker" > "$RUNNER_TEMP/module-image-build.log" 2>&1
+      - name: Execute authored Input System action metadata controls only
+        id: editor
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-module:local
+          projectPath: proof-canary
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Require exact package and ordered twelve authored action controls
+        if: always() && (steps.editor.outcome == 'success' || steps.editor.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-canary
+          python3 -B - <<'PY'
+          import os,json
+          from pathlib import Path
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          p=Path('proof-native-private')
+          log=(p/'editor.log').read_text(errors='replace').splitlines() if (p/'editor.log').is_file() else []
+          exit_code=(p/'editor-exit-code').read_text().strip() if (p/'editor-exit-code').is_file() else ''
+          labels=['MISSING_REFERENCE','MISSING_SOURCE','MISSING_MODULE','DISABLED_POINT','MOUSE_POINT','MOUSE_CLICK','TOUCH_POINT','TOUCH_CLICK','WRONG_DELTA','WRONG_RIGHT','OTHER_DEVICE','DISABLED_CLICK']
+          rows=[x for x in log if x.startswith('RAFT_INPUT_ACTION_CONTROL ')]
+          want=['RAFT_INPUT_ACTION_CONTROL run='+run+' case='+label+' admitted=true' for label in labels]
+          n=0
+          for a,b in zip(rows,want):
+              if a!=b:break
+              n+=1
+          package=[x for x in log if x.startswith('RAFT_INPUT_ACTION_PACKAGE ')]
+          package_exact=package==['RAFT_INPUT_ACTION_PACKAGE run='+run+' exact_package=true exact_virtual_slot=true']
+          complete=[x for x in log if x.startswith('RAFT_INPUT_ACTION_COMPLETE ')]
+          marker='RAFT_INPUT_ACTION_COMPLETE run='+run+' cases=12 authored_devices=true event_injected=false process_invoked=false original_game=false'
+          receipt=dict(run_id=run,fixture_only=True,editor_only=True,original_game=False,android_runtime=False,
+              package_version='1.7.0' if package_exact else None,package_exact=package_exact,
+              ordered_exact_controls=n,observed_control_count=len(rows),
+              complete_exact=complete==[marker],editor_exit_zero=exit_code=='0',
+              event_injected=False if complete==[marker] else None,
+              process_invoked=False if complete==[marker] else None,
+              original_live_module_verified=False,original_menu_repair_verified=False,white_mesh_repair_verified=False)
+          receipt['admitted']=rows==want and receipt['package_exact'] and receipt['complete_exact'] and receipt['editor_exit_zero']
+          print('RAFT_INPUT_ACTION_RECEIPT '+json.dumps(receipt,sort_keys=True))
+          (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'metadata.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          assert receipt['admitted']
+          PY
+      - name: Publish only bounded authored metadata receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-input-system-action-metadata-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/module-safe/metadata.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Delete private editor logs and authored temporary project
+        if: always()
+        run: sudo rm -rf proof-canary proof-native-private "$RUNNER_TEMP/module-safe" "$RUNNER_TEMP/module-docker" "$RUNNER_TEMP/module-image-pull.log" "$RUNNER_TEMP/module-image-build.log"
