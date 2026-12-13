@@ -1,0 +1,203 @@
+name: RAFT independent source-free Input System traffic calibration
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-input-system-traffic.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-input-system-traffic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Admit exact prior action receipt and authored traffic sources
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-source-49095397531-1.json")" = a156204157a4b4bf1060a812a9b6450117c1bb17
+          test "$(git hash-object "$p/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs")" = fabf0c44c544743687447b0737587cd0469b18bc
+          test "$(git hash-object "$p/module-metadata-49121338267-1.json")" = e2447eaab21ec3ca834cc1c824c884a541796234
+          test "$(git hash-object "$p/module-runtime-49122350630-1.json")" = db977679bd283fe890649a60c9f4fff4547910d0
+          test "$(git hash-object "$p/original-module-inventory-49124426504-1.json")" = 526184db89fb93718c55677ff7b10d027d3fa12f
+          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAudit.cs")" = 1e503eefac3abf1453bbb2f67103f8b3e591f7df
+          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAuditProbe.cs")" = c6f84b68d9b23cbafbc63afe5b1cd5ba900d432d
+          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
+          test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
+          test "$(git hash-object "$p/input-system-action-49138080376-1.json")" = 357bc594c9279e4143aaa228219948c9dbbfbc42
+          test "$(git hash-object "$p/input-system-action-49139153323-1.json")" = 2a7225531bf7d8ff2af6a48aea5b296366253bd1
+          test "$(git hash-object "$p/input-system-action-49140226277-1.json")" = 95cbebe9a34f5cf45a6b4d630f95e3bb9eac6e72
+          test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs")" = 9c8a3ce4df84e8e7f33915818344c68e893e85c4
+          test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTrafficProbe.cs")" = 7baf3c5dd0d0cd31121c5934618c76c26581bf71
+          python3 -B "$p/editor_diagnostics.py" --self-test
+          bash -n "$p/private_canary_editor.sh"
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-source-49095397531-1.json').read_text())
+          assert q['run_id']==49095397531 and q['job_id']==151021127692 and q['conclusion']=='success'
+          assert len(q['main_steps'])==32 and all(s['conclusion']=='success' for s in q['main_steps'])
+          p=Path('clients/IN_GAME_PROOF')
+          e=json.loads((p/'module-metadata-49121338267-1.json').read_text())
+          r=json.loads((p/'module-runtime-49122350630-1.json').read_text())
+          assert e['conclusion']=='success' and e['receipt']['admitted'] and e['receipt']['ordered_exact_controls']==10
+          assert r['conclusion']=='success' and r['markers']['UNITY_SOURCE_COMPARISON'][0]['comparison_pass']
+          assert not r['original_game'] and not r['process_execution_verified']
+          o=json.loads((p/'original-module-inventory-49124426504-1.json').read_text())
+          m=o['markers']['RAFT_ORIGINAL_MODULE_INVENTORY']
+          assert (o['run_id'],o['job_id'],o['conclusion'])==(49124426504,151112836439,'success')
+          assert m['admitted'] and m['summary']==dict(menu_scenes=1,modules=2,scenes=40,systems=2)
+          assert m['menu_static_active_candidate_count']==0
+          assert all(x['lineage']=='OTHER_BASE' and x['module_origin']=='OTHER_ASSEMBLY' and x['status']=='EXACT_VIRTUAL_SLOT' for x in m['module_rows'])
+          assert not m['live_current_verified'] and not m['process_execution_verified']
+          f=json.loads((p/'input-system-action-49138080376-1.json').read_text())
+          assert f['conclusion']=='failure' and not f['receipt']['editor_exit_zero'] and f['receipt']['observed_control_count']==0
+          assert not f['interpretation']['root_cause_confirmed']
+          f2=json.loads((p/'input-system-action-49139153323-1.json').read_text())
+          d=f2['markers']['RAFT_INPUT_ACTION_FAILURE_DIAGNOSTIC']
+          assert f2['run_id']==49139153323 and f2['conclusion']=='failure'
+          assert d['authored_compiler_locations']==[dict(code='CS0104',column=21,count=2,known_symbols=['PackageInfo'],line=32,source='PROBE')]
+          a=json.loads((p/'input-system-action-49140226277-1.json').read_text())
+          t=a['markers']['RAFT_INPUT_ACTION_RECEIPT']
+          assert a['run_id']==49140226277 and a['conclusion']=='success'
+          assert t['admitted'] and t['package_exact'] and t['package_version']=='1.7.0' and t['ordered_exact_controls']==12
+          assert not t['original_game'] and not t['android_runtime'] and not t['process_invoked']
+          print('RAFT_TRAFFIC_PRIOR exact_receipts=true action_metadata_pass=true original_rebuild=false')
+          PY
+      - name: Prepare authored editor-only project and pinned private wrapper
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p proof-canary/Assets/Editor proof-canary/ProjectSettings proof-canary/Packages proof-native-private "$RUNNER_TEMP/module-safe"
+          printf 'm_EditorVersion: 2021.3.45f2\n' > proof-canary/ProjectSettings/ProjectVersion.txt
+          printf '{"dependencies":{"com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > proof-canary/Packages/manifest.json
+          cp clients/IN_GAME_PROOF/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs clients/IN_GAME_PROOF/touch-menu/input-system-traffic/*.cs proof-canary/Assets/Editor/
+          test "$(find proof-canary/Assets/Editor -type f -name '*.cs' | wc -l)" = 3
+          printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
+          cp proof-native-private/installed.json proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/module-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/module-docker"
+          cp clients/IN_GAME_PROOF/private_canary_editor.sh "$RUNNER_TEMP/module-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/module-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-module:local "$RUNNER_TEMP/module-docker" > "$RUNNER_TEMP/module-image-build.log" 2>&1
+      - name: Execute authored synthetic device traffic controls only
+        id: editor
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-module:local
+          projectPath: proof-canary
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Require ordered twelve authored traffic controls and completion
+        if: always() && (steps.editor.outcome == 'success' || steps.editor.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-canary
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/module-safe/editor-diagnostics.json"
+          python3 -B - <<'PY'
+          import os,json,re,collections
+          from pathlib import Path
+          from clients.IN_GAME_PROOF.editor_diagnostics import bounded_lines
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          p=Path('proof-native-private')
+          # Retain only authored fixed markers; classify other lines without exporting them.
+          log=[]; hints=collections.Counter(); compiler=collections.Counter()
+          files={'RaftProofInputSystemTraffic.cs':'OBSERVER','RaftProofInputSystemTrafficProbe.cs':'PROBE','RaftProofModuleProcessAudit.cs':'CLASSIFIER'}
+          symbols=('InputSystemUIInputModule','InputActionReference','InputActionAsset','InputControl','Touchscreen','TouchControl','PackageInfo','FindForAssembly','AddDevice','AddAction','AddBinding','activeControl','primaryTouch','press','position','added','Mouse','Update','updateMode','ProcessEventsManually','QueueStateEvent','MouseState','TouchState','WithButton','devices','handled','performed','canceled','InputEventPtr','InputSettings','TouchPhase','ReadValue','ButtonControl')
+          patterns={'input_backend_prompt':r'(?i)native platform backends.*(?:not enabled|disabled)|enable the input system.*(?:restart|editor)|active input handling.*(?:restart|not enabled)',
+                    'restart_requested':r'(?i)restart (?:the )?unity|restart (?:the )?editor|editor needs to restart',
+                    'package_input_system_error':r'(?i)(?:com\.unity\.inputsystem|unity\.inputsystem).*(?:error|failed|cannot|not found)|(?:error|failed|cannot|not found).*com\.unity\.inputsystem'}
+          for f in (p/'editor.log',p/'editor-stdout.log'):
+              if not f.is_file():continue
+              for raw in bounded_lines(f):
+                  if len(raw)>1048576:continue
+                  line=raw.rstrip('\r\n')
+                  if f.name=='editor.log' and line.startswith(('RAFT_TRAFFIC_STAGE ','RAFT_TRAFFIC_CONTROL ','RAFT_TRAFFIC_FAILED ','RAFT_TRAFFIC_COMPLETE ')):
+                      if len(log)<64:log.append(line)
+                      else:hints['marker_overflow']+=1
+                  for name,pattern in patterns.items():
+                      if re.search(pattern,line):hints[name]+=1
+                  m=re.search(r'\berror\s+(CS[0-9]{4})\b',line)
+                  if not m:continue
+                  for filename,label in files.items():
+                      loc=re.search(re.escape(filename)+r'\(([0-9]{1,5}),([0-9]{1,5})\)',line)
+                      if loc:
+                          syms=[v for v in symbols if re.search(r'\b'+re.escape(v)+r'\b',line)]
+                          if len(compiler)<64:compiler[(label,int(loc[1]),int(loc[2]),m[1],','.join(syms))]+=1
+                          break
+          diagnostic=dict(run_id=run,fixture_only=True,signals=dict(hints),authored_compiler_locations=[dict(source=k[0],line=k[1],column=k[2],code=k[3],known_symbols=k[4].split(',') if k[4] else [],count=v) for k,v in sorted(compiler.items())],raw_log_exported=False,cause_confirmed=False)
+          print('RAFT_TRAFFIC_FAILURE_DIAGNOSTIC '+json.dumps(diagnostic,sort_keys=True))
+          (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'failure-diagnostic.json').write_text(json.dumps(diagnostic,sort_keys=True)+'\n')
+          exit_code=(p/'editor-exit-code').read_text().strip() if (p/'editor-exit-code').is_file() else ''
+          labels=['PACKAGE','SETUP','MISSING_MODULE','DISABLED','ATTACH','RAW_ONLY','MOUSE_ACTION','TOUCH_ACTION','DEVICE_ISOLATION','DETACH','REATTACH','INVALIDATED']
+          stages=[x for x in log if x.startswith('RAFT_TRAFFIC_STAGE ')]
+          rows=[x for x in log if x.startswith('RAFT_TRAFFIC_CONTROL ')]
+          want=['RAFT_TRAFFIC_CONTROL run='+run+' case='+label+' admitted=true' for label in labels]
+          stage_want=['RAFT_TRAFFIC_STAGE run='+run+' case='+label for label in labels]
+          n=0
+          for x,y in zip(rows,want):
+              if x!=y:break
+              n+=1
+          failed=[label for label in labels if 'RAFT_TRAFFIC_FAILED run='+run+' case='+label in log]
+          failure_markers=[x for x in log if x.startswith('RAFT_TRAFFIC_FAILED ')]
+          complete=[x for x in log if x.startswith('RAFT_TRAFFIC_COMPLETE ')]
+          marker='RAFT_TRAFFIC_COMPLETE run='+run+' cases=12 authored_devices=true synthetic_events=true ui_module_executed=false original_game=false'
+          receipt=dict(run_id=run,fixture_only=True,editor_only=True,original_game=False,android_runtime=False,
+              package_version='1.7.0' if n>=1 else None,
+              ordered_exact_controls=n,observed_control_count=len(rows),observed_stage_count=len(stages),
+              last_exact_stage=labels[len(stages)-1] if 0<len(stages)<=len(labels) and stages==stage_want[:len(stages)] else None,
+              failed_controls=failed,complete_exact=complete==[marker],editor_exit_zero=exit_code=='0',
+              synthetic_events=True if complete==[marker] else None,
+              live_ui_module_executed=False if complete==[marker] else None,
+              original_live_module_verified=False,original_menu_repair_verified=False,white_mesh_repair_verified=False)
+          receipt['admitted']=rows==want and stages==stage_want and not failure_markers and not hints['marker_overflow'] and receipt['complete_exact'] and receipt['editor_exit_zero']
+          print('RAFT_TRAFFIC_RECEIPT '+json.dumps(receipt,sort_keys=True))
+          (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'metadata.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          assert receipt['admitted']
+          PY
+      - name: Publish only bounded authored metadata receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-input-system-traffic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/module-safe/metadata.json
+            ${{ runner.temp }}/module-safe/editor-diagnostics.json
+            ${{ runner.temp }}/module-safe/failure-diagnostic.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Delete private editor logs and authored temporary project
+        if: always()
+        run: sudo rm -rf proof-canary proof-native-private "$RUNNER_TEMP/module-safe" "$RUNNER_TEMP/module-docker" "$RUNNER_TEMP/module-image-pull.log" "$RUNNER_TEMP/module-image-build.log"
