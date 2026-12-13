@@ -3,18 +3,20 @@
 
 No ShaderLab name guesses promoted to object identity. Only aggregate counts.
 """
-import argparse,contextlib,gc,json,shutil,unittest
+import argparse,contextlib,gc,json,shutil,subprocess,unittest
 from collections import Counter,defaultdict
 from pathlib import Path
 from scripts import gt_zip2_payloads as zip2
 from scripts.gt_stage_serialized_owners import OWNERS
-from scripts.gt_recover_original_array_storage_v2 import sparse
 from scripts.gt_external_original_texture_links import exact_owner
 from scripts.b05_verify_material_texenv_bindings import normalize_texenvs,_original_pointer
 from tools.gt_full_b46_native_arrays import shader_program_census as programs
 from tools.gt_full_b46_native_arrays.shader_consumers import property_kind
 
 PRIOR=Path("clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json")
+GRAPH_PRIOR=Path("clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json")
+SUPPLEMENTAL=("Resources/unity default resources","Resources/unity_builtin_extra","globalgamemanagers")
+SUPPLEMENTAL_BYTES=7683792
 def need(ok,reason):
     if not ok:raise ValueError(reason)
 def typed_pointer(value):
@@ -103,8 +105,8 @@ def classify(shaders,tables,texture_ids,roots):
         for kind,name in s["named"]:
             if kind=="usepass":
                 shader,sep,pas=name.rpartition("/")
-                matches=[x for x in byname[shader] if pas in shaders[x]["pass_names"]] if sep else []
-            else:matches=byname[name]
+                matches=[x for x in byname.get(shader,()) if pas in shaders[x]["pass_names"]] if sep else []
+            else:matches=byname.get(name,())
             c[kind+("_unique_name_candidate" if len(matches)==1 else "_ambiguous_name" if matches else "_name_unresolved")]+=1
             if len(matches)==1:candidate[k].add(matches[0])
         rows[k]=c
@@ -123,6 +125,45 @@ def classify(shaders,tables,texture_ids,roots):
         unique_pointer_edges=sum(map(len,confirmed.values())),unique_name_candidate_edges=sum(map(len,candidate.values())),
         root_pointer_self_edges=sum(k in confirmed[k] for k in roots),
         named_identity_promoted_to_exact=False,shader_dependency_runtime_verified=False)
+def supplemental_pointer(owner,ptr,tables,provider_types):
+    # Never treat a basename/engine alias as a proven object identity.
+    target,how=resolve(owner,ptr,tables)
+    if how!="external_owner_unresolved":
+        return "outside_unresolved_external_scope_"+how
+    raw=tables[owner][ptr[0]-1]
+    if not isinstance(raw,str) or not raw or "\\x00" in raw:
+        return "invalid_external_path"
+    value=raw.replace("\\\\","/")
+    if value.startswith("/") or any(x in ("",".","..") for x in value.split("/")):
+        return "invalid_external_path"
+    exact=[p for p in SUPPLEMENTAL if value in (p,"Raft_Data/"+p)]
+    aliases=[p for p in SUPPLEMENTAL if value.rsplit("/",1)[-1].casefold()==p.rsplit("/",1)[-1].casefold()]
+    matches=exact or aliases
+    if not matches:return "other_unresolved_owner"
+    if len(matches)!=1:return "ambiguous_supplemental_owner"
+    mode="exact_path" if exact else "name_only_candidate"
+    typ=provider_types[matches[0]].get(ptr[1])
+    return mode+("_missing_path_id" if typ is None else "_shader_object" if typ=="Shader" else "_nonshader_object")
+def supplemental_boundary(shaders,materials,tables,provider_types,roots):
+    confirmed={k:{t for ptr in s["ptrs"] if (t:=resolve(k[0],ptr,tables)[0]) in shaders} for k,s in shaders.items()}
+    exact=closure(roots,confirmed)
+    def dep(keys):
+        c=Counter()
+        for k in keys:
+            for ptr in shaders[k]["ptrs"]:
+                if resolve(k[0],ptr,tables)[1]=="external_owner_unresolved":
+                    c[supplemental_pointer(k[0],ptr,tables,provider_types)]+=1
+        return dict(c)
+    m=Counter()
+    for k,(ptr,_) in materials.items():
+        if resolve(k[0],ptr,tables)[0] not in shaders:
+            m[supplemental_pointer(k[0],ptr,tables,provider_types)]+=1
+    return dict(provider_count=len(provider_types),provider_bytes=SUPPLEMENTAL_BYTES,
+        provider_object_counts=sorted(len(v) for v in provider_types.values()),
+        provider_shader_counts=sorted(sum(t=="Shader" for t in v.values()) for v in provider_types.values()),
+        all_dependency_rows=dep(shaders),root_dependency_rows=dep(roots),closure_dependency_rows=dep(exact),
+        unresolved_material_shader_rows=dict(m),aliases_promoted_to_exact=False,
+        supplemental_edges_added_to_prior_closure=False,native_runtime_resolution_verified=False)
 def selftest():
     def row(name,ptrs=(),named=(),passes=(),textures=()):
         return dict(name=name,ptrs=ptrs,named=named,pass_names=passes,textures=textures,schema={})
@@ -138,6 +179,7 @@ def selftest():
     r=q["root_shader_edges"]
     for k in ("shader_pointer_exact_external_owner","shader_pointer_external_index_out_of_range","shader_pointer_null","shader_pointer_target_not_shader","fallback_ambiguous_name","usepass_unique_name_candidate","named_dependency_name_unresolved","nonmodifiable_texture_exact_local"):assert r[k]==1
     assert not q["named_identity_promoted_to_exact"]
+    assert q["unique_shader_names"]==4 and q["duplicate_name_groups"]==1
     m=shader_meta({"m_ParsedForm":{"m_Name":"x","m_FallbackName":"f","m_Dependencies":[("a","b"),{"from":"a","to":"c"},{}],"m_SubShaders":[{"m_Passes":[{"m_UseName":"u/P","m_Name":"P"}]}]},"m_Dependencies":[{"m_FileID":0,"m_PathID":1},{}],"m_NonModifiableTextures":[("x",{"m_FileID":0,"m_PathID":2})]})
     assert len(m["named"])==4 and len(m["ptrs"])==len(m["textures"])==1 and m["schema"]["pointer_dependency_row_unsupported"]==m["schema"]["named_dependency_row_unsupported"]==1
     assert typed_pointer({"m_FileID":1,"m_PathID":-9})==(1,-9)
@@ -145,7 +187,15 @@ def selftest():
         try:typed_pointer(bad)
         except ValueError:pass
         else:raise AssertionError("invalid typed pointer admitted")
+    # Missing names cannot increase actual shader name count; supplemental
+    # exact path and alias classifications must remain independently distinct.
+    ps={p:{} for p in SUPPLEMENTAL}
+    ps[SUPPLEMENTAL[0]]={9:"Shader",10:"Texture2D"}
+    pt={"level0":["Resources/unity default resources","library/unity default resources","Resources/UNITY DEFAULT RESOURCES","Resources/../unity default resources","unrelated","Raft_Data/Resources/unity default resources"]}
+    for ptr,want in [((1,9),"exact_path_shader_object"),((1,10),"exact_path_nonshader_object"),((1,11),"exact_path_missing_path_id"),((2,9),"name_only_candidate_shader_object"),((3,9),"name_only_candidate_shader_object"),((4,9),"invalid_external_path"),((5,9),"other_unresolved_owner"),((6,9),"exact_path_shader_object"),((7,9),"outside_unresolved_external_scope_external_index_out_of_range"),((0,0),"outside_unresolved_external_scope_null")]:
+        assert supplemental_pointer("level0",ptr,pt,ps)==want
     print("GT_P03_SHADER_DEPENDENCY_AUTHORED_CONTROLS_PASS")
+    print("GT_P03_SUPPLEMENTAL_PROVIDER_CONTROLS_PASS")
 def actual(a,out):
     import UnityPy
     h=json.loads(PRIOR.read_text());q=h["observed"]
@@ -153,9 +203,15 @@ def actual(a,out):
     pins=zip2.manifest(a.checkout);rels=sorted("Raft_Data/"+o for o in OWNERS)
     size=sum(pins[x][1] for x in rels)
     need(len(rels)==82 and size==819595355 and shutil.disk_usage(a.work.parent).free>4*1024**3+2*size,"owners_budget")
-    a.work.mkdir();sparse(a.checkout,rels,pins)
-    st=zip2.stage(a.checkout,a.work/"owners",rels,byte_budget=1024**3)
-    need(st["files_selected"]==82 and st["original_bytes_verified"]==size,"owners_stage")
+    extras=["Raft_Data/"+p for p in SUPPLEMENTAL]
+    need(all(p in pins and pins[p][0]=="plain" for p in extras) and sum(pins[p][1] for p in extras)==SUPPLEMENTAL_BYTES,"supplemental_provider_pins")
+    a.work.mkdir()
+    # Fixed manifest-admitted paths; no raw external table string can become a checkout selector.
+    patterns=["/RAFT_FILE_MANIFEST.tsv"]+["/Raft/"+p+("/*" if pins[p][0]=="split" else "") for p in rels+extras]
+    cp=subprocess.run(["git","-C",str(a.checkout),"sparse-checkout","set","--no-cone","--",*patterns],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=900)
+    need(cp.returncode==0,"supplemental_sparse_checkout")
+    st=zip2.stage(a.checkout,a.work/"owners",rels+extras,byte_budget=1024**3)
+    need(st["files_selected"]==85 and st["original_bytes_verified"]==size+SUPPLEMENTAL_BYTES,"owners_stage")
     root=a.work/"owners/Raft/Raft_Data"
     shaders={};materials={};tables={};textures=set();arrays=set()
     out["phase"]="source_graph_scan"
@@ -207,13 +263,30 @@ def actual(a,out):
     need(nsub==q["source_subshaders"] and npass==q["source_passes"] and dict(stages)==q["source_stage_counts"] and dict(links)==q["stage_link_states"] and dict(routes)==q["variant_pair_states"] and len(unique)==q["distinct_linked_stage_programs"],"root_program_replay")
     out["phase"]="dependency_graph"
     graph=classify(shaders,tables,textures,set(roots))
-    need(all(zip2.fingerprint(root/o)==pins["Raft_Data/"+o][1:] for o in OWNERS),"source_mutation")
+    prior=json.loads(GRAPH_PRIOR.read_text())
+    need(prior["actual_run"]==49064482203 and prior["actual_head"]=="c1ed854dc8c83df4d9b8435182596390710e897e" and prior["observed"]["graph"]["unique_shader_names"]==168,"prior_graph_receipt")
+    old_graph=prior["observed"]["graph"]
+    need({k:v for k,v in graph.items() if k!="unique_shader_names"}=={k:v for k,v in old_graph.items() if k!="unique_shader_names"} and 1<=graph["unique_shader_names"]<=165,"prior_graph_replay")
+    out["phase"]="supplemental_provider_boundary"
+    provider_types={}
+    for p in SUPPLEMENTAL:
+        path=root/p
+        need(zip2.fingerprint(path)==pins["Raft_Data/"+p][1:],"supplemental_provider_pins")
+        env=UnityPy.load(str(path))
+        need(env.file is not None and isinstance(env.file.objects,dict),"supplemental_provider_schema")
+        provider_types[p]={pid:obj.type.name for pid,obj in env.file.objects.items()}
+        del env;gc.collect()
+    boundary=supplemental_boundary(shaders,materials,tables,provider_types,set(roots))
+    need([sum(boundary[k].values()) for k in ("all_dependency_rows","root_dependency_rows","closure_dependency_rows","unresolved_material_shader_rows")]==[88,6,10,16],"supplemental_partition")
+    need(all(zip2.fingerprint(root/o)==pins["Raft_Data/"+o][1:] for o in tuple(OWNERS)+SUPPLEMENTAL),"source_mutation")
     out.update(status="OBSERVED_P03_ORIGINAL_SHADER_DEPENDENCY_GRAPH",phase="complete",authenticated_owners=82,authenticated_owner_bytes=size,
         source_materials=1556,source_arrays=9,source_array_materials=mat_count,source_array_slots=selected,source_array_shader_roots=5,
         material_shader_pointer_resolved=sum(weights.values()),material_shader_pointer_unresolved=unresolved,source_shader_roots_program_census_exact=True,
         source_root_stage_slots=sum(stages.values()),source_root_unique_programs=len(unique),source_root_passes=npass,graph=graph,
+        prior_graph_replay_except_invalid_name_count=True,supplemental_provider_boundary=boundary,
         original_source_unchanged=True,source_only=True,full_export_executed=False,original_identifiers_published=False,original_payloads_published=False,
         unity_executed=False,game=False,device=False,production=False,XAPK=False)
+    old=prior["observed"];need({k:v for k,v in out.items() if k not in ("graph","prior_graph_replay_except_invalid_name_count","supplemental_provider_boundary")}=={k:v for k,v in old.items() if k!="graph"},"prior_graph_replay")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true")
     for k in ("checkout","work","out"):p.add_argument("--"+k,type=Path)
@@ -225,7 +298,7 @@ def main():
         with a.out.open("x") as f:json.dump(out,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P03_SHADER_DEPENDENCY_SAFE "+json.dumps(out,sort_keys=True))
     except Exception as e:
-        safe={"prior_shader_census","owners_budget","owners_stage","owner_pin","duplicate_shader","parsed_shader_name","shader_pointer_schema","source_population","array_root_shader_missing","root_population","source_property","root_program_replay","source_mutation"}
+        safe={"prior_shader_census","owners_budget","owners_stage","owner_pin","duplicate_shader","parsed_shader_name","shader_pointer_schema","source_population","array_root_shader_missing","root_population","source_property","root_program_replay","source_mutation","supplemental_provider_pins","supplemental_sparse_checkout","prior_graph_receipt","prior_graph_replay","supplemental_provider_schema","supplemental_partition"}
         code=str(e) if str(e) in safe else "unclassified"
         print("GT_P03_SHADER_DEPENDENCY_BLOCKED phase="+out["phase"]+" type="+type(e).__name__+" code="+code)
         raise SystemExit(2)

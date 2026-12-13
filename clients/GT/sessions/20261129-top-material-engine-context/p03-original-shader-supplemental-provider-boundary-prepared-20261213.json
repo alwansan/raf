@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_P05_SUPPLEMENTAL_SHADER_PROVIDER_BOUNDARY",
+  "base": "c1ed854dc8c83df4d9b8435182596390710e897e",
+  "prior_run": 49064482203,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json",
+  "prior_receipt_blob": "bee7bb9be13951779b0ed0f62ab6b3e10a670862",
+  "concurrent_original_policy_run": 49064482259,
+  "scope": "Correct nonmutating name lookup and replay all other exact original graph fields. Acquire only three additional fixed ZIP2 manifest files (7683792B), separate exact normalized path and name-only candidate, object PathID and Shader class. Partition 88 all,6 root,10 closure unresolved dependency rows and 16 unresolved Material Shader pointers. No alias identity promotion or prior closure expansion. Ten new explicit controls and corrected name-count assertion. 85 total pinned files, 827279147B. No production workflow, original content publication, Unity/game/device/XAPK.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
