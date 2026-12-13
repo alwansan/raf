@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ORIGINAL_ALPHA_TABLE_JOIN_CORRECTED_RECEIPT_PREFLIGHT",
+  "base": "3905d87a92a8b3ef26d6c0a1b48cf793aabce3bc",
+  "failed_run": 49046994400,
+  "failed_job": 150866692739,
+  "failed_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-bc3-alpha-original-table-join-blocked-49046994400.json",
+  "correction_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-bc3-alpha-exhaustive-calibration-receipt-correction-20261213.json",
+  "workflow_blob": "b19cd43eca6498afa1f2ded65d4074c35d631cdc",
+  "join_script_blob": "6097bf410be993ebd89678d1b4b28bc699d76fa5",
+  "calibration_correction_blob": "692fac82a7784a2c78c7c4666a30b7da5c1e9b45",
+  "blocked_receipt_blob": "817196c7541a0f5b8ea86940b7759c044e01d8d5",
+  "root_cause": "The prior evidence authoring serialized two float 0.0 values as integer 0. Numeric equality persisted but strict Python canonical JSON SHA256 changed. The immutable source artifact is correct; no numerical results or artifact bytes changed.",
+  "local_verification": {
+    "archives": [
+      16646432523,
+      16647310625,
+      16647113547
+    ],
+    "sha256_and_crc_verified": true,
+    "original_calibration_canonical": "sha256:d8637fde3c6e54868bef2a6eb6a1243fbfc0667c7faa6589591a958fa3e237df",
+    "integer_zero_representation_canonical": "sha256:b3765baedc855aa09ed73b2a349c04e40c538faea14223524e0d3cdd1bd562db",
+    "corrected_float_representation_matches": true,
+    "authored_tables_byte_equal": true
+  },
+  "planned": {
+    "strict_old_corrected_receipt_comparison": true,
+    "corrected_receipt_exact_blob_pin": true,
+    "archive_preflight_before_source_checkout": true,
+    "controls": 10,
+    "original_source_and_guest_unchanged": true,
+    "original_sample_population": 4023,
+    "residual_population": 2
+  },
+  "ci_required": true,
+  "actual_join_observed": false,
+  "original_threshold_unchanged": true,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

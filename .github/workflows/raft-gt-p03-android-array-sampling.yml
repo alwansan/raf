@@ -60,8 +60,9 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p03_bc3_alpha_differential.py)" = f36a301123f3e5b1939ee27dd69b87e987872faa
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-source-array-sampling-actual-49044312730.json)" = 619f7014e22bc13adf43f1307d0347b04e6f6716
           python3 -B -m scripts.gt_p03_bc3_alpha_differential --selftest
-          test "$(git hash-object --no-filters -- scripts/gt_p03_bc3_alpha_table_join.py)" = f2df7774c9fbd4970c4c379b6d5b707d86455110
+          test "$(git hash-object --no-filters -- scripts/gt_p03_bc3_alpha_table_join.py)" = 6097bf410be993ebd89678d1b4b28bc699d76fa5
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-bc3-alpha-exhaustive-calibration-actual-49046124090.json)" = 9e67f49c81ccfa50320cee1cfabcd231837d81ea
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-bc3-alpha-exhaustive-calibration-receipt-correction-20261213.json)" = 692fac82a7784a2c78c7c4666a30b7da5c1e9b45
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-bc3-alpha-differential-actual-49045241212.json)" = 64852d478ea24da3e9b454a5aa7969db76acffed
           python3 -B -m scripts.gt_p03_bc3_alpha_table_join --selftest
       - name: Download exact authored calibration archive and verify immutable identity
@@ -72,6 +73,7 @@ jobs:
           curl --fail --silent --show-error --location --max-time 180 --max-filesize 1048576 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/gt-p03-alpha-calibration.zip" 'https://api.github.com/repos/alwansan/raf/actions/artifacts/16647113547/zip'
           test "$(stat -c %s "$RUNNER_TEMP/gt-p03-alpha-calibration.zip")" = 949051
           echo "deb978b771a9a9641548c66bf3ec4efee42891696fbfbf05f59db2bbd84548a2  $RUNNER_TEMP/gt-p03-alpha-calibration.zip" | sha256sum -c -
+          python3 -B -m scripts.gt_p03_bc3_alpha_table_join --preflight --calibration "$RUNNER_TEMP/gt-p03-alpha-calibration.zip"
 
       - name: Checkout only immutable original ZIP2 manifest
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

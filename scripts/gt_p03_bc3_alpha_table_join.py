@@ -16,7 +16,8 @@ from scripts import gt_compare_original_bc3_to_flipbook_pixels as bc
 from scripts import gt_particle108_source_pixel_parity as pixels
 
 ROOT=Path("clients/GT/sessions/20261129-top-material-engine-context")
-CAL=ROOT/"p03-bc3-alpha-exhaustive-calibration-actual-49046124090.json"
+CAL_OLD=ROOT/"p03-bc3-alpha-exhaustive-calibration-actual-49046124090.json"
+CAL=ROOT/"p03-bc3-alpha-exhaustive-calibration-receipt-correction-20261213.json"
 PRIOR=ROOT/"p03-android-vulkan-bc3-alpha-differential-actual-49045241212.json"
 N=524288
 KEYS=("samples","srgb_table_bit_exact","unorm_table_bit_exact","both_table_bit_exact",
@@ -46,8 +47,25 @@ def index(t):
 def lookup(table,t):
     need(len(table)==N*4,"join_table_extent")
     return struct.unpack_from("<I",table,index(t)*4)[0]
+def receipt_admission():
+    r=base.read(CAL);old=base.read(CAL_OLD);c=r["receipt_correction"]
+    need(c["failed_join_run"]==49046994400 and c["failed_job"]==150866692739 and c["original_receipt_retained"],"join_correction_identity")
+    need(c["supersedes_path"]==str(CAL_OLD) and c["supersedes_blob"]=="9e67f49c81ccfa50320cee1cfabcd231837d81ea","join_correction_identity")
+    need(c["corrected_fields"]==["observed.max_abs_alpha_code_error.100.fixed","observed.max_abs_alpha_code_error.101.fixed"] and c["numerical_values_changed"] is False and c["original_artifact_digest_changed"] is False,"join_correction_fields")
+    need(base.canonical(old["observed"])==c["old_observed_canonical_digest"]=="sha256:b3765baedc855aa09ed73b2a349c04e40c538faea14223524e0d3cdd1bd562db","join_old_canonical")
+    for fmt in ("100","101"):
+        a=old["observed"]["max_abs_alpha_code_error"][fmt]["fixed"]
+        b=r["observed"]["max_abs_alpha_code_error"][fmt]["fixed"]
+        need(type(a) is int and a==0 and type(b) is float and b==0.0,"join_correction_type")
+        old["observed"]["max_abs_alpha_code_error"][fmt]["fixed"]=0.0
+    need(base.canonical(old)==base.canonical({k:v for k,v in r.items() if k!="receipt_correction"}),"join_correction_drift")
+    need(base.canonical(r["observed"])==r["canonical_observed_json_digest"]==c["corrected_observed_canonical_digest"]=="sha256:d8637fde3c6e54868bef2a6eb6a1243fbfc0667c7faa6589591a958fa3e237df","join_corrected_canonical")
+    prior=base.read(PRIOR)
+    need(prior["run"]==49045241212 and prior["artifact_digest_locally_verified"] and prior["independent_aggregate_pass"] and prior["private_cleanup_pass"] and base.canonical(prior["observed"])==prior["canonical_observed_json_digest"],"join_prior_receipt")
+    return r
+
 def archive(path):
-    r=base.read(CAL)
+    r=receipt_admission()
     need(r["run"]==49046124090 and r["artifact"]==16647113547 and r["artifact_digest_locally_verified"]
          and r["artifact_crc_verified"] and r["authored_tables_locally_verified"] and r["independent_aggregate_pass"]
          and r["private_cleanup_pass"],"join_cal_receipt")
@@ -161,14 +179,21 @@ def selftest():
         try: fn()
         except ValueError: pass
         else: raise AssertionError("join invalid extent/index")
-    print("GT_P03_ALPHA_TABLE_JOIN_CONTROLS_PASS=8")
+    need(base.canonical({"fixed":0})!=base.canonical({"fixed":0.0}) and base.canonical({"fixed":0.0})==base.canonical({"fixed":0.00}),"join_control_numeric_type")
+    receipt_admission()
+    print("GT_P03_ALPHA_TABLE_JOIN_CONTROLS_PASS=10")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true")
+    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--preflight",action="store_true")
     for k in ("stage","private","calibration","differential","out"):
         p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     if a.selftest: selftest();return
     try:
+        if a.preflight:
+            need(a.calibration is not None and a.calibration.is_absolute(),"join_path")
+            archive(a.calibration)
+            print("GT_P03_ALPHA_TABLE_JOIN_ARCHIVE_PREFLIGHT_PASS")
+            return
         need(all(x is not None and x.is_absolute() for x in (a.stage,a.private,a.calibration,a.differential,a.out)),"join_path")
         verify(a)
     except Exception as e:
