@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.alwansan.raft.sourceinjector">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="30"/>
+    <application android:label="Authored input calibration helper" android:allowBackup="false"/>
+    <instrumentation android:name=".SourceInstrumentation" android:targetPackage="com.alwansan.raft.sourceinjector" android:label="Authored fixture source injection"/>
+</manifest>
