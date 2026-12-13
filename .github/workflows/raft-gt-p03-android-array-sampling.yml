@@ -46,11 +46,12 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
           python3 -B -m scripts.gt_recover_original_array_storage_v2 --selftest
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-contract-v2-actual-49039601969.json)" = e81b2dbccda74d52baa70f12016125b7d5179f81
-          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.c)" = 325915a4891fcce432230b1178cddc823c5f8d23
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.c)" = 165232c202a48fc5e331ffd189b289500c12533d
           test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.comp)" = 9ffa55668173fab4d70a6b3a5b4c63604871dfa7
-          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/guest.sh)" = b485e1b039316ce1dc6bf7b6f5d2661ea22c5af5
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/guest.sh)" = 10f6b49b27244f436a713ea32ee38f79b88c7a2c
           test "$(git hash-object --no-filters -- scripts/gt_p03_android_array_sampling.py)" = 4e2e299236cf23739f284b3baf767a2e74bf62b0
           bash -n tools/gt_p03_android_array/guest.sh
+          bash tools/gt_p03_android_array/guest.sh --selftest
           python3 -B -m scripts.gt_p03_android_array_sampling --selftest
       - name: Checkout only immutable original ZIP2 manifest
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

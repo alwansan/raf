@@ -94,7 +94,14 @@ static int admit(VkPhysicalDevice pd,VkFormat fmt,int feature){
     VkResult r=vkGetPhysicalDeviceImageFormatProperties(pd,fmt,VK_IMAGE_TYPE_2D,VK_IMAGE_TILING_OPTIMAL,usage,0,&ip);
     const VkFormatFeatureFlags needed=VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT|VK_FORMAT_FEATURE_TRANSFER_SRC_BIT|VK_FORMAT_FEATURE_TRANSFER_DST_BIT;
     int ok=feature&&r==VK_SUCCESS&&(fp.optimalTilingFeatures&needed)==needed&&ip.maxExtent.width>=EXTENT&&ip.maxExtent.height>=EXTENT&&ip.maxMipLevels>=MIPS&&ip.maxArrayLayers>=layers&&!!(ip.sampleCounts&VK_SAMPLE_COUNT_1_BIT);
-    printf("GT_P03_VK_CAP feature=%d query=%d admitted=%d\n",feature,(int)r,ok);return ok;
+    printf("GT_P03_VK_CAP feature=%d query=%d admitted=%d\n",feature,(int)r,ok);
+    printf("GT_P03_VK_CAP_DETAIL sampled=%d transfer_src=%d transfer_dst=%d width=%d height=%d mips=%d layers=%d samples=%d\n",
+        !!(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT),
+        !!(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_TRANSFER_SRC_BIT),
+        !!(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_TRANSFER_DST_BIT),
+        ip.maxExtent.width>=EXTENT,ip.maxExtent.height>=EXTENT,ip.maxMipLevels>=MIPS,
+        ip.maxArrayLayers>=layers,!!(ip.sampleCounts&VK_SAMPLE_COUNT_1_BIT));
+    return ok;
 }
 static int begin_cb(VkDevice d,VkCommandPool cp,VkCommandBuffer *cb){
     VkCommandBufferAllocateInfo ca={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,.commandPool=cp,.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY,.commandBufferCount=1};
@@ -134,7 +141,9 @@ static int run(VkDevice d,VkQueue q,VkCommandPool cp,const VkPhysicalDeviceMemor
         word_offsets[i]=words;samples+=grid(m)*grid(m);words+=4*grid(m)*grid(m)+4;
     }
     REQUIRE(total>0&&total<=72702656u&&end==total+16u*nr&&words==samples*4u+4u*nr);
+    puts("GT_P03_VK_PHASE input");
     uint8_t *source=malloc(total);REQUIRE(source!=NULL&&read_exact(input,source,total)==0);
+    puts("GT_P03_VK_PHASE allocation");
     Image im={0};Buffer src={0},raw={0},out={0};
     REQUIRE(make_image_usage(d,mp,fmt,usage,&im)==0);
     REQUIRE(make_buffer(d,mp,end,VK_BUFFER_USAGE_TRANSFER_SRC_BIT,&src)==0);
@@ -143,6 +152,7 @@ static int run(VkDevice d,VkQueue q,VkCommandPool cp,const VkPhysicalDeviceMemor
     memset(src.mapped,0xa5,end);memset(raw.mapped,0xa5,end);
     for(uint32_t i=0;i<nr;i++)memcpy((uint8_t*)src.mapped+regions[i].bufferOffset,source+offsets[i],lens[i]);
     REQUIRE(sync_host(d,&src,0)==0&&sync_host(d,&raw,0)==0);
+    puts("GT_P03_VK_PHASE transfer");
     VkCommandBuffer cb;REQUIRE(begin_cb(d,cp,&cb)==0);
     barrier(cb,src.buffer,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
     barrier(cb,raw.buffer,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_TRANSFER_WRITE_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
@@ -153,6 +163,7 @@ static int run(VkDevice d,VkQueue q,VkCommandPool cp,const VkPhysicalDeviceMemor
     barrier(cb,raw.buffer,VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT);
     image_barrier(cb,im.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,VK_ACCESS_TRANSFER_READ_BIT|VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
     REQUIRE(finish_cb(d,q,cp,cb)==0&&sync_host(d,&raw,1)==0);
+    puts("GT_P03_VK_PHASE raw_check");
     const uint8_t *got=raw.mapped;
     for(uint32_t i=0;i<nr;i++){
         size_t off=(size_t)regions[i].bufferOffset;REQUIRE(memcmp(got+off,source+offsets[i],lens[i])==0);
@@ -165,6 +176,7 @@ static int run(VkDevice d,VkQueue q,VkCommandPool cp,const VkPhysicalDeviceMemor
         {.sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,.dstSet=set,.dstBinding=0,.descriptorCount=1,.descriptorType=VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,.pImageInfo=&ii},
         {.sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,.dstSet=set,.dstBinding=1,.descriptorCount=1,.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,.pBufferInfo=&bi}};
     vkUpdateDescriptorSets(d,2,wr,0,NULL);
+    puts("GT_P03_VK_PHASE sampling");
     const char *outputs[]={firstpath,secondpath};uint32_t *values=out.mapped;
     for(int repeat=0;repeat<2;repeat++){
         for(uint32_t x=0;x<words;x++)values[x]=0xabcd0000u+x;
@@ -178,6 +190,7 @@ static int run(VkDevice d,VkQueue q,VkCommandPool cp,const VkPhysicalDeviceMemor
         }
         barrier(cb,out.buffer,VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT);
         REQUIRE(finish_cb(d,q,cp,cb)==0&&sync_host(d,&out,1)==0);
+        puts("GT_P03_VK_PHASE sample_check");
         for(uint32_t i=0;i<nr;i++){
             uint32_t n=4*grid(i%MIPS)*grid(i%MIPS),off=word_offsets[i];
             for(uint32_t z=0;z<n;z++)REQUIRE(values[off+z]<=255);
@@ -185,6 +198,7 @@ static int run(VkDevice d,VkQueue q,VkCommandPool cp,const VkPhysicalDeviceMemor
         }
         REQUIRE(write_exact(outputs[repeat],values,(size_t)words*4)==0);
     }
+    puts("GT_P03_VK_PHASE finish");
     vkDestroyImageView(d,im.view,NULL);vkDestroyImage(d,im.image,NULL);vkFreeMemory(d,im.memory,NULL);
     free_buffer(d,&src);free_buffer(d,&raw);free_buffer(d,&out);free(source);
     printf("GT_P03_VK_ARRAY_DONE layers=%u subresources=%u raw_bytes=%zu samples=%u repeats=2 raw_guards=%u\n",layers,nr,total,samples,nr);return 0;
@@ -198,9 +212,11 @@ int main(int argc,char **argv){
     else if(!strcmp(argv[3],"101"))fmt=VK_FORMAT_BC3_UNORM_BLOCK;
     else return 1;
     setvbuf(stdout,NULL,_IOLBF,0);
+    puts("GT_P03_VK_PHASE instance");
     VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,.pApplicationName="GT original BC3 array diagnostic",.apiVersion=VK_API_VERSION_1_0};
     VkInstanceCreateInfo ic={.sType=VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,.pApplicationInfo=&app};
     VkInstance inst;VK(vkCreateInstance(&ic,NULL,&inst));
+    puts("GT_P03_VK_PHASE enumerate");
     uint32_t n=0;VK(vkEnumeratePhysicalDevices(inst,&n,NULL));REQUIRE(n>0&&n<=32);
     VkPhysicalDevice devices[32];VK(vkEnumeratePhysicalDevices(inst,&n,devices));
     VkPhysicalDevice physical=VK_NULL_HANDLE;uint32_t family=UINT32_MAX;
@@ -215,8 +231,10 @@ int main(int argc,char **argv){
     REQUIRE(props.limits.maxComputeWorkGroupInvocations>=16&&props.limits.maxComputeWorkGroupSize[0]>=4&&props.limits.maxComputeWorkGroupSize[1]>=4);
 
 
+    puts("GT_P03_VK_PHASE capability");
     VkPhysicalDeviceFeatures f={0};vkGetPhysicalDeviceFeatures(physical,&f);
     REQUIRE(admit(physical,fmt,!!f.textureCompressionBC));
+    puts("GT_P03_VK_PHASE device");
     float priority=1.f;
     VkDeviceQueueCreateInfo qc={.sType=VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,.queueFamilyIndex=family,.queueCount=1,.pQueuePriorities=&priority};
     VkPhysicalDeviceFeatures en={.textureCompressionBC=VK_TRUE};
@@ -236,6 +254,7 @@ int main(int argc,char **argv){
     VkPushConstantRange pr={.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT,.size=16};
     VkPipelineLayoutCreateInfo li={.sType=VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,.setLayoutCount=1,.pSetLayouts=&ds,.pushConstantRangeCount=1,.pPushConstantRanges=&pr};
     VkPipelineLayout layout;VK(vkCreatePipelineLayout(d,&li,NULL,&layout));
+    puts("GT_P03_VK_PHASE pipeline");
     VkShaderModule mod;VkPipeline pipe;REQUIRE(pipeline(d,layout,array_sample,sizeof(array_sample),&mod,&pipe)==0);
     VkSamplerCreateInfo sc={.sType=VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO,.magFilter=VK_FILTER_NEAREST,.minFilter=VK_FILTER_NEAREST,.mipmapMode=VK_SAMPLER_MIPMAP_MODE_NEAREST,.addressModeU=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,.addressModeV=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,.addressModeW=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,.maxLod=10.f};
     VkSampler sampler;VK(vkCreateSampler(d,&sc,NULL,&sampler));

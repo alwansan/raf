@@ -1,5 +1,37 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Keep private queue input separate from adb stdin; emit only authored labels.
+read_queue_row() { IFS=$'\t' read -r -u 3 ordinal depth format size digest; }
+safe_probe_failure() {
+  local ordinal="$1" rc="$2" log="$3" tag
+  printf 'GT_P03_GUEST_PROBE_FAILED ordinal=%s rc=%s\n' "$ordinal" "$rc"
+  if [[ ! -f "$log" ]]; then return 0; fi
+  for tag in instance enumerate capability device pipeline input allocation transfer raw_check sampling sample_check finish; do
+    if grep -Fxq "GT_P03_VK_PHASE $tag" "$log"; then
+      printf 'GT_P03_GUEST_REACHED %s\n' "$tag"
+    fi
+  done
+  grep -m1 -Ex 'GT_P03_VK_CAP feature=[01] query=-?[0-9]{1,10} admitted=[01]' "$log" || true
+  grep -m1 -Ex 'GT_P03_VK_CAP_DETAIL sampled=[01] transfer_src=[01] transfer_dst=[01] width=[01] height=[01] mips=[01] layers=[01] samples=[01]' "$log" || true
+}
+if [[ $# == 1 && "$1" == --selftest ]]; then
+  t=$(mktemp -d)
+  trap 'rm -rf "$t"' EXIT
+  printf '00\t1\t100\t16\tfirst\n01\t2\t101\t32\tsecond\n02\t3\t100\t48\tthird\n' > "$t/queue"
+  printf 'unrelated stdin\n' > "$t/stdin"
+  seen=()
+  while read_queue_row; do
+    cat >/dev/null
+    seen+=("$ordinal:$depth:$format:$size:$digest")
+  done 3< "$t/queue" < "$t/stdin"
+  [[ "${seen[*]}" == '00:1:100:16:first 01:2:101:32:second 02:3:100:48:third' ]]
+  printf '%s\n' 'GT_P03_VK_PHASE capability' 'GT_P03_VK_CAP feature=1 query=-11 admitted=0' 'GT_P03_VK_CAP_DETAIL sampled=1 transfer_src=0 transfer_dst=1 width=1 height=1 mips=1 layers=1 samples=1' 'private-canary' 'GT_P03_VK_PHASE forged-private-canary' 'GT_P03_VK_CAP feature=1 query=-11 admitted=0 private-canary' > "$t/log"
+  result=$(safe_probe_failure 00 1 "$t/log")
+  [[ "$result" == $'GT_P03_GUEST_PROBE_FAILED ordinal=00 rc=1\nGT_P03_GUEST_REACHED capability\nGT_P03_VK_CAP feature=1 query=-11 admitted=0\nGT_P03_VK_CAP_DETAIL sampled=1 transfer_src=0 transfer_dst=1 width=1 height=1 mips=1 layers=1 samples=1' ]]
+  [[ "$(safe_probe_failure 01 124 "$t/absent")" == 'GT_P03_GUEST_PROBE_FAILED ordinal=01 rc=124' ]]
+  echo GT_P03_GUEST_TRANSPORT_CONTROLS_PASS=3
+  exit 0
+fi
 [[ "$GITHUB_REPOSITORY" == alwansan/raf && "$GITHUB_REF" == refs/heads/feature/android-native-port ]]
 [[ $# == 1 && "$1" == "$RUNNER_TEMP/gt-p03-android-private" ]]
 private="$1"
@@ -12,8 +44,8 @@ tmp=$(mktemp -d)
 phase=setup
 cleanup(){
   rc=$?
-  echo "BCA_JOB_EXIT phase=$phase rc=$rc"
-  if [[ -n "${ANDROID_SERIAL:-}" && -n "${remote:-}" ]]; then timeout 15 adb shell rm -rf "$remote" >/dev/null 2>&1 || true; fi
+  echo "BCA_JOB_EXIT phase=$phase rc=$rc arrays_completed=${count:-0}"
+  if [[ -n "${ANDROID_SERIAL:-}" && -n "${remote:-}" ]]; then timeout 15 adb shell -n rm -rf "$remote" >/dev/null 2>&1 || true; fi
   if [[ -n "${emu_pid:-}" ]]; then kill "$emu_pid" 2>/dev/null || true; wait "$emu_pid" 2>/dev/null || true; fi
   if [[ -n "${avd_root:-}" ]]; then rm -rf "$avd_root"; fi
   rm -rf "$tmp"
@@ -123,32 +155,55 @@ cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-androi
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi
 "$cc" -std=c11 -Wall -Wextra -Werror -O2 -fPIE -pie -I "$tmp" tools/gt_p03_android_array/probe.c -lvulkan -o "$tmp/probe"
 readelf -h "$tmp/probe" | grep -F 'Advanced Micro Devices X86-64'
-phase=guest
+phase=guest_create
 remote=/data/local/tmp/gt-p03-private-${GITHUB_RUN_ID}
-adb shell "test ! -e '$remote' && mkdir -m 700 '$remote'"
+adb shell -n "test ! -e '$remote' && mkdir -m 700 '$remote'"
+phase=guest_executable_push
 adb push "$tmp/probe" "$remote/probe" >/dev/null
-adb shell chmod 700 "$remote/probe"
+adb shell -n chmod 700 "$remote/probe"
+phase=guest_executable_hash
 expected=$(sha256sum "$tmp/probe" | cut -d ' ' -f1)
-actual=$(adb shell sha256sum "$remote/probe" | tr -d '\r' | cut -d ' ' -f1)
+actual=$(adb shell -n sha256sum "$remote/probe" | tr -d '\r' | cut -d ' ' -f1)
 [[ "$expected" == "$actual" ]]
-[[ $(adb shell getprop ro.build.version.sdk | tr -d '\r') == 35 ]]
+phase=guest_api
+[[ $(adb shell -n getprop ro.build.version.sdk | tr -d '\r') == 35 ]]
 count=0
-while IFS=$'\t' read -r ordinal depth format size digest; do
+phase=guest_queue
+while read_queue_row; do
+  phase=guest_queue_row
   [[ "$ordinal" == "$(printf '%02d' "$count")" && "$depth" =~ ^[1-9][0-9]?$ && "$format" =~ ^10[01]$ && "$size" =~ ^[1-9][0-9]*$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
   stem="$private/array-$ordinal"
+  phase=guest_source_host_hash
   [[ $(stat -c %s "$stem.bc3") == "$size" && $(sha256sum "$stem.bc3" | cut -d ' ' -f1) == "$digest" ]]
+  phase=guest_source_push
   adb push "$stem.bc3" "$remote/input.bc3" >/dev/null 2>&1
-  [[ $(adb shell sha256sum "$remote/input.bc3" | tr -d '\r' | cut -d ' ' -f1) == "$digest" ]]
-  timeout -k 5s 240s adb shell "$remote/probe" "$remote/input.bc3" "$depth" "$format" "$remote/raw" "$remote/first" "$remote/second" > "$stem.log" 2>&1
-  tr -d '\r' < "$stem.log" > "$stem.log.clean"; mv "$stem.log.clean" "$stem.log"
-  grep -Fx GT_P03_VK_ARRAY_PASS "$stem.log" >/dev/null
+  phase=guest_source_hash
+  [[ $(adb shell -n sha256sum "$remote/input.bc3" | tr -d '\r' | cut -d ' ' -f1) == "$digest" ]]
+  phase=guest_probe
+  if timeout -k 5s 240s adb shell -n "$remote/probe" "$remote/input.bc3" "$depth" "$format" "$remote/raw" "$remote/first" "$remote/second" > "$stem.log" 2>&1; then
+    tr -d '\r' < "$stem.log" > "$stem.log.clean"; mv "$stem.log.clean" "$stem.log"
+  else
+    probe_rc=$?
+    tr -d '\r' < "$stem.log" > "$stem.log.clean"
+    safe_probe_failure "$ordinal" "$probe_rc" "$stem.log.clean"
+    exit "$probe_rc"
+  fi
+  phase=guest_probe_marker
+  if ! grep -Fx GT_P03_VK_ARRAY_PASS "$stem.log" >/dev/null; then
+    safe_probe_failure "$ordinal" 1 "$stem.log"
+    exit 1
+  fi
+  phase=guest_readback_pull
   for name in raw first second; do adb pull "$remote/$name" "$stem.$name" >/dev/null 2>&1; done
-  adb shell rm -f "$remote/input.bc3" "$remote/raw" "$remote/first" "$remote/second"
+  phase=guest_array_cleanup
+  adb shell -n rm -f "$remote/input.bc3" "$remote/raw" "$remote/first" "$remote/second"
   count=$((count+1))
-done < "$private/queue.tsv"
+done 3< "$private/queue.tsv" </dev/null
+phase=guest_population
 [[ "$count" == 9 ]]
-adb shell rm -rf "$remote"
-adb shell "test ! -e '$remote'"
+phase=guest_cleanup
+adb shell -n rm -rf "$remote"
+adb shell -n "test ! -e '$remote'"
 python3 - "$private" <<'PY'
 import json,sys
 from pathlib import Path

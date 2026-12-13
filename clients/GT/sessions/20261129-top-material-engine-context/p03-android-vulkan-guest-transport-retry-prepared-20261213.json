@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ANDROID_VULKAN_GUEST_TRANSPORT_DIAGNOSTIC_RETRY",
+  "base": "1009371b41a5a53e4abcdb8008f9ec04899053a6",
+  "prior_failed_run": 49040768980,
+  "prior_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-source-array-sampling-blocked-49040768980.json",
+  "guest_shell_blob": "10f6b49b27244f436a713ea32ee38f79b88c7a2c",
+  "native_c_blob": "165232c202a48fc5e331ffd189b289500c12533d",
+  "workflow_blob": "fdd14881d85557eb7f3b8fecb4edde1cffd94a6a",
+  "unchanged_compute_shader_blob": "9ffa55668173fab4d70a6b3a5b4c63604871dfa7",
+  "unchanged_source_comparator_blob": "4e2e299236cf23739f284b3baf767a2e74bf62b0",
+  "planned_new_source_free_controls": 3,
+  "changes": [
+    "Queue read on FD3, child stdin /dev/null, explicit adb shell -n in guest phase; prevent possible queue consumption, not asserted as actual root cause.",
+    "Fixed shell phases and completed anonymous array count, including executable/hash/API/source/push/probe/readback/cleanup.",
+    "Fixed native phase markers and individual existing capability predicate bits; on failed probe only exact whitelist markers and bounded anchored numeric fields printed. No private input/log dumps.",
+    "Three authored shell controls: independent queue FD with stdin-draining child, fixed marker/capability allowlist rejects private canary, absent log/timeout path."
+  ],
+  "unchanged": [
+    "Source identity and payload digest gates",
+    "Native capability predicate and Vulkan operations",
+    "Original shader and CPU comparator",
+    "Nine arrays/52 layers/572 subresources/72702656B; guard and repeat requirements",
+    "Strict cleanup and safe aggregate policy"
+  ],
+  "actual_observed": false,
+  "local_tests_this_turn": false,
+  "ci_required": true,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect retry run for precise guest boundary and capability bits. Admit only full independent aggregate if all existing gates pass; otherwise retain actual blocker. No physical GPU/game or Unity runtime claim."
+}
