@@ -7,6 +7,7 @@ on:
       - feature/android-native-port
     paths:
       - scripts/verify_exported_material_texture_links.py
+      - scripts/gt_p03_postrestorer_array_retention.py
       - tests/test_verify_exported_material_texture_links.py
       - tests/test_t5_native_material_texture_integration.py
       - .github/workflows/raft-unity-editor-android-import.yml

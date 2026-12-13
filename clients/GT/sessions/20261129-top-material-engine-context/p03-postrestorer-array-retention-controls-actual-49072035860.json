@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_POSTRESTORER_RETENTION_SOURCE_FREE_CONTROLS",
+  "run": 49072035860,
+  "job": 150947591623,
+  "head": "c70f4222e77afad179452b9f11863c8d69ef8ed8",
+  "conclusion": "success",
+  "markers": [
+    "GT_P03_PRODUCTION_V2_WIRING_AUTHORED_PASS",
+    "GT_P03_PRODUCTION_V2_INTEGRATION_PASS phase=selftest editorExecuted=false playerBuilt=false",
+    "GT_P03_POSTRESTORER_ARRAY_RETENTION_CONTROLS_PASS",
+    "GT_P03_POSTRESTORER_WIRING_ORDER_PASS"
+  ],
+  "related_b46_run": {
+    "run": 49072035841,
+    "job": 150947591892,
+    "conclusion": "failure",
+    "legacy_fixture_tests": 41,
+    "legacy_fixture_pass": true,
+    "static_integration_tests": 4,
+    "failed": 1,
+    "failed_test": "test_production_workflow_retains_postrestorer_witness",
+    "cause": "obsolete literal expectation of old B46 CLI after source-bound retention audit replacement"
+  },
+  "related_successful_runs": [
+    49072035724,
+    49072035772,
+    49072035753,
+    49072035730,
+    49072035809
+  ],
+  "actual_original_postrestorer_execution": false,
+  "source_free": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
