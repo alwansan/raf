@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_WEIGHTED_RESIDUAL_PRIVATE_TRANSLATION",
+  "base": "3711a62d2771e9cbda927e5618bb15e7fb0b7718",
+  "prior_run": 49078007504,
+  "prior_artifact": 16660619701,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-historical-post23-weighted-residual-actual-49078007504.json",
+  "top_source_scene_slots": 10721,
+  "top_source_all_owner_slots": 10724,
+  "top_source_materials": 3,
+  "top_source_passes": 3,
+  "top_source_stage_slots": 50,
+  "scope": "Replay historical/source fanout evidence, select a unique private source candidate, exact DXBC linkage and byte deduplication, independent census, bounded vkd3d/SPIR-V/HLSL roundtrip. Report failures and unsupported stages; never promote name/shape into exported GUID or current residual identity.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
