@@ -1,0 +1,230 @@
+name: RAFT independent exact-device binding diagnostic preflight
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-original-binding-preflight.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-binding-preflight-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+            android-port/Runtime/Platform
+      - name: Admit exact prior metadata/runtime receipts and new action controls
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-source-49095397531-1.json")" = a156204157a4b4bf1060a812a9b6450117c1bb17
+          test "$(git hash-object "$p/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs")" = fabf0c44c544743687447b0737587cd0469b18bc
+          test "$(git hash-object "$p/module-metadata-49121338267-1.json")" = e2447eaab21ec3ca834cc1c824c884a541796234
+          test "$(git hash-object "$p/module-runtime-49122350630-1.json")" = db977679bd283fe890649a60c9f4fff4547910d0
+          test "$(git hash-object "$p/original-module-inventory-49124426504-1.json")" = 526184db89fb93718c55677ff7b10d027d3fa12f
+          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAudit.cs")" = 1e503eefac3abf1453bbb2f67103f8b3e591f7df
+          test "$(git hash-object "$p/touch-menu/input-system-action-audit/RaftProofInputSystemActionAuditProbe.cs")" = c6f84b68d9b23cbafbc63afe5b1cd5ba900d432d
+          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
+          test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
+          test "$(git hash-object "$p/input-system-action-49138080376-1.json")" = 357bc594c9279e4143aaa228219948c9dbbfbc42
+          test "$(git hash-object "$p/input-system-action-49139153323-1.json")" = 2a7225531bf7d8ff2af6a48aea5b296366253bd1
+          n="$p/touch-menu/original-input-binding"
+          d="$p/touch-menu/original-source-contrast"
+          test "$(git hash-object "$p/actual-input-traffic-49148887491-1.json")" = 6a505a832e7616bcffbcb48129abe5133c0ca4f0
+          test "$(git hash-object "$p/input-system-action-49140226277-1.json")" = 95cbebe9a34f5cf45a6b4d630f95e3bb9eac6e72
+          test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs")" = 9c8a3ce4df84e8e7f33915818344c68e893e85c4
+          test "$(git hash-object "$n/RaftProofOriginalBindingAudit.cs")" = 59d6c82d7c45c33de558db7a1e131b1fcc83fb11
+          test "$(git hash-object "$n/RaftProofOriginalTraffic.cs")" = b616bbae7f2163daf05af163bc6697305c5f4b48
+          test "$(git hash-object "$n/RaftProofOriginalBindingProbe.cs")" = c8c90a36429d42271573ac98b5e64191669a5073
+          test "$(git hash-object "$n/stage_router_probe.py")" = 2a482fd8cfde409b974b6c66bd66a8ba45c12e3f
+          test "$(git hash-object "$n/binding_gate.py")" = 69c1f15cae50caa469a0f0f782ded72223ea0716
+          test "$(git hash-object "$n/continuous_runtime.py")" = cfc3ed1ff9276464273dc2dfb59b0de59ffcdd2a
+          test "$(git hash-object "$n/private_original_continuous_audit.py")" = 51847a4927ae75d25ffa853060edd87f45a09e26
+          test "$(git hash-object android-port/Runtime/Platform/AndroidTouchPointer.cs)" = a7ec3b2951c6f6796f2724bab3150bc5a55cef3f
+          test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$n/binding_gate.py" --self-test)" = 'RAFT_ORIGINAL_BINDING_SELF_TEST cases=18'
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$n/continuous_runtime.py" self-test
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/$d" python3 -B "$n/private_original_continuous_audit.py" --self-test
+          python3 -B "$n/stage_router_probe.py" --self-test android-port/Runtime/Platform/AndroidTouchPointer.cs
+          python3 -B "$p/editor_diagnostics.py" --self-test
+          bash -n "$p/private_canary_editor.sh"
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-source-49095397531-1.json').read_text())
+          assert q['run_id']==49095397531 and q['job_id']==151021127692 and q['conclusion']=='success'
+          assert len(q['main_steps'])==32 and all(s['conclusion']=='success' for s in q['main_steps'])
+          p=Path('clients/IN_GAME_PROOF')
+          e=json.loads((p/'module-metadata-49121338267-1.json').read_text())
+          r=json.loads((p/'module-runtime-49122350630-1.json').read_text())
+          assert e['conclusion']=='success' and e['receipt']['admitted'] and e['receipt']['ordered_exact_controls']==10
+          assert r['conclusion']=='success' and r['markers']['UNITY_SOURCE_COMPARISON'][0]['comparison_pass']
+          assert not r['original_game'] and not r['process_execution_verified']
+          o=json.loads((p/'original-module-inventory-49124426504-1.json').read_text())
+          m=o['markers']['RAFT_ORIGINAL_MODULE_INVENTORY']
+          assert (o['run_id'],o['job_id'],o['conclusion'])==(49124426504,151112836439,'success')
+          assert m['admitted'] and m['summary']==dict(menu_scenes=1,modules=2,scenes=40,systems=2)
+          assert m['menu_static_active_candidate_count']==0
+          assert all(x['lineage']=='OTHER_BASE' and x['module_origin']=='OTHER_ASSEMBLY' and x['status']=='EXACT_VIRTUAL_SLOT' for x in m['module_rows'])
+          assert not m['live_current_verified'] and not m['process_execution_verified']
+          f=json.loads((p/'input-system-action-49138080376-1.json').read_text())
+          assert f['conclusion']=='failure' and not f['receipt']['editor_exit_zero'] and f['receipt']['observed_control_count']==0
+          assert not f['interpretation']['root_cause_confirmed']
+          f2=json.loads((p/'input-system-action-49139153323-1.json').read_text())
+          d=f2['markers']['RAFT_INPUT_ACTION_FAILURE_DIAGNOSTIC']
+          assert f2['run_id']==49139153323 and f2['conclusion']=='failure'
+          assert d['authored_compiler_locations']==[dict(code='CS0104',column=21,count=2,known_symbols=['PackageInfo'],line=32,source='PROBE')]
+          b=json.loads((p/'actual-input-traffic-49148887491-1.json').read_text())
+          t,m=b['markers']['RAFT_INDEPENDENT_ORIGINAL_TRAFFIC_RUNTIME']
+          assert b['conclusion']=='success' and b['run_id']==49148887491
+          assert t['trial']=='touch' and t['source_raw_delta']['raw']==2 and t['action_observation_admitted'] and not t['source_press_release_observed']
+          assert m['trial']=='mouse' and m['source_raw_delta']['raw']==0
+          assert not b['interpretation']['cause_confirmed']
+          a=json.loads((p/'input-system-action-49140226277-1.json').read_text())
+          assert a['conclusion']=='success' and a['run_id']==49140226277
+          print('RAFT_BINDING_PREFLIGHT_PRIOR original_callback_boundary=true host_controls=18 router_patch_exact=true original_rebuild=false')
+          PY
+      - name: Prepare authored editor-only project and pinned private wrapper
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p proof-canary/Assets/Editor proof-canary/ProjectSettings proof-canary/Packages proof-native-private "$RUNNER_TEMP/module-safe"
+          printf 'm_EditorVersion: 2021.3.45f2\n' > proof-canary/ProjectSettings/ProjectVersion.txt
+          printf '{"dependencies":{"com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > proof-canary/Packages/manifest.json
+          p=clients/IN_GAME_PROOF/touch-menu
+          n="$p/original-input-binding"
+          cp "$p/module-process-audit/RaftProofModuleProcessAudit.cs" "$p/input-system-action-audit/RaftProofInputSystemActionAudit.cs" "$p/input-system-traffic/RaftProofInputSystemTraffic.cs" "$n/RaftProofOriginalBindingAudit.cs" "$n/RaftProofOriginalTraffic.cs" "$n/RaftProofOriginalBindingProbe.cs" proof-canary/Assets/Editor/
+          test "$(find proof-canary/Assets/Editor -type f -name '*.cs' | wc -l)" = 6
+          printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
+          cp proof-native-private/installed.json proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/module-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/module-docker"
+          cp clients/IN_GAME_PROOF/private_canary_editor.sh "$RUNNER_TEMP/module-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/module-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-module:local "$RUNNER_TEMP/module-docker" > "$RUNNER_TEMP/module-image-build.log" 2>&1
+      - name: Execute authored Input System action metadata controls only
+        id: editor
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-module:local
+          projectPath: proof-canary
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Require exact package, eighteen authored controls and paired binding metadata
+        if: always() && (steps.editor.outcome == 'success' || steps.editor.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-canary
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/module-safe/editor-diagnostics.json"
+          python3 -B - <<'PY'
+          import os,json,re,collections,sys
+          sys.path.insert(0,'clients/IN_GAME_PROOF/touch-menu/original-input-binding')
+          from binding_gate import DEVICE
+          from pathlib import Path
+          from clients.IN_GAME_PROOF.editor_diagnostics import bounded_lines
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          p=Path('proof-native-private')
+          # Retain only authored fixed markers; classify other lines without exporting them.
+          log=[]; hints=collections.Counter(); compiler=collections.Counter()
+          files={'RaftProofInputSystemActionAudit.cs':'AUDIT','RaftProofOriginalBindingProbe.cs':'PROBE','RaftProofModuleProcessAudit.cs':'CLASSIFIER','RaftProofOriginalTraffic.cs':'TRAFFIC','RaftProofInputSystemTraffic.cs':'OBSERVER','RaftProofOriginalBindingAudit.cs':'BINDING'}
+          symbols=('InputSystemUIInputModule','InputActionReference','InputActionAsset','InputControl','Touchscreen','TouchControl','PackageInfo','FindForAssembly','AddDevice','AddAction','AddBinding','activeControl','primaryTouch','press','position','added','Mouse','devices','bindingMask','ReadOnlyArray','native','enabled','DeviceScope','InputBinding')
+          patterns={'input_backend_prompt':r'(?i)native platform backends.*(?:not enabled|disabled)|enable the input system.*(?:restart|editor)|active input handling.*(?:restart|not enabled)',
+                    'restart_requested':r'(?i)restart (?:the )?unity|restart (?:the )?editor|editor needs to restart',
+                    'package_input_system_error':r'(?i)(?:com\.unity\.inputsystem|unity\.inputsystem).*(?:error|failed|cannot|not found)|(?:error|failed|cannot|not found).*com\.unity\.inputsystem'}
+          for f in (p/'editor.log',p/'editor-stdout.log'):
+              if not f.is_file():continue
+              for raw in bounded_lines(f):
+                  if len(raw)>1048576:continue
+                  line=raw.rstrip('\r\n')
+                  if f.name=='editor.log' and line.startswith(('RAFT_INPUT_ACTION_CONTROL ','RAFT_INPUT_ACTION_PACKAGE ','RAFT_INPUT_ACTION_COMPLETE ','RAFT_PROOF_BINDING_DEVICE ','RAFT_PROOF_BINDING_UNAVAILABLE ')):
+                      if len(log)<64:log.append(line)
+                      else:hints['marker_overflow']+=1
+                  for name,pattern in patterns.items():
+                      if re.search(pattern,line):hints[name]+=1
+                  m=re.search(r'\berror\s+(CS[0-9]{4})\b',line)
+                  if not m:continue
+                  for filename,label in files.items():
+                      loc=re.search(re.escape(filename)+r'\(([0-9]{1,5}),([0-9]{1,5})\)',line)
+                      if loc:
+                          syms=[v for v in symbols if re.search(r'\b'+re.escape(v)+r'\b',line)]
+                          if len(compiler)<64:compiler[(label,int(loc[1]),int(loc[2]),m[1],','.join(syms))]+=1
+                          break
+          diagnostic=dict(run_id=run,fixture_only=True,signals=dict(hints),authored_compiler_locations=[dict(source=k[0],line=k[1],column=k[2],code=k[3],known_symbols=k[4].split(',') if k[4] else [],count=v) for k,v in sorted(compiler.items())],raw_log_exported=False,cause_confirmed=False)
+          print('RAFT_BINDING_PREFLIGHT_FAILURE_DIAGNOSTIC '+json.dumps(diagnostic,sort_keys=True))
+          (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'failure-diagnostic.json').write_text(json.dumps(diagnostic,sort_keys=True)+'\n')
+          exit_code=(p/'editor-exit-code').read_text().strip() if (p/'editor-exit-code').is_file() else ''
+          labels=['MISSING_REFERENCE','MISSING_SOURCE','MISSING_MODULE','DISABLED_POINT','MOUSE_POINT','MOUSE_CLICK','TOUCH_POINT','TOUCH_CLICK','WRONG_DELTA','WRONG_RIGHT','OTHER_DEVICE','DISABLED_CLICK','SCOPE_MISSING','SCOPE_INCLUDED','SCOPE_MAP_EXCLUDED','SCOPE_ASSET_EXCLUDED','SCOPE_MASKS','FINAL_DEVICE_PAIR']
+          rows=[x for x in log if x.startswith('RAFT_INPUT_ACTION_CONTROL ')]
+          want=['RAFT_INPUT_ACTION_CONTROL run='+run+' case='+label+' admitted=true' for label in labels]
+          n=0
+          for a,b in zip(rows,want):
+              if a!=b:break
+              n+=1
+          package=[x for x in log if x.startswith('RAFT_INPUT_ACTION_PACKAGE ')]
+          package_exact=package==['RAFT_INPUT_ACTION_PACKAGE run='+run+' exact_package=true exact_virtual_slot=true']
+          complete=[x for x in log if x.startswith('RAFT_INPUT_ACTION_COMPLETE ')]
+          marker='RAFT_INPUT_ACTION_COMPLETE run='+run+' cases=18 authored_devices=true event_injected=false process_invoked=false original_game=false'
+          receipt=dict(run_id=run,fixture_only=True,editor_only=True,original_game=False,android_runtime=False,
+              package_version='1.7.0' if package_exact else None,package_exact=package_exact,
+              ordered_exact_controls=n,observed_control_count=len(rows),
+              complete_exact=complete==[marker],editor_exit_zero=exit_code=='0',
+              event_injected=False if complete==[marker] else None,
+              process_invoked=False if complete==[marker] else None,
+              original_live_module_verified=False,original_menu_repair_verified=False,white_mesh_repair_verified=False)
+          pair=[DEVICE.fullmatch(x) for x in log if x.startswith('RAFT_PROOF_BINDING_')]
+          pair_exact=len(pair)==2 and all(pair)
+          if pair_exact:
+              for m,action in zip(pair,('POINT','CLICK')):
+                  v=m.groups()
+                  pair_exact=pair_exact and v[:6]==(run,'1','TOUCHSCREEN',action,'true','true') and v[7:15]==('2','0','true','2','0','OBSERVED','PASS_THROUGH','true')
+                  pair_exact=pair_exact and 1<=int(v[18])<=int(v[17])<=int(v[16])<=256 and 1<=int(v[15])<=256 and v[19:]==('false','INCLUDED','INCLUDED','false','false','false')
+          receipt.update(binding_pair_exact=bool(pair_exact),binding_pair_rows=len(pair),host_controls=18,router_patch_host_test=True,router_android_compiled=False)
+          receipt['admitted']=rows==want and not hints['marker_overflow'] and receipt['package_exact'] and receipt['complete_exact'] and receipt['editor_exit_zero'] and receipt['binding_pair_exact']
+          print('RAFT_BINDING_PREFLIGHT_RECEIPT '+json.dumps(receipt,sort_keys=True))
+          (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'metadata.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          assert receipt['admitted']
+          PY
+      - name: Publish only bounded authored metadata receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-original-binding-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/module-safe/metadata.json
+            ${{ runner.temp }}/module-safe/editor-diagnostics.json
+            ${{ runner.temp }}/module-safe/failure-diagnostic.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Delete private editor logs and authored temporary project
+        if: always()
+        run: sudo rm -rf proof-canary proof-native-private "$RUNNER_TEMP/module-safe" "$RUNNER_TEMP/module-docker" "$RUNNER_TEMP/module-image-pull.log" "$RUNNER_TEMP/module-image-build.log"
