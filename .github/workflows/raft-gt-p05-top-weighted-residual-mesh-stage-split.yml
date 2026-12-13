@@ -167,6 +167,7 @@ jobs:
           check_pin 'scripts/gt_p05_top_weighted_residual_mesh_visibility.py' '9143d4dc1910d21bd118a7a51597b0c4b32c4b9b'
           check_pin 'android-port/Experiments/GT/Editor/P05TopMeshVisibilityProbe.cs' 'cc7313b16a31211bec983a9544cd4b72b222e409'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-visibility-actual-49123945496.json' '7e84b5b0af78466bdf9a9a0b374c7f99345e8f3e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-stage-split-failed-49131385798.json' '362eb6d27fa7c0de35de37ede37649b46e0cde0e'
           python3 -B -m scripts.gt_p05_top_weighted_residual_mesh_stage_split selftest
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
@@ -420,7 +421,7 @@ jobs:
           rm -rf -- "$d" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original Raft "$RUNNER_TEMP/gt-p05-raw-candidate"
           rm -f -- "$RUNNER_TEMP/gt-p05-mesh-draw-stage-private.log"
           test ! -e "$d" && test ! -e zip2-original
-      - name: Draw original Mesh with automatic and explicit pass and state-only controls in isolated Vulkan Editor
+      - name: Draw original Mesh with explicit vertex and fragment diagnostic controls in isolated Vulkan Editor
         id: unity_import
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
         env:
@@ -563,6 +564,7 @@ jobs:
           assert s["source_renderer_meshfilter_material_join"] and s["same_export_material_and_mesh_trace"] and s["source_mesh_geometry_exact"] and s["source_asset_inventory_unchanged"]
           assert s["state_control_forwardbase_only"] and s["all_source_hlsl_blocks_identical"] and s["original_shader_unchanged"] and q["diagnostic_only"] and s["original_vertex_body_preserved"] and s["diagnostic_fragment_entry_only"] and s["reference_unity_clip_transform"] and q["fragment_varyings_may_be_optimized"]
           assert q["forwardbase_zero_three_lanes_verified"] and s["prior_tag_preflight_run"]==49122928476
+          assert s["source_stage_invariants_replayed"] and not s["previous_export_exact_asset_byte_identity_verified"] and set(s["previous_export_request_digest_equal"])=={"mesh_request","material_request"} and all(type(v) is bool for v in s["previous_export_request_digest_equal"].values())
           assert q["draw_count"]==42 and len(q["views"])==3 and q["staged_files_compared"]==22 and q["all_staged_files_unchanged"]
           expected={"a","b","a2","state","direct-a","direct-b","direct-b2","direct-state","direct-state2","vertex-marker","vertex-marker2","reference-marker","reference-marker2"}
           for i,r in enumerate(q["views"]):
