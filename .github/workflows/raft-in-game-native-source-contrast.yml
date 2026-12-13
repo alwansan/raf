@@ -711,6 +711,8 @@ jobs:
           d="$p/touch-menu/original-source-contrast"
           e="$p/touch-menu/input-source-explicit"
           test "$(git hash-object "$p/actual-49036196295.json")" = 8352831856321e10882c2f35221c9051c4d7a9dc
+          test "$(git hash-object "$p/actual-source-49068237102-1.json")" = 52ff6265295911a4b3ac7513a313213ac6a6f3c9
+          test "$(git hash-object "$p/source-frame-audit-49095325055-1.json")" = c1667e9be722d4469e14ee8e336f07b336ababa7
           test "$(git hash-object "$p/unity-source-contrast-49065800389-1.json")" = 194b637ffc6e68970d3f3b27dd03f1724987ebf8
           test "$(git hash-object "$p/input-source-explicit-49064803015-1.json")" = e8caf758f6883454a93bdb865e0b4aa419ee806f
           test "$(git hash-object "$e/AndroidManifest.xml")" = 51eab4f8b3b078b75e760c30c1910418fb0743de
@@ -720,11 +722,11 @@ jobs:
           test "$(git hash-object "$d/RaftProofOriginalSourceContrastEditor.cs")" = 527de0ec4a4532421220e2c51d5efac9fc4d023b
           test "$(git hash-object "$d/SourceInstrumentation.java")" = 35420190b90103e45d5966e609e338bd6bd7152d
           test "$(git hash-object "$d/continuous_runtime.py")" = 502935e998c9464475764ddb887db27a8c2e8f79
-          test "$(git hash-object "$d/source_gate.py")" = bf7a5763517de28ac9c4a0a08c1b11aecb4ae844
+          test "$(git hash-object "$d/source_gate.py")" = 0a8c8cd2a954518fa1dd16c4585accf8cf5655ee
           test "$(git hash-object "$d/private_original_touch_continuous.py")" = 80839ac6fa4eb680060d64db60babbab4551d1c5
           test "$(git hash-object "$d/private_original_continuous_audit.py")" = 68e6d62a9ed0f594f7b76debf3d99b7e85e988c6
           test "$(git hash-object "$d/private_guest_continuous.sh")" = 2bb91a9c42bf369cce39dedb0c4e92eba89ec590
-          test "$(git hash-object "$d/compare_cases.py")" = 3ba6564c24c7d502428fef4a31190e8852c34e13
+          test "$(git hash-object "$d/compare_cases.py")" = 6289b6fd874864848223f9894ca2b7dc776cff48
           test "$(git hash-object "$d/run_comparison.sh")" = 72d4eb3c37e6ba334b56f583d099a6ffef7b63f7
           bash -n "$d/private_guest_continuous.sh"
           bash -n "$d/run_comparison.sh"
@@ -732,8 +734,8 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/continuous_runtime.py" self-test
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/private_original_touch_continuous.py" --self-test
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/private_original_continuous_audit.py" --self-test
-          test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/source_gate.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_GATE_SELF_TEST cases=17'
-          test "$(python3 -B "$d/compare_cases.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_COMPARISON_SELF_TEST cases=12'
+          test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/source_gate.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_GATE_SELF_TEST cases=23'
+          test "$(python3 -B "$d/compare_cases.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_COMPARISON_SELF_TEST cases=15'
           python3 -B - <<'PY'
           import json
           from pathlib import Path
@@ -762,7 +764,22 @@ jobs:
               assert all(token not in s for token in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','Input.simulateMouseWithTouches=','Input.ResetInputAxes('))
           for name in ('private_original_touch_continuous.py','private_original_continuous_audit.py','source_gate.py','compare_cases.py'):
               compile((d/name).read_text(),name,'exec')
+          old=json.loads((p/'actual-source-49068237102-1.json').read_text())
+          assert (old['run_id'],old['job_id'],old['head_sha'],old['conclusion'])==(49068237102,150935503747,'dba118f5c7224728cc98c5e24cbd7897b357c8d2','failure')
+          t,m=old['markers']['ORIGINAL_SOURCE_RUNTIME']
+          assert t['source_witness_admitted'] and t['expected_unity_phases'] and t['receiver_entries']==0 and t['after_samples']==6 and not t['ui_state_changed']
+          assert not m['source_witness_admitted'] and m['malformed_count']==7 and m['unity_mouse_edges']==1 and m['android_source_transport_admitted']
+          assert not old['interpretation']['mouse_rejection_reason_confirmed']
+          frame=json.loads((p/'source-frame-audit-49095325055-1.json').read_text())
+          assert (frame['run_id'],frame['job_id'],frame['head_sha'],frame['conclusion'])==(49095325055,151020896207,'8e94d869b8cf94b9ca9458bd4b717e791ba3b6cd','success')
+          assert frame['source_controls']==23 and frame['comparison_controls']==15
+          replay=frame['replay']
+          assert replay['authored_records_only'] and replay['old_malformed']==7 and replay['old_mouse_edges']==1
+          assert replay['new_malformed']==0 and replay['new_mouse_edges']==2 and replay['new_after_samples']==6
+          assert replay['distinct_frame_claim_rejected'] and replay['missing_up_rejected'] and replay['regressing_frame_rejected'] and replay['distinct_frame_admitted']
+          assert not replay['original_mouse_rejection_cause_confirmed'] and not replay['original_game_tested']
           print('RAFT_ORIGINAL_SOURCE_HOST prior_actual_touch_no_effect=true unity_independent_mouse_admitted=true original_helper_scope_only_delta=true no_input_mutation=true')
+          print('RAFT_ORIGINAL_SOURCE_FRAME_HOST authored_replay_admitted=true same_frame_distinct_claim_separated=true prior_original_cause_unknown=true')
           PY
       - name: Require recorded actual original Vulkan census and corrected scope controls before source
         run: |
