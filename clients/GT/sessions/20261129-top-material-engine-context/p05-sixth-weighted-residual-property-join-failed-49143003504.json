@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "status": "FAILED_P05_SIXTH_MATERIAL_PROPERTY_STAGE_JOIN",
+  "run": 49143003504,
+  "job": 151172034242,
+  "head": "581d31543388db8bb8cc877a205e115d23a7e4ca",
+  "conclusion": "failure",
+  "failed_step": 3,
+  "failed_step_name": "Verify exact existing receipt, helper pins and authored negative controls",
+  "exit_code": 1,
+  "observed_last_control": "GT_P05_TOP_UNITY_CONTROLS_PASS",
+  "pin_mismatch_verified_from_exact_head": {
+    "path": "scripts/gt_p05_sixth_weighted_residual_native_original_name.py",
+    "workflow_expected_blob": "5724f8bf897f956dc3a4cc7fa6c04f9312962baf",
+    "actual_blob": "5cd81a67dabc8e643cb092d8a11963c00bf7bb5c"
+  },
+  "failure_scope": "A confirmed stale pin in the workflow preflight is sufficient to fail its set -e guard; the log did not identify the specific comparison. Source checkout, replay, independent property audit and upload skipped.",
+  "artifact": null,
+  "cleanup_pass": true,
+  "runner_run": 49143003328,
+  "plan_run": 49143003425,
+  "source_property_join_observed": false,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
