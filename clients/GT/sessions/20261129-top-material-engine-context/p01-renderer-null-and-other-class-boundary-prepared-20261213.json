@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P01_RENDERER_NULL_AND_OTHER_CLASS_BOUNDARY",
+  "base": "f3d814f572ba39b47d117a3f41e7f4e4d066f5b2",
+  "prior_fanout_run": 49074567054,
+  "parallel_weighted_export_run": 49075483588,
+  "parallel_job": 150961768775,
+  "scope": "Replay source graph and prior six-class slot counts; classify original 881 nulls (729 scene) by class, all-null/mixed, serialized enabled and exact local GameObject active flag; classify one unresolved shader alias, inspect 5972 previously excluded Renderer headers for typed actual material fields; distinguish missing fields, schema, decode and actual pointers; source-only, no runtime or defects inferred.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
