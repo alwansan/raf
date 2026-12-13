@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-13",
+  "conclusion": "success",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "log_canonical_matches_local_archive": true,
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "status": "ACTUAL_P01_RENDERER_NULL_AND_OTHER_CLASS_BOUNDARY",
+  "run": 49077089717,
+  "job": 150963467758,
+  "head": "dde715a4165688558c7edd9463ca0ac72f687538",
+  "artifact": 16660776151,
+  "artifact_bytes": 1083,
+  "artifact_sha256": "6f4a2ecb1760d5c5279105e3dee2a1ace70ed07066516e8309f1400796e1b8f9",
+  "canonical_observed_json_digest": "sha256:a5aa47ec19bf2b599b0026fafb0c90aa541e6ddec3c6e4e2bb3d48774f73d4d7",
+  "observed": {
+    "XAPK": false,
+    "active_in_hierarchy_or_runtime_draw_verified": false,
+    "device": false,
+    "export_pointer_retention_verified": false,
+    "game": false,
+    "original_identifiers_published": false,
+    "original_owner_scope": 82,
+    "original_payloads_published": false,
+    "original_scene_scope": 40,
+    "original_source_unchanged": true,
+    "prior_six_class_slot_replay_exact": true,
+    "production": false,
+    "scopes": {
+      "all_40_scenes": {
+        "other_renderer_field_states": {
+          "BillboardRenderer": {
+            "array": 65
+          },
+          "CanvasRenderer": {
+            "no_serialized_material_field": 4374
+          }
+        },
+        "other_renderer_headers": 4439,
+        "other_renderer_slot_states": {
+          "BillboardRenderer": {
+            "null_material": 65
+          }
+        },
+        "six_class_renderer_classes": {
+          "LineRenderer": 17,
+          "MeshRenderer": 174338,
+          "ParticleSystemRenderer": 1687,
+          "SkinnedMeshRenderer": 122,
+          "SpriteRenderer": 25
+        },
+        "six_class_slot_states": {
+          "exact_shader_pointer": 191116,
+          "null_material": 729
+        },
+        "source_null_slot_roles_by_class": {
+          "MeshRenderer": {
+            "all_null/false/local_gameobject/true": 1,
+            "all_null/true/local_gameobject/false": 33,
+            "all_null/true/local_gameobject/true": 1
+          },
+          "ParticleSystemRenderer": {
+            "mixed/false/local_gameobject/true": 3,
+            "mixed/true/local_gameobject/false": 48,
+            "mixed/true/local_gameobject/true": 643
+          }
+        },
+        "source_renderers_with_null_slots_by_class": {
+          "MeshRenderer": 35,
+          "ParticleSystemRenderer": 694
+        },
+        "unresolved_shader_slot_classes": {}
+      },
+      "all_original_owners": {
+        "other_renderer_field_states": {
+          "BillboardRenderer": {
+            "array": 65
+          },
+          "CanvasRenderer": {
+            "no_serialized_material_field": 5907
+          }
+        },
+        "other_renderer_headers": 5972,
+        "other_renderer_slot_states": {
+          "BillboardRenderer": {
+            "null_material": 65
+          }
+        },
+        "six_class_renderer_classes": {
+          "LineRenderer": 18,
+          "MeshRenderer": 176432,
+          "ParticleSystemRenderer": 2141,
+          "SkinnedMeshRenderer": 363,
+          "SpriteRenderer": 25,
+          "TrailRenderer": 3
+        },
+        "six_class_slot_states": {
+          "exact_shader_pointer": 194292,
+          "null_material": 881,
+          "unresolved_material_shader": 1
+        },
+        "source_null_slot_roles_by_class": {
+          "MeshRenderer": {
+            "all_null/false/local_gameobject/true": 1,
+            "all_null/true/local_gameobject/false": 35,
+            "all_null/true/local_gameobject/true": 2
+          },
+          "ParticleSystemRenderer": {
+            "mixed/false/local_gameobject/true": 3,
+            "mixed/true/local_gameobject/false": 55,
+            "mixed/true/local_gameobject/true": 770
+          },
+          "SkinnedMeshRenderer": {
+            "all_null/true/local_gameobject/false": 15
+          }
+        },
+        "source_renderers_with_null_slots_by_class": {
+          "MeshRenderer": 38,
+          "ParticleSystemRenderer": 828,
+          "SkinnedMeshRenderer": 15
+        },
+        "unresolved_shader_slot_classes": {
+          "MeshRenderer/name_only_candidate_shader_object": 1
+        }
+      },
+      "non_scene_owners": {
+        "other_renderer_field_states": {
+          "CanvasRenderer": {
+            "no_serialized_material_field": 1533
+          }
+        },
+        "other_renderer_headers": 1533,
+        "other_renderer_slot_states": {},
+        "six_class_renderer_classes": {
+          "LineRenderer": 1,
+          "MeshRenderer": 2094,
+          "ParticleSystemRenderer": 454,
+          "SkinnedMeshRenderer": 241,
+          "TrailRenderer": 3
+        },
+        "six_class_slot_states": {
+          "exact_shader_pointer": 3176,
+          "null_material": 152,
+          "unresolved_material_shader": 1
+        },
+        "source_null_slot_roles_by_class": {
+          "MeshRenderer": {
+            "all_null/true/local_gameobject/false": 2,
+            "all_null/true/local_gameobject/true": 1
+          },
+          "ParticleSystemRenderer": {
+            "mixed/true/local_gameobject/false": 7,
+            "mixed/true/local_gameobject/true": 127
+          },
+          "SkinnedMeshRenderer": {
+            "all_null/true/local_gameobject/false": 15
+          }
+        },
+        "source_renderers_with_null_slots_by_class": {
+          "MeshRenderer": 3,
+          "ParticleSystemRenderer": 134,
+          "SkinnedMeshRenderer": 15
+        },
+        "unresolved_shader_slot_classes": {
+          "MeshRenderer/name_only_candidate_shader_object": 1
+        }
+      }
+    },
+    "source_graph_replay_exact": true,
+    "source_nulls_classified_as_defects": false,
+    "source_only": true,
+    "source_owner_files": 85,
+    "status": "OBSERVED_P01_RENDERER_NULL_AND_OTHER_CLASS_BOUNDARY",
+    "unity_executed": false
+  },
+  "source_only": true,
+  "runner_guard": 49077089731,
+  "plan_guard": 49077089642
+}

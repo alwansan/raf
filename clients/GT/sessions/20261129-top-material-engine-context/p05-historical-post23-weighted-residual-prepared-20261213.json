@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_HISTORICAL_POST23_WEIGHTED_RESIDUAL_CANDIDATES",
+  "base": "dde715a4165688558c7edd9463ca0ac72f687538",
+  "prior_fanout_run": 49074567054,
+  "prior_raw_exact_run": 49075483588,
+  "historical_run": 43929698985,
+  "historical_artifact": 14264742322,
+  "historical_dummy_materials": 98,
+  "historical_dummy_guids": 37,
+  "historical_name_digest_groups": 35,
+  "scope": "Pinned archived historical post23 quality+summary member bytes; exact current original source graph and all source Renderer weights replay; anonymous residual name groups uniquely matched or ambiguous/missing; corroborate material weight and unique raw anonymous shape only, no GUID/name identity promotion; rank source slot impact for candidate recovery. Historical state, not a new postrestorer count.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
