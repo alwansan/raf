@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_FOURTH_WEIGHTED_RESIDUAL_NATIVE_ORIGINAL_NAME",
+  "base": "b088cd53bd2a08c1bd9744c6d46a93fed7281cd8",
+  "prior_run": 49128274879,
+  "prior_receipt_blob": "8713e4ed0c86372c0f8442464814fbc1f5edeac9",
+  "expected": {
+    "source_scene_slots": 107,
+    "source_all_owner_slots": 107,
+    "source_material_documents": 5,
+    "source_stage_slots": 74,
+    "source_unique_programs": 58,
+    "exact_pairs": 33,
+    "projected_pairs": 8,
+    "routes_by_pass": [
+      16,
+      13,
+      8,
+      4
+    ],
+    "candidate_combined_entrypoints": 82,
+    "observed_keyword_universe_sizes": [
+      5,
+      9,
+      3,
+      3
+    ]
+  },
+  "helper_pins": 78,
+  "scope": "Exact replay of fourth source translation and named pairs, original parsed ShaderLab declarations and raster state, native public keyword masks only after strict admission or authenticated constant-bit projection, original name versus neutral explicit control using the same source-derived bodies. Isolated Unity 2021.3.45f2 Android Vulkan asset bundles, independently compare per-pass routes and debug-stripped module sets. No original runtime keyword mapping, original sharing, same-export GUID, material admission or visual proof. No player or full export.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
