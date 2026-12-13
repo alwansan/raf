@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_FIFTH_WEIGHTED_RESIDUAL_TRANSLATION_ROUTES",
+  "base": "c3097190bcc86a1699732310d255aa71c568d958",
+  "prior_property_run": 49130247069,
+  "prior_property_receipt_blob": "029c2ad1a70c108dd7a978bb04cbbb3cfb39dc4f",
+  "historical_priority_run": 49078007504,
+  "expected": {
+    "rank": 5,
+    "source_scene_slots": 75,
+    "source_all_owner_slots": 76,
+    "source_material_documents": 4,
+    "source_passes": 4,
+    "source_stage_slots": 60,
+    "original_name_candidates": 1,
+    "anonymous_raw_shape_matches": 1
+  },
+  "helper_pins": 38,
+  "scope": "Independent source-only exact historical priority replay. Select fifth candidate disjoint from first four by original name, weights and raw shape; authenticate immutable owners and actual stage counts. Translate deduplicated original DXBC and validate Vulkan 1.1/HLSL roundtrip, exact pair/orphan signature and metadata/raw inventory audit without assuming route counts or unique-program population. Reuse prior translator with scoped 4-pass/60-slot guards only. No Unity, full export, runtime, production, game, device or XAPK. Separate concurrency group; no cancellation of active/pending shared full-export runs.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
