@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_FRAGMENT_OUTPUT_CONTRACT",
+  "base": "93d386154adc7c313157d79215787af7b15a4285",
+  "prior_discard_run": 49161164139,
+  "prior_discard_receipt_blob": "3b0272c5400403abaf2c30f25d53ebaeb56f4539",
+  "prior_termination_run": 49146351807,
+  "helper_pins": 50,
+  "expected_routes": 16,
+  "scope": "Exact prior source/termination replay; validate byte-exact original and discard bypass from actual prior full-export run; compile the same marker fragment and bypass privately with host Vulkan1.1 compiler, inspect original translated/raw/named/bypass/marker output locations, built-ins, execution modes, scalar/vector shapes and direct/derived output stores. Distinguish static output interface from actual values/execution; no Unity, full export, runtime proof or shader installation.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
