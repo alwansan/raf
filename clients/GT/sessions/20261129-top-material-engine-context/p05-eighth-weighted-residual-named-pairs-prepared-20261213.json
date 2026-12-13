@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_EIGHTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "base": "ce3f77bca9932ebd0b6745d9db4233749b3d02b9",
+  "prior_translation_run": 49152565048,
+  "prior_receipt_blob": "6b019fafce043d34d3a2a24de8affeb1a0e00b16",
+  "expected": {
+    "rank": 8,
+    "source_materials": 4,
+    "scene_slots": 27,
+    "all_owner_slots": 32,
+    "source_stage_slots": 74,
+    "source_unique_programs": 58,
+    "decoded_parameter_blobs": 43,
+    "exact_pairs": 33,
+    "candidate_only_projected_pairs": 8,
+    "combined_entrypoints": 82,
+    "source_pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred",
+      "ShadowCaster"
+    ]
+  },
+  "helper_pins": 55,
+  "scope": "Reproduce exact prior source and route report; authenticate all private program files against original byte identity, retain original resource names and constant buffer metadata, compile each exact and candidate-only projected pair and independently reconcile the outcomes. No assumption of missing original fragment recovery, distinct projected fragment count, native runtime binding or Unity parity. Bounded anonymous report and cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
