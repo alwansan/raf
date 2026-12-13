@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SECOND_WEIGHTED_RESIDUAL_SAME_EXPORT_MATERIAL",
+  "base": "780086a391703d3af7cf3966936ed3b21590403e",
+  "prior_named_pairs_run": 49099509564,
+  "prior_weighted_export_run": 49075483588,
+  "expected_material_documents": 5,
+  "expected_scene_slots": 1772,
+  "expected_all_owner_slots": 1772,
+  "expected_exact_pairs_by_pass": [
+    8,
+    13,
+    8,
+    4
+  ],
+  "expected_orphan_vertices_by_pass": [
+    8,
+    0,
+    0,
+    0
+  ],
+  "scope": "Fresh authenticated full raw export; exact source pointer trace and YAML joins, serialized material keyword and disabled pass lanes. Not runtime keyword state.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
