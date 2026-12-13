@@ -23,6 +23,8 @@ public final class SourceInstrumentation extends Instrumentation {
     @Override public void onStart() {
         Bundle out=new Bundle();
         boolean down=false,up=false,scope=false;
+        int scopeSamples=0,emptyRoots=0,otherRoots=0;
+        String stage="ARGUMENTS",failure="NONE";
         try {
             if(args==null)throw new IllegalStateException();
             String run=args.getString("run"),trial=args.getString("trial");
@@ -31,15 +33,28 @@ public final class SourceInstrumentation extends Instrumentation {
             String sx=args.getString("x"),sy=args.getString("y");
             if(sx==null || sy==null || !sx.matches("[1-9][0-9]{0,3}") || !sy.matches("[1-9][0-9]{0,3}"))throw new IllegalStateException();
             int x=Integer.parseInt(sx),y=Integer.parseInt(sy);
+            stage="AUTOMATION";
             UiAutomation ui=getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
             if(ui==null)throw new IllegalStateException();
-            AccessibilityNodeInfo root=ui.getRootInActiveWindow();
-            try {
-                scope=root!=null && TARGET.contentEquals(root.getPackageName());
-            } finally {
-                if(root!=null)root.recycle();
+            stage="SCOPE";
+            // Accessibility startup can lag the first clean launch. Poll only
+            // before sending anything; no fallback package and no injection retry.
+            long deadline=SystemClock.uptimeMillis()+5000;
+            while(scopeSamples<25 && SystemClock.uptimeMillis()<deadline) {
+                scopeSamples++;
+                AccessibilityNodeInfo root=ui.getRootInActiveWindow();
+                try {
+                    if(root==null)emptyRoots++;
+                    else if(root.getPackageName()!=null && TARGET.contentEquals(root.getPackageName())) {
+                        scope=true;break;
+                    } else otherRoots++;
+                } finally {
+                    if(root!=null)root.recycle();
+                }
+                SystemClock.sleep(200);
             }
             if(!scope)throw new IllegalStateException();
+            stage="PREPARE";
             boolean mouse="mouse".equals(trial);
             MotionEvent.PointerProperties pp=new MotionEvent.PointerProperties();
             pp.id=0;
@@ -52,16 +67,28 @@ public final class SourceInstrumentation extends Instrumentation {
             long t=SystemClock.uptimeMillis();
             MotionEvent d=MotionEvent.obtain(t,t,MotionEvent.ACTION_DOWN,1,props,coords,0,
                 mouse?MotionEvent.BUTTON_PRIMARY:0,1f,1f,0,0,source,0);
+            stage="DOWN";
             try {down=ui.injectInputEvent(d,true);} finally {d.recycle();}
             if(!down)throw new IllegalStateException();
             SystemClock.sleep(100);
             pc.pressure=0f;
             MotionEvent u=MotionEvent.obtain(t,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,1,
                 props,coords,0,0,1f,1f,0,0,source,0);
+            stage="UP";
             try {up=ui.injectInputEvent(u,true);} finally {u.recycle();}
-        } catch(Exception ignored) {
-            // No retry and no raw exception, coordinate or device identity.
+            if(!up)throw new IllegalStateException();
+            stage="COMPLETE";
+        } catch(Exception e) {
+            // Only a bounded enum; no raw exception, coordinate or device identity.
+            failure=e instanceof SecurityException?"SECURITY":
+                    e instanceof IllegalStateException?"STATE":
+                    e instanceof IllegalArgumentException?"ARGUMENT":"OTHER";
         }
+        out.putString("stage",stage);
+        out.putString("failure",failure);
+        out.putString("scope_samples",Integer.toString(scopeSamples));
+        out.putString("empty_roots",Integer.toString(emptyRoots));
+        out.putString("other_roots",Integer.toString(otherRoots));
         out.putString("scope_exact",Boolean.toString(scope));
         out.putString("down_transport",Boolean.toString(down));
         out.putString("up_transport",Boolean.toString(up));
