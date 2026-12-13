@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SECOND_RAW_INSTALL_ABA",
+  "base": "659ae2383c3e1bab16bc94ede2669dbb477b4932",
+  "prior_original_name_run": 49112746319,
+  "prior_original_name_receipt_blob": "e31b6e7200999e66b24cc6d637ba40a31370a1e2",
+  "prior_same_export_run": 49100478626,
+  "parallel_rank1_mesh_run": 49110916373,
+  "parallel_rank1_mesh_status_at_observation": "in_progress_at_editor_draw",
+  "expected": {
+    "raw_material_documents": 1536,
+    "selected_original_materials": 5,
+    "source_scene_slots": 1772,
+    "source_all_owner_slots": 1772,
+    "raw_dummy_documents": [
+      786,
+      781,
+      786
+    ],
+    "raw_dummy_shader_roots": [
+      64,
+      63,
+      64
+    ],
+    "changed_asset_files": 1,
+    "pass_count": 4
+  },
+  "pins": 120,
+  "scope": "Private same-instance full raw export; exact prior rank-two material/Shader48 trace replay and exact previously Unity-compiled original-name candidate bytes. Reversible A/B/A with one shader body delta, all materials/metas and other assets byte-preserved, independent count and complete rollback. No postrestorer count or original Material editor import; original runtime selection and original ShadowCaster serialized bit identity unproved.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
