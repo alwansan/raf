@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ORIGINAL_ARRAY_SAMPLELEVEL_TAP_ORACLE",
+  "base": "2f6e3a04d4475e4cae9dd82543c9987bf83f22f3",
+  "workflow_blob": "9d3a0364384c38ca358fed9c9b34b30c74cbfb60",
+  "oracle_blob": "115fc067a700769885c6529396c16483e76756fd",
+  "editor_blob": "d132e581980f1bf35fe8fcfe5bb41f7b36bd3a7c",
+  "shader_blob": "f6a737ec82b82f1f6823d77735a1b93d38941302",
+  "concurrent_full_export": {
+    "run": 49053376202,
+    "job": 150887441989,
+    "head": "2f6e3a04d4475e4cae9dd82543c9987bf83f22f3",
+    "source_authentication_completed": true,
+    "export_completed": true,
+    "audit_in_progress_at_check": true,
+    "actual_full_tree_result_observed": false
+  },
+  "prior_actual_unity_load": 49048914238,
+  "prior_actual_material_import": 49050704587,
+  "prior_historical_array_program_recovery": 47360221991,
+  "prior_historical_flagged_material_draws": [
+    47439207743,
+    47446004571
+  ],
+  "prior_authored_sampler_gpu": 47367627765,
+  "planned": {
+    "arrays": 9,
+    "layers": 52,
+    "subresources": 572,
+    "source_bytes": 72702656,
+    "draws": 18,
+    "readbacks": 18,
+    "sample_cases_per_subresource": 8,
+    "samples": 4576,
+    "source_load_tap_occurrences": 36608,
+    "wrap_crossing_samples": 2288,
+    "fractional_lod_samples": 1040,
+    "private_readback_bytes": 1336192,
+    "authored_controls": 9
+  },
+  "scope": "Independent bounded Unity Editor software Vulkan diagnostic, same authenticated native arrays and strict V2 guard. Authored Texture2DArray.SampleLevel with actual imported sampler and companion Load taps; independently compute source-declared U/V wrap and point/bilinear/trilinear spatial/mip hypotheses from GPU Load tap floats, authenticate tap coordinates against original BC3 Pillow oracle and report prior quantized bounds separately; repeated full readback byte exact, unchanged source asset/meta snapshots and global quality. Report exact/1e-5/one-code comparison counts and competing hypotheses, not assert sampler numerical parity solely from workflow success. Explicit mip LOD only, no original shader program runtime, anisotropy or implicit derivatives/bias, no player, no physical device, no game/production/XAPK. New experiment parallel to existing full export; no duplicate full export. CI required.",
+  "actual_observed": false,
+  "local_new_controls_executed": false,
+  "ci_required": true,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
