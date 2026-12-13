@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_PRIOR_SAMPLER_ARCHIVE_LOCAL_VERIFICATION",
+  "scope": "Three downloaded safe ZIPs SHA256, CRC, canonical JSON member digests and exact canonical SHA256 equality to stored observed JSON and full-source input receipt verified. Historical receipts preserved.",
+  "archives": [
+    {
+      "artifact": 16650713632,
+      "zip_size": 1622,
+      "zip_sha256": "3d0cf9b4e6528180e6c64a5d58a58fdf0aaf0eae93c98733caca239132c92481",
+      "receipt": "p03-full-native-export-source-bound-b46-actual-49053376202.json",
+      "receipt_blob": "fed7dc8df1b5ae20c7eeb04c884e92cfdf19552f",
+      "members": {
+        "gt-p03-full-native-input-safe.json": "68aba70be0f93a46887659ad9219f826a67fe86782ab6e02671790b24d647db8",
+        "gt-p03-full-native-audit-safe.json": "64294954e8ccb13959bf1ae578616a8025c7911dbb824c5f9af02e04aa1de04b"
+      },
+      "archive_crc_verified": true,
+      "canonical_receipt_observed_exact": true
+    },
+    {
+      "artifact": 16651540796,
+      "zip_size": 3381,
+      "zip_sha256": "5df33016b3151c49b26991c0682058102e8c0f01a74885e8b944c4fd9bf38707",
+      "receipt": "p03-original-array-sampler-actual-49054287641.json",
+      "receipt_blob": "189e1a626c0bff775ade847cef2ae7538822b539",
+      "members": {
+        "gt-p03-native-stage-safe.json": "5de05cf913c9e7863d9f44c4e89450151171add4d72fb8906db3638d61d2a4a2",
+        "gt-p03-native-safe.json": "e847614880b9c65fdaef7de5860489d0951be164e605e71c3d8561fee0482988",
+        "gt-p03-contract-produce-safe.json": "2308e03e0aa0de5db97ad2b89f9605faedd046ea28c947c1cdaf01d03378b6c9",
+        "gt-p03-contract-stage-safe.json": "581d1e462443ac20110b1e39f756f7abd8e1a8946c1b24482d661679e2cec377",
+        "gt-p03-array-sampler-safe.json": "4b6c22a3dcfcd5afea352358aaeb00b381f096dd33f512e3c601c4360043e932"
+      },
+      "archive_crc_verified": true,
+      "canonical_receipt_observed_exact": true
+    },
+    {
+      "artifact": 16651442012,
+      "zip_size": 1860,
+      "zip_sha256": "639c13d1ba1590229c5097a0f203cb1b7da49881b0f5bcee7ab62d3a75aeaa73",
+      "receipt": "p03-sampler-state-calibration-actual-49055971667.json",
+      "receipt_blob": "c2470329babba783bf58270b2334de5a316481fd",
+      "members": {
+        "gt-p03-authored-sampler-safe.json": "1417b0ae52f839ae29527f0ca38754248580f4655cbaa7100d509975343c0045"
+      },
+      "archive_crc_verified": true,
+      "canonical_receipt_observed_exact": true
+    }
+  ],
+  "production": false,
+  "device": false,
+  "game": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ORIGINAL_QUALITY_MODE_PRECISION",
+  "base": "75cf12ae2f6f3c542e2f547daaa3803c896c4b69",
+  "prior_factorial": 49056709723,
+  "prior_original_serialized_quality": 48204153247,
+  "scope": "Same 9 original arrays and original diagnostic shader, unchanged per-texture settings, original baseline then Disable/Enable/ForceEnable and original restored. Preserve V2, exact original source, repeated/cross-arm Load bits and exact restoration. Compare baseline and Disable aggregates to factorial. Independently classify one-code residuals using exact rational bilinear weights and binary32 rounding cells; no threshold change or claim of filtering implementation. Serialized current ForceEnable but runtime selection unknown. No production policy.",
+  "planned": {
+    "arms": 5,
+    "draws": 90,
+    "samples_per_arm": 4576,
+    "taps_per_arm": 36608,
+    "private_readback_bytes": 6680960,
+    "new_controls": 10
+  },
+  "actual_observed": false,
+  "ci_required": true,
+  "production": false,
+  "device": false,
+  "game": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

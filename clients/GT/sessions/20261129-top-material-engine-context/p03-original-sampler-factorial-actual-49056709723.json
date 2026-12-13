@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_ORIGINAL_SAMPLER_FACTORIAL_CAUSAL_GLOBAL_ANISOTROPY_DIAGNOSTIC",
+  "run": 49056709723,
+  "job": 150898436745,
+  "head": "75cf12ae2f6f3c542e2f547daaa3803c896c4b69",
+  "artifact": 16651184699,
+  "artifact_zip_size": 3573,
+  "artifact_api_sha256": "0d83fd28b1e20cf8c2bc45bae0115e2e70de362bef263c3b2acf350b544f84ca",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "canonical_observed_json_digest": "8090112fe1881e8d38c0098f5dc211bb6533e41e0f83985eceb70bfd23faf3a6",
+  "archive_member_canonical_digests": {
+    "gt-p03-native-stage-safe.json": "5de05cf913c9e7863d9f44c4e89450151171add4d72fb8906db3638d61d2a4a2",
+    "gt-p03-native-safe.json": "e847614880b9c65fdaef7de5860489d0951be164e605e71c3d8561fee0482988",
+    "gt-p03-contract-produce-safe.json": "2308e03e0aa0de5db97ad2b89f9605faedd046ea28c947c1cdaf01d03378b6c9",
+    "gt-p03-contract-stage-safe.json": "581d1e462443ac20110b1e39f756f7abd8e1a8946c1b24482d661679e2cec377",
+    "gt-p03-original-factorial-safe.json": "8090112fe1881e8d38c0098f5dc211bb6533e41e0f83985eceb70bfd23faf3a6"
+  },
+  "observed": {
+    "XAPK": false,
+    "all_cross_arm_taps_bit_exact": true,
+    "all_repeats_bit_exact": true,
+    "authored_material_only": true,
+    "counts": {
+      "aniso_off": {
+        "distinct_intended_vs_alternative": 2193,
+        "exact": 1665,
+        "fractional_lod_samples": 1040,
+        "max_error_nanounits": 3921614,
+        "other_hypothesis_distinguished": 2043,
+        "point_tie_samples": 0,
+        "samples": 4576,
+        "within_one_code": 4558,
+        "within_strict": 3137,
+        "wrap_crossing_samples": 2288
+      },
+      "base": {
+        "distinct_intended_vs_alternative": 2193,
+        "exact": 145,
+        "fractional_lod_samples": 1040,
+        "max_error_nanounits": 1000000000,
+        "other_hypothesis_distinguished": 450,
+        "point_tie_samples": 0,
+        "samples": 4576,
+        "within_one_code": 2142,
+        "within_strict": 955,
+        "wrap_crossing_samples": 2288
+      },
+      "bias_zero": {
+        "distinct_intended_vs_alternative": 2193,
+        "exact": 145,
+        "fractional_lod_samples": 1040,
+        "max_error_nanounits": 1000000000,
+        "other_hypothesis_distinguished": 450,
+        "point_tie_samples": 0,
+        "samples": 4576,
+        "within_one_code": 2142,
+        "within_strict": 955,
+        "wrap_crossing_samples": 2288
+      },
+      "both": {
+        "distinct_intended_vs_alternative": 2193,
+        "exact": 1665,
+        "fractional_lod_samples": 1040,
+        "max_error_nanounits": 3921614,
+        "other_hypothesis_distinguished": 2043,
+        "point_tie_samples": 0,
+        "samples": 4576,
+        "within_one_code": 4558,
+        "within_strict": 3137,
+        "wrap_crossing_samples": 2288
+      },
+      "restored": {
+        "distinct_intended_vs_alternative": 2193,
+        "exact": 145,
+        "fractional_lod_samples": 1040,
+        "max_error_nanounits": 1000000000,
+        "other_hypothesis_distinguished": 450,
+        "point_tie_samples": 0,
+        "samples": 4576,
+        "within_one_code": 2142,
+        "within_strict": 955,
+        "wrap_crossing_samples": 2288
+      }
+    },
+    "device": false,
+    "editor": {
+      "arrays": 9,
+      "assetSnapshotsExact": true,
+      "bytesPerPixel": 16,
+      "draws": 90,
+      "failureType": "",
+      "gameRender": false,
+      "graphicsBackend": "Vulkan",
+      "layers": 52,
+      "linear": true,
+      "originalAnisoAboveOneArrays": 0,
+      "originalNonzeroBiasArrays": 0,
+      "originalQuality": 2,
+      "phase": "complete",
+      "physicalDevice": false,
+      "playerBuilt": false,
+      "postRestoreV2GuardPassed": true,
+      "privateReadbackBytes": 6680960,
+      "qualityUnchanged": true,
+      "readbacks": 90,
+      "restoredArrays": 9,
+      "samplerIdentityChecks": 90,
+      "settingsChecks": 45,
+      "shaderSupported": true,
+      "softwareVulkan": true,
+      "sourceBytes": 72702656,
+      "status": "OBSERVED_P03_UNITY_ORIGINAL_SAMPLER_FACTORIAL",
+      "subresources": 572,
+      "unityVersion": "2021.3.45f2",
+      "v2GuardPassed": true
+    },
+    "game": false,
+    "max_source_rgba8_error": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "one_code_denominator": 255,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_shader_execution_verified": false,
+    "paired_changes": {
+      "aniso_off": {
+        "all_taps_exact": 36608,
+        "changed_sample_bits": 4431,
+        "improved_one_code": 2416,
+        "improved_strict": 2182,
+        "regressed_one_code": 0,
+        "regressed_strict": 0,
+        "samples": 4576
+      },
+      "base": {
+        "all_taps_exact": 36608,
+        "changed_sample_bits": 0,
+        "improved_one_code": 0,
+        "improved_strict": 0,
+        "regressed_one_code": 0,
+        "regressed_strict": 0,
+        "samples": 4576
+      },
+      "bias_zero": {
+        "all_taps_exact": 36608,
+        "changed_sample_bits": 0,
+        "improved_one_code": 0,
+        "improved_strict": 0,
+        "regressed_one_code": 0,
+        "regressed_strict": 0,
+        "samples": 4576
+      },
+      "both": {
+        "all_taps_exact": 36608,
+        "changed_sample_bits": 4431,
+        "improved_one_code": 2416,
+        "improved_strict": 2182,
+        "regressed_one_code": 0,
+        "regressed_strict": 0,
+        "samples": 4576
+      },
+      "restored": {
+        "all_taps_exact": 36608,
+        "changed_sample_bits": 0,
+        "improved_one_code": 0,
+        "improved_strict": 0,
+        "regressed_one_code": 0,
+        "regressed_strict": 0,
+        "samples": 4576
+      }
+    },
+    "prior_baseline_aggregate_replay": {
+      "counts_exact": true,
+      "source_error_exact": true,
+      "source_taps_exact": true
+    },
+    "production": false,
+    "restored_readbacks_exact": 9,
+    "settings_population": {
+      "bias_nonzero=0,aniso_above_one=0": 9
+    },
+    "source_bounds_unchanged": true,
+    "source_load_taps": {
+      "alpha_outside_bound": 3,
+      "exact_rgba": 6876,
+      "rgb_outside_bound": 0,
+      "taps": 36608,
+      "unique_taps": 8944,
+      "within_prior_bound": 8941
+    },
+    "status": "OBSERVED_P03_ORIGINAL_SAMPLER_FACTORIAL",
+    "strata": {
+      "aniso_above_one": {
+        "aniso_off": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "base": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "bias_zero": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "both": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "restored": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        }
+      },
+      "aniso_one_or_less": {
+        "aniso_off": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 1665,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 3921614,
+          "other_hypothesis_distinguished": 2043,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 4558,
+          "within_strict": 3137,
+          "wrap_crossing_samples": 2288
+        },
+        "base": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 145,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 1000000000,
+          "other_hypothesis_distinguished": 450,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 2142,
+          "within_strict": 955,
+          "wrap_crossing_samples": 2288
+        },
+        "bias_zero": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 145,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 1000000000,
+          "other_hypothesis_distinguished": 450,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 2142,
+          "within_strict": 955,
+          "wrap_crossing_samples": 2288
+        },
+        "both": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 1665,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 3921614,
+          "other_hypothesis_distinguished": 2043,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 4558,
+          "within_strict": 3137,
+          "wrap_crossing_samples": 2288
+        },
+        "restored": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 145,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 1000000000,
+          "other_hypothesis_distinguished": 450,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 2142,
+          "within_strict": 955,
+          "wrap_crossing_samples": 2288
+        }
+      },
+      "bias_nonzero": {
+        "aniso_off": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "base": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "bias_zero": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "both": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        },
+        "restored": {
+          "distinct_intended_vs_alternative": 0,
+          "exact": 0,
+          "fractional_lod_samples": 0,
+          "max_error_nanounits": 0,
+          "other_hypothesis_distinguished": 0,
+          "point_tie_samples": 0,
+          "samples": 0,
+          "within_one_code": 0,
+          "within_strict": 0,
+          "wrap_crossing_samples": 0
+        }
+      },
+      "bias_zero": {
+        "aniso_off": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 1665,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 3921614,
+          "other_hypothesis_distinguished": 2043,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 4558,
+          "within_strict": 3137,
+          "wrap_crossing_samples": 2288
+        },
+        "base": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 145,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 1000000000,
+          "other_hypothesis_distinguished": 450,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 2142,
+          "within_strict": 955,
+          "wrap_crossing_samples": 2288
+        },
+        "bias_zero": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 145,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 1000000000,
+          "other_hypothesis_distinguished": 450,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 2142,
+          "within_strict": 955,
+          "wrap_crossing_samples": 2288
+        },
+        "both": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 1665,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 3921614,
+          "other_hypothesis_distinguished": 2043,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 4558,
+          "within_strict": 3137,
+          "wrap_crossing_samples": 2288
+        },
+        "restored": {
+          "distinct_intended_vs_alternative": 2193,
+          "exact": 145,
+          "fractional_lod_samples": 1040,
+          "max_error_nanounits": 1000000000,
+          "other_hypothesis_distinguished": 450,
+          "point_tie_samples": 0,
+          "samples": 4576,
+          "within_one_code": 2142,
+          "within_strict": 955,
+          "wrap_crossing_samples": 2288
+        }
+      }
+    },
+    "strict_float_tolerance": 0.00001,
+    "temporary_private_import_settings_only": true
+  },
+  "controls_passed": [
+    15,
+    11,
+    17,
+    9,
+    5
+  ],
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_run": 49056709677,
+  "plan_guard_run": 49056709824,
+  "isolated_global_aniso_effect_verified": true,
+  "production_policy_selected": false,
+  "original_runtime_quality_verified": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
