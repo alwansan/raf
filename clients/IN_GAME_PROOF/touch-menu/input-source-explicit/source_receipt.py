@@ -110,13 +110,37 @@ def explicit_tool(q):
 
 def transport_receipt(output):
     fields={}
+    rules=dict(scope_exact=r"true|false",down_transport=r"true|false",up_transport=r"true|false",
+        stage=r"ARGUMENTS|AUTOMATION|SCOPE|PREPARE|DOWN|UP|COMPLETE",
+        failure=r"NONE|SECURITY|STATE|ARGUMENT|OTHER",scope_samples=r"[0-9]{1,2}",
+        empty_roots=r"[0-9]{1,2}",other_roots=r"[0-9]{1,2}")
+    valid=True
     for line in output.splitlines():
         if not line.startswith("INSTRUMENTATION_RESULT: "):continue
-        m=re.fullmatch(r"INSTRUMENTATION_RESULT: (scope_exact|down_transport|up_transport)=(true|false)",line)
-        if not m or m[1] in fields:return False
-        fields[m[1]]=m[2]=="true"
+        m=re.fullmatch(r"INSTRUMENTATION_RESULT: ([a-z_]+)=(.*)",line)
+        if not m or m[1] in fields or m[1] not in rules or not re.fullmatch(rules[m[1]],m[2]):
+            valid=False;continue
+        fields[m[1]]=m[2]
     codes=re.findall(r"(?m)^INSTRUMENTATION_CODE: (-?\d+)\s*$",output)
-    return codes==["-1"] and fields==dict(scope_exact=True,down_transport=True,up_transport=True)
+    valid=bool(valid and set(fields)==set(rules) and codes in (["-1"],["0"]))
+    if not valid:return dict(receipt_valid=False,verified=False,stage="UNAVAILABLE")
+    for k in ("scope_exact","down_transport","up_transport"):fields[k]=fields[k]=="true"
+    for k in ("scope_samples","empty_roots","other_roots"):fields[k]=int(fields[k])
+    scope=fields["scope_exact"];down=fields["down_transport"];up=fields["up_transport"]
+    phase=fields["stage"];failure=fields["failure"];n=fields["scope_samples"]
+    valid=bool(0<=n<=25 and fields["empty_roots"]+fields["other_roots"]<=n
+        and (not scope or n>=1)
+        and (not down or scope) and (not up or down)
+        and (phase not in ("ARGUMENTS","AUTOMATION","SCOPE") or not(scope or down or up))
+        and (phase not in ("PREPARE","DOWN","UP","COMPLETE") or scope)
+        and (phase not in ("PREPARE","DOWN") or not(down or up))
+        and (phase!="UP" or (down and not up))
+        and (phase!="COMPLETE" or (scope and down and up and failure=="NONE"))
+        and (phase=="COMPLETE" or failure!="NONE")
+        and ((codes==["-1"])==(phase=="COMPLETE")))
+    if not valid:return dict(receipt_valid=False,verified=False,stage="INCONSISTENT")
+    fields.update(receipt_valid=True,verified=phase=="COMPLETE")
+    return fields
 
 def self_test():
     run="123-1";p=321;xy=(500,300)
@@ -156,12 +180,19 @@ def self_test():
     touch=good.replace("trial=mouse","trial=touch").replace("source=MOUSE","source=TOUCHSCREEN").replace("tool=MOUSE","tool=FINGER").replace("primary=true","primary=false")
     assert explicit_tool(classify(touch,run,"touch",p,xy))
     assert not explicit_tool(classify(touch.replace("tool=FINGER","tool=UNKNOWN"),run,"touch",p,xy))
-    transport="INSTRUMENTATION_RESULT: scope_exact=true\nINSTRUMENTATION_RESULT: down_transport=true\nINSTRUMENTATION_RESULT: up_transport=true\nINSTRUMENTATION_CODE: -1\n"
-    assert transport_receipt(transport)
-    assert not transport_receipt(transport.replace("up_transport=true","up_transport=false"))
-    assert not transport_receipt(transport.replace("CODE: -1","CODE: 0"))
-    assert not transport_receipt(transport+"INSTRUMENTATION_RESULT: scope_exact=true\n")
-    print("RAFT_SOURCE_FIXTURE_SELF_TEST cases=29")
+    transport="INSTRUMENTATION_RESULT: scope_exact=true\nINSTRUMENTATION_RESULT: down_transport=true\nINSTRUMENTATION_RESULT: up_transport=true\nINSTRUMENTATION_RESULT: stage=COMPLETE\nINSTRUMENTATION_RESULT: failure=NONE\nINSTRUMENTATION_RESULT: scope_samples=2\nINSTRUMENTATION_RESULT: empty_roots=1\nINSTRUMENTATION_RESULT: other_roots=0\nINSTRUMENTATION_CODE: -1\n"
+    assert transport_receipt(transport)["verified"]
+    assert not transport_receipt(transport.replace("up_transport=true","up_transport=false"))["verified"]
+    assert not transport_receipt(transport.replace("CODE: -1","CODE: 0"))["receipt_valid"]
+    assert not transport_receipt(transport+"INSTRUMENTATION_RESULT: scope_exact=true\n")["receipt_valid"]
+    scope_fail=transport.replace("scope_exact=true","scope_exact=false").replace("down_transport=true","down_transport=false").replace("up_transport=true","up_transport=false").replace("stage=COMPLETE","stage=SCOPE").replace("failure=NONE","failure=STATE").replace("CODE: -1","CODE: 0")
+    assert transport_receipt(scope_fail)["receipt_valid"] and not transport_receipt(scope_fail)["verified"]
+    assert not transport_receipt(transport.replace("scope_samples=2","scope_samples=26"))["receipt_valid"]
+    assert not transport_receipt(transport.replace("empty_roots=1","empty_roots=3"))["receipt_valid"]
+    assert not transport_receipt(scope_fail.replace("down_transport=false","down_transport=true"))["receipt_valid"]
+    assert not transport_receipt(scope_fail.replace("failure=STATE","failure=NONE"))["receipt_valid"]
+    assert not transport_receipt(transport.replace("stage=COMPLETE","stage=UP"))["receipt_valid"]
+    print("RAFT_SOURCE_FIXTURE_SELF_TEST cases=35")
 
 def adb(*args,timeout=20):
     p=subprocess.run(ADB+list(args),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
@@ -227,7 +258,8 @@ def trial(run,case,root):
     now=time.monotonic()
     response=adb("shell","am","instrument","-w","-e","run",run,"-e","trial",case,
                  "-e","x",str(point[0]),"-e","y",str(point[1]),INSTRUMENT,timeout=40)
-    transport_ok=transport_receipt(response)
+    transport=transport_receipt(response)
+    transport_ok=transport["verified"]
     after=adb("shell","dumpsys","input")
     elapsed=int((time.monotonic()-now)*1000)
     time.sleep(1.5)
@@ -236,7 +268,7 @@ def trial(run,case,root):
     q=classify(log,run,case,p,point)
     q.update(os_match(before,after,point,q["expected_source"],elapsed))
     q.update(run_id=run,pid_stable=stable,clean_start=True,dispatch_attempts=1,transport_exit_zero=True,
-        instrumentation_transport_verified=transport_ok,explicit_tool_and_button_state=explicit_tool(q),
+        instrumentation_transport_verified=transport_ok,instrumentation_receipt=transport,explicit_tool_and_button_state=explicit_tool(q),
         synthetic_source=True,fixture_only=True)
     # No raw log, coordinate, process identifier or device identity is published.
     (root/(case+".json")).write_text(json.dumps(q,sort_keys=True)+"\n")
