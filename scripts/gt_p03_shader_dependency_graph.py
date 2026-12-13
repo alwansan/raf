@@ -131,9 +131,9 @@ def supplemental_pointer(owner,ptr,tables,provider_types):
     if how!="external_owner_unresolved":
         return "outside_unresolved_external_scope_"+how
     raw=tables[owner][ptr[0]-1]
-    if not isinstance(raw,str) or not raw or "\\x00" in raw:
+    if not isinstance(raw,str) or not raw or "\x00" in raw:
         return "invalid_external_path"
-    value=raw.replace("\\\\","/")
+    value=raw.replace("\\","/")
     if value.startswith("/") or any(x in ("",".","..") for x in value.split("/")):
         return "invalid_external_path"
     exact=[p for p in SUPPLEMENTAL if value in (p,"Raft_Data/"+p)]
@@ -194,6 +194,8 @@ def selftest():
     pt={"level0":["Resources/unity default resources","library/unity default resources","Resources/UNITY DEFAULT RESOURCES","Resources/../unity default resources","unrelated","Raft_Data/Resources/unity default resources"]}
     for ptr,want in [((1,9),"exact_path_shader_object"),((1,10),"exact_path_nonshader_object"),((1,11),"exact_path_missing_path_id"),((2,9),"name_only_candidate_shader_object"),((3,9),"name_only_candidate_shader_object"),((4,9),"invalid_external_path"),((5,9),"other_unresolved_owner"),((6,9),"exact_path_shader_object"),((7,9),"outside_unresolved_external_scope_external_index_out_of_range"),((0,0),"outside_unresolved_external_scope_null")]:
         assert supplemental_pointer("level0",ptr,pt,ps)==want
+    for raw,want in [("Resources\\unity default resources","exact_path_shader_object"),("Resources/\x00unity default resources","invalid_external_path")]:
+        assert supplemental_pointer("level0",(1,9),{"level0":[raw]},ps)==want
     print("GT_P03_SHADER_DEPENDENCY_AUTHORED_CONTROLS_PASS")
     print("GT_P03_SUPPLEMENTAL_PROVIDER_CONTROLS_PASS")
 def actual(a,out):
