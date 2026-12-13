@@ -1,0 +1,2332 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_STAGE_INTERFACE",
+  "run": 49180302208,
+  "job": 151291318980,
+  "head": "e7fb5503b7a590448a5bc0ee6e411658cd4d6dab",
+  "conclusion": "success",
+  "artifact": 16703333047,
+  "artifact_zip_bytes": 1920,
+  "artifact_sha256": "3828cbb6f65d2f1472d25e559d833f57d65d01e5b3b6a17fd946ee998bb3620c",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49180302036,
+  "plan_run": 49180301992,
+  "observed": {
+    "XAPK": false,
+    "actual_fragment_execution_verified": false,
+    "device": false,
+    "exact_output_contract_replay": true,
+    "game": false,
+    "host_compiler_only": true,
+    "original_runtime_cause_verified": false,
+    "prior_alpha_order_run": 49179224894,
+    "production": false,
+    "rgb_value_equivalence_verified": false,
+    "rows": [
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 0
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 2,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 2,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 1
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": false,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 1,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 1,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": false,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 1,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 1,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 2
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 6,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 6,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 3
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 6,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 6
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 6,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 6,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 4
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": false,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 1,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 1,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": false,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 1,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 1,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 5
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 6
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 7
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 2,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 2,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 6,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 7,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 6
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 8
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 9
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 10
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 11
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 12
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": false,
+        "route_ordinal": 13
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 5,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 5
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 5,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 5,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 0,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 14
+      },
+      {
+        "fragment_input_populations": {
+          "discard_bypass_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "named_combined_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "original_translated": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "raw_hlsl_roundtrip": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 4,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 4
+          },
+          "visible_marker_host": {
+            "builtin_kinds": {},
+            "builtins": 0,
+            "duplicate_keys": 0,
+            "interface_variables": 0,
+            "overlapping_components": 0,
+            "unresolved": 0,
+            "user_locations": 0
+          }
+        },
+        "host_pairs": {
+          "discard_bypass_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "named_combined_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 4,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 4,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 4
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 1,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          },
+          "visible_marker_host": {
+            "all_decoded_fragment_locations_type_match": true,
+            "common_locations": 0,
+            "complete_scalar_vector_contract": true,
+            "fragment": {
+              "builtin_kinds": {},
+              "builtins": 0,
+              "duplicate_keys": 0,
+              "interface_variables": 0,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 0
+            },
+            "interpolation_decoration_differences": 0,
+            "missing_vertex_locations": 0,
+            "shape_mismatches": 0,
+            "unused_vertex_locations": 5,
+            "vertex": {
+              "builtin_kinds": {
+                "Position": 1
+              },
+              "builtins": 1,
+              "duplicate_keys": 0,
+              "interface_variables": 6,
+              "overlapping_components": 0,
+              "unresolved": 0,
+              "user_locations": 5
+            }
+          }
+        },
+        "host_vertex_interfaces_equal": true,
+        "named_bypass_fragment_interfaces_equal": true,
+        "original_roundtrip_fragment_interfaces_equal": false,
+        "projected": true,
+        "route_ordinal": 15
+      }
+    ],
+    "selected_runtime_route_verified": false,
+    "source_routes": 16,
+    "static_only": true,
+    "status": "OBSERVED_P05_TOP_STAGE_INTERFACE",
+    "unity_executed": false,
+    "unity_runtime_varying_mapping_verified": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
