@@ -138,7 +138,7 @@ def selftest():
     with patch(__name__+".verify_varyings",return_value=1):
         q,removed=choose(o,[p],["A","B"],d)
         assert q["vs"] is v and q["fs"] is f and removed=={1}
-        for bad in ([],[p,p],[dict(p,pass=1)],[dict(p,fs=dict(f,player_bucket=1))]):
+        for bad in ([],[p,p],[{**p,"pass":1}],[dict(p,fs=dict(f,player_bucket=1))]):
             try:choose(o,bad,["A","B"],d)
             except ValueError:pass
             else:raise AssertionError("ambiguous or wrong-scope projection")

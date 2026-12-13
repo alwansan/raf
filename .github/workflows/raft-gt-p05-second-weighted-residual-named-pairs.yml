@@ -32,6 +32,7 @@ jobs:
       - name: Verify exact existing receipt, helper pins and authored negative controls
         run: |
           set -euo pipefail
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_second_weighted_residual_named_pairs.py").read_text())'
           python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
           test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
           test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
@@ -64,7 +65,6 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_weighted_residual_translation.py)" = 109f5924b773a7c0dc441aa054316b2da2e377df
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-raw-install-actual-49092055701.json)" = 0a27b4efc703ffb2f906b45ecac6c97b913ce3d3
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-property-join-actual-49093056883.json)" = 60965abf26ef17f597e73aa5cbaadab367aa716b
-          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_second_weighted_residual_named_pairs.py").read_text())'
           test "$(git hash-object --no-filters -- scripts/gt_p05_second_weighted_residual_translation.py)" = 2e9641becde21be7924d10aa655e97c81e25540d
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-translation-actual-49094906931.json)" = 3af8acc396c419bd70ab218d3d851212337cc2c4
           test "$(git hash-object --no-filters -- scripts/a12_shader_parameter_decode.py)" = c057b630bfcab8d093ac77601b6e20d91215b20c
