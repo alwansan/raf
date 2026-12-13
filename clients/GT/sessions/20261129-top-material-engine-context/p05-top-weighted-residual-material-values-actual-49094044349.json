@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_SELECTED_MATERIAL_VALUE_AND_TEXTURE_TRACE",
+  "run": 49094044349,
+  "job": 151016818282,
+  "head": "faa1794336146d7a628c1a6974ef98d198688a61",
+  "conclusion": "success",
+  "artifact": 16668237280,
+  "artifact_zip_bytes": 1893,
+  "artifact_sha256": "e1798bcae71bd8d130651b4ffa07487a1d61d9d1f1dd933793aee75a16d7493a",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49094044295,
+  "plan_run": 49094044348,
+  "observed": {
+    "XAPK": false,
+    "anonymous_material_observations": [
+      {
+        "color": {
+          "compared": 4,
+          "export": 4,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 4
+        },
+        "float32": {
+          "compared": 29,
+          "export": 29,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 29
+        },
+        "int32": {
+          "compared": 0,
+          "export": 0,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 0
+        },
+        "texture_pointer_partition": {
+          "exact_external_trace_meta": 2,
+          "extra_slot": 0,
+          "null_exact": 1
+        },
+        "texture_uv": {
+          "compared": 3,
+          "export": 3,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 3
+        }
+      },
+      {
+        "color": {
+          "compared": 4,
+          "export": 4,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 4
+        },
+        "float32": {
+          "compared": 29,
+          "export": 29,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 29
+        },
+        "int32": {
+          "compared": 0,
+          "export": 0,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 0
+        },
+        "texture_pointer_partition": {
+          "exact_external_trace_meta": 2,
+          "extra_slot": 0,
+          "null_exact": 1
+        },
+        "texture_uv": {
+          "compared": 3,
+          "export": 3,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 3
+        }
+      },
+      {
+        "color": {
+          "compared": 4,
+          "export": 4,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 4
+        },
+        "float32": {
+          "compared": 29,
+          "export": 29,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 29
+        },
+        "int32": {
+          "compared": 0,
+          "export": 0,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 0
+        },
+        "texture_pointer_partition": {
+          "exact_external_trace_meta": 2,
+          "extra_slot": 0,
+          "null_exact": 1
+        },
+        "texture_uv": {
+          "compared": 3,
+          "export": 3,
+          "extra": 0,
+          "mismatches": 0,
+          "missing": 0,
+          "source": 3
+        }
+      }
+    ],
+    "color_tolerance": "rel2e-6_abs2e-5",
+    "device": false,
+    "entire_asset_inventory_unchanged": true,
+    "exact_same_export_replay": true,
+    "float32_bits_compared": true,
+    "game": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "postrestorer_dummy_status_verified": false,
+    "prior_property_join_run": 49093056883,
+    "prior_raw_install_run": 49092055701,
+    "production": false,
+    "raw_export_only": true,
+    "saved_value_totals": {
+      "color": {
+        "compared": 12,
+        "export": 12,
+        "extra": 0,
+        "mismatches": 0,
+        "missing": 0,
+        "source": 12
+      },
+      "float32": {
+        "compared": 87,
+        "export": 87,
+        "extra": 0,
+        "mismatches": 0,
+        "missing": 0,
+        "source": 87
+      },
+      "int32": {
+        "compared": 0,
+        "export": 0,
+        "extra": 0,
+        "mismatches": 0,
+        "missing": 0,
+        "source": 0
+      },
+      "texture_uv": {
+        "compared": 9,
+        "export": 9,
+        "extra": 0,
+        "mismatches": 0,
+        "missing": 0,
+        "source": 9
+      }
+    },
+    "selected_source_materials": 3,
+    "source_all_owner_slots": 10724,
+    "source_default_texture_evaluated": false,
+    "source_scene_slots": 10721,
+    "status": "OBSERVED_P05_SELECTED_MATERIAL_VALUE_AND_TEXTURE_TRACE",
+    "texture_payload_or_imported_object_identity_verified": false,
+    "texture_pointer_partition": {
+      "exact_external_trace_meta": 6,
+      "extra_slot": 0,
+      "null_exact": 3
+    },
+    "texture_pointer_trace_and_physical_meta_only": true,
+    "uv_tolerance": "rel1e-6_abs1e-6"
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
