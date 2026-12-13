@@ -1,0 +1,488 @@
+{
+  "schema": "raft-authored-unity-source-contrast-v1",
+  "run_id": 49065800389,
+  "job_id": 150927705658,
+  "head_sha": "93fe99fbaf0e4034f5e639b0e01967cae135406d",
+  "workflow_blob": "e13f92885fd4ce59d72b37dad90c8408819bb6fb",
+  "conclusion": "success",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "conclusion": "success"
+    }
+  ],
+  "new_host_controls": 14,
+  "artifact": {
+    "id": 16655184938,
+    "size_bytes": 5647,
+    "digest": "sha256:efddb0df2edde39b0a72ec1f3322d6209919b68e075948830d9630319bf0e202",
+    "archive_opened": false
+  },
+  "markers": {
+    "TOUCH_BUILD_PASS": [
+      {
+        "annotation_count": 1,
+        "apk_present": true,
+        "apk_sha256": "80d78fe31c5a293e1bad79d46a22362a7986c2e4ceb42d3cbe6615aebd0da925",
+        "arm64_il2cpp": true,
+        "build_pass": true,
+        "build_pass_count": 1,
+        "callback_failure_count": 0,
+        "collision_exact": true,
+        "compiler_control_exact": true,
+        "compiler_scope_counts": {
+          "compiler_admitted": 157,
+          "compiler_attempts": 0,
+          "compiler_duplicates": 0,
+          "compiler_excluded": 1,
+          "compiler_graph_exact": 1,
+          "compiler_hits": 0,
+          "compiler_overlap": 0,
+          "compiler_rows": 158
+        },
+        "compiler_scope_exact": true,
+        "destination_free_bytes": 76022374400,
+        "exit_code": 0,
+        "final_exact": true,
+        "fixture_only": true,
+        "io_control_exact": true,
+        "io_exact": true,
+        "io_failure_count": 0,
+        "io_stage_count": 9,
+        "mode": "effect",
+        "original_game": false,
+        "phases": [
+          "SCENE",
+          "ANNOTATE",
+          "SETTINGS",
+          "BUILD"
+        ],
+        "report_control_exact": true,
+        "report_scope_counts": {
+          "absent_candidate": 0,
+          "ambiguous": 0,
+          "candidate_mismatch": 0,
+          "culture_mismatch": 0,
+          "name_mismatch": 0,
+          "other_mismatch": 0,
+          "report_admitted": 274,
+          "report_dll_rows": 274,
+          "report_duplicates": 0,
+          "report_excluded": 0,
+          "report_hits": 0,
+          "retargetable_mismatch": 0,
+          "sibling_hits": 0,
+          "token_mismatch": 0,
+          "unsafe_candidate": 0,
+          "version_mismatch": 0
+        },
+        "report_scope_exact": true,
+        "reports": [
+          {
+            "errors": 0,
+            "result": "Succeeded",
+            "warnings": 0
+          }
+        ],
+        "resolver_control_exact": true,
+        "resolver_counts": {
+          "cached": 0,
+          "hits": 0,
+          "identity_mismatch": 0,
+          "missing": 0,
+          "read_failures": 0,
+          "rejected": 0,
+          "requests": 0
+        },
+        "resolver_exact": true,
+        "run_id": "49065800389-1",
+        "serialized_bytes": 37888,
+        "stage_count": 12,
+        "stages_exact": true,
+        "storage_exact": true,
+        "weave_exact": true,
+        "weave_gate_codes": []
+      }
+    ],
+    "TOUCH_GUEST_PLATFORM": [
+      {
+        "api": 30,
+        "fixture_only": true,
+        "guest_abi": "x86_64",
+        "installed_primary_abi": "arm64-v8a",
+        "original_game": false,
+        "package_rehash_exact": true,
+        "requested_gpu": "lavapipe",
+        "shell_uid": 2000
+      }
+    ],
+    "UNITY_SOURCE_LAUNCH": [
+      {
+        "activity_exact": true,
+        "declared_exact": true,
+        "error_rows": 0,
+        "fixture_only": true,
+        "launch_admitted": true,
+        "launch_attempts": 1,
+        "launch_exit": 0,
+        "launch_state": "COLD",
+        "launch_timeout": false,
+        "original_game": false,
+        "resolve_exact": true,
+        "run_id": "49065800389-1",
+        "status_ok": true,
+        "total_time_ms": 774,
+        "wait_time_ms": 776,
+        "warning_rows": 0
+      },
+      {
+        "activity_exact": true,
+        "declared_exact": true,
+        "error_rows": 0,
+        "fixture_only": true,
+        "launch_admitted": true,
+        "launch_attempts": 1,
+        "launch_exit": 0,
+        "launch_state": "COLD",
+        "launch_timeout": false,
+        "original_game": false,
+        "resolve_exact": true,
+        "run_id": "49065800389-1",
+        "status_ok": true,
+        "total_time_ms": 485,
+        "wait_time_ms": 487,
+        "warning_rows": 0
+      }
+    ],
+    "UNITY_SOURCE_POINT": [
+      {
+        "actual_gpu_draw_verified": false,
+        "blocked_count": 53,
+        "dimensions_exact": true,
+        "dispatch_attempts": 0,
+        "foreground_exact": true,
+        "fresh": true,
+        "input_injected": false,
+        "malformed_count": 0,
+        "menu_route_ready": true,
+        "negative_controls_admitted": true,
+        "original_menu_handler_executed": false,
+        "pid_stable": true,
+        "pixel_proof": false,
+        "run_id": "49065800389-1",
+        "sample_count": 55,
+        "stable_two_samples": true,
+        "status": "TOUCH_POINT_ADMITTED",
+        "touch_point_admitted": true,
+        "trial": "touch",
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false,
+        "wrong_run_count": 0
+      },
+      {
+        "actual_gpu_draw_verified": false,
+        "blocked_count": 53,
+        "dimensions_exact": true,
+        "dispatch_attempts": 0,
+        "foreground_exact": true,
+        "fresh": true,
+        "input_injected": false,
+        "malformed_count": 0,
+        "menu_route_ready": true,
+        "negative_controls_admitted": true,
+        "original_menu_handler_executed": false,
+        "pid_stable": true,
+        "pixel_proof": false,
+        "run_id": "49065800389-1",
+        "sample_count": 56,
+        "stable_two_samples": true,
+        "status": "TOUCH_POINT_ADMITTED",
+        "touch_point_admitted": true,
+        "trial": "mouse",
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false,
+        "wrong_run_count": 0
+      }
+    ],
+    "UNITY_SOURCE_TRIAL": [
+      {
+        "after": [
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 1,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 2,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 3,
+            "wrong": 0
+          }
+        ],
+        "android_recent_source_exact": true,
+        "android_vulkan_menu_admitted": true,
+        "case_pass": true,
+        "clean_start": true,
+        "decoy_calls": 1,
+        "dispatch_attempts": 1,
+        "edges": [
+          {
+            "calls": 0,
+            "frame": 918,
+            "hit": true,
+            "mode": "TOUCH",
+            "phase": "DOWN",
+            "touches": 1
+          },
+          {
+            "calls": 0,
+            "frame": 918,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "DOWN",
+            "touches": 1
+          },
+          {
+            "calls": 0,
+            "frame": 921,
+            "hit": true,
+            "mode": "TOUCH",
+            "phase": "UP",
+            "touches": 1
+          },
+          {
+            "calls": 0,
+            "frame": 921,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "UP",
+            "touches": 1
+          }
+        ],
+        "exact_receiver_after_release": true,
+        "exact_receiver_entries": 1,
+        "expected_unity_phases": true,
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "instrumentation_receipt": {
+          "down_transport": true,
+          "empty_roots": 1,
+          "failure": "NONE",
+          "other_roots": 0,
+          "receipt_valid": true,
+          "scope_exact": true,
+          "scope_samples": 2,
+          "stage": "COMPLETE",
+          "up_transport": true,
+          "verified": true
+        },
+        "instrumentation_transport_verified": true,
+        "malformed_count": 0,
+        "mouse_edges": 2,
+        "native_fixture_receiver_calls": 1,
+        "negative_controls_admitted": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "point_admitted": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "receiver_entries": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49065800389-1",
+        "synthetic_source": true,
+        "touch_edges": 2,
+        "trial": "touch",
+        "ui_effect_observed": true,
+        "unity_mouse_without_touch": false,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false
+      },
+      {
+        "after": [
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 1,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 2,
+            "wrong": 0
+          },
+          {
+            "argument": true,
+            "calls": 1,
+            "panel": true,
+            "same_scene": true,
+            "selectable": 3,
+            "seq": 3,
+            "wrong": 0
+          }
+        ],
+        "android_recent_source_exact": true,
+        "android_vulkan_menu_admitted": true,
+        "case_pass": true,
+        "clean_start": true,
+        "decoy_calls": 1,
+        "dispatch_attempts": 1,
+        "edges": [
+          {
+            "calls": 0,
+            "frame": 944,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "DOWN",
+            "touches": 0
+          },
+          {
+            "calls": 0,
+            "frame": 948,
+            "hit": true,
+            "mode": "MOUSE",
+            "phase": "UP",
+            "touches": 0
+          }
+        ],
+        "exact_receiver_after_release": true,
+        "exact_receiver_entries": 1,
+        "expected_unity_phases": true,
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "instrumentation_receipt": {
+          "down_transport": true,
+          "empty_roots": 0,
+          "failure": "NONE",
+          "other_roots": 0,
+          "receipt_valid": true,
+          "scope_exact": true,
+          "scope_samples": 1,
+          "stage": "COMPLETE",
+          "up_transport": true,
+          "verified": true
+        },
+        "instrumentation_transport_verified": true,
+        "malformed_count": 0,
+        "mouse_edges": 2,
+        "native_fixture_receiver_calls": 1,
+        "negative_controls_admitted": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "point_admitted": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "receiver_entries": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49065800389-1",
+        "synthetic_source": true,
+        "touch_edges": 0,
+        "trial": "mouse",
+        "ui_effect_observed": true,
+        "unity_mouse_without_touch": true,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false
+      }
+    ],
+    "UNITY_SOURCE_COMPARISON": [
+      {
+        "apk_sha256": "80d78fe31c5a293e1bad79d46a22362a7986c2e4ceb42d3cbe6615aebd0da925",
+        "clean_starts": true,
+        "comparison_pass": true,
+        "distinct_processes": true,
+        "fixture_only": true,
+        "helper_sha256": "42a89b0909b8678e2796eac394afd1afda5c4b21369f89222fa569c4a9f685ea",
+        "mouse_case_pass": true,
+        "mouse_without_touch": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "run_id": "49065800389-1",
+        "same_installed_bytes": true,
+        "touch_case_pass": true,
+        "white_mesh_repair_verified": false,
+        "world_entry_verified": false
+      }
+    ]
+  },
+  "interpretation": {
+    "unity_touch_source_verified": true,
+    "unity_touch_also_mouse_edges": true,
+    "unity_independent_mouse_source_verified": true,
+    "unity_mouse_without_touch_verified": true,
+    "exact_fixture_receiver_after_release_both": true,
+    "fixture_ui_effect_both": true,
+    "original_game_comparison_verified": false,
+    "physical_device_tested": false,
+    "white_mesh_repair_verified": false,
+    "decision": "Integrate passive dual-source witness and exact clean starts in original private Android player; no input behavior change, one normal injected gesture per trial, separate OS source, Unity phases, method entry, UI and scene proof."
+  },
+  "cleanup_pass": true
+}
