@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_BC3_ALPHA_SAME_PAYLOAD_FORMAT_DIFFERENTIAL",
+  "base": "6aa803bf208a8e0552623f713e141eb4e8fe15ce",
+  "prior_run": 49044312730,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-source-array-sampling-actual-49044312730.json",
+  "guest_shell_blob": "cf6baa636a2dff6c91ccae38653c24b3de2089f0",
+  "native_c_blob": "f7f4c4fb0319a17deb19a81017fb91d71d7e0780",
+  "float_shader_blob": "da3a14464b3bd78156f49e9d1fca5d8241c68537",
+  "alpha_comparator_blob": "f36a301123f3e5b1939ee27dd69b87e987872faa",
+  "workflow_blob": "9738fc6b2e898e9f88e7eac719a7b674d2a24660",
+  "prior_receipt_blob": "619f7014e22bc13adf43f1307d0347b04e6f6716",
+  "planned": {
+    "baseline_exact_canonical_replay": true,
+    "source_exact_canonical_replay": true,
+    "source_srgb_arrays": 5,
+    "layers": 27,
+    "subresources": 297,
+    "source_bytes": 37749456,
+    "samples_per_format": 4023,
+    "formats": [
+      100,
+      101
+    ],
+    "float_format_arms": 10,
+    "repeated_float_readbacks": 20,
+    "prior_alpha_residuals": 2,
+    "new_authored_controls": 9
+  },
+  "local_partial_control": {
+    "pillow": "12.3.0",
+    "authored_multiblock_partial_extents": [
+      [
+        7,
+        5
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "max_deviation": [
+      "2/7",
+      "4/7",
+      "0"
+    ],
+    "actual_full_pinned_ci_controls": false
+  },
+  "unchanged_compute_shader_blob": "9ffa55668173fab4d70a6b3a5b4c63604871dfa7",
+  "unchanged_baseline_comparator_blob": "4e2e299236cf23739f284b3baf767a2e74bf62b0",
+  "diagnostic_threshold_unchanged": true,
+  "scope": "Use same original bytes in actual BC3 SRGB and UNORM formats, separate floatBitsToUint shader and host rational alpha block decoder; compare full five-format100 arrays at identical sparse sample points, and two prior outside-bound points; preserve raw payload+guards, repeat bits, exact prior baseline+source canonical aggregate. Report anonymous counts by alpha interpolation branch, ideal code differences, float-bit cross-format parity and quantized baseline consistency. Do not publish private positions, values, identifiers or payload. No original sampler filtering, runtime material binding, physical GPU or game claims. No threshold relaxation.",
+  "actual_observed": false,
+  "ci_required": true,
+  "alpha_cause_confirmed": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,13 @@
+#version 450
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2DArray src;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[];} result;
+layout(push_constant) uniform Params {uint extent;uint layer;uint mip;uint offset;} p;
+void main(){
+    uvec2 xy=gl_LocalInvocationID.xy;
+    uint n=min(4u,p.extent);
+    if(xy.x>=n||xy.y>=n)return;
+    uvec2 pos=n==1u?uvec2(0):xy*(p.extent-1u)/(n-1u);
+    vec4 v=texelFetch(src,ivec3(ivec2(pos),int(p.layer)),int(p.mip));
+    result.pixels[p.offset+xy.y*n+xy.x]=floatBitsToUint(v);
+}

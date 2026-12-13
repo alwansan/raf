@@ -155,6 +155,21 @@ cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-androi
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi
 "$cc" -std=c11 -Wall -Wextra -Werror -O2 -fPIE -pie -I "$tmp" tools/gt_p03_android_array/probe.c -lvulkan -o "$tmp/probe"
 readelf -h "$tmp/probe" | grep -F 'Advanced Micro Devices X86-64'
+phase=compile_float
+mkdir -m 700 "$tmp/float"
+glslangValidator -V --target-env vulkan1.0 -S comp -o "$tmp/float/bc.spv" tools/gt_p03_android_array/probe_float.comp
+spirv-val --target-env vulkan1.0 "$tmp/float/bc.spv"
+python3 - "$tmp/float" <<'PY'
+from pathlib import Path
+import sys,struct
+p=Path(sys.argv[1]); data=(p/"bc.spv").read_bytes()
+assert len(data)>=20 and len(data)%4==0
+w=struct.unpack("<"+"I"*(len(data)//4),data)
+assert w[0]==0x07230203
+(p/"bc_array_spirv.h").write_text("#include <stdint.h>\nstatic const uint32_t array_sample[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
+PY
+"$cc" -std=c11 -Wall -Wextra -Werror -O2 -fPIE -pie -DGT_P03_FLOAT_READBACK=1 -I "$tmp/float" tools/gt_p03_android_array/probe.c -lvulkan -o "$tmp/probe_float"
+readelf -h "$tmp/probe_float" | grep -F 'Advanced Micro Devices X86-64'
 phase=guest_create
 remote=/data/local/tmp/gt-p03-private-${GITHUB_RUN_ID}
 adb shell -n "test ! -e '$remote' && mkdir -m 700 '$remote'"
@@ -165,9 +180,16 @@ phase=guest_executable_hash
 expected=$(sha256sum "$tmp/probe" | cut -d ' ' -f1)
 actual=$(adb shell -n sha256sum "$remote/probe" | tr -d '\r' | cut -d ' ' -f1)
 [[ "$expected" == "$actual" ]]
+phase=guest_float_executable
+adb push "$tmp/probe_float" "$remote/probe_float" >/dev/null
+adb shell -n chmod 700 "$remote/probe_float"
+expected=$(sha256sum "$tmp/probe_float" | cut -d ' ' -f1)
+actual=$(adb shell -n sha256sum "$remote/probe_float" | tr -d '\r' | cut -d ' ' -f1)
+[[ "$expected" == "$actual" ]]
 phase=guest_api
 [[ $(adb shell -n getprop ro.build.version.sdk | tr -d '\r') == 35 ]]
 count=0
+float_count=0
 phase=guest_queue
 while read_queue_row; do
   phase=guest_queue_row
@@ -195,12 +217,38 @@ while read_queue_row; do
   fi
   phase=guest_readback_pull
   for name in raw first second; do adb pull "$remote/$name" "$stem.$name" >/dev/null 2>&1; done
+  if [[ "$format" == 100 ]]; then
+    # Same authenticated BC3 bytes, isolated format intervention; no source rewrite.
+    for arm in 100 101; do
+      phase=guest_float_clear
+      adb shell -n rm -f "$remote/raw" "$remote/first" "$remote/second"
+      phase=guest_float_probe
+      flog="$stem.float$arm.log"
+      if timeout -k 5s 240s adb shell -n "$remote/probe_float" "$remote/input.bc3" "$depth" "$arm" "$remote/raw" "$remote/first" "$remote/second" > "$flog" 2>&1; then
+        tr -d '\r' < "$flog" > "$flog.clean"; mv "$flog.clean" "$flog"
+      else
+        probe_rc=$?
+        tr -d '\r' < "$flog" > "$flog.clean"
+        safe_probe_failure "$ordinal" "$probe_rc" "$flog.clean"
+        exit "$probe_rc"
+      fi
+      phase=guest_float_marker
+      if ! grep -Fx GT_P03_VK_ARRAY_PASS "$flog" >/dev/null; then
+        safe_probe_failure "$ordinal" 1 "$flog"
+        exit 1
+      fi
+      phase=guest_float_readback
+      for name in raw first second; do adb pull "$remote/$name" "$stem.float$arm.$name" >/dev/null 2>&1; done
+      [[ $(adb shell -n sha256sum "$remote/input.bc3" | tr -d '\r' | cut -d ' ' -f1) == "$digest" ]]
+      float_count=$((float_count+1))
+    done
+  fi
   phase=guest_array_cleanup
   adb shell -n rm -f "$remote/input.bc3" "$remote/raw" "$remote/first" "$remote/second"
   count=$((count+1))
 done 3< "$private/queue.tsv" </dev/null
 phase=guest_population
-[[ "$count" == 9 ]]
+[[ "$count" == 9 && "$float_count" == 10 ]]
 phase=guest_cleanup
 adb shell -n rm -rf "$remote"
 adb shell -n "test ! -e '$remote'"
@@ -208,6 +256,7 @@ python3 - "$private" <<'PY'
 import json,sys
 from pathlib import Path
 (Path(sys.argv[1])/"transport-safe.json").write_text(json.dumps(dict(api=35,abi="x86_64",requested_backend="lavapipe",booted=True,executable_hash_match=True,source_guest_hash_matches=9,guest_cleanup=True,array_executions=9)))
+(Path(sys.argv[1])/"alpha-transport-safe.json").write_text(json.dumps(dict(float_executable_hash_match=True,float_executions=10,post_float_source_hash_matches=10,guest_cleanup=True)))
 PY
 phase=passed
 echo GT_P03_ANDROID_PRIVATE_TRANSPORT_PASS

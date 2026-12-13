@@ -193,7 +193,12 @@ static int run(VkDevice d,VkQueue q,VkCommandPool cp,const VkPhysicalDeviceMemor
         puts("GT_P03_VK_PHASE sample_check");
         for(uint32_t i=0;i<nr;i++){
             uint32_t n=4*grid(i%MIPS)*grid(i%MIPS),off=word_offsets[i];
+#ifdef GT_P03_FLOAT_READBACK
+            /* Normalized decoded float32 values; reject NaN, infinity, negatives and >1. */
+            for(uint32_t z=0;z<n;z++)REQUIRE(values[off+z]<=UINT32_C(0x3f800000));
+#else
             for(uint32_t z=0;z<n;z++)REQUIRE(values[off+z]<=255);
+#endif
             for(uint32_t z=0;z<4;z++)REQUIRE(values[off+n+z]==0xabcd0000u+off+n+z);
         }
         REQUIRE(write_exact(outputs[repeat],values,(size_t)words*4)==0);

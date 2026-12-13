@@ -6,6 +6,7 @@ on:
       - .github/workflows/raft-gt-p03-android-array-sampling.yml
       - tools/gt_p03_android_array/**
       - scripts/gt_p03_android_array_sampling.py
+      - scripts/gt_p03_bc3_alpha_differential.py
 permissions:
   contents: read
 concurrency:
@@ -46,13 +47,17 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
           python3 -B -m scripts.gt_recover_original_array_storage_v2 --selftest
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-contract-v2-actual-49039601969.json)" = e81b2dbccda74d52baa70f12016125b7d5179f81
-          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.c)" = 165232c202a48fc5e331ffd189b289500c12533d
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.c)" = f7f4c4fb0319a17deb19a81017fb91d71d7e0780
           test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.comp)" = 9ffa55668173fab4d70a6b3a5b4c63604871dfa7
-          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/guest.sh)" = 10f6b49b27244f436a713ea32ee38f79b88c7a2c
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/guest.sh)" = cf6baa636a2dff6c91ccae38653c24b3de2089f0
           test "$(git hash-object --no-filters -- scripts/gt_p03_android_array_sampling.py)" = 4e2e299236cf23739f284b3baf767a2e74bf62b0
           bash -n tools/gt_p03_android_array/guest.sh
           bash tools/gt_p03_android_array/guest.sh --selftest
           python3 -B -m scripts.gt_p03_android_array_sampling --selftest
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe_float.comp)" = da3a14464b3bd78156f49e9d1fca5d8241c68537
+          test "$(git hash-object --no-filters -- scripts/gt_p03_bc3_alpha_differential.py)" = f36a301123f3e5b1939ee27dd69b87e987872faa
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-source-array-sampling-actual-49044312730.json)" = 619f7014e22bc13adf43f1307d0347b04e6f6716
+          python3 -B -m scripts.gt_p03_bc3_alpha_differential --selftest
       - name: Checkout only immutable original ZIP2 manifest
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -121,6 +126,29 @@ jobs:
           for k in ("original_sampler_filtering_verified","original_material_binding_runtime_verified","physical_android_gpu_verified","device","game","production","XAPK","original_payloads_published","original_identifiers_published"):assert q[k] is False
           print("GT_P03_ANDROID_ARRAY_INDEPENDENT_PASS")
           PY
+      - name: Isolate two prior alpha residuals with same-payload float format A B
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p03_bc3_alpha_differential --stage "$RUNNER_TEMP/gt-p03-source-storage/payloads" --private "$RUNNER_TEMP/gt-p03-android-private" --baseline "$RUNNER_TEMP/gt-p03-android-array-safe.json" --storage "$RUNNER_TEMP/gt-p03-storage-safe.json" --out "$RUNNER_TEMP/gt-p03-alpha-safe.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-alpha-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P03_BC3_ALPHA_SAME_PAYLOAD_FORMAT_DIFFERENTIAL" and q["prior_run"]==49044312730
+          assert q["prior_baseline_canonical_exact"] and q["prior_source_canonical_exact"]
+          assert (q["arrays"],q["layers"],q["subresources"],q["source_bytes"],q["samples_per_format"])==(5,27,297,37749456,4023)
+          assert q["format_arms"]==10 and q["repeat_arms"]==20
+          assert q["raw_roundtrip_bytes_exact_each_arm"] and q["raw_and_float_guards_exact"] and q["float_repeat_bits_exact"]
+          a,r=q["all_samples"],q["prior_alpha_residuals"]
+          assert a["samples"]==4023 and r["samples"]==2 and a["baseline_outside_alpha_bound"]==r["baseline_outside_alpha_bound"]==2
+          assert set(a)==set(r)
+          for k in a: assert type(a[k]) is int and type(r[k]) is int and 0<=r[k]<=min(2,a[k])<=a[k]<=4023
+          for c in (a,r):
+              assert sum(c[k] for k in ("alpha_endpoint","alpha_interpolation_seven","alpha_interpolation_five","alpha_fixed"))==c["samples"]
+          assert q["diagnostic_threshold_unchanged"]
+          for k in ("alpha_cause_confirmed","original_sampler_filtering_verified","original_material_binding_runtime_verified","unity_bundle_runtime","physical_android_gpu_verified","device","game","production","XAPK","original_payloads_published","original_identifiers_published"): assert q[k] is False
+          print("GT_P03_ALPHA_INDEPENDENT_PASS")
+          PY
       - name: Remove all private source and staged array bytes before safe evidence upload
         if: always()
         id: cleanup
@@ -134,9 +162,10 @@ jobs:
         if: success() && steps.cleanup.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: gt-p03-android-array-sampling-safe
+          name: gt-p03-android-array-alpha-differential-safe
           path: |
             ${{ runner.temp }}/gt-p03-storage-safe.json
             ${{ runner.temp }}/gt-p03-android-array-safe.json
+            ${{ runner.temp }}/gt-p03-alpha-safe.json
           if-no-files-found: error
           retention-days: 14

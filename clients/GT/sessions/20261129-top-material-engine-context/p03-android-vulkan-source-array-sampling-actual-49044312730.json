@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_ANDROID_VULKAN_SOURCE_ARRAY_ROUNDTRIP_PASS_NUMERIC_RESIDUAL",
+  "run": 49044312730,
+  "job": 150857865991,
+  "head": "6aa803bf208a8e0552623f713e141eb4e8fe15ce",
+  "artifact": 16646432523,
+  "artifact_bytes": 1608,
+  "artifact_digest": "sha256:b5c0a6445fe6d40011437f3549476958ee9bff8646d5b22108028ce53491da85",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "canonical_storage_json_digest": "sha256:2b96103d0313f5ef283ac6469b5b9ab6431ddb42bea308406e1885d4f28f6f98",
+  "canonical_observed_json_digest": "sha256:ed4faf1a7a3f7825ba43c8221f6cd8814d28942bcfa49bc0574a9e5602f3fb3c",
+  "source": {
+    "XAPK": false,
+    "all_source_bc3_mip_decoder_parity": true,
+    "all_source_storage_authenticated": true,
+    "authenticated_owner_bytes": 819595355,
+    "authenticated_owners": 82,
+    "decoder_counts": {
+      "lower_mips": 520,
+      "mips": 572,
+      "pixels": 72701252,
+      "raw_orientation": 116,
+      "top_layers": 52,
+      "vertical_flip": 456
+    },
+    "device_verified": false,
+    "export_png_parity_verified_in_this_run": false,
+    "format_counts": {
+      "100": 5,
+      "101": 4
+    },
+    "game": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "phase": "complete",
+    "private_stage_arrays": 9,
+    "private_stage_bytes": 72702656,
+    "production": false,
+    "selected_stream_provider_bytes": 1415227312,
+    "selected_stream_providers": 3,
+    "source_slice_order": {
+      "mip_major_exact": 0,
+      "slice_major_exact": 9
+    },
+    "source_top_layer_decoder_parity": true,
+    "status": "OBSERVED_P03_MIXED_SOURCE_ARRAY_STORAGE",
+    "storage_arrays": {
+      "inline": 1,
+      "stream": 8
+    },
+    "storage_layers": {
+      "inline": 2,
+      "stream": 50
+    },
+    "storage_payload_bytes": {
+      "inline": 2796256,
+      "stream": 69906400
+    },
+    "subresources_by_storage": {
+      "inline": 22,
+      "stream": 550
+    },
+    "unity_import_verified": false
+  },
+  "observed": {
+    "XAPK": false,
+    "all_gpu_raw_bytes_exact": true,
+    "all_raw_and_sample_guards_exact": true,
+    "all_samples_exact": false,
+    "all_samples_within_diagnostic_bound": false,
+    "android_api": 35,
+    "android_emulator_vulkan_executed": true,
+    "arrays": 9,
+    "backend": "lavapipe",
+    "counts": {
+      "alpha_outside_bound": 2,
+      "exact_rgba": 5852,
+      "nonzero_gpu_samples": 7699,
+      "raw_bytes": 72702656,
+      "raw_guard_bytes": 9152,
+      "rgb_outside_bound": 0,
+      "sample_guard_words_per_repeat": 2288,
+      "samples": 7748,
+      "subresources": 572,
+      "within_diagnostic_bound": 7746
+    },
+    "device": false,
+    "diagnostic_alpha_bound": 1,
+    "diagnostic_rgb_bound": 2,
+    "direct_source_upload_not_unity_bundle": true,
+    "format_counts": {
+      "100": {
+        "alpha_outside_bound": 2,
+        "exact_rgba": 2381,
+        "nonzero_gpu_samples": 3974,
+        "raw_bytes": 37749456,
+        "raw_guard_bytes": 4752,
+        "rgb_outside_bound": 0,
+        "sample_guard_words_per_repeat": 1188,
+        "samples": 4023,
+        "subresources": 297,
+        "within_diagnostic_bound": 4021
+      },
+      "101": {
+        "alpha_outside_bound": 0,
+        "exact_rgba": 3471,
+        "nonzero_gpu_samples": 3725,
+        "raw_bytes": 34953200,
+        "raw_guard_bytes": 4400,
+        "rgb_outside_bound": 0,
+        "sample_guard_words_per_repeat": 1100,
+        "samples": 3725,
+        "subresources": 275,
+        "within_diagnostic_bound": 3725
+      }
+    },
+    "game": false,
+    "guest_abi": "x86_64",
+    "layers": 52,
+    "max_absolute_rgba8_error": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "max_error_by_format": {
+      "100": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "101": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "original_identifiers_published": false,
+    "original_material_binding_runtime_verified": false,
+    "original_payloads_published": false,
+    "original_sampler_filtering_verified": false,
+    "phase": "complete",
+    "physical_android_gpu_verified": false,
+    "production": false,
+    "sparse_texel_fetch_only": true,
+    "status": "OBSERVED_P03_ANDROID_VULKAN_SOURCE_ARRAY_SAMPLING",
+    "synchronization_validation_enabled": false,
+    "two_sample_passes_byte_exact": true
+  },
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard_run": 49044312726,
+  "plan_guard_run": 49044312749,
+  "runner_guard_pass": true,
+  "plan_guard_pass": true,
+  "source_free_controls": {
+    "storage": 15,
+    "sampling": 8,
+    "transport": 3
+  },
+  "previous_failed_run": 49040768980,
+  "transport_retry_pass": true,
+  "prior_failure_root_cause_confirmed": false,
+  "numeric_exact": false,
+  "numeric_diagnostic_bound_all": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Replay exact baseline and isolate the two format100 alpha residuals with same source byte BC3 SRGB/UNORM float fetch and independent raw block alpha rational oracle. No threshold change."
+}
