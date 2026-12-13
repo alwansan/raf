@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P03_EXPANDED_EXACT_POINTER_CLOSURE_AND_ALIAS_METADATA_PASS",
+  "run": 49067826587,
+  "job": 150934198563,
+  "head": "a11e1a6d9a29f6f89d9d6c1521376830fb097ec3",
+  "conclusion": "success",
+  "artifact": 16657320164,
+  "artifact_bytes": 1364,
+  "artifact_api_sha256": "sha256:ee3070dd138121077b6c4718b6db2b0042e242587853db34ab45e2d872667c60",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "canonical_observed_json_digest": "sha256:f71981b924d4848c327c46ff11c36b02af793b5878d42f1c39a7f115f6387b74",
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "plan_guard_run": 49067826567,
+  "runner_guard_run": 49067826652,
+  "related_texture_target_guard": {
+    "run": 49067826570,
+    "job": 150934198616,
+    "conclusion": "success",
+    "test_groups": 18,
+    "python_tests": 158,
+    "legacy_csharp_stub_compile_errors": 0
+  },
+  "observed": {
+    "XAPK": false,
+    "authenticated_owner_bytes": 819595355,
+    "authenticated_owners": 82,
+    "device": false,
+    "expanded_shader_graph": {
+      "added_original_owner_closure_shaders": 0,
+      "added_supplemental_closure_shaders": 3,
+      "alias_rows_promoted": 0,
+      "all_original_owner_rows": {
+        "dependency_local": 7,
+        "dependency_prior_external_owner": 3,
+        "dependency_supplemental_exact_path": 88,
+        "pointer_dependency_field_present": 165
+      },
+      "all_supplemental_rows": {
+        "dependency_local": 18,
+        "pointer_dependency_field_present": 60
+      },
+      "closure_fixed_point_exact": true,
+      "closure_metadata_unavailable": 0,
+      "expanded_closure_rows": {
+        "dependency_local": 5,
+        "dependency_supplemental_exact_path": 10,
+        "pointer_dependency_field_present": 12
+      },
+      "expanded_pointer_closure_shaders": 12,
+      "expanded_unique_pointer_edges": 116,
+      "known_shader_objects": 225,
+      "material_alias_metadata_rows": {
+        "nonzero_guid_without_exact_path_cohort_match": 14
+      },
+      "material_pointer_rows": {
+        "resolved_local": 437,
+        "resolved_prior_external_owner": 1103,
+        "resolved_supplemental_exact_path": 2,
+        "unresolved_name_only_candidate_shader_object": 14
+      },
+      "native_engine_binding_verified": false,
+      "original_owner_shaders": 165,
+      "prior_pointer_closure_shaders": 9,
+      "shaderlab_name_edges_admitted": 0,
+      "supplemental_metadata_readable": 60,
+      "supplemental_metadata_unavailable": 0,
+      "supplemental_read_states": {
+        "parsed": 60
+      },
+      "supplemental_shader_objects": 60
+    },
+    "full_export_executed": false,
+    "game": false,
+    "graph": {
+      "all_original_shaders": 165,
+      "all_shader_edges": {
+        "fallback_name_unresolved": 46,
+        "fallback_unique_name_candidate": 6,
+        "named_dependency_unique_name_candidate": 5,
+        "pointer_dependency_field_present": 165,
+        "shader_pointer_exact_external_owner": 3,
+        "shader_pointer_exact_local": 7,
+        "shader_pointer_external_owner_unresolved": 88
+      },
+      "candidate_closure_edges": {
+        "fallback_name_unresolved": 1,
+        "fallback_unique_name_candidate": 4,
+        "named_dependency_unique_name_candidate": 4,
+        "pointer_dependency_field_present": 9,
+        "shader_pointer_exact_local": 4,
+        "shader_pointer_external_owner_unresolved": 10
+      },
+      "duplicate_name_groups": 1,
+      "exact_closure_edges": {
+        "fallback_name_unresolved": 1,
+        "fallback_unique_name_candidate": 4,
+        "named_dependency_unique_name_candidate": 4,
+        "pointer_dependency_field_present": 9,
+        "shader_pointer_exact_local": 4,
+        "shader_pointer_external_owner_unresolved": 10
+      },
+      "extra_name_only_candidate_shaders": 0,
+      "named_identity_promoted_to_exact": false,
+      "pointer_closure_shaders": 9,
+      "pointer_plus_unique_name_candidate_closure_shaders": 9,
+      "root_pointer_self_edges": 0,
+      "root_shader_edges": {
+        "fallback_name_unresolved": 1,
+        "fallback_unique_name_candidate": 4,
+        "named_dependency_unique_name_candidate": 4,
+        "pointer_dependency_field_present": 5,
+        "shader_pointer_exact_local": 4,
+        "shader_pointer_external_owner_unresolved": 6
+      },
+      "root_shaders": 5,
+      "shader_dependency_runtime_verified": false,
+      "unique_name_candidate_edges": 7,
+      "unique_pointer_edges": 10,
+      "unique_shader_names": 163
+    },
+    "material_shader_pointer_resolved": 1540,
+    "material_shader_pointer_unresolved": 16,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_source_unchanged": true,
+    "phase": "complete",
+    "prior_graph_replay_except_invalid_name_count": true,
+    "production": false,
+    "source_array_materials": 24,
+    "source_array_shader_roots": 5,
+    "source_array_slots": 28,
+    "source_arrays": 9,
+    "source_materials": 1556,
+    "source_only": true,
+    "source_root_passes": 20,
+    "source_root_stage_slots": 874,
+    "source_root_unique_programs": 450,
+    "source_shader_roots_program_census_exact": true,
+    "status": "OBSERVED_P03_ORIGINAL_SHADER_DEPENDENCY_GRAPH",
+    "supplemental_provider_boundary": {
+      "aliases_promoted_to_exact": false,
+      "all_dependency_rows": {
+        "exact_path_shader_object": 88
+      },
+      "closure_dependency_rows": {
+        "exact_path_shader_object": 10
+      },
+      "native_runtime_resolution_verified": false,
+      "provider_bytes": 7683792,
+      "provider_count": 3,
+      "provider_object_counts": [
+        19,
+        54,
+        85
+      ],
+      "provider_shader_counts": [
+        0,
+        6,
+        54
+      ],
+      "root_dependency_rows": {
+        "exact_path_shader_object": 6
+      },
+      "supplemental_edges_added_to_prior_closure": false,
+      "unresolved_material_shader_rows": {
+        "exact_path_shader_object": 2,
+        "name_only_candidate_shader_object": 14
+      }
+    },
+    "unity_executed": false
+  },
+  "actual_observed": true,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
