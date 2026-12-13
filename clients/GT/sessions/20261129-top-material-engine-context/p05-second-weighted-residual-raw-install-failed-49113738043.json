@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-13",
+  "status": "BLOCKED_P05_SECOND_RAW_INSTALL_UNCLASSIFIED_KEYERROR",
+  "run": 49113738043,
+  "job": 151080841326,
+  "head": "7a35f660562be7cc207eade18ff847a8de9a84e9",
+  "conclusion": "failure",
+  "artifact": 16676493118,
+  "artifact_zip_bytes": 1607,
+  "artifact_sha256": "92eac98a9fd47909eb4cef3d4c4e0a3ebc3805e8a25069cbfae03a0376e0984a",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "runner_run": 49113737982,
+  "plan_run": 49113737936,
+  "source_export_completed": true,
+  "observed_stage": {
+    "XAPK": false,
+    "declaration_only_difference": true,
+    "device": false,
+    "exact_fixed_stage_replay": true,
+    "expected_routes": [
+      16,
+      13,
+      8,
+      4
+    ],
+    "game": false,
+    "host_entrypoints": 82,
+    "native_pass_count": 4,
+    "original_materials_staged": false,
+    "original_source_name_verified": true,
+    "prior_fixed_shadow_run": 49107976662,
+    "production": false,
+    "request_sha256": "24019135ac68b71caff9408b66d691c8a731b5e46710a7cfacb7c23b03983ab9",
+    "same_export_guid_replayed_here": false,
+    "shader_sha256": [
+      "24c63c7843b50655465ff2c5cb7c199631f661c01963e75b60e9bda08184fd6a",
+      "12c05ff005f015c059be9327aa7bbbed058930403cafdb564cc3765e428a8dd6"
+    ],
+    "source_exact_pairs": 33,
+    "source_projected_pairs": 8,
+    "status": "STAGED_P05_SECOND_ORIGINAL_NAME"
+  },
+  "failed_step": 15,
+  "error_type": "KeyError",
+  "error_code": "unclassified",
+  "cleanup_pass": true,
+  "independent_aggregate_pass": false,
+  "exact_exception_key_observed": false,
+  "source_schema_defect_verified": true,
+  "source_schema_defect": {
+    "script_blob": "d3c183581a4bc1f351a1a92bbbd8145df3d8c2e8",
+    "quality_schema_blob": "add696ec8bc1f480cce805bf00f10644d189b872",
+    "incorrect": [
+      "material_docs_using_null_Shader",
+      "material_docs_using_unknown_or_broken_Shader"
+    ],
+    "canonical": [
+      "material_docs_with_null_Shader",
+      "material_docs_with_unknown_or_broken_Shader"
+    ]
+  },
+  "likely_cause": "Independent static comparison proves both wrong unchanged-population counter keys are absent from actual exporter audit counts. Exact runtime KeyError key was not retained.",
+  "actual_observed": true,
+  "raw_install_delta_verified": false,
+  "rollback_verified": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

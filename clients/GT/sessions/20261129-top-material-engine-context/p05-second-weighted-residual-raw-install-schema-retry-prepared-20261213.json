@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SECOND_RAW_INSTALL_COUNTER_SCHEMA_RETRY",
+  "base": "78e2ee00c32c791ec2da0436d84cffd3286b47dd",
+  "prior_failed_run": 49113738043,
+  "prior_failed_receipt_blob": "b343e2ebae0b488a262fca5397a0c1d88aa7f5b9",
+  "parallel_rank1_mesh_run": 49114709891,
+  "change": "Use two canonical actual COUNT_KEYS names instead of nonexistent using_null/using_unknown counters. Fail closed on any missing expected counter. Selftest derives fixture keys from pinned exporter audit schema and includes two missing-counter negatives. All original stage, source export, GUID, asset mutation, numeric delta, independent check and rollback requirements unchanged.",
+  "expected": {
+    "raw_dummy_documents": [
+      786,
+      781,
+      786
+    ],
+    "raw_dummy_shader_roots": [
+      64,
+      63,
+      64
+    ],
+    "selected_material_documents": 5,
+    "source_scene_slots": 1772
+  },
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

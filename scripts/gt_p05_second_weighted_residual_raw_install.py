@@ -21,7 +21,7 @@ SAME=BASE/"p05-second-weighted-residual-same-export-material-actual-49100478626.
 DUMMY="material_docs_using_dummy_Shader"
 NON="material_docs_using_non_dummy_Shader"
 ROOTS="distinct_dummy_Shader_targets_referenced"
-UNCHANGED=("material_docs_using_Unity_builtin_Shader","material_docs_using_local_custom_Shader","material_docs_using_null_Shader","material_docs_using_unknown_or_broken_Shader","distinct_custom_Shader_targets_referenced","shader_files")
+UNCHANGED=("material_docs_using_Unity_builtin_Shader","material_docs_using_local_custom_Shader","material_docs_with_null_Shader","material_docs_with_unknown_or_broken_Shader","distinct_custom_Shader_targets_referenced","shader_files")
 
 def admission():
     native.previous();same.admission()
@@ -33,6 +33,9 @@ def admission():
     return st,p
 
 def assert_delta(before,after):
+    required=set(UNCHANGED)|{"material_documents",DUMMY,NON,ROOTS}
+    need(required<=set(raw.quality.COUNT_KEYS),"audit_counter_schema")
+    need(required<=set(before) and required<=set(after),"audit_counter_missing")
     need(before["material_documents"]==after["material_documents"]==1536 and before[DUMMY]==786 and before[ROOTS]==64,"raw_baseline")
     need(after[DUMMY]==781 and after[ROOTS]==63 and after[NON]==before[NON]+5,"dummy_delta")
     need(all(before[k]==after[k] for k in UNCHANGED),"unchanged_population")
@@ -43,8 +46,15 @@ def only_target(before,after,relative):
 
 def selftest():
     admission();same.selftest();native.selftest()
-    before={k:1 for k in UNCHANGED};before.update({"material_documents":1536,DUMMY:786,NON:100,ROOTS:64})
+    # Fixture uses the actual exporter audit schema, not our own consumer keys.
+    need(set(UNCHANGED)|{"material_documents",DUMMY,NON,ROOTS}<=set(raw.quality.COUNT_KEYS),"audit_counter_schema")
+    before={k:1 for k in raw.quality.COUNT_KEYS};before.update({"material_documents":1536,DUMMY:786,NON:100,ROOTS:64})
     after=dict(before);after.update({DUMMY:781,NON:105,ROOTS:63});assert_delta(before,after)
+    for missing in ("material_docs_with_null_Shader","material_docs_with_unknown_or_broken_Shader"):
+        bad=dict(after);del bad[missing]
+        try:assert_delta(before,bad)
+        except ValueError as e:need(str(e)=="audit_counter_missing","audit_schema_control")
+        else:raise AssertionError("missing audit counter admitted")
     for bad in (dict(after,**{DUMMY:782}),dict(after,**{ROOTS:62}),dict(after,**{UNCHANGED[0]:2})):
         try:assert_delta(before,bad)
         except ValueError:pass
@@ -120,7 +130,7 @@ def main():
         with a.out.open("x") as f:json.dump(q,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P05_SECOND_RAW_INSTALL_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        allowed={"prior_receipts","native_scope","stage_scope","same_export_scope","raw_baseline","dummy_delta","unchanged_population","sole_shader_delta","stage_replay","candidate_sha","target_identity","same_export_replay","candidate_original_name","asset_tree","meta_budget","unique_meta","original_dummy","unique_original_name","restored_pass_structure","prewrite_drift","installed_bytes","installed_profile","revert_exact","paths"}
+        allowed={"prior_receipts","native_scope","stage_scope","same_export_scope","audit_counter_schema","audit_counter_missing","audit_schema_control","raw_baseline","dummy_delta","unchanged_population","sole_shader_delta","stage_replay","candidate_sha","target_identity","same_export_replay","candidate_original_name","asset_tree","meta_budget","unique_meta","original_dummy","unique_original_name","restored_pass_structure","prewrite_drift","installed_bytes","installed_profile","revert_exact","paths"}
         print("GT_P05_SECOND_RAW_INSTALL_BLOCKED type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified"))
         raise SystemExit(2)
 if __name__=="__main__":main()

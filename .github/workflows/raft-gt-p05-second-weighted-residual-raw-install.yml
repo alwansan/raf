@@ -95,6 +95,7 @@ jobs:
           check_pin 'scripts/gt_p05_full_original_shader_program_census.py' 'f6ff14321231a4acc55d342f1e7beff0d1c67216'
           check_pin 'scripts/gt_p03_supplemental_material_export_join.py' '13438f52269458be7b16f71f9d769d4cbdc33bb3'
           check_pin 'scripts/t3_audit_exported_material_programs.py' 'add696ec8bc1f480cce805bf00f10644d189b872'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-raw-install-failed-49113738043.json' 'b343e2ebae0b488a262fca5397a0c1d88aa7f5b9'
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-supplemental-material-same-export-join-actual-49068686716.json' 'ebefa1f7ed084509b3749cb58ae41c26fcae310b'
           check_pin 'scripts/gt_p05_weighted_same_export_shader_priority.py' 'a8736b49cdf38704eff6f62fb2da85d120a2439f'
           check_pin 'scripts/gt_p05_historical_post23_weighted_residual.py' '8c67c22371209b812ff1d35e6103205e39c63c93'
