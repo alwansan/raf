@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ACTUAL_PRODUCTION_SHAPED_SPLIT_SOURCE_EXPORT",
+  "base": "c8038f196c75da4093f84eedc7e98e12e1154659",
+  "prior_authored_bridge": 49058507208,
+  "prior_full_export": 49053376202,
+  "scope": "Full 134 graphics +151 managed pin preflight, separately reconstruct original 82 owners and settings, local-only pinned mesh range restoration 14 providers/695019600 bytes, 2464 Mesh inlines plus 4708 finite/empty position census, original owner and nonheader invariants. Same disposable full export with production-shaped exporter flags and BC3 patch, exact V2/B46 split-source bridge, safe aggregate only and private cleanup. No full production workflow or later shader restoration, Unity import, player, device, game or XAPK.",
+  "actual_observed": false,
+  "ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
