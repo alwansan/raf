@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_ORIGINAL_SAMPLER_FACTORIAL",
+  "base": "b6a6d23fbbe3ac8f5129a87026538dd5d893b0d9",
+  "prior_original_sampler": 49054287641,
+  "prior_authored_calibration": 49055971667,
+  "scope": "Same original native assets, exact prior diagnostic shader, same UV/taps/oracle/thresholds. In private imported copies only: source baseline, global anisotropy Disable alone, temporary mipMapBias zero alone, both, then original restored. Each arm drawn twice; compare raw repeat, same-address cross-arm Load bits, baseline restoration, prior aggregate replay and paired improvements/regressions; classify anonymous nonzero-bias/aniso populations. Revalidate V2 after restoring settings and require all original asset/meta bytes unchanged. No production modifications. No original shader or physical device proof.",
+  "planned": {
+    "arrays": 9,
+    "layers": 52,
+    "subresources": 572,
+    "source_bytes": 72702656,
+    "arms": 5,
+    "draws": 90,
+    "readbacks": 90,
+    "samples_per_arm": 4576,
+    "tap_occurrences_per_arm": 36608,
+    "readback_bytes": 6680960,
+    "new_controls": 5
+  },
+  "actual_observed": false,
+  "ci_required": true,
+  "original_cause_confirmed": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
