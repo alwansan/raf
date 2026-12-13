@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_AUTHORED_ANDROID_TEXTURE_POLICY_V2",
+  "base": "18195f9d89263d4b3b22b6873c7eb82ae891738c",
+  "concurrent_run": 49059350659,
+  "scope": "Authored-only Android-target Unity Editor canary. Synthetic 9 BC3 arrays/52 layers/572 subresources/72702656 bytes, all readable. Existing V2 guard and Android texture policies, two real authored PNG controls. Require five V2 checks and exact array/meta/contract snapshots, four negative controls (V1 schema, sampler, payload hash, missing contract). Exact reversible proposed V1->V2 and final post-save V2 calls; production code unchanged. No original acquisition, source-storage proof, original game draw, player, device, production policy choice or production workflow invocation.",
+  "source_pins": {
+    "android-port/Editor/AndroidNativeBuild.cs": "978009fd9658df98de57adf612ae0efa625f1bc4",
+    "android-port/Editor/OriginalTextureArrayImportGuard.cs": "4a06f5a80e090485a2a4242ab9b05119e62ccda9",
+    "android-port/Editor/AndroidTextureBudget.cs": "dbc50ce2e50357926470191ed51a73267f9c2920",
+    "android-port/Editor/AndroidColourTexturePolicy.cs": "fe937898ba3e8e150cf3fd003cf65d06ea5e1d13",
+    "android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs": "14a55f068622b836f74ec769d508b0398696b824"
+  },
+  "actual_observed": false,
+  "ci_required": true,
+  "source_free": true,
+  "game": false,
+  "device": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

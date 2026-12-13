@@ -1,0 +1,134 @@
+name: GT P03 authored Android texture policy V2 final guard (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-array-policy-v2.yml
+      - tools/gt_p03_array_policy_v2/**
+permissions:
+  contents: read
+concurrency:
+  group: gt-p03-authored-array-policy-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  policy:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Require existing Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$UNITY_EMAIL" && test -n "$UNITY_PASSWORD" && { test -n "$UNITY_LICENSE" || test -n "$UNITY_SERIAL"; }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /android-port/Editor/AndroidNativeBuild.cs
+            /android-port/Editor/OriginalTextureArrayImportGuard.cs
+            /android-port/Editor/AndroidTextureBudget.cs
+            /android-port/Editor/AndroidColourTexturePolicy.cs
+            /android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs
+            /tools/gt_p03_array_policy_v2/
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned production sources and exact reversible call-site proposal
+        run: |
+          set -euo pipefail
+          test "$(git hash-object --no-filters -- android-port/Editor/AndroidNativeBuild.cs)" = 978009fd9658df98de57adf612ae0efa625f1bc4
+          test "$(git hash-object --no-filters -- android-port/Editor/OriginalTextureArrayImportGuard.cs)" = 4a06f5a80e090485a2a4242ab9b05119e62ccda9
+          test "$(git hash-object --no-filters -- android-port/Editor/AndroidTextureBudget.cs)" = dbc50ce2e50357926470191ed51a73267f9c2920
+          test "$(git hash-object --no-filters -- android-port/Editor/AndroidColourTexturePolicy.cs)" = fe937898ba3e8e150cf3fd003cf65d06ea5e1d13
+          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs)" = 14a55f068622b836f74ec769d508b0398696b824
+          test ! -e Raft && test ! -e zip2-original
+          python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path("android-port/Editor/AndroidNativeBuild.cs")
+          s=p.read_text();old="OriginalTextureArrayImportGuard.Validate();";new="OriginalTextureArrayImportGuardV2.Validate();"
+          save="            AssetDatabase.SaveAssets();\n";last=save+"            "+new+"\n"
+          assert s.count(old)==1 and s.count(save)==1 and new not in s
+          candidate=s.replace(old,new).replace(save,last)
+          assert candidate.count(new)==2 and candidate.replace(last,save).replace(new,old)==s
+          assert candidate.index("AndroidTextureBudget.Apply();") < candidate.index("AndroidTextureBudget.CompressUncompressedColour();") < candidate.index(last) < candidate.index("BuildPipeline.BuildPlayer(")
+          assert p.read_text()==s
+          print("GT_P03_V2_PROPOSED_CALLS_REVERSE_EXACT")
+          PY
+      - name: Stage authored fixture and exact production policy sources
+        run: |
+          set -euo pipefail
+          p=gt-p03-array-policy-authored
+          mkdir -p "$p/Assets/Editor/RaftAndroid" "$p/Packages" "$p/ProjectSettings" "$p/ProbeResults"
+          cp android-port/Experiments/GT/Editor/OriginalTextureArrayImportGuardV2.cs "$p/Assets/Editor/RaftAndroid/"
+          cp android-port/Editor/AndroidTextureBudget.cs android-port/Editor/AndroidColourTexturePolicy.cs "$p/Assets/Editor/RaftAndroid/"
+          cp tools/gt_p03_array_policy_v2/GTP03ArrayPolicyValidation.cs "$p/Assets/Editor/RaftAndroid/"
+          printf '%s\n' '{"dependencies":{}}' > "$p/Packages/manifest.json"
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > "$p/ProjectSettings/ProjectVersion.txt"
+          printf '%s\n' '%YAML 1.1' '%TAG !u! tag:unity3d.com,2011:' '--- !u!129 &1' 'PlayerSettings:' '  serializedVersion: 26' '  m_ActiveColorSpace: 1' > "$p/ProjectSettings/ProjectSettings.asset"
+          test ! -e "$p/Library" && test ! -e Raft
+      - name: Execute authored Android-target Editor policy and V2 checks without player
+        id: editor
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: gt-p03-array-policy-authored
+          targetPlatform: Android
+          buildMethod: RaftAndroid.Editor.GTP03ArrayPolicyValidation.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2
+          buildsPath: gt-p03-array-policy-private-build
+      - name: Independent aggregate verification
+        if: always() && steps.editor.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-p03-array-policy-authored
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("gt-p03-array-policy-authored/ProbeResults/array-policy-safe.json")
+          assert p.is_file()
+          q=json.loads(p.read_text())
+          print("GT_P03_ARRAY_POLICY_PHASE",q["phase"],q.get("failureType"))
+          assert q["status"]=="OBSERVED_P03_AUTHORED_ARRAY_POLICY_V2" and q["phase"]=="complete"
+          assert q["unityVersion"]=="2021.3.45f2" and q["androidTarget"] and q["linear"] and q["sourceFree"]
+          assert (q["arrays"],q["layers"],q["subresources"],q["readableArrays"],q["authoredBytes"])==(9,52,572,9,72702656)
+          assert q["guardPasses"]==q["unchangedSnapshots"]==5 and q["rejections"]==4
+          assert all(q[k] for k in ("largeControlChanged","smallControlChanged","smallUnaffectedByBudget","largeUnaffectedByCompression"))
+          assert all(not q[k] for k in ("gamePlayerBuilt","deviceVerified","productionWorkflowExecuted","production","game","XAPK"))
+          assert not Path("Raft").exists() and not Path("zip2-original").exists()
+          out=Path(os.environ["RUNNER_TEMP"])/"gt-p03-array-policy-safe.json"
+          out.write_text(json.dumps(q,sort_keys=True,indent=2)+"\n")
+          print("GT_P03_ARRAY_POLICY_INDEPENDENT_PASS")
+          PY
+      - name: Clean authored project and any private build path
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- "$GITHUB_WORKSPACE/gt-p03-array-policy-authored" "$GITHUB_WORKSPACE/gt-p03-array-policy-private-build"
+          test ! -e gt-p03-array-policy-authored && test ! -e gt-p03-array-policy-private-build
+          echo GT_P03_ARRAY_POLICY_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success() && steps.cleanup.outcome == 'success'
+        with:
+          name: gt-p03-authored-array-policy-v2-safe
+          path: ${{ runner.temp }}/gt-p03-array-policy-safe.json
+          if-no-files-found: error
+          retention-days: 14
