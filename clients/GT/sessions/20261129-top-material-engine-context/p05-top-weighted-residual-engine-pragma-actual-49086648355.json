@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_SOURCE_SELECTED_PUBLIC_ENGINE_PRAGMA",
+  "run": 49086648355,
+  "job": 150993504075,
+  "head": "4a2dedc017e8240359821e8914c6eef5903a0ef2",
+  "conclusion": "success",
+  "artifact": 16665026392,
+  "artifact_zip_bytes": 1668,
+  "artifact_sha256": "acd0df3542abca7f739312029f8bbd76572e279edfb9f7d135ada918225da0d7",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_guard_run": 49086648287,
+  "plan_guard_run": 49086648302,
+  "offline_adapter_run": 49086648233,
+  "observed": {
+    "XAPK": false,
+    "all_source_passes_public": true,
+    "authored_marker_shader_only": true,
+    "compiler_rows": 144,
+    "device": false,
+    "game": false,
+    "original_keyword_scope_verified": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_shader_binary_compiled_here": false,
+    "original_stage_sharing_verified": false,
+    "pass_results": [
+      {
+        "arms": [
+          {
+            "arm": "explicit_untagged",
+            "exact": 32,
+            "outside_source_exact": 16,
+            "paired_exact": 8,
+            "paired_missing": 0,
+            "projected_exact": 8,
+            "projected_missing": 0,
+            "requested": 32
+          },
+          {
+            "arm": "engine_tagged",
+            "exact": 32,
+            "outside_source_exact": 16,
+            "paired_exact": 8,
+            "paired_missing": 0,
+            "projected_exact": 8,
+            "projected_missing": 0,
+            "requested": 32
+          }
+        ],
+        "pass_index": 0,
+        "source_paired": 8,
+        "source_projected": 8
+      },
+      {
+        "arms": [
+          {
+            "arm": "explicit_untagged",
+            "exact": 32,
+            "outside_source_exact": 27,
+            "paired_exact": 5,
+            "paired_missing": 0,
+            "projected_exact": 0,
+            "projected_missing": 0,
+            "requested": 32
+          },
+          {
+            "arm": "engine_tagged",
+            "exact": 32,
+            "outside_source_exact": 27,
+            "paired_exact": 5,
+            "paired_missing": 0,
+            "projected_exact": 0,
+            "projected_missing": 0,
+            "requested": 32
+          }
+        ],
+        "pass_index": 1,
+        "source_paired": 5,
+        "source_projected": 0
+      },
+      {
+        "arms": [
+          {
+            "arm": "explicit_untagged",
+            "exact": 8,
+            "outside_source_exact": 0,
+            "paired_exact": 8,
+            "paired_missing": 0,
+            "projected_exact": 0,
+            "projected_missing": 0,
+            "requested": 8
+          },
+          {
+            "arm": "engine_tagged",
+            "exact": 8,
+            "outside_source_exact": 0,
+            "paired_exact": 8,
+            "paired_missing": 0,
+            "projected_exact": 0,
+            "projected_missing": 0,
+            "requested": 8
+          }
+        ],
+        "pass_index": 2,
+        "source_paired": 8,
+        "source_projected": 0
+      }
+    ],
+    "production": false,
+    "source_stage": {
+      "XAPK": false,
+      "common_orphan_bit_is_instancing": false,
+      "common_orphan_bit_is_public": true,
+      "device": false,
+      "expected_compiler_rows": 144,
+      "game": false,
+      "original_private_names_staged": false,
+      "original_source_unchanged": true,
+      "pass_population": [
+        {
+          "eligible": true,
+          "index": 0,
+          "instancing_bit_present": true,
+          "keyword_count": 5,
+          "paired_count": 8,
+          "projected_count": 8,
+          "public_keyword_count": 5
+        },
+        {
+          "eligible": true,
+          "index": 1,
+          "instancing_bit_present": false,
+          "keyword_count": 5,
+          "paired_count": 5,
+          "projected_count": 0,
+          "public_keyword_count": 5
+        },
+        {
+          "eligible": true,
+          "index": 2,
+          "instancing_bit_present": true,
+          "keyword_count": 3,
+          "paired_count": 8,
+          "projected_count": 0,
+          "public_keyword_count": 3
+        }
+      ],
+      "production": false,
+      "request_sha256": "5fe07d4e31b047fe63dccb6cb54b0a1c731b8e4c9422326de7cb3cc388080ab3",
+      "source_exact_pairs": [
+        8,
+        5,
+        8
+      ],
+      "source_keyword_flags": {
+        "0": 25
+      },
+      "source_original_programs_staged": false,
+      "source_orphans": [
+        8,
+        0,
+        0
+      ],
+      "source_scene_slots": 10721,
+      "source_stage_slots": 50,
+      "source_unique_programs": 36,
+      "status": "STAGED_P05_SOURCE_SELECTED_PUBLIC_KEYWORD_CONTROLS"
+    },
+    "status": "OBSERVED_P05_SOURCE_SELECTED_PUBLIC_ENGINE_PRAGMA",
+    "unity_version": "2021.3.45f2"
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

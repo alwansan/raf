@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_ACTUAL_ENGINE_BUNDLE_MASKS",
+  "base": "4a2dedc017e8240359821e8914c6eef5903a0ef2",
+  "prior_run": 49086648355,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-engine-pragma-actual-49086648355.json",
+  "scope": "Exact previous source-selected public-only witness replay; six previously tested authored marker shaders, six default and four instancing-enabled synthetic materials. Actual Android Vulkan AssetBundle, no ShaderVariantCollection or API CompileVariant forcing. Independently read serialized keyword rows, decode referenced Vulkan execution models and count full exact vs projected source masks for both stages, including extra keyword sets and missing/excess routes. No private source game programs or materials, runtime admission, actual game or device.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
