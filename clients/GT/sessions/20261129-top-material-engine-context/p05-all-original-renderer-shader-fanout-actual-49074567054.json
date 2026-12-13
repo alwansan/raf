@@ -1,0 +1,1627 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_ORIGINAL_RENDERER_SHADER_FANOUT",
+  "run": 49074567054,
+  "job": 150955477752,
+  "head": "b3f59928835d42075a83b99369c0a51b3e8187a7",
+  "conclusion": "success",
+  "artifact": 16659039595,
+  "artifact_bytes": 3069,
+  "artifact_sha256": "6eb5aeb66cdfdd8282fc9216f1b52606938277c938f3722847ed2e372e0fb8b2",
+  "artifact_digest_locally_verified": true,
+  "artifact_crc_verified": true,
+  "log_canonical_matches_local_archive": true,
+  "canonical_observed_json_digest": "sha256:5494bf0cae70edf495e529789a308cffffc1bddfbbe2b694bd3e9ac78c50f03f",
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "export_dummy_status_verified": false,
+    "game": false,
+    "historical_six_scene_material_slots_replayed": true,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_renderer_owner_scope": 82,
+    "original_scene_scope": 40,
+    "original_source_unchanged": true,
+    "other_renderer_class_headers_outside_scope": {
+      "non_scene": 1533,
+      "scene": 4439
+    },
+    "prior_full_program_census_replay_exact": true,
+    "prior_transitive_gap_replay_exact": true,
+    "production": false,
+    "renderer_classes_scope": [
+      "LineRenderer",
+      "MeshRenderer",
+      "ParticleSystemRenderer",
+      "SkinnedMeshRenderer",
+      "SpriteRenderer",
+      "TrailRenderer"
+    ],
+    "runtime_draw_visibility_verified": false,
+    "scopes": {
+      "all_40_scenes": {
+        "anonymous_shader_priority": [
+          {
+            "distinct_materials": 572,
+            "distinct_renderers": 61010,
+            "renderer_slots": 66095,
+            "source_passes": 7,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1435
+          },
+          {
+            "distinct_materials": 28,
+            "distinct_renderers": 45087,
+            "renderer_slots": 45099,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 12,
+            "distinct_renderers": 24915,
+            "renderer_slots": 24917,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 30,
+            "distinct_renderers": 19843,
+            "renderer_slots": 23633,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 10721,
+            "renderer_slots": 10721,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 50
+          },
+          {
+            "distinct_materials": 11,
+            "distinct_renderers": 3008,
+            "renderer_slots": 3390,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 94,
+            "distinct_renderers": 3262,
+            "renderer_slots": 3267,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 46,
+            "distinct_renderers": 2373,
+            "renderer_slots": 2373,
+            "source_passes": 8,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1262
+          },
+          {
+            "distinct_materials": 10,
+            "distinct_renderers": 2092,
+            "renderer_slots": 2092,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 1772,
+            "renderer_slots": 1772,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 30,
+            "distinct_renderers": 973,
+            "renderer_slots": 1596,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 7,
+            "distinct_renderers": 1331,
+            "renderer_slots": 1331,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 43,
+            "distinct_renderers": 937,
+            "renderer_slots": 937,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 919,
+            "renderer_slots": 919,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 11,
+            "distinct_renderers": 195,
+            "renderer_slots": 715,
+            "source_passes": 14,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1212
+          },
+          {
+            "distinct_materials": 15,
+            "distinct_renderers": 230,
+            "renderer_slots": 316,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 315,
+            "renderer_slots": 315,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 7,
+            "distinct_renderers": 177,
+            "renderer_slots": 250,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 18,
+            "distinct_renderers": 44,
+            "renderer_slots": 176,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 174,
+            "renderer_slots": 174,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 81,
+            "renderer_slots": 107,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 87,
+            "renderer_slots": 87,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 34,
+            "distinct_renderers": 51,
+            "renderer_slots": 83,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 54
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 53,
+            "renderer_slots": 76,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 75,
+            "renderer_slots": 75,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 60
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 70,
+            "renderer_slots": 70,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 66,
+            "renderer_slots": 66,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 58,
+            "renderer_slots": 59,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 27,
+            "renderer_slots": 49,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 47,
+            "renderer_slots": 47,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 39,
+            "renderer_slots": 43,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 28
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 28,
+            "renderer_slots": 28,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 27,
+            "renderer_slots": 27,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 7,
+            "distinct_renderers": 23,
+            "renderer_slots": 27,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 25,
+            "renderer_slots": 25,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 12,
+            "renderer_slots": 24,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 128
+          },
+          {
+            "distinct_materials": 17,
+            "distinct_renderers": 10,
+            "renderer_slots": 24,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 54
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 21,
+            "renderer_slots": 21,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 18,
+            "renderer_slots": 18,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 16,
+            "renderer_slots": 16,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 7,
+            "renderer_slots": 13,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 6,
+            "renderer_slots": 6,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 6,
+            "renderer_slots": 6,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 6,
+            "renderer_slots": 6,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 5,
+            "renderer_slots": 5,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 19
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 5,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 3,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 2
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 2
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 38
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          }
+        ],
+        "distinct_exact_source_shader_roots": 54,
+        "distinct_original_materials_referenced": 1054,
+        "exact_source_shader_slots": 191116,
+        "material_slots": 191845,
+        "renderer_classes": {
+          "LineRenderer": 17,
+          "MeshRenderer": 174338,
+          "ParticleSystemRenderer": 1687,
+          "SkinnedMeshRenderer": 122,
+          "SpriteRenderer": 25
+        },
+        "renderer_objects": 176189,
+        "renderer_read_states": {
+          "decoded_empty": 2,
+          "decoded_nonempty": 176187
+        },
+        "slot_states": {
+          "linked_direct_and_pointer_closure": 191116,
+          "null_material": 729
+        },
+        "slots_by_renderer_class": {
+          "LineRenderer": 17,
+          "MeshRenderer": 188305,
+          "ParticleSystemRenderer": 3317,
+          "SkinnedMeshRenderer": 181,
+          "SpriteRenderer": 25
+        }
+      },
+      "all_original_owners": {
+        "anonymous_shader_priority": [
+          {
+            "distinct_materials": 671,
+            "distinct_renderers": 62070,
+            "renderer_slots": 67187,
+            "source_passes": 7,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1435
+          },
+          {
+            "distinct_materials": 29,
+            "distinct_renderers": 45220,
+            "renderer_slots": 45232,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 13,
+            "distinct_renderers": 24953,
+            "renderer_slots": 24955,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 30,
+            "distinct_renderers": 19848,
+            "renderer_slots": 23638,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 10724,
+            "renderer_slots": 10724,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 50
+          },
+          {
+            "distinct_materials": 11,
+            "distinct_renderers": 3008,
+            "renderer_slots": 3390,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 96,
+            "distinct_renderers": 3351,
+            "renderer_slots": 3356,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 50,
+            "distinct_renderers": 2428,
+            "renderer_slots": 2428,
+            "source_passes": 8,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1262
+          },
+          {
+            "distinct_materials": 10,
+            "distinct_renderers": 2092,
+            "renderer_slots": 2092,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 48,
+            "distinct_renderers": 1234,
+            "renderer_slots": 2041,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 1772,
+            "renderer_slots": 1772,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 86,
+            "distinct_renderers": 1554,
+            "renderer_slots": 1554,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 7,
+            "distinct_renderers": 1343,
+            "renderer_slots": 1343,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 923,
+            "renderer_slots": 923,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 11,
+            "distinct_renderers": 195,
+            "renderer_slots": 715,
+            "source_passes": 14,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1212
+          },
+          {
+            "distinct_materials": 26,
+            "distinct_renderers": 286,
+            "renderer_slots": 388,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 11,
+            "distinct_renderers": 239,
+            "renderer_slots": 355,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 339,
+            "renderer_slots": 339,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 101,
+            "distinct_renderers": 152,
+            "renderer_slots": 212,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 54
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 181,
+            "renderer_slots": 181,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 18,
+            "distinct_renderers": 44,
+            "renderer_slots": 176,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 78,
+            "renderer_slots": 122,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 17,
+            "distinct_renderers": 108,
+            "renderer_slots": 108,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 81,
+            "renderer_slots": 107,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 57,
+            "renderer_slots": 97,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 96,
+            "renderer_slots": 96,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 91,
+            "renderer_slots": 91,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 80,
+            "renderer_slots": 80,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 4,
+            "distinct_renderers": 76,
+            "renderer_slots": 76,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 60
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 59,
+            "renderer_slots": 60,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 49,
+            "renderer_slots": 49,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 41,
+            "renderer_slots": 45,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 28
+          },
+          {
+            "distinct_materials": 4,
+            "distinct_renderers": 32,
+            "renderer_slots": 32,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 15,
+            "renderer_slots": 30,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 128
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 28,
+            "renderer_slots": 28,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 17,
+            "distinct_renderers": 12,
+            "renderer_slots": 28,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 54
+          },
+          {
+            "distinct_materials": 7,
+            "distinct_renderers": 23,
+            "renderer_slots": 27,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 25,
+            "renderer_slots": 25,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 22,
+            "renderer_slots": 22,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 20,
+            "renderer_slots": 20,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 18,
+            "renderer_slots": 18,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 18,
+            "renderer_slots": 18,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 19
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 17,
+            "renderer_slots": 17,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 4,
+            "distinct_renderers": 9,
+            "renderer_slots": 16,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 10,
+            "distinct_renderers": 10,
+            "renderer_slots": 10,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 9,
+            "renderer_slots": 9,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 8,
+            "renderer_slots": 9,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 8,
+            "renderer_slots": 8,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 7,
+            "renderer_slots": 7,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 6,
+            "renderer_slots": 6,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 6,
+            "renderer_slots": 6,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 22
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 5,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 2
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 2
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 38
+          }
+        ],
+        "distinct_exact_source_shader_roots": 60,
+        "distinct_original_materials_referenced": 1351,
+        "exact_source_shader_slots": 194292,
+        "material_slots": 195174,
+        "renderer_classes": {
+          "LineRenderer": 18,
+          "MeshRenderer": 176432,
+          "ParticleSystemRenderer": 2141,
+          "SkinnedMeshRenderer": 363,
+          "SpriteRenderer": 25,
+          "TrailRenderer": 3
+        },
+        "renderer_objects": 178982,
+        "renderer_read_states": {
+          "decoded_empty": 2,
+          "decoded_nonempty": 178980
+        },
+        "slot_states": {
+          "linked_direct_and_pointer_closure": 194292,
+          "null_material": 881,
+          "unresolved_material_shader": 1
+        },
+        "slots_by_renderer_class": {
+          "LineRenderer": 18,
+          "MeshRenderer": 190435,
+          "ParticleSystemRenderer": 4224,
+          "SkinnedMeshRenderer": 469,
+          "SpriteRenderer": 25,
+          "TrailRenderer": 3
+        }
+      },
+      "historical_six_scenes": {
+        "anonymous_shader_priority": [
+          {
+            "distinct_materials": 43,
+            "distinct_renderers": 921,
+            "renderer_slots": 921,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 24,
+            "distinct_renderers": 217,
+            "renderer_slots": 219,
+            "source_passes": 7,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1435
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 121,
+            "renderer_slots": 121,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 5,
+            "distinct_renderers": 54,
+            "renderer_slots": 108,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 70,
+            "renderer_slots": 70,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 17,
+            "renderer_slots": 34,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 17,
+            "renderer_slots": 34,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 20,
+            "distinct_renderers": 17,
+            "renderer_slots": 30,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 54
+          },
+          {
+            "distinct_materials": 4,
+            "distinct_renderers": 12,
+            "renderer_slots": 20,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 16,
+            "renderer_slots": 16,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 8,
+            "renderer_slots": 16,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 15,
+            "renderer_slots": 15,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 7,
+            "renderer_slots": 7,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 6,
+            "renderer_slots": 6,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 5,
+            "renderer_slots": 5,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 19
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 3,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 2
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 38
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          }
+        ],
+        "distinct_exact_source_shader_roots": 22,
+        "distinct_original_materials_referenced": 120,
+        "exact_source_shader_slots": 1635,
+        "material_slots": 1639,
+        "renderer_classes": {
+          "MeshRenderer": 1356,
+          "ParticleSystemRenderer": 110,
+          "SkinnedMeshRenderer": 29
+        },
+        "renderer_objects": 1495,
+        "renderer_read_states": {
+          "decoded_nonempty": 1495
+        },
+        "slot_states": {
+          "linked_direct_and_pointer_closure": 1635,
+          "null_material": 4
+        },
+        "slots_by_renderer_class": {
+          "MeshRenderer": 1374,
+          "ParticleSystemRenderer": 219,
+          "SkinnedMeshRenderer": 46
+        }
+      },
+      "non_scene_owners": {
+        "anonymous_shader_priority": [
+          {
+            "distinct_materials": 164,
+            "distinct_renderers": 1060,
+            "renderer_slots": 1092,
+            "source_passes": 7,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1435
+          },
+          {
+            "distinct_materials": 84,
+            "distinct_renderers": 617,
+            "renderer_slots": 617,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 37,
+            "distinct_renderers": 261,
+            "renderer_slots": 445,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 13,
+            "distinct_renderers": 133,
+            "renderer_slots": 133,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 87,
+            "distinct_renderers": 101,
+            "renderer_slots": 129,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 54
+          },
+          {
+            "distinct_materials": 17,
+            "distinct_renderers": 107,
+            "renderer_slots": 107,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 9,
+            "distinct_renderers": 62,
+            "renderer_slots": 105,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 12,
+            "distinct_renderers": 89,
+            "renderer_slots": 89,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 21,
+            "distinct_renderers": 56,
+            "renderer_slots": 72,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 47,
+            "distinct_renderers": 55,
+            "renderer_slots": 55,
+            "source_passes": 8,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 1262
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 30,
+            "renderer_slots": 48,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 25,
+            "renderer_slots": 46,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 4,
+            "distinct_renderers": 38,
+            "renderer_slots": 38,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 26,
+            "renderer_slots": 26,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 24,
+            "renderer_slots": 24,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 17,
+            "renderer_slots": 17,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 14,
+            "renderer_slots": 14,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 14,
+            "renderer_slots": 14,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 19
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 12,
+            "renderer_slots": 12,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 10,
+            "distinct_renderers": 10,
+            "renderer_slots": 10,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 9,
+            "renderer_slots": 9,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 7,
+            "renderer_slots": 7,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 6,
+            "renderer_slots": 6,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 3,
+            "renderer_slots": 6,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 128
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 5,
+            "renderer_slots": 5,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 5,
+            "renderer_slots": 5,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 8
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 22
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 4,
+            "renderer_slots": 4,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 4,
+            "distinct_renderers": 2,
+            "renderer_slots": 4,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 54
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 50
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 3,
+            "renderer_slots": 3,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 3,
+            "distinct_renderers": 2,
+            "renderer_slots": 3,
+            "source_passes": 2,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 20
+          },
+          {
+            "distinct_materials": 2,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 70
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 1,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 4
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 24
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 2,
+            "renderer_slots": 2,
+            "source_passes": 3,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 28
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 60
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          },
+          {
+            "distinct_materials": 1,
+            "distinct_renderers": 1,
+            "renderer_slots": 1,
+            "source_passes": 4,
+            "source_program_state": "linked_direct_and_pointer_closure",
+            "source_stage_slots": 74
+          }
+        ],
+        "distinct_exact_source_shader_roots": 44,
+        "distinct_original_materials_referenced": 557,
+        "exact_source_shader_slots": 3176,
+        "material_slots": 3329,
+        "renderer_classes": {
+          "LineRenderer": 1,
+          "MeshRenderer": 2094,
+          "ParticleSystemRenderer": 454,
+          "SkinnedMeshRenderer": 241,
+          "TrailRenderer": 3
+        },
+        "renderer_objects": 2793,
+        "renderer_read_states": {
+          "decoded_nonempty": 2793
+        },
+        "slot_states": {
+          "linked_direct_and_pointer_closure": 3176,
+          "null_material": 152,
+          "unresolved_material_shader": 1
+        },
+        "slots_by_renderer_class": {
+          "LineRenderer": 1,
+          "MeshRenderer": 2130,
+          "ParticleSystemRenderer": 907,
+          "SkinnedMeshRenderer": 288,
+          "TrailRenderer": 3
+        }
+      }
+    },
+    "shader_program_android_equivalence_verified": false,
+    "source_exact_material_links": 1542,
+    "source_materials": 1556,
+    "source_only": true,
+    "source_owner_files": 85,
+    "source_shader_objects": 225,
+    "status": "OBSERVED_P05_ORIGINAL_RENDERER_SHADER_FANOUT",
+    "supplemental_material_objects_outside_prior_census": 2,
+    "unity_executed": false
+  },
+  "independent_aggregate_pass": true,
+  "private_cleanup_pass": true,
+  "runner_guard": 49074566973,
+  "plan_guard": 49074566974,
+  "actual_observed": true,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
