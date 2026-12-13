@@ -1,0 +1,30 @@
+{
+  "run_id": 49121338267,
+  "job_id": 151103108885,
+  "head_sha": "cf26e69ba5db4e5bbc0992d106fe333e81a6fdfd",
+  "workflow_blob": "110c658103757a515c84b31dc939f6d40068e6fa",
+  "conclusion": "success",
+  "steps_passed": 8,
+  "artifact": {
+    "id": 16679586366,
+    "size_bytes": 329,
+    "digest": "sha256:075776692bff6341e61b53634ef333e2dd672a24188be8ac69d07af66b7c77f4",
+    "archive_opened": false
+  },
+  "receipt": {
+    "admitted": true,
+    "android_runtime": false,
+    "complete_exact": true,
+    "editor_exit_zero": true,
+    "editor_only": true,
+    "fixture_only": true,
+    "observed_control_count": 10,
+    "ordered_exact_controls": 10,
+    "original_game": false,
+    "original_menu_repair_verified": false,
+    "process_invoked": false,
+    "run_id": "49121338267-1",
+    "white_mesh_repair_verified": false
+  },
+  "cleanup_pass": true
+}
