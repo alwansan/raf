@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SEVENTH_NATIVE_ORIGINAL_NAME",
+  "base": "32e5172fb6043b33e13801d4f2246d7878377a59",
+  "prior_named_pairs_run": 49148319044,
+  "prior_receipt_blob": "8cf78a8f12758306f3d23ff1759587325a19e57a",
+  "expected": {
+    "source_stage_slots": 74,
+    "source_unique_programs": 58,
+    "distinct_parameter_blobs": 43,
+    "exact_pairs": 33,
+    "projected_pairs": 8,
+    "native_routes": [
+      16,
+      13,
+      8,
+      4
+    ],
+    "route_stage_entries": 82,
+    "pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred",
+      "ShadowCaster"
+    ]
+  },
+  "helper_pins": 80,
+  "scope": "Exact source and named-pair replay, preserve original Shader name and property declarations, native public keyword routes vs neutral explicit control with identical original stage bodies. Compare Unity2021.3.45f2 Android Vulkan bundle modules with debug stripped. ShadowCaster direct public masks or strict single fixed-bit bijection; do not assume actual shadow route topology or property count. Bounded pin and stage failure diagnostics; no full export, material admission, original runtime mapping, game/device/production.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
