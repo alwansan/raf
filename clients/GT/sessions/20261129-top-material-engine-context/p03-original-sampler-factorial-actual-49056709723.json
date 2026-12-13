@@ -9,7 +9,7 @@
   "artifact_api_sha256": "0d83fd28b1e20cf8c2bc45bae0115e2e70de362bef263c3b2acf350b544f84ca",
   "artifact_digest_locally_verified": true,
   "artifact_crc_verified": true,
-  "canonical_observed_json_digest": "8090112fe1881e8d38c0098f5dc211bb6533e41e0f83985eceb70bfd23faf3a6",
+  "canonical_observed_json_digest": "sha256:8090112fe1881e8d38c0098f5dc211bb6533e41e0f83985eceb70bfd23faf3a6",
   "archive_member_canonical_digests": {
     "gt-p03-native-stage-safe.json": "5de05cf913c9e7863d9f44c4e89450151171add4d72fb8906db3638d61d2a4a2",
     "gt-p03-native-safe.json": "e847614880b9c65fdaef7de5860489d0951be164e605e71c3d8561fee0482988",

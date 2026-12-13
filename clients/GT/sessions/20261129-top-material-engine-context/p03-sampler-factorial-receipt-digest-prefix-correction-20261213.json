@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "status": "CORRECTED_P03_FACTORIAL_RECEIPT_CANONICAL_DIGEST_PREFIX_ONLY",
+  "prior_blob": "84cb60e303953d9dd33f88fed1355586345c0715",
+  "prior_commit": "c6d391ed225a9a5199e4716e939be7816d3890a4",
+  "run": 49056709723,
+  "affected_preflight_run": 49057726784,
+  "original_digest": "8090112fe1881e8d38c0098f5dc211bb6533e41e0f83985eceb70bfd23faf3a6",
+  "corrected_digest": "sha256:8090112fe1881e8d38c0098f5dc211bb6533e41e0f83985eceb70bfd23faf3a6",
+  "exact_all_other_json_values": true,
+  "archive_sha256_unchanged": true,
+  "numeric_evidence_unchanged": true,
+  "observed_first_run_completed_failure": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false
+}
