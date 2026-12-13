@@ -1,0 +1,104 @@
+name: RAFT original source frame admission host controls
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-source-frame-audit.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-source-frame-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  host:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          fetch-depth: 8
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Require exact recorded original result and new parser pins
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          d="$p/touch-menu/original-source-contrast"
+          test "$(git hash-object "$p/actual-source-49068237102-1.json")" = 52ff6265295911a4b3ac7513a313213ac6a6f3c9
+          test "$(git hash-object "$d/source_gate.py")" = 0a8c8cd2a954518fa1dd16c4585accf8cf5655ee
+          test "$(git hash-object "$d/compare_cases.py")" = 6289b6fd874864848223f9894ca2b7dc776cff48
+          test "$(git hash-object "$d/RaftProofOriginalSourceContrast.cs")" = d9822ff16d69cdc96e9b82571bbe160f25986c77
+          test "$(git hash-object "$d/private_original_touch_continuous.py")" = 80839ac6fa4eb680060d64db60babbab4551d1c5
+          test "$(git hash-object "$d/private_original_continuous_audit.py")" = 68e6d62a9ed0f594f7b76debf3d99b7e85e988c6
+          test "$(git hash-object "$d/private_guest_continuous.sh")" = 2bb91a9c42bf369cce39dedb0c4e92eba89ec590
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/IN_GAME_PROOF/actual-source-49068237102-1.json').read_text())
+          assert (q['run_id'],q['job_id'],q['head_sha'],q['conclusion'])==(49068237102,150935503747,'dba118f5c7224728cc98c5e24cbd7897b357c8d2','failure')
+          t,m=q['markers']['ORIGINAL_SOURCE_RUNTIME']
+          c=q['markers']['ORIGINAL_SOURCE_COMPARISON'][0]
+          assert t['source_witness_admitted'] and t['expected_unity_phases'] and t['unity_touch_edges']==2 and t['unity_mouse_edges']==0 and t['receiver_entries']==0 and t['after_samples']==6 and not t['ui_state_changed']
+          assert not m['source_witness_admitted'] and m['malformed_count']==7 and m['unity_mouse_edges']==1 and m['android_source_transport_admitted'] and m['continuous_history_admitted']
+          assert c['same_original_apk_obb_helper'] and c['same_button_point'] and not c['source_comparison_admitted']
+          assert not q['interpretation']['mouse_rejection_reason_confirmed']
+          print('RAFT_SOURCE_FRAME_PRIOR actual_touch_no_effect=true mouse_rejection_unknown=true')
+          PY
+      - name: Run strict source and comparison host controls
+        run: |
+          set -euo pipefail
+          d=clients/IN_GAME_PROOF/touch-menu/original-source-contrast
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 -B "$d/continuous_runtime.py" self-test
+          python3 -B "$d/private_original_touch_continuous.py" --self-test
+          python3 -B "$d/private_original_continuous_audit.py" --self-test
+          test "$(python3 -B "$d/source_gate.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_GATE_SELF_TEST cases=23'
+          test "$(python3 -B "$d/compare_cases.py" --self-test)" = 'RAFT_ORIGINAL_SOURCE_COMPARISON_SELF_TEST cases=15'
+          echo 'RAFT_SOURCE_FRAME_HOST source_cases=23 comparison_cases=15'
+      - name: Reproduce old rejection signature on authored records only
+        run: |
+          set -euo pipefail
+          d=clients/IN_GAME_PROOF/touch-menu/original-source-contrast
+          old="$d/.source_gate_v1_private.py"
+          trap 'rm -f "$old"' EXIT
+          git show dba118f5c7224728cc98c5e24cbd7897b357c8d2:"$d/source_gate.py" > "$old"
+          test "$(git hash-object "$old")" = bf7a5763517de28ac9c4a0a08c1b11aecb4ae844
+          PYTHONPATH="$GITHUB_WORKSPACE:$d" python3 -B - "$old" <<'PY'
+          import importlib.util,json,sys
+          from pathlib import Path
+          import source_gate as new
+          spec=importlib.util.spec_from_file_location('original_source_gate_v1',sys.argv[1])
+          old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
+          run='123-1';pid=321
+          def row(v):return '12-11 00:00:00.001 321 322 I Unity : '+v+'\n'
+          def state(kind,seq=0):
+              return row(new.P+'STATE run='+run+' kind='+kind+' seq='+str(seq)+' menu_loaded=true menu_active=true route_alive=true route_active=true route_interactable=true argument_alive=true argument_active=false receiver_active=true selectable=12 buttons=12 input_fields=0 added=0 removed=0')
+          def edge(phase,frame):
+              return row(new.P+'EDGE mode=MOUSE phase='+phase+' hit=true touches=0 frame='+str(frame)+' run='+run)
+          prefix=row(new.P+'READY run='+run)+row(new.R+'READY run='+run)+state('IDLE')
+          after=''.join(state('AFTER',n) for n in range(1,7))
+          sample=prefix+state('BASE')+edge('DOWN',20)+edge('UP',20)+after
+          hist=dict(original_history_admitted=True,pre_dispatch_collector_bytes_exact=True,pre_dispatch_admitted_prefix_exact=True)
+          disp=dict(dispatch_attempts=1,tap_transport_success=True)
+          src=dict(trial='mouse',instrumentation_transport_verified=True,android_recent_source_exact=True)
+          scene=dict(admitted=True,vulkan_observed=True,target_scene_seen=False)
+          def check(g,log):return g.audit(log,prefix,run,pid,'mouse',hist,disp,src,scene)
+          a=check(old,sample);b=check(new,sample)
+          assert a['malformed_count']==7 and a['unity_mouse_edges']==1 and not a['source_witness_admitted']
+          assert b['malformed_count']==0 and b['source_witness_admitted'] and b['unity_mouse_edges']==2 and b['after_samples']==6 and b['unity_mouse_same_frame_edges']
+          assert b['exact_unity_edge_pair_observed'] and not b['expected_unity_phases'] and not b['exact_receiver_after_release']
+          assert not b['ui_state_changed'] and not b['world_entry_verified'] and not b['white_mesh_repair_verified']
+          missing=check(new,sample.replace(edge('UP',20),''))
+          assert not missing['source_witness_admitted'] and missing['rejection_counts']=={'after_without_admitted_up':6}
+          reg=check(new,sample.replace(edge('UP',20),edge('UP',19)))
+          assert not reg['source_witness_admitted'] and reg['rejection_counts']=={'after_without_admitted_up':6,'up_frame_regression':1}
+          distinct=check(new,sample.replace(edge('UP',20),edge('UP',21)))
+          assert distinct['expected_unity_phases'] and distinct['unity_mouse_without_touch'] and not distinct['unity_mouse_same_frame_edges']
+          q=dict(authored_records_only=True,old_malformed=a['malformed_count'],old_mouse_edges=a['unity_mouse_edges'],new_malformed=b['malformed_count'],new_mouse_edges=b['unity_mouse_edges'],new_after_samples=b['after_samples'],same_frame_observed=True,distinct_frame_claim_rejected=True,missing_up_rejected=True,regressing_frame_rejected=True,distinct_frame_admitted=True,original_mouse_rejection_cause_confirmed=False,original_game_tested=False,white_mesh_repair_verified=False)
+          print('RAFT_SOURCE_FRAME_REPLAY '+json.dumps(q,sort_keys=True))
+          PY
