@@ -1,0 +1,2490 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_FRAGMENT_STORE_TRACE",
+  "run": 49176103740,
+  "job": 151277878307,
+  "head": "5512df94a8b2a258152f0f14a4010c4140eecaf0",
+  "conclusion": "success",
+  "artifact": 16702720467,
+  "artifact_zip_bytes": 1753,
+  "artifact_sha256": "cce28a6508e5f471e8a9fc5841ef797c14b2cf8fe63b919bb662f42b47cffea1",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49176103645,
+  "plan_run": 49176103590,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "exact_output_contract_replay": true,
+    "game": false,
+    "host_compiler_only": true,
+    "original_runtime_cause_verified": false,
+    "output_value_equivalence_verified": false,
+    "prior_output_run": 49173212136,
+    "production": false,
+    "rows": [
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 0,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 1,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 2,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 3,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 4,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 5,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 6,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 7,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 8,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 9,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 10,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 11,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 12,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": false,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 13,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 14,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      },
+      {
+        "discard_bypass_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "named_combined_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "original_translated": {
+          "copy": 0,
+          "derived": 1,
+          "direct": 1,
+          "direct_derived_relations": [
+            "direct_before_derived_same_block"
+          ],
+          "static_path_only": true,
+          "store_count": 2,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Function": 3,
+                  "load_Output": 1,
+                  "ssa_expression": 5
+                },
+                "limit_reached": false,
+                "nodes": 9
+              },
+              "value_root_kind": "ssa_expression"
+            },
+            {
+              "entry_function": true,
+              "kind": "derived",
+              "lane": "3",
+              "pointer_chain_depth": 1,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "projected": true,
+        "raw_hlsl_roundtrip": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "load_Private": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "load"
+            }
+          ],
+          "unresolved_output_stores": 0
+        },
+        "route_ordinal": 15,
+        "visible_marker_host": {
+          "copy": 0,
+          "derived": 0,
+          "direct": 1,
+          "direct_derived_relations": [],
+          "static_path_only": true,
+          "store_count": 1,
+          "stores": [
+            {
+              "entry_function": true,
+              "kind": "direct",
+              "lane": "whole",
+              "pointer_chain_depth": 0,
+              "reachable_from_function_entry": true,
+              "value_origins": {
+                "kinds": {
+                  "constant_or_specialization": 1
+                },
+                "limit_reached": false,
+                "nodes": 1
+              },
+              "value_root_kind": "constant_or_specialization"
+            }
+          ],
+          "unresolved_output_stores": 0
+        }
+      }
+    ],
+    "selected_runtime_route_verified": false,
+    "source_routes": 16,
+    "static_only": true,
+    "status": "OBSERVED_P05_TOP_FRAGMENT_STORE_TRACE",
+    "unity_executed": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

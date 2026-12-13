@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_FRAGMENT_ALPHA_SOURCE",
+  "base": "5512df94a8b2a258152f0f14a4010c4140eecaf0",
+  "prior_trace_run": 49176103740,
+  "prior_receipt_blob": "0a3bc8c34412d70db2f0ad4652756f06d0f8a577",
+  "expected_routes": 16,
+  "expected_arms": 5,
+  "helper_pins": 55,
+  "scope": "Exact replay of output contract and store trace. Classify original binary32 alpha overwrite zero/one/other/specialization without exporting literal payloads; trace whole-vector literal/SSA categories and enumerate static writes to the candidate Private output-load root, with lane and function classifications, pointer-call argument counts and explicit unknowns. No reaching definition/runtime inference. No Unity/full export; bounded anonymous report and cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
