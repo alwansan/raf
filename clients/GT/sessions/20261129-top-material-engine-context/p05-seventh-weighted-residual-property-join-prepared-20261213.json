@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SEVENTH_MATERIAL_PROPERTY_STAGE_JOIN",
+  "base": "b0a67ca9fef4bfd717ddc193a7e3c4c8d9489ef0",
+  "prior_native_run": 49149393704,
+  "prior_receipt_blob": "45cc88c6029fb8979a8099955754b2db8c8cadbb",
+  "expected": {
+    "source_materials": 3,
+    "used_source_materials": 2,
+    "scene_slots": 59,
+    "all_owner_slots": 60,
+    "declared_properties": 11,
+    "material_declaration_slots": 33,
+    "source_stage_records": 74,
+    "per_pass_stage_records": [
+      24,
+      26,
+      16,
+      8
+    ],
+    "candidate_arms": 2
+  },
+  "helper_pins": 94,
+  "scope": "Recreate both byte-exact prior candidates without Unity or full export. Independently join all original Material saved family entries, bound/null declared texture slots and original per-pass resource names to source declarations. Preserve separately serialized keyword evidence and unused third Material. Do not assume any saved property completeness or runtime binding. Verify exact source and candidate digests; publish bounded anonymous aggregates only.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
