@@ -1,0 +1,199 @@
+{
+  "schema": "raft-native-explicit-input-source-fixture-v1",
+  "run_id": 49063981355,
+  "job_id": 150921879996,
+  "head_sha": "109c0688e0b4258b2cc65c722b212bf1345e2273",
+  "workflow_blob": "0bf7197b9591fd6968c771d198a52c48b07ae93a",
+  "helper_blob": "5f51de19f2c73a434aa7bff722322b3041473c38",
+  "driver_blob": "aabc5dfdd79952627841df0fb899ff3dd48c0f11",
+  "conclusion": "failure",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "failure"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    }
+  ],
+  "host_controls": 29,
+  "artifact": {
+    "id": 16654664477,
+    "size_bytes": 2173,
+    "digest": "sha256:6f8d1e463b78f4117d277ce7267b67f17eebb91f2cb8f6f60e89b90227a4de89",
+    "archive_opened": false
+  },
+  "markers": {
+    "READINESS": [
+      {
+        "click_peak": 0,
+        "dispatch_attempts": 0,
+        "fixture_only": true,
+        "focus_samples": 1,
+        "malformed_peak": 0,
+        "motion_peak": 0,
+        "original_game": false,
+        "pid_samples": 1,
+        "ready_peak": 1,
+        "run_id": "49063981355-1",
+        "samples": 1,
+        "stable_ready": true,
+        "trial": "touch"
+      },
+      {
+        "click_peak": 0,
+        "dispatch_attempts": 0,
+        "fixture_only": true,
+        "focus_samples": 1,
+        "malformed_peak": 0,
+        "motion_peak": 0,
+        "original_game": false,
+        "pid_samples": 1,
+        "ready_peak": 1,
+        "run_id": "49063981355-1",
+        "samples": 1,
+        "stable_ready": true,
+        "trial": "mouse"
+      }
+    ],
+    "TRIAL": [
+      {
+        "android_activity_source_exact": false,
+        "android_recent_source_exact": false,
+        "clean_start": true,
+        "dispatch_attempts": 1,
+        "expected_source": "TOUCHSCREEN",
+        "explicit_tool_and_button_state": false,
+        "fixture_only": true,
+        "fresh_target_rows": 0,
+        "instrumentation_transport_verified": false,
+        "malformed_count": 0,
+        "motion_count": 0,
+        "mouse_primary_down_confirmed": false,
+        "mouse_tool_confirmed": false,
+        "native_button_click_count": 0,
+        "native_button_click_observed": false,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49063981355-1",
+        "states": [],
+        "synthetic_source": true,
+        "transport_exit_zero": true,
+        "trial": "touch",
+        "unity_observed": false,
+        "white_mesh_repair_verified": false
+      },
+      {
+        "android_activity_source_exact": true,
+        "android_recent_source_exact": true,
+        "clean_start": true,
+        "dispatch_attempts": 1,
+        "expected_source": "MOUSE",
+        "explicit_tool_and_button_state": true,
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "instrumentation_transport_verified": true,
+        "malformed_count": 0,
+        "motion_count": 2,
+        "mouse_primary_down_confirmed": true,
+        "mouse_tool_confirmed": true,
+        "native_button_click_count": 1,
+        "native_button_click_observed": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "preexisting_fresh_match": false,
+        "ready_count": 1,
+        "recent_queue_parsed": true,
+        "run_id": "49063981355-1",
+        "states": [
+          {
+            "action": "DOWN",
+            "channel": "TOUCH_DISPATCH",
+            "hit": true,
+            "primary": true,
+            "single": true,
+            "source": "MOUSE",
+            "tool": "MOUSE"
+          },
+          {
+            "action": "UP",
+            "channel": "TOUCH_DISPATCH",
+            "hit": true,
+            "primary": false,
+            "single": true,
+            "source": "MOUSE",
+            "tool": "MOUSE"
+          }
+        ],
+        "synthetic_source": true,
+        "transport_exit_zero": true,
+        "trial": "mouse",
+        "unity_observed": false,
+        "white_mesh_repair_verified": false
+      }
+    ],
+    "COMPARISON": [
+      {
+        "android_recent_queue_both": false,
+        "apk_sha256": "381a2642118d95bcb8cc8e50e0866f4ef9514518a2a12565f719745d069f9d39",
+        "clean_starts": true,
+        "distinct_processes": true,
+        "explicit_mouse_tool_and_state": true,
+        "explicit_touch_tool_and_state": false,
+        "fixture_only": true,
+        "helper_sha256": "0fcc7505c078d2438b882d3ec5e9dc0fa6037132738209c75eb247c8459801b6",
+        "mouse_primary_down_confirmed": true,
+        "mouse_tool_confirmed": true,
+        "native_mouse_click": true,
+        "native_touch_click": false,
+        "original_game": false,
+        "physical_device_tested": false,
+        "run_id": "49063981355-1",
+        "same_installed_apk": true,
+        "same_installed_helper": true,
+        "source_contrast_verified": false,
+        "unity_observed": false,
+        "white_mesh_repair_verified": false
+      }
+    ]
+  },
+  "interpretation": {
+    "explicit_mouse_native_tool_and_button_proven": true,
+    "explicit_mouse_native_click_proven": true,
+    "explicit_touch_native_delivery_proven": false,
+    "first_touch_transport_failure_reason_unknown": true,
+    "scope_or_down_or_up_failure_not_distinguished": true,
+    "physical_device_tested": false,
+    "unity_mouse_path_verified": false,
+    "original_game_comparison_verified": false,
+    "white_mesh_repair_verified": false,
+    "decision": "Preserve mouse proof. Add bounded pre-injection accessibility scope readiness and phase-specific transport receipt. Retry only after corrected readiness; never retry an injection or bypass scope. No change to original game."
+  },
+  "cleanup_pass": true
+}
