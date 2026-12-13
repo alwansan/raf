@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_ORIGINAL_RENDERER_SHADER_FANOUT",
+  "base": "10c60ab12a9e863313f47a35556b80e6e6a41843",
+  "scope": "Exact 85-file source replay and source Shader program census; full 82 original owner and 40 scene coverage of established six Renderer classes; source Material21-to-Shader48 typed pointer plus exact transitive boundary, no supplemental alias promotion, missing/decode/unresolved/null separated. Anonymous material and renderer slot frequency, distinct renderer/material objects, program topology, six-scene 1639 slots/4 null prior replay. Not exported Dummy recensus, visibility, runtime activation or repair.",
+  "prior_census_run": 49069471967,
+  "prior_transitive_run": 49070349133,
+  "prior_empty_role_run": 49071137978,
+  "parallel_existing_run": 49073646854,
+  "parallel_job": 150952642494,
+  "parallel_observed_completed_steps": 10,
+  "parallel_observed_active_step": 11,
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
