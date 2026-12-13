@@ -35,10 +35,11 @@ jobs:
           test "$(git hash-object "$d/SourceActivity.java")" = 0eba53431ada3acc54b4b534908f1c8c16a2de36
           test "$(git hash-object "$d/source_receipt.py")" = 4648fd60cc996a361812bfe5cc8b6a089d143157
           e="$p/touch-menu/input-source-explicit"
+          test "$(git hash-object "$p/input-source-explicit-49063981355-1.json")" = faa0387e716897efa98336ad9d0ae6c252d224f0
           test "$(git hash-object "$p/input-source-contrast-49063084505-1.json")" = a9289e58446b2f3483fd2c16a06e8f4130ebc237
           test "$(git hash-object "$e/AndroidManifest.xml")" = 51eab4f8b3b078b75e760c30c1910418fb0743de
-          test "$(git hash-object "$e/SourceInstrumentation.java")" = 5f51de19f2c73a434aa7bff722322b3041473c38
-          test "$(git hash-object "$e/source_receipt.py")" = aabc5dfdd79952627841df0fb899ff3dd48c0f11
+          test "$(git hash-object "$e/SourceInstrumentation.java")" = a28c00e38f9829bd111d0e093c4ebfd91ca77b18
+          test "$(git hash-object "$e/source_receipt.py")" = 6191e0463402303c8d2faf3c9ab5fb27ba3b1442
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$e/source_receipt.py" --self-test
           python3 -B - <<'PY'
           import json
@@ -63,6 +64,12 @@ jobs:
           c=r['markers']['COMPARISON'][0]
           assert c['source_contrast_verified'] and c['same_installed_apk'] and c['android_recent_queue_both'] and c['native_touch_click'] and c['native_mouse_click']
           assert not c['mouse_tool_confirmed'] and not c['mouse_primary_down_confirmed']
+          e=json.loads((p/'input-source-explicit-49063981355-1.json').read_text())
+          assert (e['run_id'],e['job_id'],e['head_sha'],e['conclusion'])==(49063981355,150921879996,'109c0688e0b4258b2cc65c722b212bf1345e2273','failure')
+          t,m=e['markers']['TRIAL']
+          assert t['trial']=='touch' and t['motion_count']==0 and not t['instrumentation_transport_verified']
+          assert m['trial']=='mouse' and m['explicit_tool_and_button_state'] and m['mouse_primary_down_confirmed'] and m['mouse_tool_confirmed'] and m['native_button_click_observed']
+          assert not e['markers']['COMPARISON'][0]['source_contrast_verified']
           h=(p/'touch-menu/input-source-explicit/SourceInstrumentation.java').read_text()
           assert h.count('ui.injectInputEvent(')==2
           assert 'TARGET="com.alwansan.raft.sourcefixture"' in h and 'TARGET.contentEquals(root.getPackageName())' in h
