@@ -1,0 +1,92 @@
+name: GT P03 P05 original shader dependency graph (SOURCE ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-shader-dependency-graph.yml
+      - scripts/gt_p03_shader_dependency_graph.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-p03-shader-dependency-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-storage:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_top_engine_cohort_payload
+            tools/gt_full_b46_native_arrays
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Verify exact existing receipt, helper pins and authored negative controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_consumers.py)" = d89421694f7b492ce5b050282c7dab244a3f9d73
+          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
+          python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
+      - name: Checkout only immutable original ZIP2 manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Authenticate all original serialized owners and classify typed shader graph
+        run: |
+          set -euo pipefail
+          timeout 3000s python3 -B -m scripts.gt_p03_shader_dependency_graph --checkout "$GITHUB_WORKSPACE/zip2-original" --work "$RUNNER_TEMP/gt-p03-shader-dependency" --out "$RUNNER_TEMP/gt-p03-shader-dependency-safe.json"
+      - name: Independently verify root population, program replay and dependency partitions
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-shader-dependency-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P03_ORIGINAL_SHADER_DEPENDENCY_GRAPH" and q["phase"]=="complete"
+          assert (q["authenticated_owners"],q["authenticated_owner_bytes"],q["source_materials"],q["source_arrays"],q["source_array_materials"],q["source_array_slots"],q["source_array_shader_roots"])==(82,819595355,1556,9,24,28,5)
+          assert q["material_shader_pointer_resolved"]+q["material_shader_pointer_unresolved"]==1556
+          assert q["source_shader_roots_program_census_exact"] and (q["source_root_stage_slots"],q["source_root_unique_programs"],q["source_root_passes"])==(874,450,20)
+          g=q["graph"];assert g["root_shaders"]==5 and g["all_original_shaders"]==165
+          assert 5<=g["pointer_closure_shaders"]<=g["pointer_plus_unique_name_candidate_closure_shaders"]<=165
+          assert g["extra_name_only_candidate_shaders"]==g["pointer_plus_unique_name_candidate_closure_shaders"]-g["pointer_closure_shaders"]
+          assert not g["named_identity_promoted_to_exact"] and not g["shader_dependency_runtime_verified"]
+          assert q["source_only"] and q["original_source_unchanged"]
+          for k in ("full_export_executed","original_identifiers_published","original_payloads_published","unity_executed","game","device","production","XAPK"):assert not q[k]
+          print("GT_P03_SHADER_DEPENDENCY_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and staged array bytes before safe evidence upload
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-p03-shader-dependency" zip2-original
+          rm -f "$RUNNER_TEMP/gt-p03-shader-dependency-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p03-shader-dependency" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p03-shader-dependency-private.log"
+          echo GT_P03_PRIVATE_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p03-shader-dependency-safe
+          path: ${{ runner.temp }}/gt-p03-shader-dependency-safe.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_P05_SOURCE_SHADER_DEPENDENCY_GRAPH",
+  "base": "6358f2d823a2f163f3d3fe0701c86d2bfdda5b63",
+  "prior": 47353196505,
+  "concurrent_original_policy_runs": [
+    49061945478,
+    49061996455
+  ],
+  "scope": "Independent source-only 82 SHA-pinned owners/819595355B. Typed original Material TexEnv to array to Shader48 root join; 1556 Materials,165 Shader48,9 arrays,24 materials/28 slots/5 shader roots. Replay exact prior 20 passes/874 stage occurrences/450 distinct programs, classify all original Shader serialized dependency pointers, nonmodifiable texture refs, parsed named dependency/fallback/UsePass candidates. Cycle-safe pointer closure and separate unique-name candidate closure; unknown schema and unresolved refs reported, not substituted. Source unchanged; no streams/export/Unity/player/device/production/XAPK.",
+  "actual_observed": false,
+  "source_only": true,
+  "game": false,
+  "device": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
