@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TENTH_WEIGHTED_RESIDUAL_TRANSLATION_ROUTES",
+  "base": "22f89d5c971a915574fb9df8f82cfc467a7de843",
+  "prior_property_join_run": 49161164309,
+  "prior_receipt_blob": "95bf6b5883d759d9afa017221241b05ba8adb3a5",
+  "prior_priority_run": 49078007504,
+  "expected": {
+    "rank": 10,
+    "source_materials": 3,
+    "used_source_materials": 3,
+    "scene_slots": 18,
+    "all_owner_slots": 20,
+    "source_passes": 3,
+    "source_stage_slots": 24
+  },
+  "helper_pins": 43,
+  "scope": "Exact historical weighted source graph and fanout replay; require unique tenth target distinct from first nine. Adapt source translation and independent route census to 3 passes and 24 stages; do not assume a prior four-pass shader's route modes, stage distribution, program population, orphan compatibility or parameter counts. Authenticate DXBC, validate Vulkan1.1/HLSL roundtrip, check raw inventory and stage metadata. Install required translation tools using signed Ubuntu-only sources as proven by rank9. No Unity, full export or runtime admission.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
