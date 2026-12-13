@@ -1,0 +1,113 @@
+name: GT P03 source-free exhaustive BC3 alpha decoder calibration (Android emulator)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-bc3-alpha-calibration.yml
+      - scripts/gt_p03_bc3_alpha_calibration.py
+      - tools/gt_p03_bc3_alpha_calibration/**
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-p03-bc3-alpha-calibration-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-alpha:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_p03_android_array
+            tools/gt_p03_bc3_alpha_calibration
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Verify pinned prior and authored fixture controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object --no-filters -- scripts/gt_p03_bc3_alpha_calibration.py)" = 36464a5b4b94fd6bd899dec92fc5a41ba460582c
+          test "$(git hash-object --no-filters -- tools/gt_p03_android_array/probe.c)" = f7f4c4fb0319a17deb19a81017fb91d71d7e0780
+          test "$(git hash-object --no-filters -- tools/gt_p03_bc3_alpha_calibration/guest.sh)" = 154e6c4e799f2d11a978a8cffc0e27457a068cd8
+          test "$(git hash-object --no-filters -- tools/gt_p03_bc3_alpha_calibration/probe.comp)" = 35b0f8518fc225d21154c84cb452b97c8b135967
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-bc3-alpha-differential-actual-49045241212.json)" = 64852d478ea24da3e9b454a5aa7969db76acffed
+          bash -n tools/gt_p03_bc3_alpha_calibration/guest.sh
+          python3 -B -m scripts.gt_p03_bc3_alpha_calibration --selftest
+          python3 -B -m scripts.gt_p03_bc3_alpha_calibration --phase prepare --work "$RUNNER_TEMP/gt-p03-alpha-calibration"
+      - name: Execute authored exhaustive BC3 float readback on Android API35
+        run: |
+          set -euo pipefail
+          timeout -k 15s 1800s bash tools/gt_p03_bc3_alpha_calibration/guest.sh "$RUNNER_TEMP/gt-p03-alpha-calibration"
+      - name: Compare all endpoint pairs and indices against rational alpha oracle
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p03_bc3_alpha_calibration --phase verify --work "$RUNNER_TEMP/gt-p03-alpha-calibration" --out "$RUNNER_TEMP/gt-p03-alpha-calibration-safe"
+      - name: Independently verify authored population, tables and claim boundaries
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib,json,os,struct
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-alpha-calibration-safe"
+          q=json.loads((p/"calibration-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P03_AUTHORED_EXHAUSTIVE_BC3_ALPHA_CALIBRATION" and q["prior_run"]==49045241212
+          assert q["source_free"] and q["raw_roundtrip_exact"] and q["raw_guards_exact"] and q["repeat_bits_exact"] and q["spatial_duplicate_alpha_exact"] and q["rgb_sentinel_exact"] and q["endpoint_fixed_controls_pass"]
+          assert (q["endpoint_pairs"],q["unique_cases_per_format"],q["pixels_per_format"],q["fixture_bytes"],q["format_arms"],q["repeat_arms"])==(65536,524288,1048576,1048576,2,4)
+          assert (q["raw_guard_bytes_per_arm"],q["output_guard_words_per_repeat"])==(16,4)
+          population={"endpoint":2*256**2,"seven":6*256*255//2,"five":4*256*257//2,"fixed":2*256*257//2}
+          assert q["case_population"]==population and sum(population.values())==524288
+          tables={}
+          for fmt in ("100","101"):
+              name=f"authored-alpha-floatbits-{fmt}.bin"
+              b=(p/name).read_bytes()
+              assert len(b)==524288*4 and q["table_digests"][name]=="sha256:"+hashlib.sha256(b).hexdigest()
+              tables[fmt]=b
+              for k,n in population.items():
+                  row=q["by_format"][fmt][k]
+                  assert row["cases"]==n and all(type(v) is int and 0<=v<=n for v in row.values())
+                  assert row["within_two_ideal"]+row["outside_two_ideal"]==n
+                  assert row["positive_error"]+row["negative_error"]+row["zero_error"]==n
+          eq={k:0 for k in population}
+          for a1 in range(256):
+              for a0 in range(256):
+                  for i in range(8):
+                      off=4*((a1*256+a0)*8+i)
+                      a,b=struct.unpack_from("<I",tables["100"],off)[0],struct.unpack_from("<I",tables["101"],off)[0]
+                      assert 0<=a<=0x3f800000 and 0<=b<=0x3f800000
+                      mode="endpoint" if i<2 else ("seven" if a0>a1 else ("five" if i<6 else "fixed"))
+                      eq[mode]+=int(a==b)
+                      if mode in ("endpoint","fixed"):
+                          want=(a0 if i==0 else a1 if i==1 else 0 if i==6 else 255)
+                          for t in (a,b):
+                              got=struct.unpack("<f",struct.pack("<I",t))[0]*255
+                              assert abs(got-want)<0.001
+          assert eq==q["format_equal_alpha_float_bits"]
+          assert q["android_api"]==35 and q["guest_abi"]=="x86_64" and q["backend"]=="lavapipe" and q["original_threshold_unchanged"]
+          for k in ("original_residual_join_verified","original_payloads_published","original_identifiers_published","physical_android_gpu_verified","device","game","production","XAPK"): assert q[k] is False
+          print("GT_P03_ALPHA_CAL_INDEPENDENT_PASS")
+          PY
+      - name: Remove temporary authored fixture and readbacks
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-p03-alpha-calibration"
+          test ! -e "$RUNNER_TEMP/gt-p03-alpha-calibration"
+          echo GT_P03_ALPHA_CAL_CLEANUP_PASS
+      - name: Publish authored calibration tables and aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p03-authored-alpha-calibration-safe
+          path: |
+            ${{ runner.temp }}/gt-p03-alpha-calibration-safe/calibration-safe.json
+            ${{ runner.temp }}/gt-p03-alpha-calibration-safe/authored-alpha-floatbits-100.bin
+            ${{ runner.temp }}/gt-p03-alpha-calibration-safe/authored-alpha-floatbits-101.bin
+          if-no-files-found: error
+          retention-days: 14

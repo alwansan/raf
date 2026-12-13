@@ -1,0 +1,12 @@
+#version 450
+// Authored exhaustive 1024x1024 BC3 alpha endpoint/index fixture.
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2DArray src;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[];} result;
+layout(push_constant) uniform Params {uint extent;uint layer;uint mip;uint offset;} p;
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    if(xy.x>=p.extent||xy.y>=p.extent)return;
+    vec4 v=texelFetch(src,ivec3(ivec2(xy),int(p.layer)),int(p.mip));
+    result.pixels[p.offset+xy.y*p.extent+xy.x]=floatBitsToUint(v);
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_AUTHORED_EXHAUSTIVE_BC3_ALPHA_CALIBRATION",
+  "base": "c6610474aa20eeb699749d7ef66db3eeac418378",
+  "prior_run": 49045241212,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p03-android-vulkan-bc3-alpha-differential-actual-49045241212.json",
+  "workflow_blob": "6a5743de65f6dc0ffc2edb4da71358c413ecdfd9",
+  "calibration_script_blob": "36464a5b4b94fd6bd899dec92fc5a41ba460582c",
+  "guest_shell_blob": "154e6c4e799f2d11a978a8cffc0e27457a068cd8",
+  "compute_shader_blob": "35b0f8518fc225d21154c84cb452b97c8b135967",
+  "prior_receipt_blob": "64852d478ea24da3e9b454a5aa7969db76acffed",
+  "derived_from_unchanged_probe_blob": "f7f4c4fb0319a17deb19a81017fb91d71d7e0780",
+  "planned": {
+    "source_free": true,
+    "endpoint_pairs": 65536,
+    "indices": 8,
+    "unique_cases_per_format": 524288,
+    "pixels_per_format": 1048576,
+    "fixture_bytes": 1048576,
+    "formats": [
+      100,
+      101
+    ],
+    "format_arms": 2,
+    "repeat_arms": 4,
+    "authored_controls": 8,
+    "case_population": {
+      "endpoint": 131072,
+      "seven": 195840,
+      "five": 131584,
+      "fixed": 65792
+    },
+    "table_bytes_per_format": 2097152
+  },
+  "scope": "New isolated source-free workflow. 1024x1024 BC3 one-mip authored grid; all endpoint pairs, each index twice in distinct rows, constant red RGB sentinel. Same API35 x86_64 lavapipe path, derived probe with exact source blob and five unique anchor substitutions, no change existing original-source workflow. Guarded exact BC3 transfer roundtrip, 2 independent bit-exact readbacks per format, independent rational alpha interpolation branches and code rounding/direction statistics. Publish authored-only float-bit lookup tables plus digest-bound safe aggregate after cleanup. No original payload access or original residual join, no threshold change; future join requires pinned actual artifact and private original replay.",
+  "actual_observed": false,
+  "ci_required": true,
+  "local_tests_this_turn": false,
+  "original_residual_join_verified": false,
+  "original_threshold_unchanged": true,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
