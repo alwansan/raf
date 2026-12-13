@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_SECOND_WEIGHTED_RESIDUAL_UNITY_PAIRS",
+  "run": 49101397850,
+  "job": 151040101092,
+  "head": "e5f6766714e7e44864a7a41105b22f615e921b20",
+  "conclusion": "success",
+  "artifact": 16670304017,
+  "artifact_zip_bytes": 1697,
+  "artifact_sha256": "b54bca6c242aecf6cf67ec6a7461e92336ad5e92a1c4c39cfe7574e92805a5e6",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49101397770,
+  "plan_run": 49101397778,
+  "observed": {
+    "XAPK": false,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "compiled": true,
+        "errors": 0,
+        "passes": [
+          {
+            "both_stages": 8,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 13,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 1,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 8,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 2,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 4,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 3,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "arm": 1,
+        "compiled": true,
+        "errors": 0,
+        "passes": [
+          {
+            "both_stages": 16,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 13,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 1,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 8,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 2,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          },
+          {
+            "both_stages": 4,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "pass_ordinal": 3,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "both_full_exact": true,
+    "common_route_stage_entries": 66,
+    "device": false,
+    "diagnostic_selectors_only": true,
+    "different_debug_stripped_module_sets": 0,
+    "equal_debug_stripped_module_sets": 66,
+    "game": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_stage_sharing_verified": false,
+    "prior_named_pairs_run": 49099509564,
+    "production": false,
+    "same_export_guid_verified": false,
+    "source_stage": {
+      "XAPK": false,
+      "device": false,
+      "diagnostic_selectors_only": true,
+      "exact_bodies_unchanged_between_arms": true,
+      "expected_routes": [
+        [
+          8,
+          13,
+          8,
+          4
+        ],
+        [
+          16,
+          13,
+          8,
+          4
+        ]
+      ],
+      "game": false,
+      "host_entrypoints": [
+        66,
+        82
+      ],
+      "named_reflected_offsets": 956,
+      "prior_named_pairs_run": 49099509564,
+      "production": false,
+      "request_sha256": "dc6bfe9cf2243feae739ac718eb3ad40b820c784d3966da469926aea4f720c33",
+      "shader_sha256": [
+        "9ba8631affd549ee191ed57278fc6540ab240954de95f47cf00b26e5e4c1afba",
+        "290810ec0966c4d41e9b162652f5089df8c57e6eab2fbb3534973bedd46aba77"
+      ],
+      "source_pass_modes": [
+        "ForwardBase",
+        "ForwardAdd",
+        "Deferred",
+        "ShadowCaster"
+      ],
+      "source_properties": 16,
+      "source_stage_slots": 74,
+      "source_unique_programs": 58,
+      "status": "STAGED_P05_SECOND_UNITY_PAIRS"
+    },
+    "status": "OBSERVED_P05_SECOND_UNITY_PAIRS",
+    "unity_version": "2021.3.45f2"
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
