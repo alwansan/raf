@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_SIXTH_NATIVE_ORIGINAL_NAME",
+  "base": "452270a7ded0afea83d0260ee0a994162a01cf12",
+  "prior_named_pairs_run": 49140869385,
+  "prior_receipt_blob": "6033f8bce207c22d91a00aa9c0efd3025c661768",
+  "expected": {
+    "source_stage_slots": 74,
+    "source_unique_programs": 58,
+    "exact_pairs": 33,
+    "projected_pairs": 8,
+    "native_routes": [
+      16,
+      13,
+      8,
+      4
+    ],
+    "route_stage_entries": 82,
+    "pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred",
+      "ShadowCaster"
+    ]
+  },
+  "helper_pins": 79,
+  "scope": "Replay exact source and named-pair evidence. Preserve original name, property declarations and source pass layout; native public keyword masks versus neutral explicit same-source-body control in isolated Unity Android Vulkan. Require exact shadow public masks or authenticated bijective single fixed-bit projection; actual shadow topology not presumed. Compare emitted module sets with debug stripped; bounded classified stage failures. No material admission, original runtime or stage sharing, device/game/production.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
