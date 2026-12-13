@@ -1,0 +1,112 @@
+{
+  "run_id": 49144665816,
+  "job_id": 151177403551,
+  "head_sha": "6093dbc0243f4690879732dad42136ae91df14ad",
+  "workflow_blob": "721c02f2352da85f796c5218b93f50198bfde1a3",
+  "conclusion": "failure",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "failure"
+    },
+    {
+      "number": 8,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 9,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 10,
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16689033803,
+    "size_bytes": 488,
+    "digest": "sha256:1af6f1d3b5858a590d5723f20c56eec5048b70ae5ba37baff7a977357978cf67",
+    "archive_opened": false
+  },
+  "markers": {
+    "RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS": {
+      "cause_confirmed": false,
+      "compiler_error_codes": {
+        "CS1739": 4
+      },
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exception_type_counts": {},
+      "exit_code": 1,
+      "game_runtime": false,
+      "known_gate_failure_counts": {},
+      "last_expected_checkpoint": null,
+      "observed_signal_counts": {
+        "asset_import_signal": 751,
+        "batch_abort_signal": 1,
+        "domain_reload_signal": 1,
+        "execute_method_failure": 1,
+        "script_compilation_failure": 6,
+        "script_compile_signal": 4
+      },
+      "oversized_line_count": 0,
+      "run_bound_checkpoint_counts": {},
+      "run_id": "49144665816-1",
+      "scene_census": [],
+      "scene_failure_counts": {},
+      "sdk_transitions": [],
+      "unknown_gate_count": 0,
+      "white_mesh_repair_verified": false,
+      "wrong_run_marker_count": 0
+    },
+    "RAFT_TRAFFIC_ANDROID_BUILD_DIAGNOSTIC": {
+      "apk_present": false,
+      "build_pass": false,
+      "exit_code": 1,
+      "fixture_only": true,
+      "input_exact": false,
+      "original_game": false,
+      "pass_exact": false,
+      "phase_exact": false,
+      "reports": [],
+      "run_id": "49144665816-1"
+    }
+  },
+  "cleanup_pass": true,
+  "interpretation": {
+    "fixture_only": true,
+    "compiler_blocker": "CS1739",
+    "suspected_source": "AddAction named expectedControlType parameter",
+    "source_location_not_logged": true,
+    "android_guest_skipped": true,
+    "original_game": false
+  }
+}
