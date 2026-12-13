@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_EIGHTH_WEIGHTED_RESIDUAL_TRANSLATION_ROUTES",
+  "base": "a42c859065d3cc9445986e5f77cec8dfae5c37ff",
+  "prior_property_join_run": 49151602360,
+  "prior_receipt_blob": "38b6ce80a67755daba08af51fd234fc370829da9",
+  "prior_priority_run": 49078007504,
+  "expected": {
+    "rank": 8,
+    "source_materials": 4,
+    "used_source_materials": 4,
+    "scene_slots": 27,
+    "all_owner_slots": 32,
+    "source_passes": 4,
+    "source_stage_slots": 74
+  },
+  "helper_pins": 41,
+  "scope": "Exact historical weighted source graph and fanout replay; require unique eighth target distinct from first seven. Deduplicate authenticated original D3D11 stage bytes, validate Vulkan1.1/HLSL roundtrip and independently classify route pairing, orphan signature compatibility, original parameter metadata and raw inventory. Do not presume actual program counts, route modes or compatibility. No Unity, full export or runtime admission; bounded numeric aggregate and private cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

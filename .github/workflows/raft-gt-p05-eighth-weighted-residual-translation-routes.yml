@@ -1,0 +1,154 @@
+name: GT P05 eighth weighted residual private stage translation and route audit (NO UNITY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p05-eighth-weighted-residual-translation-routes.yml
+      - scripts/gt_p05_eighth_weighted_residual_translation_routes.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-p05-eighth-residual-translation-routes-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-storage:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools
+            config
+            clients/GT/sessions/20261129-top-material-engine-context
+            clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322
+      - name: Verify exact existing receipt, helper pins and authored negative controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          test "$(git hash-object --no-filters -- scripts/gt_recover_original_array_storage_v2.py)" = 61fbd7294876c91aa4000a2066dd89a7e70b43ba || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_recover_original_array_storage_v2.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/b05_verify_material_texenv_bindings.py)" = 730550c9851e3ce974ee97037c489eba1e7347d5 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/b05_verify_material_texenv_bindings.py'; exit 1; }
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_full_b46_native_arrays/shader_program_census.py'; exit 1; }
+          test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_consumers.py)" = d89421694f7b492ce5b050282c7dab244a3f9d73 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_full_b46_native_arrays/shader_consumers.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_stage_serialized_owners.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_zip2_payloads.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json)" = bee7bb9be13951779b0ed0f62ab6b3e10a670862 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_external_original_texture_links.py)" = 43ea561b4719303ec42892af2e5c1b4156afcee4 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_external_original_texture_links.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json)" = c7163b323f26dbf26070a364244e073197f1301e || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p03_shader_dependency_graph.py)" = 756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p03_shader_dependency_graph.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json)" = 0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_full_original_shader_program_census.py)" = f6ff14321231a4acc55d342f1e7beff0d1c67216 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_full_original_shader_program_census.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_transitive_program_gap_boundary.py)" = a9de0f9c3cc2ac7ad924d979f4a3058682c3a3b4 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_transitive_program_gap_boundary.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/b03_original_renderer_materials.py)" = 58f25940697add7de42c480c2e61bb30caad7fa8 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/b03_original_renderer_materials.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-full-original-shader-program-census-actual-49069471967.json)" = 4de0cc8c58fed7a74be8bcd983a5550357bf3cea || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-full-original-shader-program-census-actual-49069471967.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-empty-program-dependency-role-actual-49071137978.json)" = d89c6fbaa85e2ed59f1fad2ab7fd779344f80149 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-empty-program-dependency-role-actual-49071137978.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_original_renderer_shader_fanout.py)" = 7967afd305483b9353b2a018070cd981387b412e || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_original_renderer_shader_fanout.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-quality.json)" = e84301e716f4dfdcb7966a3b74654de893cbb435 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-quality.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-summary-safe.json)" = 079e4f87592e3ce91f08e99386b36b7a9002df79 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-summary-safe.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/artifact-provenance.json)" = 3e94e8126ab2856d88fec7a24e87823e8042238b || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/artifact-provenance.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_historical_post23_weighted_residual.py)" = 8c67c22371209b812ff1d35e6103205e39c63c93 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_historical_post23_weighted_residual.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-historical-post23-weighted-residual-actual-49078007504.json)" = 26e0282d51f262b8bf9dddc398fb041cee4e5a6c || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-historical-post23-weighted-residual-actual-49078007504.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/w1_recover_graphics_programs.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_weighted_residual_translation.py)" = 109f5924b773a7c0dc441aa054316b2da2e377df || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_weighted_residual_translation.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-raw-install-actual-49092055701.json)" = 0a27b4efc703ffb2f906b45ecac6c97b913ce3d3 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-raw-install-actual-49092055701.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-property-join-actual-49093056883.json)" = 60965abf26ef17f597e73aa5cbaadab367aa716b || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-property-join-actual-49093056883.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_second_weighted_residual_translation.py)" = 2e9641becde21be7924d10aa655e97c81e25540d || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_second_weighted_residual_translation.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-translation-actual-49094906931.json)" = 3af8acc396c419bd70ab218d3d851212337cc2c4 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-translation-actual-49094906931.json'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/a12_shader_parameter_decode.py)" = c057b630bfcab8d093ac77601b6e20d91215b20c || { printf '%s\n' 'GT_PIN_MISMATCH scripts/a12_shader_parameter_decode.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/b25_foam_cb_namebridge.py)" = a21be69327a7a862de392b1a5aee53dcdd16d345 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/b25_foam_cb_namebridge.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb || { printf '%s\n' 'GT_PIN_MISMATCH scripts/w1_recover_depth_passes.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_original_921_semantics.py)" = cfcfb698e0d5aca84dc622cd2d29b66ac2b767a4 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_original_921_semantics.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_keyword_candidate_plan.py)" = 82ad01eb4887298eae81bd6cc0f6f5e96930d4e5 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_keyword_candidate_plan.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_second_weighted_residual_route_audit.py)" = 40b00c9e2082584034c33cc7784cd6dde7b3ceae || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_second_weighted_residual_route_audit.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-original-name-actual-49112746319.json)" = e31b6e7200999e66b24cc6d637ba40a31370a1e2 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-original-name-actual-49112746319.json'; exit 1; }
+          python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_eighth_weighted_residual_translation_routes.py").read_text())'
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-property-join-actual-49120786405.json)" = 13d2a64705fe24ab258cb3b6c8f83764349b4f19 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-property-join-actual-49120786405.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-fourth-weighted-residual-property-join-actual-49130247069.json)" = 029c2ad1a70c108dd7a978bb04cbbb3cfb39dc4f || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-fourth-weighted-residual-property-join-actual-49130247069.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-fifth-weighted-residual-property-join-actual-49137686125.json)" = c17eca4199d1af8759764aa7883bc8e467c44d57 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-fifth-weighted-residual-property-join-actual-49137686125.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-sixth-weighted-residual-property-join-actual-49144049383.json)" = d558bd7a70942dafa0c404ef48a6e42df91e26d3 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-sixth-weighted-residual-property-join-actual-49144049383.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-seventh-weighted-residual-property-join-actual-49151602360.json)" = 38b6ce80a67755daba08af51fd234fc370829da9 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-seventh-weighted-residual-property-join-actual-49151602360.json'; exit 1; }
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_eighth_weighted_residual_translation_routes.py").read_text())'
+          python3 -B -m scripts.gt_p05_eighth_weighted_residual_translation_routes --selftest
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Checkout only immutable original ZIP2 manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Replay exact ranking and privately translate eighth distinct candidate original D3D11 stages
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_eighth_weighted_residual_translation_routes --checkout "$GITHUB_WORKSPACE/zip2-original" --work "$RUNNER_TEMP/gt-p05-eighth-residual-translation-routes" --out "$RUNNER_TEMP/gt-p05-eighth-residual-translation-routes-safe.json"
+      - name: Independently reconcile actual stage linkage and translation results
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          from collections import Counter
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-eighth-residual-translation-routes-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P05_EIGHTH_WEIGHTED_RESIDUAL_TRANSLATION_ROUTES" and q["rank"]==8 and q["distinct_from_first_seven_targets"]
+          assert q["exact_priority_replay"] and q["private_source_candidate_unique"] and q["original_source_unchanged"]
+          assert (q["source_candidate"]["scene_slots"],q["source_candidate"]["source_material_documents"],q["source_passes"],q["source_stage_slots"])==(27,4,4,74)
+          assert q["source_candidate"]["all_owner_slots"]==32 and q["source_candidate"]["historical_material_documents"]==4 and q["source_candidate"]["used_source_material_documents"]==4
+          stages=Counter()
+          for p in q["source_stage_slots_by_pass"]:stages.update(p)
+          assert len(q["source_stage_slots_by_pass"])==4 and stages==q["source_stage_occurrences"] and sum(stages.values())==74
+          rows=q["translation_by_stage"]
+          assert set(rows)==set(stages)
+          assert all(0<r["distinct"]<=stages[k] and r["distinct"]==r["attempted"]+r["unsupported_stage"] and 0<=r["roundtrip_vulkan11_valid"]<=r["hlsl_recovered"]<=r["vulkan11_valid"]<=r["attempted"] for k,r in rows.items())
+          assert sum(r["distinct"] for r in rows.values())==q["source_unique_programs"]
+          assert q["all_original_stages_roundtrip_valid"]==(sum(r["roundtrip_vulkan11_valid"] for r in rows.values())==q["source_unique_programs"])
+          audit=q["route_audit"];blocked=q["route_audit_blocked"]
+          assert q["route_audit_completed"]==(audit is not None and blocked is None)
+          if audit is not None:
+              assert audit["source_unique_programs"]==q["source_unique_programs"] and audit["source_stage_slots"]==74 and audit["source_stage_occurrences"]==dict(stages)
+              assert len(audit["passes"])==4 and [r["stage_occurrences"] for r in audit["passes"]]==q["source_stage_slots_by_pass"]
+              exact=0;orphans=0;metadata=Counter();projections=Counter()
+              for i,r in enumerate(audit["passes"]):
+                  assert r["pass_ordinal"]==i
+                  n=sum(r["orphan_stages"].values());assert 2*r["exact_pairs"]+n==sum(r["stage_occurrences"].values()) and n==len(r["anonymous_orphan_observations"])
+                  assert sum(r["metadata_states"].values())==sum(r["stage_occurrences"].values())
+                  exact+=r["exact_pairs"];orphans+=n;metadata.update(r["metadata_states"])
+                  projections.update(x["kind"] for x in r["anonymous_orphan_observations"])
+              assert (exact,orphans)==(audit["exact_pairs"],audit["orphan_stages"]) and 2*exact+orphans==74
+              assert dict(metadata)==audit["metadata_states"] and dict(projections)==audit["projection_population"]
+              assert audit["source_route_audit_only"] and audit["named_metadata_is_not_runtime_binding_proof"]
+              assert not audit["original_stage_sharing_verified"] and not audit["original_runtime_keyword_mapping_verified"]
+          else:
+              assert isinstance(blocked,dict) and set(blocked)=={"type","code"}
+          assert all(not q[k] for k in ("same_export_residual_guid_identity_verified","current_postrestorer_recount_verified","numeric_or_visual_equivalence","original_identifiers_published","original_payloads_published","original_runtime_keyword_mapping_verified","original_stage_sharing_verified","unity_executed","production","game","device","XAPK"))
+          print("GT_P05_EIGHTH_TRANSLATION_ROUTES_INDEPENDENT_PASS")
+          PY
+      - name: Remove all private source and staged array bytes before safe evidence upload
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/gt-p05-eighth-residual-translation-routes" zip2-original
+          rm -f "$RUNNER_TEMP/gt-p05-eighth-residual-translation-routes-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-eighth-residual-translation-routes" && test ! -e zip2-original && test ! -e "$RUNNER_TEMP/gt-p05-eighth-residual-translation-routes-private.log"
+          echo GT_P03_PRIVATE_CLEANUP_PASS
+      - name: Publish safe aggregate only
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p05-eighth-residual-translation-routes-safe
+          path: ${{ runner.temp }}/gt-p05-eighth-residual-translation-routes-safe.json
+          if-no-files-found: error
+          retention-days: 14
