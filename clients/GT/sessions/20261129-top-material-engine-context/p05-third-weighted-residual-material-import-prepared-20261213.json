@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_THIRD_ORIGINAL_MATERIAL_IMPORT",
+  "base": "9c548d4b1a8e5b9b73af3db3483c1ea9471f7779",
+  "prior_raw_install_run": 49125056895,
+  "prior_receipt_blob": "a50105f12ae7ff6ff21d6f933a3a83eb1e2c7247",
+  "expected": {
+    "materials": 1,
+    "scene_slots": 919,
+    "all_owner_slots": 923,
+    "colors": 5,
+    "float32": 21,
+    "ints": 0,
+    "uv": 6,
+    "boundTextures": 5,
+    "nullTextures": 1
+  },
+  "scope": "Fresh full export, exact rank3 native and source/export aggregate replay, isolated Unity material/texture identity and saved values. Require all staged entry file hashes. No game/runtime/payload proof; shared queue.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

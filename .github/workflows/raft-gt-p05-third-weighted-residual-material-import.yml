@@ -1,0 +1,435 @@
+name: GT P05 third exact source Material values and original Shader GUID Unity import (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p05-third-weighted-residual-material-import.yml
+      - scripts/gt_p05_third_weighted_residual_material_import.py
+      - android-port/Experiments/GT/Editor/P05ThirdMaterialImportProbe.cs
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-zip2-real-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-native-export:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DOTNET_PROCESSOR_COUNT: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            config
+            tools
+            android-port/Experiments/ExportLineage
+            android-port/Experiments/GT/Editor
+            clients/GT/sessions/20261129-top-material-engine-context
+            clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322
+            Raft/Raft_Data/Managed
+      - name: Pin actual prior receipts and exact native export and guard dependencies
+        run: |
+          set -euo pipefail
+          check_pin() {
+            local path="$1" expected="$2" actual
+            if [[ ! "$expected" =~ ^[0-9a-f]{40}$ ]]; then
+              printf 'GT_PIN_INVALID_LENGTH path=%s\n' "$path"
+              return 1
+            fi
+            if ! actual="$(git hash-object --no-filters -- "$path")"; then
+              printf 'GT_PIN_READ_FAILED path=%s\n' "$path"
+              return 1
+            fi
+            if [ "$actual" != "$expected" ]; then
+              printf 'GT_PIN_MISMATCH path=%s expected=%s actual=%s\n' "$path" "$expected" "$actual"
+              return 1
+            fi
+          }
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_third_weighted_residual_material_import.py").read_text())'
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          check_pin 'scripts/gt_p03_full_native_export_audit.py' '7ebb5a38b1846f90e6df56ca7023250ebb148516'
+          check_pin 'scripts/gt_p03_source_bound_b46.py' 'e42c936478dc5e172021486d525fcf9caa7bc773'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-source-bound-b46-traversal-actual-49051656881.json' 'ee333141c209a844c8b7ec228796e6b22132a645'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-material-slot-import-actual-49050704587.json' 'c347ecbbbebfcca52058f9e1e8da611fdea8c62c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-mixed-array-storage-actual-49032831228.json' '092b3c1815972f2a5c429e999c4e4775f625a550'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-unity-array-linear-bundle-actual-49036846739.json' '7c6c33373f3439f43449e6f679f893f68ca61f75'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-b46-targets-actual-49037673301.json' '779fc61055c346e20370df7b9535e8e93d3b5d5f'
+          check_pin 'scripts/gt_verify_original_native_array_export_v2.py' '7dd8cc803c63e95e682fd511242314ee43ff4862'
+          check_pin 'scripts/gt_recover_original_array_storage_v2.py' '61fbd7294876c91aa4000a2066dd89a7e70b43ba'
+          check_pin 'scripts/gt_verify_native_array_mips.py' 'af73d466bf124202d2d331d8a7da23401d27b460'
+          check_pin 'scripts/gt_external_original_texture_links.py' '43ea561b4719303ec42892af2e5c1b4156afcee4'
+          check_pin 'scripts/gt_full_original_export_texenvs.py' '537252b3d9b949c6bfe2ae2797cf6a4a4923fab8'
+          check_pin 'scripts/b05_verify_material_texenv_bindings.py' '730550c9851e3ce974ee97037c489eba1e7347d5'
+          check_pin 'scripts/verify_exported_material_texture_links.py' '26e2a4166fda46bbfee6d413376c0aa021589aa3'
+          check_pin 'scripts/gt_native_array_contract_v2.py' '9c3cdcb1de33d866c363c1c5e49ab0ac97143eae'
+          check_pin 'scripts/gt_p03_native_array_b46_target_probe.py' '5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98'
+          check_pin 'scripts/gt_p03_private_unity_array_probe.py' '8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e'
+          check_pin 'scripts/gt_zip2_payloads.py' '71e76236e5709e55c96251b60c050005c1be0515'
+          check_pin 'scripts/gt_zip2_export_resources.py' '3b1f047b99686d6fe1c12f506c071f2d45d344e9'
+          check_pin 'scripts/stage_export_managed_providers.py' 'd4412311e6b0b84c531dfa9937499ca6a42857a6'
+          check_pin 'scripts/gt_stage_serialized_owners.py' '76db7a879bed01ab1cbcaa96161d22715f0fc8b2'
+          check_pin 'scripts/gt_particle108_source_pixel_parity.py' '7cc1c8069cb76038ea40c7222719fcb2f8bc9537'
+          check_pin 'tools/gt_top_engine_cohort_payload/mip_census.py' '3f7294e303457685a84050ffffcd7b2a2a9d64bc'
+          check_pin 'scripts/b04_restore_original_color_settings.py' 'ada921dc53b667f531e6787f38ae6bc97ea4171f'
+          check_pin 'scripts/probe_w2_color_space_settings.py' '417193c4ca05c33331ceeb81009c328777e3b783'
+          check_pin 'scripts/patch_export_lineage.py' '25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38'
+          check_pin 'android-port/Experiments/ExportLineage/RaftExportLineage.cs' '4b84a325bb1766583adb4ba6cfd9a23225f23bb9'
+          check_pin 'android-port/Experiments/ExportLineage/Program.cs' 'aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d'
+          check_pin 'android-port/Experiments/ExportLineage/ExportLineage.csproj' '7e3fd92ce4f1b093780266c619c46b7871513f66'
+          check_pin 'scripts/gt_p03_split_source_bridge.py' '13c8e28d197d5427231e37cb1436f051da64bbbb'
+          check_pin 'scripts/fetch_verified_mesh_ranges.py' '1cf9241dc66a6ddb850f95b9b7aa59882d384566'
+          check_pin 'scripts/inline_verified_mesh_ranges.py' 'c5aba062fecf29ca0f681b7055961ccbb60a45ba'
+          check_pin 'scripts/audit_original_mesh_positions.py' '460eaf143834e65076d8009c8f133989cda2f190'
+          check_pin 'config/mesh-stream-ranges.json' '1f5c1bc39490c037583553615e6d7c31570a7eb5'
+          check_pin 'scripts/gt_patch_bc3_export_decoder.py' 'd38b8c698cbc834a499cb5457edf86112064ccdc'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json' '0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-production-shaped-array-policy-bundle-actual-49064482259.json' '4a951bf2392961c800fe6a8c6c5f912b3d7c2c0d'
+          check_pin 'scripts/gt_p03_shader_dependency_graph.py' '756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab'
+          check_pin 'scripts/verify_export_lineage.py' 'e1304ef81abfa2c8c9e33c5509d68c75e743dd12'
+          check_pin 'scripts/gt_p05_original_renderer_shader_fanout.py' '7967afd305483b9353b2a018070cd981387b412e'
+          check_pin 'scripts/gt_p05_full_original_shader_program_census.py' 'f6ff14321231a4acc55d342f1e7beff0d1c67216'
+          check_pin 'scripts/gt_p03_supplemental_material_export_join.py' '13438f52269458be7b16f71f9d769d4cbdc33bb3'
+          check_pin 'scripts/t3_audit_exported_material_programs.py' 'add696ec8bc1f480cce805bf00f10644d189b872'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-supplemental-material-same-export-join-actual-49068686716.json' 'ebefa1f7ed084509b3749cb58ae41c26fcae310b'
+          check_pin 'scripts/gt_p05_weighted_same_export_shader_priority.py' 'a8736b49cdf38704eff6f62fb2da85d120a2439f'
+          check_pin 'scripts/gt_p05_historical_post23_weighted_residual.py' '8c67c22371209b812ff1d35e6103205e39c63c93'
+          check_pin 'scripts/gt_p05_top_weighted_residual_translation.py' '109f5924b773a7c0dc441aa054316b2da2e377df'
+          check_pin 'scripts/b43_material_keyword_fidelity.py' 'f1ec0fe2e2eae256abd37c4befc91311db2d65e2'
+          check_pin 'scripts/gt_material_route_keyword_state.py' '41acaf172defa25aa7324e8de5f1f1f1740ac68e'
+          check_pin 'scripts/gt_original_921_all_variants.py' '3ab23da40c1cfd8e77af5721e4bdd3d72fe749a9'
+          check_pin 'scripts/gt_original_921_keyword_routes.py' '1672c7e9ad6698c2703d57dc30c760f4bd4a41af'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-weighted-same-export-shader-priority-actual-49075483588.json' 'eb55a0ddcb3c37162214c18b7c83587e3c7952e0'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-unity-actual-49083101570.json' '7440adeda6ee37593b987a9ec7fa4b8d71e6997e'
+          check_pin 'tools/gt_full_b46_native_arrays/shader_program_census.py' 'facf483ea4ec9ae8d1c12d615ff005d899a81c4f'
+          check_pin 'tools/gt_full_b46_native_arrays/shader_consumers.py' 'd89421694f7b492ce5b050282c7dab244a3f9d73'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json' 'a0473403abfef0d09f20021a43df93eb8f7b47ce'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json' 'bee7bb9be13951779b0ed0f62ab6b3e10a670862'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json' 'c7163b323f26dbf26070a364244e073197f1301e'
+          check_pin 'scripts/gt_p05_transitive_program_gap_boundary.py' 'a9de0f9c3cc2ac7ad924d979f4a3058682c3a3b4'
+          check_pin 'scripts/b03_original_renderer_materials.py' '58f25940697add7de42c480c2e61bb30caad7fa8'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-full-original-shader-program-census-actual-49069471967.json' '4de0cc8c58fed7a74be8bcd983a5550357bf3cea'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-empty-program-dependency-role-actual-49071137978.json' 'd89c6fbaa85e2ed59f1fad2ab7fd779344f80149'
+          check_pin 'clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-quality.json' 'e84301e716f4dfdcb7966a3b74654de893cbb435'
+          check_pin 'clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-summary-safe.json' '079e4f87592e3ce91f08e99386b36b7a9002df79'
+          check_pin 'clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/artifact-provenance.json' '3e94e8126ab2856d88fec7a24e87823e8042238b'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-historical-post23-weighted-residual-actual-49078007504.json' '26e0282d51f262b8bf9dddc398fb041cee4e5a6c'
+          check_pin 'scripts/w1_recover_graphics_programs.py' 'fce7fe2ac6635f9e67e03ea4aa8ec7b462603352'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-private-translation-actual-49080619662.json' 'a85206109b08e65dcd1c162b05c22169316b57b1'
+          check_pin 'scripts/gt_original_921_shaderlab.py' '33d08da56c3e11fb18f4ce511e8bfc17279edf67'
+          check_pin 'scripts/gt_keyword_candidate_plan.py' '82ad01eb4887298eae81bd6cc0f6f5e96930d4e5'
+          check_pin 'scripts/gt_p05_top_weighted_residual_named_routes.py' 'f97d1bfd742373a83f9d617c00403c35e804e1f8'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-named-routes-actual-49082132310.json' 'ff11dd3d74fa90fe71518c17b8480527f39e04f8'
+          check_pin 'scripts/gt_verify_921_shader_bundle.py' '1ca7907a7d0614acf733d9711a6eb68659e7eee1'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-engine-bundle-actual-49087478293.json' '1fc4d26a62be983013434ed317c49fc4def96ccd'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-orphan-projection-actual-49085707588.json' '0d5162dfaf43ff6d88072950b14c561e6f94ced4'
+          check_pin 'scripts/gt_p05_top_weighted_residual_unity.py' '5a06b59776176161dad55b3020f19b10e0c75c34'
+          check_pin 'scripts/gt_p05_top_weighted_residual_engine_pragma.py' '2f7192295dbffcf9085880e6cea298987340de84'
+          check_pin 'tools/gt_top_engine_orphan_routes/audit.py' 'bd76e2358f4a4b6879a21aeab077094b27376e39'
+          check_pin 'scripts/gt_original_921_semantics.py' 'cfcfb698e0d5aca84dc622cd2d29b66ac2b767a4'
+          check_pin 'scripts/gt_decode_smolv.cpp' '4d6abc4ebab4b721f2e823895e15702535844256'
+          check_pin 'scripts/gt_p05_top_weighted_residual_native_routes.py' 'bf71f987f3c2c7700e4f0c1a40dd25aaf588d44d'
+          check_pin 'scripts/gt_p05_top_weighted_residual_same_export_material.py' '59f030b635f7936fd30781af3d7499b489a6d348'
+          check_pin 'scripts/b45_install_original_blur.py' '2bd281b0f39bc8c82114c758e932ce29eedec24d'
+          check_pin 'scripts/restore_builtin_shaders.py' 'fd5b3e5765da38b95c59c7ac6ae69a5eece3bd0c'
+          check_pin 'android-port/Experiments/GT/Editor/P05NativeRoutesProbe.cs' 'b5baae6c618e63000629b9de0641730ba0d735c8'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-native-routes-actual-49090239032.json' '459d0b51af5d541154ca5bce55eb201415e2826e'
+          check_pin 'scripts/gt_p05_top_weighted_residual_raw_install.py' 'b17209e7c5d66c4aa8c13d846dbfe795a39af239'
+          check_pin 'scripts/gt_p05_top_weighted_residual_material_values.py' '277f5d847dd35c4345978c463cc9f9bd7b79f045'
+          check_pin 'scripts/gt_p05_top_weighted_residual_original_name_unity.py' '1a2da8ac042d3641d979c96b2ae55ed10e40057e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-original-name-unity-actual-49104221101.json' 'a33ab1e47a22034ed85469e5e81ee0b0835a358b'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-values-actual-49094044349.json' 'fbbc2390bb3b8ef2831bf8000e9c470daddc84ce'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-raw-install-failed-49113738043.json' 'b343e2ebae0b488a262fca5397a0c1d88aa7f5b9'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-named-pairs-actual-49099509564.json' '485d0f22f8d41356259a803969d67df15a63b1bf'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-raw-install-actual-49092055701.json' '0a27b4efc703ffb2f906b45ecac6c97b913ce3d3'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-property-join-actual-49093056883.json' '60965abf26ef17f597e73aa5cbaadab367aa716b'
+          check_pin 'scripts/gt_p05_second_weighted_residual_translation.py' '2e9641becde21be7924d10aa655e97c81e25540d'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-translation-actual-49094906931.json' '3af8acc396c419bd70ab218d3d851212337cc2c4'
+          check_pin 'scripts/a12_shader_parameter_decode.py' 'c057b630bfcab8d093ac77601b6e20d91215b20c'
+          check_pin 'scripts/b25_foam_cb_namebridge.py' 'a21be69327a7a862de392b1a5aee53dcdd16d345'
+          check_pin 'scripts/w1_recover_depth_passes.py' '087d655e618abb9a8a8e773968af877dd413a0fb'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-route-audit-actual-49097715389.json' '0e81ef4aef3622dc0d434655f6db3369728749aa'
+          check_pin 'scripts/gt_p05_second_weighted_residual_route_audit.py' '40b00c9e2082584034c33cc7784cd6dde7b3ceae'
+          check_pin 'tools/gt_top_resource_closure/selected_source_abi.py' '2a4aec8593273c7e6d311d2ab7fe2dd768668ad7'
+          check_pin 'scripts/gt_original_921_resource_rebind.py' '53440b6e09f13c691bc4c5ade48cb27c87f6a027'
+          check_pin 'scripts/gt_original_921_cb_hlsl.py' '975bb92f79598b2c3179ee4fa301da1e29160e1f'
+          check_pin 'scripts/gt_original_921_cb_layout.py' '61f668c59055f453f05334438aef3a0b5665010b'
+          check_pin 'scripts/gt_resource_register_contract.py' '04e0d8e6f89794247b6d4c0a8ebdd558b724f20a'
+          check_pin 'scripts/t3_original_921_dxbc_semantic_join.py' '8a7b0178f4502d7c163a7c8a313e7f754cd68162'
+          check_pin 'scripts/gt_p05_second_weighted_residual_named_pairs.py' 'a9db4a456c89b9c8dfd2b6dcdcc3b2d365c85ddc'
+          check_pin 'scripts/gt_translate_next_remaining_23_shader48.py' '8f0687e5095df8ed61f690762d9401ce6cb92451'
+          check_pin 'scripts/gt_p05_second_weighted_residual_unity_pairs.py' 'b4c1882108430d8213dd2b850b9d78e8a9540675'
+          check_pin 'scripts/gt_p05_second_weighted_residual_property_join.py' '81ede9a95513cd175ec99a1aa3b1e866d2fe1b48'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-property-join-actual-49106051354.json' '3ba3ffe81b6bdee9342a1e22bf1f1495e994b044'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-engine-bundle-actual-49102431485.json' '1d638750fe596d4df7132422502548ee3f928ce5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-unity-pairs-actual-49101397850.json' '122a527ae4472a96d4fde8c5411fe364f0616765'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-same-export-material-actual-49100478626.json' '03510e903b8488d91d4f70e7bc9ad413ffec1eb6'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-shadow-witness-actual-49103292993.json' '6210f254a3d5e966d08a1013cec59637a5c2d4d0'
+          check_pin 'scripts/gt_p05_second_weighted_residual_hybrid_routes.py' '14c0a09b57a4e9b603e115c4c302be11d9c7f0da'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-hybrid-routes-actual-49106991757.json' 'd6c02de896313e844ab21335304080c16f287247'
+          check_pin 'scripts/gt_p05_second_weighted_residual_fixed_shadow.py' 'd075a981ae1beb6de76fa95fa98f63d1534c596e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-fixed-shadow-actual-49107976662.json' 'd07dcc4467d6067ba29109bcf1e262dde8ee8690'
+          check_pin 'scripts/gt_p05_second_weighted_residual_same_export_material.py' '67701e8db1e03880d25f94a498e243a9c454cc7d'
+          check_pin 'scripts/gt_p05_second_weighted_residual_original_name.py' '80e2f73fb9137bd30e52619d191896f016b105bd'
+          check_pin 'scripts/b49_shaderlab_pass_contract.py' 'b54d0174622de7da0d454a451e63023778696bb5'
+          check_pin 'scripts/w1_audit_export_material_shaders.py' '03f408f3e01c76310dd858e77c5b7584dec76cf8'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-original-name-actual-49112746319.json' 'e31b6e7200999e66b24cc6d637ba40a31370a1e2'
+          check_pin 'scripts/gt_p05_top_weighted_residual_material_import.py' '87ca8ce8b122bca7a9a208d455443f7cd4718cb9'
+          check_pin 'scripts/gt_p05_second_weighted_residual_raw_install.py' '4ed9ee2481f346449e2db4390cae4b6978551a01'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-raw-install-actual-49115798745.json' 'e0520168850f767b0e201314aea225b240734799'
+          echo GT_P05_RAW_INSTALL_ALL_PINS_PASS
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_weighted_residual_same_export_material.py").read_text())'
+          python3 -B -m scripts.gt_p05_weighted_same_export_shader_priority --selftest
+          python3 -B -m scripts.gt_p05_top_weighted_residual_same_export_material --selftest
+          python3 -B -m scripts.gt_p05_top_weighted_residual_native_routes selftest
+          python3 -B -m scripts.gt_p05_top_weighted_residual_raw_install --selftest
+          check_pin 'scripts/gt_p05_third_weighted_residual_translation_routes.py' 'd81af55b433c924ae0164989ba1a87fd1d121c5e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-translation-routes-actual-49115729185.json' '2ae3ddd05cc9ebaf7538290f29948fb36c03be65'
+          check_pin 'scripts/gt_p05_third_weighted_residual_named_pairs.py' 'f48cc4832af1959bbad2a8c12286586f4b21ae49'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-named-pairs-actual-49116713934.json' '9cd16fc00af2f697af3beba051d3849094fc6642'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-native-original-name-failed-49117740927.json' '6beca28bb8a6ef3733162ca4d41c0710666ddfa4'
+          check_pin 'scripts/gt_p05_second_weighted_residual_material_import.py' 'c125f1fa345640303dbd0cfd48a7b89f34139a81'
+          check_pin 'scripts/gt_p05_third_weighted_residual_native_original_name.py' '8c163da5d8f374e3fe83d8b4651ac067ed01f64b'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-native-original-name-actual-49118830308.json' '49d18e79419cfb0d4a45bed6c32b17a3e07d086f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-property-join-actual-49120786405.json' '13d2a64705fe24ab258cb3b6c8f83764349b4f19'
+          check_pin 'android-port/Experiments/GT/Editor/P05ThirdMaterialImportProbe.cs' 'f16cc74ef6376135f85f213e528eb24f5ff64be9'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-raw-install-actual-49125056895.json' 'a50105f12ae7ff6ff21d6f933a3a83eb1e2c7247'
+          check_pin 'scripts/gt_p05_third_weighted_residual_raw_install.py' 'f701098a90381f5801aeaa6ce8a9b67d45e15812'
+          check_pin 'scripts/gt_p05_third_weighted_residual_same_export_material.py' '624b63e4654ae693282fa85c9abafbe99d3174ab'
+          python3 -B -m scripts.gt_p05_third_weighted_residual_material_import selftest
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          python3 -B -m scripts.gt_p03_full_native_export_audit --selftest
+          python3 -B -c 'from scripts.gt_p03_production_shaped_input import admission;admission();print("GT_P03_SHAPED_ADMISSION_PASS")'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Compile pinned exporter in native Class187 mode
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --mesh-lineage --native-texture-arrays --compute-lineage
+          python3 -m scripts.gt_patch_bc3_export_decoder --tool-source ar-host
+          echo "186108e478686524b4703dc7280015bd8eb58cd0939b4e270c4114c69c8d755a  ar-host/Source/AssetRipper.Export.Modules.Textures/TextureConverter.cs" | sha256sum -c -
+          timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-p03-full-ar" > "$RUNNER_TEMP/gt-p03-full-build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/gt-p03-full-build.log"; exit 1; }
+          dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" --probe-tool
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable manifest checkout dedicated to source candidate replay
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-native-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Recreate byte-exact previously compiled original-stage candidate privately
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_third_weighted_residual_native_original_name stage --checkout "$GITHUB_WORKSPACE/zip2-native-original" --work "$RUNNER_TEMP/gt-p05-native" --project "$RUNNER_TEMP/gt-p05-raw-candidate" --out "$RUNNER_TEMP/gt-p05-native-stage-safe.json"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-native" zip2-native-original
+          rm -f -- "$RUNNER_TEMP/gt-p05-third-native-original-name-stage-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-native" && test ! -e zip2-native-original && test ! -e zip2-original
+      - name: Immutable full original graphics ZIP2 checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Check full checkout includes every manifest-selected graphics source part
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          from scripts.gt_zip2_export_resources import choose
+          from scripts.gt_zip2_payloads import manifest,source_parts,SourceFailure
+          root=Path("zip2-original").absolute()
+          records=manifest(root);names=choose(records,"full")
+          assert len(names)==134 and sum(records[n][1] for n in names)==7532909297
+          failures=Counter();parts=0
+          allowed={"zip2_plain_file_missing_or_wrong_size","zip2_split_directory_missing","zero_length_split_original","zip2_split_parts_missing_duplicate_or_extra","unsafe_split_readme","zip2_split_part_size_mismatch"}
+          for n in names:
+              kind,size,_=records[n]
+              try:parts+=len(source_parts(root/"Raft"/n,kind,size))
+              except SourceFailure as e:failures[str(e) if str(e) in allowed else "other_source_failure"]+=1
+          print("GT_P05_FULL_CHECKOUT_PART_CENSUS "+json.dumps({"planned_resources":len(names),"available_resources":len(names)-sum(failures.values()),"available_parts":parts,"failures":dict(failures)},sort_keys=True))
+          assert not failures
+          PY
+      - name: Stage canonical managed providers and all 134 original graphics files
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/gt-p03-full-private"
+          root="$RUNNER_TEMP/gt-p03-full-private/original/Raft_Data"
+          python3 -B -m scripts.stage_export_managed_providers --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" --destination "$root/Managed"
+          test -s "$root/Managed/Assembly-CSharp.dll"
+          test ! -e "$root/Managed/PlayFab_o.dll"
+          if ! timeout 2400s python3 -B -m scripts.gt_zip2_export_resources --zip2-checkout zip2-original --input-root "$root" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" > "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" 2>&1; then
+            python3 -B - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-resource-stage-private.log"
+          s=p.read_text(errors="replace") if p.is_file() else ""
+          allowed={"zip2_plain_file_missing_or_wrong_size","zip2_split_directory_missing","zero_length_split_original","zip2_split_parts_missing_duplicate_or_extra","unsafe_split_readme","zip2_split_part_size_mismatch","insufficient_space_for_authentic_graphics_stage","original_resource_sha256_or_size_mismatch","original_resource_exceeds_manifest_size","original_graphics_profile_exceeds_budget","refuse_overwrite_nonoriginal_export_input","zip2_reference_changed_before_commit","original_graphics_target_appeared","graphics_destination_pointer_changed"}
+          found=re.findall(r"(?m)^(?:scripts\.gt_zip2_payloads\.)?SourceFailure: ([a-z_]+)$",s)
+          label=found[-1] if found and found[-1] in allowed else "unclassified"
+          print("GT_P05_FULL_GRAPHICS_STAGE_BLOCKED code="+label)
+          PY
+            exit 2
+          fi
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-resource-stage-private.json").read_text())
+          assert q["original_resources_verified"]==134 and q["original_bytes_materialized_or_reused"]==7532909297
+          assert q["git_lfs_used"] is False and q["original_payload_sha256_and_size_verified"]
+          print("GT_P03_FULL_GRAPHICS_STAGE_PASS")
+          PY
+      - name: Authenticate every full graphics and canonical managed input before export
+        id: source_auth
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m scripts.gt_p03_full_native_export_audit --phase source --source "$RUNNER_TEMP/gt-p03-full-private/original/Raft_Data" --checkout "$GITHUB_WORKSPACE/zip2-original" --out "$RUNNER_TEMP/gt-p03-full-native-input-safe.json"
+      - name: Recreate production Mesh inlining with independent pristine serialized owner root
+        id: shape
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          timeout 3600s python3 -B -m scripts.gt_p03_production_shaped_input --source "$d/original/Raft_Data" --owners "$d/pristine" --checkout "$GITHUB_WORKSPACE/zip2-original" --cache "$d/mesh-cache" --manifest "$GITHUB_WORKSPACE/config/mesh-stream-ranges.json" --source-receipt "$RUNNER_TEMP/gt-p03-full-native-input-safe.json" --out "$RUNNER_TEMP/gt-p03-shaped-input-safe.json"
+      - name: Actual full-install native export from Mesh-inlined private working copy
+        id: full_export
+        env:
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/gt-p03-full-private/mesh-trace.json
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-p03-full-private/trace.json
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          if ! timeout 1800s dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" "$d/original" "$d/export" --full-install > "$d/export.log" 2>&1; then
+            python3 -B - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-private/export.log"
+          s=p.read_text(errors="replace")
+          print("GT_P03_FULL_EXPORT_FAILURE "+json.dumps({"log_bytes":p.stat().st_size,"exception_types":sorted(set(re.findall(r"\b(?:System|AssetRipper)\.[A-Za-z.]+Exception\b",s))),"started":"Starting export" in s,"completed":"=== COMPLETED ===" in s},sort_keys=True))
+          PY
+            exit 2
+          fi
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          test -d "$d/export/ExportedProject/Assets"
+          echo GT_P03_FULL_NATIVE_EXPORT_COMPLETED
+      - name: Stage exact same-export five original materials and texture GUID targets with original-name candidate
+        id: full_audit
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          timeout 3600s python3 -B -m scripts.gt_p05_third_weighted_residual_material_import stage --source "$d/pristine" --supplemental "$d/original/Raft_Data" --checkout "$GITHUB_WORKSPACE/zip2-original" --project "$d/export/ExportedProject" --trace "$d/trace.json" --source-report "$RUNNER_TEMP/gt-p03-full-native-input-safe.json" --shape-report "$RUNNER_TEMP/gt-p03-shaped-input-safe.json" --candidate "$RUNNER_TEMP/gt-p05-raw-candidate/Assets/GTNative0.shader" --staged "$RUNNER_TEMP/gt-p05-native-stage-safe.json" --probe "$GITHUB_WORKSPACE/gt-p05-material-import-project" --out "$RUNNER_TEMP/gt-p05-material-import-stage-safe.json"
+          rm -rf -- "$d" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original Raft "$RUNNER_TEMP/gt-p05-raw-candidate"
+          rm -f -- "$RUNNER_TEMP/gt-p05-material-import-stage-private.log"
+          test ! -e "$d" && test ! -e zip2-original
+      - name: Inspect imported original-name Shader and five original Material objects (no player)
+        id: unity_import
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: gt-p05-material-import-project
+          targetPlatform: Android
+          buildMethod: RaftGT.P05ThirdMaterialImportProbe.Run
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          customParameters: -job-worker-count 2
+      - name: Reconcile imported objects and saved property observations
+        id: import_verify
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_p05_third_weighted_residual_material_import verify --probe "$GITHUB_WORKSPACE/gt-p05-material-import-project" --staged "$RUNNER_TEMP/gt-p05-material-import-stage-safe.json" --out "$RUNNER_TEMP/gt-p05-material-import-safe.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-material-import-safe.json").read_text());s=q["source_stage"]
+          assert q["status"]=="OBSERVED_P05_THIRD_ORIGINAL_MATERIAL_IMPORT" and q["editor_import_only"] and q["android_vulkan_only"]
+          assert s["selected_materials"]==1 and s["same_export_guid_verified"] and s["exact_material_source_export_values"] and s["source_asset_inventory_unchanged"]
+          assert s["copied_asset_meta_files"]==4+2*s["distinct_texture_guids"] and s["source_scene_slots"]==919 and s["source_all_owner_slots"]==923
+          assert len(q["material_imports"])==len(s["expected_by_material"])==1 and [x["ordinal"] for x in q["material_imports"]]==list(range(1))
+          for k,n in s["expected_totals"].items():
+              assert n==sum(e[k] for e in s["expected_by_material"])
+              assert q["totals"][k]==sum(x[k] for x in q["material_imports"]) and 0<=q["totals"][k]<=n
+              assert all(0<=x[k]<=e[k] for x,e in zip(q["material_imports"],s["expected_by_material"],strict=True))
+          a=s["source_value_audit"];p=a["texture_pointer_partition"];t=a["saved_value_totals"]
+          assert all(x["source"]==x["export"]==x["compared"] and x["missing"]==x["extra"]==x["mismatches"]==0 for x in t.values())
+          assert s["expected_totals"]==dict(identityMatches=1,shaderMatches=1,floats=t["float32"]["source"],ints=t["int32"]["source"],colors=t["color"]["source"],uv=t["texture_uv"]["source"],boundTextures=p.get("exact_external_trace_meta",0),nullTextures=p.get("null_exact",0))
+          assert all(not n or k in ("null_exact","exact_external_trace_meta") for k,n in p.items())
+          if q["all_imported_identity_and_saved_values_match"]:
+              assert q["shader_guid_fileid_matches"]==1 and q["shader_errors"]==0 and q["totals"]==s["expected_totals"] and q["editor_entry_files_matched"]==s["copied_asset_meta_files"]
+          assert all(not q[k] for k in ("original_texture_payload_equivalence_verified","original_default_texture_evaluated","runtime_shader_keyword_mapping_verified","runtime_uniform_upload_verified","postrestorer_recount_verified","production","game","device","XAPK"))
+          print("GT_P05_THIRD_MATERIAL_IMPORT_INDEPENDENT_PASS")
+          PY
+      - name: Scrub all original input copies, full export, traces and private logs
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-p03-full-private" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original zip2-native-original Raft
+          rm -f -- "$RUNNER_TEMP/gt-p03-full-build.log" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" "$RUNNER_TEMP/gt-p03-full-native-source-private.log" "$RUNNER_TEMP/gt-p03-full-native-audit-private.log" "$RUNNER_TEMP/gt-p03-shaped-input-private.log" "$RUNNER_TEMP/gt-p03-split-source-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p03-full-private" && test ! -e "$RUNNER_TEMP/gt-p03-full-ar" && test ! -e zip2-original && test ! -e zip2-native-original && test ! -e Raft
+          test ! -e "$RUNNER_TEMP/gt-p03-shaped-input-private.log" && test ! -e "$RUNNER_TEMP/gt-p03-split-source-private.log"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-raw-candidate" "$RUNNER_TEMP/gt-p05-native"
+          rm -f -- "$RUNNER_TEMP/gt-p05-raw-install-private.log" "$RUNNER_TEMP/gt-p05-third-native-original-name-stage-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-raw-candidate" && test ! -e "$RUNNER_TEMP/gt-p05-native" && test ! -e "$RUNNER_TEMP/gt-p05-raw-install-private.log" && test ! -e "$RUNNER_TEMP/gt-p05-third-native-original-name-stage-private.log"
+          sudo rm -rf "$GITHUB_WORKSPACE/gt-p05-material-import-project"
+          rm -f "$RUNNER_TEMP/gt-p05-material-import-stage-private.log" "$RUNNER_TEMP/gt-p05-material-import-verify-private.log"
+          test ! -e "$GITHUB_WORKSPACE/gt-p05-material-import-project"
+          echo GT_P03_FULL_NATIVE_EXPORT_PRIVATE_CLEANUP_PASS
+      - name: Publish only safe source and classified full-export evidence
+        if: always() && steps.cleanup.outcome == 'success' && steps.source_auth.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p05-third-material-import-safe
+          path: |
+            ${{ runner.temp }}/gt-p03-full-native-input-safe.json
+            ${{ runner.temp }}/gt-p03-shaped-input-safe.json
+            ${{ runner.temp }}/gt-p05-native-stage-safe.json
+            ${{ runner.temp }}/gt-p05-material-import-stage-safe.json
+            ${{ runner.temp }}/gt-p05-material-import-safe.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require actual full weighted export join rather than partial proof
+        if: always() && steps.source_auth.outcome == 'success'
+        run: |
+          test '${{ steps.full_export.outcome }}' = success
+          test '${{ steps.full_audit.outcome }}' = success
+          test '${{ steps.unity_import.outcome }}' = success
+          test '${{ steps.import_verify.outcome }}' = success

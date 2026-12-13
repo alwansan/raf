@@ -1,0 +1,579 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_FIFTH_MATERIAL_PROPERTY_STAGE_JOIN",
+  "run": 49137686125,
+  "job": 151155147005,
+  "head": "9c548d4b1a8e5b9b73af3db3483c1ea9471f7779",
+  "conclusion": "success",
+  "artifact": 16685819277,
+  "artifact_zip_bytes": 1570,
+  "artifact_sha256": "77ff6f90fc775346f89a95dac7aa165a0cbd1c27789039df1abc652cd0dcc294",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49137685960,
+  "plan_run": 49137685988,
+  "observed": {
+    "XAPK": false,
+    "anonymous_material_observations": [
+      {
+        "all_owner_slots": 1,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 28,
+          "undeclared_saved_entries": 16,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 3,
+        "declared_texture_saved_null": 2,
+        "pass_resource_partitions": [
+          {
+            "pass_ordinal": 0,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 28
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 36
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 176,
+              "not_declared": 288
+            }
+          },
+          {
+            "pass_ordinal": 1,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 208,
+              "not_declared": 265
+            }
+          },
+          {
+            "pass_ordinal": 2,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 2
+            }
+          },
+          {
+            "pass_ordinal": 3,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 26
+            }
+          }
+        ],
+        "saved_family_counts": {
+          "color": 6,
+          "float": 33,
+          "int": 0,
+          "texture": 5,
+          "texture_bound": 3
+        },
+        "scene_slots": 0,
+        "serialized_keyword_scope": {
+          "disabled_pass_count": 0,
+          "invalid_count": 0,
+          "pass_observations": [
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 8,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 8,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 13,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 1,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 1,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 4,
+              "valid_keywords_in_pass_universe": 0
+            }
+          ],
+          "state": "decoded_serialized_only",
+          "valid_count": 0
+        }
+      },
+      {
+        "all_owner_slots": 1,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 28,
+          "undeclared_saved_entries": 16,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 3,
+        "declared_texture_saved_null": 2,
+        "pass_resource_partitions": [
+          {
+            "pass_ordinal": 0,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 28
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 36
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 176,
+              "not_declared": 288
+            }
+          },
+          {
+            "pass_ordinal": 1,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 208,
+              "not_declared": 265
+            }
+          },
+          {
+            "pass_ordinal": 2,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 2
+            }
+          },
+          {
+            "pass_ordinal": 3,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 26
+            }
+          }
+        ],
+        "saved_family_counts": {
+          "color": 6,
+          "float": 33,
+          "int": 0,
+          "texture": 5,
+          "texture_bound": 3
+        },
+        "scene_slots": 1,
+        "serialized_keyword_scope": {
+          "disabled_pass_count": 0,
+          "invalid_count": 0,
+          "pass_observations": [
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 8,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 8,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 13,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 1,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 1,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 4,
+              "valid_keywords_in_pass_universe": 0
+            }
+          ],
+          "state": "decoded_serialized_only",
+          "valid_count": 0
+        }
+      },
+      {
+        "all_owner_slots": 1,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 28,
+          "undeclared_saved_entries": 16,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 4,
+        "declared_texture_saved_null": 1,
+        "pass_resource_partitions": [
+          {
+            "pass_ordinal": 0,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 28
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 36
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 176,
+              "not_declared": 288
+            }
+          },
+          {
+            "pass_ordinal": 1,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 208,
+              "not_declared": 265
+            }
+          },
+          {
+            "pass_ordinal": 2,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 2
+            }
+          },
+          {
+            "pass_ordinal": 3,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 26
+            }
+          }
+        ],
+        "saved_family_counts": {
+          "color": 6,
+          "float": 33,
+          "int": 0,
+          "texture": 5,
+          "texture_bound": 4
+        },
+        "scene_slots": 1,
+        "serialized_keyword_scope": {
+          "disabled_pass_count": 0,
+          "invalid_count": 0,
+          "pass_observations": [
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 8,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 8,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 13,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 1,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 1,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 4,
+              "valid_keywords_in_pass_universe": 0
+            }
+          ],
+          "state": "decoded_serialized_only",
+          "valid_count": 0
+        }
+      },
+      {
+        "all_owner_slots": 73,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 28,
+          "undeclared_saved_entries": 16,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 3,
+        "declared_texture_saved_null": 2,
+        "pass_resource_partitions": [
+          {
+            "pass_ordinal": 0,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 28
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 36
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 176,
+              "not_declared": 288
+            }
+          },
+          {
+            "pass_ordinal": 1,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 51
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 208,
+              "not_declared": 265
+            }
+          },
+          {
+            "pass_ordinal": 2,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 2
+            }
+          },
+          {
+            "pass_ordinal": 3,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 26
+            }
+          }
+        ],
+        "saved_family_counts": {
+          "color": 6,
+          "float": 33,
+          "int": 0,
+          "texture": 5,
+          "texture_bound": 3
+        },
+        "scene_slots": 73,
+        "serialized_keyword_scope": {
+          "disabled_pass_count": 0,
+          "invalid_count": 0,
+          "pass_observations": [
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 8,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 8,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 13,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 1,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 1,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 4,
+              "valid_keywords_in_pass_universe": 0
+            }
+          ],
+          "state": "decoded_serialized_only",
+          "valid_count": 0
+        }
+      }
+    ],
+    "candidate_property_names_types_defaults_matched_each": 28,
+    "candidate_property_parity_arms": 2,
+    "declared_families": {
+      "color": 5,
+      "float": 18,
+      "texture": 5
+    },
+    "declared_properties": 28,
+    "device": false,
+    "exact_prior_candidate_replay": true,
+    "game": false,
+    "material_declared_partition": {
+      "absent": 0,
+      "cross_family_names": 0,
+      "matched": 112,
+      "undeclared_saved_entries": 64,
+      "wrong_family_entries": 0,
+      "wrong_family_only": 0
+    },
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "pass_resource_populations": [
+      {
+        "nested_uniform_member_occurrences": 58,
+        "pass_ordinal": 0,
+        "sampler_resource_occurrences": 60,
+        "stage_records": 24,
+        "texture_resource_occurrences": 68,
+        "top_level_uniform_occurrences": 464
+      },
+      {
+        "nested_uniform_member_occurrences": 0,
+        "pass_ordinal": 1,
+        "sampler_resource_occurrences": 90,
+        "stage_records": 26,
+        "texture_resource_occurrences": 90,
+        "top_level_uniform_occurrences": 473
+      },
+      {
+        "nested_uniform_member_occurrences": 0,
+        "pass_ordinal": 2,
+        "sampler_resource_occurrences": 0,
+        "stage_records": 2,
+        "texture_resource_occurrences": 0,
+        "top_level_uniform_occurrences": 2
+      },
+      {
+        "nested_uniform_member_occurrences": 4,
+        "pass_ordinal": 3,
+        "sampler_resource_occurrences": 0,
+        "stage_records": 8,
+        "texture_resource_occurrences": 0,
+        "top_level_uniform_occurrences": 26
+      }
+    ],
+    "postrestorer_dummy_status_verified": false,
+    "prior_native_run": 49136641775,
+    "production": false,
+    "same_export_guid_verified": false,
+    "scene_slot_weighted_partition": {
+      "absent": 0,
+      "cross_family_names": 0,
+      "matched": 2100,
+      "undeclared_saved_entries": 1200,
+      "wrong_family_entries": 0,
+      "wrong_family_only": 0
+    },
+    "selected_source_materials": 4,
+    "source_all_owner_slots": 76,
+    "source_names_only_for_resource_join": true,
+    "source_only": true,
+    "source_scene_slots": 75,
+    "source_shadow_fixed_bit_count": 1,
+    "source_shadow_public_masks_direct": false,
+    "source_texture_payload_or_runtime_binding_verified": false,
+    "source_untagged_keyword_free_single_route": true,
+    "stage_records": 60,
+    "status": "OBSERVED_P05_FIFTH_MATERIAL_PROPERTY_STAGE_JOIN",
+    "undeclared_resource_engine_binding_not_inferred": true,
+    "unity_executed": false,
+    "unsaved_default_possible_not_evaluated": true
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
