@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_THIRD_SAME_EXPORT_MATERIAL_VALUES_AND_RAW_INSTALL",
+  "base": "a734301bb5c00100cfbe5d9aded77e599ecfb5f9",
+  "prior_native_run": 49118830308,
+  "prior_property_join_run": 49120786405,
+  "helper_pins": 138,
+  "expected": {
+    "scene_slots": 919,
+    "all_owner_slots": 923,
+    "original_materials": 1,
+    "saved_colors": 5,
+    "saved_floats": 21,
+    "saved_ints": 0,
+    "texture_slots": 6,
+    "bound_texture_slots": 5,
+    "null_texture_slots": 1,
+    "raw_dummy_A_B_A": [
+      786,
+      785,
+      786
+    ],
+    "raw_dummy_roots_A_B_A": [
+      64,
+      63,
+      64
+    ]
+  },
+  "scope": "One full export combines fresh original rank3 GUID/trace and serialized keyword parity, exact-source material values/pointer audit, and atomic same-name Shader48 install with complete A/B/A rollback. Classify value discrepancies separately from raw install proof, no fabricated defaults or texture payload claims. Candidate exact SHA from successful original-name native/explicit Vulkan compile. Shared full-export queue, cancel-in-progress false; no player or game/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
