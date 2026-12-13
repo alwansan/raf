@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_NINTH_NATIVE_ORIGINAL_NAME",
+  "base": "1bc70f28fa2795fcad5c8d6e8d04ecd178e3d714",
+  "prior_named_pairs_run": 49157850682,
+  "prior_receipt_blob": "077d15dae4f04333ddf61d213ca06bc0be4448f5",
+  "expected": {
+    "source_stage_slots": 74,
+    "source_unique_programs": 58,
+    "distinct_parameter_blobs": 46,
+    "exact_pairs": 33,
+    "projected_pairs": 8,
+    "native_routes": [
+      16,
+      13,
+      8,
+      4
+    ],
+    "route_stage_entries": 82,
+    "keyword_universe_sizes": [
+      5,
+      9,
+      3,
+      4
+    ],
+    "pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred",
+      "ShadowCaster"
+    ]
+  },
+  "helper_pins": 84,
+  "scope": "Exact rank-nine source and named-pair replay; preserve original Shader name and property declarations. Compare native public keyword route candidate and neutral explicit control with identical source-derived stage bodies in isolated Unity2021.3.45f2 Android Vulkan bundles. ShadowCaster has four source keyword names rather than three; accept only the proven direct or single fixed-bit bijective projection, no guessed keyword mapping. Actual property count and projection outcome are not assumed; compare exact emitted route sets and debug-stripped modules. Bounded diagnostics and private cleanup. No material import, full export, runtime or production admission.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
