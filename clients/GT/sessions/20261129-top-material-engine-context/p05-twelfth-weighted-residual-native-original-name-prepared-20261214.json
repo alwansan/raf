@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TWELFTH_NATIVE_ORIGINAL_NAME",
+  "base": "28edee476589d2010806673b5a01a583d4e75848",
+  "prior_named_pairs_run": 49175092191,
+  "prior_receipt_blob": "57b5bcbcf39bfafbd6294a5ad333aded8716f030",
+  "expected": {
+    "source_stage_slots": 74,
+    "source_unique_programs": 58,
+    "distinct_parameter_blobs": 43,
+    "exact_pairs": 33,
+    "projected_pairs": 8,
+    "native_routes": [
+      16,
+      13,
+      8,
+      4
+    ],
+    "route_stage_entries": 82,
+    "pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred",
+      "ShadowCaster"
+    ]
+  },
+  "helper_pins": 88,
+  "scope": "Exact rank-twelve source and named-pair replay; preserve original Shader name and property declarations. Compare native public keyword route candidate and neutral explicit control with identical source-derived stage bodies in isolated Unity2021.3.45f2 Android Vulkan bundles, with strict direct or single fixed-bit bijective ShadowCaster mask admission. Actual property count and shadow mapping not assumed. Independently compare exact emitted route sets and debug-stripped modules; signed Ubuntu apt, bounded diagnostics and cleanup. No material import, full export, runtime or production admission.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

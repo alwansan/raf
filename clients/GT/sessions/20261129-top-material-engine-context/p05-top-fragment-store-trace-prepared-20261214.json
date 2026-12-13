@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_FRAGMENT_STORE_TRACE",
+  "base": "28edee476589d2010806673b5a01a583d4e75848",
+  "prior_output_run": 49173212136,
+  "prior_receipt_blob": "a6a302bdd7e2e3d6029a40f47bed3826d305aff2",
+  "expected_routes": 16,
+  "expected_arms": 5,
+  "helper_pins": 53,
+  "scope": "Exact prior five-arm static output-contract replay; trace Color0 full or derived component pointer stores, bounded def-use origin categories, and intra-function static CFG reachability/order. Fail closed on population/replay drift. Do not infer actual executed path, original values, store dominance, visibility, runtime cause or production repair. No Unity/full export; bounded anonymous report and private cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
