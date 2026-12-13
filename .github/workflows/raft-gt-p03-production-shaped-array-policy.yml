@@ -39,6 +39,7 @@ jobs:
           persist-credentials: false
           lfs: false
           sparse-checkout: |
+            .github/workflows
             scripts
             config
             tools/gt_top_engine_cohort_payload
@@ -97,6 +98,15 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p03-production-shaped-split-source-export-actual-49059350659.json)" = 94b394d8ada45b31ff7f6ebae1fbafbb29749b64
           python3 -B -m scripts.gt_p03_original_array_policy --phase admission
+          python3 -B - <<'PY'
+          from pathlib import Path
+          c=Path("tools/gt_p03_original_array_policy/MipImportValidation.cs").read_text()
+          w=Path(".github/workflows/raft-gt-p03-production-shaped-array-policy.yml").read_text()
+          p=Path("tools/gt_top_engine_mip_import/private-editor.sh").read_text()
+          assert "namespace " not in c and c.count("public static class MipImportValidation")==1 and c.count("public static void Run()")==1
+          assert w.count("buildMethod: MipImportValidation.Run")==1 and "== MipImportValidation.Run" in p
+          print("GT_P03_ORIGINAL_POLICY_PRIVATE_ENTRY_EXACT")
+          PY
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -118,6 +128,23 @@ jobs:
           timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-p03-full-ar" > "$RUNNER_TEMP/gt-p03-full-build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/gt-p03-full-build.log"; exit 1; }
           dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" --probe-tool
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Prepare pinned Android Editor and private log wrapper
+        run: |
+          set -euo pipefail
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          mkdir -m 700 gt-mip-import-private
+          mkdir "$RUNNER_TEMP/gt-p03-policy-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-p03-policy-docker/"
+          cat > "$RUNNER_TEMP/gt-p03-policy-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          DOCKERFILE
+          timeout 900s docker pull "$base"
+          timeout 600s docker build --pull=false --tag "$GT_POLICY_IMAGE" "$RUNNER_TEMP/gt-p03-policy-docker"
       - name: Immutable full original graphics ZIP2 checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -219,23 +246,6 @@ jobs:
           # Original input and export are not needed after the exact projection.
           rm -rf -- "$d" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original Raft
           test ! -e "$d" && test ! -e zip2-original && test ! -e Raft
-      - name: Prepare pinned Android Editor and private log wrapper
-        run: |
-          set -euo pipefail
-          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
-          mkdir -m 700 gt-mip-import-private
-          mkdir "$RUNNER_TEMP/gt-p03-policy-docker"
-          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-p03-policy-docker/"
-          cat > "$RUNNER_TEMP/gt-p03-policy-docker/Dockerfile" <<'DOCKERFILE'
-          FROM unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
-          USER root
-          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
-          COPY private-editor.sh /opt/gt-private-bin/unity-editor
-          RUN chmod 0755 /opt/gt-private-bin/unity-editor
-          ENV PATH=/opt/gt-private-bin:$PATH
-          DOCKERFILE
-          timeout 900s docker pull "$base"
-          timeout 600s docker build --pull=false --tag "$GT_POLICY_IMAGE" "$RUNNER_TEMP/gt-p03-policy-docker"
       - name: Execute original-array Android Editor policy checks and private bundle
         id: editor
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00

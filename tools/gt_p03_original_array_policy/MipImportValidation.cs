@@ -8,8 +8,7 @@ using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using UnityEditor.Build;
-namespace RaftAndroid.Editor
-{
+using RaftAndroid.Editor;
     // Original arrays copied from authenticated production-shaped export; authored PNG controls only.
     public static class MipImportValidation
     {
@@ -158,5 +157,4 @@ namespace RaftAndroid.Editor
             string safe=JsonUtility.ToJson(q,true);File.WriteAllText(result,safe);Debug.Log("GT_P03_ARRAY_POLICY_SAFE "+JsonUtility.ToJson(q));EditorApplication.Exit(exit);
         }
     }
-}
 #endif
