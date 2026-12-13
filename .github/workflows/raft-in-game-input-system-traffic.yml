@@ -42,7 +42,8 @@ jobs:
           test "$(git hash-object "$p/input-system-action-49139153323-1.json")" = 2a7225531bf7d8ff2af6a48aea5b296366253bd1
           test "$(git hash-object "$p/input-system-action-49140226277-1.json")" = 95cbebe9a34f5cf45a6b4d630f95e3bb9eac6e72
           test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs")" = 9c8a3ce4df84e8e7f33915818344c68e893e85c4
-          test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTrafficProbe.cs")" = 7baf3c5dd0d0cd31121c5934618c76c26581bf71
+          test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTrafficProbe.cs")" = 675c9bc6514212e6708bf23c263829da35389f7f
+          test "$(git hash-object "$p/input-system-traffic-49142399138-1.json")" = 827f11cca6c9e4402796a7f58ba87b1e2e4e43a9
           python3 -B "$p/editor_diagnostics.py" --self-test
           bash -n "$p/private_canary_editor.sh"
           python3 -B - <<'PY'
@@ -76,7 +77,12 @@ jobs:
           assert a['run_id']==49140226277 and a['conclusion']=='success'
           assert t['admitted'] and t['package_exact'] and t['package_version']=='1.7.0' and t['ordered_exact_controls']==12
           assert not t['original_game'] and not t['android_runtime'] and not t['process_invoked']
-          print('RAFT_TRAFFIC_PRIOR exact_receipts=true action_metadata_pass=true original_rebuild=false')
+          f3=json.loads((p/'input-system-traffic-49142399138-1.json').read_text())
+          t3=f3['markers']['RAFT_TRAFFIC_RECEIPT']
+          assert f3['run_id']==49142399138 and f3['conclusion']=='failure'
+          assert t3['ordered_exact_controls']==6 and t3['failed_controls']==['MOUSE_ACTION']
+          assert not f3['interpretation']['root_cause_confirmed']
+          print('RAFT_TRAFFIC_PRIOR exact_receipts=true action_metadata_pass=true original_rebuild=false independent_callback_diagnostic=true')
           PY
       - name: Prepare authored editor-only project and pinned private wrapper
         run: |
@@ -144,7 +150,7 @@ jobs:
               for raw in bounded_lines(f):
                   if len(raw)>1048576:continue
                   line=raw.rstrip('\r\n')
-                  if f.name=='editor.log' and line.startswith(('RAFT_TRAFFIC_STAGE ','RAFT_TRAFFIC_CONTROL ','RAFT_TRAFFIC_FAILED ','RAFT_TRAFFIC_COMPLETE ')):
+                  if f.name=='editor.log' and line.startswith(('RAFT_TRAFFIC_STAGE ','RAFT_TRAFFIC_CONTROL ','RAFT_TRAFFIC_FAILED ','RAFT_TRAFFIC_COMPLETE ','RAFT_TRAFFIC_OBSERVATION ')):
                       if len(log)<64:log.append(line)
                       else:hints['marker_overflow']+=1
                   for name,pattern in patterns.items():
@@ -182,7 +188,28 @@ jobs:
               synthetic_events=True if complete==[marker] else None,
               live_ui_module_executed=False if complete==[marker] else None,
               original_live_module_verified=False,original_menu_repair_verified=False,white_mesh_repair_verified=False)
-          receipt['admitted']=rows==want and stages==stage_want and not failure_markers and not hints['marker_overflow'] and receipt['complete_exact'] and receipt['editor_exit_zero']
+          # Parse fixed typed fields only; never export event values or device identifiers.
+          bool_keys=('valid','row','point_enabled','click_enabled','point_bound','click_bound','point_state','click_released')
+          count_keys=('raw','handled','point','point_cancel','click_nonzero','click_zero','click_cancel','other','direct_point','direct_point_cancel','direct_nonzero','direct_zero','direct_cancel')
+          obs_labels=['RAW_ONLY','MOUSE_ACTION','TOUCH_ACTION']
+          pat=r'RAFT_TRAFFIC_OBSERVATION run='+re.escape(run)+r' case=('+'|'.join(obs_labels)+r')'+''.join(' '+key+r'=(true|false)' for key in bool_keys)+''.join(' '+key+r'=([0-9]{1,5})' for key in count_keys)
+          observations=[]; malformed=0
+          for line in log:
+              if not line.startswith('RAFT_TRAFFIC_OBSERVATION '):continue
+              m=re.fullmatch(pat,line)
+              if not m:
+                  malformed+=1;continue
+              v=m.groups()
+              item=dict(case=v[0])
+              item.update({k:x=='true' for k,x in zip(bool_keys,v[1:1+len(bool_keys)])})
+              item.update({k:int(x) for k,x in zip(count_keys,v[1+len(bool_keys):])})
+              if any(item[k]>65535 for k in count_keys) or len(observations)>=3:
+                  malformed+=1;continue
+              observations.append(item)
+          observed_labels=[v['case'] for v in observations]
+          receipt['independent_action_observations']=observations
+          receipt['malformed_observations']=malformed
+          receipt['admitted']=rows==want and stages==stage_want and not failure_markers and not hints['marker_overflow'] and receipt['complete_exact'] and receipt['editor_exit_zero'] and not malformed and observed_labels==obs_labels
           print('RAFT_TRAFFIC_RECEIPT '+json.dumps(receipt,sort_keys=True))
           (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'metadata.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
           assert receipt['admitted']
