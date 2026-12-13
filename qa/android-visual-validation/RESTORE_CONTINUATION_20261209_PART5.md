@@ -1,5 +1,8 @@
 # RESTORE_CONTINUATION_20261209_PART5 — Android visual validation
 
+> **انتقل السجل الحي إلى [RESTORE_CONTINUATION_20261213_PART6.md](RESTORE_CONTINUATION_20261213_PART6.md).** PART5 محفوظ تاريخيًا دون حذف، ونسخته السابقة مثبتة عند b0f72cb00092c8710c61e504ec824f0df5ed0fc9. أضف التحديثات إلى PART6 فقط.
+
+
 Active append-only continuation of [PART4](RESTORE_CONTINUATION_20261208_PART4.md), immutable pre-rollover blob deaf1480cc72156e1d6fe4e8fe03e7a95de00b20 at [lab commit 3fd55c8](https://github.com/alwansan/raf/commit/3fd55c8a0f791a3e4cc8a7da39eb8b41d80749b1), 991458 UTF-8 bytes. Preserve the entire previous evidence and append new entries HERE, not PART4. Entry chain: RESTORE_AR -> PART1 -> PART2 -> PART3 -> PART4 -> PART5. Scope: write only qa/android-visual-validation; GT feature/android-native-port, WM experiment/white-mesh-batch, EM qa/android-emulator, IN_GAME experiment/raft-in-game-proof read-only; no duplicate dispatch, raw private original payload/ZIP/frame retrieval, production modification, physical native ARM64/phone or APK/XAPK delivery. Original-game lab state AUTHORED_BASELINE_COMPLETE / FULL_NATIVE_BUILD_AND_GUEST_STARTUP_PASS_TARGET_DRAW_UNOBSERVED; separate WM02_ORIGINAL_DERIVED_REDUCED_SCENE_VULKAN_RASTER_ABA_WHITE_TO_CHROMATIC_PASS. G0–G6 open. Baseline4/4,24 screenshots,1200 GL,58800 ROI at test head16faa2074158078487b9bc4e0365d1dcdd752d19.
 
 ## Resume checkpoint — 9 December 2026
