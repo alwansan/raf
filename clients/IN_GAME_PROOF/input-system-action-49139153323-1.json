@@ -1,0 +1,128 @@
+{
+  "run_id": 49139153323,
+  "job_id": 151159789759,
+  "head_sha": "40b67259ec7a448bdf472d07680342568f311848",
+  "workflow_blob": "3fb1df1ce20394e1f03046a3d03069d44e437456",
+  "conclusion": "failure",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "failure"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16685929371,
+    "size_bytes": 1193,
+    "digest": "sha256:7ba33d0073b837b1c13b225db4a4a4078c60cf950ebe4622f7db31bb7db698fe",
+    "archive_opened": false
+  },
+  "markers": {
+    "RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS": {
+      "cause_confirmed": false,
+      "compiler_error_codes": {
+        "CS0104": 2
+      },
+      "editor_entered": true,
+      "editor_log_present": true,
+      "exception_type_counts": {},
+      "exit_code": 1,
+      "game_runtime": false,
+      "known_gate_failure_counts": {},
+      "last_expected_checkpoint": null,
+      "observed_signal_counts": {
+        "asset_import_signal": 745,
+        "batch_abort_signal": 1,
+        "domain_reload_signal": 1,
+        "execute_method_failure": 1,
+        "script_compilation_failure": 4,
+        "script_compile_signal": 4
+      },
+      "oversized_line_count": 0,
+      "run_bound_checkpoint_counts": {},
+      "run_id": "49139153323-1",
+      "scene_census": [],
+      "scene_failure_counts": {},
+      "sdk_transitions": [],
+      "unknown_gate_count": 0,
+      "white_mesh_repair_verified": false,
+      "wrong_run_marker_count": 0
+    },
+    "RAFT_INPUT_ACTION_FAILURE_DIAGNOSTIC": {
+      "authored_compiler_locations": [
+        {
+          "code": "CS0104",
+          "column": 21,
+          "count": 2,
+          "known_symbols": [
+            "PackageInfo"
+          ],
+          "line": 32,
+          "source": "PROBE"
+        }
+      ],
+      "cause_confirmed": false,
+      "fixture_only": true,
+      "raw_log_exported": false,
+      "run_id": "49139153323-1",
+      "signals": {}
+    },
+    "RAFT_INPUT_ACTION_RECEIPT": {
+      "admitted": false,
+      "android_runtime": false,
+      "complete_exact": false,
+      "editor_exit_zero": false,
+      "editor_only": true,
+      "event_injected": null,
+      "fixture_only": true,
+      "observed_control_count": 0,
+      "ordered_exact_controls": 0,
+      "original_game": false,
+      "original_live_module_verified": false,
+      "original_menu_repair_verified": false,
+      "package_exact": false,
+      "package_version": null,
+      "process_invoked": null,
+      "run_id": "49139153323-1",
+      "white_mesh_repair_verified": false
+    }
+  },
+  "cleanup_pass": true,
+  "interpretation": {
+    "fixture_only": true,
+    "compiler_blocker_confirmed": true,
+    "compiler_code": "CS0104",
+    "source": "PROBE",
+    "line": 32,
+    "symbol": "PackageInfo",
+    "original_game": false,
+    "original_menu_repair_verified": false
+  }
+}
