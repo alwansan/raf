@@ -42,7 +42,7 @@ namespace RaftIndependentProof
         EventSystem firstSystem;
         BaseInputModule firstModule;
         RaftProofInputSystemTraffic observer;
-        bool identitySeen,identityChanged,rawSubscribed,rawInvalid,disposed;
+        bool identitySeen,identityChanged,observerInvalid,rawSubscribed,rawInvalid,disposed;
         int emitted;
         static string B(bool b){return b?"true":"false";}
         public RaftProofOriginalTraffic(string runId,int menuScene)
@@ -89,7 +89,7 @@ namespace RaftIndependentProof
                 }
                 else if(!RaftProofModuleProcessAudit.CurrentExact(es,m) ||
                     es!=firstSystem || m!=firstModule)identityChanged=true;
-                if(observer!=null && !observer.Valid)identityChanged=true;
+                if(observer!=null && !observer.Valid)observerInvalid=true;
             }
             catch(Exception){identityChanged=true;}
         }
@@ -113,7 +113,7 @@ namespace RaftIndependentProof
                 var meta=RaftProofModuleProcessAudit.Describe(m?m.GetType():null);
                 var ui=candidate?(InputSystemUIInputModule)m:null;
                 string p=ui?RefState(ui.point):"NA",c=ui?RefState(ui.leftClick):"NA";
-                bool tracking=observer!=null && observer.Valid && stable;
+                bool tracking=observer!=null && !observerInvalid && observer.Valid && stable;
                 var mouse=new Counts();var touch=new Counts();
                 foreach(var d in InputSystem.devices)
                 {
