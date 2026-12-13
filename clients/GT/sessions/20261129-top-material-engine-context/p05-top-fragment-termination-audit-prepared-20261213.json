@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_FRAGMENT_TERMINATION_AUDIT",
+  "base": "7676288ce17d45ee3ce9156904358360a618104f",
+  "prior_diagnostic_run": 49135580862,
+  "prior_diagnostic_receipt_blob": "65f67bb85b8baabbc6f284651a1259c11216ea8f",
+  "prior_native_run": 49090239032,
+  "expected": {
+    "forwardbase_routes": 16,
+    "exact": 8,
+    "projected": 8,
+    "distinct_source_fragments": 6
+  },
+  "pins": 44,
+  "scope": "Source-only static opcode census: exact native candidate reconstruction, compare DXBC-translated original SPIR-V, raw HLSL roundtrip, and each named combined host fragment compiled with exact route keywords. Termination, sampling/fetch/gather/read and branching/store counts only, not execution, actual Unity runtime route, texture values, or cause. No Unity, full export, player, private names or source payload publication. Original admitted orphan projection receipt 49085707588 identifies eight routes but six distinct fragment programs; do not conflate route and program populations.",
+  "actual_observed": false,
+  "game": false,
+  "device": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
