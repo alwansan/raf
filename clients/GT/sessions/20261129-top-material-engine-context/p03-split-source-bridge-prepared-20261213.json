@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_SPLIT_SOURCE_V2_B46_BRIDGE",
+  "base": "378b2fa9d0a0e9fe399a058e326f8ba037c05e31",
+  "production_workflow_blob": "0309ad01ca7fe77587ff85355c830c485f631aa4",
+  "prior_full_export": 49053376202,
+  "concurrent_quality_run": 49057775815,
+  "concurrent_quality_job": 150901925016,
+  "concurrent_quality_state": "in_progress",
+  "scope": "Production workflow currently uses V1 at early native-array step and legacy B46 diagnostic later. Mesh inlining rewrites serialized input owners, so exact V2/B46 needs pristine serialized owners plus separately SHA-authenticated stream provider root and exact original settings. Added opt-in split-source bridge, exact three reversible source-authority edits only, all existing source, slot, payload and whole-tree checks retained. Source-free canary only first: 14 authored controls, strict path/symlink/hardlink/corrupt provider/settings rejection, no original acquisition. Actual production-shaped split export and later final staged editor integration still required. No edits to existing V1, V2, B46 or production workflow, no policy choice, no player build.",
+  "actual_observed": false,
+  "source_free_ci_required": true,
+  "actual_original_split_export_audited": false,
+  "production_workflow_executed": false,
+  "game": false,
+  "device": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
