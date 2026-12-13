@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_ORIGINAL_MESH_DRAW",
+  "base": "8e0dd7bb7a98fb46307ceb961c57d923797e2bc0",
+  "prior_material_import_run": 49105171919,
+  "prior_fixed_shadow_run": 49107976662,
+  "expected": {
+    "selected_original_meshes": 1,
+    "selected_original_materials": 1,
+    "submeshes": 1,
+    "views": 3,
+    "draws": 12,
+    "width": 192,
+    "height": 192
+  },
+  "scope": "Original source MeshRenderer/MeshFilter/Material source pointers, same-instance exported Mesh and geometry validation, exact original Material loaded into isolated software Vulkan Linux Editor. Fixed authored camera and lighting; no original game scene or device. Compare original dummy shader control versus restored original-name Material A/B/A and clear readback.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

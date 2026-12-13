@@ -1,0 +1,94 @@
+#if UNITY_EDITOR
+// A/B/A isolated draw of an authenticated original Mesh and original Material.
+// The camera/light are authored controls, not an original game scene.
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+public static class MipImportValidation {
+ [Serializable] sealed class FileSpec {public string path,sha256;}
+ [Serializable] sealed class Request {
+  public string meshPath,meshGuid,materialPath,materialGuid,shaderPath,shaderGuid,dummyPath;
+  public long meshFileId,materialFileId,shaderFileId;
+  public int vertexCount,indexCount,width,height;
+  public FileSpec[] files;
+ }
+ [Serializable] sealed class Receipt {
+  public string unityVersion,requestSha256,phase="admission",failureType;
+  public bool softwareVulkan,linear,identityMatches,meshShapeMatches,complete;
+  public int views,draws;
+ }
+ static void Need(bool x){if(!x)throw new InvalidOperationException("P05MeshDrawGuard");}
+ static string Hash(byte[] b){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(b)).Replace("-","").ToLowerInvariant();}
+ static bool Identity(UnityEngine.Object o,string guid,long fid){
+  string g;long id;return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out g,out id)&&String.Equals(g,guid,StringComparison.OrdinalIgnoreCase)&&id==fid;
+ }
+ static void Draw(Camera c,RenderTexture target,Texture2D read,string path,Receipt r){
+  c.Render();var old=RenderTexture.active;
+  try{
+   RenderTexture.active=target;read.ReadPixels(new Rect(0,0,target.width,target.height),0,0,false);read.Apply(false,false);
+   var bytes=read.GetRawTextureData<byte>().ToArray();Need(bytes.Length==target.width*target.height*4);
+   using(var f=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))f.Write(bytes,0,bytes.Length);
+   r.draws++;
+  }finally{RenderTexture.active=old;}
+ }
+ static void Execute(string root,string output,Receipt r){
+  r.unityVersion=Application.unityVersion;
+  r.softwareVulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan&&(SystemInfo.graphicsDeviceName.IndexOf("llvmpipe",StringComparison.OrdinalIgnoreCase)>=0||SystemInfo.graphicsDeviceName.IndexOf("lavapipe",StringComparison.OrdinalIgnoreCase)>=0);
+  PlayerSettings.colorSpace=ColorSpace.Linear;
+  r.linear=QualitySettings.activeColorSpace==ColorSpace.Linear;
+  Need(r.unityVersion=="2021.3.45f2"&&r.softwareVulkan&&r.linear&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.StandaloneLinux64);
+  byte[] raw=File.ReadAllBytes(Path.Combine(root,"GTMeshDrawRequest.json"));Need(raw.Length>0&&raw.Length<1024*1024);r.requestSha256=Hash(raw);
+  var q=JsonUtility.FromJson<Request>(System.Text.Encoding.UTF8.GetString(raw));Need(q!=null&&q.width==192&&q.height==192&&q.files.Length==19);
+  r.phase="identity";
+  var mesh=AssetDatabase.LoadAllAssetsAtPath(q.meshPath).OfType<Mesh>().SingleOrDefault(x=>Identity(x,q.meshGuid,q.meshFileId));
+  var mat=AssetDatabase.LoadAllAssetsAtPath(q.materialPath).OfType<Material>().SingleOrDefault(x=>Identity(x,q.materialGuid,q.materialFileId));
+  var shader=AssetDatabase.LoadAssetAtPath<Shader>(q.shaderPath);var dummy=AssetDatabase.LoadAssetAtPath<Shader>(q.dummyPath);
+  r.identityMatches=mesh!=null&&mat!=null&&Identity(shader,q.shaderGuid,q.shaderFileId)&&mat.shader==shader;
+  Need(r.identityMatches&&dummy!=null&&shader.isSupported&&dummy.isSupported&&!ShaderUtil.ShaderHasError(shader)&&!ShaderUtil.ShaderHasError(dummy));
+  r.meshShapeMatches=mesh.vertexCount==q.vertexCount&&mesh.subMeshCount==1&&mesh.GetTopology(0)==MeshTopology.Triangles&&mesh.GetIndexCount(0)==q.indexCount;
+  Need(r.meshShapeMatches);
+  r.phase="scene";
+  EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+  var go=new GameObject("GT source mesh");var filter=go.AddComponent<MeshFilter>();filter.sharedMesh=mesh;var renderer=go.AddComponent<MeshRenderer>();
+  renderer.sharedMaterial=mat;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;renderer.lightProbeUsage=LightProbeUsage.Off;renderer.reflectionProbeUsage=ReflectionProbeUsage.Off;
+  var a=new Material(mat);a.shader=dummy;
+  RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.45f,.45f,.45f);RenderSettings.fog=false;RenderSettings.skybox=null;
+  var lightObj=new GameObject("GT authored directional");var light=lightObj.AddComponent<Light>();light.type=LightType.Directional;light.intensity=1;light.color=Color.white;light.shadows=LightShadows.None;
+  lightObj.transform.rotation=Quaternion.Euler(42,-31,0);
+  var camObj=new GameObject("GT authored camera");var c=camObj.AddComponent<Camera>();c.enabled=false;c.clearFlags=CameraClearFlags.SolidColor;c.backgroundColor=new Color(.013f,.037f,.081f,1);c.renderingPath=RenderingPath.Forward;c.allowHDR=false;c.allowMSAA=false;c.orthographic=true;
+  var bounds=mesh.bounds;float radius=bounds.extents.magnitude;Need(!Single.IsNaN(radius)&&!Single.IsInfinity(radius)&&radius>0&&radius<1e5f);
+  c.orthographicSize=radius*1.12f;c.nearClipPlane=Mathf.Max(.00001f,radius*.01f);c.farClipPlane=radius*10;c.aspect=1;
+  var target=new RenderTexture(q.width,q.height,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);target.useMipMap=false;target.autoGenerateMips=false;target.antiAliasing=1;Need(target.Create());
+  var read=new Texture2D(q.width,q.height,TextureFormat.RGBA32,false,true);c.targetTexture=target;
+  var dirs=new[]{new Vector3(1,.7f,1),new Vector3(-1,.5f,-1),new Vector3(.2f,1,-.4f)};
+  try{
+   r.phase="draw";
+   for(int i=0;i<dirs.Length;i++){
+    c.transform.position=bounds.center+dirs[i].normalized*radius*3;c.transform.LookAt(bounds.center);
+    string p=Path.Combine(output,"view-"+i+"-");
+    renderer.enabled=false;Draw(c,target,read,p+"clear.rgba",r);
+    renderer.enabled=true;renderer.sharedMaterial=a;Draw(c,target,read,p+"a.rgba",r);
+    renderer.sharedMaterial=mat;Draw(c,target,read,p+"b.rgba",r);
+    renderer.sharedMaterial=a;Draw(c,target,read,p+"a2.rgba",r);r.views++;
+   }
+  }finally{
+   c.targetTexture=null;target.Release();UnityEngine.Object.DestroyImmediate(target);UnityEngine.Object.DestroyImmediate(read);UnityEngine.Object.DestroyImmediate(a);
+   UnityEngine.Object.DestroyImmediate(go);UnityEngine.Object.DestroyImmediate(camObj);UnityEngine.Object.DestroyImmediate(lightObj);
+  }
+  Need(r.views==3&&r.draws==12&&!ShaderUtil.ShaderHasError(shader));
+  r.phase="complete";r.complete=true;
+ }
+ public static void Run(){
+  var r=new Receipt();string root=Directory.GetParent(Application.dataPath).FullName,output=Path.Combine(root,"ProbeResults");Directory.CreateDirectory(output);int rc=2;
+  try{Execute(root,output,r);rc=0;}catch(Exception e){r.failureType=e.GetType().Name;}
+  File.WriteAllText(Path.Combine(output,"gt-mesh-draw.json"),JsonUtility.ToJson(r,true));
+  Debug.Log("GT_P05_TOP_MESH_DRAW_EDITOR complete="+r.complete+" views="+r.views+" draws="+r.draws);
+  EditorApplication.Exit(rc);
+ }
+}
+#endif
