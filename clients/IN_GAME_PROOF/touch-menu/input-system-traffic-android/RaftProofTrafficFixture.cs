@@ -46,9 +46,11 @@ namespace RaftIndependentProof
                 {Fail();return;}
                 asset=ScriptableObject.CreateInstance<InputActionAsset>();
                 var map=new InputActionMap("AuthoredUI");asset.AddActionMap(map);
-                var p=map.AddAction("Point",InputActionType.PassThrough,"<Mouse>/position",expectedControlType:"Vector2");
+                var p=map.AddAction("Point",InputActionType.PassThrough,"<Mouse>/position");
+                p.expectedControlType="Vector2";
                 p.AddBinding("<Touchscreen>/touch*/position");
-                var c=map.AddAction("Click",InputActionType.PassThrough,"<Mouse>/leftButton",expectedControlType:"Button");
+                var c=map.AddAction("Click",InputActionType.PassThrough,"<Mouse>/leftButton");
+                c.expectedControlType="Button";
                 c.AddBinding("<Touchscreen>/touch*/press");
                 pointRef=InputActionReference.Create(p);clickRef=InputActionReference.Create(c);
                 module.actionsAsset=asset;module.point=pointRef;module.leftClick=clickRef;
