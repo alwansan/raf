@@ -2,7 +2,7 @@
 """Original stage bodies, native keyword candidate vs identical explicit body control.
 Keep projected orphan pairs separate from exact original pairs. Never install.
 """
-import argparse,contextlib,json,re,shutil,subprocess,tempfile
+import argparse,contextlib,json,re,shutil,subprocess,tempfile,traceback
 from pathlib import Path
 from unittest.mock import patch
 from scripts import gt_p05_top_weighted_residual_named_routes as named
@@ -43,7 +43,7 @@ def route_body(private,records,vs,fs,vi,fi):
     layouts=sl.paired_uniform_layouts(rs)
     out=[]
     for i,(row,role,index) in enumerate(((vs,"vs",vi),(fs,"fs",fi))):
-        code=rebind_constant_buffers((private/"bound-stage-%03d"%index/"resource-bound.hlsl").read_text(),layouts[i])
+        code=rebind_constant_buffers((private/f"bound-stage-{index:03d}"/"resource-bound.hlsl").read_text(),layouts[i])
         if i==0:code,_=restore_vertex_inputs(code,(private/row["program_ref"]/"source.dxbc").read_bytes())
         code=sl.unity_varying_semantics(pin_varying_locations(code,1-i))
         code,n=re.subn(r"\bmain(?=\s*\()",f"gt_{role}_main",code);need(n==1,"entry_identity")
@@ -104,6 +104,29 @@ def selftest():
     rs=[{"keywords":["DIRECTIONAL"],"body":"fixture_a"},{"keywords":["POINT"],"body":"fixture_b"}]
     s=block(1,rs,True);need("#pragma multi_compile_fwdadd\n" in s and "fullshadows" not in s and s.count("#error Unmapped_original_keyword_set")==1 and s.count("fixture_a")==s.count("fixture_b")==1,"guard_control")
     need("GT_ORIGINAL_921_P1_V1" in block(1,rs,False),"selector_control")
+    # Exercise the actual route_body path construction with a non-adjacent
+    # orphan VS and existing FS, without proprietary inputs or compilers.
+    with tempfile.TemporaryDirectory(prefix="gt-native-path-control-") as td:
+        private=Path(td)
+        for index,marker in ((42,"fixture_vs"),(1,"fixture_fs")):
+            folder=private/f"bound-stage-{index:03d}";folder.mkdir()
+            (folder/"resource-bound.hlsl").write_text("void main() { /* "+marker+" */ }")
+        (private/"fixture-program").mkdir()
+        (private/"fixture-program"/"source.dxbc").write_bytes(b"authored_fixture")
+        records=[None]*43
+        records[42]=dict(stage=1,player_bucket=0,ordinal=2)
+        records[1]=dict(stage=0,player_bucket=0,ordinal=1)
+        vs=dict(player_bucket=0,bucket_ordinal=2,program_ref="fixture-program")
+        fs=dict(player_bucket=0,bucket_ordinal=1)
+        with patch.dict(globals(),{"rebind_constant_buffers":lambda source,layout:source,
+                "restore_vertex_inputs":lambda source,raw:(source,None),
+                "pin_varying_locations":lambda source,stage:source}), \
+                patch.object(sl,"paired_uniform_layouts",return_value=[[],[]]), \
+                patch.object(sl,"unity_varying_semantics",side_effect=lambda source:source), \
+                patch.object(sl,"unity_resource_bindings",side_effect=lambda source,role:source), \
+                patch.object(sl,"combine_stages",side_effect=lambda vertex,fragment:vertex+"\n"+fragment):
+            out=route_body(private,records,vs,fs,42,1)
+            need("gt_vs_main() { /* fixture_vs */ }" in out and "gt_fs_main() { /* fixture_fs */ }" in out,"route_body_path_control")
     print("GT_P05_NATIVE_ROUTES_CONTROLS_PASS")
 def stage(a):
     u=previous();pr=old.previous();saved=[]
@@ -204,5 +227,9 @@ def main():
         print("GT_P05_NATIVE_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
         allowed={"bundle_receipt","bundle_scope","source_scope","record_stage","record_metadata","entry_identity","route_collision","missing_route_guard","source_pair_population","record_population","public_route","exact_pair","projection","projection_population","layout","strict_wrapper","named_recovery","prior_shader_replay","named_replay","project","stage_receipt","request_sha","editor_receipt","shader_sha","bundle_sha","shader_platform","keyword_table","pass_count","platform","pass_state","vertex_rows","row_identity","smolv","module_model","spirv_validation","spirv_strip","paths"}
-        print("GT_P05_NATIVE_BLOCKED phase="+a.mode+" type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified"));raise SystemExit(2)
+        # Expose only a bounded static callsite, never private paths, data or traceback text.
+        safe_functions={"main","stage","wrap","compose","add","route_body","block","verify","inspect_arm","decoded_modules"}
+        frames=[f for f in traceback.extract_tb(e.__traceback__) if Path(f.filename).name==Path(__file__).name and f.name in safe_functions]
+        location=(frames[-1].name+":"+str(frames[-1].lineno)) if frames else "unknown"
+        print("GT_P05_NATIVE_BLOCKED phase="+a.mode+" type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified")+" callsite="+location);raise SystemExit(2)
 if __name__=="__main__":main()

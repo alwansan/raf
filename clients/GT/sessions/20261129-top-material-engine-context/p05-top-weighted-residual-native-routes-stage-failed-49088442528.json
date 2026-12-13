@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-13",
+  "status": "FAILED_P05_NATIVE_SOURCE_ROUTE_STAGE_RETRY_PREPARED",
+  "run": 49088442528,
+  "job": 150999232148,
+  "head": "5473d912eb2f3a0d002d11a6961d6191c79a4453",
+  "conclusion": "failure",
+  "failed_step": 5,
+  "observed_safe_error": {
+    "phase": "stage",
+    "type": "TypeError",
+    "code": "unclassified"
+  },
+  "preflight_pass": true,
+  "immutable_checkout_pass": true,
+  "unity_skipped": true,
+  "independent_decode_skipped": true,
+  "artifact": null,
+  "cleanup_pass": true,
+  "runner_run": 49088442417,
+  "plan_run": 49088442402,
+  "adapter_run": 49088442416,
+  "guards_pass": true,
+  "source_script_blob": "638baf932198ad9a138e9592ae88a06bc0e23915",
+  "static_reproduction": "Path / format string % integer raises TypeError: unsupported operand type(s) for %: 'PosixPath' and 'int'. Corrected f-string expression resolves the expected path.",
+  "actual_exception_callsite_verified": false,
+  "changes": [
+    "Correct path expression in route_body",
+    "Exercise actual route_body with nonadjacent authored VS42 / FS1 files and mocked transformations",
+    "Bounded static diagnostic callsite without private data"
+  ],
+  "prior_run": 49087478293,
+  "retry_ci_required": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
