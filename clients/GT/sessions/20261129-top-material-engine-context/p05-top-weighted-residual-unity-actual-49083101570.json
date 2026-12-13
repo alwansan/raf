@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-13",
+  "status": "ACTUAL_P05_TOP_WEIGHTED_RESIDUAL_UNITY_DIAGNOSTIC",
+  "run": 49083101570,
+  "job": 150982329532,
+  "head": "c4848c7e34877fc3d913d1f6ccd018a6c4250140",
+  "conclusion": "success",
+  "artifact": 16663520968,
+  "artifact_zip_bytes": 1748,
+  "artifact_sha256": "c5cda715a06269c46b5c594a4b3d72e6c4211464c37104d8027c115643fb3b72",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_bundle_decode_pass": true,
+  "cleanup_pass": true,
+  "runner_guard_run": 49083101512,
+  "plan_guard_run": 49083101497,
+  "offline_adapter_run": 49083101496,
+  "source_stage": {
+    "XAPK": false,
+    "device": false,
+    "diagnostic_candidate_sha256": "59f892340d0063e001463a6c0a45285bc9bfb397d0336f3f0ec4e2af2783949d",
+    "diagnostic_name_only_changed": true,
+    "entrypoints_source_validated": 42,
+    "exact_named_replay": true,
+    "expected_routes": [
+      8,
+      5,
+      8
+    ],
+    "game": false,
+    "original_payloads_published": false,
+    "prior_run": 49082132310,
+    "production": false,
+    "source_pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred"
+    ],
+    "source_shader_sha256": "41d4988cbe52630d378b779b4af58a5fd582506f90a8b4d1d45f1df70bc99781",
+    "source_stage_slots": 50,
+    "source_unique_programs": 36,
+    "status": "P05_TOP_WEIGHTED_UNITY_PRIVATE_CANDIDATE_STAGED"
+  },
+  "unity_editor": {
+    "unityVersion": "2021.3.45f2",
+    "failureType": "",
+    "checkpoint": "compiler_results",
+    "passCount": 3,
+    "registeredRoutes": 21,
+    "errors": 0,
+    "compilerErrorGroups": [],
+    "androidVulkanOnly": true,
+    "privateBundleCompiled": true,
+    "candidateSha256": "59f892340d0063e001463a6c0a45285bc9bfb397d0336f3f0ec4e2af2783949d"
+  },
+  "observed": {
+    "XAPK": false,
+    "bundle_sha256": "e52b12882803b3619e4dfa24337bccf5438639c73cbf5142d3021a920528f427",
+    "candidate_sha256": "59f892340d0063e001463a6c0a45285bc9bfb397d0336f3f0ec4e2af2783949d",
+    "compiled_program_table_verified": true,
+    "device": false,
+    "diagnostic_name_only_changed": true,
+    "engine_keywords_verified": false,
+    "fragment_routes_by_pass": [
+      8,
+      5,
+      8
+    ],
+    "game": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "orphan_fragment_synthesized": false,
+    "prior_run": 49082132310,
+    "production": false,
+    "registered_routes": 21,
+    "same_export_guid_verified": false,
+    "source_pass_modes": [
+      "ForwardBase",
+      "ForwardAdd",
+      "Deferred"
+    ],
+    "source_shader_sha256": "41d4988cbe52630d378b779b4af58a5fd582506f90a8b4d1d45f1df70bc99781",
+    "status": "OBSERVED_P05_TOP_WEIGHTED_UNITY_DIAGNOSTIC_BUNDLE",
+    "unity_android_vulkan_only": true,
+    "unity_errors": 0,
+    "unity_version": "2021.3.45f2",
+    "vertex_and_fragment_entrypoints_verified": true,
+    "vertex_routes_by_pass": [
+      8,
+      5,
+      8
+    ],
+    "vulkan_platform_only": true
+  },
+  "actual_observed": true,
+  "unity_executed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

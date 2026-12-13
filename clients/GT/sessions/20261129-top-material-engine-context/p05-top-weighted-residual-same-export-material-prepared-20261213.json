@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P05_TOP_WEIGHTED_RESIDUAL_SAME_EXPORT_MATERIAL",
+  "base": "c4848c7e34877fc3d913d1f6ccd018a6c4250140",
+  "prior_run": 49083101570,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-unity-actual-49083101570.json",
+  "scope": "One pinned full fresh raw export, exact previous weighted join and historical candidate replay; select the exact source Shader48 object privately, join all three original Material21 identities to trace and actual raw YAML Shader pointer and unique Shader48 trace, compare serialized valid/invalid/disabled-pass lanes, quantify exact and compatible keyword sets against original paired/orphan source routes without inferring runtime selection or scope. Preserve raw export only; no post23 status promotion, no production activation, no player/device/XAPK. Report anonymized aggregate counts only.",
+  "expected_source_materials": 3,
+  "expected_source_scene_slots": 10721,
+  "expected_source_routes": [
+    8,
+    5,
+    8
+  ],
+  "expected_unpaired_vertex": [
+    8,
+    0,
+    0
+  ],
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
