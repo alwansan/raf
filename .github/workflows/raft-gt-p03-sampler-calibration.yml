@@ -1,0 +1,257 @@
+name: GT P03 authored sampler state calibration (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p03-sampler-calibration.yml
+      - scripts/gt_p03_sampler_calibration.py
+      - tools/gt_p03_sampler_calibration/**
+permissions:
+  contents: read
+concurrency:
+  group: raft-native-engine-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-sampler:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-p03-sampler-calibration:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Require existing Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$UNITY_EMAIL" && test -n "$UNITY_PASSWORD" && { test -n "$UNITY_LICENSE" || test -n "$UNITY_SERIAL"; }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts/gt_p03_sampler_calibration.py
+            tools/gt_p03_sampler_calibration
+            tools/gt_p03_original_array_sampler
+            tools/gt_top_engine_mip_import/private-editor.sh
+            clients/GT/sessions/20261129-top-material-engine-context/p03-original-array-sampler-actual-49054287641.json
+          sparse-checkout-cone-mode: false
+      - name: Pin exact prior shader and classify diagnostic discrepancy
+        run: |
+          set -euo pipefail
+          test "$(git hash-object --no-filters -- tools/gt_p03_original_array_sampler/GTOriginalArraySample.shader)" = f6a737ec82b82f1f6823d77735a1b93d38941302
+          test "$(git hash-object --no-filters -- tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/p03-original-array-sampler-actual-49054287641.json").read_text())
+          assert q["run"]==49054287641 and q["head"]=="3b18fbfdd7c7f83a51b34df7a0a8c0ae062ffdf1"
+          assert q["observed"]["counts"]["samples"]==4576 and q["observed"]["counts"]["within_one_code"]==2142
+          assert q["observed"]["repeat_bit_exact"] and not q["numeric_parity_verified"]
+          assert not q["artifact_digest_locally_verified"] and not q["cause_confirmed"]
+          PY
+          python3 -B scripts/gt_p03_sampler_calibration.py --selftest
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          python3 - "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh" <<'PY'
+          import sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);s=p.read_text();anchor="umask 077\n"
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+'test "$VK_ICD_FILENAMES" = /usr/share/vulkan/icd.d/lvp_icd.x86_64.json\nsha256sum /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so /usr/lib/x86_64-linux-gnu/libvulkan.so.1 > "$private/unity-driver.tsv"\n')
+          p.write_text(s)
+          PY
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          if test "${2:-runtime}" = native; then
+            DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends g++ libvulkan-dev glslang-tools spirv-tools
+          fi
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee AS gt-runtime
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          RUN rm /tmp/gt-signed-setup.sh
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 600s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          mkdir -m 700 gt-mip-import-private
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Stage source-free fixture and exact sampler-only shader variants
+        run: |
+          set -euo pipefail
+          p=gt-p03-sampler-authored
+          mkdir -p "$p/Assets/Editor" "$p/Packages" "$p/ProjectSettings" "$p/ProbeResults"
+          cp tools/gt_p03_sampler_calibration/MipImportValidation.cs "$p/Assets/Editor/MipImportValidation.cs"
+          cp tools/gt_p03_original_array_sampler/GTOriginalArraySample.shader "$p/Assets/GTOriginalArraySample.shader"
+          printf '%s\n' '{"dependencies":{}}' > "$p/Packages/manifest.json"
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > "$p/ProjectSettings/ProjectVersion.txt"
+          printf '%s\n' '%YAML 1.1' '%TAG !u! tag:unity3d.com,2011:' '--- !u!129 &1' 'PlayerSettings:' '  serializedVersion: 26' '  m_ActiveColorSpace: 1' > "$p/ProjectSettings/ProjectSettings.asset"
+          python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path("gt-p03-sampler-authored/Assets")
+          raw=(p/"GTOriginalArraySample.shader").read_text()
+          for kind in ("Clamp","Repeat"):
+              name="gt_linear_"+kind.lower()+"_sampler"
+              assert raw.count("sampler_GTArray")==2 and raw.count("Hidden/GTOriginalArraySample")==1
+              s=raw.replace("sampler_GTArray",name).replace("Hidden/GTOriginalArraySample","Hidden/GTInline"+kind)
+              assert s.replace(name,"sampler_GTArray").replace("Hidden/GTInline"+kind,"Hidden/GTOriginalArraySample")==raw
+              (p/("GTInline"+kind+".shader")).write_text(s)
+          assert not (p.parent/"Library").exists()
+          PY
+      - name: Actual Unity Vulkan authored sampler state calibration
+        id: authored_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-p03-sampler-calibration:local
+          projectPath: gt-p03-sampler-authored
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+          buildsPath: gt-p03-sampler-private-build
+      - name: Independent authored per-mip Load and sampling oracle
+        if: always() && steps.authored_unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-p03-sampler-authored gt-mip-import-private
+          test "$(cat gt-mip-import-private/editor-output-private)" = "$GT_MIP_RUN_ID"
+          test -s gt-mip-import-private/unity-driver.tsv
+          if test '${{ steps.authored_unity.outcome }}' != success; then
+            python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("gt-p03-sampler-authored/ProbeResults/editor.json")
+          if p.is_file():
+              q=json.loads(p.read_text())
+              phase=q.get("phase","unknown")
+              assert phase in ("admission","shader","fixture","draw","complete")
+              print("GT_P03_AUTHORED_SAMPLER_EDITOR_BLOCKED phase="+phase)
+          else:
+              print("GT_P03_AUTHORED_SAMPLER_EDITOR_REPORT_ABSENT")
+          PY
+            exit 2
+          fi
+          python3 -B scripts/gt_p03_sampler_calibration.py --root gt-p03-sampler-authored/ProbeResults --out "$RUNNER_TEMP/gt-p03-authored-sampler-safe.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-authored-sampler-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P03_AUTHORED_SAMPLER_CALIBRATION" and q["source_free"] and not q["source_payload_used"]
+          assert q["samples"]==1760 and q["tap_occurrences"]==14080 and q["all_repeated_bit_exact"]
+          assert len(q["arms"])==10 and all(a["taps"]==1408 and a["max_tap_error_nanounits"]<=2000 and a["wrong_layer_distinguished"]>0 and a["wrong_mip_distinguished"]>0 for a in q["arms"].values())
+          for a in q["arms"].values():
+              assert len(a["hypotheses"])==15
+              for h in a["hypotheses"].values():
+                  assert h["samples"]==176 and 0<=h["within_strict"]<=h["within_one_code"]<=176 and 0<=h["center_within_strict"]<=22
+          assert all(q[k] is False for k in ("original_sampler_cause_confirmed","original_shader_execution_verified","game","device","production","XAPK"))
+          print("GT_P03_AUTHORED_SAMPLER_INDEPENDENT_PASS")
+          PY
+      - name: Clean private authored readbacks and editor logs
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- "$GITHUB_WORKSPACE/gt-p03-sampler-authored" "$GITHUB_WORKSPACE/gt-p03-sampler-private-build" "$GITHUB_WORKSPACE/gt-mip-import-private"
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
+          test ! -e "$GITHUB_WORKSPACE/gt-p03-sampler-authored" && test ! -e "$GITHUB_WORKSPACE/gt-mip-import-private"
+          echo GT_P03_AUTHORED_SAMPLER_CLEANUP_PASS
+      - name: Publish only aggregate diagnostic
+        if: success() && steps.cleanup.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p03-authored-sampler-calibration-safe
+          path: ${{ runner.temp }}/gt-p03-authored-sampler-safe.json
+          if-no-files-found: error
+          retention-days: 14

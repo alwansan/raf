@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "PREPARED_P03_AUTHORED_SAMPLER_STATE_CALIBRATION",
+  "base": "3b18fbfdd7c7f83a51b34df7a0a8c0ae062ffdf1",
+  "prior_full_export": 49053376202,
+  "prior_original_sampler": 49054287641,
+  "prior_shader_blob": "f6a737ec82b82f1f6823d77735a1b93d38941302",
+  "scope": "Source-free actual Unity Linux software Vulkan calibration on independent authored uncompressed linear RGBA32 1024x1024x2 array with eleven explicit mips; retain exact original diagnostic shader, reversible sampler-only variants with inline linear clamp/repeat, own sampler clamp/repeat/mixed/bias +/-1/aniso force-enable, inline stress, reset. Independently authenticate Load taps against CPU-authored pattern and compare point/bilinear/trilinear at five bounded LOD shifts. Separate repeat bit equality, reset, wrap, bias and anisotropy hypotheses. No original source checkout, no repeated full export, no changes to original assets or thresholds. Source-free result does not prove cause of original BC3 mismatch.",
+  "planned": {
+    "arms": 10,
+    "draws": 20,
+    "readbacks": 20,
+    "samples": 1760,
+    "tap_occurrences": 14080,
+    "readback_bytes": 513920,
+    "hypotheses_per_arm": 15,
+    "source_free_controls": 11
+  },
+  "actual_observed": false,
+  "ci_required": true,
+  "local_new_controls_executed": false,
+  "original_sampler_cause_confirmed": false,
+  "device": false,
+  "game": false,
+  "production": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
