@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TWENTIETH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "base": "1e7f8daec605789dae18e981e2b20bccb6824e58",
+  "script": "scripts/gt_p05_twentieth_weighted_residual_named_pairs.py",
+  "script_blob": "55d51e49af2723e04461a147f7f45123ad23af9d",
+  "workflow": ".github/workflows/raft-gt-p05-twentieth-weighted-residual-named-pairs.yml",
+  "pins": 69,
+  "prior_run": 49216445352,
+  "source_exact_pairs": [
+    4,
+    5
+  ],
+  "source_orphan_vertices": [
+    4,
+    0
+  ],
+  "source_programs": 9,
+  "source_stage_slots": 22,
+  "parameter_blobs": 5,
+  "expected_candidate_pairs": 13,
+  "expected_entrypoints": 26,
+  "scope": "Original source and route audit replay. Nine exact and four candidate-only projected pairs, independently validated parameter identity and combined entrypoints. No assumed distinct projected fragment program count or original sharing.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

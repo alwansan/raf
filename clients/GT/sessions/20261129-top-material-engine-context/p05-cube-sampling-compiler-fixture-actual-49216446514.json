@@ -1,0 +1,465 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_CUBE_SAMPLING_FIXTURE_PARTIAL_COMPILER_PARTITION",
+  "run": 49216446514,
+  "job": 151407875730,
+  "head": "1e7f8daec605789dae18e981e2b20bccb6824e58",
+  "artifact": 16718864168,
+  "artifact_size_bytes": 3117,
+  "artifact_digest": "sha256:93912967a28a8717ac66359cade22adade4916b3ce72911d43834c08a74d672c",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49216445818,
+  "plan_run": 49216445263,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "all_asset_isolation_checks_passed": true,
+    "android_vulkan_only": true,
+    "device": false,
+    "game": false,
+    "original_compiler_cause_proven": false,
+    "original_semantic_repair_verified": false,
+    "production": false,
+    "rows": [
+      {
+        "arm": 0,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 0,
+        "kind": "2d_implicit",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 1,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 0,
+        "kind": "2d_implicit",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 0,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 1,
+        "kind": "cube_implicit",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 1,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 1,
+        "kind": "cube_implicit",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 0,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 2,
+        "kind": "cube_level_zero",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 1,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 2,
+        "kind": "cube_level_zero",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 0,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 3,
+        "kind": "cube_compare_level_zero",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 1,
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "errors": 2,
+        "fixture": 3,
+        "kind": "cube_compare_level_zero",
+        "manifest_present": true,
+        "other_errors": 1,
+        "single_shader": true,
+        "texture_lod_errors": 1,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 4,
+        "kind": "combined_implicit_compare",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 1,
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "errors": 2,
+        "fixture": 4,
+        "kind": "combined_implicit_compare",
+        "manifest_present": true,
+        "other_errors": 1,
+        "single_shader": true,
+        "texture_lod_errors": 1,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 5,
+        "kind": "cube_implicit_uint_bitcast",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 1,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 5,
+        "kind": "cube_implicit_uint_bitcast",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 0,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 6,
+        "kind": "cube_explicit_gradients",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "arm": 1,
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "fixture": 6,
+        "kind": "cube_explicit_gradients",
+        "manifest_present": true,
+        "other_errors": 0,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      }
+    ],
+    "source_assets_used": false,
+    "source_stage": {
+      "XAPK": false,
+      "arm_count": 14,
+      "device": false,
+      "fixture_count": 7,
+      "game": false,
+      "host_rows": [
+        {
+          "fixture": 0,
+          "kind": "2d_implicit",
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "fixture": 1,
+          "kind": "cube_implicit",
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "fixture": 2,
+          "kind": "cube_level_zero",
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "fixture": 3,
+          "kind": "cube_compare_level_zero",
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x4": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:Cube:depth1:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "fixture": 4,
+          "kind": "combined_implicit_compare",
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x4": 1,
+                "OpImageSampleImplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:Cube:depth1:array0:ms0:float32": 1,
+                "OpImageSampleImplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "fixture": 5,
+          "kind": "cube_implicit_uint_bitcast",
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "fixture": 6,
+          "kind": "cube_explicit_gradients",
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        }
+      ],
+      "production": false,
+      "request_sha256": "72d1ade1ea737bb36b9aad69a28d54a4bc18939ad18dfe7923979e35d7e33709",
+      "source_assets_used": false,
+      "specs": [
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 0,
+          "sha256": "f088f58e109da834b5571fa047a454ea18e615a53f443f7bec64549547ff6ce2"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 0,
+          "sha256": "716b54b1c5d0b9abf7a2a4bde8ad70b5fb6d55a17b909ea9519fe3f6b41a16b4"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 1,
+          "sha256": "4a19275f5b485273a9fa8b309cd9232c2a8881977f359aee1c6650b191d4a7eb"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 1,
+          "sha256": "fc201628597c063fdb6a5a5cee75d7d69cb209a4a3c3f18d3d373048df874fad"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 2,
+          "sha256": "181c303c646a5bd2f0a3963474d3734e1100d5ea53bb0a0d3b0484387359302c"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 2,
+          "sha256": "97e0533a6ae4ff509120aab27fdd26776f10fc029321f378adf4daf3fe285f10"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 3,
+          "sha256": "363c8922d3d354bd1683da108063ccfa924b365d4e9ad221b1f7ad53b407dca3"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 3,
+          "sha256": "af10c518f860f86eec5b6debb38f487a72ef52a5d9a2f7f775c89c837f6645fd"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 4,
+          "sha256": "63507fe3952329c4da2014a10cac68a5c63684da2fc941c729d95b732a34a64f"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 4,
+          "sha256": "f3f03af6d9c026d664091693b3e2745d5c28954296fad410e08adc63c8bc6016"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 5,
+          "sha256": "0a023748d8c1afc5988bcd91a861c27b6b10f15c77ba300dd7bfd9c07b826e24"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 5,
+          "sha256": "f543bd7f71d9fa925793bbfd5d816606552b68a4c7814b553e33fc30fe366e2c"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 6,
+          "sha256": "9269ca128c2efd7f023695e61b4282872899b233f305bf930c6b7a60825a6759"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 6,
+          "sha256": "9345d9fdafcf1fca11963afae8d6bb66a534e768a5bc2dbdc0f969a950b5c3b4"
+        }
+      ],
+      "status": "STAGED_P05_CUBE_SAMPLING_FIXTURE",
+      "synthetic_only": true
+    },
+    "status": "OBSERVED_P05_CUBE_SAMPLING_FIXTURE",
+    "synthetic_only": true,
+    "unity_version": "2021.3.45f2",
+    "verified_by_arm": [
+      7,
+      5
+    ]
+  }
+}
