@@ -1,0 +1,91 @@
+{
+  "run_id": 49412116031,
+  "job_id": 152089917528,
+  "head_sha": "07e64d1549fc96dd697ecd87c976775fd97edffd",
+  "workflow_blob": "526f5f0bd464f6c16fc311c02090e19ff5a3a600",
+  "conclusion": "success",
+  "main_steps_passed": 6,
+  "main_steps_total": 6,
+  "artifact_count": 0,
+  "host_prepare_blob": "adb2f151dbe24c7764307935342340ed6586965d",
+  "guest_wrapper_blob": "b2cf1c0111f5e9fd9573e5fe0f89499f0103648c",
+  "comparison_blob": "5d0069f711c5b1162e3e9ce3a54eecc4facba02e",
+  "helper_source_blob": "35420190b90103e45d5966e609e338bd6bd7152d",
+  "helper_manifest_blob": "51eab4f8b3b078b75e760c30c1910418fb0743de",
+  "receipt": {
+    "pre_setup_equal": true,
+    "post_helper_verify_equal": true,
+    "sdk_attempt": 1,
+    "sdk_exit": 0,
+    "files_present": true,
+    "network_signal": false,
+    "disk_signal": false,
+    "license_signal": false,
+    "helper_phases": [
+      {
+        "phase": "java",
+        "exit": 0
+      },
+      {
+        "phase": "dex",
+        "exit": 0
+      },
+      {
+        "phase": "manifest",
+        "exit": 0
+      },
+      {
+        "phase": "add",
+        "exit": 0
+      },
+      {
+        "phase": "align",
+        "exit": 0
+      },
+      {
+        "phase": "key",
+        "exit": 0
+      },
+      {
+        "phase": "sign",
+        "exit": 0
+      },
+      {
+        "phase": "verify",
+        "exit": 0
+      },
+      {
+        "phase": "badging",
+        "exit": 0
+      }
+    ],
+    "adb": true,
+    "clean_devices": true,
+    "gpu_lavapipe": true,
+    "helper_signed": true,
+    "helper_scope": true,
+    "trials": [
+      {
+        "trial": "touch",
+        "clean_avd": true,
+        "api": 30,
+        "arm64_advertised": true,
+        "helper_installed_exact": true,
+        "original_absent": true
+      },
+      {
+        "trial": "mouse",
+        "clean_avd": true,
+        "api": 30,
+        "arm64_advertised": true,
+        "helper_installed_exact": true,
+        "original_absent": true
+      }
+    ],
+    "same_helper": true,
+    "fixture_removed": true,
+    "original_assets": false,
+    "original_game": false,
+    "white_mesh_repair_verified": false
+  }
+}
