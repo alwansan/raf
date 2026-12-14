@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK22_MATERIAL_PROPERTY_STAGE_JOIN",
+  "base": "9b8b5e753d05c5a4fda3d8b3bd83fef668d3e004",
+  "script": "scripts/gt_p05_twenty_second_weighted_residual_property_join.py",
+  "workflow": ".github/workflows/raft-gt-p05-twenty-second-weighted-residual-property-join.yml",
+  "pins": 149,
+  "rank": 22,
+  "prior_native_run": 49253256655,
+  "source_material_documents": 3,
+  "used_source_material_documents": 2,
+  "source_scene_slots": 0,
+  "source_all_owner_slots": 2,
+  "declared_properties": 4,
+  "stage_records": 70,
+  "stage_records_by_pass": [
+    24,
+    26,
+    16,
+    4
+  ],
+  "scope": "Replay exact native candidate bytes and request SHA, strict original property fragment and reversible fixed ShadowCaster projection; join saved family and serialized material keyword state with original stage texture/sampler/uniform occurrences and declared finite UV/non-null/null pointer census. No inferred runtime texture/default/binding or actual payload. Source-only, no Unity rerun.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
