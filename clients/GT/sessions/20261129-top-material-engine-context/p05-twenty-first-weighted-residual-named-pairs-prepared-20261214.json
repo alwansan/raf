@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TWENTY_FIRST_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "base": "1a2498db519946449be6610260a0da455ed47ccd",
+  "script": "scripts/gt_p05_twenty_first_weighted_residual_named_pairs.py",
+  "workflow": ".github/workflows/raft-gt-p05-twenty-first-weighted-residual-named-pairs.yml",
+  "pins": 74,
+  "rank": 21,
+  "prior_translation_run": 49237327905,
+  "source_programs": 22,
+  "source_stage_slots": 24,
+  "source_exact_pairs_by_pass": [
+    4,
+    5,
+    2
+  ],
+  "source_candidate_orphan_vertex_pairs_by_pass": [
+    2,
+    0,
+    0
+  ],
+  "planned_combined_entrypoints": 26,
+  "parameter_blobs": 16,
+  "scope": "Exact original metadata named texture/sampler and constant-buffer binding with isolated host Vulkan combined entrypoint tests for 11 original exact and 2 candidate projected pairs; no original runtime stage-sharing or visual proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
