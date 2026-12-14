@@ -1,0 +1,1661 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_EIGHTEENTH_SINGLE_ACTIVE_ROUTE_COMPILER_BLOCKED_MANIFEST_NAME_CONFLICT",
+  "run": 49210619873,
+  "job": 151389229643,
+  "head": "cae0ce1d12f899f168d1bfc5783fa7e0aad5e6b6",
+  "artifact": 16716148183,
+  "conclusion": "success",
+  "artifact_size_bytes": 6803,
+  "artifact_digest": "sha256:903627ff1d50a59108ec3316f7390bf4fa02f2b7e1537c8741942a1bd6609f7b",
+  "artifact_api_log_digest_match": true,
+  "artifact_local_zip_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "actual_native_multi_pass_repair_verified": false,
+    "all_initial_final_asset_isolation_checks_passed": true,
+    "android_vulkan_only": true,
+    "device": false,
+    "game": false,
+    "grouped_results": [
+      {
+        "arm": 0,
+        "cube_shadow_total": 4,
+        "cube_shadow_verified": 0,
+        "other_routes_total": 17,
+        "other_routes_verified": 0
+      },
+      {
+        "arm": 1,
+        "cube_shadow_total": 4,
+        "cube_shadow_verified": 0,
+        "other_routes_total": 17,
+        "other_routes_verified": 0
+      }
+    ],
+    "neutral_untagged_isolation": true,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_stage_sharing_verified": false,
+    "prior_inconclusive_run": 49209460441,
+    "prior_negative_run": 49208400353,
+    "private_sources_unchanged": true,
+    "production": false,
+    "rows": [
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 0,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 0,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 1,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 1,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 2,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 2,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 3,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 3,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 4,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 4,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 5,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 5,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 6,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 6,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 7,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 0,
+        "route_ordinal": 7,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 0,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 0,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 1,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 1,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 2,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 2,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 3,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 3,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 4,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 4,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 5,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 5,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 6,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 6,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 7,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 7,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 8,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 8,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 9,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 9,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 10,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 10,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 11,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 11,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 0,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 12,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      },
+      {
+        "arm": 1,
+        "build_manifest_present": false,
+        "checkpoint": "check",
+        "coordinate_errors": 0,
+        "editor_compiled": false,
+        "empty_after": true,
+        "empty_before": true,
+        "errors": 0,
+        "failure_type": "InvalidOperationException",
+        "one_shader_before_build": true,
+        "other_errors": 0,
+        "pass_ordinal": 1,
+        "route_ordinal": 12,
+        "shader_error_after_build": false,
+        "texture_lod_errors": 0,
+        "verified_both_modules": false
+      }
+    ],
+    "source_stage": {
+      "XAPK": false,
+      "device": false,
+      "exact_failed_stage_replay": true,
+      "exact_prior_route_stage_replay": true,
+      "game": false,
+      "host_rows": [
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": false,
+          "route_ordinal": 0,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 4
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 4
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": false,
+          "route_ordinal": 1,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 4
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 4
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": false,
+          "route_ordinal": 2,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": false,
+          "route_ordinal": 3,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": true,
+          "route_ordinal": 4,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 4
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 4
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": true,
+          "route_ordinal": 5,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 4
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 4
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": true,
+          "route_ordinal": 6,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 0,
+          "projected": true,
+          "route_ordinal": 7,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleExplicitLod:float32x3": 2,
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleExplicitLod:Cube:depth0:array0:ms0:float32": 2,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 0,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 1,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 4
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 4
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 2,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 6
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 6
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 3,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 5,
+                "OpImageSampleImplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5,
+                "OpImageSampleImplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 4,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 5,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x3": 1,
+                "OpImageSampleImplicitLod:float32x2": 6
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:2D:depth1:array0:ms0:float32": 1,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 6
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 6,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x3": 4,
+                "OpImageSampleImplicitLod:float32x2": 6
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:2D:depth1:array0:ms0:float32": 4,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 6
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 7,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 8,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleImplicitLod:float32x2": 6
+              },
+              "sample_image_shapes": {
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 6
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 9,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x4": 1,
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:Cube:depth1:array0:ms0:float32": 1,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 10,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x4": 4,
+                "OpImageSampleImplicitLod:float32x2": 5
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:Cube:depth1:array0:ms0:float32": 4,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 11,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x4": 1,
+                "OpImageSampleImplicitLod:float32x2": 5,
+                "OpImageSampleImplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:Cube:depth1:array0:ms0:float32": 1,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5,
+                "OpImageSampleImplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        },
+        {
+          "host_body_member_verified": true,
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_coordinate_signature_equal": true,
+          "pass_ordinal": 1,
+          "projected": false,
+          "route_ordinal": 12,
+          "stages": [
+            {
+              "coordinates": {},
+              "sample_image_shapes": {}
+            },
+            {
+              "coordinates": {
+                "OpImageSampleDrefExplicitLod:float32x4": 4,
+                "OpImageSampleImplicitLod:float32x2": 5,
+                "OpImageSampleImplicitLod:float32x3": 1
+              },
+              "sample_image_shapes": {
+                "OpImageSampleDrefExplicitLod:Cube:depth1:array0:ms0:float32": 4,
+                "OpImageSampleImplicitLod:2D:depth0:array0:ms0:float32": 5,
+                "OpImageSampleImplicitLod:Cube:depth0:array0:ms0:float32": 1
+              }
+            }
+          ]
+        }
+      ],
+      "initial_asset_material_count": 0,
+      "initial_asset_shader_count": 0,
+      "isolated_arm_count": 42,
+      "neutral_untagged_isolation": true,
+      "prior_inconclusive_run": 49209460441,
+      "prior_negative_run": 49208400353,
+      "private_source_count": 42,
+      "production": false,
+      "request_sha256": "3da971e6bb82309da7386c1bf388502f4b390f0295b4de8db7a6a2369e78887e",
+      "source_route_count": 21,
+      "source_routes_by_pass": [
+        8,
+        13
+      ],
+      "specs": [
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 0,
+          "sha256": "c199dbf1f931ec85ed3d91308b80a64569aab661c3f822460f7b7ea13680dc23"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 0,
+          "sha256": "3f80fe95a4f298ebaf85395a0e28157d1964145740dcc784325c1c41e8d3ffcb"
+        },
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 1,
+          "sha256": "7595d5a25ed0837282d0667697682fcdb17c15d65058638be05073447d1737ec"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 1,
+          "sha256": "bca0d5a2f3858f16f208a40e90fb9157f81a1464e79c900078aeef987d4c8cbe"
+        },
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 2,
+          "sha256": "a26e4b3ece6eff2671651a5ddaeceb1f1f445ebe54f414da4cb5425aac99ac6f"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 2,
+          "sha256": "3baba236e7401b04ec7a30d3dd6d8d93a504f8573dfbad85dfe8e2ae1c884557"
+        },
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 3,
+          "sha256": "52b546446a9b242044db8dced64fc0a021b93d43a88d3042015a06946f950a05"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 3,
+          "sha256": "45645defaf2c2f21063057f787f283d35af8934154671ee8f059256b738064c5"
+        },
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 4,
+          "sha256": "4f0ee82f896d5861f07a182bdddb7f53d83ed48c8ecd8cfb11499eeae6134c15"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 4,
+          "sha256": "ad4575eda1236da04772b87a14dfe565c1cf1e5570314c704e9f6d7953494d9e"
+        },
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 5,
+          "sha256": "a08b6c4647420cddfe3391daec4f440744c67cb7070a3824639618a66111d0dd"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 5,
+          "sha256": "52f73adb975a49be86933862188946521d209186bb39ba5c68a05c6582d19b46"
+        },
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 6,
+          "sha256": "8424b5fc777564523bcb9802b49e7d8c39fde145e46b56e09d20f4b28755ec45"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 6,
+          "sha256": "53a2c0952539ee070e4a5644daeb0cafc2a5f43956a7748794ed6c28b41f6cf0"
+        },
+        {
+          "arm": 0,
+          "pass": 0,
+          "route": 7,
+          "sha256": "ccb32c3d726130aa86e3d95e737e1d6f1b92a320540755cce55db53633e9b4a2"
+        },
+        {
+          "arm": 1,
+          "pass": 0,
+          "route": 7,
+          "sha256": "b5941ba16bbff4dc5b4e658f22f69ec806d66548ba5c4a201e20ffc03c218558"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 0,
+          "sha256": "d121b56cbfbd455d342646338635659f912ddda50acb228c9206ea0b09e5accc"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 0,
+          "sha256": "6bc08908d564659b5d3d79faba92a8256e34ac54bf95da7a51335717f5acb273"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 1,
+          "sha256": "7eed5b28d319dc6ae489da9703cfe546abfc3a152f67439fc31941b7f24d3a19"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 1,
+          "sha256": "9bdf1019bc28dd04f897807461790a8741942fe01e9d88a7a49fd37b1a8f568b"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 2,
+          "sha256": "65306431b72e62d271b9cc3dc541fa8677df436109a553b623db10781e8cbdb8"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 2,
+          "sha256": "a9501c4acb3518a21041247db93e498075e07c80f5e7cb071bb2582ae9febcbd"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 3,
+          "sha256": "590b3c9b6f70cb20ed79e07df53cadb1a2cd44b3c70d15b77e88a1f23aacc7f4"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 3,
+          "sha256": "c73058d3507ff328404ca65ddd833f19d936a3ae360f752e6b8e2954aa061899"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 4,
+          "sha256": "3bb78d9951a16e265f51fb0ec662dc3b1700bf93b9b44e5ddc49d6424f4dedc1"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 4,
+          "sha256": "cf4c10fe661479520a7f8f62f6e175674f038b74e8c0278d44d847875eb1a392"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 5,
+          "sha256": "85c5f69465f3313a12c28b97ac5771f9b898eb36f3c2e29253dcafabdd9571f2"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 5,
+          "sha256": "f73e6d8c8cbec0ee98d63b46217854dc5c473670e1d80a16948944e2cf61d2e4"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 6,
+          "sha256": "89cba9c54508f6c9a000e56c49378d1de0707c40d64672be8c2ce66611a11ba3"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 6,
+          "sha256": "9a48ecc99c70849a72f9815851e19603bb4a5feeb01d2fbcd2492c5e633e59d2"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 7,
+          "sha256": "71f48ac34457730736d74dfd19c575e2f7a17cec8b127bfebc658425ac3a0fb8"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 7,
+          "sha256": "426ccc8aaa7f02b5324c63029ac1bf530dbd295d8eedb508d2afda76281999cb"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 8,
+          "sha256": "39e50eab61d514f3d8ff2daba103eb0e1c4ec265fdf44950529cf8a4db71d2f3"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 8,
+          "sha256": "33fac21f308b7ac41fb46bcc45e54d7764ca95bd31acebc30a68feca48aba1e6"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 9,
+          "sha256": "14b0f4d0f1348b29138c9d43c4489220a3fab797eb08bad007885bd5274705b5"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 9,
+          "sha256": "5c2be45b3aa9348c53a604efdd972a9733bdc77d3500b3924f30513c2b71a640"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 10,
+          "sha256": "b5ada32d0a11e3decd30d4a9b52abd33d2e4b398b195a2f164745fe74d64dc31"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 10,
+          "sha256": "d72465b8b89aed5c754a8795b51507c0b1d44324c0d88b8d8480d268bf6bafd8"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 11,
+          "sha256": "c1fc1c66b447a49523f44df1bed1e6cf1b479a0ca4bb827732e743b5b3229641"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 11,
+          "sha256": "8c28f694db2ddda7f662f5377ab3a6b5b15237149324a7a0296b1ad43d411d08"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 12,
+          "sha256": "c7fb476d795cf280794c6a2350290fc68457d141b803b49122f3bc319e59e01a"
+        },
+        {
+          "arm": 1,
+          "pass": 1,
+          "route": 12,
+          "sha256": "48492418cf768c951742da3ee149b7c6d9ee56676259e1873ae182aa1dfbff9e"
+        }
+      ],
+      "status": "STAGED_P05_EIGHTEENTH_SINGLE_ACTIVE_ROUTE_COMPILER"
+    },
+    "status": "OBSERVED_P05_EIGHTEENTH_SINGLE_ACTIVE_ROUTE_COMPILER",
+    "unity_version": "2021.3.45f2",
+    "verified_by_arm": [
+      0,
+      0
+    ]
+  },
+  "compiler_isolation_verified": false,
+  "diagnostic": {
+    "manifest_name_conflict_occurrences": 42,
+    "distinct_affected_arms": 42,
+    "all_asset_isolation_checks_passed": true,
+    "output_directory_basename_equals_bundle_name": true,
+    "actual_shader_compiler_outcome_unresolved": true
+  }
+}
