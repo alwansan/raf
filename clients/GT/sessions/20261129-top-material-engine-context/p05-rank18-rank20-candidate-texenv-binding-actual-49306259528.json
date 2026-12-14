@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK18_RANK20_CANDIDATE_TEXENV_PASS",
+  "run": 49306259528,
+  "job": 151711409040,
+  "head": "670c52669821063250d10c17a94e0178b4da68cd",
+  "artifact": 16763071322,
+  "artifact_size_bytes": 1391,
+  "artifact_digest": "sha256:217d77b08323515d4d7ac5afca323434cd21c17ce6067c8c3f7d0ce0be143b78",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "actual_observed": true,
+  "runner_run": 49306260092,
+  "plan_run": 49306259307,
+  "offline_run": 49306259773,
+  "independent_aggregate_pass": true,
+  "strict_texenv_gate_pass": true,
+  "cleanup_pass": true,
+  "source_stage": {
+    "XAPK": false,
+    "bound_slots": 4,
+    "device": false,
+    "distinct_targets": 4,
+    "exact_readability_source_replay": true,
+    "exact_source_derived_candidate_bytes": true,
+    "game": false,
+    "materials": 2,
+    "null_slots": 1,
+    "previously_compared_module_sets": [
+      42,
+      26
+    ],
+    "previously_compiled_routes": [
+      21,
+      13
+    ],
+    "prior_candidate_runs": [
+      49218779716,
+      49221474672
+    ],
+    "prior_gpu_run": 49286827391,
+    "prior_readability_run": 49285128324,
+    "production": false,
+    "source_identifiers_published": false,
+    "source_passes": [
+      2,
+      2
+    ],
+    "source_payloads_published": false,
+    "source_properties": [
+      8,
+      9
+    ],
+    "source_uv_components": 20,
+    "status": "STAGED_P05_RANK18_RANK20_CANDIDATE_TEXENV",
+    "texture_slots": 5
+  },
+  "observed": {
+    "XAPK": false,
+    "all_source_texenv_candidate_bindings_exact": true,
+    "bound_slots": 4,
+    "bytes": 11534416,
+    "device": false,
+    "distinct_targets": 4,
+    "exact_native_readability_replay": true,
+    "exact_source_derived_candidate_bytes": true,
+    "game": false,
+    "materials": 2,
+    "mips": 46,
+    "null_slots": 1,
+    "original_export_guid_verified": false,
+    "original_material_binding_verified": false,
+    "previously_compared_module_sets": [
+      42,
+      26
+    ],
+    "previously_compiled_routes": [
+      21,
+      13
+    ],
+    "prior_candidate_runs": [
+      49218779716,
+      49221474672
+    ],
+    "prior_gpu_run": 49286827391,
+    "prior_readability_run": 49285128324,
+    "production": false,
+    "rows": [
+      {
+        "bound_slots": 3,
+        "editor_api_exact": true,
+        "generated_identity_stable": true,
+        "independent_yaml_exact": true,
+        "null_slots": 1,
+        "ordinal": 0,
+        "rank": 18,
+        "source_candidate_identity_exact": true,
+        "source_candidate_supported": true,
+        "texture_slots": 4,
+        "uv_components": 16
+      },
+      {
+        "bound_slots": 1,
+        "editor_api_exact": true,
+        "generated_identity_stable": true,
+        "independent_yaml_exact": true,
+        "null_slots": 0,
+        "ordinal": 1,
+        "rank": 20,
+        "source_candidate_identity_exact": true,
+        "source_candidate_supported": true,
+        "texture_slots": 1,
+        "uv_components": 4
+      }
+    ],
+    "source_color_spaces_exact": 4,
+    "source_identifiers_published": false,
+    "source_passes": [
+      2,
+      2
+    ],
+    "source_payloads_published": false,
+    "source_properties": [
+      8,
+      9
+    ],
+    "source_sampler_fields_exact": 24,
+    "source_saved_numeric_properties_restored": false,
+    "source_serialized_keywords_restored": false,
+    "source_uv_components": 20,
+    "source_variant_execution_verified": false,
+    "status": "OBSERVED_P05_RANK18_RANK20_CANDIDATE_TEXENV",
+    "texture_slots": 5,
+    "textures": 4,
+    "textures_unchanged_during_binding": true,
+    "unity_version": "2021.3.45f2"
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
