@@ -161,6 +161,8 @@ def verify(a):
     rows=[];ids={r["shaderGuid"]}
     for i,(x,y) in enumerate(zip(c["items"],r["rows"],strict=True)):
         need(all(y[k] is True for k in ("rawReloadExact","samplerExact","readabilityExact","materialApiExact","identityStable","assetsUnchanged")),"editor_row")
+        admission=admission_counts(y)
+        need(admission["preNonColorExact"] and admission["postColorApiExact"] and admission["postColorStorageExact"] and admission["reloadedColorStorageExact"] and admission["postApiBitMatches"]==admission["postStorageBitMatches"]==4,"color_admission")
         raw=(p/("t%d.raw"%i)).read_bytes();need(native.sha(raw)==x["rawSha"] and len(raw)==x["rawBytes"]==65536,"raw_identity")
         tp=root/"Assets/GTNative"/("t%d.asset"%i);mp=root/"Assets/GTNative"/("m%d.mat"%i)
         for path,g,l in ((tp,y["textureGuid"],y["textureLocal"]),(mp,y["materialGuid"],y["materialLocal"])):
@@ -181,7 +183,7 @@ def verify(a):
         control_st=read_vec(p/("control-st%d.bin"%i))==[bits(v) for v in (.5,2,.25,-.25)]
         control_float=read_vec(p/("control-float%d.bin"%i))==[bits(-123.25)]*4
         alpha=alpha_compare(raw,(p/("alpha%d.bin"%i)).read_bytes())
-        rows.append(dict(ordinal=i,independent_native_yaml_exact=True,material_texenv_scalar_yaml_exact=True,source_readability_exact=True,asset_and_meta_unchanged=True,source_st_gpu_exact=st,source_scalar_gpu_exact=scalar,perturbed_st_gpu_exact=control_st,perturbed_scalar_gpu_exact=control_float,alpha=alpha,source_color_yaml_exact=True,source_color_gpu=col,perturbed_color_gpu=control_col,rgba=rgb))
+        rows.append(dict(ordinal=i,independent_native_yaml_exact=True,material_texenv_scalar_yaml_exact=True,source_readability_exact=True,asset_and_meta_unchanged=True,source_st_gpu_exact=st,source_scalar_gpu_exact=scalar,perturbed_st_gpu_exact=control_st,perturbed_scalar_gpu_exact=control_float,alpha=alpha,source_color_yaml_exact=True,color_admission=admission,source_color_gpu=col,perturbed_color_gpu=control_col,rgba=rgb))
     passed=all(all(x[k] for k in ("source_st_gpu_exact","source_scalar_gpu_exact","perturbed_st_gpu_exact","perturbed_scalar_gpu_exact")) and x["alpha"]["within_tolerance"] and x["source_color_gpu"]["matched"] and x["perturbed_color_gpu"]["matched"] and x["rgba"]["direct_within_tolerance"] for x in rows)
     return dict(status="OBSERVED_P05_ROUTE0_COLOR_BINDING",prior_color_input_run=49398175458,prior_binding_run=49385752761,source_color_yaml_lanes=12,source_rgb_texels=196608,source_rgba_component_comparisons=786432,authored_color_transfer_classified_only=True,actual_original_color_binding_verified=False,prior_run=49377814903,unity_version=r["unityVersion"],software_vulkan_editor=True,exact_float_targets_created=24,authored_shell_only=True,material_count=3,texture_count=3,source_bytes=196608,source_texels=196608,alpha_tolerance_lsb=3,rows=rows,all_source_binding_witnesses_pass=passed,original_shader_execution_verified=False,original_export_guid_verified=False,original_runtime_binding_verified=False,actual_discard_cause_verified=False,source_identifiers_published=False,source_payloads_published=False,original_pixels_published=False,production=False,game=False,device=False,XAPK=False)
 
@@ -191,6 +193,12 @@ SAFE_EXCEPTIONS={"InvalidOperationException","NullReferenceException","ArgumentE
 PHASES={0,1,500,*range(101,110)}
 for b in (200,300,400):
     PHASES.update(range(b,b+100))
+def admission_counts(row):
+    # Only an allowlist of boolean flags and lane counts; never values or names.
+    if type(row) is not dict:return None
+    flags=("preNonColorExact","preColorStorageExact","preColorApiExact","serializedColorRepairAttempted","postColorStorageExact","postColorApiExact","reloadedColorStorageExact")
+    lanes=("preApiBitMatches","preApiNumericMatches","preStorageBitMatches","preStorageNumericMatches","postApiBitMatches","postStorageBitMatches")
+    return {**{k:row.get(k) is True for k in flags},**{k:row[k] if type(row.get(k)) is int and -1<=row[k]<=4 else None for k in lanes}}
 def classify_failure(result,log,run_id,guard,readbacks):
     valid=type(result) is dict and result.get("runId")==run_id and result.get("unityVersion")=="2021.3.45f2" and type(result.get("phase")) is int and result["phase"] in PHASES
     # A marker before runId initialization is useful but not a trusted result.
@@ -211,7 +219,7 @@ def classify_failure(result,log,run_id,guard,readbacks):
         marker_count=min(64,len(observed)),marker_phase=observed[-1][0] if observed else None,
         marker_exception_class=observed[-1][1] if observed else None,
         csharp_compiler_error_codes=code,shader_error_lines=shader_errors,
-        completed_editor_row_flags=counts,exact_float_targets_created=target_count,complete_result=bool(valid and result.get("complete") is True),
+        completed_editor_row_flags=counts,color_admission_rows=[admission_counts(r) for r in rows] if type(rows) is list and len(rows)<=3 else [],exact_float_targets_created=target_count,complete_result=bool(valid and result.get("complete") is True),
         readbacks_present=sum(x>0 for x in readbacks),readbacks_exact_extent=sum(x==n for x,n in zip(readbacks,[16,16,1048576,16,16,16,1048576,16]*3,strict=True)),
         readbacks_expected=24,original_identifiers_published=False,source_payloads_published=False,actual_gpu_binding_verified=False)
 def diagnostic(a):
@@ -248,6 +256,9 @@ def selftest():
     need(rgb_compare(raw,rgba,False)["direct_within_tolerance"] and rgb_compare(raw,rgba,True)["direct_within_tolerance"] and not rgb_compare(raw,bytes(len(rgba)),False)["direct_within_tolerance"],"rgb_control")
     c=[bits(v) for v in (.25,.5,.75,.625)]
     need(color_compare(c,struct.pack("<4i",*c))["raw_bits_exact"] and color_compare(c,struct.pack("<4f",*[srgb_linear(v) for v in (.25,.5,.75)],.625))["standard_srgb_to_linear_close"] and not color_compare(c,bytes(16))["matched"],"color_control")
+    test=admission_counts(dict(preApiBitMatches=3,preApiNumericMatches=4,postStorageBitMatches=4,preColorStorageExact=True,private_value="SECRET"))
+    need(test["preApiBitMatches"]==3 and test["preApiNumericMatches"]==4 and test["postStorageBitMatches"]==4 and test["preColorStorageExact"] and "SECRET" not in json.dumps(test),"admission_control")
+    need(admission_counts(dict(preApiBitMatches=99))["preApiBitMatches"] is None,"admission_bounds")
     result=dict(runId="fixture",unityVersion="2021.3.45f2",phase=223,failureKind="InvalidOperationException",exactFloatTargets=1,rows=[dict(rawReloadExact=True),None,None],complete=False)
     log='GT_P05_ROUTE0_COLOR_BINDING_EDITOR_BLOCKED phase=223 type=InvalidOperationException\nsecret_source_path error CS1234\nShader error in secret_source_identifier\n'
     q=classify_failure(result,log,"fixture",True,[16,0,0,0,0,0,0,0]*3)
@@ -268,7 +279,7 @@ def main():
         with (a.out.parent/("gt-p05-native-mip-"+a.mode+"-private.log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):q=stage(a) if a.mode=="stage" else verify(a)
         native.dump(a.out,q);print("GT_P05_ROUTE0_COLOR_BINDING_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        known={"receipt","scope","texture_scope","color_receipt","color_scope","binding_receipt","color_field_receipt","color_trace_replay","color_source_field","color_source_values","binding_stage_replay","color_yaml","color_extent","color_finite","rgb_extent","rgb_finite","rgb_control","color_control","paths","raw_replay","closure_names","scalar","material_pin","material_class","source_control_distinct","material_changed","exact_source_replay","input_drift","editor_result","private_guard","population","shader_identity","editor_row","raw_identity","asset_identity","native_yaml","material_identity","shader_pointer","texture_slot","scalar_yaml","alpha_extent","alpha_channels","vector_extent"}
+        known={"receipt","scope","texture_scope","color_receipt","color_scope","binding_receipt","color_field_receipt","color_trace_replay","color_source_field","color_source_values","color_admission","binding_stage_replay","color_yaml","color_extent","color_finite","rgb_extent","rgb_finite","rgb_control","color_control","paths","raw_replay","closure_names","scalar","material_pin","material_class","source_control_distinct","material_changed","exact_source_replay","input_drift","editor_result","private_guard","population","shader_identity","editor_row","raw_identity","asset_identity","native_yaml","material_identity","shader_pointer","texture_slot","scalar_yaml","alpha_extent","alpha_channels","vector_extent"}
         print("GT_P05_ROUTE0_COLOR_BINDING_BLOCKED type="+type(e).__name__+" code="+(str(e) if str(e) in known else "unclassified"))
         raise SystemExit(2)
 if __name__=="__main__":main()

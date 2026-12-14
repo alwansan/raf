@@ -331,11 +331,12 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_color_input_closure.py)" = 144915974c00af411e7577165f792c94a9bca7d6 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_color_input_closure.py'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bound-survival-actual-49390403334.json)" = fa0d99449855c6b2fe1175c5b616bbdacbc2b58d || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bound-survival-actual-49390403334.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-predicate-components-actual-49387966121.json)" = aad951b2317dd8b9fed70a21b3ebe8d52da00e61 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-predicate-components-actual-49387966121.json'; exit 1; }
-          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_color_binding.py)" = 9abd9a145234e68781bba70a54eed32f1cb54698 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_color_binding.py'; exit 1; }
-          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs)" = 87450561ad3eeeb573620a9c2765c6b8009a6888 || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_color_binding.py)" = 9a1dbf01633d9ec726bc4e7ad657ac244a613120 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_color_binding.py'; exit 1; }
+          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs)" = 5577ff0d1d5794d1366597ccbaf49319102bddca || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-input-closure-actual-49398175458.json)" = 11f46647801a7130b8038ac0e8ce1bedcb5309ed || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-input-closure-actual-49398175458.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-actual-49385752761.json)" = db133ebd7b15c99344b966c88cce43a23cbe01b4 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-actual-49385752761.json'; exit 1; }
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_route0_color_binding.py").read_text())'
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-material-admission-blocked-49415190570.json)" = da0cf6bfef0b8dc7cf21672c05c15b8e7b2be764 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-material-admission-blocked-49415190570.json'; exit 1; }
           python3 -B -m scripts.gt_p05_top_route0_color_binding selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.
@@ -504,6 +505,10 @@ jobs:
           assert q["source_color_yaml_lanes"]==12 and q["source_rgb_texels"]==196608 and q["source_rgba_component_comparisons"]==786432 and q["authored_color_transfer_classified_only"]
           for r in rows:
               assert r["source_color_yaml_exact"]
+              a=r["color_admission"];assert a["preNonColorExact"] and a["postColorApiExact"] and a["postColorStorageExact"] and a["reloadedColorStorageExact"] and a["postApiBitMatches"]==a["postStorageBitMatches"]==4
+              assert a["preColorApiExact"]==(a["preApiBitMatches"]==4) and a["preColorStorageExact"]==(a["preStorageBitMatches"]==4)
+              assert a["serializedColorRepairAttempted"]==(not a["preColorStorageExact"])
+              assert 0<=a["preApiBitMatches"]<=a["preApiNumericMatches"]<=4 and 0<=a["preStorageBitMatches"]<=a["preStorageNumericMatches"]<=4
               for k in ("source_color_gpu","perturbed_color_gpu"):
                   c=r[k];assert c["matched"]==(c["raw_bits_exact"] or c["standard_srgb_to_linear_close"])
                   assert not c["standard_srgb_to_linear_close"] or c["standard_srgb_to_linear_eligible"]
