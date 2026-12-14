@@ -1,0 +1,515 @@
+{
+  "date": "2026-12-15",
+  "status": "ACTUAL_P05_ROUTE0_COLOR_GPU_WITNESS_PASS_API_RAW_GATE_FAIL",
+  "run": 49420134797,
+  "job": 152118063553,
+  "head": "d87f91fcc161da3422c2c5cf98e84c63f396989f",
+  "conclusion": "failure",
+  "artifact": 16822922544,
+  "artifact_size_bytes": 1970,
+  "artifact_digest": "sha256:54297dfbbfdc089a894e0134d9d350a5e5e86ac2d61f53bc1d824498bfa381af",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "strict_binding_gate_pass": false,
+  "storage_gate_pass": true,
+  "authored_gpu_witness_pass": true,
+  "raw_getcolor_gate_pass": false,
+  "runner_run": 49420134818,
+  "plan_run": 49420134375,
+  "offline_run": 49420134299,
+  "source_stage": {
+    "XAPK": false,
+    "authored_shell_only": true,
+    "bytes": 196608,
+    "device": false,
+    "exact_color_trace_replay": true,
+    "exact_source_replay": true,
+    "game": false,
+    "materials": 3,
+    "prior_binding_run": 49385752761,
+    "prior_color_input_run": 49398175458,
+    "prior_run": 49377814903,
+    "production": false,
+    "saved_color_lanes": 12,
+    "source_identifiers_published": false,
+    "source_payloads_published": false,
+    "status": "STAGED_P05_ROUTE0_COLOR_BINDING",
+    "textures": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_discard_cause_verified": false,
+    "actual_original_color_binding_verified": false,
+    "all_source_binding_witnesses_pass": false,
+    "all_source_color_api_raw_exact": false,
+    "all_source_color_storage_exact": true,
+    "all_source_gpu_witnesses_pass": true,
+    "alpha_tolerance_lsb": 3,
+    "authored_color_transfer_classified_only": true,
+    "authored_shell_only": true,
+    "device": false,
+    "exact_float_targets_created": 24,
+    "game": false,
+    "material_count": 3,
+    "original_export_guid_verified": false,
+    "original_pixels_published": false,
+    "original_runtime_binding_verified": false,
+    "original_shader_execution_verified": false,
+    "prior_binding_run": 49385752761,
+    "prior_color_input_run": 49398175458,
+    "prior_run": 49377814903,
+    "production": false,
+    "rows": [
+      {
+        "alpha": {
+          "direct_bad": 0,
+          "texels": 65536,
+          "vertical_flip_bad": 18430,
+          "within_tolerance": true
+        },
+        "asset_and_meta_unchanged": true,
+        "color_admission": {
+          "postApiBitMatches": 4,
+          "postColorApiExact": true,
+          "postColorStorageExact": true,
+          "postStorageBitMatches": 4,
+          "preApiBitMatches": 4,
+          "preApiNumericMatches": 4,
+          "preColorApiExact": true,
+          "preColorStorageExact": true,
+          "preNonColorExact": true,
+          "preStorageBitMatches": 4,
+          "preStorageNumericMatches": 4,
+          "reloadedColorStorageExact": true,
+          "serializedColorRepairAttempted": false
+        },
+        "color_api_comparisons": {
+          "finalApiBits": {
+            "bit_matches": 4,
+            "bit_mismatch_ordinals": [],
+            "numeric_matches": 4,
+            "numeric_mismatch_ordinals": [],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": true
+          },
+          "postApiBits": {
+            "bit_matches": 4,
+            "bit_mismatch_ordinals": [],
+            "numeric_matches": 4,
+            "numeric_mismatch_ordinals": [],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": true
+          },
+          "preApiBits": {
+            "bit_matches": 4,
+            "bit_mismatch_ordinals": [],
+            "numeric_matches": 4,
+            "numeric_mismatch_ordinals": [],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": true
+          },
+          "reloadApiBits": {
+            "bit_matches": 4,
+            "bit_mismatch_ordinals": [],
+            "numeric_matches": 4,
+            "numeric_mismatch_ordinals": [],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": true
+          }
+        },
+        "color_api_reload_raw_exact": true,
+        "gpu_color_raw_lane_comparison": {
+          "bit_matches": 1,
+          "bit_mismatch_ordinals": [
+            0,
+            1,
+            2
+          ],
+          "numeric_matches": 1,
+          "numeric_mismatch_ordinals": [
+            0,
+            1,
+            2
+          ],
+          "source_nonzero_to_zero": 0,
+          "source_outside_unit_ordinals": [],
+          "source_zero_to_nonzero": 0,
+          "unit_clamp_numeric_match": false
+        },
+        "gpu_color_vs_reload_api": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "independent_native_yaml_exact": true,
+        "material_texenv_scalar_yaml_exact": true,
+        "ordinal": 0,
+        "perturbed_color_gpu": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "perturbed_scalar_gpu_exact": true,
+        "perturbed_st_gpu_exact": true,
+        "rgba": {
+          "direct_bad_channels": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "direct_within_tolerance": true,
+          "gpu_nonzero_rgb_texels": 65536,
+          "source_nonzero_rgb_texels": 65536,
+          "source_srgb": true,
+          "texels": 65536,
+          "vertical_flip_bad_channels": [
+            32300,
+            37609,
+            39315,
+            18273
+          ]
+        },
+        "source_color_gpu": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "source_color_yaml_exact": true,
+        "source_readability_exact": true,
+        "source_scalar_gpu_exact": true,
+        "source_st_gpu_exact": true
+      },
+      {
+        "alpha": {
+          "direct_bad": 0,
+          "texels": 65536,
+          "vertical_flip_bad": 24333,
+          "within_tolerance": true
+        },
+        "asset_and_meta_unchanged": true,
+        "color_admission": {
+          "postApiBitMatches": 3,
+          "postColorApiExact": false,
+          "postColorStorageExact": true,
+          "postStorageBitMatches": 4,
+          "preApiBitMatches": 3,
+          "preApiNumericMatches": 3,
+          "preColorApiExact": false,
+          "preColorStorageExact": true,
+          "preNonColorExact": true,
+          "preStorageBitMatches": 4,
+          "preStorageNumericMatches": 4,
+          "reloadedColorStorageExact": true,
+          "serializedColorRepairAttempted": false
+        },
+        "color_api_comparisons": {
+          "finalApiBits": {
+            "bit_matches": 3,
+            "bit_mismatch_ordinals": [
+              1
+            ],
+            "numeric_matches": 3,
+            "numeric_mismatch_ordinals": [
+              1
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          },
+          "postApiBits": {
+            "bit_matches": 3,
+            "bit_mismatch_ordinals": [
+              1
+            ],
+            "numeric_matches": 3,
+            "numeric_mismatch_ordinals": [
+              1
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          },
+          "preApiBits": {
+            "bit_matches": 3,
+            "bit_mismatch_ordinals": [
+              1
+            ],
+            "numeric_matches": 3,
+            "numeric_mismatch_ordinals": [
+              1
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          },
+          "reloadApiBits": {
+            "bit_matches": 3,
+            "bit_mismatch_ordinals": [
+              1
+            ],
+            "numeric_matches": 3,
+            "numeric_mismatch_ordinals": [
+              1
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          }
+        },
+        "color_api_reload_raw_exact": false,
+        "gpu_color_raw_lane_comparison": {
+          "bit_matches": 1,
+          "bit_mismatch_ordinals": [
+            0,
+            1,
+            2
+          ],
+          "numeric_matches": 1,
+          "numeric_mismatch_ordinals": [
+            0,
+            1,
+            2
+          ],
+          "source_nonzero_to_zero": 0,
+          "source_outside_unit_ordinals": [],
+          "source_zero_to_nonzero": 0,
+          "unit_clamp_numeric_match": false
+        },
+        "gpu_color_vs_reload_api": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "independent_native_yaml_exact": true,
+        "material_texenv_scalar_yaml_exact": true,
+        "ordinal": 1,
+        "perturbed_color_gpu": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "perturbed_scalar_gpu_exact": true,
+        "perturbed_st_gpu_exact": true,
+        "rgba": {
+          "direct_bad_channels": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "direct_within_tolerance": true,
+          "gpu_nonzero_rgb_texels": 65536,
+          "source_nonzero_rgb_texels": 65536,
+          "source_srgb": true,
+          "texels": 65536,
+          "vertical_flip_bad_channels": [
+            56010,
+            59204,
+            56319,
+            24328
+          ]
+        },
+        "source_color_gpu": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "source_color_yaml_exact": true,
+        "source_readability_exact": true,
+        "source_scalar_gpu_exact": true,
+        "source_st_gpu_exact": true
+      },
+      {
+        "alpha": {
+          "direct_bad": 0,
+          "texels": 65536,
+          "vertical_flip_bad": 20097,
+          "within_tolerance": true
+        },
+        "asset_and_meta_unchanged": true,
+        "color_admission": {
+          "postApiBitMatches": 2,
+          "postColorApiExact": false,
+          "postColorStorageExact": true,
+          "postStorageBitMatches": 4,
+          "preApiBitMatches": 2,
+          "preApiNumericMatches": 2,
+          "preColorApiExact": false,
+          "preColorStorageExact": true,
+          "preNonColorExact": true,
+          "preStorageBitMatches": 4,
+          "preStorageNumericMatches": 4,
+          "reloadedColorStorageExact": true,
+          "serializedColorRepairAttempted": false
+        },
+        "color_api_comparisons": {
+          "finalApiBits": {
+            "bit_matches": 2,
+            "bit_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "numeric_matches": 2,
+            "numeric_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          },
+          "postApiBits": {
+            "bit_matches": 2,
+            "bit_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "numeric_matches": 2,
+            "numeric_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          },
+          "preApiBits": {
+            "bit_matches": 2,
+            "bit_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "numeric_matches": 2,
+            "numeric_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          },
+          "reloadApiBits": {
+            "bit_matches": 2,
+            "bit_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "numeric_matches": 2,
+            "numeric_mismatch_ordinals": [
+              1,
+              2
+            ],
+            "source_nonzero_to_zero": 0,
+            "source_outside_unit_ordinals": [],
+            "source_zero_to_nonzero": 0,
+            "unit_clamp_numeric_match": false
+          }
+        },
+        "color_api_reload_raw_exact": false,
+        "gpu_color_raw_lane_comparison": {
+          "bit_matches": 2,
+          "bit_mismatch_ordinals": [
+            1,
+            2
+          ],
+          "numeric_matches": 2,
+          "numeric_mismatch_ordinals": [
+            1,
+            2
+          ],
+          "source_nonzero_to_zero": 0,
+          "source_outside_unit_ordinals": [],
+          "source_zero_to_nonzero": 0,
+          "unit_clamp_numeric_match": false
+        },
+        "gpu_color_vs_reload_api": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "independent_native_yaml_exact": true,
+        "material_texenv_scalar_yaml_exact": true,
+        "ordinal": 2,
+        "perturbed_color_gpu": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "perturbed_scalar_gpu_exact": true,
+        "perturbed_st_gpu_exact": true,
+        "rgba": {
+          "direct_bad_channels": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "direct_within_tolerance": true,
+          "gpu_nonzero_rgb_texels": 65536,
+          "source_nonzero_rgb_texels": 65536,
+          "source_srgb": true,
+          "texels": 65536,
+          "vertical_flip_bad_channels": [
+            47418,
+            54967,
+            54167,
+            20080
+          ]
+        },
+        "source_color_gpu": {
+          "matched": true,
+          "raw_bits_exact": false,
+          "standard_srgb_to_linear_close": true,
+          "standard_srgb_to_linear_eligible": true
+        },
+        "source_color_yaml_exact": true,
+        "source_readability_exact": true,
+        "source_scalar_gpu_exact": true,
+        "source_st_gpu_exact": true
+      }
+    ],
+    "software_vulkan_editor": true,
+    "source_bytes": 196608,
+    "source_color_yaml_lanes": 12,
+    "source_identifiers_published": false,
+    "source_payloads_published": false,
+    "source_rgb_texels": 196608,
+    "source_rgba_component_comparisons": 786432,
+    "source_texels": 196608,
+    "status": "OBSERVED_P05_ROUTE0_COLOR_BINDING",
+    "texture_count": 3,
+    "unity_version": "2021.3.45f2"
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
