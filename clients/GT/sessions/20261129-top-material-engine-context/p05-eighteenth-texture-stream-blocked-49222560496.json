@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_DIAGNOSTIC_BLOCKED",
+  "run": 49222560496,
+  "job": 151427322561,
+  "head": "97e66b22d5ef7c6ec4fee6fc8181ab0338783c5c",
+  "conclusion": "failure",
+  "failed_step": 5,
+  "error_type": "ValueError",
+  "error_code": "stream_checkout",
+  "artifact": null,
+  "independent_aggregate_pass": false,
+  "cleanup_pass": true,
+  "runner_run": 49222560323,
+  "plan_run": 49222560291,
+  "actual_observed": true,
+  "unity_executed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
