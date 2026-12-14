@@ -189,7 +189,7 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_nineteenth_weighted_residual_property_join.py)" = f3cef2733c13ee4d9c701c27b737db55ca96d2aa || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_nineteenth_weighted_residual_property_join.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_nineteenth_weighted_residual_translation_routes.py)" = 81ab716dfabf77f4a92f51f27a26e83bd3c7dbcc || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_nineteenth_weighted_residual_translation_routes.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_original_renderer_shader_fanout.py)" = 7967afd305483b9353b2a018070cd981387b412e || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_original_renderer_shader_fanout.py'; exit 1; }
-          test "$(git hash-object --no-filters -- scripts/gt_p05_rank17_native_mip_persistence.py)" = cdd9355f69ff709f7293be753f76258c241bd55f || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank17_native_mip_persistence.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_rank17_native_mip_persistence.py)" = 73c81e8873a37d20b1d0603e797f8814d26a594c || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank17_native_mip_persistence.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_rank17_source_mip_chains.py)" = 583997900476b0f107b1cdc2cecbcf6c1d7e1c23 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank17_source_mip_chains.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_rank17_texture_source_closure.py)" = a38705047a6150335a98a05fe6367a0d630d516b || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank17_texture_source_closure.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_rank18_rank20_native_mip_persistence.py)" = f6b21ea7eeab05b35ed2a050f39baeca2e863c37 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank18_rank20_native_mip_persistence.py'; exit 1; }
@@ -248,6 +248,7 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_cohort_payload/mip_census.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_engine_orphan_routes/audit.py)" = bd76e2358f4a4b6879a21aeab077094b27376e39 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_orphan_routes/audit.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_resource_closure/selected_source_abi.py)" = 2a4aec8593273c7e6d311d2ab7fe2dd768668ad7 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_resource_closure/selected_source_abi.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-native-mip-persistence-blocked-49354887513.json)" = 90aafeee482d2b50ccebb004d83d95260bc27199 || { printf '%s\n' 'GT_PIN_MISMATCH rank17 blocked receipt'; exit 1; }
           python3 -B -m scripts.gt_p05_rank17_native_mip_persistence selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.
