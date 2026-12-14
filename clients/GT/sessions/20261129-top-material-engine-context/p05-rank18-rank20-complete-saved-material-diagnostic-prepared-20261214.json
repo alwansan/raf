@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_COMPLETE_SAVED_MATERIAL_DIAGNOSTIC",
+  "base": "49d9504789d102dd5a3bad19e81c6872c5419dd5",
+  "prior_blocked_run": 49312388078,
+  "prior_blocked_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-complete-saved-material-blocked-49312388078.json",
+  "prior_blocked_receipt_blob": "626257b0d05877bab06c3cb81ec65a8decf87d08",
+  "script": "scripts/gt_p05_rank18_rank20_complete_saved_material_diagnostic.py",
+  "script_blob": "5159d922aa17f962677c77c6eb1af184cf8de368",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20CompleteSavedMaterialDiagnostic.cs",
+  "editor_blob": "0fd2e0a73b022de6d9d9fffed0aa419ad14d4b0f",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-complete-saved-material-diagnostic.yml",
+  "workflow_blob": "580f83ba56ee7bdbd4e96e1736b55fd37d7f69e4",
+  "pins": 223,
+  "scope": "Exact failed source-stage replay; no numeric/TexEnv/keyword gate change. Add fine-grained editor phase and failure-type, per-material declared API mismatch lane count, before/after boolean gates and source scalar bit-class counts. Retain only allowlisted aggregate evidence on failure before existing private cleanup; publish stage/editor aggregates when independent verify skipped. Strict previous YAML and numeric verification on success. No causal assumption from prior exit 2.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
