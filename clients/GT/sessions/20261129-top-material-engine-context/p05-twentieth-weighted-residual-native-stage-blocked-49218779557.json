@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TWENTIETH_NATIVE_STAGE_BLOCKED_UNCLASSIFIED",
+  "run": 49218779557,
+  "job": 151415304122,
+  "head": "0392a2cac355193721b76c1a65e8db0f85bf88fc",
+  "conclusion": "failure",
+  "failed_step": 5,
+  "stage_error": "classified_stage_block:unclassified",
+  "artifact": null,
+  "unity_executed": false,
+  "independent_aggregate_pass": false,
+  "cleanup_pass": true,
+  "runner_run": 49218779478,
+  "plan_run": 49218779474,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

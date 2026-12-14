@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK20_NATIVE_STAGE_DIAGNOSTIC",
+  "base": "0392a2cac355193721b76c1a65e8db0f85bf88fc",
+  "script": "scripts/gt_p05_twentieth_native_stage_diagnostic.py",
+  "script_blob": "858963e0eae75d99adb2c10e85232a6b8ae829b9",
+  "workflow": ".github/workflows/raft-gt-p05-twentieth-native-stage-diagnostic.yml",
+  "pins": 103,
+  "prior_blocked_run": 49218779557,
+  "scope": "Source-only reproduce stage boundary with bounded allowlisted error codes, module and line frames, route body count and anonymous keyword populations. If exact public original ForwardAdd masks require shadows, select fullshadows pragma only; otherwise preserve original compiler guard. No Unity rerun, candidate stage readiness separate from Android compile.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
