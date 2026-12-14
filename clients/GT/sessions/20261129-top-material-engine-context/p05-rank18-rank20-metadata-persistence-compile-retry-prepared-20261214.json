@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_METADATA_PERSISTENCE_COMPILE_RETRY",
+  "base": "031069ffd702e1de862afb864de30d706091dec9",
+  "prior_compile_blocked_run": 49329349784,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-metadata-persistence-blocked-49329349784.json",
+  "prior_receipt_blob": "2f098209b947abf255791514fa0dda8087befffc",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20MetadataPersistence.cs",
+  "previous_editor_blob": "b8b418a681ecb90d30d8d2b111a964b89218c958",
+  "editor_blob": "75141fc3e993c2ffb2f2e47716ea1e487c7378a5",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-metadata-persistence.yml",
+  "workflow_blob": "c8f701da4dbe7db5bd3d3d24949e14b81761b0a4",
+  "pins": 239,
+  "scope": "Only rename duplicated local metadata item identifier, retain .meta SHA local and comparisons. All raw/metadata/source API witness checks, source input bits, independent YAML and final gates unchanged. Prior failed receipt pinned; no new proof until actual CI.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

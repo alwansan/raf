@@ -399,8 +399,8 @@ public static class P05Rank18Rank20MetadataPersistence {
      r.phase=6227;row.reapplyMismatch=MismatchPartition(mat,n);
      row.reapplyColor=ObserveColors(mat,sh,n.colors);
     }
-    r.phase=643;var md=mq.materials[m.ordinal];Need(md.ordinal==m.ordinal&&md.rank==m.rank);
-    ApplyMetadata(mat,md);row.metadataBeforeSave=MetadataCheck(mat,sh,md);Need(row.metadataBeforeSave);
+    r.phase=643;var metadataItem=mq.materials[m.ordinal];Need(metadataItem.ordinal==m.ordinal&&metadataItem.rank==m.rank);
+    ApplyMetadata(mat,metadataItem);row.metadataBeforeSave=MetadataCheck(mat,sh,metadataItem);Need(row.metadataBeforeSave);
     row.allSavedBefore=AllSavedCheck(mat,all);
     r.phase=6227;row.numericBeforeSave=NumericCheck(mat,n);row.numericMismatchBefore=row.numericBeforeSave?0:NumericMismatchLanes(mat,n);
    r.phase=6228;row.emptyKeywordApiBefore=mat.shaderKeywords.Length==0;
@@ -422,7 +422,7 @@ public static class P05Rank18Rank20MetadataPersistence {
    row.rawAfter=CaptureWitness(mat,sh,n);row.referenceAfter=WitnessExact(row.rawAfter,n);
    Need(row.referenceAfter&&row.emptyKeywordApiAfter);
    r.phase=642;row.allSavedAfter=AllSavedCheck(mat,all);Need(row.allSavedAfter);
-   r.phase=644;row.metadataAfterReload=MetadataCheck(mat,sh,md);Need(row.metadataAfterReload);
+   r.phase=644;row.metadataAfterReload=MetadataCheck(mat,sh,metadataItem);Need(row.metadataAfterReload);
    Resources.UnloadAsset(mat);
   }
   r.phase=65;r.texturesUnchangedDuringBinding=true;
