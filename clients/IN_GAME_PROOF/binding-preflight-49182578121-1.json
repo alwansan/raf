@@ -1,0 +1,150 @@
+{
+  "run_id": 49182578121,
+  "job_id": 151298735299,
+  "head_sha": "1d11a7a79c9070b8c15773e4c70ec63bbcb034db",
+  "workflow_blob": "ce1fcba10a0047a990d9ae0067e1412303cd9cb4",
+  "conclusion": "success",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    }
+  ],
+  "receipt": {
+    "admitted": true,
+    "android_runtime": false,
+    "binding_pair_exact": true,
+    "binding_pair_rows": 2,
+    "complete_exact": true,
+    "editor_exit_zero": true,
+    "editor_only": true,
+    "event_injected": false,
+    "fixture_only": true,
+    "host_controls": 18,
+    "observed_control_count": 18,
+    "ordered_exact_controls": 18,
+    "original_game": false,
+    "original_live_module_verified": false,
+    "original_menu_repair_verified": false,
+    "package_exact": true,
+    "package_version": "1.7.0",
+    "process_invoked": false,
+    "router_android_compiled": false,
+    "router_patch_host_test": true,
+    "run_id": "49182578121-1",
+    "white_mesh_repair_verified": false
+  },
+  "markers": {
+    "RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS": [
+      {
+        "cause_confirmed": false,
+        "compiler_error_codes": {},
+        "editor_entered": true,
+        "editor_log_present": true,
+        "exception_type_counts": {},
+        "exit_code": 0,
+        "game_runtime": false,
+        "known_gate_failure_counts": {},
+        "last_expected_checkpoint": "ENTRY",
+        "observed_signal_counts": {
+          "asset_import_signal": 930,
+          "domain_reload_signal": 3,
+          "script_compile_signal": 5
+        },
+        "oversized_line_count": 0,
+        "run_bound_checkpoint_counts": {
+          "ENTRY": 1
+        },
+        "run_id": "49182578121-1",
+        "scene_census": [],
+        "scene_failure_counts": {},
+        "sdk_transitions": [],
+        "unknown_gate_count": 0,
+        "white_mesh_repair_verified": false,
+        "wrong_run_marker_count": 0
+      }
+    ],
+    "RAFT_BINDING_PREFLIGHT_FAILURE_DIAGNOSTIC": [
+      {
+        "authored_compiler_locations": [],
+        "cause_confirmed": false,
+        "fixture_only": true,
+        "raw_log_exported": false,
+        "run_id": "49182578121-1",
+        "signals": {}
+      }
+    ],
+    "RAFT_BINDING_PREFLIGHT_RECEIPT": [
+      {
+        "admitted": true,
+        "android_runtime": false,
+        "binding_pair_exact": true,
+        "binding_pair_rows": 2,
+        "complete_exact": true,
+        "editor_exit_zero": true,
+        "editor_only": true,
+        "event_injected": false,
+        "fixture_only": true,
+        "host_controls": 18,
+        "observed_control_count": 18,
+        "ordered_exact_controls": 18,
+        "original_game": false,
+        "original_live_module_verified": false,
+        "original_menu_repair_verified": false,
+        "package_exact": true,
+        "package_version": "1.7.0",
+        "process_invoked": false,
+        "router_android_compiled": false,
+        "router_patch_host_test": true,
+        "run_id": "49182578121-1",
+        "white_mesh_repair_verified": false
+      }
+    ]
+  },
+  "host_tests": {
+    "binding_parser": 18,
+    "collector": 18,
+    "original_audit": 10,
+    "editor_diagnostics": 11,
+    "router_exact_source_deterministic_bounded": true
+  },
+  "artifact": {
+    "id": 16705310228,
+    "size_bytes": 1140,
+    "digest": "sha256:7f0e0b7249709b868554e4a3ad8b53193fcc1dce0b8a9f83b6151d8f23bbe16e",
+    "archive_opened": false
+  },
+  "cleanup_pass": true,
+  "original_game_tested": false,
+  "android_router_compiled": false,
+  "original_menu_repair_verified": false,
+  "white_mesh_repair_verified": false
+}
