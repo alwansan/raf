@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_ROUTE0_DISCARD_MATERIAL_JOIN_PASS",
+  "run": 49376037164,
+  "job": 151961532617,
+  "head": "1eb570aa725281dafcfb498c497b0567139c823c",
+  "conclusion": "success",
+  "artifact": 16802586325,
+  "artifact_size_bytes": 816,
+  "artifact_digest": "sha256:1162ad106014df18cd3e7c73413786d8b2aaeb2a1e06140466986aec60b87a08",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49376036963,
+  "plan_run": 49376037137,
+  "observed": {
+    "XAPK": false,
+    "actual_discard_execution_verified": false,
+    "actual_runtime_binding_verified": false,
+    "device": false,
+    "exact_host_kill_replay": true,
+    "exact_prior_property_replay": true,
+    "exact_source_pair": true,
+    "focus": {
+      "exact_source_uniform_members": 2,
+      "resources": [
+        {
+          "exact_source_symbol_join": true,
+          "kind": "s"
+        },
+        {
+          "exact_source_symbol_join": true,
+          "kind": "t"
+        }
+      ],
+      "texture_and_sampler_source_name_equal": true,
+      "uniform_loads": 5,
+      "unresolved_uniform_loads": 0
+    },
+    "game": false,
+    "materials": [
+      {
+        "all_owner_slots": 3542,
+        "sampled_texture": {
+          "declared_family": "texture",
+          "saved_state": "saved_bound",
+          "source_symbol_resolved": true
+        },
+        "sampler_source_texture": {
+          "declared_family": "texture",
+          "saved_state": "saved_bound",
+          "source_symbol_resolved": true
+        },
+        "scene_slots": 3541,
+        "uniform_member_class_counts": {
+          "float:saved_numeric_nonzero": 1,
+          "not_declared:not_saved": 1
+        }
+      },
+      {
+        "all_owner_slots": 3548,
+        "sampled_texture": {
+          "declared_family": "texture",
+          "saved_state": "saved_bound",
+          "source_symbol_resolved": true
+        },
+        "sampler_source_texture": {
+          "declared_family": "texture",
+          "saved_state": "saved_bound",
+          "source_symbol_resolved": true
+        },
+        "scene_slots": 3547,
+        "uniform_member_class_counts": {
+          "float:saved_numeric_nonzero": 1,
+          "not_declared:not_saved": 1
+        }
+      },
+      {
+        "all_owner_slots": 3634,
+        "sampled_texture": {
+          "declared_family": "texture",
+          "saved_state": "saved_bound",
+          "source_symbol_resolved": true
+        },
+        "sampler_source_texture": {
+          "declared_family": "texture",
+          "saved_state": "saved_bound",
+          "source_symbol_resolved": true
+        },
+        "scene_slots": 3633,
+        "uniform_member_class_counts": {
+          "float:saved_numeric_nonzero": 1,
+          "not_declared:not_saved": 1
+        }
+      }
+    ],
+    "numeric_values_published": false,
+    "prior_kill_run": 49371626891,
+    "prior_property_run": 49093056883,
+    "prior_unity_run": 49373647199,
+    "production": false,
+    "route_ordinal": 0,
+    "source_identifiers_published": false,
+    "source_only": true,
+    "source_payloads_published": false,
+    "status": "OBSERVED_P05_TOP_ROUTE0_DISCARD_MATERIAL_JOIN",
+    "zero_output_cause_verified": false
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

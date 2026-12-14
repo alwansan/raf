@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_ROUTE0_DISCARD_TEXTURE_SOURCE",
+  "base": "1eb570aa725281dafcfb498c497b0567139c823c",
+  "prior_run": 49376037164,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-material-join-actual-49376037164.json",
+  "prior_receipt_blob": "70618678d43e001a486cdf2092eba4851b963647",
+  "prior_value_run": 49094044349,
+  "script": "scripts/gt_p05_top_route0_discard_texture_source.py",
+  "script_blob": "458c59968cc4b8852c28022ed3c4a67419439cd5",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-discard-texture-source.yml",
+  "workflow_blob": "240ca8956ea891841f7587502f9c0dec74de2a7b",
+  "pins": 152,
+  "scope": "Exact replay of route0 direct-kill Material join, original source texture pointer/provider/range authentication deduplicated across three Materials, source-saved UV shape and float32 equality classes; exact name relationship between unsaved source uniform and saved texture slots (_ST/_TexelSize/_HDR or no match), anonymous source constant buffer shape; bounded BC1/BC3 chain decode and per-mip alpha zero/intermediate/full counts where supported. No guessed format, default, sample component, uniform binding, game/production/runtime claim. Other formats and unresolved pointers remain explicitly unverified. Source-only/no Unity/full export/player. Prior original source/export scalar and UV equality receipt retained.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
