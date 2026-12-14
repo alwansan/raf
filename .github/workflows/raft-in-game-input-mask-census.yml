@@ -1,0 +1,143 @@
+name: RAFT independent original static input mask writer census
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-input-mask-census.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-input-mask-census-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  census:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Admit exact prior receipts before any original binary acquisition
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-input-binding-49183706372-1.json")" = e4f6c48cf980fe61c0a120b38e17d6e30970c9d6
+          test "$(git hash-object "$p/actual-input-mask-49214568623-1.json")" = 3b09e75bcb9b0ede1b7f40dd93ce9db07512bb0c
+          test "$(git hash-object "$p/mask-preflight-49213577888-1.json")" = bf2e95a51290d93b6defb363d4a8e941379a405d
+          test "$(git hash-object "$p/touch-menu/input-mask-census/Program.cs")" = c92009a1a5cb02903fb6fc387f26b9167c029161
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-input-mask-49214568623-1.json').read_text())
+          assert q['run_id']==49214568623 and q['conclusion']=='success'
+          t,m=q['markers']['RAFT_INDEPENDENT_ORIGINAL_MASK_RUNTIME']
+          assert t['mask_history_admitted'] and t['source_device_isolated'] and not t['clone_contrast_admitted']
+          assert t['device_rows'][0]['status']=='CLONE_NOT_EQUIVALENT' and t['device_rows'][0]['mask_present']
+          assert m['mask_history_admitted'] and not m['device_rows']
+          b=q['markers']['RAFT_INDEPENDENT_ORIGINAL_BINDING_RUNTIME'][0]
+          assert b['point_exact_controls']==b['click_exact_controls']==0 and b['router_outcome']=='UI_PRESERVED_BOTH'
+          assert not q['interpretation']['mask_causality_confirmed']
+          print('RAFT_MASK_CENSUS_PRIOR clone_unadmitted=true repeated_zero_controls=true no_live_repair=true')
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile and run authored scanner controls before original binary acquisition
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/mask-census-private"
+          mkdir -m 700 "$d" "$RUNNER_TEMP/mask-census-safe"
+          cp clients/IN_GAME_PROOF/touch-menu/input-mask-census/Program.cs "$d/Program.cs"
+          cat > "$d/Census.csproj" <<'XML'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net9.0</TargetFramework>
+              <Nullable>enable</Nullable>
+              <AssemblyName>RaftMaskCensus</AssemblyName>
+              <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+            </PropertyGroup>
+          </Project>
+          XML
+          dotnet build "$d/Census.csproj" -c Release -o "$d/out" --nologo > "$d/compile.log" 2>&1 || {
+            python3 - "$d/compile.log" <<'PY'
+          import re,sys,json
+          from pathlib import Path
+          s=Path(sys.argv[1]).read_text(errors='replace')
+          q=sorted(set(re.findall(r'Program\.cs\(([0-9]+),([0-9]+)\): error (CS[0-9]{4})',s)))
+          print('RAFT_MASK_CENSUS_COMPILER '+json.dumps([dict(line=int(l),column=int(c),code=e) for l,c,e in q[:32]]))
+          PY
+            exit 1
+          }
+          test "$(dotnet "$d/out/RaftMaskCensus.dll" --self-test)" = 'RAFT_MASK_CENSUS_SELF_TEST passed=true authored_fixture_only=true'
+          echo 'RAFT_MASK_CENSUS_SELF_TEST passed=true authored_fixture_only=true'
+      - name: Checkout only original managed assemblies under existing permissions
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: mask-original-private
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Raft/Raft_Data/Managed
+      - name: Read original IL metadata and publish only fixed aggregate counters
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/mask-census-private"
+          o="$GITHUB_WORKSPACE/mask-original-private/Raft/Raft_Data/Managed"
+          test -f "$o/Assembly-CSharp.dll"
+          test "$(git -C mask-original-private rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C mask-original-private diff --quiet HEAD -- Raft/Raft_Data/Managed
+          timeout 180s dotnet "$d/out/RaftMaskCensus.dll" "$WM01_LAYOUT_RUN_ID" "$o/Assembly-CSharp.dll" "$o/Unity.InputSystem.dll" > "$d/result.txt" || {
+            echo 'RAFT_MASK_CENSUS_UNAVAILABLE safe_failure=true'
+            exit 1
+          }
+          python3 -B - "$d/result.txt" "$RUNNER_TEMP/mask-census-safe/census.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          s=Path(sys.argv[1]).read_text()
+          prefix='RAFT_MASK_WRITER_CENSUS '
+          assert len(s)<24000 and len(s.splitlines())==1 and s.startswith(prefix)
+          q=json.loads(s[len(prefix):])
+          assert q['run_id']==os.environ['WM01_LAYOUT_RUN_ID'] and q['status']=='AUTHENTIC_ORIGINAL_STATIC_IL_CENSUS'
+          assert q['original_sha_verified'] and q['static_method_references_only']
+          assert not any(q[k] for k in ('all_indirect_routes_resolved','live_mask_writer_verified','original_mask_causality_confirmed','original_menu_repair_verified','white_mesh_repair_verified','original_identifiers_or_code_exported','original_dll_executed'))
+          keys=set('asset_mask_set map_mask_set action_mask_set asset_mask_get map_mask_get action_mask_get asset_devices_set map_devices_set collection_mask_set collection_mask_get collection_devices_set mask_factory player_scheme_switch player_scheme_auto_switch_set player_actions_set input_user_scheme_activate input_user_actions_associate input_user_pair_device ui_asset_set ui_point_set ui_click_set binding_override binding_enable_disable'.split())
+          providers=set('PLAYER_INPUT INPUT_USER ACTION_ASSET ACTION_MAP ACTION UI_MODULE OTHER'.split())
+          expected=set('method_definitions method_bodies method_reference_instructions input_system_exact_owner_references unresolved_member_references methods_with_asset_mask_and_scheme_reference methods_with_asset_mask_and_mask_factory methods_with_collection_mask_and_mask_factory sites methods asset_mask_writer_method_provider collection_mask_writer_method_provider'.split())
+          for r in (q['original_game_assembly'],q['original_input_system_provider']):
+              if r is None:continue
+              assert set(r)==expected
+              assert set(r['sites'])==set(r['methods'])==keys
+              assert set(r['asset_mask_writer_method_provider'])==set(r['collection_mask_writer_method_provider'])==providers
+              assert all(type(v) is int and 0<=v<=5000000 for k,v in r.items() if type(v) is not dict)
+              for k in ('sites','methods','asset_mask_writer_method_provider','collection_mask_writer_method_provider'):
+                  assert all(type(v) is int and 0<=v<=5000000 for v in r[k].values())
+              assert 0<r['method_bodies']<=r['method_definitions']<=150000
+              assert all(r['methods'][k]<=r['sites'][k] for k in keys)
+              assert sum(r['asset_mask_writer_method_provider'].values())==r['methods']['asset_mask_set']
+              assert sum(r['collection_mask_writer_method_provider'].values())==r['methods']['collection_mask_set']
+          assert q['original_input_system_provider_present']==(q['original_input_system_provider'] is not None)
+          Path(sys.argv[2]).write_text(json.dumps(q,sort_keys=True)+'\n')
+          print(prefix+json.dumps(q,sort_keys=True))
+          PY
+      - name: Publish bounded static census only
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-independent-mask-writer-census-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mask-census-safe/census.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove private original assemblies and scanner scratch
+        if: always()
+        run: rm -rf mask-original-private "$RUNNER_TEMP/mask-census-private" "$RUNNER_TEMP/mask-census-safe"
