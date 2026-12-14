@@ -2,7 +2,7 @@
 """Entry-function structural control-flow census of exact rank1 fragment candidates.
 No dynamic feasibility, call effects, memory reaching definitions or runtime proof.
 """
-import argparse,contextlib,json,re
+import argparse,contextlib,json,re,traceback
 from collections import Counter,deque
 from pathlib import Path
 from unittest.mock import patch
@@ -131,17 +131,27 @@ def analyze(text):
         terminating_discard_path=any(o in {"OpKill","OpTerminateInvocation"} for o,w in ends),
         unreachable_exit_path=any(o=="OpUnreachable" for o,w in ends),entry_only=True,structural_paths_not_dynamic_feasibility=True)
 
+def separate_paths(q):
+    # The original/raw fragment cache shares dict objects across routes.
+    # Never remove an extension from an aliased proof object.
+    rows=[];baseline_rows=[]
+    for row in q["rows"]:
+        x=dict(route_ordinal=row["route_ordinal"],projected=row["projected"])
+        b=dict(x)
+        for k in FIELDS:
+            c=row[k];need("exit_paths" in c,"missing_exit_paths")
+            x[k]=c["exit_paths"]
+            b[k]={n:v for n,v in c.items() if n!="exit_paths"}
+        rows.append(x);baseline_rows.append(b)
+    return rows,dict(q,rows=baseline_rows)
+
 def actual(a):
     expected=previous();old=order.inspect_order
     def inspect(text):
         q=old(text);q["exit_paths"]=analyze(text);return q
     with patch.object(order,"inspect_order",side_effect=inspect):q=order.actual(a)
-    rows=[]
-    for row in q["rows"]:
-        x=dict(route_ordinal=row["route_ordinal"],projected=row["projected"])
-        for k in FIELDS:x[k]=row[k].pop("exit_paths")
-        rows.append(x)
-    need(q==expected,"exact_alpha_order_replay")
+    rows,baseline=separate_paths(q)
+    need(baseline==expected,"exact_alpha_order_replay")
     return dict(status="OBSERVED_P05_TOP_FRAGMENT_EXIT_PATHS",prior_alpha_order_run=49179224894,prior_mesh_run=49185852704,
         exact_alpha_order_replay=True,source_routes=16,focused_route_ordinals=[2,5],rows=rows,
         static_only=True,actual_fragment_invocation_verified=False,actual_branch_feasibility_verified=False,
@@ -158,6 +168,15 @@ def selftest():
         try:analyze(bad)
         except ValueError:pass
         else:raise AssertionError("invalid graph admitted")
+    shared={"exit_paths":{"return_with_direct_store":True},"output_write_count":1}
+    fixture={"rows":[dict(route_ordinal=i,projected=bool(i),**{k:shared for k in FIELDS}) for i in range(2)]}
+    before=json.dumps(fixture,sort_keys=True)
+    rows,baseline=separate_paths(fixture)
+    need(json.dumps(fixture,sort_keys=True)==before and len(rows)==len(baseline["rows"])==2 and all(r[k]=={"return_with_direct_store":True} for r in rows for k in FIELDS) and all(r[k]=={"output_write_count":1} for r in baseline["rows"] for k in FIELDS),"alias_fixture")
+    try:separate_paths(baseline)
+    except ValueError as e:need(str(e)=="missing_exit_paths","alias_fixture")
+    else:raise AssertionError("missing extension admitted")
+    print("GT_P05_TOP_FRAGMENT_EXIT_PATHS_ALIAS_CONTROLS_PASS")
     print("GT_P05_TOP_FRAGMENT_EXIT_PATHS_CONTROLS_PASS")
 
 def main():
@@ -171,7 +190,11 @@ def main():
         with a.out.open("x") as f:json.dump(q,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P05_TOP_FRAGMENT_EXIT_PATHS_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        allowed={"alpha_receipt","mesh_receipt","module_bound","entry","function","block","block_bound","color0","ancestry_bound","empty_block","terminator","branch","switch","edge_target","exact_alpha_order_replay","paths"}
+        allowed={"alpha_receipt","mesh_receipt","module_bound","entry","function","block","block_bound","color0","ancestry_bound","empty_block","terminator","branch","switch","edge_target","exact_alpha_order_replay","missing_exit_paths","paths"}
         print("GT_P05_TOP_FRAGMENT_EXIT_PATHS_BLOCKED type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified"))
+        # Only bounded authored source frame locations, never private values or messages.
+        allowed_frames={"gt_p05_top_fragment_exit_paths.py","gt_p05_top_fragment_alpha_order.py","gt_p05_top_fragment_alpha_source.py","gt_p05_top_fragment_output_contract.py","gt_p05_top_fragment_termination_audit.py"}
+        frames=[(Path(t.filename).name,t.lineno) for t in traceback.extract_tb(e.__traceback__) if Path(t.filename).name in allowed_frames]
+        print("GT_P05_TOP_FRAGMENT_EXIT_PATHS_FAILURE_FRAMES "+json.dumps(frames[-8:],separators=(",",":")))
         raise SystemExit(2)
 if __name__=="__main__":main()
