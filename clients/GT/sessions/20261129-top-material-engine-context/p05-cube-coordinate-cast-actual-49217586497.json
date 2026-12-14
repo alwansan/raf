@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_CUBE_COORDINATE_CAST_ALL_THREE_ISOLATED_DXC_PASS",
+  "run": 49217586497,
+  "job": 151411504146,
+  "head": "a2bb1a871efb55d7240f400a58fd666661127307",
+  "artifact": 16719821457,
+  "artifact_size_bytes": 1915,
+  "artifact_digest": "sha256:94ab7b8b6f0e48f1c13693633e3f196b0799f21d941df71a08f0d8bf4120481f",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49217586467,
+  "plan_run": 49217586450,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "all_asset_isolation_checks_passed": true,
+    "android_vulkan_only": true,
+    "device": false,
+    "game": false,
+    "original_numeric_or_visual_equivalence": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "production": false,
+    "rows": [
+      {
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "manifest_present": true,
+        "other_errors": 0,
+        "route_ordinal": 3,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "manifest_present": true,
+        "other_errors": 0,
+        "route_ordinal": 11,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      },
+      {
+        "bundle_observation": "verified",
+        "coordinate_errors": 0,
+        "editor_compiled": true,
+        "errors": 0,
+        "manifest_present": true,
+        "other_errors": 0,
+        "route_ordinal": 12,
+        "single_shader": true,
+        "texture_lod_errors": 0,
+        "verified_both_modules": true
+      }
+    ],
+    "source_stage": {
+      "XAPK": false,
+      "device": false,
+      "exact_source_replay": true,
+      "focus_routes": [
+        3,
+        11,
+        12
+      ],
+      "game": false,
+      "host_canonical_identity": true,
+      "production": false,
+      "request_sha256": "3afde351a5b16ced9c2de0d9ba30bacc9afbacfae91dc1773acdfbce492fc60d",
+      "rows": [
+        {
+          "candidate_sha256": "df93e1d3813f29825a6c8408657e7c8e2aa761ea43062442233acf4da24444af",
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_signature_replayed": true,
+          "one_coordinate_cast": true,
+          "route_ordinal": 3,
+          "source_sha256": "590b3c9b6f70cb20ed79e07df53cadb1a2cd44b3c70d15b77e88a1f23aacc7f4"
+        },
+        {
+          "candidate_sha256": "9053e339eab733b6f210a76ec5f0900c43fbef40b65dd65338e4b670f4ec0c68",
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_signature_replayed": true,
+          "one_coordinate_cast": true,
+          "route_ordinal": 11,
+          "source_sha256": "c1fc1c66b447a49523f44df1bed1e6cf1b479a0ca4bb827732e743b5b3229641"
+        },
+        {
+          "candidate_sha256": "788d8b8784e967dcd5d48f802c16428908f3e6bcaae0a6d2093db9c0596d2a83",
+          "host_canonical_module_equal": [
+            true,
+            true
+          ],
+          "host_signature_replayed": true,
+          "one_coordinate_cast": true,
+          "route_ordinal": 12,
+          "source_sha256": "c7fb476d795cf280794c6a2350290fc68457d141b803b49122f3bc319e59e01a"
+        }
+      ],
+      "specs": [
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 3,
+          "sha256": "df93e1d3813f29825a6c8408657e7c8e2aa761ea43062442233acf4da24444af"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 11,
+          "sha256": "9053e339eab733b6f210a76ec5f0900c43fbef40b65dd65338e4b670f4ec0c68"
+        },
+        {
+          "arm": 0,
+          "pass": 1,
+          "route": 12,
+          "sha256": "788d8b8784e967dcd5d48f802c16428908f3e6bcaae0a6d2093db9c0596d2a83"
+        }
+      ],
+      "status": "STAGED_P05_CUBE_COORDINATE_CAST"
+    },
+    "status": "OBSERVED_P05_CUBE_COORDINATE_CAST",
+    "unity_version": "2021.3.45f2",
+    "verified": 3
+  }
+}
