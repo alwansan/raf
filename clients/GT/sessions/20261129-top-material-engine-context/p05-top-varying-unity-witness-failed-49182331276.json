@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "head": "bc3f1146861f4c604d1f673866e0fce89c84612e",
+  "run": 49182331276,
+  "job": 151297924443,
+  "artifact": 16704952643,
+  "status": "FAILED_P05_TOP_VARYING_UNITY_WITNESS_VERIFY",
+  "conclusion": "failure",
+  "observed_stage": {
+    "XAPK": false,
+    "attribute_only_delta_except_diagnostic_name": true,
+    "changed_forwardbase_route_ordinals": [
+      2,
+      5
+    ],
+    "device": false,
+    "exact_host_witness_replay": true,
+    "expected_routes": [
+      16,
+      5,
+      8
+    ],
+    "game": false,
+    "identical_native_keyword_routes": true,
+    "prior_pin_run": 49181369434,
+    "production": false,
+    "request_sha256": "0d3d3c495486984a446e13deb6e0a94a207bdb09af1512ebcacb437f9039b509",
+    "shader_sha256": [
+      "8bad5496554042ee83a14d59baadfc0fb74c4d5159c60d7167d67bd5a64374e5",
+      "2618af191bb3cde4220c8e5320bba99ea61cbf925f67215b359ddb7f239beb25"
+    ],
+    "status": "STAGED_P05_TOP_VARYING_UNITY_WITNESS",
+    "unchanged_forwardbase_routes": 14,
+    "unchanged_other_pass_routes": 13
+  },
+  "editor_aggregate": {
+    "arms": 2,
+    "compiled": 2,
+    "source": "actual editor log"
+  },
+  "failed_step": 7,
+  "failed_phase": "verify",
+  "failure_type": "TypeError",
+  "failure_code": "unclassified",
+  "independent_aggregate_pass": false,
+  "artifact_zip_bytes": 657,
+  "artifact_sha256": "3454325a822048093446b835c0631553caf4b1a18c129289fc57ece6d8b142f2",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "cleanup_pass": true,
+  "runner_run": 49182331356,
+  "plan_run": 49182331197,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "final_emitted_module_report_available": false,
+  "actual_unity_emitted_two_route_type_repair_verified": false,
+  "actual_visibility_verified": false,
+  "precise_failure_origin_verified": false
+}

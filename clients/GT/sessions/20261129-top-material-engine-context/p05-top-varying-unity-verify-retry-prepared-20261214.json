@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_VARYING_UNITY_VERIFY_RETRY",
+  "base": "bc3f1146861f4c604d1f673866e0fce89c84612e",
+  "prior_failed_run": 49182331276,
+  "prior_failure_blob": "492f8de2de1863a11cdb4defea42710be0dcfea8",
+  "prior_observed_editor_compiled_arms": 2,
+  "prior_failure_phase": "verify",
+  "prior_failure_type": "TypeError",
+  "precise_failure_origin_verified": false,
+  "expected": {
+    "same_shader_and_request_hashes": true,
+    "changed_forwardbase_routes": [
+      2,
+      5
+    ],
+    "native_routes": [
+      16,
+      5,
+      8
+    ],
+    "untouched_stage_entries": 54
+  },
+  "helper_pins": 66,
+  "scope": "Exact previously compiled candidate replay; private bundles were cleaned, so regenerate once. Use original stable decoder and independent varying-reader census with explicit byte conversion and hash-map equality, authored typetree integration control. On failure emit bounded reviewed source basename/function/line frames only, no private data. No assumed root cause, compile parity, actual runtime visibility, production or game.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
