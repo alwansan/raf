@@ -36,7 +36,8 @@ public static class P05Rank18Rank20NumericUniformProbe {
  [Serializable] public class MetadataItem {public int ordinal,rank,rawQueue,lightmapFlags,overrideTagCount;public bool instancing,doubleSidedGI;}
  [Serializable] public class MetadataInput {public string runId;public MetadataItem[] materials;}
  [Serializable] public class UniformRow {
-  public int ordinal,rank,passCount;public bool declarationExact,cloneStoredExact,originalUnchanged,controlExact;
+  public int ordinal,rank,passCount,candidatePassCount=-1,referencePassCount=-1,currentProperty=-1,sourceColorFlagged,sourceFloatFlagged,sourceFloatFlagsOr;
+  public bool deviceAdmitted,formatAdmitted,shadersAdmitted,passPopulationExact,declarationExact,cloneSavedExact,cloneWitnessExact,cloneStoredExact,referenceInputsExact,targetExact,originalUnchanged,controlExact;
   public List<UniformRead> reads=new List<UniformRead>();
  }
  [Serializable] public class UniformRead {public int ordinal;public int[] candidate,repeatCandidate,reference,repeatReference;}
@@ -364,25 +365,33 @@ public static class P05Rank18Rank20NumericUniformProbe {
   return true;
  }
  static void ProbeUniforms(Material original,Shader sourceShader,NumericMaterial n,NumericMaterial all,MetadataItem metadata,Result r){
-  r.phase=651;
+  r.phase=6511;
+  int count=n.colors.Length+n.floats.Length;
+  var row=new UniformRow{ordinal=n.ordinal,rank=n.rank,passCount=count+1};r.uniformRows.Add(row);
   Need(SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan&&SystemInfo.graphicsDeviceName.ToLowerInvariant().Contains("llvmpipe")||
        SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan&&SystemInfo.graphicsDeviceName.ToLowerInvariant().Contains("lavapipe"));
+  row.deviceAdmitted=true;r.phase=6512;
   Need(QualitySettings.activeColorSpace==ColorSpace.Linear&&SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBFloat)&&SystemInfo.SupportsTextureFormat(TextureFormat.RGBAFloat));
+  row.formatAdmitted=true;r.phase=6513;
+  foreach(var slot in n.colors){int i=sourceShader.FindPropertyIndex(slot.name);if(i>=0&&sourceShader.GetPropertyFlags(i)!=0)row.sourceColorFlagged++;}
+  foreach(var slot in n.floats){int i=sourceShader.FindPropertyIndex(slot.name);if(i>=0){int flags=(int)sourceShader.GetPropertyFlags(i);if(flags!=0)row.sourceFloatFlagged++;row.sourceFloatFlagsOr|=flags;}}
   var sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTUniformCandidate"+n.rank+".shader");
   var referenceShader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTUniformReference"+n.rank+".shader");
   Need(sh!=null&&referenceShader!=null&&sh.isSupported&&referenceShader.isSupported&&!ShaderUtil.ShaderHasError(sh)&&!ShaderUtil.ShaderHasError(referenceShader));
-  int count=n.colors.Length+n.floats.Length;Need(sh.passCount==count+1&&referenceShader.passCount==count+1);
-  var row=new UniformRow{ordinal=n.ordinal,rank=n.rank,passCount=count+1};r.uniformRows.Add(row);
-  row.declarationExact=SameDeclaration(sourceShader,sh);Need(row.declarationExact);
+  row.shadersAdmitted=true;r.phase=6514;row.candidatePassCount=sh.passCount;row.referencePassCount=referenceShader.passCount;
+  row.passPopulationExact=sh.passCount==count+1&&referenceShader.passCount==count+1;Need(row.passPopulationExact);
+  r.phase=6515;row.declarationExact=SameDeclaration(sourceShader,sh);Need(row.declarationExact);
   var clone=new Material(original);var reference=new Material(referenceShader);
   var rt=new RenderTexture(1,1,0,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
   var read=new Texture2D(1,1,TextureFormat.RGBAFloat,false,true);
   try{
-   clone.shader=sh;
-   row.cloneStoredExact=AllSavedCheck(clone,all)&&WitnessExact(CaptureWitness(clone,sh,n),n);Need(row.cloneStoredExact);
+   r.phase=6516;clone.shader=sh;
+   row.cloneSavedExact=AllSavedCheck(clone,all);Need(row.cloneSavedExact);
+   r.phase=6517;row.cloneWitnessExact=WitnessExact(CaptureWitness(clone,sh,n),n);
+   row.cloneStoredExact=row.cloneSavedExact&&row.cloneWitnessExact;Need(row.cloneStoredExact);
    int i=0;
    foreach(var slot in n.colors){
-    int idx=sourceShader.FindPropertyIndex(slot.name);
+    r.phase=6518;row.currentProperty=i;int idx=sourceShader.FindPropertyIndex(slot.name);
     Need(idx>=0&&sourceShader.GetPropertyType(idx)==ShaderPropertyType.Color&&sourceShader.GetPropertyFlags(idx)==0);
     string k="_GTRef"+i;int ri=referenceShader.FindPropertyIndex(k);
     Need(ri>=0&&referenceShader.GetPropertyType(ri)==ShaderPropertyType.Color&&referenceShader.GetPropertyFlags(ri)==0);
@@ -390,20 +399,21 @@ public static class P05Rank18Rank20NumericUniformProbe {
     Need(StoredColor(reference,k).SequenceEqual(slot.bits));i++;
    }
    foreach(var slot in n.floats){
-    int idx=sourceShader.FindPropertyIndex(slot.name);
+    r.phase=6519;row.currentProperty=i;int idx=sourceShader.FindPropertyIndex(slot.name);
     Need(idx>=0&&(sourceShader.GetPropertyType(idx)==ShaderPropertyType.Float||sourceShader.GetPropertyType(idx)==ShaderPropertyType.Range)&&sourceShader.GetPropertyFlags(idx)==0);
     string k="_GTRef"+i;reference.SetFloat(k,Float(slot.bits[0]));Need(Bits(reference.GetFloat(k))==slot.bits[0]);i++;
    }
-   Need(i==count&&rt.Create()&&rt.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat&&read.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat);
+   row.referenceInputsExact=i==count;Need(row.referenceInputsExact);r.phase=6520;
+   row.targetExact=rt.Create()&&rt.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat&&read.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat;Need(row.targetExact);
    r.softwareVulkanFloatTarget=true;r.phase=652;
    var expected=new[]{Bits(.25f),Bits(-.5f),Bits(1.25f),Bits(1f)};
    row.controlExact=UniformReadback(clone,0,rt,read).SequenceEqual(expected)&&UniformReadback(reference,0,rt,read).SequenceEqual(expected);Need(row.controlExact);
    for(int j=0;j<count;j++){
-    r.phase=653;var a=UniformReadback(clone,j+1,rt,read);var a2=UniformReadback(clone,j+1,rt,read);
+    r.phase=653;row.currentProperty=j;var a=UniformReadback(clone,j+1,rt,read);var a2=UniformReadback(clone,j+1,rt,read);
     var b=UniformReadback(reference,j+1,rt,read);var b2=UniformReadback(reference,j+1,rt,read);
     row.reads.Add(new UniformRead{ordinal=j,candidate=a,repeatCandidate=a2,reference=b,repeatReference=b2});
    }
-   row.originalUnchanged=original.shader==sourceShader&&MetadataCheck(original,sourceShader,metadata)&&AllSavedCheck(original,all)&&WitnessExact(CaptureWitness(original,sourceShader,n),n);
+   r.phase=654;row.originalUnchanged=original.shader==sourceShader&&MetadataCheck(original,sourceShader,metadata)&&AllSavedCheck(original,all)&&WitnessExact(CaptureWitness(original,sourceShader,n),n);
    Need(row.originalUnchanged);
   }finally{rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(read);UnityEngine.Object.DestroyImmediate(clone);UnityEngine.Object.DestroyImmediate(reference);}
  }

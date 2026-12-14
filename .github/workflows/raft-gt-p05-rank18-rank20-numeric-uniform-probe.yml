@@ -66,7 +66,8 @@ jobs:
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-metadata-persistence-actual-49331328350.json)" = 012b97940c1d3d525e4aeeef7fae7df3e22d34f3 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-metadata-persistence-actual-49331328350.json'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_rank18_rank20_numeric_uniform_probe.py)" = 0dff883fa0c9f9b8c02b26cc89290d30f3f59671 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank18_rank20_numeric_uniform_probe.py'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-metadata-persistence-blocked-49329349784.json)" = 2f098209b947abf255791514fa0dda8087befffc || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-metadata-persistence-blocked-49329349784.json'; exit 1; }
-          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Rank18Rank20NumericUniformProbe.cs)" = fec8274e9704bdc1c6df39999588f041979aa66e || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Rank18Rank20NumericUniformProbe.cs'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-numeric-uniform-probe-blocked-49333870790.json)" = 431e1a10b85b4878c55dfb220cbd2af3b4d2b021 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-numeric-uniform-probe-blocked-49333870790.json'; exit 1; }
+          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Rank18Rank20NumericUniformProbe.cs)" = de12649547aba294dc74ac7d6e9b89cb989a80f8 || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Rank18Rank20NumericUniformProbe.cs'; exit 1; }
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_rank18_rank20_complete_saved_material.py").read_text())'
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_rank18_rank20_numeric_uniform_probe.py").read_text())'
           python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
@@ -467,7 +468,7 @@ jobs:
           q["editor_receipt_present"]=raw is not None
           if raw is not None:
               r=json.loads(raw);q["run_identity_verified"]=r.get("runId")==run
-              phases={0,1,2,3,4,5,11,12,41,42,43,44,45,46,47,48,51,52,53,54,55,61,62,63,64,65,621,622,641,642,6211,6212,6213,6214,6215,6221,6222,6223,6224,6225,6226,6227,6228,6229,6411,643,644,651,652,653}
+              phases={0,1,2,3,4,5,11,12,41,42,43,44,45,46,47,48,51,52,53,54,55,61,62,63,64,65,621,622,641,642,6211,6212,6213,6214,6215,6221,6222,6223,6224,6225,6226,6227,6228,6229,6411,643,644,651,652,653,654,6511,6512,6513,6514,6515,6516,6517,6518,6519,6520}
               assert type(r["phase"]) is int and r["phase"] in phases
               kinds={None,"","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException","NullReferenceException","UnityException","IOException","NotSupportedException","FileNotFoundException","IndexOutOfRangeException","KeyNotFoundException"}
               q["phase"]=r["phase"];q["failure_type"]=r.get("failureType") if r.get("failureType") in kinds else "other"
@@ -530,7 +531,45 @@ jobs:
                           row[k]=s
                       else:row[k]=None
                   q["materials"].append(row)
+              # Keep bounded per-row phase and independently counted private readback comparisons even if later row fails.
+              declared=json.loads(read(root,"GTPrivate/numeric-input.json",1024*1024))["materials"]
+              assert type(r["uniformRows"]) is list and len(r["uniformRows"])<=len(r["materials"])<=2
+              q["uniform_rows"]=[]
+              for i,u in enumerate(r["uniformRows"]):
+                  n=declared[i];m=r["materials"][i];limit=len(n["colors"])+len(n["floats"])
+                  assert u["ordinal"]==i and u["rank"]==[18,20][i] and u["passCount"]==limit+1
+                  row=dict(ordinal=i,rank=u["rank"],expected_properties=limit)
+                  for k in ("deviceAdmitted","formatAdmitted","shadersAdmitted","passPopulationExact","declarationExact","cloneSavedExact","cloneWitnessExact","cloneStoredExact","referenceInputsExact","targetExact","originalUnchanged","controlExact"):
+                      assert type(u[k]) is bool
+                      row[k]=u[k]
+                  for k,lo,hi in (("candidatePassCount",-1,64),("referencePassCount",-1,64),("currentProperty",-1,limit-1),("sourceColorFlagged",0,len(n["colors"])),("sourceFloatFlagged",0,len(n["floats"])),("sourceFloatFlagsOr",0,65535)):
+                      assert type(u[k]) is int and lo<=u[k]<=hi
+                      row[k]=u[k]
+                  assert type(u["reads"]) is list and len(u["reads"])<=limit
+                  row["completed_properties"]=len(u["reads"])
+                  counts=dict(lanes=0,source_exact=0,getter_exact=0,reference_exact=0,candidate_repeat_exact=0,reference_repeat_exact=0)
+                  if u["reads"]:
+                      assert row["controlExact"] and row["cloneStoredExact"] and row["targetExact"] and m["referenceAfter"]
+                      witness=m["rawAfter"]
+                      items=[(x["bits"],y["candidateColor"],4) for x,y in zip(n["colors"],witness["colors"],strict=True)]
+                      items += [(x["bits"],[y],1) for x,y in zip(n["floats"],witness["floatBits"],strict=True)]
+                      for j,v in enumerate(u["reads"]):
+                          assert v["ordinal"]==j
+                          for k in ("candidate","repeatCandidate","reference","repeatReference"):
+                              assert type(v[k]) is list and len(v[k])==4 and all(type(x) is int and -2**31<=x<2**31 for x in v[k])
+                          source,getter,width=items[j];a=v["candidate"];b=v["reference"]
+                          assert len(source)==len(getter)==width
+                          for k in range(width):
+                              counts["lanes"]+=1
+                              counts["source_exact"]+=int(a[k]==source[k])
+                              counts["getter_exact"]+=int(a[k]==getter[k])
+                              counts["reference_exact"]+=int(a[k]==b[k])
+                              counts["candidate_repeat_exact"]+=int(a[k]==v["repeatCandidate"][k])
+                              counts["reference_repeat_exact"]+=int(b[k]==v["repeatReference"][k])
+                  assert counts["lanes"]<=21 and all(0<=x<=counts["lanes"] for x in counts.values())
+                  row["readback_counts"]=counts;q["uniform_rows"].append(row)
               if q["complete"]:
+                  assert len(q["uniform_rows"])==2 and all(u["completed_properties"]==u["expected_properties"] for u in q["uniform_rows"])
                   assert q["phase"]==0 and q["run_identity_verified"] and q["privateGuard"] and q["texture_rows"]==4 and len(q["materials"])==2 and q["colorControls"]
                   assert q["materialsComplete"] and q["rawPersistenceComplete"] and q["allSavedComplete"] and q["texturesUnchangedDuringBinding"] and q["metadataComplete"] and q["uniformProbeComplete"] and q["softwareVulkanFloatTarget"]
                   assert all(m["metadataBeforeSave"] and m["metadataAfterReload"] for m in q["materials"])
