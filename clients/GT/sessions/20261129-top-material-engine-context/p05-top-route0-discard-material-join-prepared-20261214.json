@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_ROUTE0_DISCARD_MATERIAL_JOIN",
+  "base": "770aa2b5a38893f3ac6460c995b4cc3f1295b004",
+  "prior_run": 49373647199,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-unity-fragment-descriptor-actual-49373647199.json",
+  "prior_receipt_blob": "ed179bac3187ae68e4cb1dc2e7735d0c01128162",
+  "prior_kill_run": 49371626891,
+  "prior_property_run": 49093056883,
+  "script": "scripts/gt_p05_top_route0_discard_material_join.py",
+  "script_blob": "b8e9c59ce76cacd43d09cdcd246e47091971550e",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-discard-material-join.yml",
+  "workflow_blob": "dbfc60c27140a686f6e8338a54d93cf9510d5403",
+  "pins": 145,
+  "scope": "Exact prior property-stage replay of three source Materials and original 50 stage records; exact nonprojected ForwardBase route0 pair, fixed shader and host fragment module hashes, prior kill-frontier aggregate. Privately trace direct kill predicate to one sampled image, one sampler, uniform access-chain member names and source parameter metadata; classify exact/unresolved symbol and member joins and saved source texture null/bound and numeric zero/nonzero/unsaved classes across three Materials. Source-only; no guessed defaults, private identifiers, values, source payload, runtime binding, executed discard, visual repair, Unity/full export/player/device/game/production/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
