@@ -1,0 +1,431 @@
+{
+  "run_id": 49213577888,
+  "job_id": 151398704865,
+  "head_sha": "2e2ddc1d75d19bc2ff221b313ed724acc392ca04",
+  "workflow_blob": "1b9108502882677c71828fba7060396c946c8ae8",
+  "conclusion": "success",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    }
+  ],
+  "receipt": {
+    "admitted": true,
+    "android_runtime": false,
+    "clone_only": true,
+    "complete_exact": true,
+    "details_exact": true,
+    "editor_exit_zero": true,
+    "editor_only": true,
+    "fixture_only": true,
+    "observed_controls": 10,
+    "ordered_controls_exact": true,
+    "original_game": false,
+    "original_mask_causality_confirmed": false,
+    "original_menu_repair_verified": false,
+    "package_exact": true,
+    "run_id": "49213577888-1",
+    "white_mesh_repair_verified": false
+  },
+  "markers": {
+    "RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS": [
+      {
+        "cause_confirmed": false,
+        "compiler_error_codes": {},
+        "editor_entered": true,
+        "editor_log_present": true,
+        "exception_type_counts": {},
+        "exit_code": 0,
+        "game_runtime": false,
+        "known_gate_failure_counts": {},
+        "last_expected_checkpoint": "ENTRY",
+        "observed_signal_counts": {
+          "asset_import_signal": 926,
+          "domain_reload_signal": 3,
+          "script_compile_signal": 5
+        },
+        "oversized_line_count": 0,
+        "run_bound_checkpoint_counts": {
+          "ENTRY": 1
+        },
+        "run_id": "49213577888-1",
+        "scene_census": [],
+        "scene_failure_counts": {},
+        "sdk_transitions": [],
+        "unknown_gate_count": 0,
+        "white_mesh_repair_verified": false,
+        "wrong_run_marker_count": 0
+      }
+    ],
+    "RAFT_MASK_PREFLIGHT_DIAGNOSTIC": [
+      {
+        "compiler_locations": [],
+        "details": [
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "MASK_EXCLUDES_BOTH",
+            "click": [
+              0,
+              1,
+              0
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              0,
+              1,
+              0
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              0,
+              2,
+              0
+            ],
+            "total_point": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "MASK_PRESERVES_MOUSE",
+            "click": [
+              0,
+              1,
+              0
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              0,
+              1,
+              0
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              1,
+              2,
+              1
+            ],
+            "total_point": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "MOUSE_UNCHANGED",
+            "click": [
+              1,
+              1,
+              1
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              1,
+              1,
+              1
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              1,
+              2,
+              1
+            ],
+            "total_point": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "MASK_ALREADY_TOUCH",
+            "click": [
+              1,
+              1,
+              1
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              1,
+              1,
+              1
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              1,
+              2,
+              1
+            ],
+            "total_point": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "EXACT_DEVICE_EXCLUDED",
+            "click": [
+              0,
+              0,
+              0
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              0,
+              0,
+              0
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              1,
+              2,
+              1
+            ],
+            "total_point": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "ACTION_MASK_REMAINS",
+            "click": [
+              0,
+              0,
+              0
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              0,
+              0,
+              0
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              1,
+              1,
+              1
+            ],
+            "total_point": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "MAP_MASK_REMAINS",
+            "click": [
+              0,
+              0,
+              0
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              0,
+              0,
+              0
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              1,
+              1,
+              1
+            ],
+            "total_point": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "admitted": true,
+            "baseline": true,
+            "case": "OVERRIDE_PRESERVED",
+            "click": [
+              0,
+              0,
+              0
+            ],
+            "disabled_clone": true,
+            "no_loss": true,
+            "original_unchanged": true,
+            "point": [
+              0,
+              0,
+              0
+            ],
+            "restored": true,
+            "status": "OBSERVED",
+            "total_click": [
+              1,
+              2,
+              1
+            ],
+            "total_point": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "admitted": false,
+            "baseline": false,
+            "case": "NO_ASSET_MASK",
+            "click": [
+              0,
+              0,
+              0
+            ],
+            "disabled_clone": false,
+            "no_loss": false,
+            "original_unchanged": false,
+            "point": [
+              0,
+              0,
+              0
+            ],
+            "restored": false,
+            "status": "NO_ASSET_MASK",
+            "total_click": [
+              0,
+              0,
+              0
+            ],
+            "total_point": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "admitted": false,
+            "baseline": false,
+            "case": "DISABLED_ORIGINAL",
+            "click": [
+              0,
+              0,
+              0
+            ],
+            "disabled_clone": false,
+            "no_loss": false,
+            "original_unchanged": false,
+            "point": [
+              0,
+              0,
+              0
+            ],
+            "restored": false,
+            "status": "NOT_EXACT_SOURCE",
+            "total_click": [
+              0,
+              0,
+              0
+            ],
+            "total_point": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "fixture_only": true,
+        "malformed": 0,
+        "raw_log_exported": false,
+        "run_id": "49213577888-1"
+      }
+    ],
+    "RAFT_MASK_PREFLIGHT_RECEIPT": [
+      {
+        "admitted": true,
+        "android_runtime": false,
+        "clone_only": true,
+        "complete_exact": true,
+        "details_exact": true,
+        "editor_exit_zero": true,
+        "editor_only": true,
+        "fixture_only": true,
+        "observed_controls": 10,
+        "ordered_controls_exact": true,
+        "original_game": false,
+        "original_mask_causality_confirmed": false,
+        "original_menu_repair_verified": false,
+        "package_exact": true,
+        "run_id": "49213577888-1",
+        "white_mesh_repair_verified": false
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16717313789,
+    "size_bytes": 1414,
+    "digest": "sha256:2b3c4860e268766eaece8deb2881a3de868410341aab1fb7433bea5221ab65d0",
+    "archive_opened": false
+  },
+  "cleanup_pass": true,
+  "actual_original_mask_causality_confirmed": false,
+  "original_menu_repair_verified": false,
+  "white_mesh_repair_verified": false
+}
