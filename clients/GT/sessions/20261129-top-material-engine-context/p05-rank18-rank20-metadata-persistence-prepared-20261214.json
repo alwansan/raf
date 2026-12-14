@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_METADATA_PERSISTENCE",
+  "base": "9461177441684d860d55a735b7b265aaaaf3f0cb",
+  "prior_raw_persistence_run": 49327280268,
+  "prior_metadata_source_run": 49320631193,
+  "raw_receipt_blob": "4e5a53a455b97374139699c8367cf6e03f79a61a",
+  "metadata_receipt_blob": "f18a0a7eb94c0aa0e515888d4cb8510b7829f6c4",
+  "script": "scripts/gt_p05_rank18_rank20_metadata_persistence.py",
+  "script_blob": "99ad5d96c4688fdb551882e8015e92b042d384cf",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20MetadataPersistence.cs",
+  "editor_blob": "b8b418a681ecb90d30d8d2b111a964b89218c958",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-metadata-persistence.yml",
+  "workflow_blob": "0d3b8af62a599e538168d86d3233769065394eae",
+  "pins": 238,
+  "scope": "Capture admitted metadata from exact original private Material tree used by numeric/keyword/TexEnv source replay; one custom queue and one default raw sentinel, original lightmap flags/instancing/double-sided GI and empty override maps, exact Unity API and serialized before/after, independent 10 YAML fields. Preserve exact prior 65 source numeric bits, 47 entries, 5 TexEnv, 46 mips, generated identities and authored reference getter witness; old strict source API gate remains false. No inferred original runtime queue, variant, texture-stack contents or gameplay result. Counts only.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
