@@ -56,7 +56,9 @@ jobs:
           test "$(git hash-object android-port/Runtime/Platform/AndroidTouchPointer.cs)" = a7ec3b2951c6f6796f2724bab3150bc5a55cef3f
           test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$n/binding_gate.py" --self-test)" = 'RAFT_ORIGINAL_BINDING_SELF_TEST cases=18'
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$n/continuous_runtime.py" self-test
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/$d" python3 -B "$n/private_original_continuous_audit.py" --self-test
+          t="$p/touch-menu/original-input-system-traffic"
+          test "$(git hash-object "$t/traffic_gate.py")" = 885c8b4142d54b8a46ebfcda88b19270a470a984
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/$d:$GITHUB_WORKSPACE/$t" python3 -B "$n/private_original_continuous_audit.py" --self-test
           python3 -B "$n/stage_router_probe.py" --self-test android-port/Runtime/Platform/AndroidTouchPointer.cs
           python3 -B "$p/editor_diagnostics.py" --self-test
           bash -n "$p/private_canary_editor.sh"
