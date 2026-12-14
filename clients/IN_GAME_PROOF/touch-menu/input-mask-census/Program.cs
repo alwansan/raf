@@ -20,7 +20,7 @@ static class Program
         .Where(f=>f.FieldType==typeof(OpCode)).Select(f=>(OpCode)f.GetValue(null)!)
         .GroupBy(o=>unchecked((ushort)o.Value)).ToDictionary(g=>g.Key,g=>g.First());
     static readonly string[] Keys={"asset_mask_set","map_mask_set","action_mask_set","asset_mask_get","map_mask_get","action_mask_get",
-        "asset_devices_set","map_devices_set","mask_factory","player_scheme_switch","player_scheme_auto_switch_set",
+        "asset_devices_set","map_devices_set","collection_mask_set","collection_mask_get","collection_devices_set","mask_factory","player_scheme_switch","player_scheme_auto_switch_set",
         "player_actions_set","input_user_scheme_activate","input_user_actions_associate","input_user_pair_device",
         "ui_asset_set","ui_point_set","ui_click_set","binding_override","binding_enable_disable"};
     static void Need(bool b){if(!b)throw new InvalidDataException();}
@@ -36,6 +36,9 @@ static class Program
             (Ns+".InputAction","get_bindingMask")=>"action_mask_get",
             (Ns+".InputActionAsset","set_devices")=>"asset_devices_set",
             (Ns+".InputActionMap","set_devices")=>"map_devices_set",
+            (Ns+".IInputActionCollection" or Ns+".IInputActionCollection2","set_bindingMask")=>"collection_mask_set",
+            (Ns+".IInputActionCollection" or Ns+".IInputActionCollection2","get_bindingMask")=>"collection_mask_get",
+            (Ns+".IInputActionCollection" or Ns+".IInputActionCollection2","set_devices")=>"collection_devices_set",
             (Ns+".InputBinding","MaskByGroup" or "MaskByGroups" or "MaskByAction" or "MaskByPath")=>"mask_factory",
             (Ns+".PlayerInput","SwitchCurrentControlScheme")=>"player_scheme_switch",
             (Ns+".PlayerInput","set_neverAutoSwitchControlSchemes" or "set_defaultControlScheme")=>"player_scheme_auto_switch_set",
@@ -133,8 +136,11 @@ static class Program
         public int unresolved_member_references {get;set;}
         public int methods_with_asset_mask_and_scheme_reference {get;set;}
         public int methods_with_asset_mask_and_mask_factory {get;set;}
+        public int methods_with_collection_mask_and_mask_factory {get;set;}
         public Dictionary<string,int> sites {get;set;}=Keys.ToDictionary(k=>k,k=>0);
         public Dictionary<string,int> methods {get;set;}=Keys.ToDictionary(k=>k,k=>0);
+        public Dictionary<string,int> collection_mask_writer_method_provider {get;set;}=
+            new[]{"PLAYER_INPUT","INPUT_USER","ACTION_ASSET","ACTION_MAP","ACTION","UI_MODULE","OTHER"}.ToDictionary(k=>k,k=>0);
         public Dictionary<string,int> asset_mask_writer_method_provider {get;set;}=
             new[]{"PLAYER_INPUT","INPUT_USER","ACTION_ASSET","ACTION_MAP","ACTION","UI_MODULE","OTHER"}.ToDictionary(k=>k,k=>0);
     }
@@ -165,6 +171,12 @@ static class Program
                 q.sites[cat]++;seen.Add(cat);
             }
             foreach(var k in seen)q.methods[k]++;
+            if(seen.Contains("collection_mask_set"))
+            {
+                var own=Type(r,d.GetDeclaringType(),self);
+                q.collection_mask_writer_method_provider[Provider(own.owner)]++;
+                if(seen.Contains("mask_factory"))q.methods_with_collection_mask_and_mask_factory++;
+            }
             if(seen.Contains("asset_mask_set"))
             {
                 var own=Type(r,d.GetDeclaringType(),self);
@@ -180,9 +192,9 @@ static class Program
     {
         var self=typeof(Program).Assembly;
         var q=Scan(self.Location,self.GetName().Name!,true);
-        foreach(var k in new[]{"asset_mask_set","asset_mask_get","map_mask_set","action_mask_set","mask_factory","player_scheme_switch","input_user_scheme_activate","ui_asset_set","ui_point_set","ui_click_set"})
+        foreach(var k in new[]{"asset_mask_set","asset_mask_get","map_mask_set","action_mask_set","mask_factory","player_scheme_switch","input_user_scheme_activate","ui_asset_set","ui_point_set","ui_click_set","collection_mask_set","collection_mask_get","collection_devices_set"})
             Need(q.sites[k]==1&&q.methods[k]==1);
-        Need(q.methods_with_asset_mask_and_scheme_reference==1&&q.methods_with_asset_mask_and_mask_factory==1&&q.asset_mask_writer_method_provider["OTHER"]==1);
+        Need(q.methods_with_asset_mask_and_scheme_reference==1&&q.methods_with_asset_mask_and_mask_factory==1&&q.asset_mask_writer_method_provider["OTHER"]==1&&q.collection_mask_writer_method_provider["OTHER"]==1&&q.methods_with_collection_mask_and_mask_factory==1);
         Need(Category("Other.InputActionAsset","set_bindingMask")==null);
         Need(!CallTokens(new byte[]{0x00,0x2a}).Any());
         bool refused=false;try{CallTokens(new byte[]{0xfe}).ToList();}catch(InvalidDataException){refused=true;}Need(refused);
@@ -215,10 +227,10 @@ static class Program
 static class AuthoredFixture
 {
     public static void Sites(UnityEngine.InputSystem.InputActionAsset a,UnityEngine.InputSystem.InputActionMap m,UnityEngine.InputSystem.InputAction x,
-        UnityEngine.InputSystem.PlayerInput p,UnityEngine.InputSystem.Users.InputUser u,UnityEngine.InputSystem.UI.InputSystemUIInputModule ui)
+        UnityEngine.InputSystem.PlayerInput p,UnityEngine.InputSystem.Users.InputUser u,UnityEngine.InputSystem.UI.InputSystemUIInputModule ui,UnityEngine.InputSystem.IInputActionCollection col)
     {
         a.bindingMask=UnityEngine.InputSystem.InputBinding.MaskByGroup("test");
-        _=a.bindingMask;
+        _=a.bindingMask;col.bindingMask=1;_=col.bindingMask;col.devices=1;
         m.bindingMask=1;x.bindingMask=1;p.SwitchCurrentControlScheme("test");u.ActivateControlScheme("test");
         ui.actionsAsset=a;ui.point=x;ui.leftClick=x;
         _=new Other.InputActionAsset(); // unrelated type must not be counted
@@ -226,6 +238,7 @@ static class AuthoredFixture
 }
 namespace UnityEngine.InputSystem
 {
+    interface IInputActionCollection {int bindingMask{get;set;} int devices{get;set;}}
     class InputActionAsset {public int bindingMask{get;set;}}
     class InputActionMap {public int bindingMask{get;set;}}
     class InputAction {public int bindingMask{get;set;}}
