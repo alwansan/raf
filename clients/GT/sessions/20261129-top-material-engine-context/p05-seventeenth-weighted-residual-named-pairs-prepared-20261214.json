@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_SEVENTEENTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "base": "6d1f217e6253939ff744f57461d6e084e0a8a2a1",
+  "prior_translation_run": 49200200002,
+  "prior_receipt_blob": "4f1d80f23e2f416987a02c5e6dc2f280fd026f27",
+  "helper_pins": 57,
+  "expected": {
+    "rank": 17,
+    "source_materials": 2,
+    "scene_slots": 1,
+    "all_owner_slots": 18,
+    "source_unique_programs": 58,
+    "source_stage_records": 74,
+    "parameter_blobs": 38,
+    "exact_pairs": 33,
+    "projected_pairs": 8,
+    "entrypoints": 82
+  },
+  "scope": "Exact replay of 58 private program identities and 38 parameter blobs; 33 exact and 8 candidate-only projected pairs, name/resource/constant-buffer joins and independent Vulkan entrypoint checks, negative wrong population and wrong-byte controls; no original missing fragment recovery, runtime stage sharing or production. Signed Ubuntu-only apt.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
