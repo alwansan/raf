@@ -1,0 +1,142 @@
+name: RAFT independent original static input action literal path census
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-input-path-literal-census.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-input-path-literal-census-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  census:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Admit exact prior receipts before any original binary acquisition
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/actual-input-eligibility-49261403958-1.json")" = 4f59ad89f9fc6a53e660d9db438f60c7b7cd2b1f
+          test "$(git hash-object "$p/mask-writer-census-49257879287-1.json")" = 11e0a58ea9643a3d81b43962cdb22f41656ba3ba
+          test "$(git hash-object "$p/touch-menu/input-path-literal-census/Program.cs")" = 4f64715b46b47d0b6dce5c0a4739601a81b20b3d
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'actual-input-eligibility-49261403958-1.json').read_text())
+          assert q['run_id']==49261403958 and q['conclusion']=='success'
+          t,m=q['markers']['RAFT_INDEPENDENT_ORIGINAL_ELIGIBILITY_RUNTIME']
+          assert t['eligibility_history_admitted'] and t['paired_eligibility_admitted'] and t['outcome']=='EXPECTED_PATH_CANDIDATE_ABSENT'
+          assert len(t['device_rows'])==2 and all(x['bindings']==2 and x['candidate_controls']==x['candidate_bindings']==x['overrides']==x['empty_paths']==0 for x in t['device_rows'])
+          assert t['each_action_has_one_exact_associated_paired_matching_scheme_user'] and not t['both_grouped_candidates_excluded_by_public_mask_match']
+          assert not q['interpretation']['live_input_repair_verified']
+          print('RAFT_PATH_LITERAL_PRIOR exact_expected_controls_absent=true no_mask_causality=true no_live_repair=true')
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile and run authored scanner controls before original binary acquisition
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/path-literal-census-private"
+          mkdir -m 700 "$d" "$RUNNER_TEMP/path-literal-census-safe"
+          cp clients/IN_GAME_PROOF/touch-menu/input-path-literal-census/Program.cs "$d/Program.cs"
+          cat > "$d/Census.csproj" <<'XML'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net9.0</TargetFramework>
+              <Nullable>enable</Nullable>
+              <AssemblyName>RaftMaskCensus</AssemblyName>
+              <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+            </PropertyGroup>
+          </Project>
+          XML
+          dotnet build "$d/Census.csproj" -c Release -o "$d/out" --nologo > "$d/compile.log" 2>&1 || {
+            python3 - "$d/compile.log" <<'PY'
+          import re,sys,json
+          from pathlib import Path
+          s=Path(sys.argv[1]).read_text(errors='replace')
+          q=sorted(set(re.findall(r'Program\.cs\(([0-9]+),([0-9]+)\): error (CS[0-9]{4})',s)))
+          print('RAFT_PATH_LITERAL_COMPILER '+json.dumps([dict(line=int(l),column=int(c),code=e) for l,c,e in q[:32]]))
+          PY
+            exit 1
+          }
+          test "$(dotnet "$d/out/RaftMaskCensus.dll" --self-test)" = 'RAFT_PATH_LITERAL_SELF_TEST passed=true authored_fixture_only=true'
+          echo 'RAFT_PATH_LITERAL_SELF_TEST passed=true authored_fixture_only=true'
+      - name: Checkout only original managed assemblies under existing permissions
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: path-literal-original-private
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Raft/Raft_Data/Managed
+      - name: Read original IL string literals and publish only fixed path-category counters
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/path-literal-census-private"
+          o="$GITHUB_WORKSPACE/path-literal-original-private/Raft/Raft_Data/Managed"
+          test -f "$o/Assembly-CSharp.dll"
+          test "$(git -C path-literal-original-private rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C path-literal-original-private diff --quiet HEAD -- Raft/Raft_Data/Managed
+          timeout 180s dotnet "$d/out/RaftMaskCensus.dll" "$WM01_LAYOUT_RUN_ID" "$o/Assembly-CSharp.dll" "$o/Unity.InputSystem.dll" > "$d/result.txt" || {
+            echo 'RAFT_PATH_LITERAL_CENSUS_UNAVAILABLE safe_failure=true'
+            exit 1
+          }
+          python3 -B - "$d/result.txt" "$RUNNER_TEMP/path-literal-census-safe/census.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          s=Path(sys.argv[1]).read_text()
+          prefix='RAFT_INPUT_PATH_LITERAL_CENSUS '
+          assert len(s)<24000 and len(s.splitlines())==1 and s.startswith(prefix)
+          q=json.loads(s[len(prefix):])
+          assert q['run_id']==os.environ['WM01_LAYOUT_RUN_ID'] and q['status']=='AUTHENTIC_ORIGINAL_STATIC_INPUT_LITERAL_CENSUS'
+          assert q['original_sha_verified'] and q['method_referenced_user_strings_only'] and q['lexical_path_categories_only']
+          assert not any(q[k] for k in ('live_action_asset_identity_verified','serialized_scene_assets_scanned','all_binding_paths_recovered','live_input_repair_verified','original_menu_repair_verified','white_mesh_repair_verified','original_identifiers_or_code_exported','original_dll_executed'))
+          cats=set('TOUCH_PRIMARY TOUCH_WILDCARD TOUCH_TOP_LEVEL TOUCH_OTHER POINTER_TOP_LEVEL POINTER_OTHER MOUSE PEN GAMEPAD KEYBOARD OTHER_LAYOUT OTHER_PATH EMPTY'.split())
+          expected=set('method_bodies string_instructions distinct_string_handles json_shape_candidates input_action_json_literals maps conventional_point_click_maps conventional_pair_maps_with_two_bindings_each pair_maps_with_zero_lexical_touch_or_pointer_paths pair_maps_with_any_lexical_touch_or_pointer_paths point click'.split())
+          for r in (q['original_game_assembly'],q['original_input_system_provider']):
+              if r is None:continue
+              assert set(r)==expected
+              assert all(type(v) is int and 0<=v<=5000000 for k,v in r.items() if k not in ('point','click'))
+              assert 0<r['method_bodies']<=150000
+              assert r['input_action_json_literals']<=r['json_shape_candidates']<=r['distinct_string_handles']<=r['string_instructions']
+              assert r['conventional_pair_maps_with_two_bindings_each']<=r['conventional_point_click_maps']<=r['maps']
+              assert r['pair_maps_with_zero_lexical_touch_or_pointer_paths']+r['pair_maps_with_any_lexical_touch_or_pointer_paths']==r['conventional_point_click_maps']
+              for role in ('point','click'):
+                  v=r[role]
+                  assert set(v)=={'actions','bindings','group_bearing','composite_or_part','path_categories'}
+                  assert set(v['path_categories'])==cats
+                  assert all(type(n) is int and 0<=n<=5000000 for n in v['path_categories'].values())
+                  assert all(type(v[k]) is int and 0<=v[k]<=5000000 for k in ('actions','bindings','group_bearing','composite_or_part'))
+                  assert v['actions']==r['conventional_point_click_maps'] and sum(v['path_categories'].values())==v['bindings']
+                  assert max(v['group_bearing'],v['composite_or_part'])<=v['bindings']
+          Path(sys.argv[2]).write_text(json.dumps(q,sort_keys=True)+'\n')
+          print(prefix+json.dumps(q,sort_keys=True))
+          PY
+      - name: Publish bounded static census only
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-independent-path-literal-census-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/path-literal-census-safe/census.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove private original assemblies and scanner scratch
+        if: always()
+        run: rm -rf path-literal-original-private "$RUNNER_TEMP/path-literal-census-private" "$RUNNER_TEMP/path-literal-census-safe"
