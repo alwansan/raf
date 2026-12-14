@@ -1,0 +1,619 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_VARYING_UNITY_VERIFY_RETRY",
+  "run": 49184470751,
+  "job": 151304761477,
+  "head": "40c7f6a4d3aab608a02347825b1b7bfea6652e82",
+  "conclusion": "success",
+  "artifact": 16705851904,
+  "artifact_zip_bytes": 2267,
+  "artifact_sha256": "58f60ef8651fcbd7bf1dd4d2ed87a930a6a5583f2fea22eabeff464e8eab746b",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49184470904,
+  "plan_run": 49184470730,
+  "observed": {
+    "XAPK": false,
+    "actual_fragment_execution_verified": false,
+    "actual_runtime_route_verified": false,
+    "actual_unity_emitted_two_route_type_repair_verified": true,
+    "actual_visibility_verified": false,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "compiled": true,
+        "errors": 0,
+        "forwardbase": [
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 0,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 1,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": false,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 1,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 2,
+            "type_match_combinations": 0,
+            "type_mismatch_combinations": 1,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 3,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 4,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": false,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 1,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 5,
+            "type_match_combinations": 0,
+            "type_mismatch_combinations": 1,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 6,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 7,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 8,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 9,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 10,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 11,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 12,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 13,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 14,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 15,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          }
+        ],
+        "full_native_route_population": true,
+        "passes": [
+          {
+            "combined_fragment_table": true,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "paired_both": 8,
+            "pass_index": 0,
+            "projected_both": 8,
+            "rows_without_execution_model": [
+              0,
+              0
+            ],
+            "serialized_rows": [
+              48,
+              48
+            ]
+          },
+          {
+            "combined_fragment_table": true,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "paired_both": 5,
+            "pass_index": 1,
+            "projected_both": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ],
+            "serialized_rows": [
+              15,
+              15
+            ]
+          },
+          {
+            "combined_fragment_table": true,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "paired_both": 8,
+            "pass_index": 2,
+            "projected_both": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ],
+            "serialized_rows": [
+              24,
+              24
+            ]
+          }
+        ]
+      },
+      {
+        "arm": 1,
+        "compiled": true,
+        "errors": 0,
+        "forwardbase": [
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 0,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 1,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 2,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 3,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 4,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 5,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 6,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 7,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 8,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 9,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 10,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 11,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 12,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": false,
+            "route_ordinal": 13,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 14,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          },
+          {
+            "all_combinations_complete_type_match": true,
+            "complete_combinations": 1,
+            "fragment_module_count": 1,
+            "interpolation_difference_combinations": 0,
+            "pair_combinations": 1,
+            "projected": true,
+            "route_ordinal": 15,
+            "type_match_combinations": 1,
+            "type_mismatch_combinations": 0,
+            "unresolved_combinations": 0,
+            "vertex_module_count": 1
+          }
+        ],
+        "full_native_route_population": true,
+        "passes": [
+          {
+            "combined_fragment_table": true,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "paired_both": 8,
+            "pass_index": 0,
+            "projected_both": 8,
+            "rows_without_execution_model": [
+              0,
+              0
+            ],
+            "serialized_rows": [
+              48,
+              48
+            ]
+          },
+          {
+            "combined_fragment_table": true,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "paired_both": 5,
+            "pass_index": 1,
+            "projected_both": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ],
+            "serialized_rows": [
+              15,
+              15
+            ]
+          },
+          {
+            "combined_fragment_table": true,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "paired_both": 8,
+            "pass_index": 2,
+            "projected_both": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ],
+            "serialized_rows": [
+              24,
+              24
+            ]
+          }
+        ]
+      }
+    ],
+    "baseline_mismatch_route_ordinals": [
+      2,
+      5
+    ],
+    "both_full_native_route_population": true,
+    "corrected_route_ordinals": [
+      2,
+      5
+    ],
+    "device": false,
+    "exact_failed_stage_replay": true,
+    "game": false,
+    "original_runtime_cause_verified": false,
+    "path_precedence_regression_control": true,
+    "pinned_candidate_compiled": true,
+    "prior_failed_run": 49182331276,
+    "prior_retry_failed_run": 49183385071,
+    "production": false,
+    "regressed_route_ordinals": [],
+    "rgb_value_equivalence_verified": false,
+    "source_stage": {
+      "XAPK": false,
+      "attribute_only_delta_except_diagnostic_name": true,
+      "changed_forwardbase_route_ordinals": [
+        2,
+        5
+      ],
+      "device": false,
+      "exact_host_witness_replay": true,
+      "expected_routes": [
+        16,
+        5,
+        8
+      ],
+      "game": false,
+      "identical_native_keyword_routes": true,
+      "prior_pin_run": 49181369434,
+      "production": false,
+      "request_sha256": "0d3d3c495486984a446e13deb6e0a94a207bdb09af1512ebcacb437f9039b509",
+      "shader_sha256": [
+        "8bad5496554042ee83a14d59baadfc0fb74c4d5159c60d7167d67bd5a64374e5",
+        "2618af191bb3cde4220c8e5320bba99ea61cbf925f67215b359ddb7f239beb25"
+      ],
+      "status": "STAGED_P05_TOP_VARYING_UNITY_WITNESS",
+      "unchanged_forwardbase_routes": 14,
+      "unchanged_other_pass_routes": 13
+    },
+    "stable_decoder_replay_each_compiled_arm": true,
+    "status": "OBSERVED_P05_TOP_VARYING_UNITY_VERIFY_RETRY",
+    "unity_version": "2021.3.45f2",
+    "untouched_common_module_entries": 54,
+    "untouched_debug_stripped_module_sets_equal": 54,
+    "untouched_expected_module_entries": 54
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_MESH_VARYING_DRAW",
+  "base": "40c7f6a4d3aab608a02347825b1b7bfea6652e82",
+  "prior_unity_run": 49184470751,
+  "prior_unity_receipt_blob": "251daa281c382739d289349322ae2dd45b8eb106",
+  "prior_mesh_discard_run": 49161164139,
+  "prior_mesh_receipt_blob": "3b0272c5400403abaf2c30f25d53ebaeb56f4539",
+  "helper_pins": 131,
+  "scope": "Exact verified Android candidate replay and original Mesh/Material geometry join from one private source export, no player or production output. Before export extract exact two affected source bodies, reverse check attribute-only delta, fixed route host interface preflight. Original and pinned native neutral-state A/B plus fixed-source-body A/B for ordinals 2 and 5. Three same authored views, two different clear colors, repeated readbacks and dummy/source vertex/reference controls. Independently classify RGB union and changed pixels, no actual native route/fragment invocation/Android game proof. Private inputs and readbacks scrubbed.",
+  "expected": {
+    "views": 3,
+    "backgrounds": 2,
+    "readbacks": 114,
+    "fixed_route_ordinals": [
+      2,
+      5
+    ],
+    "staged_file_count": 28
+  },
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

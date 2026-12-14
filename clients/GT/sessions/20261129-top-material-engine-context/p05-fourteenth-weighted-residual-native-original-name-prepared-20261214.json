@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_FOURTEENTH_NATIVE_ORIGINAL_NAME",
+  "base": "40c7f6a4d3aab608a02347825b1b7bfea6652e82",
+  "prior_named_pairs_run": 49184470806,
+  "prior_receipt_blob": "97bf291b7261c79949750d1471610fd91f2a3692",
+  "expected": {
+    "rank": 14,
+    "source_stage_slots": 70,
+    "source_unique_programs": 55,
+    "exact_pairs": 31,
+    "projected_pairs": 8,
+    "native_routes": [
+      16,
+      13,
+      8,
+      2
+    ],
+    "route_stage_entries": 78
+  },
+  "helper_pins": 89,
+  "scope": "Original-name native versus explicit control, same source bodies. ShadowCaster has two source routes only; admit exact public mask or authenticated common UNITY_PASS_SHADOWCASTER bit, skip only public shadow modes absent from all source keys, do not guess additional lattice filtering. Classify actual Unity compile and emitted route parity without assuming success. No player, full production export or runtime proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
