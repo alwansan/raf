@@ -188,6 +188,38 @@ jobs:
           test "$(git hash-object "$v/private_editor_heartbeat_selftest.py")" = dce6dd03f255f5f2a0196bb2c1c3d8fc6fc6bb50
           test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/private_native_editor.sh)" = 717481d5a57b3dc8e4f6c5edcc3b5d30f92c7222
           python3 -B "$v/private_editor_heartbeat_selftest.py"
+      - name: Admit exact shared guest host preflight before original acquisition
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          v="$p/touch-menu/input-path-resolution"
+          test "$(git hash-object "$p/guest-host-preflight-49412116031-1.json")" = 7c337c2af7817405d0ef7784bc804fad9e4211ab
+          test "$(git hash-object "$v/prepare_guest_host.sh")" = adb2f151dbe24c7764307935342340ed6586965d
+          test "$(git hash-object "$v/private_guest_continuous_shared.sh")" = b2cf1c0111f5e9fd9573e5fe0f89499f0103648c
+          test "$(git hash-object "$v/run_comparison_shared.sh")" = 5d0069f711c5b1162e3e9ce3a54eecc4facba02e
+          for f in prepare_guest_host.sh private_guest_continuous_shared.sh run_comparison_shared.sh; do bash -n "$v/$f"; done
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          q=json.loads((p/'guest-host-preflight-49412116031-1.json').read_text())
+          assert (q['run_id'],q['job_id'],q['head_sha'],q['conclusion'])==(49412116031,152089917528,'07e64d1549fc96dd697ecd87c976775fd97edffd','success')
+          assert q['main_steps_passed']==q['main_steps_total']==6
+          r=q['receipt']
+          assert r['sdk_exit']==0 and r['files_present'] and r['adb'] and r['clean_devices'] and r['gpu_lavapipe'] and r['helper_signed'] and r['helper_scope'] and r['same_helper'] and r['fixture_removed']
+          assert r['pre_setup_equal'] and r['post_helper_verify_equal']
+          assert [x['phase'] for x in r['helper_phases']]==['java','dex','manifest','add','align','key','sign','verify','badging'] and all(x['exit']==0 for x in r['helper_phases'])
+          assert [x['trial'] for x in r['trials']]==['touch','mouse']
+          assert all(x['clean_avd'] and x['api']==30 and x['arm64_advertised'] and x['helper_installed_exact'] and x['original_absent'] for x in r['trials'])
+          assert not r['original_assets'] and not r['original_game'] and not r['white_mesh_repair_verified']
+          d=p/'touch-menu'
+          old=(d/'original-source-contrast/private_guest_continuous.sh').read_text()
+          new=(d/'input-path-resolution/private_guest_continuous_shared.sh').read_text()
+          a='sdk="$ANDROID_HOME"'
+          b='bounded helper_verify'
+          assert old[:old.index(a)]==new[:new.index(a)] and old[old.index(b):]==new[new.index(b):]
+          print('RAFT_GUEST_HOST_PREFLIGHT_ADMITTED trials=2 exact_shared_helper=true original_game=false')
+          PY
       - name: Admit authored path resolution and original exact diagnostic controls
         run: |
           set -euo pipefail
@@ -1414,6 +1446,13 @@ jobs:
           sudo swapoff /mnt/raft-independent-proof.swap
           sudo rm -f /mnt/raft-independent-proof.swap
           docker image rm raft-independent-native-proof:local >/dev/null 2>&1 || true
+      - name: Prepare shared Android SDK and signed helper before either original trial
+        run: |
+          set -euo pipefail
+          test -d proof-native-private && test ! -e proof-native-project
+          v=clients/IN_GAME_PROOF/touch-menu/input-path-resolution
+          test "$(git hash-object "$v/prepare_guest_host.sh")" = adb2f151dbe24c7764307935342340ed6586965d
+          bash "$v/prepare_guest_host.sh" "$GITHUB_WORKSPACE/proof-native-private"
       - name: Compare original sources and final-only exact input path resolution
         run: |
           set -euo pipefail
@@ -1421,7 +1460,7 @@ jobs:
           n="$p/original-input-system-traffic"
           d="$p/original-source-contrast"
           # Overlay only the disposable runner's diagnostic collectors after the original build.
-          # Retain the proven guest wrapper, dispatch ledger and comparison unchanged.
+          # Shared host preflight passed independently; original trial runtime gates and dispatch ledger remain unchanged.
           b="$p/original-input-binding"
           k="$p/input-mask-eligibility"
           v="$p/input-path-resolution"
@@ -1432,7 +1471,9 @@ jobs:
           test "$(git hash-object "$d/eligibility_gate.py")" = d45a9c61ee7c7ae5e242796117e6a977de1681bf
           test "$(git hash-object "$d/binding_gate.py")" = 69c1f15cae50caa469a0f0f782ded72223ea0716
           test "$(git hash-object "$d/traffic_gate.py")" = 885c8b4142d54b8a46ebfcda88b19270a470a984
-          timeout --kill-after=30s 6300s bash "$d/run_comparison.sh"
+          test "$(git hash-object "$v/private_guest_continuous_shared.sh")" = b2cf1c0111f5e9fd9573e5fe0f89499f0103648c
+          test "$(git hash-object "$v/run_comparison_shared.sh")" = 5d0069f711c5b1162e3e9ce3a54eecc4facba02e
+          timeout --kill-after=30s 6300s bash "$v/run_comparison_shared.sh"
           python3 -B - <<'PY'
           import json,os
           from pathlib import Path
