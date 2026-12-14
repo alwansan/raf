@@ -49,7 +49,7 @@ monitor=/opt/gt-private-bin/private_editor_heartbeat.sh
 test -x "$monitor"
 test "$(cat "$private/run-id")" = "$run_id"
 [[ "$run_id" =~ ^[0-9]{1,20}-[0-9]{1,10}$ ]]
-"$monitor" "$private" "$run_id" "$" 60 &
+"$monitor" "$private" "$run_id" "$$" 60 &
 monitor_pid=$!
 stop_monitor() {
   kill "$monitor_pid" 2>/dev/null || :
