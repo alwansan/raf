@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_EIGHTEENTH_TEXTURE_STREAM_PAYLOAD",
+  "base": "9dc65cc4145b402637688cf4eeb913cb934ac9eb",
+  "script": "scripts/gt_p05_eighteenth_texture_stream_payload.py",
+  "script_blob": "87b8bd0fc301480b9dec1fbb2ba89984e8c99775",
+  "workflow": ".github/workflows/raft-gt-p05-eighteenth-texture-stream-payload.yml",
+  "pins": 158,
+  "prior_texture_run": 49221474509,
+  "source_bound_slots": 3,
+  "source_null_slots": 1,
+  "stream_budget_bytes": 4294967296,
+  "payload_budget_per_slot": 268435456,
+  "read_chunk_bytes": 2097152,
+  "scope": "Exact pointer partition replay. Authenticate selected original manifest stream providers directly across split parts with full SHA256 and independently re-read byte ranges; avoid reassembly, require disk headroom, preserve unproved range/path states. Prior 256MiB provider budget blocked three payloads; largest three actual manifest resource sizes total 3199936304 bytes, inside new 4GiB budget. No Android texture import or render proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
