@@ -20,6 +20,8 @@ VERIFIED=("inline_original_bytes_verified","stream_original_bytes_verified")
 
 def previous():
     prop.previous()
+    blocked=json.loads((BASE/"p05-rank19-texture-source-closure-blocked-49267514018.json").read_text())
+    need(blocked["run"]==49267514018 and blocked["head"]=="22896711ab3221aa89319e9634bfa263f0e3518d" and blocked["error_type"]=="SyntaxError" and not blocked["source_actual_reached"] and blocked["cleanup_pass"],"prior_syntax_block")
     r=json.loads(PROOF.read_text());q=r["observed"]
     need(r["run"]==49215276738 and r["head"]=="f0be352a69464eadd0298ca8d229be0ab7012314" and r["conclusion"]=="success" and r["actual_observed"] and r["artifact_api_and_upload_log_digest_agree"] and r["independent_aggregate_pass"] and r["cleanup_pass"],"prior_receipt")
     need(q["prior_native_run"]==49213980223 and q["exact_prior_candidate_replay"] and q["selected_source_materials"]==2 and q["source_scene_slots"]==0 and q["source_all_owner_slots"]==9 and q["declared_families"]=={"color":3,"float":9,"texture":9} and q["material_declared_partition"]["matched"]==42 and q["stage_records"]==74,"prior_scope")
@@ -122,7 +124,7 @@ def actual(a):
 
 def selftest():
     previous();prop.selftest();stream.selftest()
-    x=resource_counts([dict(pass=1,source_texture_sampler_bindings=[dict(kind="t",source_texture_name="fixture"),dict(kind="s",source_texture_name="fixture"),dict(kind="t",source_texture_name="other")])],"fixture")
+    x=resource_counts([{"pass":1,"source_texture_sampler_bindings":[dict(kind="t",source_texture_name="fixture"),dict(kind="s",source_texture_name="fixture"),dict(kind="t",source_texture_name="other")]}],"fixture")
     need(x=={"texture_occurrences_by_pass":[0,1,0,0],"sampler_occurrences_by_pass":[0,1,0,0]},"resource_fixture")
     print("GT_P05_RANK19_TEXTURE_SOURCE_CONTROLS_PASS")
 

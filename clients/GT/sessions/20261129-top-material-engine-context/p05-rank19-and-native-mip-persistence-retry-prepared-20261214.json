@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK19_AND_NATIVE_MIP_RETRIES",
+  "base": "22896711ab3221aa89319e9634bfa263f0e3518d",
+  "blocked_runs": [
+    49267514018,
+    49266016438
+  ],
+  "rank19_fix": "Replace reserved pass keyword fixture with literal dict; exact prior failure receipt pin; otherwise same admission.",
+  "native_fix": "Historical actual generic importer proof 46370838625; candidate importer accepted only if exact five persistent storage gates and independently verified native YAML, raw chain, sampler, color and identities; separate safe phase diagnostics. Original failure predicate not yet established.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

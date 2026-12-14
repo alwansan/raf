@@ -218,6 +218,7 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_full_b46_native_arrays/shader_program_census.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_engine_orphan_routes/audit.py)" = bd76e2358f4a4b6879a21aeab077094b27376e39 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_orphan_routes/audit.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_resource_closure/selected_source_abi.py)" = 2a4aec8593273c7e6d311d2ab7fe2dd768668ad7 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_resource_closure/selected_source_abi.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-rank19-texture-source-closure-blocked-49267514018.json)" = 7eb15ad890d71f3ea8dd5b730e05211431fd8b70 || { printf '%s\n' 'GT_PIN_MISMATCH rank19 blocked receipt'; exit 1; }
           python3 -B -m scripts.gt_p05_rank19_texture_source_closure --selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.

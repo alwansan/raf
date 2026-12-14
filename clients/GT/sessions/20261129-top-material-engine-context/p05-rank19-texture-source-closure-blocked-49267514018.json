@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "status": "BLOCKED_P05_RANK19_TEXTURE_SOURCE_CLOSURE_SYNTAX",
+  "run": 49267514018,
+  "job": 151576986777,
+  "head": "22896711ab3221aa89319e9634bfa263f0e3518d",
+  "conclusion": "failure",
+  "failed_step": 3,
+  "error_type": "SyntaxError",
+  "error_code": "reserved_pass_keyword_in_authored_fixture",
+  "line": 125,
+  "source_checkout_reached": false,
+  "source_actual_reached": false,
+  "cleanup_pass": true,
+  "artifact": null,
+  "runner_run": 49267513873,
+  "plan_run": 49267513854,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false
+}

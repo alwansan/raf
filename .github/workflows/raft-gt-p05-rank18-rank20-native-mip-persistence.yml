@@ -229,6 +229,8 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_cohort_payload/mip_census.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_engine_orphan_routes/audit.py)" = bd76e2358f4a4b6879a21aeab077094b27376e39 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_orphan_routes/audit.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_resource_closure/selected_source_abi.py)" = 2a4aec8593273c7e6d311d2ab7fe2dd768668ad7 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_resource_closure/selected_source_abi.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/actual-46370838625.json)" = d5c2664a5cd93fda382cff1c6fb5b9c3d962547c || { printf '%s\n' 'GT_PIN_MISMATCH historical generic importer receipt'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-native-mip-persistence-blocked-49266016438.json)" = 3d941d33c4b64083cf7edbf6e45095057b4a3df7 || { printf '%s\n' 'GT_PIN_MISMATCH native blocked receipt'; exit 1; }
           python3 -B -m scripts.gt_p05_rank18_rank20_native_mip_persistence selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.
@@ -284,6 +286,8 @@ jobs:
           assert sorted((r["format"],r["mips"],r["bytes"]) for r in rows)==[(10,12,2796216),(10,12,2796216),(12,10,349552),(12,12,5592432)]
           assert q["textures"]==4 and q["mips"]==sum(r["mips"] for r in rows)==46 and q["bytes"]==sum(r["bytes"] for r in rows)==11534416 and q["source_sampler_fields_exact"]==sum(r["source_sampler_fields_exact"] for r in rows)==24
           assert q["source_color_spaces_exact"]==4 and q["all_native_serialized_bytes_and_editor_reload_exact"] and q["generated_identity_stable"] and q["unity_executed"]
+          assert q["prior_generic_importer_run"]==46370838625 and q["generic_importer_count"]==sum(r["importer_kind"]=="generic_asset" for r in rows)
+          assert all(r["importer_kind"] in ("native_format","generic_asset") and r["all_five_persistent_storage_fields"] and r["independent_native_meta_identity"] for r in rows)
           assert all(r["native_serialized_payload_exact"] and r["editor_raw_reload_exact"] and r["source_color_space_exact"] and r["generated_guid_localid_stable"] for r in rows)
           assert all(not q[k] for k in ("original_export_guid_verified","original_usage_runtime_semantics_verified","source_mip_gpu_sampling_verified","original_material_binding_verified","source_identifiers_published","source_payloads_published","production","game","device","XAPK"))
           print("GT_P05_NATIVE_MIP_PERSISTENCE_INDEPENDENT_PASS")

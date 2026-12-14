@@ -19,6 +19,10 @@ def dump(path,v):
     with path.open("x") as f:json.dump(v,f,sort_keys=True,indent=2);f.write("\n")
 def previous():
     source.receipts()
+    old=json.loads((source.BASE/"actual-46370838625.json").read_text())
+    need(old["run"]==46370838625 and old["conclusion"]=="success" and old["artifact_digest_independently_verified"] and old["all_four_generic_importer_with_native_storage_proof"] and old["native_storage_identity_verified"] and old["all_four_native_transactions_accepted"] and all(x["importer_kind"]=="generic_asset" and x["all_five_snapshot_checks"] and x["all_five_storage_fields"] for x in old["routes"]),"generic_importer_prior")
+    blocked=json.loads((source.BASE/"p05-rank18-rank20-native-mip-persistence-blocked-49266016438.json").read_text())
+    need(blocked["run"]==49266016438 and blocked["head"]=="f351c46dd14962c78979f648567d7bc21e1b9e2d" and blocked["editor_phase"]==4 and blocked["source_stage_step_pass"] and not blocked["exact_failing_predicate_verified"] and blocked["cleanup_pass"],"post_import_block")
     r=json.loads(PROOF.read_text());q=r["observed"]
     need(r["run"]==49264253031 and r["head"]=="bb18c49f8adfb9d94531c7e4988d5787c246f99a" and r["conclusion"]=="success" and r["actual_observed"] and r["artifact_api_and_upload_log_digest_agree"] and r["independent_aggregate_pass"] and r["cleanup_pass"] and r["strict_payload_gate_pass"],"prior_receipt")
     need(q["verified_texture_slots"]==4 and q["source_null_slots"]==1 and q["total_payload_bytes"]==11534416 and q["total_mips"]==q["decoded_mips"]==46 and q["decoded_lower_mips"]==42 and q["independent_range_mip_hashes_verified"] and q["all_source_mip_dds_decodes_verified"] and q["all_source_mip_extents_verified"],"prior_scope")
@@ -91,6 +95,10 @@ def verify_doc(data,raw,c,localid):
     bias=float(t["m_MipBias"]);need(math.isfinite(bias) and struct.unpack("<i",struct.pack("<f",bias))[0]==c["biasBits"],"native_sampler_bias")
     return len(raw)
 
+def storage_identity(r):
+    kind=r.get("importerKind")
+    return ((kind=="native_format" and r.get("nativeImporter") is True) or (kind=="generic_asset" and r.get("nativeImporter") is False)) and all(r.get(k) is True for k in ("persistentMainAsset","savedPersistent","savedMainAsset","savedMainTypeTexture2D","savedMainObjectExact","savedPathExact"))
+
 def verify(a):
     previous();root=a.project;p=root/"GTPrivate"
     state=json.loads((p/"input-state.json").read_text())
@@ -103,19 +111,24 @@ def verify(a):
     for c,r in zip(cfg["items"],result["rows"],strict=True):
         i=c["ordinal"];raw=(p/("t%d.raw"%i)).read_bytes()
         need(sha(raw)==c["rawSha"] and len(raw)==c["rawBytes"] and r["bytes"]==len(raw) and r["mips"]==c["mips"],"raw_identity")
-        need(all(r[k] is True for k in ("beforeSave","afterImport","afterReload","stableGeneratedIdentity","nativeImporter","persistentMainAsset")),"editor_row")
+        need(all(r[k] is True for k in ("beforeSave","afterImport","afterReload","stableGeneratedIdentity","importedDescriptor","importedColor","importedSampler","importedRaw","importedIdentity")),"editor_row")
+        need(storage_identity(r),"editor_storage_identity")
         path=root/"Assets/GTNative"/("t%d.asset"%i);local=r["localId"];guid=r["guid"]
         need(type(local) is int and local>0 and re.fullmatch("[0-9a-f]{32}",guid) is not None and guid not in guids,"generated_identity")
         guids.add(guid)
         m=yaml.load((Path(str(path)+".meta")).read_text(),Loader=UniqueLoader)
         need(m["guid"]==guid and int_field(m["NativeFormatImporter"],"mainObjectFileID")==local,"native_meta_identity")
         n=verify_doc(path.read_bytes(),raw,c,local)
-        rows.append(dict(ordinal=i,format=c["format"],mips=c["mips"],bytes=n,native_serialized_payload_exact=True,editor_raw_reload_exact=True,source_sampler_fields_exact=6,source_color_space_exact=True,generated_guid_localid_stable=True))
+        rows.append(dict(ordinal=i,format=c["format"],mips=c["mips"],bytes=n,native_serialized_payload_exact=True,editor_raw_reload_exact=True,source_sampler_fields_exact=6,source_color_space_exact=True,generated_guid_localid_stable=True,importer_kind=r["importerKind"],all_five_persistent_storage_fields=True,independent_native_meta_identity=True))
     need(sum(r["mips"] for r in rows)==46 and sum(r["bytes"] for r in rows)==11534416,"verified_population")
-    return dict(status="OBSERVED_P05_RANK18_RANK20_NATIVE_MIP_PERSISTENCE",prior_run=49264253031,unity_version=result["unityVersion"],rows=rows,textures=4,mips=46,bytes=11534416,source_sampler_fields_exact=24,source_color_spaces_exact=4,all_native_serialized_bytes_and_editor_reload_exact=True,generated_identity_stable=True,original_export_guid_verified=False,original_usage_runtime_semantics_verified=False,source_mip_gpu_sampling_verified=False,original_material_binding_verified=False,source_identifiers_published=False,source_payloads_published=False,unity_executed=True,production=False,game=False,device=False,XAPK=False)
+    return dict(status="OBSERVED_P05_RANK18_RANK20_NATIVE_MIP_PERSISTENCE",prior_run=49264253031,unity_version=result["unityVersion"],rows=rows,textures=4,mips=46,bytes=11534416,source_sampler_fields_exact=24,source_color_spaces_exact=4,prior_generic_importer_run=46370838625,generic_importer_count=sum(r["importer_kind"]=="generic_asset" for r in rows),all_native_serialized_bytes_and_editor_reload_exact=True,generated_identity_stable=True,original_export_guid_verified=False,original_usage_runtime_semantics_verified=False,source_mip_gpu_sampling_verified=False,original_material_binding_verified=False,source_identifiers_published=False,source_payloads_published=False,unity_executed=True,production=False,game=False,device=False,XAPK=False)
 
 def selftest():
     previous();source.selftest()
+    row=dict(importerKind="generic_asset",nativeImporter=False,persistentMainAsset=True,savedPersistent=True,savedMainAsset=True,savedMainTypeTexture2D=True,savedMainObjectExact=True,savedPathExact=True)
+    need(storage_identity(row) and storage_identity(dict(row,importerKind="native_format",nativeImporter=True)),"storage_fixture")
+    for k in ("persistentMainAsset","savedPersistent","savedMainAsset","savedMainTypeTexture2D","savedMainObjectExact","savedPathExact"):need(not storage_identity(dict(row,**{k:False})),"storage_fixture")
+    need(not storage_identity(dict(row,importerKind="other")) and not storage_identity(dict(row,nativeImporter=True)),"storage_fixture")
     c=dict(width=4,height=4,format=10,mips=1,rawBytes=8,srgb=True,filterMode=0,aniso=1,biasBits=0,wrapU=1,wrapV=1,wrapW=1)
     raw=bytes.fromhex("00f8000000000000")
     d=b"%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!28 &2800000\nTexture2D:\n  m_Width: 4\n  m_Height: 4\n  m_TextureFormat: 10\n  m_MipCount: 1\n  m_ImageCount: 1\n  m_TextureDimension: 2\n  m_CompleteImageSize: 8\n  m_ColorSpace: 1\n  m_IsReadable: 1\n  image data: 8\n  _typelessdata: 00f8000000000000\n  m_StreamData: {offset: 0, size: 0, path: ''}\n  m_TextureSettings: {m_FilterMode: 0, m_Aniso: 1, m_MipBias: 0, m_WrapU: 1, m_WrapV: 1, m_WrapW: 1}\n"

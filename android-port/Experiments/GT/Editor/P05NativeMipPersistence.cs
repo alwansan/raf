@@ -16,6 +16,9 @@ public static class P05NativeMipPersistence {
  [Serializable] public class Row {
   public int ordinal,bytes,mips; public long localId; public string guid;
   public bool beforeSave,afterImport,afterReload,stableGeneratedIdentity,nativeImporter,persistentMainAsset;
+  public string importerKind="unobserved";
+  public bool savedPersistent,savedMainAsset,savedMainTypeTexture2D,savedMainObjectExact,savedPathExact;
+  public bool importedDescriptor,importedColor,importedSampler,importedRaw,importedIdentity;
  }
  [Serializable] public class Result {
   public string runId,unityVersion; public int phase; public bool complete;
@@ -67,10 +70,31 @@ public static class P05NativeMipPersistence {
     Resources.UnloadAsset(tex);tex=null;
     r.phase=4;AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
     var saved=AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-    row.afterImport=Exact(saved,t);Need(row.afterImport&&Identity(saved,path,guid,local));
-    var importer=AssetImporter.GetAtPath(path);row.nativeImporter=importer!=null&&importer.GetType().FullName=="UnityEditor.NativeFormatImporter";
-    row.persistentMainAsset=EditorUtility.IsPersistent(saved)&&AssetDatabase.IsMainAsset(saved)&&AssetDatabase.LoadMainAssetAtPath(path)==saved;
-    Need(row.nativeImporter&&row.persistentMainAsset);
+    r.phase=41;Need(saved!=null);
+    row.importedDescriptor=saved.isReadable&&saved.width==t.width&&saved.height==t.height&&saved.mipmapCount==t.mips&&(int)saved.format==t.format;
+    row.importedColor=GraphicsFormatUtility.IsSRGBFormat(saved.graphicsFormat)==t.srgb;
+    row.importedSampler=(int)saved.filterMode==t.filterMode&&saved.anisoLevel==t.aniso&&Bits(saved.mipMapBias)==t.biasBits&&(int)saved.wrapModeU==t.wrapU&&(int)saved.wrapModeV==t.wrapV&&(int)saved.wrapModeW==t.wrapW;
+    if(saved.isReadable){var b=saved.GetRawTextureData<byte>();row.importedRaw=b.Length==t.rawBytes&&Sha(b.ToArray())==t.rawSha;}
+    row.importedIdentity=Identity(saved,path,guid,local);
+    var importer=AssetImporter.GetAtPath(path);
+    row.nativeImporter=importer!=null&&importer.GetType().FullName=="UnityEditor.NativeFormatImporter";
+    row.importerKind=row.nativeImporter?"native_format":importer==null?"missing":importer.GetType().FullName=="UnityEditor.AssetImporter"?"generic_asset":"other";
+    row.savedPersistent=EditorUtility.IsPersistent(saved);row.savedMainAsset=AssetDatabase.IsMainAsset(saved);
+    row.savedMainTypeTexture2D=AssetDatabase.GetMainAssetTypeAtPath(path)==typeof(Texture2D);
+    row.savedMainObjectExact=AssetDatabase.LoadMainAssetAtPath(path)==saved;
+    row.savedPathExact=AssetDatabase.GetAssetPath(saved)==path;
+    row.persistentMainAsset=row.savedPersistent&&row.savedMainAsset&&row.savedMainTypeTexture2D&&row.savedMainObjectExact&&row.savedPathExact;
+    Debug.Log("GT_P05_NATIVE_MIP_IMPORT_GATES ordinal="+t.ordinal+" descriptor="+row.importedDescriptor+" color="+row.importedColor+" sampler="+row.importedSampler+" raw="+row.importedRaw+" identity="+row.importedIdentity+" importer="+row.importerKind+" persistentMain="+row.persistentMainAsset);
+    r.phase=42;Need(row.importedDescriptor);
+    r.phase=43;Need(row.importedColor);
+    r.phase=44;Need(row.importedSampler);
+    r.phase=45;Need(row.importedRaw);
+    r.phase=46;Need(row.importedIdentity);
+    row.afterImport=Exact(saved,t);Need(row.afterImport);
+    // Generic AssetImporter is only a candidate here. The host independently
+    // requires exact NativeFormatImporter YAML, local ID, raw and sampler proof.
+    r.phase=47;Need(row.importerKind=="native_format"||row.importerKind=="generic_asset");
+    r.phase=48;Need(row.persistentMainAsset);
     r.phase=5;Resources.UnloadAsset(saved);saved=null;
     saved=AssetDatabase.LoadAssetAtPath<Texture2D>(path);
     row.afterReload=Exact(saved,t);row.stableGeneratedIdentity=Identity(saved,path,guid,local);Need(row.afterReload&&row.stableGeneratedIdentity);
