@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK17_NATIVE_TEXENV_BINDING_PASS",
+  "run": 49365332886,
+  "job": 151923332423,
+  "head": "89f9efb2df7e2d0fed1a828ae1ce511d18631045",
+  "conclusion": "success",
+  "artifact": 16797036950,
+  "artifact_size_bytes": 1171,
+  "artifact_digest": "sha256:5cfef281f9ef2480dc4e74041b61877d9058deded328fe035f2a22cfdbd59cf0",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "strict_gate_pass": true,
+  "runner_run": 49365332957,
+  "plan_run": 49365332739,
+  "offline_run": 49365332942,
+  "observed": {
+    "materials": 2,
+    "texture_names": 6,
+    "texture_slots": 12,
+    "bound_slots": 7,
+    "null_slots": 5,
+    "distinct_targets": 5,
+    "shared_slot_references": 2,
+    "source_uv_components": 48,
+    "rows": [
+      {
+        "ordinal": 0,
+        "bound_slots": 5,
+        "null_slots": 1,
+        "uv_components": 24,
+        "editor_api_exact": true,
+        "independent_yaml_exact": true,
+        "generated_identity_stable": true
+      },
+      {
+        "ordinal": 1,
+        "bound_slots": 2,
+        "null_slots": 4,
+        "uv_components": 24,
+        "editor_api_exact": true,
+        "independent_yaml_exact": true,
+        "generated_identity_stable": true
+      }
+    ],
+    "all_source_texenv_shell_bindings_exact": true,
+    "authored_shell_only": true,
+    "exact_native_readability_replay": true,
+    "original_export_guid_verified": false,
+    "original_material_binding_verified": false,
+    "source_shader_execution_verified": false,
+    "unity_version": "2021.3.45f2"
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
