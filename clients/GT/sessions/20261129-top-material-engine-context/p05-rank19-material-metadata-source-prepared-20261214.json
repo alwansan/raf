@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK19_MATERIAL_METADATA_SOURCE",
+  "base": "558429910073267cab3a2fd68cd6898578ce9a6a",
+  "script": "scripts/gt_p05_rank19_material_metadata_source.py",
+  "script_blob": "b2c9b0b15d53c30284048da209e26e65eef19f71",
+  "workflow": ".github/workflows/raft-gt-p05-rank19-material-metadata-source.yml",
+  "workflow_blob": "0c2b9af2d97ec21290f9d1df4f86064d4ca3a9c8",
+  "pins": 116,
+  "prior_property_run": 49215276738,
+  "prior_property_receipt_blob": "843f5281e25073a057a1fcee5fae547980abd5b7",
+  "prior_complete_saved_run": 49296068528,
+  "prior_complete_saved_receipt_blob": "9c35b1e290a335b70987e1014e2ab547a0f1c457",
+  "expected_source_materials": 2,
+  "expected_all_owner_weights": [
+    1,
+    8
+  ],
+  "expected_metadata_field_slots": 10,
+  "scope": "Exact authenticated previous property-stage replay and re-read of the same two original source Material objects, source pointer and saved property/keyword population rejoin. Five metadata lanes: serialized queue, GI flags, instancing, double-sided GI, override tag map. Distinguish absent, typed, unsupported, never infer defaults; additional parent/modified/locked/texture-stack presence only. Anonymous counts only, no private values or source identifiers, no Unity or full export. Future candidate persistence requires actual source admission.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
