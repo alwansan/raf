@@ -1,0 +1,234 @@
+{
+  "run_id": 49257879287,
+  "job_id": 151544069166,
+  "head_sha": "562477313db714c2a3998d043081cfffaf60954f",
+  "workflow_blob": "060eac7a23f99b8ac37c9e4fa004b13c782430f2",
+  "conclusion": "success",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "conclusion": "success"
+    }
+  ],
+  "census": {
+    "all_indirect_routes_resolved": false,
+    "live_mask_writer_verified": false,
+    "method_reference_not_execution": true,
+    "original_dll_executed": false,
+    "original_game_assembly": {
+      "asset_mask_writer_method_provider": {
+        "ACTION": 0,
+        "ACTION_ASSET": 0,
+        "ACTION_MAP": 0,
+        "INPUT_USER": 0,
+        "OTHER": 0,
+        "PLAYER_INPUT": 0,
+        "UI_MODULE": 0
+      },
+      "collection_mask_writer_method_provider": {
+        "ACTION": 0,
+        "ACTION_ASSET": 0,
+        "ACTION_MAP": 0,
+        "INPUT_USER": 0,
+        "OTHER": 0,
+        "PLAYER_INPUT": 0,
+        "UI_MODULE": 0
+      },
+      "input_system_exact_owner_references": 785,
+      "method_bodies": 19118,
+      "method_definitions": 19512,
+      "method_reference_instructions": 93200,
+      "methods": {
+        "action_mask_get": 0,
+        "action_mask_set": 0,
+        "asset_devices_set": 0,
+        "asset_mask_get": 0,
+        "asset_mask_set": 0,
+        "binding_enable_disable": 0,
+        "binding_override": 0,
+        "collection_devices_set": 0,
+        "collection_mask_get": 0,
+        "collection_mask_set": 0,
+        "input_user_actions_associate": 0,
+        "input_user_pair_device": 1,
+        "input_user_scheme_activate": 0,
+        "map_devices_set": 0,
+        "map_mask_get": 0,
+        "map_mask_set": 0,
+        "mask_factory": 0,
+        "player_actions_set": 0,
+        "player_scheme_auto_switch_set": 0,
+        "player_scheme_switch": 0,
+        "ui_asset_set": 0,
+        "ui_click_set": 0,
+        "ui_point_set": 0
+      },
+      "methods_with_asset_mask_and_mask_factory": 0,
+      "methods_with_asset_mask_and_scheme_reference": 0,
+      "methods_with_collection_mask_and_mask_factory": 0,
+      "sites": {
+        "action_mask_get": 0,
+        "action_mask_set": 0,
+        "asset_devices_set": 0,
+        "asset_mask_get": 0,
+        "asset_mask_set": 0,
+        "binding_enable_disable": 0,
+        "binding_override": 0,
+        "collection_devices_set": 0,
+        "collection_mask_get": 0,
+        "collection_mask_set": 0,
+        "input_user_actions_associate": 0,
+        "input_user_pair_device": 1,
+        "input_user_scheme_activate": 0,
+        "map_devices_set": 0,
+        "map_mask_get": 0,
+        "map_mask_set": 0,
+        "mask_factory": 0,
+        "player_actions_set": 0,
+        "player_scheme_auto_switch_set": 0,
+        "player_scheme_switch": 0,
+        "ui_asset_set": 0,
+        "ui_click_set": 0,
+        "ui_point_set": 0
+      },
+      "unresolved_member_references": 9797
+    },
+    "original_identifiers_or_code_exported": false,
+    "original_input_system_provider": {
+      "asset_mask_writer_method_provider": {
+        "ACTION": 0,
+        "ACTION_ASSET": 0,
+        "ACTION_MAP": 0,
+        "INPUT_USER": 0,
+        "OTHER": 1,
+        "PLAYER_INPUT": 0,
+        "UI_MODULE": 0
+      },
+      "collection_mask_writer_method_provider": {
+        "ACTION": 0,
+        "ACTION_ASSET": 0,
+        "ACTION_MAP": 0,
+        "INPUT_USER": 3,
+        "OTHER": 0,
+        "PLAYER_INPUT": 0,
+        "UI_MODULE": 0
+      },
+      "input_system_exact_owner_references": 13539,
+      "method_bodies": 5595,
+      "method_definitions": 5710,
+      "method_reference_instructions": 27118,
+      "methods": {
+        "action_mask_get": 0,
+        "action_mask_set": 0,
+        "asset_devices_set": 2,
+        "asset_mask_get": 1,
+        "asset_mask_set": 1,
+        "binding_enable_disable": 29,
+        "binding_override": 15,
+        "collection_devices_set": 3,
+        "collection_mask_get": 0,
+        "collection_mask_set": 3,
+        "input_user_actions_associate": 2,
+        "input_user_pair_device": 5,
+        "input_user_scheme_activate": 4,
+        "map_devices_set": 0,
+        "map_mask_get": 0,
+        "map_mask_set": 0,
+        "mask_factory": 1,
+        "player_actions_set": 0,
+        "player_scheme_auto_switch_set": 0,
+        "player_scheme_switch": 0,
+        "ui_asset_set": 4,
+        "ui_click_set": 3,
+        "ui_point_set": 3
+      },
+      "methods_with_asset_mask_and_mask_factory": 0,
+      "methods_with_asset_mask_and_scheme_reference": 0,
+      "methods_with_collection_mask_and_mask_factory": 0,
+      "sites": {
+        "action_mask_get": 0,
+        "action_mask_set": 0,
+        "asset_devices_set": 2,
+        "asset_mask_get": 1,
+        "asset_mask_set": 1,
+        "binding_enable_disable": 45,
+        "binding_override": 17,
+        "collection_devices_set": 4,
+        "collection_mask_get": 0,
+        "collection_mask_set": 4,
+        "input_user_actions_associate": 2,
+        "input_user_pair_device": 7,
+        "input_user_scheme_activate": 6,
+        "map_devices_set": 0,
+        "map_mask_get": 0,
+        "map_mask_set": 0,
+        "mask_factory": 1,
+        "player_actions_set": 0,
+        "player_scheme_auto_switch_set": 0,
+        "player_scheme_switch": 0,
+        "ui_asset_set": 5,
+        "ui_click_set": 3,
+        "ui_point_set": 3
+      },
+      "unresolved_member_references": 2335
+    },
+    "original_input_system_provider_present": true,
+    "original_mask_causality_confirmed": false,
+    "original_menu_repair_verified": false,
+    "original_sha_verified": true,
+    "run_id": "49257879287-1",
+    "static_method_references_only": true,
+    "status": "AUTHENTIC_ORIGINAL_STATIC_IL_CENSUS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16735723805,
+    "size_bytes": 908,
+    "digest": "sha256:1168a2d2bddd07ca6619cf65b72068ca509e24fdd7a5a400d930a8ab64705a07",
+    "archive_opened": false
+  },
+  "cleanup_pass": true,
+  "interpretation": {
+    "game_direct_recognized_asset_or_collection_mask_writes": 0,
+    "game_exact_pair_device_reference": 1,
+    "package_input_user_collection_mask_writer_methods": 3,
+    "package_collection_mask_reference_instructions": 4,
+    "unresolved_generic_or_other_member_references_remain": true,
+    "actual_writer_verified": false,
+    "actual_mask_causality_confirmed": false,
+    "original_menu_repair_verified": false,
+    "white_mesh_repair_verified": false
+  }
+}
