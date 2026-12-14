@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-14",
+  "conclusion": "success",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "status": "ACTUAL_P05_RANK19_TEXTURE_STACK_SOURCE_PASS",
+  "run": 49340217571,
+  "job": 151833108716,
+  "head": "c2b643352eab27d95b785b463916dbd770282f90",
+  "artifact": 16782876953,
+  "artifact_size_bytes": 660,
+  "artifact_digest": "sha256:127e3ae30d5a7c23d318fb403af2a6344a3a380a408e7d36964976e514091f5f",
+  "runner_run": 49340217509,
+  "plan_run": 49340299549,
+  "source_only": true,
+  "observed": {
+    "XAPK": false,
+    "all_source_texture_stack_sequences_explicitly_empty": true,
+    "device": false,
+    "game": false,
+    "nonempty_stack_entry_semantics_decoded": false,
+    "prior_metadata_persistence_run": 49304163289,
+    "prior_metadata_source_run": 49301950492,
+    "production": false,
+    "source_all_owner_slots": 9,
+    "source_identifiers_published": false,
+    "source_materials": 2,
+    "source_metadata_replay_exact": true,
+    "source_metadata_values_published": false,
+    "source_only": true,
+    "source_payloads_published": false,
+    "source_saved_numeric_entries": 58,
+    "source_saved_numeric_lanes": 82,
+    "source_scene_slots": 0,
+    "source_texture_slots": 18,
+    "source_texture_stack_persistence_verified": false,
+    "stack_rows": [
+      {
+        "all_owner_slots": 1,
+        "entries": 0,
+        "ordinal": 0,
+        "state": "empty_sequence"
+      },
+      {
+        "all_owner_slots": 8,
+        "entries": 0,
+        "ordinal": 1,
+        "state": "empty_sequence"
+      }
+    ],
+    "stack_shape_partition": {
+      "absent": 0,
+      "empty_mapping": 0,
+      "empty_sequence": 2,
+      "nonempty_mapping": 0,
+      "nonempty_sequence": 0,
+      "unsupported": 0
+    },
+    "status": "OBSERVED_P05_RANK19_TEXTURE_STACK_SOURCE",
+    "unity_executed": false
+  }
+}
