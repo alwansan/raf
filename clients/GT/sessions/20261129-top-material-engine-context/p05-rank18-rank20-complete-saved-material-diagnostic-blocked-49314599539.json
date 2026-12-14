@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_BLOCKED_P05_RANK18_RANK20_SAVED_MATERIAL_API_MISMATCH",
+  "run": 49314599539,
+  "job": 151741045090,
+  "head": "f2ee9908da7593753ba39727fb439d93187dd92f",
+  "conclusion": "failure",
+  "prior_blocked_run": 49312388078,
+  "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-complete-saved-material-diagnostic-prepared-20261214.json",
+  "artifact": 16769390365,
+  "artifact_zip_sha256": "ad84924922f9a8c497c137b3b0db794f4f81a51e61c697574fb45dfb06650794",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "local_zip_crc_verified": false,
+  "authored_controls_pass": true,
+  "source_stage_pass": true,
+  "source_stage": {
+    "XAPK": false,
+    "bound_slots": 4,
+    "declared_color_entries": 3,
+    "declared_float_entries": 9,
+    "declared_numeric_binary32_lanes": 21,
+    "declared_numeric_properties": 12,
+    "device": false,
+    "distinct_targets": 4,
+    "exact_readability_source_replay": true,
+    "exact_source_derived_candidate_bytes": true,
+    "game": false,
+    "materials": 2,
+    "null_slots": 1,
+    "previously_compared_module_sets": [
+      42,
+      26
+    ],
+    "previously_compiled_routes": [
+      21,
+      13
+    ],
+    "prior_candidate_runs": [
+      49218779716,
+      49221474672
+    ],
+    "prior_candidate_texenv_run": 49306259528,
+    "prior_gpu_run": 49286827391,
+    "prior_property_runs": [
+      49220098803,
+      49223785165
+    ],
+    "prior_readability_run": 49285128324,
+    "production": false,
+    "same_source_material_numeric_texenv_join": true,
+    "saved_color_entries": 6,
+    "saved_float_entries": 41,
+    "saved_numeric_binary32_lanes": 65,
+    "saved_numeric_entries": 47,
+    "source_explicit_empty_keyword_lanes": 6,
+    "source_identifiers_published": false,
+    "source_passes": [
+      2,
+      2
+    ],
+    "source_payloads_published": false,
+    "source_properties": [
+      8,
+      9
+    ],
+    "source_uv_components": 20,
+    "status": "STAGED_P05_RANK18_RANK20_COMPLETE_SAVED_MATERIAL",
+    "texture_slots": 5,
+    "undeclared_saved_binary32_lanes": 44,
+    "undeclared_saved_numeric_entries": 35
+  },
+  "editor_phase": {
+    "XAPK": false,
+    "allSavedComplete": false,
+    "complete": false,
+    "device": false,
+    "editor_receipt_present": true,
+    "failure_type": "InvalidOperationException",
+    "game": false,
+    "materials": [
+      {
+        "afterReload": false,
+        "allSavedAfter": false,
+        "allSavedBefore": true,
+        "allSavedColorCount": 3,
+        "allSavedFloatCount": 18,
+        "beforeSave": false,
+        "candidateSupported": true,
+        "emptyKeywordApiAfter": false,
+        "emptyKeywordApiBefore": true,
+        "materialShaderNamesExact": true,
+        "numericAfterReload": false,
+        "numericBeforeSave": false,
+        "numericColorCount": 2,
+        "numericFloatCount": 2,
+        "numericMismatchAfter": -1,
+        "numericMismatchBefore": 2,
+        "ordinal": 0,
+        "rank": 18
+      }
+    ],
+    "materialsComplete": false,
+    "numericComplete": false,
+    "phase": 6228,
+    "prior_blocked_run": 49312388078,
+    "privateGuard": true,
+    "production": false,
+    "run_identity_verified": true,
+    "source_numeric_classes": [
+      {
+        "color_lanes": {
+          "finite_nonzero": 8,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 0
+        },
+        "float_lanes": {
+          "finite_nonzero": 2,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 0
+        },
+        "rank": 18,
+        "scope": "declared"
+      },
+      {
+        "color_lanes": {
+          "finite_nonzero": 4,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 0
+        },
+        "float_lanes": {
+          "finite_nonzero": 4,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 3
+        },
+        "rank": 20,
+        "scope": "declared"
+      },
+      {
+        "color_lanes": {
+          "finite_nonzero": 9,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 3
+        },
+        "float_lanes": {
+          "finite_nonzero": 13,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 5
+        },
+        "rank": 18,
+        "scope": "all_saved"
+      },
+      {
+        "color_lanes": {
+          "finite_nonzero": 9,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 3
+        },
+        "float_lanes": {
+          "finite_nonzero": 15,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 8
+        },
+        "rank": 20,
+        "scope": "all_saved"
+      }
+    ],
+    "status": "OBSERVED_P05_RANK18_RANK20_SAVED_MATERIAL_EDITOR_PHASE",
+    "texture_rows": 4,
+    "texturesUnchangedDuringBinding": false
+  },
+  "unity_exit_code": 2,
+  "editor_evidence_step_pass": true,
+  "independent_aggregate_pass": false,
+  "strict_material_gate_pass": false,
+  "cleanup_pass": true,
+  "runner_guard_run": 49314599319,
+  "plan_guard_run": 49314599274,
+  "offline_run": 49314599314,
+  "guard_conclusions": "success",
+  "actual_observed": true,
+  "root_cause_confirmed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Compare declared setter, full serialized rewrite and conditional reapplication of identical declared source values. Preserve strict saved/API/reload/YAML/TexEnv gates."
+}
