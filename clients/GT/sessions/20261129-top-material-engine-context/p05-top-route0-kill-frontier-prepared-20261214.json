@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_ROUTE0_KILL_FRONTIER",
+  "base": "fcf4a9704a3a511b1a34f858de28d0de7787cdae",
+  "prior_run": 49369637849,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-output-provenance-actual-49369637849.json",
+  "prior_receipt_blob": "71b772fa57d9999d766dfa9de6384d650b9fc3a3",
+  "prior_draw_run": 49344785065,
+  "script": "scripts/gt_p05_top_route0_kill_frontier.py",
+  "script_blob": "522b6cc45f8cfa6004e9c4251a2e27b76f868419",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-kill-frontier.yml",
+  "workflow_blob": "0dc8a9f98bc51658d5a0ab5361646b20dcfb51b2",
+  "pins": 89,
+  "scope": "Exact replay of four prior shader/module identities and all previous provenance aggregates; independently parse single fragment function CFG, forward and reverse structural reachability, direct kill target and distinct kill/nonkill successor frontier, conservative predicate dependency classes and overlap with color-data sample roots; for each module-local sample ordinal count image/sampler/combined/other descriptor origins and set-binding pairs. Authored irrelevant-branch, no-kill, shared descriptor-address and missing-target controls. No identifiers or private source bytes published, no path feasibility, lane exactness, actual discard, original Material binding, numeric zero cause, Unity/full export/device/game/production/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
