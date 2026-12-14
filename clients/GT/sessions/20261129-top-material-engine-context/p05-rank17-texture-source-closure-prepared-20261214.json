@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK17_TEXTURE_SOURCE_CLOSURE",
+  "base": "f43822969ce815d3c91a59b68faa48a64e2a04e0",
+  "prior_property_run": 49203569357,
+  "prior_native_run": 49202455065,
+  "prior_reference_run": 49269270814,
+  "prior_property_receipt_blob": "ff0c35db7229b04ca2b4cc97deb5c75ed6dc0f71",
+  "reference_receipt_blob": "1e0bda4d5b6f4174a2be71a87c6fb9831208f994",
+  "script": "scripts/gt_p05_rank17_texture_source_closure.py",
+  "script_blob": "a38705047a6150335a98a05fe6367a0d630d516b",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-texture-source-closure.yml",
+  "workflow_blob": "4b7c4de0e610844974cf824533738d91de9f823c",
+  "pins": 181,
+  "scope": "Exact two original rank17 Materials,12 slots (7 bound/5 null),owner weights3/15,scene1/0. Authenticated original typed targets and payload ranges, deduplicate exact owner+object identities, preserve unresolved/dynamic/null states. Independently reconcile resource occurrences [40,65,40,0] per family/material. No full export, Unity, runtime or production claim.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
