@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_SIXTEENTH_DEFAULT_COMPILER_ORIGINAL_NAME",
+  "run": 49196704267,
+  "job": 151344286960,
+  "head": "f736558b6fb5263e062e3291887710bb26675f6d",
+  "conclusion": "success",
+  "artifact": 16710995973,
+  "artifact_zip_bytes": 3005,
+  "artifact_sha256": "95a7407a409a64d2ce5cb9b0aac36fd15f3364e987d0868c8ecde2927f565bbe",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "repair_gate_pass": true,
+  "runner_run": 49196703983,
+  "plan_run": 49196703958,
+  "observed": {
+    "XAPK": false,
+    "actual_original_name_alternate_compile_verified": true,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "compiled": true,
+        "coordinate_errors": 0,
+        "errors": 0,
+        "passes": [
+          {
+            "both_stages": 1,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "arm": 1,
+        "compiled": true,
+        "coordinate_errors": 0,
+        "errors": 0,
+        "passes": [
+          {
+            "both_stages": 1,
+            "extra_fs": 0,
+            "extra_vs": 0,
+            "native_keyword_routing": false,
+            "pass_ordinal": 0,
+            "rows_without_execution_model": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "both_full_exact": true,
+    "common_route_stage_entries": 2,
+    "device": false,
+    "different_debug_stripped_module_sets": 0,
+    "equal_debug_stripped_module_sets": 2,
+    "game": false,
+    "neutral_control_recompiled_full_exact": true,
+    "original_materials_staged": false,
+    "original_numeric_or_visual_equivalence_verified": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "production": false,
+    "single_untagged_pass_module_parity": true,
+    "source_stage": {
+      "XAPK": false,
+      "body_identity_except_name": true,
+      "device": false,
+      "exact_differential_stage_replay": true,
+      "game": false,
+      "host_coordinate_audit_replayed": true,
+      "original_name_only_removed_use_dxc_pragma": true,
+      "prior_differential_run": 49195715999,
+      "production": false,
+      "request_sha256": "e52e79ceca435cf7d4a7975733b61b20f590d41df1cf21a605091c9f4f7501de",
+      "shader_sha256": [
+        "81ad355bb21c0703104ed0a21c23caa6b6d429717ca9238ca529694124df5dd1",
+        "b03cf1f8546860eb5361756793b4fd2d38675e8a02417d852628df7a37eeb268"
+      ],
+      "source_properties": 0,
+      "source_stage": {
+        "XAPK": false,
+        "alternate_only_removed_use_dxc_pragma": true,
+        "baseline_shader_unchanged": true,
+        "device": false,
+        "exact_failed_stage_replay": true,
+        "game": false,
+        "host_coordinate_audit": {
+          "frag": {
+            "image_coordinate_operations": {
+              "OpImageSampleImplicitLod:float32x2": 4,
+              "OpImageSampleImplicitLod:float32x3": 2
+            },
+            "module_sha256": "8885e99181fef82dbf0702cd6cfb50da749458589fda345caa19495d5b183159"
+          },
+          "vert": {
+            "image_coordinate_operations": {},
+            "module_sha256": "35eec607d05a0a971c84749c3082dd9feeabaee330271e644b403da3f31574e4"
+          }
+        },
+        "host_modules_pragma_invariant": true,
+        "host_shader_bodies_byte_identical": true,
+        "prior_negative_run": 49194581779,
+        "production": false,
+        "request_sha256": "e52e79ceca435cf7d4a7975733b61b20f590d41df1cf21a605091c9f4f7501de",
+        "shader_sha256": [
+          "1b5dcf22eec93b0628b1d38f60e2bb2db1da84c36496080418509832f8abe402",
+          "b03cf1f8546860eb5361756793b4fd2d38675e8a02417d852628df7a37eeb268"
+        ],
+        "source_stage": {
+          "XAPK": false,
+          "device": false,
+          "exact_source_translation_route_replay": true,
+          "expected_routes": [
+            1
+          ],
+          "game": false,
+          "host_entrypoints": 2,
+          "name_only_control_same_source_bodies": true,
+          "named_reflected_offsets": 45,
+          "native_pass_count": 1,
+          "no_variant_pragmas": true,
+          "original_source_name_verified": true,
+          "prior_named_pairs_run": 49193344206,
+          "production": false,
+          "request_sha256": "e52e79ceca435cf7d4a7975733b61b20f590d41df1cf21a605091c9f4f7501de",
+          "shader_sha256": [
+            "1b5dcf22eec93b0628b1d38f60e2bb2db1da84c36496080418509832f8abe402",
+            "79333156c40ba6a28670e26bc3327683155b5b5ee03141fdd572874e824f7903"
+          ],
+          "source_empty_keyword_route": true,
+          "source_exact_pairs": 1,
+          "source_projected_pairs": 0,
+          "source_properties": 0,
+          "source_stage_slots": 2,
+          "source_unique_programs": 2,
+          "status": "STAGED_P05_SIXTEENTH_NATIVE_ORIGINAL_NAME"
+        },
+        "status": "STAGED_P05_SIXTEENTH_COMPILER_DIFFERENTIAL"
+      },
+      "source_stage_slots": 2,
+      "status": "STAGED_P05_SIXTEENTH_DEFAULT_COMPILER_ORIGINAL_NAME",
+      "successful_neutral_control_unchanged": true
+    },
+    "status": "OBSERVED_P05_SIXTEENTH_DEFAULT_COMPILER_ORIGINAL_NAME",
+    "unity_version": "2021.3.45f2"
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
