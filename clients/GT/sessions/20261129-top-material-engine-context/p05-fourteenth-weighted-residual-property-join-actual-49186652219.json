@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_FOURTEENTH_MATERIAL_PROPERTY_STAGE_JOIN",
+  "run": 49186652219,
+  "job": 151311794605,
+  "head": "7a39a62ff81df7f7af804296766527e8fee58b60",
+  "conclusion": "success",
+  "artifact": 16705319778,
+  "artifact_zip_bytes": 1410,
+  "artifact_sha256": "bbe2a784d0f03eab23585218b40aae382097650c61ee080541d53b09e59fdcb6",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49186652376,
+  "plan_run": 49186652173,
+  "observed": {
+    "XAPK": false,
+    "anonymous_material_observations": [
+      {
+        "all_owner_slots": 6,
+        "declared_partition": {
+          "absent": 0,
+          "cross_family_names": 0,
+          "matched": 12,
+          "undeclared_saved_entries": 18,
+          "wrong_family_entries": 0,
+          "wrong_family_only": 0
+        },
+        "declared_texture_saved_bound": 4,
+        "declared_texture_saved_null": 1,
+        "pass_resource_partitions": [
+          {
+            "pass_ordinal": 0,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 20
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 28
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 48,
+              "not_declared": 296
+            }
+          },
+          {
+            "pass_ordinal": 1,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 38
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 39,
+              "not_declared": 38
+            },
+            "top_level_uniform_occurrences": {
+              "not_declared": 267
+            }
+          },
+          {
+            "pass_ordinal": 2,
+            "sampler_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 4
+            },
+            "texture_resource_occurrences": {
+              "declared_matching_saved_family": 32,
+              "not_declared": 4
+            },
+            "top_level_uniform_occurrences": {
+              "declared_matching_saved_family": 48,
+              "not_declared": 116
+            }
+          },
+          {
+            "pass_ordinal": 3,
+            "sampler_resource_occurrences": {},
+            "texture_resource_occurrences": {},
+            "top_level_uniform_occurrences": {
+              "not_declared": 12
+            }
+          }
+        ],
+        "saved_family_counts": {
+          "color": 2,
+          "float": 23,
+          "int": 0,
+          "texture": 5,
+          "texture_bound": 4
+        },
+        "scene_slots": 6,
+        "serialized_keyword_scope": {
+          "disabled_pass_count": 0,
+          "invalid_count": 3,
+          "pass_observations": [
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 8,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 8,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 13,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 1,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 8,
+              "valid_keywords_in_pass_universe": 0
+            },
+            {
+              "exact_projected_orphan_count": 0,
+              "exact_projected_paired_count": 0,
+              "invalid_keywords_in_pass_universe": 0,
+              "orphan_intersect_serialized_invalid_count": 0,
+              "orphan_superset_of_serialized_valid_count": 0,
+              "paired_intersect_serialized_invalid_count": 0,
+              "paired_superset_of_serialized_valid_count": 2,
+              "valid_keywords_in_pass_universe": 0
+            }
+          ],
+          "state": "decoded_serialized_only",
+          "valid_count": 0
+        }
+      }
+    ],
+    "candidate_property_names_types_defaults_matched_each": 12,
+    "candidate_property_parity_arms": 2,
+    "declared_families": {
+      "float": 7,
+      "texture": 5
+    },
+    "declared_properties": 12,
+    "device": false,
+    "exact_prior_candidate_replay": true,
+    "game": false,
+    "material_declared_partition": {
+      "absent": 0,
+      "cross_family_names": 0,
+      "matched": 12,
+      "undeclared_saved_entries": 18,
+      "wrong_family_entries": 0,
+      "wrong_family_only": 0
+    },
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "pass_resource_populations": [
+      {
+        "nested_uniform_member_occurrences": 58,
+        "pass_ordinal": 0,
+        "sampler_resource_occurrences": 52,
+        "stage_records": 24,
+        "texture_resource_occurrences": 60,
+        "top_level_uniform_occurrences": 344
+      },
+      {
+        "nested_uniform_member_occurrences": 0,
+        "pass_ordinal": 1,
+        "sampler_resource_occurrences": 77,
+        "stage_records": 26,
+        "texture_resource_occurrences": 77,
+        "top_level_uniform_occurrences": 267
+      },
+      {
+        "nested_uniform_member_occurrences": 36,
+        "pass_ordinal": 2,
+        "sampler_resource_occurrences": 36,
+        "stage_records": 16,
+        "texture_resource_occurrences": 36,
+        "top_level_uniform_occurrences": 164
+      },
+      {
+        "nested_uniform_member_occurrences": 0,
+        "pass_ordinal": 3,
+        "sampler_resource_occurrences": 0,
+        "stage_records": 4,
+        "texture_resource_occurrences": 0,
+        "top_level_uniform_occurrences": 12
+      }
+    ],
+    "postrestorer_dummy_status_verified": false,
+    "prior_native_run": 49185852733,
+    "production": false,
+    "same_export_guid_verified": false,
+    "scene_slot_weighted_partition": {
+      "absent": 0,
+      "cross_family_names": 0,
+      "matched": 72,
+      "undeclared_saved_entries": 108,
+      "wrong_family_entries": 0,
+      "wrong_family_only": 0
+    },
+    "selected_source_materials": 1,
+    "source_all_owner_slots": 6,
+    "source_names_only_for_resource_join": true,
+    "source_only": true,
+    "source_scene_slots": 6,
+    "source_shadow_fixed_bit_count": 1,
+    "source_shadow_projection_bijective": true,
+    "source_shadow_public_masks_direct": false,
+    "source_texture_payload_or_runtime_binding_verified": false,
+    "stage_records": 70,
+    "status": "OBSERVED_P05_FOURTEENTH_MATERIAL_PROPERTY_STAGE_JOIN",
+    "undeclared_resource_engine_binding_not_inferred": true,
+    "unity_executed": false,
+    "unsaved_default_possible_not_evaluated": true
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
