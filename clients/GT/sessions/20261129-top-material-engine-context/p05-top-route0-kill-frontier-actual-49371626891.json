@@ -1,0 +1,632 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_ROUTE0_KILL_FRONTIER_PASS",
+  "run": 49371626891,
+  "job": 151945703013,
+  "head": "f1dbf68cc600a76e0a589f32f7d61586871ab959",
+  "conclusion": "success",
+  "artifact": 16800755935,
+  "artifact_size_bytes": 1696,
+  "artifact_digest": "sha256:5b8e00c128133a4081ffabca0ae4340eb70f2fa7ceaddb96768f07b95426aabd",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49371626722,
+  "plan_run": 49371626726,
+  "observed": {
+    "XAPK": false,
+    "actual_discard_execution_verified": false,
+    "device": false,
+    "exact_prior_provenance_replay": true,
+    "game": false,
+    "material_or_runtime_binding_verified": false,
+    "prior_draw_run": 49344785065,
+    "prior_run": 49369637849,
+    "production": false,
+    "rows": [
+      {
+        "blocks": 157,
+        "color_descriptors": {
+          "both_set_and_binding": 7,
+          "distinct_set_binding_pairs": 1,
+          "resource_roots": 7,
+          "typed": {
+            "combined": 0,
+            "image": 4,
+            "other": 0,
+            "sampler": 3
+          }
+        },
+        "direct_kill_predicate_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 1,
+          "push_constant_variables": 0,
+          "resource_variables": 2,
+          "sample_results": 1,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 1
+        },
+        "direct_kill_target_conditionals": 1,
+        "fragment_sha256": "a47307ea8b164fe67738d22d3963132bda05d57389be400510398a77439268b5",
+        "frontier_color_shared_resource_roots": 2,
+        "frontier_color_shared_sample_results": 1,
+        "frontier_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 1,
+          "push_constant_variables": 0,
+          "resource_variables": 2,
+          "sample_results": 1,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 1
+        },
+        "frontier_descriptors": {
+          "both_set_and_binding": 2,
+          "distinct_set_binding_pairs": 1,
+          "resource_roots": 2,
+          "typed": {
+            "combined": 0,
+            "image": 1,
+            "other": 0,
+            "sampler": 1
+          }
+        },
+        "graph_reachability_not_path_feasibility": true,
+        "kill_frontier_with_nonkill_return_conditionals": 1,
+        "kind": "original",
+        "reachable_blocks": 157,
+        "reachable_conditional_or_switch_blocks": 100,
+        "reachable_kill_blocks": 1,
+        "reachable_return_blocks": 1,
+        "samples": [
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": true,
+            "in_kill_frontier_data": true,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 0
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 1
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 2
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 3
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 4
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 5
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 6
+          }
+        ],
+        "shader_sha256": "1cd22255f94f2146420ddebe506aa42dc2fc2a332142c6fb5051a00d271bcf31",
+        "source_identifiers_published": false,
+        "structural_kill_frontier_conditionals": 1
+      },
+      {
+        "blocks": 1,
+        "color_descriptors": {
+          "both_set_and_binding": 0,
+          "distinct_set_binding_pairs": 0,
+          "resource_roots": 0,
+          "typed": {
+            "combined": 0,
+            "image": 0,
+            "other": 0,
+            "sampler": 0
+          }
+        },
+        "direct_kill_predicate_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 0,
+          "push_constant_variables": 0,
+          "resource_variables": 0,
+          "sample_results": 0,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 0
+        },
+        "direct_kill_target_conditionals": 0,
+        "fragment_sha256": "61c851cea8568f99486f1865c8970e92446b9774c8b590798a1e25731c81b993",
+        "frontier_color_shared_resource_roots": 0,
+        "frontier_color_shared_sample_results": 0,
+        "frontier_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 0,
+          "push_constant_variables": 0,
+          "resource_variables": 0,
+          "sample_results": 0,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 0
+        },
+        "frontier_descriptors": {
+          "both_set_and_binding": 0,
+          "distinct_set_binding_pairs": 0,
+          "resource_roots": 0,
+          "typed": {
+            "combined": 0,
+            "image": 0,
+            "other": 0,
+            "sampler": 0
+          }
+        },
+        "graph_reachability_not_path_feasibility": true,
+        "kill_frontier_with_nonkill_return_conditionals": 0,
+        "kind": "constant_marker",
+        "reachable_blocks": 1,
+        "reachable_conditional_or_switch_blocks": 0,
+        "reachable_kill_blocks": 0,
+        "reachable_return_blocks": 1,
+        "samples": [],
+        "shader_sha256": "da7260b1ffed9a74f0b5f1585b000a29f140505589ecf5b69007e7d1cb1b7f2a",
+        "source_identifiers_published": false,
+        "structural_kill_frontier_conditionals": 0
+      },
+      {
+        "blocks": 153,
+        "color_descriptors": {
+          "both_set_and_binding": 7,
+          "distinct_set_binding_pairs": 1,
+          "resource_roots": 7,
+          "typed": {
+            "combined": 0,
+            "image": 4,
+            "other": 0,
+            "sampler": 3
+          }
+        },
+        "direct_kill_predicate_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 0,
+          "push_constant_variables": 0,
+          "resource_variables": 0,
+          "sample_results": 0,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 0
+        },
+        "direct_kill_target_conditionals": 0,
+        "fragment_sha256": "f0bf1cfa3d17ed4a9aafcb7872734ca3a2e206723c1eb2835d06fe25eecf1b53",
+        "frontier_color_shared_resource_roots": 0,
+        "frontier_color_shared_sample_results": 0,
+        "frontier_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 0,
+          "push_constant_variables": 0,
+          "resource_variables": 0,
+          "sample_results": 0,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 0
+        },
+        "frontier_descriptors": {
+          "both_set_and_binding": 0,
+          "distinct_set_binding_pairs": 0,
+          "resource_roots": 0,
+          "typed": {
+            "combined": 0,
+            "image": 0,
+            "other": 0,
+            "sampler": 0
+          }
+        },
+        "graph_reachability_not_path_feasibility": true,
+        "kill_frontier_with_nonkill_return_conditionals": 0,
+        "kind": "discard_bypass",
+        "reachable_blocks": 153,
+        "reachable_conditional_or_switch_blocks": 97,
+        "reachable_kill_blocks": 0,
+        "reachable_return_blocks": 1,
+        "samples": [
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 0
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 1
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 2
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 3
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 4
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 5
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 6
+          }
+        ],
+        "shader_sha256": "c6298296696db2ee371f64fbf4867eb5f3289db9f561781c0899b0e38d1f2b32",
+        "source_identifiers_published": false,
+        "structural_kill_frontier_conditionals": 0
+      },
+      {
+        "blocks": 153,
+        "color_descriptors": {
+          "both_set_and_binding": 7,
+          "distinct_set_binding_pairs": 1,
+          "resource_roots": 7,
+          "typed": {
+            "combined": 0,
+            "image": 4,
+            "other": 0,
+            "sampler": 3
+          }
+        },
+        "direct_kill_predicate_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 0,
+          "push_constant_variables": 0,
+          "resource_variables": 0,
+          "sample_results": 0,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 0
+        },
+        "direct_kill_target_conditionals": 0,
+        "fragment_sha256": "9fed14a20592f5821f3888ffcd2b5c9ad9931f51ffe40529df1c129335c4842d",
+        "frontier_color_shared_resource_roots": 0,
+        "frontier_color_shared_sample_results": 0,
+        "frontier_data": {
+          "input_builtin_variables": 0,
+          "input_varying_variables": 0,
+          "push_constant_variables": 0,
+          "resource_variables": 0,
+          "sample_results": 0,
+          "storage_buffer_variables": 0,
+          "uniform_variables": 0
+        },
+        "frontier_descriptors": {
+          "both_set_and_binding": 0,
+          "distinct_set_binding_pairs": 0,
+          "resource_roots": 0,
+          "typed": {
+            "combined": 0,
+            "image": 0,
+            "other": 0,
+            "sampler": 0
+          }
+        },
+        "graph_reachability_not_path_feasibility": true,
+        "kill_frontier_with_nonkill_return_conditionals": 0,
+        "kind": "value_sentinel",
+        "reachable_blocks": 153,
+        "reachable_conditional_or_switch_blocks": 97,
+        "reachable_kill_blocks": 0,
+        "reachable_return_blocks": 1,
+        "samples": [
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 0
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 1
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 2
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 3
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 4
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 5
+          },
+          {
+            "in_color_data": true,
+            "in_direct_kill_predicate_data": false,
+            "in_kill_frontier_data": false,
+            "operand_descriptors": {
+              "both_set_and_binding": 2,
+              "distinct_set_binding_pairs": 1,
+              "resource_roots": 2,
+              "typed": {
+                "combined": 0,
+                "image": 1,
+                "other": 0,
+                "sampler": 1
+              }
+            },
+            "ordinal": 6
+          }
+        ],
+        "shader_sha256": "01cfb98738a11636e5669a093a3bd73b332b12b080dcfae07131176172a66a28",
+        "source_identifiers_published": false,
+        "structural_kill_frontier_conditionals": 0
+      }
+    ],
+    "status": "OBSERVED_P05_TOP_ROUTE0_KILL_FRONTIER",
+    "structural_only": true,
+    "unity_executed": false,
+    "zero_output_cause_verified": false
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

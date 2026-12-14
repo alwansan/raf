@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_ROUTE0_UNITY_FRAGMENT_DESCRIPTOR",
+  "base": "f1dbf68cc600a76e0a589f32f7d61586871ab959",
+  "prior_run": 49371626891,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-kill-frontier-actual-49371626891.json",
+  "prior_receipt_blob": "20d3fb207ab7e3e256cd5f9b01272b1dbd6cf197",
+  "prior_vertex_run": 49234756732,
+  "prior_unity_run": 49184470751,
+  "script": "scripts/gt_p05_top_route0_unity_fragment_descriptor.py",
+  "script_blob": "dc03da063eb14288bd8ccf21f2f719c5cc86deaa",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-unity-fragment-descriptor.yml",
+  "workflow_blob": "e740ff1c5462a5df1412addcdf9e5d4e9229c9f6",
+  "pins": 158,
+  "scope": "Exact replay of prior Unity2021.3.45f2 Android Vulkan A/B candidate/request, both 29-route native AssetBundles, previous interface repair and untouched-route parity. Capture only actual ForwardBase route0 Fragment module in each arm; independently verify equal debug-stripped identity, typed module descriptor declarations and distinct set-binding groups, separate bounded static output and kill ancestry with explicit blocked/limited states. Prior host aggregate and actual vertex descriptor evidence authenticated. No actual descriptor values, layout compatibility, runtime route, kill invocation, zero cause or visual repair inference. No player or full export.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
