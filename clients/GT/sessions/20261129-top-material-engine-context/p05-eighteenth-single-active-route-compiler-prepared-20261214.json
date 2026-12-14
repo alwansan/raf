@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_EIGHTEENTH_SINGLE_ACTIVE_ROUTE_COMPILER",
+  "base": "148c83a3f0c98371f612d18c423ba2d927cdb6e0",
+  "prior_inconclusive_run": 49209460441,
+  "prior_receipt_blob": "655628acb2a50529ac3bb241ce567aa57582a9c0",
+  "helper_pins": 113,
+  "expected": {
+    "source_routes": 21,
+    "compiler_arms": 42,
+    "cube_shadow_routes": 4,
+    "other_routes": 17
+  },
+  "scope": "Exact prior per-route shader/hash/host census replay; correct shared-project test flaw by moving all private shaders outside Assets before Unity starts, import one source Shader and Material only, verify both asset counts before build and empty asset inventory before and after every arm, delete temporary assets, independently validate successful actual Android Vulkan bundles. Distinguish cube-shadow routes 9-12 ForwardAdd from other routes and explicit DXC vs default; no production/native multipass repair or game claim. Prior shared-project contamination is suspected, not yet experimentally established.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

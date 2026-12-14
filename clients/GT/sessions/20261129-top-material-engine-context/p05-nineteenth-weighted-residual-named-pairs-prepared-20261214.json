@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_NINETEENTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "base": "148c83a3f0c98371f612d18c423ba2d927cdb6e0",
+  "prior_translation_run": 49209460408,
+  "prior_receipt_blob": "3986ed8aaa799f1966e0eb09abff27606b9daef7",
+  "helper_pins": 64,
+  "expected": {
+    "rank": 19,
+    "source_materials": 2,
+    "scene_slots": 0,
+    "all_owner_slots": 9,
+    "source_unique_programs": 58,
+    "source_stage_records": 74,
+    "parameter_blobs": 38,
+    "exact_pairs": 33,
+    "projected_pairs": 8,
+    "entrypoints": 82
+  },
+  "scope": "Exact independent rank19 source replay; authenticated private source byte mapping and resource/constant buffer names, 33 exact and 8 candidate-only projected pairs, no admission of missing original fragment or runtime keyword mapping.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
