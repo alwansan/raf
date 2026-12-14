@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK18_RANK20_MATERIAL_METADATA_SOURCE_PASS",
+  "run": 49320631193,
+  "job": 151762595588,
+  "head": "c3f1305e58fbc9729d0bffdd410b5dec15e3a14e",
+  "conclusion": "success",
+  "artifact": 16774600173,
+  "artifact_size_bytes": 861,
+  "artifact_digest": "sha256:af61e75ddc84b54055b977e5f65f19d33ca03de256925620541cdec7eca4d641",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "runner_run": 49320630820,
+  "plan_run": 49320630910,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "all_target_metadata_fields_typed": true,
+    "device": false,
+    "exact_property_replay": true,
+    "exact_source_material_rejoin": true,
+    "game": false,
+    "metadata_field_partition": {
+      "absent": 0,
+      "typed": 10,
+      "unsupported": 0
+    },
+    "metadata_fields_per_material": 5,
+    "original_export_guid_verified": false,
+    "prior_property_runs": [
+      49220098803,
+      49223785165
+    ],
+    "production": false,
+    "source_all_owner_slots": 5,
+    "source_identifiers_published": false,
+    "source_materials": 2,
+    "source_metadata_persistence_verified": false,
+    "source_metadata_values_published": false,
+    "source_only": true,
+    "source_payloads_published": false,
+    "source_rows": [
+      {
+        "additional_field_presence": {
+          "locked_properties": false,
+          "modified_properties": false,
+          "parent": false,
+          "texture_stacks": true
+        },
+        "all_owner_slots": 1,
+        "bound_slots": 3,
+        "field_states": {
+          "double_sided_gi": "typed",
+          "instancing": "typed",
+          "lightmap_flags": "typed",
+          "override_tags": "typed",
+          "render_queue": "typed"
+        },
+        "null_slots": 1,
+        "override_tag_pair_count": 0,
+        "queue_mode": "custom_range",
+        "rank": 18,
+        "saved_binary32_lanes": 30,
+        "saved_numeric_entries": 21,
+        "scene_slots": 1,
+        "texture_slots": 4
+      },
+      {
+        "additional_field_presence": {
+          "locked_properties": false,
+          "modified_properties": false,
+          "parent": false,
+          "texture_stacks": true
+        },
+        "all_owner_slots": 4,
+        "bound_slots": 1,
+        "field_states": {
+          "double_sided_gi": "typed",
+          "instancing": "typed",
+          "lightmap_flags": "typed",
+          "override_tags": "typed",
+          "render_queue": "typed"
+        },
+        "null_slots": 0,
+        "override_tag_pair_count": 0,
+        "queue_mode": "default_sentinel",
+        "rank": 20,
+        "saved_binary32_lanes": 35,
+        "saved_numeric_entries": 26,
+        "scene_slots": 0,
+        "texture_slots": 1
+      }
+    ],
+    "source_scene_slots": 1,
+    "source_variant_execution_verified": false,
+    "status": "OBSERVED_P05_RANK18_RANK20_MATERIAL_METADATA_SOURCE",
+    "unity_executed": false
+  },
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
