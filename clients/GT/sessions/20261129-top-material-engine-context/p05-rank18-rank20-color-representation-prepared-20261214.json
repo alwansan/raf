@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_COLOR_REPRESENTATION",
+  "base": "ef93eeb9a98426c61b642516d44aa9271ba097f2",
+  "prior_write_order_run": 49319260295,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-saved-material-write-order-blocked-49319260295.json",
+  "prior_receipt_blob": "4ab9f1cfb7519bd5151b3c734150dba86c830cc8",
+  "script": "scripts/gt_p05_rank18_rank20_color_representation.py",
+  "script_blob": "5934cf06cf62d9523b76373084ef978a78e9f0e9",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20ColorRepresentation.cs",
+  "editor_blob": "63657e0f6a492f6f1dcf472605ce8d5578808036",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-color-representation.yml",
+  "workflow_blob": "2978159cfe1589b3aac8c495a1641d863255c1ee",
+  "pins": 229,
+  "scope": "Exact prior failed source stage. Candidate Color flags, active/project color space, GetColor/GetVector/serialized source bit equality, exact linear/gamma mismatch partitions and same-sign ULP buckets. Authored plain/HDR/Gamma fixture embedded in pinned stage and ULP controls. Observe after setter, serialized write and exact reapply; prior full acceptance gates unchanged. No conversion or approximation admitted. Counts only.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
