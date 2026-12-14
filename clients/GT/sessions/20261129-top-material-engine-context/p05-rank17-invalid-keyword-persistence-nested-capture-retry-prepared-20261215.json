@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_RANK17_INVALID_KEYWORD_NESTED_CAPTURE_RETRY",
+  "base": "4988c3967ea606f73cbe9c5c292bf6027015dd2e",
+  "prior_blocked_run": 49407551182,
+  "script": "scripts/gt_p05_rank17_invalid_keyword_persistence.py",
+  "script_blob": "32cf44dfa5413681c83dd950532580e11a762782",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-invalid-keyword-persistence.yml",
+  "workflow_blob": "5acc90665fdbf2cbb97379ac5a1a72aba47914f3",
+  "pins": 245,
+  "editor_blob": "0e1c15dbfa708633cd1eceb234a5a14754b40373",
+  "scope": "Capture original normalizer before entering metadata stage wrapper; pass explicitly to keyword extraction. New synthetic nested-callback regression requires exactly one callback and exact source lane comparison. All existing metadata, source identity, native texture, serialized/YAML keyword and zero-active-keyword gates unchanged. No Unity result yet.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

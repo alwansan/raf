@@ -23,8 +23,9 @@ def previous():
     need(q["admitted_source_metadata_persistence_verified"] and q["metadata_fields_yaml_exact"]==10 and q["source_invalid_keywords_not_restored"]==4 and not q["source_serialized_keywords_restored"] and q["all_source_saved_property_families_restored"] and q["all_source_texenv_candidate_bindings_exact"] and not q["source_variant_execution_verified"],"metadata_scope")
     return r
 
-def private_keywords(tree,ordinal):
-    v,i,d=keywords.normalize(tree)
+def private_keywords(tree,ordinal,normalize):
+    # The caller supplies the original normalizer, not the patched stage callback.
+    v,i,d=normalize(tree)
     need((len(v),len(i),len(d))==(0,2,0),"source_buckets")
     return dict(ordinal=ordinal,invalid=sorted(i))
 
@@ -34,10 +35,11 @@ def verify_keywords(tree,x):
 
 def stage(a):
     r=previous();captured=[];old=meta.private_values
+    original_normalize=keywords.normalize
     def capture(tree,expected,ordinal):
         value=old(tree,expected,ordinal)
         need(ordinal==len(captured),"capture_order")
-        captured.append(private_keywords(tree,ordinal))
+        captured.append(private_keywords(tree,ordinal,original_normalize))
         return value
     with patch.object(meta,"EDITOR",EDITOR),patch.object(meta,"private_values",side_effect=capture):
         q=meta.stage(a)
@@ -71,7 +73,21 @@ def verify(a):
 def selftest():
     previous();meta.selftest()
     tree=dict(m_ValidKeywords=[],m_InvalidKeywords=["FIXTURE_A","FIXTURE_B"],disabledShaderPasses=[])
-    x=private_keywords(tree,0);verify_keywords(tree,x)
+    original_normalize=keywords.normalize
+    x=private_keywords(tree,0,original_normalize);verify_keywords(tree,x)
+    # Reproduce the nested capture path: an installed stage normalizer must
+    # not be re-entered when metadata capture reads the original keyword lanes.
+    calls=[]
+    def stage_normalizer(t):
+        calls.append(1)
+        need(len(calls)==1,"nested_normalizer_reentry")
+        lanes=original_normalize(t)
+        need(private_keywords(t,0,original_normalize)==x,"nested_capture_exact")
+        return lanes
+    with patch.object(keywords,"normalize",side_effect=stage_normalizer):
+        need(tuple(map(len,keywords.normalize(tree)))==(0,2,0),"nested_capture_lanes")
+    need(calls==[1],"nested_capture_count")
+    print("GT_P05_RANK17_INVALID_KEYWORD_NESTED_CAPTURE_PASS")
     verify_keywords(dict(tree,m_InvalidKeywords=["FIXTURE_B","FIXTURE_A"]),x)
     for bad in (dict(tree,m_InvalidKeywords=["FIXTURE_A","FIXTURE_C"]),dict(tree,m_ValidKeywords=["FIXTURE_A"],m_InvalidKeywords=["FIXTURE_B"]),dict(tree,disabledShaderPasses=["FIXTURE_PASS"]),dict(tree,m_InvalidKeywords=["FIXTURE_A","FIXTURE_A"])):
         try:verify_keywords(bad,x)
@@ -89,7 +105,7 @@ def main():
         with (a.out.parent/("gt-p05-native-mip-"+a.mode+"-private.log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):q=stage(a) if a.mode=="stage" else verify(a)
         dump(a.out,q);print("GT_P05_RANK17_INVALID_KEYWORD_SAFE "+json.dumps(q,sort_keys=True))
     except Exception as e:
-        known={"metadata_receipt","metadata_scope","source_buckets","yaml_buckets","capture_order","metadata_stage_replay","keyword_input_drift","keyword_input_identity","metadata_result_replay","editor_keyword_receipt","editor_keyword_row","paths"}
+        known={"metadata_receipt","metadata_scope","source_buckets","yaml_buckets","capture_order","nested_normalizer_reentry","nested_capture_exact","nested_capture_lanes","nested_capture_count","metadata_stage_replay","keyword_input_drift","keyword_input_identity","metadata_result_replay","editor_keyword_receipt","editor_keyword_row","paths"}
         print("GT_P05_RANK17_INVALID_KEYWORD_BLOCKED type="+type(e).__name__+" code="+(str(e) if str(e) in known else "unclassified"))
         raise SystemExit(2)
 if __name__=="__main__":main()
