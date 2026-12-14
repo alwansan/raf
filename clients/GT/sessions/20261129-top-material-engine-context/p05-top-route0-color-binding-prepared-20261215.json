@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_ROUTE0_COLOR_BINDING",
+  "base": "996756a8d8c06e809debba7c112bda036216c073",
+  "script": "scripts/gt_p05_top_route0_color_binding.py",
+  "script_blob": "9abd9a145234e68781bba70a54eed32f1cb54698",
+  "editor": "android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs",
+  "editor_blob": "87450561ad3eeeb573620a9c2765c6b8009a6888",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-color-binding.yml",
+  "workflow_blob": "d4b07db43a8edbbc87386f94d2f19eef6c11a90e",
+  "pins": 288,
+  "prior_color_input_run": 49398175458,
+  "prior_binding_run": 49385752761,
+  "scope": "Replay exact authenticated Rank1 color-input trace (105 uniform loads/21 fields), privately join declared saved Color ordinal 2 across three original source Materials. Extend authored shell with Color and full RGBA integer loads, 24 owned float32 targets. Check exact saved Color API and YAML bits, classify GPU raw binary32 or bounded standard sRGB-to-linear conversion (no claim of original shader transfer), compare 196608 source texels/786432 RGBA components against independent DDS BC3 decode, bounded 3 encoded LSB and source sRGB policy, direct row orientation; retain prior alpha/ST/scalar, perturbation, native storage, identity and privacy gates. Count-only results. No original fragment execution, engine value guess, forced alpha, in-game/device/production/XAPK or full export.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
