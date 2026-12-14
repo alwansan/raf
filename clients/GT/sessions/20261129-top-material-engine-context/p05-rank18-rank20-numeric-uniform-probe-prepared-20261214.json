@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_NUMERIC_UNIFORM_PROBE",
+  "base": "1e2c41456c2b268ff4bd83e8ffa3c1fc1c25e157",
+  "prior_metadata_persistence_run": 49331328350,
+  "prior_receipt_blob": "012b97940c1d3d525e4aeeef7fae7df3e22d34f3",
+  "script": "scripts/gt_p05_rank18_rank20_numeric_uniform_probe.py",
+  "script_blob": "0dff883fa0c9f9b8c02b26cc89290d30f3f59671",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20NumericUniformProbe.cs",
+  "editor_blob": "fec8274e9704bdc1c6df39999588f041979aa66e",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-numeric-uniform-probe.yml",
+  "workflow_blob": "318057671985119efdd37e30e3c1b20cd9979d8c",
+  "pins": 242,
+  "scope": "Exact private source ShaderLab Properties block preserved in diagnostic clone, original full candidate file unmodified and reverified. After metadata/raw save/reload copy original Material, switch only copy to diagnostic shader, verify saved numeric words and source getter witness, compare 12 declared properties (21 lanes) to fresh independent authored reference shader with same inputs; float linear Vulkan 1x1 RGBA32F, signed/out-of-range control and repeated private readbacks, float padding control. Classify source-bit, getter-bit and reference-bit equality separately; no tolerance or alteration, no original-body execution or runtime proof. Count-only publication.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
