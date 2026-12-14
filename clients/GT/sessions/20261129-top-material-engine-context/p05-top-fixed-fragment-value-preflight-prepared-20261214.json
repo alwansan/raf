@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_FIXED_FRAGMENT_VALUE_PREFLIGHT",
+  "base": "87156fcf0248032dfc825d3ea94e506d783e18cd",
+  "prior_dependency_run": 49205990983,
+  "prior_mesh_run": 49185852704,
+  "prior_dependency_receipt_blob": "18f6aec6b4ef8bee6ec1e248ec6ab7e5249629b5",
+  "prior_mesh_receipt_blob": "5499b70a02138e5cb5649a41708967308f8b5cfa",
+  "helper_pins": 82,
+  "expected": {
+    "fixed_routes": [
+      2,
+      5
+    ],
+    "arms_each": [
+      "pinned_original",
+      "pinned_discard_bypass",
+      "pinned_value_sentinel"
+    ],
+    "host_fragment_entrypoints": 6
+  },
+  "scope": "New discriminating draw design, source-only preflight before expensive same-export original Mesh draw. Replay exact previously drawn pinned fixed shader SHA; remove one discard reversibly on fixed corrected routes, classify actual returned float4 bits with red nonfinite RGBA/blue finite signed-zero RGB/cyan finite nonzero RGB. Source vertex and other passes preserved; require real host Vulkan validation and surviving image sampling plus integer classification ops. No Unity execution, actual fragment invocation, numeric values, resource binding, visual repair or player proof in this preflight.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

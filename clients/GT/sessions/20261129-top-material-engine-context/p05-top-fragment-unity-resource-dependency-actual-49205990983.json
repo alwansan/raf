@@ -1,0 +1,2325 @@
+{
+  "date": "2026-12-14",
+  "head": "87156fcf0248032dfc825d3ea94e506d783e18cd",
+  "conclusion": "success",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49205990847,
+  "plan_run": 49205990901,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "status": "ACTUAL_P05_TOP_FRAGMENT_UNITY_RESOURCE_DEPENDENCY",
+  "run": 49205990983,
+  "job": 151374366189,
+  "artifact": 16714423511,
+  "artifact_zip_bytes": 3067,
+  "artifact_sha256": "702600cc7d40d5d31e61d09d189151200ea8d69dd88a0443a4237c10563fda9e",
+  "observed": {
+    "XAPK": false,
+    "actual_branch_feasibility_verified": false,
+    "actual_fragment_invocation_verified": false,
+    "actual_output_value_verified": false,
+    "actual_resource_binding_verified": false,
+    "actual_visibility_verified": false,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "rows": [
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 0
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 1
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 11,
+              "color_store_ancestry": {
+                "descriptor_roots": 14,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 14,
+                "distinct_set_binding_pairs": 14,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 2
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 15,
+              "color_store_ancestry": {
+                "descriptor_roots": 18,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 9,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 18,
+                "distinct_set_binding_pairs": 18,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 3
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 15,
+              "color_store_ancestry": {
+                "descriptor_roots": 18,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 9,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 18,
+                "distinct_set_binding_pairs": 18,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 4
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 11,
+              "color_store_ancestry": {
+                "descriptor_roots": 14,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 14,
+                "distinct_set_binding_pairs": 14,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 5
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 6
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 7
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 8
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 9
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 10
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 11
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 12
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 13
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 14
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 15
+          }
+        ]
+      },
+      {
+        "arm": 1,
+        "rows": [
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 0
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 1
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 11,
+              "color_store_ancestry": {
+                "descriptor_roots": 14,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 14,
+                "distinct_set_binding_pairs": 14,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 2
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 15,
+              "color_store_ancestry": {
+                "descriptor_roots": 18,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 9,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 18,
+                "distinct_set_binding_pairs": 18,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 3
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 15,
+              "color_store_ancestry": {
+                "descriptor_roots": 18,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 9,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 18,
+                "distinct_set_binding_pairs": 18,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 4
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 11,
+              "color_store_ancestry": {
+                "descriptor_roots": 14,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 14,
+                "distinct_set_binding_pairs": 14,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 5
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 6
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 7
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 8
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 9
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 10
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 11
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 12
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": false,
+            "route_ordinal": 13
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 13,
+              "color_store_ancestry": {
+                "descriptor_roots": 16,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 7,
+                  "UniformConstant": 9
+                },
+                "descriptor_roots_with_set_binding": 16,
+                "distinct_set_binding_pairs": 16,
+                "image_ssa_nodes": 16,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 14
+          },
+          {
+            "observation": {
+              "color_only_descriptor_roots": 9,
+              "color_store_ancestry": {
+                "descriptor_roots": 12,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 5,
+                  "UniformConstant": 7
+                },
+                "descriptor_roots_with_set_binding": 12,
+                "distinct_set_binding_pairs": 12,
+                "image_ssa_nodes": 14,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 3,
+                "unresolved_boundaries": []
+              },
+              "direct_color0_stores": 1,
+              "guard_only_descriptor_roots": 0,
+              "immediate_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "immediate_kill_branch_blocks": 1,
+              "kill_separating_branch_blocks": 1,
+              "kill_separating_guard_ancestry": {
+                "descriptor_roots": 3,
+                "descriptor_roots_by_storage": {
+                  "Uniform": 1,
+                  "UniformConstant": 2
+                },
+                "descriptor_roots_with_set_binding": 3,
+                "distinct_set_binding_pairs": 3,
+                "image_ssa_nodes": 2,
+                "set_binding_collision_groups": 0,
+                "storage_classes": [
+                  "Input",
+                  "Uniform",
+                  "UniformConstant"
+                ],
+                "undef_ssa_nodes": 2,
+                "unresolved_boundaries": []
+              },
+              "lane_liveness_not_verified": true,
+              "memory_reaching_definitions_not_verified": true,
+              "reachable_kill_blocks": 1,
+              "shared_guard_color_descriptor_roots": 3,
+              "syntactic_ssa_only": true
+            },
+            "projected": true,
+            "route_ordinal": 15
+          }
+        ]
+      }
+    ],
+    "device": false,
+    "exact_prior_exit_path_replay": true,
+    "focused_route_ordinals": [
+      2,
+      5
+    ],
+    "game": false,
+    "prior_unity_exit_run": 49204811424,
+    "production": false,
+    "source_routes": 16,
+    "source_stage": {
+      "XAPK": false,
+      "attribute_only_delta_except_diagnostic_name": true,
+      "changed_forwardbase_route_ordinals": [
+        2,
+        5
+      ],
+      "device": false,
+      "exact_host_witness_replay": true,
+      "expected_routes": [
+        16,
+        5,
+        8
+      ],
+      "game": false,
+      "identical_native_keyword_routes": true,
+      "prior_pin_run": 49181369434,
+      "production": false,
+      "request_sha256": "0d3d3c495486984a446e13deb6e0a94a207bdb09af1512ebcacb437f9039b509",
+      "shader_sha256": [
+        "8bad5496554042ee83a14d59baadfc0fb74c4d5159c60d7167d67bd5a64374e5",
+        "2618af191bb3cde4220c8e5320bba99ea61cbf925f67215b359ddb7f239beb25"
+      ],
+      "status": "STAGED_P05_TOP_VARYING_UNITY_WITNESS",
+      "unchanged_forwardbase_routes": 14,
+      "unchanged_other_pass_routes": 13
+    },
+    "static_only": true,
+    "status": "OBSERVED_P05_TOP_FRAGMENT_UNITY_RESOURCE_DEPENDENCY",
+    "unity_version": "2021.3.45f2"
+  }
+}
