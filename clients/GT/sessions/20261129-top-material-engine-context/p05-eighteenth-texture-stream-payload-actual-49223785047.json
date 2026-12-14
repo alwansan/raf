@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_EIGHTEENTH_ALL_THREE_ORIGINAL_TEXTURE_PAYLOADS_PASS",
+  "run": 49223785047,
+  "job": 151431225256,
+  "head": "b57acb509f7ad0e4f90da31502b9d238bc8add43",
+  "artifact": 16722241804,
+  "artifact_size_bytes": 893,
+  "artifact_digest": "sha256:c75a1559c0216cb8db37e00744caf854f79e8d4339d29ad542d64ed0c32e1d47",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49223785023,
+  "plan_run": 49223785020,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "all_three_original_payloads_verified": true,
+    "android_import_or_runtime_binding_verified": false,
+    "anonymous_slot_rows": [
+      {
+        "payload_bytes": 0,
+        "payload_state": "not_bound",
+        "pointer_state": "null",
+        "sampler_occurrences_by_pass": [
+          4,
+          13
+        ],
+        "texture_class": null,
+        "texture_occurrences_by_pass": [
+          4,
+          13
+        ]
+      },
+      {
+        "payload_bytes": 2796216,
+        "payload_state": "stream_original_bytes_verified",
+        "pointer_state": "verified_local",
+        "sampler_occurrences_by_pass": [
+          4,
+          13
+        ],
+        "texture_class": "Texture2D",
+        "texture_occurrences_by_pass": [
+          4,
+          13
+        ]
+      },
+      {
+        "payload_bytes": 2796216,
+        "payload_state": "stream_original_bytes_verified",
+        "pointer_state": "verified_local",
+        "sampler_occurrences_by_pass": [
+          4,
+          13
+        ],
+        "texture_class": "Texture2D",
+        "texture_occurrences_by_pass": [
+          4,
+          13
+        ]
+      },
+      {
+        "payload_bytes": 5592432,
+        "payload_state": "stream_original_bytes_verified",
+        "pointer_state": "verified_local",
+        "sampler_occurrences_by_pass": [
+          4,
+          13
+        ],
+        "texture_class": "Texture2D",
+        "texture_occurrences_by_pass": [
+          4,
+          13
+        ]
+      }
+    ],
+    "declared_texture_slots": 4,
+    "device": false,
+    "distinct_verified_textures": 3,
+    "exact_prior_pointer_partition": true,
+    "exact_property_replay": true,
+    "game": false,
+    "payload_budget_per_slot": 268435456,
+    "prior_blocked_run": 49222560496,
+    "prior_property_run": 49220098803,
+    "prior_texture_run": 49221474509,
+    "production": false,
+    "same_export_guid_verified": false,
+    "source_bound_slots": 3,
+    "source_identifiers_published": false,
+    "source_materials": 1,
+    "source_null_slots": 1,
+    "source_only": true,
+    "source_payloads_published": false,
+    "source_stream_bytes_verified": 1779131136,
+    "source_stream_files": 1,
+    "sparse_selection_preserves_authenticated_owners": true,
+    "status": "OBSERVED_P05_EIGHTEENTH_TEXTURE_STREAM_PAYLOAD",
+    "stream_hashes_whole_manifest_and_independent_range": true,
+    "stream_provider_budget": 4294967296,
+    "stream_read_chunk_bytes": 2097152,
+    "stream_reassembly_created": false,
+    "verified_payload_bytes": 11184864,
+    "verified_payload_slots": 3,
+    "verified_texture_pointer_slots": 3
+  }
+}
