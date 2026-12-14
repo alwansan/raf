@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK18_SAMPLE_OPERAND_AUDIT_PASS",
+  "run": 49215276838,
+  "job": 151404170421,
+  "head": "f0be352a69464eadd0298ca8d229be0ab7012314",
+  "artifact": 16718242525,
+  "artifact_size_bytes": 848,
+  "artifact_digest": "sha256:8e6e13b913beae5258f5dc1549563b23927ca5a97586deadbbc2015e504b714f",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49215276754,
+  "plan_run": 49215276674,
+  "actual_observed": true,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "actual_compiler_failure_operation_proven": false,
+    "device": false,
+    "explicit_cube_dref_matches_default_blocked_prior": true,
+    "focus_routes": [
+      3,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "game": false,
+    "prior_run": 49212922973,
+    "production": false,
+    "regular_implicit_cube_matches_dxc_blocked_prior": true,
+    "rows": [
+      {
+        "cube_samples": [
+          {
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 3,
+              "producer": "OpLoad",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 0,
+            "operation": "OpImageSampleImplicitLod"
+          }
+        ],
+        "exact_two_private_shader_hashes_verified": true,
+        "host_signature_replayed": true,
+        "pass_ordinal": 1,
+        "route_ordinal": 3
+      },
+      {
+        "cube_samples": [],
+        "exact_two_private_shader_hashes_verified": true,
+        "host_signature_replayed": true,
+        "pass_ordinal": 1,
+        "route_ordinal": 8
+      },
+      {
+        "cube_samples": [
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          }
+        ],
+        "exact_two_private_shader_hashes_verified": true,
+        "host_signature_replayed": true,
+        "pass_ordinal": 1,
+        "route_ordinal": 9
+      },
+      {
+        "cube_samples": [
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          }
+        ],
+        "exact_two_private_shader_hashes_verified": true,
+        "host_signature_replayed": true,
+        "pass_ordinal": 1,
+        "route_ordinal": 10
+      },
+      {
+        "cube_samples": [
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 3,
+              "producer": "OpLoad",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 0,
+            "operation": "OpImageSampleImplicitLod"
+          }
+        ],
+        "exact_two_private_shader_hashes_verified": true,
+        "host_signature_replayed": true,
+        "pass_ordinal": 1,
+        "route_ordinal": 11
+      },
+      {
+        "cube_samples": [
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "compare": {
+              "constant_zero": false,
+              "lanes": 1,
+              "producer": "OpFSub",
+              "type": "float",
+              "width": 32
+            },
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 4,
+              "producer": "OpCompositeConstruct",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 1,
+            "lod": {
+              "constant_zero": true,
+              "lanes": 1,
+              "producer": "OpConstant",
+              "type": "float",
+              "width": 32
+            },
+            "operation": "OpImageSampleDrefExplicitLod"
+          },
+          {
+            "coordinate": {
+              "constant_zero": false,
+              "lanes": 3,
+              "producer": "OpLoad",
+              "type": "float",
+              "width": 32
+            },
+            "depth": 0,
+            "operation": "OpImageSampleImplicitLod"
+          }
+        ],
+        "exact_two_private_shader_hashes_verified": true,
+        "host_signature_replayed": true,
+        "pass_ordinal": 1,
+        "route_ordinal": 12
+      }
+    ],
+    "semantic_or_visual_repair_verified": false,
+    "source_only": true,
+    "source_stage_replayed": true,
+    "status": "OBSERVED_P05_RANK18_SAMPLE_OPERAND_AUDIT"
+  }
+}

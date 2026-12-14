@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_CUBE_SAMPLING_COMPILER_FIXTURE",
+  "base": "f0be352a69464eadd0298ca8d229be0ab7012314",
+  "script": "scripts/gt_p05_cube_sampling_compiler_fixture.py",
+  "script_blob": "ced8ae0db9be5120a7c96263dd4a1e25508af224",
+  "editor": "android-port/Experiments/GT/Editor/P05CubeSamplingCompilerFixtureProbe.cs",
+  "editor_blob": "df4155ae4ab0a1dc1dbaadcccec13ccb6e7414e3",
+  "workflow": ".github/workflows/raft-gt-p05-cube-sampling-compiler-fixture.yml",
+  "pins": 120,
+  "prior_audit_run": 49215276838,
+  "fixture_count": 7,
+  "arm_count": 14,
+  "scope": "Authored only: 2D implicit, Cube implicit, Cube level-zero, Cube compare-level-zero, combined implicit/compare, uint bitcast coordinate, explicit gradients. Host Vulkan shape gate, one-active-asset Unity Android Vulkan compiler matrix with/without explicit DXC, emitted module check. No original source checkout. Synthetic results do not establish source equivalence or compiler cause.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
