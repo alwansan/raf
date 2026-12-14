@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK19_SOURCE_MIP_CHAINS",
+  "base": "08ceadb8965e55858083ccdaad390b2328474ee7",
+  "script": "scripts/gt_p05_rank19_source_mip_chains.py",
+  "workflow": ".github/workflows/raft-gt-p05-rank19-source-mip-chains.yml",
+  "pins": 186,
+  "prior_rank19_payload_run": 49269270814,
+  "prior_rank18_rank20_native_run": 49269271001,
+  "distinct_source_textures": 11,
+  "bound_slots": 16,
+  "null_slots": 2,
+  "distinct_payload_bytes": 28661304,
+  "scope": "Exact prior distinct original texture pointer/payload replay; immutable full provider and independent split range/mip digests; strict one-image BC1/BC3 mip extent and DDS decode including top, no fabricated counts or new full export/Unity.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
