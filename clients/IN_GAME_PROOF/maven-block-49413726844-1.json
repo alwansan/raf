@@ -1,0 +1,197 @@
+{
+  "schema": "raft-independent-native-preflight-block-v1",
+  "run_id": 49413726844,
+  "job_id": 152095635559,
+  "head_sha": "a58368e46c9b94a1d6c22880938fab8e6cd79d02",
+  "workflow_blob": "88054ce588bbceeff0060e3096341512ba4b601a",
+  "conclusion": "failure",
+  "first_failed_step": 10,
+  "failure": "MAVEN_CENTRAL_HTTP_429",
+  "host_maven_rows": [
+    {
+      "utc": "2026-12-14T22:55:39.1102365Z",
+      "attempt": 1,
+      "curl_exit": 0,
+      "http": 429
+    },
+    {
+      "utc": "2026-12-14T23:00:39.1606073Z",
+      "attempt": 2,
+      "curl_exit": 0,
+      "http": 429
+    }
+  ],
+  "policy": [
+    {
+      "utc": "2026-12-14T22:55:39.1134266Z",
+      "decision": "WAIT",
+      "wait_seconds": 300,
+      "basis": "MISSING"
+    },
+    {
+      "utc": "2026-12-14T23:00:39.1606926Z",
+      "decision": "STOP_SECOND_429"
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "conclusion": "failure"
+    },
+    {
+      "number": 11,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 12,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 13,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 14,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 15,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 16,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 17,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 18,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 19,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 20,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 21,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 22,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 23,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 24,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 25,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 26,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 27,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 28,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 29,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 30,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 31,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 32,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 33,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 34,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 35,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 36,
+      "conclusion": "success"
+    },
+    {
+      "number": 37,
+      "conclusion": "success"
+    }
+  ],
+  "translation_tools_pass": true,
+  "shared_guest_preflight_admitted": true,
+  "policy_self_test_cases": 12,
+  "original_source_acquisition_started": false,
+  "native_build_started": false,
+  "guest_executed": false,
+  "white_mesh_repair_verified": false,
+  "artifacts": 0,
+  "cleanup": "success",
+  "earliest_next_host_probe_utc": "2026-12-14T23:10:40Z",
+  "retry_policy": "One cooldown-bound retry of unchanged official HTTPS endpoint checks; stop cycle if rate-limited again. No alternate mirrors, routing changes or bypass."
+}
