@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_VERTEX_UNITY_DESCRIPTOR_AUDIT",
+  "base": "a03150674e4cd805fded2dbe24e3d6dd5b47a8ee",
+  "script": "scripts/gt_p05_top_vertex_unity_descriptor_audit.py",
+  "workflow": ".github/workflows/raft-gt-p05-top-vertex-unity-descriptor-audit.yml",
+  "pins": 151,
+  "prior_memory_run": 49233188292,
+  "prior_unity_run": 49184470751,
+  "planned_host_analysis_calls": 27,
+  "planned_unity_forwardbase_vertex_module_route_observations": 32,
+  "scope": "Typed anonymous module descriptor declarations and set/binding collision groups in exact prior host and actual Unity-emitted Android Vulkan vertex modules; actual Position analysis independently classified. No actual binding, descriptor compatibility, dynamic values or runtime repair claim.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
