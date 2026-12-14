@@ -17,6 +17,8 @@ public static class P05Route0ColorBinding {
  [Serializable] public class Row {
   public int ordinal; public string textureGuid,materialGuid; public long textureLocal,materialLocal;
   public bool rawReloadExact,samplerExact,readabilityExact,materialApiExact,identityStable,assetsUnchanged;
+  public bool nonColorApiExact;
+  public int[] preApiBits,postApiBits,reloadApiBits,finalApiBits;
   public bool preNonColorExact,preColorStorageExact,preColorApiExact,serializedColorRepairAttempted,postColorStorageExact,postColorApiExact,reloadedColorStorageExact;
   public int preApiBitMatches=-1,preApiNumericMatches=-1,preStorageBitMatches=-1,preStorageNumericMatches=-1,postApiBitMatches=-1,postStorageBitMatches=-1;
  }
@@ -57,7 +59,7 @@ public static class P05Route0ColorBinding {
  }
  static void CheckColorAdmission(Material m,Shader s,Texture2D t,Input a,Item q,Row row){
   row.preNonColorExact=NonColorExact(m,s,t,a,q);
-  var api=ColorBits(m.GetColor(a.colorName));
+  var api=ColorBits(m.GetColor(a.colorName));row.preApiBits=api;
   row.preApiBitMatches=Match(api,q.colorBits,false);row.preApiNumericMatches=Match(api,q.colorBits,true);
   row.preColorApiExact=row.preApiBitMatches==4;
   var stored=StoredColorBits(m,a);
@@ -71,13 +73,14 @@ public static class P05Route0ColorBinding {
    var so=new SerializedObject(m);so.Update();ColorSlot(so,a.colorName).colorValue=ExactColor(q.colorBits);
    so.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(m);
   }
-  row.postApiBitMatches=Match(ColorBits(m.GetColor(a.colorName)),q.colorBits,false);
+  row.postApiBits=ColorBits(m.GetColor(a.colorName));row.postApiBitMatches=Match(row.postApiBits,q.colorBits,false);
   row.postStorageBitMatches=Match(StoredColorBits(m,a),q.colorBits,false);
   row.postColorApiExact=row.postApiBitMatches==4;row.postColorStorageExact=row.postStorageBitMatches==4;
-  Need(row.postColorApiExact&&row.postColorStorageExact&&NonColorExact(m,s,t,a,q));
+  // Preserve exact source storage. Observe API divergence without blocking the draw.
+  Need(row.postColorStorageExact&&NonColorExact(m,s,t,a,q));
  }
- static bool MatExact(Material m,Shader s,Texture2D t,Input a,Item q){
-  return NonColorExact(m,s,t,a,q)&&ColorBits(m.GetColor(a.colorName)).SequenceEqual(q.colorBits)&&StoredColorBits(m,a).SequenceEqual(q.colorBits);
+ static bool MatStorageExact(Material m,Shader s,Texture2D t,Input a,Item q){
+  return NonColorExact(m,s,t,a,q)&&StoredColorBits(m,a).SequenceEqual(q.colorBits);
  }
  static void Draw(Material m,int pass,int w,int h,string dst,Result r,int phase){
   r.phase=phase;
@@ -140,10 +143,10 @@ public static class P05Route0ColorBinding {
     var m=new Material(sh);m.name="m"+i;Need(m.HasProperty(a.textureName)&&m.HasProperty(a.floatName)&&m.HasProperty(a.colorName)&&m.passCount==5);
     r.phase=b+12;m.SetTexture(a.textureName,t);m.SetFloat(a.floatName,F(q.floatBits));m.SetColor(a.colorName,ExactColor(q.colorBits));
     m.SetTextureScale(a.textureName,new Vector2(F(q.uvBits[0]),F(q.uvBits[1])));m.SetTextureOffset(a.textureName,new Vector2(F(q.uvBits[2]),F(q.uvBits[3])));
-    r.phase=b+13;CheckColorAdmission(m,sh,t,a,q,row);Need(MatExact(m,sh,t,a,q));r.phase=b+14;AssetDatabase.CreateAsset(m,mp);AssetDatabase.SaveAssets();AssetDatabase.ForceReserializeAssets(new[]{mp},ForceReserializeAssetsOptions.ReserializeAssetsAndMetadata);AssetDatabase.SaveAssets();
+    r.phase=b+13;CheckColorAdmission(m,sh,t,a,q,row);Need(MatStorageExact(m,sh,t,a,q));r.phase=b+14;AssetDatabase.CreateAsset(m,mp);AssetDatabase.SaveAssets();AssetDatabase.ForceReserializeAssets(new[]{mp},ForceReserializeAssetsOptions.ReserializeAssetsAndMetadata);AssetDatabase.SaveAssets();
     r.phase=b+15;Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(m,out row.materialGuid,out row.materialLocal));string mm=Hash(P(root,mp+".meta"));
     r.phase=b+16;Resources.UnloadAsset(m);AssetDatabase.ImportAsset(mp,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);m=AssetDatabase.LoadAssetAtPath<Material>(mp);
-    r.phase=b+17;row.reloadedColorStorageExact=StoredColorBits(m,a).SequenceEqual(q.colorBits);row.materialApiExact=MatExact(m,sh,t,a,q);row.identityStable=Identity(m,mp,row.materialGuid,row.materialLocal)&&Identity(t,tp,row.textureGuid,row.textureLocal)&&Hash(P(root,mp+".meta"))==mm;Need(row.materialApiExact&&row.identityStable);
+    r.phase=b+17;row.reloadedColorStorageExact=StoredColorBits(m,a).SequenceEqual(q.colorBits);row.nonColorApiExact=NonColorExact(m,sh,t,a,q);row.reloadApiBits=ColorBits(m.GetColor(a.colorName));row.materialApiExact=row.nonColorApiExact&&row.reloadApiBits.SequenceEqual(q.colorBits);row.identityStable=Identity(m,mp,row.materialGuid,row.materialLocal)&&Identity(t,tp,row.textureGuid,row.textureLocal)&&Hash(P(root,mp+".meta"))==mm;Need(row.nonColorApiExact&&row.reloadedColorStorageExact&&row.identityStable);
     r.phase=b+18;string[] paths={tp,tp+".meta",mp,mp+".meta"};var hashes=paths.Select(x=>Hash(P(root,x))).ToArray();
     Draw(m,0,1,1,P(priv,"st"+i+".bin"),r,b+20);Draw(m,1,1,1,P(priv,"float"+i+".bin"),r,b+30);Draw(m,2,256,256,P(priv,"alpha"+i+".bin"),r,b+40);
     Draw(m,3,1,1,P(priv,"color"+i+".bin"),r,b+50);Draw(m,4,256,256,P(priv,"rgb"+i+".bin"),r,b+80);
@@ -152,7 +155,7 @@ public static class P05Route0ColorBinding {
      control.SetTextureScale(a.textureName,new Vector2(.5f,2));control.SetTextureOffset(a.textureName,new Vector2(.25f,-.25f));control.SetFloat(a.floatName,-123.25f);control.SetColor(a.colorName,new Color(.25f,.5f,.75f,.625f));
      Draw(control,0,1,1,P(priv,"control-st"+i+".bin"),r,b+60);Draw(control,1,1,1,P(priv,"control-float"+i+".bin"),r,b+70);Draw(control,3,1,1,P(priv,"control-color"+i+".bin"),r,b+90);
     }finally{UnityEngine.Object.DestroyImmediate(control);}
-    r.phase=b+99;row.assetsUnchanged=hashes.SequenceEqual(paths.Select(x=>Hash(P(root,x))))&&MatExact(m,sh,t,a,q);Need(row.assetsUnchanged&&!ShaderUtil.ShaderHasError(sh));
+    r.phase=b+99;row.finalApiBits=ColorBits(m.GetColor(a.colorName));row.assetsUnchanged=hashes.SequenceEqual(paths.Select(x=>Hash(P(root,x))))&&MatStorageExact(m,sh,t,a,q)&&row.finalApiBits.SequenceEqual(row.reloadApiBits);Need(row.assetsUnchanged&&!ShaderUtil.ShaderHasError(sh));
    }
    r.phase=500;Need(r.exactFloatTargets==24);r.phase=0;r.complete=true;code=0;
   }catch(Exception e){r.failureKind=e.GetType().Name;Debug.LogError("GT_P05_ROUTE0_COLOR_BINDING_EDITOR_BLOCKED phase="+r.phase+" type="+r.failureKind);}

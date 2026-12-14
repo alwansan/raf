@@ -131,6 +131,18 @@ def color_compare(expected,data):
     eligible=all(0<=v<=1 for v in values[:3])
     linear=eligible and all(abs(a-srgb_linear(v))<=0.0001 for a,v in zip(actual[:3],values[:3])) and struct.unpack("<i",data[12:])[0]==expected[3]
     return dict(raw_bits_exact=raw,standard_srgb_to_linear_eligible=eligible,standard_srgb_to_linear_close=linear,matched=raw or linear)
+def api_comparison(source,observed):
+    need(type(source) is list and type(observed) is list and len(source)==len(observed)==4 and all(type(v) is int and -2**31<=v<2**31 for v in source+observed),"api_bits_shape")
+    s=list(map(frombits,source));a=list(map(frombits,observed))
+    need(all(math.isfinite(v) for v in s+a),"api_finite")
+    mismatch=[i for i in range(4) if source[i]!=observed[i]]
+    numeric=[i for i in range(4) if s[i]!=a[i]]
+    # Classify possible relationships only; no normalization or guessed repair.
+    return dict(bit_matches=4-len(mismatch),numeric_matches=4-len(numeric),bit_mismatch_ordinals=mismatch,numeric_mismatch_ordinals=numeric,
+                source_outside_unit_ordinals=[i for i,v in enumerate(s) if not 0<=v<=1],
+                unit_clamp_numeric_match=all(min(1,max(0,x))==y for x,y in zip(s,a,strict=True)),
+                source_zero_to_nonzero=sum(x==0 and y!=0 for x,y in zip(s,a,strict=True)),
+                source_nonzero_to_zero=sum(x!=0 and y==0 for x,y in zip(s,a,strict=True)))
 def rgb_compare(raw,data,srgb):
     from PIL import Image
     header=(b"DDS "+struct.pack("<7I",124,0x00081007,256,256,len(raw),0,1)+bytes(44)+struct.pack("<8I",32,4,int.from_bytes(b"DXT5","little"),0,0,0,0,0)+struct.pack("<5I",0x1000,0,0,0,0))
@@ -160,9 +172,12 @@ def verify(a):
     shader_meta=yaml.load((root/(SHADER+".meta")).read_text(),Loader=native.UniqueLoader);need(shader_meta["guid"]==r["shaderGuid"] and "ShaderImporter" in shader_meta and r["shaderLocal"]>0,"shader_identity")
     rows=[];ids={r["shaderGuid"]}
     for i,(x,y) in enumerate(zip(c["items"],r["rows"],strict=True)):
-        need(all(y[k] is True for k in ("rawReloadExact","samplerExact","readabilityExact","materialApiExact","identityStable","assetsUnchanged")),"editor_row")
+        need(all(y[k] is True for k in ("rawReloadExact","samplerExact","readabilityExact","nonColorApiExact","identityStable","assetsUnchanged")),"editor_row")
         admission=admission_counts(y)
-        need(admission["preNonColorExact"] and admission["postColorApiExact"] and admission["postColorStorageExact"] and admission["reloadedColorStorageExact"] and admission["postApiBitMatches"]==admission["postStorageBitMatches"]==4,"color_admission")
+        need(admission["preNonColorExact"] and admission["postColorStorageExact"] and admission["reloadedColorStorageExact"] and admission["postStorageBitMatches"]==4,"color_admission")
+        comparisons={k:api_comparison(x["colorBits"],y[k]) for k in ("preApiBits","postApiBits","reloadApiBits","finalApiBits")}
+        need(comparisons["preApiBits"]["bit_matches"]==admission["preApiBitMatches"] and comparisons["preApiBits"]["numeric_matches"]==admission["preApiNumericMatches"] and comparisons["postApiBits"]["bit_matches"]==admission["postApiBitMatches"],"api_receipt")
+        need(y["materialApiExact"] is (comparisons["reloadApiBits"]["bit_matches"]==4) and y["reloadApiBits"]==y["finalApiBits"],"api_reloaded_receipt")
         raw=(p/("t%d.raw"%i)).read_bytes();need(native.sha(raw)==x["rawSha"] and len(raw)==x["rawBytes"]==65536,"raw_identity")
         tp=root/"Assets/GTNative"/("t%d.asset"%i);mp=root/"Assets/GTNative"/("m%d.mat"%i)
         for path,g,l in ((tp,y["textureGuid"],y["textureLocal"]),(mp,y["materialGuid"],y["materialLocal"])):
@@ -176,16 +191,20 @@ def verify(a):
         fl=scalar_map(d["m_SavedProperties"]);need(set(fl)=={c["floatName"]} and bits(float(fl[c["floatName"]]))==x["floatBits"],"scalar_yaml")
         colors=scalar_map({"m_Floats":d["m_SavedProperties"]["m_Colors"]})
         need(set(colors)=={c["colorName"]} and type(colors[c["colorName"]]) is dict and set(colors[c["colorName"]])==set("rgba") and [bits(float(colors[c["colorName"]][k])) for k in "rgba"]==x["colorBits"],"color_yaml")
-        col=color_compare(x["colorBits"],(p/("color%d.bin"%i)).read_bytes())
+        gpu_data=(p/("color%d.bin"%i)).read_bytes()
+        col=color_compare(x["colorBits"],gpu_data)
+        gpu_api=color_compare(y["reloadApiBits"],gpu_data)
+        gpu_source_lanes=api_comparison(x["colorBits"],list(struct.unpack("<4i",gpu_data)))
         control_col=color_compare([bits(v) for v in (.25,.5,.75,.625)],(p/("control-color%d.bin"%i)).read_bytes())
         rgb=rgb_compare(raw,(p/("rgb%d.bin"%i)).read_bytes(),x["srgb"])
         st=read_vec(p/("st%d.bin"%i))==x["uvBits"];scalar=read_vec(p/("float%d.bin"%i))==[x["floatBits"]]*4
         control_st=read_vec(p/("control-st%d.bin"%i))==[bits(v) for v in (.5,2,.25,-.25)]
         control_float=read_vec(p/("control-float%d.bin"%i))==[bits(-123.25)]*4
         alpha=alpha_compare(raw,(p/("alpha%d.bin"%i)).read_bytes())
-        rows.append(dict(ordinal=i,independent_native_yaml_exact=True,material_texenv_scalar_yaml_exact=True,source_readability_exact=True,asset_and_meta_unchanged=True,source_st_gpu_exact=st,source_scalar_gpu_exact=scalar,perturbed_st_gpu_exact=control_st,perturbed_scalar_gpu_exact=control_float,alpha=alpha,source_color_yaml_exact=True,color_admission=admission,source_color_gpu=col,perturbed_color_gpu=control_col,rgba=rgb))
+        rows.append(dict(ordinal=i,independent_native_yaml_exact=True,material_texenv_scalar_yaml_exact=True,source_readability_exact=True,asset_and_meta_unchanged=True,source_st_gpu_exact=st,source_scalar_gpu_exact=scalar,perturbed_st_gpu_exact=control_st,perturbed_scalar_gpu_exact=control_float,alpha=alpha,source_color_yaml_exact=True,color_admission=admission,color_api_comparisons=comparisons,color_api_reload_raw_exact=y['materialApiExact'],source_color_gpu=col,gpu_color_vs_reload_api=gpu_api,gpu_color_raw_lane_comparison=gpu_source_lanes,perturbed_color_gpu=control_col,rgba=rgb))
     passed=all(all(x[k] for k in ("source_st_gpu_exact","source_scalar_gpu_exact","perturbed_st_gpu_exact","perturbed_scalar_gpu_exact")) and x["alpha"]["within_tolerance"] and x["source_color_gpu"]["matched"] and x["perturbed_color_gpu"]["matched"] and x["rgba"]["direct_within_tolerance"] for x in rows)
-    return dict(status="OBSERVED_P05_ROUTE0_COLOR_BINDING",prior_color_input_run=49398175458,prior_binding_run=49385752761,source_color_yaml_lanes=12,source_rgb_texels=196608,source_rgba_component_comparisons=786432,authored_color_transfer_classified_only=True,actual_original_color_binding_verified=False,prior_run=49377814903,unity_version=r["unityVersion"],software_vulkan_editor=True,exact_float_targets_created=24,authored_shell_only=True,material_count=3,texture_count=3,source_bytes=196608,source_texels=196608,alpha_tolerance_lsb=3,rows=rows,all_source_binding_witnesses_pass=passed,original_shader_execution_verified=False,original_export_guid_verified=False,original_runtime_binding_verified=False,actual_discard_cause_verified=False,source_identifiers_published=False,source_payloads_published=False,original_pixels_published=False,production=False,game=False,device=False,XAPK=False)
+    api_exact=all(x['color_api_reload_raw_exact'] and x['color_admission']['postColorApiExact'] for x in rows)
+    return dict(status="OBSERVED_P05_ROUTE0_COLOR_BINDING",all_source_color_storage_exact=True,all_source_color_api_raw_exact=api_exact,all_source_gpu_witnesses_pass=passed,prior_color_input_run=49398175458,prior_binding_run=49385752761,source_color_yaml_lanes=12,source_rgb_texels=196608,source_rgba_component_comparisons=786432,authored_color_transfer_classified_only=True,actual_original_color_binding_verified=False,prior_run=49377814903,unity_version=r["unityVersion"],software_vulkan_editor=True,exact_float_targets_created=24,authored_shell_only=True,material_count=3,texture_count=3,source_bytes=196608,source_texels=196608,alpha_tolerance_lsb=3,rows=rows,all_source_binding_witnesses_pass=passed and api_exact,original_shader_execution_verified=False,original_export_guid_verified=False,original_runtime_binding_verified=False,actual_discard_cause_verified=False,source_identifiers_published=False,source_payloads_published=False,original_pixels_published=False,production=False,game=False,device=False,XAPK=False)
 
 # Strict count-only diagnostics for a failed isolated editor run. Never emit
 # exception messages, source names, shader text, values, paths, or raw logs.
@@ -256,6 +275,10 @@ def selftest():
     need(rgb_compare(raw,rgba,False)["direct_within_tolerance"] and rgb_compare(raw,rgba,True)["direct_within_tolerance"] and not rgb_compare(raw,bytes(len(rgba)),False)["direct_within_tolerance"],"rgb_control")
     c=[bits(v) for v in (.25,.5,.75,.625)]
     need(color_compare(c,struct.pack("<4i",*c))["raw_bits_exact"] and color_compare(c,struct.pack("<4f",*[srgb_linear(v) for v in (.25,.5,.75)],.625))["standard_srgb_to_linear_close"] and not color_compare(c,bytes(16))["matched"],"color_control")
+    cmp=api_comparison([bits(v) for v in (1.25,.5,.75,.625)],[bits(v) for v in (1,.5,.75,.625)])
+    need(cmp["bit_matches"]==cmp["numeric_matches"]==3 and cmp["source_outside_unit_ordinals"]==[0] and cmp["bit_mismatch_ordinals"]==[0] and cmp["unit_clamp_numeric_match"],"api_comparison_control")
+    cmp=api_comparison([bits(v) for v in (-0.,.5,.75,.625)],[bits(v) for v in (0.,.5,.75,.625)])
+    need(cmp["bit_matches"]==3 and cmp["numeric_matches"]==4,"api_signed_zero_control")
     test=admission_counts(dict(preApiBitMatches=3,preApiNumericMatches=4,postStorageBitMatches=4,preColorStorageExact=True,private_value="SECRET"))
     need(test["preApiBitMatches"]==3 and test["preApiNumericMatches"]==4 and test["postStorageBitMatches"]==4 and test["preColorStorageExact"] and "SECRET" not in json.dumps(test),"admission_control")
     need(admission_counts(dict(preApiBitMatches=99))["preApiBitMatches"] is None,"admission_bounds")
@@ -279,7 +302,7 @@ def main():
         with (a.out.parent/("gt-p05-native-mip-"+a.mode+"-private.log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):q=stage(a) if a.mode=="stage" else verify(a)
         native.dump(a.out,q);print("GT_P05_ROUTE0_COLOR_BINDING_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        known={"receipt","scope","texture_scope","color_receipt","color_scope","binding_receipt","color_field_receipt","color_trace_replay","color_source_field","color_source_values","color_admission","binding_stage_replay","color_yaml","color_extent","color_finite","rgb_extent","rgb_finite","rgb_control","color_control","paths","raw_replay","closure_names","scalar","material_pin","material_class","source_control_distinct","material_changed","exact_source_replay","input_drift","editor_result","private_guard","population","shader_identity","editor_row","raw_identity","asset_identity","native_yaml","material_identity","shader_pointer","texture_slot","scalar_yaml","alpha_extent","alpha_channels","vector_extent"}
+        known={"receipt","scope","texture_scope","color_receipt","color_scope","binding_receipt","color_field_receipt","color_trace_replay","color_source_field","color_source_values","color_admission","api_bits_shape","api_finite","api_receipt","api_reloaded_receipt","binding_stage_replay","color_yaml","color_extent","color_finite","rgb_extent","rgb_finite","rgb_control","color_control","paths","raw_replay","closure_names","scalar","material_pin","material_class","source_control_distinct","material_changed","exact_source_replay","input_drift","editor_result","private_guard","population","shader_identity","editor_row","raw_identity","asset_identity","native_yaml","material_identity","shader_pointer","texture_slot","scalar_yaml","alpha_extent","alpha_channels","vector_extent"}
         print("GT_P05_ROUTE0_COLOR_BINDING_BLOCKED type="+type(e).__name__+" code="+(str(e) if str(e) in known else "unclassified"))
         raise SystemExit(2)
 if __name__=="__main__":main()

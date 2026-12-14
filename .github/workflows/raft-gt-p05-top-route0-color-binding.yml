@@ -331,12 +331,13 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_color_input_closure.py)" = 144915974c00af411e7577165f792c94a9bca7d6 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_color_input_closure.py'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bound-survival-actual-49390403334.json)" = fa0d99449855c6b2fe1175c5b616bbdacbc2b58d || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bound-survival-actual-49390403334.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-predicate-components-actual-49387966121.json)" = aad951b2317dd8b9fed70a21b3ebe8d52da00e61 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-predicate-components-actual-49387966121.json'; exit 1; }
-          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_color_binding.py)" = 9a1dbf01633d9ec726bc4e7ad657ac244a613120 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_color_binding.py'; exit 1; }
-          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs)" = 5577ff0d1d5794d1366597ccbaf49319102bddca || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_color_binding.py)" = 41cab667c08673279117cfa7396d33298e9ea1e6 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_color_binding.py'; exit 1; }
+          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs)" = 7f5eb571961047cf95f9ec44c0adeda8f4f47791 || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-input-closure-actual-49398175458.json)" = 11f46647801a7130b8038ac0e8ce1bedcb5309ed || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-input-closure-actual-49398175458.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-actual-49385752761.json)" = db133ebd7b15c99344b966c88cce43a23cbe01b4 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-actual-49385752761.json'; exit 1; }
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_route0_color_binding.py").read_text())'
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-material-admission-blocked-49415190570.json)" = da0cf6bfef0b8dc7cf21672c05c15b8e7b2be764 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-material-admission-blocked-49415190570.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-getcolor-divergence-blocked-49418443783.json)" = daa84aa090268d647964a103414c56a964901264 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-getcolor-divergence-blocked-49418443783.json'; exit 1; }
           python3 -B -m scripts.gt_p05_top_route0_color_binding selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.
@@ -499,17 +500,27 @@ jobs:
           for r in rows:
               assert all(r[k] for k in ("independent_native_yaml_exact","material_texenv_scalar_yaml_exact","source_readability_exact","asset_and_meta_unchanged"))
               a=r["alpha"];assert a["texels"]==65536 and 0<=a["direct_bad"]<=65536 and 0<=a["vertical_flip_bad"]<=65536 and a["within_tolerance"]==(min(a["direct_bad"],a["vertical_flip_bad"])==0)
-          assert q["all_source_binding_witnesses_pass"]==all(all(r[k] for k in ("source_st_gpu_exact","source_scalar_gpu_exact","perturbed_st_gpu_exact","perturbed_scalar_gpu_exact")) and r["alpha"]["within_tolerance"] and r["source_color_gpu"]["matched"] and r["perturbed_color_gpu"]["matched"] and r["rgba"]["direct_within_tolerance"] for r in rows)
+          assert q["all_source_gpu_witnesses_pass"]==all(all(r[k] for k in ("source_st_gpu_exact","source_scalar_gpu_exact","perturbed_st_gpu_exact","perturbed_scalar_gpu_exact")) and r["alpha"]["within_tolerance"] and r["source_color_gpu"]["matched"] and r["perturbed_color_gpu"]["matched"] and r["rgba"]["direct_within_tolerance"] for r in rows)
           assert not any(q[k] for k in ("original_shader_execution_verified","original_export_guid_verified","original_runtime_binding_verified","actual_discard_cause_verified","source_identifiers_published","source_payloads_published","original_pixels_published","production","game","device","XAPK"))
           assert q["prior_color_input_run"]==49398175458 and q["prior_binding_run"]==49385752761
           assert q["source_color_yaml_lanes"]==12 and q["source_rgb_texels"]==196608 and q["source_rgba_component_comparisons"]==786432 and q["authored_color_transfer_classified_only"]
           for r in rows:
               assert r["source_color_yaml_exact"]
-              a=r["color_admission"];assert a["preNonColorExact"] and a["postColorApiExact"] and a["postColorStorageExact"] and a["reloadedColorStorageExact"] and a["postApiBitMatches"]==a["postStorageBitMatches"]==4
+              a=r["color_admission"];assert a["preNonColorExact"] and a["postColorStorageExact"] and a["reloadedColorStorageExact"] and a["postStorageBitMatches"]==4
+              cmp=r["color_api_comparisons"];assert set(cmp)=={"preApiBits","postApiBits","reloadApiBits","finalApiBits"}
+              assert cmp["preApiBits"]["bit_matches"]==a["preApiBitMatches"] and cmp["preApiBits"]["numeric_matches"]==a["preApiNumericMatches"] and cmp["postApiBits"]["bit_matches"]==a["postApiBitMatches"]
+              assert r["color_api_reload_raw_exact"]==(cmp["reloadApiBits"]["bit_matches"]==4) and cmp["reloadApiBits"]==cmp["finalApiBits"]
+              for z in list(cmp.values())+[r["gpu_color_raw_lane_comparison"]]:
+                  assert 0<=z["bit_matches"]<=z["numeric_matches"]<=4
+                  for k in ("bit_mismatch_ordinals","numeric_mismatch_ordinals","source_outside_unit_ordinals"):
+                      assert z[k]==sorted(set(z[k])) and all(type(i) is int and 0<=i<=3 for i in z[k])
+                  assert z["bit_matches"]==4-len(z["bit_mismatch_ordinals"]) and z["numeric_matches"]==4-len(z["numeric_mismatch_ordinals"])
+                  assert type(z["unit_clamp_numeric_match"]) is bool and 0<=z["source_zero_to_nonzero"]<=4 and 0<=z["source_nonzero_to_zero"]<=4
+              assert a["postColorApiExact"]==(a["postApiBitMatches"]==4)
               assert a["preColorApiExact"]==(a["preApiBitMatches"]==4) and a["preColorStorageExact"]==(a["preStorageBitMatches"]==4)
               assert a["serializedColorRepairAttempted"]==(not a["preColorStorageExact"])
               assert 0<=a["preApiBitMatches"]<=a["preApiNumericMatches"]<=4 and 0<=a["preStorageBitMatches"]<=a["preStorageNumericMatches"]<=4
-              for k in ("source_color_gpu","perturbed_color_gpu"):
+              for k in ("source_color_gpu","perturbed_color_gpu","gpu_color_vs_reload_api"):
                   c=r[k];assert c["matched"]==(c["raw_bits_exact"] or c["standard_srgb_to_linear_close"])
                   assert not c["standard_srgb_to_linear_close"] or c["standard_srgb_to_linear_eligible"]
               v=r["rgba"];assert v["texels"]==65536 and type(v["source_srgb"]) is bool
@@ -517,6 +528,9 @@ jobs:
               assert all(type(n) is int and 0<=n<=65536 for n in v["direct_bad_channels"]+v["vertical_flip_bad_channels"])
               assert v["direct_within_tolerance"]==(not any(v["direct_bad_channels"]))
               assert 0<=v["source_nonzero_rgb_texels"]<=65536 and 0<=v["gpu_nonzero_rgb_texels"]<=65536
+          assert q["all_source_color_storage_exact"] is True
+          assert q["all_source_color_api_raw_exact"]==all(r["color_api_reload_raw_exact"] and r["color_admission"]["postColorApiExact"] for r in rows)
+          assert q["all_source_binding_witnesses_pass"]==(q["all_source_gpu_witnesses_pass"] and q["all_source_color_api_raw_exact"])
           assert not q["actual_original_color_binding_verified"]
           print("GT_P05_ROUTE0_COLOR_BINDING_INDEPENDENT_PASS")
           PY
