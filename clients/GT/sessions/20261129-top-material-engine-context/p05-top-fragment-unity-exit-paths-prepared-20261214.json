@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_FRAGMENT_UNITY_EXIT_PATHS",
+  "base": "b146eccf09d841226fab72afb8f633a17643da87",
+  "prior_unity_run": 49184470751,
+  "prior_host_run": 49203569272,
+  "prior_unity_receipt_blob": "251daa281c382739d289349322ae2dd45b8eb106",
+  "prior_host_receipt_blob": "f5392af26f3a0833518c5288b08c7ea7a5f72a6c",
+  "helper_pins": 73,
+  "expected": {
+    "arms": 2,
+    "forwardbase_routes_each": 16,
+    "focused_route_ordinals": [
+      2,
+      5
+    ],
+    "authored_new_controls": 4
+  },
+  "scope": "Exact prior candidate/shader/request and emitted varying-interface aggregate replay; decode actual Unity Android Vulkan fragment modules and independently classify structural paths and compare against prior host named flags. Private disassembly and hashes not published; unsupported module graph classified explicitly; no actual invocation, branch feasibility, material binding, output/visibility or in-game proof. No full export or player.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
