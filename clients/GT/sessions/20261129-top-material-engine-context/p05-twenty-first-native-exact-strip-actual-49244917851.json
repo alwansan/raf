@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK21_NATIVE_EXACT_STRIP_PASS",
+  "run": 49244917851,
+  "job": 151500302246,
+  "head": "ca0314e41bf47896141f529c315974d09b080ea5",
+  "artifact": 16731333372,
+  "artifact_size_bytes": 3631,
+  "artifact_digest": "sha256:878b742ec35ea1533e83b4df01fad0a4bd9769506a5289c164f46c5e4dd00c2a",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49244917795,
+  "plan_run": 49244917680,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "both_excluded_masks_removed": true,
+    "callback_by_stage": {
+      "Fragment": {
+        "calls": 0,
+        "removed11": 0,
+        "removed9": 0
+      },
+      "Vertex": {
+        "calls": 1,
+        "removed11": 3,
+        "removed9": 3
+      }
+    },
+    "callback_calls": 1,
+    "callback_totals": {
+      "after": 18,
+      "before": 24,
+      "expectedKept": 18,
+      "otherKept": 0,
+      "removed11": 3,
+      "removed9": 3,
+      "unknownKept": 0
+    },
+    "device": false,
+    "game": false,
+    "isolated_native_compile_repair_verified": true,
+    "native_observed": {
+      "XAPK": false,
+      "all_three_native_passes_module_parity": true,
+      "android_vulkan_only": true,
+      "arms": [
+        {
+          "arm": 0,
+          "compiled": true,
+          "errors": 0,
+          "passes": [
+            {
+              "both_stages": 6,
+              "extra_fs": 0,
+              "extra_vs": 0,
+              "native_keyword_routing": true,
+              "pass_ordinal": 0,
+              "rows_without_execution_model": [
+                0,
+                0
+              ]
+            },
+            {
+              "both_stages": 5,
+              "extra_fs": 0,
+              "extra_vs": 0,
+              "native_keyword_routing": true,
+              "pass_ordinal": 1,
+              "rows_without_execution_model": [
+                0,
+                0
+              ]
+            },
+            {
+              "both_stages": 2,
+              "extra_fs": 0,
+              "extra_vs": 0,
+              "native_keyword_routing": true,
+              "pass_ordinal": 2,
+              "rows_without_execution_model": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "arm": 1,
+          "compiled": true,
+          "errors": 0,
+          "passes": [
+            {
+              "both_stages": 6,
+              "extra_fs": 0,
+              "extra_vs": 0,
+              "native_keyword_routing": false,
+              "pass_ordinal": 0,
+              "rows_without_execution_model": [
+                0,
+                0
+              ]
+            },
+            {
+              "both_stages": 5,
+              "extra_fs": 0,
+              "extra_vs": 0,
+              "native_keyword_routing": false,
+              "pass_ordinal": 1,
+              "rows_without_execution_model": [
+                0,
+                0
+              ]
+            },
+            {
+              "both_stages": 2,
+              "extra_fs": 0,
+              "extra_vs": 0,
+              "native_keyword_routing": false,
+              "pass_ordinal": 2,
+              "rows_without_execution_model": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "both_full_exact": true,
+      "common_route_stage_entries": 26,
+      "device": false,
+      "different_debug_stripped_module_sets": 0,
+      "equal_debug_stripped_module_sets": 26,
+      "fixed_shadow_bit_projection_verified": true,
+      "game": false,
+      "original_materials_staged": false,
+      "original_name_compile_verified": true,
+      "original_runtime_keyword_mapping_verified": false,
+      "original_stage_sharing_verified": false,
+      "per_pass_module_parity": [
+        {
+          "common": 12,
+          "equal": 12,
+          "pass_ordinal": 0
+        },
+        {
+          "common": 10,
+          "equal": 10,
+          "pass_ordinal": 1
+        },
+        {
+          "common": 4,
+          "equal": 4,
+          "pass_ordinal": 2
+        }
+      ],
+      "production": false,
+      "same_export_guid_verified": false,
+      "source_stage": {
+        "XAPK": false,
+        "device": false,
+        "exact_source_translation_route_replay": true,
+        "expected_routes": [
+          6,
+          5,
+          2
+        ],
+        "explicit_control_same_source_bodies": true,
+        "fixed_shadow_bit_projection": true,
+        "forwardadd_fullshadows": false,
+        "game": false,
+        "host_entrypoints": 26,
+        "named_reflected_offsets": 263,
+        "native_pass_count": 3,
+        "original_runtime_keyword_mapping_verified": false,
+        "original_source_name_verified": true,
+        "prior_blocked_run": 49240401713,
+        "prior_named_pairs_run": 49238825013,
+        "production": false,
+        "property_contract": {
+          "attribute_property_count": 0,
+          "exact_original_drawer_opt_in": false,
+          "flag_population": {
+            "0": 4,
+            "1": 2
+          },
+          "property_fragment_identity": true,
+          "property_fragment_sha256": "9e72b2162e199578d2586ea42eace9e130ac87114e5dad13f60c3867d249dd16",
+          "source_property_count": 6,
+          "strict_failure_category": null,
+          "strict_original_contract": true,
+          "texture_hdr_flag_opt_in": false
+        },
+        "public_mask_observations": [
+          {
+            "keyword_count": 4,
+            "pass_ordinal": 0,
+            "public_keyword_count": 4,
+            "route_count": 6,
+            "shadow_keyword_count": 0
+          },
+          {
+            "keyword_count": 5,
+            "pass_ordinal": 1,
+            "public_keyword_count": 5,
+            "route_count": 5,
+            "shadow_keyword_count": 0
+          },
+          {
+            "keyword_count": 2,
+            "pass_ordinal": 2,
+            "public_keyword_count": 2,
+            "route_count": 2,
+            "shadow_keyword_count": 2
+          }
+        ],
+        "request_sha256": "4362d8c26afdccc5cfd26fd701669ead651c23868a0570d19457ed60458f6918",
+        "shader_sha256": [
+          "a455b2c878d4091c9a210ae1e217fd68d829f1232a807648126a427b9525ff75",
+          "681b5883dd37f4204f7a098ab5ba1e3608d3a05e17087c15ae7686bbdc7f2b7e"
+        ],
+        "source_body_unchanged_by_projection": true,
+        "source_deferred_absent": true,
+        "source_exact_pairs": 11,
+        "source_full_mask_observations": [
+          {
+            "always_enabled_count": 1,
+            "keyword_count": 4,
+            "pass_ordinal": 0,
+            "projected_keyword_count": 4,
+            "projected_route_count": 6,
+            "public_keyword_count": 4,
+            "public_projection_bijective": true,
+            "route_count": 6,
+            "shadow_depth_cube_singleton_projection": false,
+            "unknown_always_enabled_count": 0,
+            "unknown_keyword_count": 0,
+            "unknown_route_populations": [],
+            "unknown_serialized_flags": []
+          },
+          {
+            "always_enabled_count": 0,
+            "keyword_count": 5,
+            "pass_ordinal": 1,
+            "projected_keyword_count": 5,
+            "projected_route_count": 5,
+            "public_keyword_count": 5,
+            "public_projection_bijective": true,
+            "route_count": 5,
+            "shadow_depth_cube_singleton_projection": false,
+            "unknown_always_enabled_count": 0,
+            "unknown_keyword_count": 0,
+            "unknown_route_populations": [],
+            "unknown_serialized_flags": []
+          },
+          {
+            "always_enabled_count": 1,
+            "keyword_count": 3,
+            "pass_ordinal": 2,
+            "projected_keyword_count": 2,
+            "projected_route_count": 2,
+            "public_keyword_count": 2,
+            "public_projection_bijective": true,
+            "route_count": 2,
+            "shadow_depth_cube_singleton_projection": true,
+            "unknown_always_enabled_count": 1,
+            "unknown_keyword_count": 1,
+            "unknown_route_populations": [
+              2
+            ],
+            "unknown_serialized_flags": [
+              0
+            ]
+          }
+        ],
+        "source_projected_pairs": 2,
+        "source_properties": 6,
+        "source_shadowcaster_present": true,
+        "source_stage_slots": 24,
+        "source_unique_programs": 22,
+        "status": "STAGED_P05_TWENTY_FIRST_NATIVE_ORIGINAL_NAME"
+      },
+      "status": "OBSERVED_P05_RANK21_NATIVE_MASK_REPAIR",
+      "unity_version": "2021.3.45f2"
+    },
+    "original_runtime_keyword_mapping_verified": false,
+    "original_stage_sharing_verified": false,
+    "production": false,
+    "source_stage": {
+      "XAPK": false,
+      "config_sha256": "626256ce9c4ac349828288a92d6279e40f02c6a1e31de88e9c3fe6e650dafad1",
+      "device": false,
+      "excluded_masks": [
+        9,
+        11
+      ],
+      "expected_masks": [
+        1,
+        3,
+        5,
+        7,
+        13,
+        15
+      ],
+      "game": false,
+      "only_forwardbase_vulkan_candidate_filter": true,
+      "original_stage": {
+        "XAPK": false,
+        "device": false,
+        "exact_source_translation_route_replay": true,
+        "expected_routes": [
+          6,
+          5,
+          2
+        ],
+        "explicit_control_same_source_bodies": true,
+        "fixed_shadow_bit_projection": true,
+        "forwardadd_fullshadows": false,
+        "game": false,
+        "host_entrypoints": 26,
+        "named_reflected_offsets": 263,
+        "native_pass_count": 3,
+        "original_runtime_keyword_mapping_verified": false,
+        "original_source_name_verified": true,
+        "prior_blocked_run": 49240401713,
+        "prior_named_pairs_run": 49238825013,
+        "production": false,
+        "property_contract": {
+          "attribute_property_count": 0,
+          "exact_original_drawer_opt_in": false,
+          "flag_population": {
+            "0": 4,
+            "1": 2
+          },
+          "property_fragment_identity": true,
+          "property_fragment_sha256": "9e72b2162e199578d2586ea42eace9e130ac87114e5dad13f60c3867d249dd16",
+          "source_property_count": 6,
+          "strict_failure_category": null,
+          "strict_original_contract": true,
+          "texture_hdr_flag_opt_in": false
+        },
+        "public_mask_observations": [
+          {
+            "keyword_count": 4,
+            "pass_ordinal": 0,
+            "public_keyword_count": 4,
+            "route_count": 6,
+            "shadow_keyword_count": 0
+          },
+          {
+            "keyword_count": 5,
+            "pass_ordinal": 1,
+            "public_keyword_count": 5,
+            "route_count": 5,
+            "shadow_keyword_count": 0
+          },
+          {
+            "keyword_count": 2,
+            "pass_ordinal": 2,
+            "public_keyword_count": 2,
+            "route_count": 2,
+            "shadow_keyword_count": 2
+          }
+        ],
+        "request_sha256": "4362d8c26afdccc5cfd26fd701669ead651c23868a0570d19457ed60458f6918",
+        "shader_sha256": [
+          "a455b2c878d4091c9a210ae1e217fd68d829f1232a807648126a427b9525ff75",
+          "681b5883dd37f4204f7a098ab5ba1e3608d3a05e17087c15ae7686bbdc7f2b7e"
+        ],
+        "source_body_unchanged_by_projection": true,
+        "source_deferred_absent": true,
+        "source_exact_pairs": 11,
+        "source_full_mask_observations": [
+          {
+            "always_enabled_count": 1,
+            "keyword_count": 4,
+            "pass_ordinal": 0,
+            "projected_keyword_count": 4,
+            "projected_route_count": 6,
+            "public_keyword_count": 4,
+            "public_projection_bijective": true,
+            "route_count": 6,
+            "shadow_depth_cube_singleton_projection": false,
+            "unknown_always_enabled_count": 0,
+            "unknown_keyword_count": 0,
+            "unknown_route_populations": [],
+            "unknown_serialized_flags": []
+          },
+          {
+            "always_enabled_count": 0,
+            "keyword_count": 5,
+            "pass_ordinal": 1,
+            "projected_keyword_count": 5,
+            "projected_route_count": 5,
+            "public_keyword_count": 5,
+            "public_projection_bijective": true,
+            "route_count": 5,
+            "shadow_depth_cube_singleton_projection": false,
+            "unknown_always_enabled_count": 0,
+            "unknown_keyword_count": 0,
+            "unknown_route_populations": [],
+            "unknown_serialized_flags": []
+          },
+          {
+            "always_enabled_count": 1,
+            "keyword_count": 3,
+            "pass_ordinal": 2,
+            "projected_keyword_count": 2,
+            "projected_route_count": 2,
+            "public_keyword_count": 2,
+            "public_projection_bijective": true,
+            "route_count": 2,
+            "shadow_depth_cube_singleton_projection": true,
+            "unknown_always_enabled_count": 1,
+            "unknown_keyword_count": 1,
+            "unknown_route_populations": [
+              2
+            ],
+            "unknown_serialized_flags": [
+              0
+            ]
+          }
+        ],
+        "source_projected_pairs": 2,
+        "source_properties": 6,
+        "source_shadowcaster_present": true,
+        "source_stage_slots": 24,
+        "source_unique_programs": 22,
+        "status": "STAGED_P05_TWENTY_FIRST_NATIVE_ORIGINAL_NAME"
+      },
+      "prior_filter_run": 49170790993,
+      "prior_lattice_run": 49243448528,
+      "production": false,
+      "source_guard_and_shader_bytes_unchanged": true,
+      "status": "STAGED_P05_RANK21_NATIVE_EXACT_STRIP"
+    },
+    "status": "OBSERVED_P05_RANK21_NATIVE_EXACT_STRIP"
+  }
+}
