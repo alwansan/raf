@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_CANDIDATE_TEXENV",
+  "base": "e62541fbd53bd4b63b719dd81d393863e83c0ec2",
+  "script": "scripts/gt_p05_rank18_rank20_candidate_texenv_binding.py",
+  "script_blob": "43e24b63b4b35d3af38b8e24c1b87a3de4fbd634",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20CandidateTexEnvBinding.cs",
+  "editor_blob": "7affd4f4de822ff845739ba755f68190cddb31aa",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-candidate-texenv-binding.yml",
+  "workflow_blob": "2b856397010aca9cf5c213fd4229ad97f2ab296c",
+  "pins": 217,
+  "prior_readability_run": 49285128324,
+  "prior_gpu_run": 49286827391,
+  "prior_gpu_receipt_blob": "a78334d1005993f5e27ac2495917e9dfcfadd35b",
+  "prior_candidate_runs": [
+    49218779716,
+    49221474672
+  ],
+  "prior_same_export_run": 49225136474,
+  "scope": "Bind the exact previously compiled original-name candidate bytes, not a shell; separately authenticate each rank's material and source pointer order via exact prior property/payload chain replay; four distinct local Texture2D, one source null, five slots/20 binary32 UV components, 46 mips and 11534416 bytes. Both source shader property populations and supported two-pass imports required. Unity Material before-save and reload exact, independent YAML/PPtr/UV/meta and unchanged native textures. Source-null texture dimension not guessed. Original exported GUID linkage, numeric and keyword restoration, variant execution and game/device remain separate. Authored controls and CI required; no extra full export.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
