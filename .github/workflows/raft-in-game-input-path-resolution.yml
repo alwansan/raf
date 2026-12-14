@@ -1,0 +1,191 @@
+name: RAFT independent source-free exact input path resolution
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-input-path-resolution.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-path-resolution-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Admit exact original eligibility and static path receipts
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          n="$p/touch-menu/input-path-resolution"
+          test "$(git hash-object "$p/actual-input-eligibility-49261403958-1.json")" = 4f59ad89f9fc6a53e660d9db438f60c7b7cd2b1f
+          test "$(git hash-object "$p/input-path-literal-census-49302733455-1.json")" = 3c065e00779fb6902d42215cdc4ddaaac8637a97
+          test "$(git hash-object "$n/RaftProofPathResolution.cs")" = f58852fbdff7f63c887df835de761735dd0536e9
+          test "$(git hash-object "$n/RaftProofPathResolutionProbe.cs")" = 48415170c16ab4a78c2a74100aa0fcd748040355
+          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
+          test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
+          python3 -B "$p/editor_diagnostics.py" --self-test
+          bash -n "$p/private_canary_editor.sh"
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          a=json.loads((p/'actual-input-eligibility-49261403958-1.json').read_text())
+          assert a['run_id']==49261403958 and a['conclusion']=='success'
+          b=json.loads((p/'input-path-literal-census-49302733455-1.json').read_text())
+          assert b['run_id']==49302733455 and b['conclusion']=='success' and b['cleanup_passed']
+          c=b['census']
+          assert c['original_sha_verified'] and not c['serialized_scene_assets_scanned'] and not c['live_action_asset_identity_verified']
+          assert c['original_game_assembly']['input_action_json_literals']==0
+          assert c['original_input_system_provider']['conventional_pair_maps_with_two_bindings_each']==0
+          assert not b['interpretation']['mask_causality_confirmed']
+          print('RAFT_PATH_PRIOR verified_original_receipts=true provider_pair_mismatch=true')
+          PY
+      - name: Prepare authored editor-only project and pinned private wrapper
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p proof-canary/Assets/Editor proof-canary/ProjectSettings proof-canary/Packages proof-native-private "$RUNNER_TEMP/module-safe"
+          printf 'm_EditorVersion: 2021.3.45f2\n' > proof-canary/ProjectSettings/ProjectVersion.txt
+          printf '{"dependencies":{"com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > proof-canary/Packages/manifest.json
+          p=clients/IN_GAME_PROOF/touch-menu
+          n="$p/input-path-resolution"
+          cp "$n/RaftProofPathResolution.cs" "$n/RaftProofPathResolutionProbe.cs" proof-canary/Assets/Editor/
+          test "$(find proof-canary/Assets/Editor -type f -name '*.cs' | wc -l)" = 2
+          printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
+          cp proof-native-private/installed.json proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/module-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/module-docker"
+          cp clients/IN_GAME_PROOF/private_canary_editor.sh "$RUNNER_TEMP/module-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/module-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-module:local "$RUNNER_TEMP/module-docker" > "$RUNNER_TEMP/module-image-build.log" 2>&1
+      - name: Execute authored exact path resolution controls
+        id: editor
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-module:local
+          projectPath: proof-canary
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Admit exact package and twelve paired path resolution controls
+        if: always() && (steps.editor.outcome == 'success' || steps.editor.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-canary
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/module-safe/editor-diagnostics.json"
+          python3 -B - <<'PY'
+          import os,json,re,collections
+          from pathlib import Path
+          from clients.IN_GAME_PROOF.editor_diagnostics import bounded_lines
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          p=Path('proof-native-private')
+          labels='TOUCH_PRIMARY TOUCH_WILDCARD TOUCH_TOP POINTER_TOP POINTER_MOUSE MOUSE_EXPLICIT MOUSE_NOT_TOUCH OTHER_TOUCH_ROLE KEYBOARD_NOT_TOUCH EFFECTIVE_OVERRIDE EMPTY_OVERRIDE MASK_EXCLUDES_RESOLVED'.split()
+          flags='admitted find_matches_same find_live_same'.split()
+          counts='bindings empty overrides find_bindings match_bindings find_all match_all find_role match_role find_legacy match_legacy find_top match_top live_all live_role'.split()
+          statuses='OBSERVED|NOT_EXACT_SOURCE|BOUND|COMPOSITE_UNSUPPORTED|UNAVAILABLE'
+          detail=re.compile(r'RAFT_PATH_DETAIL run=([0-9]+-[0-9]+) case=('+'|'.join(labels)+r') action=(POINT|CLICK) status=('+statuses+r')'+''.join(' '+k+r'=(true|false)' for k in flags)+''.join(' '+k+r'=([0-9]{1,4})' for k in counts))
+          rows=[];details=[];bad=0;compiler=collections.Counter();overflow=False
+          for f in (p/'editor.log',p/'editor-stdout.log'):
+              if not f.is_file():continue
+              for raw in bounded_lines(f):
+                  if len(raw)>1048576:continue
+                  line=raw.rstrip('\r\n')
+                  if f.name=='editor.log' and line.startswith(('RAFT_PATH_CONTROL ','RAFT_PATH_PACKAGE ','RAFT_PATH_COMPLETE ')):
+                      if len(rows)<32:rows.append(line)
+                      else:overflow=True
+                  if f.name=='editor.log' and line.startswith('RAFT_PATH_DETAIL '):
+                      m=detail.fullmatch(line)
+                      if not m or m[1]!=run or len(details)>=24:bad+=1
+                      else:
+                          v=m.groups()
+                          q=dict(case=v[1],action=v[2],status=v[3])
+                          q.update({k:x=='true' for k,x in zip(flags,v[4:7])})
+                          q.update({k:int(x) for k,x in zip(counts,v[7:])})
+                          if q['admitted']:
+                              if q['status']!='OBSERVED' or not (q['empty']<=q['bindings']<=64 and q['overrides']<=q['bindings'] and max(q['find_bindings'],q['match_bindings'])<=q['bindings']-q['empty'] and q['find_role']<=q['find_all']<=513 and q['match_role']<=q['match_all']<=513 and q['live_role']<=q['live_all']<=513 and max(q['find_legacy'],q['find_top'])<=q['find_role']<=q['find_legacy']+q['find_top'] and max(q['match_legacy'],q['match_top'])<=q['match_role']<=q['match_legacy']+q['match_top']):bad+=1
+                              if q['find_matches_same'] and (q['find_all']!=q['match_all'] or q['find_role']!=q['match_role'] or q['find_legacy']!=q['match_legacy'] or q['find_top']!=q['match_top']):bad+=1
+                              if q['find_live_same'] and (q['find_all']!=q['live_all'] or q['find_role']!=q['live_role']):bad+=1
+                          details.append(q)
+                  e=re.search(r'\berror\s+(CS[0-9]{4})\b',line)
+                  if not e:continue
+                  for name,tag in (('RaftProofPathResolution.cs','HELPER'),('RaftProofPathResolutionProbe.cs','PROBE')):
+                      loc=re.search(re.escape(name)+r'\(([0-9]{1,5}),([0-9]{1,5})\)',line)
+                      if loc and len(compiler)<32:compiler[(tag,int(loc[1]),int(loc[2]),e[1])]+=1
+          diagnostics=dict(run_id=run,fixture_only=True,compiler_locations=[dict(source=k[0],line=k[1],column=k[2],code=k[3],count=v) for k,v in sorted(compiler.items())],details=details,malformed=bad,raw_log_exported=False)
+          print('RAFT_PATH_PREFLIGHT_DIAGNOSTIC '+json.dumps(diagnostics,sort_keys=True))
+          safe=Path(os.environ['RUNNER_TEMP'])/'module-safe'
+          (safe/'failure-diagnostic.json').write_text(json.dumps(diagnostics,sort_keys=True)+'\n')
+          package=[x for x in rows if x.startswith('RAFT_PATH_PACKAGE ')]==['RAFT_PATH_PACKAGE run='+run+' exact_package=true']
+          controls=[x for x in rows if x.startswith('RAFT_PATH_CONTROL ')]
+          want=['RAFT_PATH_CONTROL run='+run+' case='+label+' passed=true' for label in labels]
+          complete=[x for x in rows if x.startswith('RAFT_PATH_COMPLETE ')]==['RAFT_PATH_COMPLETE run='+run+' cases=12 authored_devices=true read_only_helper=true original_game=false']
+          exit_code=(p/'editor-exit-code').read_text().strip() if (p/'editor-exit-code').is_file() else ''
+          pair_ok=[(r['case'],r['action']) for r in details]==[(c,a) for c in labels for a in ('POINT','CLICK')]
+          if pair_ok:
+              for q in details:
+                  label=q['case']
+                  pair_ok &= q['admitted'] and q['status']=='OBSERVED' and q['bindings']==1
+                  if label in ('TOUCH_PRIMARY','POINTER_MOUSE','MOUSE_EXPLICIT','EFFECTIVE_OVERRIDE','MASK_EXCLUDES_RESOLVED'):
+                      pair_ok &= q['find_role']>=1
+                  elif label=='TOUCH_WILDCARD':
+                      pair_ok &= q['find_role']>=2
+                  elif label in ('MOUSE_NOT_TOUCH','OTHER_TOUCH_ROLE','KEYBOARD_NOT_TOUCH','EMPTY_OVERRIDE'):
+                      pair_ok &= q['find_role']==0
+                  if label=='MASK_EXCLUDES_RESOLVED':
+                      pair_ok &= not q['find_live_same'] and q['live_all']==0
+                  else:
+                      pair_ok &= q['find_live_same'] and q['find_all']==q['live_all'] and q['find_role']==q['live_role']
+                  if label in ('EFFECTIVE_OVERRIDE','EMPTY_OVERRIDE'):
+                      pair_ok &= q['overrides']==1
+                  if label=='EMPTY_OVERRIDE':
+                      pair_ok &= q['empty']==1 and q['find_all']==q['match_all']==0
+          receipt=dict(run_id=run,fixture_only=True,editor_only=True,original_game=False,android_runtime=False,package_exact=package,editor_exit_zero=exit_code=='0',ordered_controls_exact=controls==want,observed_controls=len(controls),complete_exact=complete,details_exact=bool(pair_ok),read_only_helper=True,find_matches_disagreements=sum(not q['find_matches_same'] for q in details),original_mask_causality_confirmed=False,original_menu_repair_verified=False,white_mesh_repair_verified=False)
+          receipt['admitted']=package and controls==want and complete and pair_ok and exit_code=='0' and not bad and not overflow and not compiler
+          print('RAFT_PATH_PREFLIGHT_RECEIPT '+json.dumps(receipt,sort_keys=True))
+          (safe/'metadata.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          assert receipt['admitted']
+          PY
+      - name: Publish only bounded authored path resolution receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-input-path-resolution-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/module-safe/metadata.json
+            ${{ runner.temp }}/module-safe/editor-diagnostics.json
+            ${{ runner.temp }}/module-safe/failure-diagnostic.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Delete private editor logs and authored temporary project
+        if: always()
+        run: sudo rm -rf proof-canary proof-native-private "$RUNNER_TEMP/module-safe" "$RUNNER_TEMP/module-docker" "$RUNNER_TEMP/module-image-pull.log" "$RUNNER_TEMP/module-image-build.log"
