@@ -12,7 +12,18 @@ namespace RaftIndependentProof
         static void Need(bool ok){if(!ok)throw new InvalidOperationException("mask contrast control");}
         static void Check(string run,string label,RaftProofInputMaskContrast.Result r,bool admitted,int a,int b,int c)
         {
+            Debug.Log("RAFT_MASK_DETAIL run="+run+" case="+label+" status="+r.status+
+                " admitted="+r.admitted.ToString().ToLowerInvariant()+
+                " baseline="+r.cloneBaselineExact.ToString().ToLowerInvariant()+
+                " restored="+r.restoredExact.ToString().ToLowerInvariant()+
+                " original_unchanged="+r.originalUnchanged.ToString().ToLowerInvariant()+
+                " disabled_clone="+r.cloneDisabled.ToString().ToLowerInvariant()+
+                " no_loss="+r.noControlLoss.ToString().ToLowerInvariant()+
+                " point="+r.pointA+","+r.pointB+","+r.pointC+" click="+r.clickA+","+r.clickB+","+r.clickC+
+                " total_point="+r.pointTotalA+","+r.pointTotalB+","+r.pointTotalC+
+                " total_click="+r.clickTotalA+","+r.clickTotalB+","+r.clickTotalC);
             Need(r.admitted==admitted);
+            if(!admitted)Need(r.status==(label=="NO_ASSET_MASK"?"NO_ASSET_MASK":"NOT_EXACT_SOURCE"));
             if(admitted)
             {
                 Need(r.status=="OBSERVED"&&r.originalUnchanged&&r.cloneDisabled&&r.cloneBaselineExact&&r.restoredExact&&r.noControlLoss&&r.maskPresent);
