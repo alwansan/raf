@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_rank17_native_readability.py").read_text())'
-          python3 -m pip install --user --disable-pip-version-check Pillow==5.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
           python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
           python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
           python3 -B -m scripts.gt_p05_full_original_shader_program_census --selftest
@@ -256,6 +256,7 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_cohort_payload/mip_census.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_engine_orphan_routes/audit.py)" = bd76e2358f4a4b6879a21aeab077094b27376e39 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_orphan_routes/audit.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_resource_closure/selected_source_abi.py)" = 2a4aec8593273c7e6d311d2ab7fe2dd768668ad7 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_resource_closure/selected_source_abi.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-native-readability-blocked-49359075919.json)" = ae475849ab8a2a32d618752df126e2b85d926645 || { printf '%s\n' 'GT_PIN_MISMATCH rank17 readability blocked receipt'; exit 1; }
           python3 -B -m scripts.gt_p05_rank17_native_readability selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.
