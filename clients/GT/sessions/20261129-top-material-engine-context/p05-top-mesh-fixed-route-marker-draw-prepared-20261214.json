@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_FIXED_ROUTE_MARKER_DRAW",
+  "base": "75caea6c1c64bec654fa3536777377dc840c196b",
+  "script": "scripts/gt_p05_top_mesh_fixed_route_marker_draw.py",
+  "script_blob": "22ff23bd42c4b7f1096ddb4c61fcb30800e4c1a9",
+  "editor": "android-port/Experiments/GT/Editor/P05TopMeshFixedRouteMarkerDrawProbe.cs",
+  "editor_blob": "089f81a95630ab85a35a632c21e672449836a375",
+  "workflow": ".github/workflows/raft-gt-p05-top-mesh-fixed-route-marker-draw.yml",
+  "pins": 146,
+  "prior_negative_run": 49208400268,
+  "expected_draws": 114,
+  "route_ordinals": [
+    2,
+    5
+  ],
+  "scope": "Exact previous fixed route shader identities, reversible fragment entry-only replacement with constant marker, strict host vertex module equality before full export, four fixed source A/B vertex coverage markers with original mesh and three authored cameras/two clears, repeats and controls. This distinguishes fixed route raster coverage from earlier absent numeric sentinel; does not prove original fragment invocation or numeric equivalence. Preserve serialized export concurrency, no cancellation or duplicate rank18/rank20 run.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
