@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_SIXTEENTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "run": 49193344206,
+  "job": 151333462071,
+  "head": "c0a5ae353315ef50d991d72867b55db24a74d772",
+  "conclusion": "success",
+  "artifact": 16709775072,
+  "artifact_zip_bytes": 1678,
+  "artifact_sha256": "98603602496f4e3c2288aeeaf94975eab7ca55c777c26feba54906b5a20f6e81",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49193344098,
+  "plan_run": 49193344199,
+  "observed": {
+    "XAPK": false,
+    "all_candidate_pairs_compiled": true,
+    "all_original_stages_roundtrip_valid": true,
+    "anonymous_pair_results": [
+      {
+        "blocked_phase": null,
+        "combined_entrypoints": 2,
+        "constant_buffer_stages": 2,
+        "kind": "exact",
+        "named_offsets": 45,
+        "named_stages": 2,
+        "original_metadata_retained": true,
+        "pass_ordinal": 0,
+        "resource_rebound_stages": 2
+      }
+    ],
+    "common_removed_keyword": false,
+    "current_postrestorer_recount_verified": false,
+    "device": false,
+    "distinct_from_first_fifteen_targets": true,
+    "distinct_projected_fragment_programs": 0,
+    "distinct_projected_fragment_routes": 0,
+    "exact_priority_replay": true,
+    "exact_rank16_translation_route_replay": true,
+    "exact_route_audit_replay": true,
+    "game": false,
+    "keyword_universe_sizes": [
+      0
+    ],
+    "numeric_or_visual_equivalence": false,
+    "original_identifiers_published": false,
+    "original_missing_fragment_recovered": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_source_unchanged": true,
+    "original_stage_sharing_verified": false,
+    "prior_route_run": 49192245926,
+    "prior_run": 49078007504,
+    "private_source_candidate_unique": true,
+    "production": false,
+    "production_admission_blocked": true,
+    "rank": 16,
+    "route_audit": {
+      "declared_keyword_count": 4,
+      "distinct_decoded_parameter_blobs": 2,
+      "exact_pairs": 1,
+      "metadata_states": {
+        "decoded": 2
+      },
+      "metadata_totals": {
+        "common_cb_bindings": 5,
+        "common_constant_buffers": 5,
+        "common_name_references": 60,
+        "common_sampler_index_nonnegative": 5,
+        "common_textures": 5,
+        "variant_cb_bindings": 0,
+        "variant_explicit_samplers": 0,
+        "variant_nested_numeric": 0,
+        "variant_numeric": 0,
+        "variant_resource_records": 0,
+        "variant_textures": 0
+      },
+      "named_metadata_is_not_runtime_binding_proof": true,
+      "numeric_or_visual_equivalence": false,
+      "original_runtime_keyword_mapping_verified": false,
+      "original_stage_sharing_verified": false,
+      "orphan_stages": 0,
+      "passes": [
+        {
+          "anonymous_orphan_observations": [],
+          "exact_pairs": 1,
+          "exact_signature": {
+            "compatible": 1,
+            "varying_records": 7
+          },
+          "metadata_states": {
+            "decoded": 2
+          },
+          "normal_pass": true,
+          "orphan_stages": {},
+          "pass_ordinal": 0,
+          "source_pass_mode": "Untagged",
+          "stage_occurrences": {
+            "0": 1,
+            "1": 1
+          }
+        }
+      ],
+      "projection_population": {},
+      "raw_d3d11_record_count": 4,
+      "raw_distinct_programs": 2,
+      "raw_distinct_unreferenced_programs_by_stage": {},
+      "raw_stage_entries": {
+        "0": 1,
+        "1": 1
+      },
+      "source_route_audit_only": true,
+      "source_stage_occurrences": {
+        "0": 1,
+        "1": 1
+      },
+      "source_stage_slots": 2,
+      "source_stage_slots_by_pass": [
+        {
+          "0": 1,
+          "1": 1
+        }
+      ],
+      "source_unique_programs": 2,
+      "source_variant_pair_states": {
+        "unique_linked_vertex_fragment": 1
+      }
+    },
+    "route_audit_blocked": null,
+    "route_audit_completed": true,
+    "same_export_residual_guid_identity_verified": false,
+    "source_candidate": {
+      "all_owner_renderers": 2,
+      "all_owner_slots": 2,
+      "anonymous_raw_shape_matches": 1,
+      "historical_material_documents": 1,
+      "original_name_candidates": 1,
+      "scene_renderers": 2,
+      "scene_slots": 2,
+      "source_material_documents": 1,
+      "source_passes": 1,
+      "source_program_state": "all_serialized_slots_linked",
+      "source_stage_slots": 2,
+      "state": "unique_name_weight_and_raw_shape_candidate",
+      "used_source_material_documents": 1
+    },
+    "source_exact_pairs_by_pass": [
+      1
+    ],
+    "source_only": true,
+    "source_orphan_vertices_by_pass": [
+      0
+    ],
+    "source_pass_modes": [
+      "Untagged"
+    ],
+    "source_passes": 1,
+    "source_stage_occurrences": {
+      "0": 1,
+      "1": 1
+    },
+    "source_stage_slots": 2,
+    "source_stage_slots_by_pass": [
+      {
+        "0": 1,
+        "1": 1
+      }
+    ],
+    "source_subshaders": 1,
+    "source_unique_programs": 2,
+    "source_variant_pair_states": {
+      "unique_linked_vertex_fragment": 1
+    },
+    "status": "OBSERVED_P05_SIXTEENTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+    "summary": {
+      "exact": {
+        "blocked_phases": {},
+        "combined_entrypoints": 2,
+        "compiled_pairs": 1,
+        "named_pairs": 1,
+        "named_stages": 2,
+        "tested": 1
+      },
+      "projected": {
+        "blocked_phases": {},
+        "combined_entrypoints": 0,
+        "compiled_pairs": 0,
+        "named_pairs": 0,
+        "named_stages": 0,
+        "tested": 0
+      }
+    },
+    "translation_by_stage": {
+      "0": {
+        "attempted": 1,
+        "distinct": 1,
+        "hlsl_recovered": 1,
+        "roundtrip_vulkan11_valid": 1,
+        "unsupported_stage": 0,
+        "vulkan11_valid": 1
+      },
+      "1": {
+        "attempted": 1,
+        "distinct": 1,
+        "hlsl_recovered": 1,
+        "roundtrip_vulkan11_valid": 1,
+        "unsupported_stage": 0,
+        "vulkan11_valid": 1
+      }
+    },
+    "translation_prerequisite_replay": true,
+    "unity_executed": false
+  },
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
