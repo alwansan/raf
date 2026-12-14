@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_VERTEX_POSITION_MEMORY",
+  "base": "0b5fb759bdabf86b36ecd0a7b04e65484dcfe119",
+  "script": "scripts/gt_p05_top_vertex_position_memory.py",
+  "workflow": ".github/workflows/raft-gt-p05-top-vertex-position-memory.yml",
+  "pins": 149,
+  "prior_position_run": 49231730192,
+  "planned_dynamic_routes": 16,
+  "planned_focus_rows": 4,
+  "planned_analysis_calls": 27,
+  "planned_new_controls": 5,
+  "scope": "Exact prior host Position replay with conservative entry-CFG backward reaching-store data ancestry; full/ancestor exact-path kills, partial/dynamic/unknown writes, initializer and missing-definition boundaries retained. No control feasibility, lane liveness, actual bindings, or clip values.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
