@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_MESH_ROUTE_SHARD_DRAW",
+  "base": "760c043a0f6959ea45d3fbc0fdb6cdc0b855a1a8",
+  "script": "scripts/gt_p05_top_mesh_route_shard_draw.py",
+  "script_blob": "96cfa6caca7f03957ab1f78f86c20633f80e60e1",
+  "editor": "android-port/Experiments/GT/Editor/P05TopMeshRouteShardDrawProbe.cs",
+  "editor_blob": "7c34a32dfabb56cfa3bdc3c8d61b62878653adc5",
+  "workflow": ".github/workflows/raft-gt-p05-top-mesh-route-shard-draw.yml",
+  "pins": 154,
+  "prior_cancelled_run": 49236083892,
+  "prior_cancelled_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-route-sweep-draw-blocked-49236083892.json",
+  "prior_marker_run": 49226461168,
+  "prior_unity_descriptor_run": 49234756732,
+  "route_specs": [
+    {
+      "route_ordinal": 0,
+      "pinned": false
+    },
+    {
+      "route_ordinal": 1,
+      "pinned": false
+    },
+    {
+      "route_ordinal": 3,
+      "pinned": false
+    },
+    {
+      "route_ordinal": 4,
+      "pinned": false
+    }
+  ],
+  "views": 3,
+  "backgrounds": 2,
+  "draws": 138,
+  "files": 32,
+  "unity_timeout_minutes": 40,
+  "job_timeout_minutes": 100,
+  "scope": "Replay exact prior full host preflight and source/export join because prior private data scrubbed. Import only four new route pairs instead of 18; same original geometry/camera controls and independent classifier. Atomic bounded editor receipt at admission, phase, before/after Camera.Render and each readback. Retain safe checkpoint if interrupted. No known internal cause or accepted game proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
