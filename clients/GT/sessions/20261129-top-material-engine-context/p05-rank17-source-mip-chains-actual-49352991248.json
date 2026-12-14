@@ -1,0 +1,634 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK17_SOURCE_MIP_CHAINS_PASS",
+  "run": 49352991248,
+  "job": 151879058559,
+  "head": "fe47e43c855a4e67831d938757838a67fba7d819",
+  "conclusion": "success",
+  "artifact": 16790752636,
+  "artifact_size_bytes": 1203,
+  "artifact_digest": "sha256:971fdc14822a5f99ec583af86ddfa4344b09f1dd22b783f74e6aa3cf96f40cf9",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "runner_run": 49352991223,
+  "plan_run": 49352991242,
+  "source_only": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "strict_payload_gate_pass": true,
+  "observed": {
+    "XAPK": false,
+    "all_source_mip_dds_decodes_verified": true,
+    "all_source_mip_extents_verified": true,
+    "decoded_lower_mips": 52,
+    "decoded_mips": 57,
+    "device": false,
+    "distinct_verified_textures": 5,
+    "exact_prior_payload_replay": true,
+    "export_mip_parity_verified": false,
+    "game": false,
+    "independent_range_mip_hashes_verified": true,
+    "one_proof_per_distinct_target": true,
+    "original_pixels_published": false,
+    "payload_slot_bytes": 33598296,
+    "prior_rank17_payload_run": 49349175654,
+    "prior_rank18_rank20_native_run": 49269271001,
+    "production": false,
+    "source_identifiers_published": false,
+    "source_mip_order_runtime_verified": false,
+    "source_null_slots": 5,
+    "source_payloads_published": false,
+    "status": "OBSERVED_P05_RANK17_SOURCE_MIP_CHAINS",
+    "texture_observations": [
+      {
+        "complete_image_size_state": "exact",
+        "decoded_lower_mips": 11,
+        "decoded_mips": 12,
+        "format": 12,
+        "height": 2048,
+        "levels": [
+          {
+            "bytes": 4194304,
+            "dds_decode_verified": true,
+            "height": 2048,
+            "independent_range_digest_equal": true,
+            "level": 0,
+            "nonconstant": true,
+            "width": 2048
+          },
+          {
+            "bytes": 1048576,
+            "dds_decode_verified": true,
+            "height": 1024,
+            "independent_range_digest_equal": true,
+            "level": 1,
+            "nonconstant": true,
+            "width": 1024
+          },
+          {
+            "bytes": 262144,
+            "dds_decode_verified": true,
+            "height": 512,
+            "independent_range_digest_equal": true,
+            "level": 2,
+            "nonconstant": true,
+            "width": 512
+          },
+          {
+            "bytes": 65536,
+            "dds_decode_verified": true,
+            "height": 256,
+            "independent_range_digest_equal": true,
+            "level": 3,
+            "nonconstant": true,
+            "width": 256
+          },
+          {
+            "bytes": 16384,
+            "dds_decode_verified": true,
+            "height": 128,
+            "independent_range_digest_equal": true,
+            "level": 4,
+            "nonconstant": true,
+            "width": 128
+          },
+          {
+            "bytes": 4096,
+            "dds_decode_verified": true,
+            "height": 64,
+            "independent_range_digest_equal": true,
+            "level": 5,
+            "nonconstant": true,
+            "width": 64
+          },
+          {
+            "bytes": 1024,
+            "dds_decode_verified": true,
+            "height": 32,
+            "independent_range_digest_equal": true,
+            "level": 6,
+            "nonconstant": true,
+            "width": 32
+          },
+          {
+            "bytes": 256,
+            "dds_decode_verified": true,
+            "height": 16,
+            "independent_range_digest_equal": true,
+            "level": 7,
+            "nonconstant": true,
+            "width": 16
+          },
+          {
+            "bytes": 64,
+            "dds_decode_verified": true,
+            "height": 8,
+            "independent_range_digest_equal": true,
+            "level": 8,
+            "nonconstant": true,
+            "width": 8
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 4,
+            "independent_range_digest_equal": true,
+            "level": 9,
+            "nonconstant": true,
+            "width": 4
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 2,
+            "independent_range_digest_equal": true,
+            "level": 10,
+            "nonconstant": true,
+            "width": 2
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 1,
+            "independent_range_digest_equal": true,
+            "level": 11,
+            "nonconstant": false,
+            "width": 1
+          }
+        ],
+        "mips": 12,
+        "nonconstant_mips": 11,
+        "payload_bytes": 5592432,
+        "width": 2048
+      },
+      {
+        "complete_image_size_state": "exact",
+        "decoded_lower_mips": 11,
+        "decoded_mips": 12,
+        "format": 12,
+        "height": 2048,
+        "levels": [
+          {
+            "bytes": 4194304,
+            "dds_decode_verified": true,
+            "height": 2048,
+            "independent_range_digest_equal": true,
+            "level": 0,
+            "nonconstant": true,
+            "width": 2048
+          },
+          {
+            "bytes": 1048576,
+            "dds_decode_verified": true,
+            "height": 1024,
+            "independent_range_digest_equal": true,
+            "level": 1,
+            "nonconstant": true,
+            "width": 1024
+          },
+          {
+            "bytes": 262144,
+            "dds_decode_verified": true,
+            "height": 512,
+            "independent_range_digest_equal": true,
+            "level": 2,
+            "nonconstant": true,
+            "width": 512
+          },
+          {
+            "bytes": 65536,
+            "dds_decode_verified": true,
+            "height": 256,
+            "independent_range_digest_equal": true,
+            "level": 3,
+            "nonconstant": true,
+            "width": 256
+          },
+          {
+            "bytes": 16384,
+            "dds_decode_verified": true,
+            "height": 128,
+            "independent_range_digest_equal": true,
+            "level": 4,
+            "nonconstant": true,
+            "width": 128
+          },
+          {
+            "bytes": 4096,
+            "dds_decode_verified": true,
+            "height": 64,
+            "independent_range_digest_equal": true,
+            "level": 5,
+            "nonconstant": true,
+            "width": 64
+          },
+          {
+            "bytes": 1024,
+            "dds_decode_verified": true,
+            "height": 32,
+            "independent_range_digest_equal": true,
+            "level": 6,
+            "nonconstant": true,
+            "width": 32
+          },
+          {
+            "bytes": 256,
+            "dds_decode_verified": true,
+            "height": 16,
+            "independent_range_digest_equal": true,
+            "level": 7,
+            "nonconstant": true,
+            "width": 16
+          },
+          {
+            "bytes": 64,
+            "dds_decode_verified": true,
+            "height": 8,
+            "independent_range_digest_equal": true,
+            "level": 8,
+            "nonconstant": true,
+            "width": 8
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 4,
+            "independent_range_digest_equal": true,
+            "level": 9,
+            "nonconstant": true,
+            "width": 4
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 2,
+            "independent_range_digest_equal": true,
+            "level": 10,
+            "nonconstant": true,
+            "width": 2
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 1,
+            "independent_range_digest_equal": true,
+            "level": 11,
+            "nonconstant": false,
+            "width": 1
+          }
+        ],
+        "mips": 12,
+        "nonconstant_mips": 11,
+        "payload_bytes": 5592432,
+        "width": 2048
+      },
+      {
+        "complete_image_size_state": "exact",
+        "decoded_lower_mips": 11,
+        "decoded_mips": 12,
+        "format": 12,
+        "height": 2048,
+        "levels": [
+          {
+            "bytes": 4194304,
+            "dds_decode_verified": true,
+            "height": 2048,
+            "independent_range_digest_equal": true,
+            "level": 0,
+            "nonconstant": true,
+            "width": 2048
+          },
+          {
+            "bytes": 1048576,
+            "dds_decode_verified": true,
+            "height": 1024,
+            "independent_range_digest_equal": true,
+            "level": 1,
+            "nonconstant": true,
+            "width": 1024
+          },
+          {
+            "bytes": 262144,
+            "dds_decode_verified": true,
+            "height": 512,
+            "independent_range_digest_equal": true,
+            "level": 2,
+            "nonconstant": true,
+            "width": 512
+          },
+          {
+            "bytes": 65536,
+            "dds_decode_verified": true,
+            "height": 256,
+            "independent_range_digest_equal": true,
+            "level": 3,
+            "nonconstant": true,
+            "width": 256
+          },
+          {
+            "bytes": 16384,
+            "dds_decode_verified": true,
+            "height": 128,
+            "independent_range_digest_equal": true,
+            "level": 4,
+            "nonconstant": true,
+            "width": 128
+          },
+          {
+            "bytes": 4096,
+            "dds_decode_verified": true,
+            "height": 64,
+            "independent_range_digest_equal": true,
+            "level": 5,
+            "nonconstant": true,
+            "width": 64
+          },
+          {
+            "bytes": 1024,
+            "dds_decode_verified": true,
+            "height": 32,
+            "independent_range_digest_equal": true,
+            "level": 6,
+            "nonconstant": true,
+            "width": 32
+          },
+          {
+            "bytes": 256,
+            "dds_decode_verified": true,
+            "height": 16,
+            "independent_range_digest_equal": true,
+            "level": 7,
+            "nonconstant": true,
+            "width": 16
+          },
+          {
+            "bytes": 64,
+            "dds_decode_verified": true,
+            "height": 8,
+            "independent_range_digest_equal": true,
+            "level": 8,
+            "nonconstant": true,
+            "width": 8
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 4,
+            "independent_range_digest_equal": true,
+            "level": 9,
+            "nonconstant": true,
+            "width": 4
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 2,
+            "independent_range_digest_equal": true,
+            "level": 10,
+            "nonconstant": true,
+            "width": 2
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 1,
+            "independent_range_digest_equal": true,
+            "level": 11,
+            "nonconstant": false,
+            "width": 1
+          }
+        ],
+        "mips": 12,
+        "nonconstant_mips": 11,
+        "payload_bytes": 5592432,
+        "width": 2048
+      },
+      {
+        "complete_image_size_state": "exact",
+        "decoded_lower_mips": 11,
+        "decoded_mips": 12,
+        "format": 12,
+        "height": 2048,
+        "levels": [
+          {
+            "bytes": 4194304,
+            "dds_decode_verified": true,
+            "height": 2048,
+            "independent_range_digest_equal": true,
+            "level": 0,
+            "nonconstant": true,
+            "width": 2048
+          },
+          {
+            "bytes": 1048576,
+            "dds_decode_verified": true,
+            "height": 1024,
+            "independent_range_digest_equal": true,
+            "level": 1,
+            "nonconstant": true,
+            "width": 1024
+          },
+          {
+            "bytes": 262144,
+            "dds_decode_verified": true,
+            "height": 512,
+            "independent_range_digest_equal": true,
+            "level": 2,
+            "nonconstant": true,
+            "width": 512
+          },
+          {
+            "bytes": 65536,
+            "dds_decode_verified": true,
+            "height": 256,
+            "independent_range_digest_equal": true,
+            "level": 3,
+            "nonconstant": true,
+            "width": 256
+          },
+          {
+            "bytes": 16384,
+            "dds_decode_verified": true,
+            "height": 128,
+            "independent_range_digest_equal": true,
+            "level": 4,
+            "nonconstant": true,
+            "width": 128
+          },
+          {
+            "bytes": 4096,
+            "dds_decode_verified": true,
+            "height": 64,
+            "independent_range_digest_equal": true,
+            "level": 5,
+            "nonconstant": true,
+            "width": 64
+          },
+          {
+            "bytes": 1024,
+            "dds_decode_verified": true,
+            "height": 32,
+            "independent_range_digest_equal": true,
+            "level": 6,
+            "nonconstant": true,
+            "width": 32
+          },
+          {
+            "bytes": 256,
+            "dds_decode_verified": true,
+            "height": 16,
+            "independent_range_digest_equal": true,
+            "level": 7,
+            "nonconstant": true,
+            "width": 16
+          },
+          {
+            "bytes": 64,
+            "dds_decode_verified": true,
+            "height": 8,
+            "independent_range_digest_equal": true,
+            "level": 8,
+            "nonconstant": true,
+            "width": 8
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 4,
+            "independent_range_digest_equal": true,
+            "level": 9,
+            "nonconstant": true,
+            "width": 4
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 2,
+            "independent_range_digest_equal": true,
+            "level": 10,
+            "nonconstant": true,
+            "width": 2
+          },
+          {
+            "bytes": 16,
+            "dds_decode_verified": true,
+            "height": 1,
+            "independent_range_digest_equal": true,
+            "level": 11,
+            "nonconstant": false,
+            "width": 1
+          }
+        ],
+        "mips": 12,
+        "nonconstant_mips": 11,
+        "payload_bytes": 5592432,
+        "width": 2048
+      },
+      {
+        "complete_image_size_state": "exact",
+        "decoded_lower_mips": 8,
+        "decoded_mips": 9,
+        "format": 10,
+        "height": 256,
+        "levels": [
+          {
+            "bytes": 32768,
+            "dds_decode_verified": true,
+            "height": 256,
+            "independent_range_digest_equal": true,
+            "level": 0,
+            "nonconstant": true,
+            "width": 256
+          },
+          {
+            "bytes": 8192,
+            "dds_decode_verified": true,
+            "height": 128,
+            "independent_range_digest_equal": true,
+            "level": 1,
+            "nonconstant": true,
+            "width": 128
+          },
+          {
+            "bytes": 2048,
+            "dds_decode_verified": true,
+            "height": 64,
+            "independent_range_digest_equal": true,
+            "level": 2,
+            "nonconstant": true,
+            "width": 64
+          },
+          {
+            "bytes": 512,
+            "dds_decode_verified": true,
+            "height": 32,
+            "independent_range_digest_equal": true,
+            "level": 3,
+            "nonconstant": true,
+            "width": 32
+          },
+          {
+            "bytes": 128,
+            "dds_decode_verified": true,
+            "height": 16,
+            "independent_range_digest_equal": true,
+            "level": 4,
+            "nonconstant": true,
+            "width": 16
+          },
+          {
+            "bytes": 32,
+            "dds_decode_verified": true,
+            "height": 8,
+            "independent_range_digest_equal": true,
+            "level": 5,
+            "nonconstant": true,
+            "width": 8
+          },
+          {
+            "bytes": 8,
+            "dds_decode_verified": true,
+            "height": 4,
+            "independent_range_digest_equal": true,
+            "level": 6,
+            "nonconstant": true,
+            "width": 4
+          },
+          {
+            "bytes": 8,
+            "dds_decode_verified": true,
+            "height": 2,
+            "independent_range_digest_equal": true,
+            "level": 7,
+            "nonconstant": true,
+            "width": 2
+          },
+          {
+            "bytes": 8,
+            "dds_decode_verified": true,
+            "height": 1,
+            "independent_range_digest_equal": true,
+            "level": 8,
+            "nonconstant": false,
+            "width": 1
+          }
+        ],
+        "mips": 9,
+        "nonconstant_mips": 8,
+        "payload_bytes": 43704,
+        "width": 256
+      }
+    ],
+    "total_mips": 57,
+    "total_payload_bytes": 22413432,
+    "unity_executed": false,
+    "unity_import_verified": false,
+    "verified_texture_slots": 7
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

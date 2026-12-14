@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK17_NATIVE_MIP_PERSISTENCE",
+  "base": "fe47e43c855a4e67831d938757838a67fba7d819",
+  "prior_run": 49352991248,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-source-mip-chains-actual-49352991248.json",
+  "prior_receipt_blob": "3496ca4348a02992c59a4d70c6a35468c030c4bb",
+  "script": "scripts/gt_p05_rank17_native_mip_persistence.py",
+  "script_blob": "cdd9355f69ff709f7293be753f76258c241bd55f",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank17NativeMipPersistence.cs",
+  "editor_blob": "9e36feab53d74291f3065af606e3fb35f81d2e34",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-native-mip-persistence.yml",
+  "workflow_blob": "349cc0117757fbc873abab6ac6298741f34c47cb",
+  "pins": 204,
+  "scope": "Exact prior source 5 BC Texture2D chains/57 mips/22413432 bytes; independently verify disposable Unity 2021.3.45f2 native asset save/import/reload, raw bytes, sampler (30 fields), source color space (5), generated identities and YAML/meta. Preserve historical generic importer controls. No export GUID or GPU sampling, Material runtime, player or XAPK claim.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
