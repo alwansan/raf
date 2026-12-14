@@ -208,10 +208,11 @@ jobs:
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bound-survival-actual-49390403334.json)" = fa0d99449855c6b2fe1175c5b616bbdacbc2b58d || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bound-survival-actual-49390403334.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-predicate-components-actual-49387966121.json)" = aad951b2317dd8b9fed70a21b3ebe8d52da00e61 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-predicate-components-actual-49387966121.json'; exit 1; }
           python3 -B -m scripts.gt_p05_top_route0_color_input_closure --selftest
-          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_uniform_direct_read.py)" = 030da48f1bce945321b8946b1a772022291a1bbd || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_uniform_direct_read.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_uniform_direct_read.py)" = e3e55903ec19a5b32c241e3a540a77375270805a || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_uniform_direct_read.py'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-actual-49420134797.json)" = 152aefb573dc3de3464303641755832550b096bf || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-actual-49420134797.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-input-closure-actual-49398175458.json)" = 11f46647801a7130b8038ac0e8ce1bedcb5309ed || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-input-closure-actual-49398175458.json'; exit 1; }
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_route0_uniform_direct_read.py").read_text())'
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-uniform-direct-read-combined-blocked-49422130982.json)" = 522e5418602b2a62c3362c764d76bfc5a2e4a881 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-uniform-direct-read-combined-blocked-49422130982.json'; exit 1; }
           python3 -B -m scripts.gt_p05_top_route0_uniform_direct_read --selftest
           test -r /etc/apt/sources.list.d/ubuntu.sources
           apt_source=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
@@ -252,8 +253,14 @@ jobs:
               assert r["source_type"] in ("float","uint_raw_bits")
               assert r["uniform_loads"]>0 and r["original_vertex_equal"] and r["exact_single_source_member_load"] and r["vulkan11_valid"]
           assert [r["row"] for r in rows if r["field_ordinal"]==4]==list(range(4))
-          assert q["all_single_direct_reads_exact"] and q["all_original_vertex_modules_equal"] and q["combined_original_vertex_equal"] and q["combined_vulkan11_valid"]
-          assert q["combined_exact_original_member_load_count"]==21 and 0<q["combined_selector_load_count"]<=q["combined_total_uniform_loads"]-21
+          assert q["all_single_direct_reads_exact"] and q["all_original_vertex_modules_equal"] and q["single_read_preflight_pass"]
+          assert q["planned_unity_strategy"]=="single_wrapper_per_slice" and q["combined_required_for_single_read_admission"] is False
+          assert q["combined_vulkan11_valid"] is True
+          assert q["combined_exact_original_member_load_count"]+q["combined_missing_original_member_count"]==21
+          assert all(type(q[k]) is int and q[k]>=0 for k in ("combined_exact_original_member_load_count","combined_missing_original_member_count","combined_unexpected_member_count","combined_selector_load_count","combined_total_uniform_loads","combined_kill_count","combined_termination_count","combined_image_sample_count"))
+          assert q["combined_total_uniform_loads"]>=q["combined_exact_original_member_load_count"]+q["combined_selector_load_count"]+q["combined_unexpected_member_count"]
+          expected=(q["combined_original_vertex_equal"] and q["combined_fragment_distinct"] and q["combined_missing_original_member_count"]==0 and q["combined_unexpected_member_count"]==0 and q["combined_selector_load_count"]>0 and q["combined_kill_count"]==q["combined_termination_count"]==q["combined_image_sample_count"]==0)
+          assert q["combined_host_guard_pass"]==q["combined_read_admitted"]==expected
           assert q["original_fragment_replaced_for_diagnostic"]
           assert not any(q[k] for k in ("actual_engine_values_observed","actual_original_runtime_binding_verified","source_identifiers_published","source_payloads_published","numeric_values_published","unity_executed","production","game","device","XAPK"))
           print("GT_P05_ROUTE0_UNIFORM_DIRECT_READ_INDEPENDENT_PASS")

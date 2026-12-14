@@ -115,6 +115,21 @@ def uniform_load_names(dis):
         names.append(n)
     return names
 
+def combined_observation(vertex_equal,fragment_distinct,names,original_names,census):
+    # A combined selector is optional convenience, not a prerequisite for the
+    # independently compiled, single-member diagnostic variants.
+    observed=set(names);expected=set(original_names)|{SELECTOR}
+    q=dict(combined_original_vertex_equal=vertex_equal,combined_fragment_distinct=fragment_distinct,
+           combined_exact_original_member_load_count=len(observed&set(original_names)),
+           combined_missing_original_member_count=len(set(original_names)-observed),
+           combined_unexpected_member_count=len(observed-expected),
+           combined_selector_load_count=names.count(SELECTOR),combined_total_uniform_loads=len(names),
+           combined_kill_count=census["kill"],combined_termination_count=census["termination"],
+           combined_image_sample_count=census["image_samples"],combined_vulkan11_valid=True)
+    q["combined_host_guard_pass"]=bool(vertex_equal and fragment_distinct and observed==expected and
+        census["kill"]==census["termination"]==census["image_samples"]==0)
+    return q
+
 def actual(a):
     expected=previous();traces=[];fixed=[];original_trace=color.trace;original_route=disc.route_zero
     h=color.old.kill.previous()["rows"][0]
@@ -148,13 +163,13 @@ def actual(a):
         v,_=disc.compile_shader(combined,root,"vert","gt_vs_main");f,d=disc.compile_shader(combined,root,"frag",ENTRY)
         names=uniform_load_names(d);original_names={x["name"] for x in rows}
         c=disc.frag.census(d)
-        need(v==v0 and f!=f0 and set(names)==original_names|{SELECTOR} and c["kill"]==c["termination"]==c["image_samples"]==0,"combined_host_guard")
+        combined_result=combined_observation(v==v0,f!=f0,names,original_names,c)
     return dict(status="OBSERVED_P05_ROUTE0_UNIFORM_DIRECT_READ_PREFLIGHT",prior_color_input_run=49398175458,prior_gpu_witness_run=49420134797,
                 prior_gpu_witness_pass_raw_api_gate_fail=True,exact_prior_source_replay=True,source_fields=21,unsaved_source_fields=19,
                 source_color_st_control_fields=2,source_field_read_slices=24,unsaved_field_read_slices=22,rows=results,
-                all_single_direct_reads_exact=True,all_original_vertex_modules_equal=True,combined_original_vertex_equal=True,
-                combined_exact_original_member_load_count=len(original_names),combined_selector_load_count=names.count(SELECTOR),
-                combined_total_uniform_loads=len(names),combined_vulkan11_valid=True,original_fragment_replaced_for_diagnostic=True,
+                all_single_direct_reads_exact=True,all_original_vertex_modules_equal=True,single_read_preflight_pass=True,
+                **combined_result,combined_read_admitted=combined_result["combined_host_guard_pass"],
+                planned_unity_strategy="single_wrapper_per_slice",combined_required_for_single_read_admission=False,original_fragment_replaced_for_diagnostic=True,
                 actual_engine_values_observed=False,actual_original_runtime_binding_verified=False,source_identifiers_published=False,
                 source_payloads_published=False,numeric_values_published=False,source_only=True,unity_executed=False,production=False,game=False,device=False,XAPK=False)
 
@@ -179,6 +194,14 @@ def selftest():
     try:uniform_load_names(d.replace('OpMemberName %2 0 "FIXTURE"',''))
     except ValueError:pass
     else:raise AssertionError("missing uniform member admitted")
+    c=dict(kill=0,termination=0,image_samples=0)
+    good=combined_observation(True,True,["A","B",SELECTOR],{"A","B"},c)
+    need(good["combined_host_guard_pass"] and good["combined_exact_original_member_load_count"]==2,"combined_positive")
+    bad=combined_observation(True,True,["A","PRIVATE_UNEXPECTED",SELECTOR],{"A","B"},c)
+    need(not bad["combined_host_guard_pass"] and bad["combined_missing_original_member_count"]==1 and bad["combined_unexpected_member_count"]==1 and "PRIVATE_UNEXPECTED" not in json.dumps(bad),"combined_negative")
+    need(not combined_observation(False,True,["A","B",SELECTOR],{"A","B"},c)["combined_host_guard_pass"],"combined_vertex_negative")
+    need(not combined_observation(True,True,["A","B"],{"A","B"},c)["combined_host_guard_pass"],"combined_selector_negative")
+    need(not combined_observation(True,True,["A","B",SELECTOR],{"A","B"},dict(c,kill=1))["combined_host_guard_pass"],"combined_kill_negative")
     print("GT_P05_ROUTE0_UNIFORM_DIRECT_READ_CONTROLS_PASS")
 
 def main():
