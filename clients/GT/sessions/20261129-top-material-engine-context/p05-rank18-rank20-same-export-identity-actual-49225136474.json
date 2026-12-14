@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK18_RANK20_SAME_EXPORT_IDENTITY_PASS",
+  "run": 49225136474,
+  "job": 151435597215,
+  "head": "75caea6c1c64bec654fa3536777377dc840c196b",
+  "artifact": 16723012816,
+  "artifact_size_bytes": 1789,
+  "artifact_digest": "sha256:307f5310b3d3cb222267b0ed4f29a1b58e8e14b01f42b6c04060c990bcb5500f",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49225136332,
+  "plan_run": 49225136413,
+  "pins": 57,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "all_export_assets_unchanged": true,
+    "device": false,
+    "distinct_original_shader_guid_count": 2,
+    "exact_full_raw_weighted_replay": true,
+    "game": false,
+    "original_identifiers_published": false,
+    "original_payloads_published": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_texture_pixels_or_runtime_binding_verified": false,
+    "postrestorer_dummy_status_verified": false,
+    "production": false,
+    "raw_export_only": true,
+    "rows": [
+      {
+        "all_texture_pointers_exact": true,
+        "exact_raw_material_trace_yaml": true,
+        "exact_same_export_shader48_guid": true,
+        "exported_extra_texture_slots": 0,
+        "keyword_lane_totals": {
+          "disabled_pass": 0,
+          "invalid_keyword": 0,
+          "valid_keyword": 0
+        },
+        "rank": 18,
+        "serialized_keyword_lanes_equal": true,
+        "source_all_owner_slots": 1,
+        "source_bound_slots": 3,
+        "source_exact_pairs_by_pass": [
+          4,
+          13
+        ],
+        "source_materials": 1,
+        "source_orphans_by_pass": [
+          4,
+          0
+        ],
+        "source_properties": 8,
+        "source_scene_slots": 1,
+        "source_texture_slots": 4,
+        "source_unique_programs": 24,
+        "texture_pointer_states": {
+          "exact_texture_trace_yaml": 3,
+          "source_null_exact": 1
+        },
+        "uv_slots_equal": 4
+      },
+      {
+        "all_texture_pointers_exact": true,
+        "exact_raw_material_trace_yaml": true,
+        "exact_same_export_shader48_guid": true,
+        "exported_extra_texture_slots": 0,
+        "keyword_lane_totals": {
+          "disabled_pass": 0,
+          "invalid_keyword": 0,
+          "valid_keyword": 0
+        },
+        "rank": 20,
+        "serialized_keyword_lanes_equal": true,
+        "source_all_owner_slots": 4,
+        "source_bound_slots": 1,
+        "source_exact_pairs_by_pass": [
+          4,
+          5
+        ],
+        "source_materials": 1,
+        "source_orphans_by_pass": [
+          4,
+          0
+        ],
+        "source_properties": 9,
+        "source_scene_slots": 0,
+        "source_texture_slots": 1,
+        "source_unique_programs": 9,
+        "texture_pointer_states": {
+          "exact_texture_trace_yaml": 1
+        },
+        "uv_slots_equal": 1
+      }
+    ],
+    "source_material_documents": 2,
+    "status": "OBSERVED_P05_RANK18_RANK20_SAME_EXPORT_IDENTITY",
+    "unity_executed": false
+  },
+  "next": "Authenticate rank20's single original bound texture provider/class/payload (manifest and exact range digest where streamed) without a new full export. Preserve rank18's three prior payload proofs, exact same-export identities and current rank1 full-export diagnostic. Postrestorer GUID/Material/TexEnv survival and actual isolated Unity import remain separate, unproven gates."
+}
