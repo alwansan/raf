@@ -1,0 +1,57 @@
+{
+  "run_id": 49181734309,
+  "job_id": 151295987647,
+  "head_sha": "a5994b1b74631d8e692ad0ddd7baa47390d21442",
+  "workflow_blob": "f6c298b2652d683d87c2adc2480525ccd4fe8b8f",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "failure"
+    },
+    {
+      "number": 4,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 5,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 6,
+      "conclusion": "skipped"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    }
+  ],
+  "first_failed_step": 3,
+  "host_binding_parser_18_pass": true,
+  "collector_18_tests_pass": true,
+  "failure": {
+    "type": "ModuleNotFoundError",
+    "module": "traffic_gate",
+    "stage": "preflight audit self-test import"
+  },
+  "router_host_test_reached": false,
+  "unity_started": false,
+  "original_game_tested": false,
+  "cleanup_pass": true,
+  "artifacts": [],
+  "raw_logs_exported": false,
+  "original_menu_repair_verified": false,
+  "white_mesh_repair_verified": false
+}
