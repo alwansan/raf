@@ -1,0 +1,3574 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_VERTEX_UNITY_DESCRIPTOR_AUDIT_PASS",
+  "run": 49234756732,
+  "job": 151466843147,
+  "head": "dd7010bb72788d1b2b3fa5b5db3039d254f313c4",
+  "artifact": 16725509429,
+  "artifact_size_bytes": 5396,
+  "artifact_digest": "sha256:1eb39c06e0126a04ab4d1dc4a0cd077e6bbd8a10201874b2b9b1ea171a4f2bcc",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49234756405,
+  "plan_run": 49234756453,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "actual_clip_values_verified": false,
+    "actual_descriptor_layout_compatibility_verified": false,
+    "actual_runtime_route_verified": false,
+    "actual_uniform_binding_verified": false,
+    "actual_visibility_verified": false,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "route_count": 16,
+        "routes_position_analyzed": 16,
+        "routes_with_declared_collision": 0,
+        "rows": [
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 0,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 1,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 2,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 3,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 10,
+                  "descriptor_declarations": 10,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 8
+                  },
+                  "distinct_set_binding_pairs": 10,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 4,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 10,
+                  "descriptor_declarations": 10,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 8
+                  },
+                  "distinct_set_binding_pairs": 10,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 5,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 6,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 7,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 8,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 9,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 10,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 11,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 12,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 13,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 14,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 15,
+            "vertex_modules": 1
+          }
+        ]
+      },
+      {
+        "arm": 1,
+        "route_count": 16,
+        "routes_position_analyzed": 16,
+        "routes_with_declared_collision": 0,
+        "rows": [
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 0,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 1,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 2,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 3,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 10,
+                  "descriptor_declarations": 10,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 8
+                  },
+                  "distinct_set_binding_pairs": 10,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 4,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 10,
+                  "descriptor_declarations": 10,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 8
+                  },
+                  "distinct_set_binding_pairs": 10,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 269,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 9,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 14,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpIMul": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 269,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1036,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 5,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 6,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 7,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 9,
+                  "descriptor_declarations": 9,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 7
+                  },
+                  "distinct_set_binding_pairs": 9,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 8,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 6,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 8,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 8,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 205,
+                    "entry_only": true,
+                    "input_roots": 4,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 382,
+                      "OpBitcast": 8,
+                      "OpCompositeConstruct": 134,
+                      "OpCompositeExtract": 23,
+                      "OpCompositeInsert": 5,
+                      "OpConstant": 13,
+                      "OpConstantComposite": 2,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpIAdd": 1,
+                      "OpISub": 2,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 388,
+                      "OpPhi": 8,
+                      "OpSampledImage": 2,
+                      "OpShiftLeftLogical": 1,
+                      "OpUndef": 2,
+                      "OpVariable": 12,
+                      "OpVectorShuffle": 29
+                    },
+                    "reachable_blocks": 205,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 1033,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 8,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 9,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 10,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 11,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 12,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": false,
+            "route_ordinal": 13,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 14,
+            "vertex_modules": 1
+          },
+          {
+            "modules": [
+              {
+                "descriptors": {
+                  "anonymous_collision_group_types": [],
+                  "collision_group_count": 0,
+                  "declarations_with_set_binding": 7,
+                  "descriptor_declarations": 7,
+                  "descriptor_type_counts": {
+                    "sampled_image": 1,
+                    "sampler": 1,
+                    "uniform_buffer": 5
+                  },
+                  "distinct_set_binding_pairs": 7,
+                  "heterogeneous_type_groups": 0,
+                  "module_declarations_only": true,
+                  "unknown_type_declarations": 0
+                },
+                "position": {
+                  "observation": {
+                    "analysis_budget_reached": false,
+                    "backward_states": 0,
+                    "conservative_data_ancestry_only": true,
+                    "control_dependence_not_traced": true,
+                    "descriptor_roots": 6,
+                    "descriptor_roots_by_storage": {
+                      "Uniform": 4,
+                      "UniformConstant": 2
+                    },
+                    "descriptor_roots_with_set_binding": 6,
+                    "direct_position_stores": 1,
+                    "distinct_reaching_store_events": 0,
+                    "distinct_set_binding_pairs": 6,
+                    "dynamic_values_not_proved": true,
+                    "entry_blocks": 1,
+                    "entry_only": true,
+                    "input_roots": 2,
+                    "input_roots_with_location": 2,
+                    "lane_liveness_not_proved": true,
+                    "memory_load_issue_counts": {},
+                    "memory_loads": 0,
+                    "memory_loads_with_initializer": 0,
+                    "memory_loads_with_traced_values": 0,
+                    "memory_loads_without_reported_boundary": 0,
+                    "memory_roots": 0,
+                    "operation_counts": {
+                      "OpAccessChain": 36,
+                      "OpCompositeConstruct": 18,
+                      "OpCompositeExtract": 22,
+                      "OpCompositeInsert": 4,
+                      "OpConstant": 12,
+                      "OpConstantComposite": 1,
+                      "OpExtInst": 11,
+                      "OpFAdd": 1,
+                      "OpFMul": 6,
+                      "OpFNegate": 1,
+                      "OpImageSampleExplicitLod": 2,
+                      "OpLoad": 40,
+                      "OpSampledImage": 2,
+                      "OpUndef": 2,
+                      "OpVariable": 8,
+                      "OpVectorShuffle": 30
+                    },
+                    "reachable_blocks": 1,
+                    "scanned_write_events": 0,
+                    "set_binding_collision_groups": 0,
+                    "ssa_nodes": 196,
+                    "storage_classes": [
+                      "Input",
+                      "Uniform",
+                      "UniformConstant"
+                    ],
+                    "undef_nodes": 2,
+                    "unresolved_boundaries": []
+                  },
+                  "state": "analyzed"
+                }
+              }
+            ],
+            "modules_with_declared_collision": 0,
+            "position_analyzed_modules": 1,
+            "projected": true,
+            "route_ordinal": 15,
+            "vertex_modules": 1
+          }
+        ]
+      }
+    ],
+    "device": false,
+    "exact_host_memory_replay": true,
+    "exact_unity_interface_replay": true,
+    "game": false,
+    "host": {
+      "exact_host_memory_replay": true,
+      "fixture": {
+        "anonymous_collision_group_types": [],
+        "collision_group_count": 0,
+        "declarations_with_set_binding": 1,
+        "descriptor_declarations": 1,
+        "descriptor_type_counts": {
+          "uniform_buffer": 1
+        },
+        "distinct_set_binding_pairs": 1,
+        "heterogeneous_type_groups": 0,
+        "module_declarations_only": true,
+        "unknown_type_declarations": 0
+      },
+      "focus": [
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "pinned": false,
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "route_ordinal": 2,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "pinned": true,
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "route_ordinal": 2,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 10,
+            "descriptor_declarations": 10,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 8
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "pinned": false,
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "route_ordinal": 5,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 10,
+            "descriptor_declarations": 10,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 8
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "pinned": true,
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "route_ordinal": 5,
+          "single_group_identity_inferred_from_population": true
+        }
+      ],
+      "prior_memory_run": 49233188292,
+      "rows": [
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": false,
+          "route_ordinal": 0,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": false,
+          "route_ordinal": 1,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": false,
+          "route_ordinal": 2,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": false,
+          "route_ordinal": 3,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 10,
+            "descriptor_declarations": 10,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 8
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": true,
+          "route_ordinal": 4,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 10,
+            "descriptor_declarations": 10,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 8
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": true,
+          "route_ordinal": 5,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": false,
+          "route_ordinal": 6,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": true,
+          "route_ordinal": 7,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 9,
+            "descriptor_declarations": 9,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 7
+            },
+            "distinct_set_binding_pairs": 2,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 8,
+          "projected": true,
+          "route_ordinal": 8,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": false,
+          "route_ordinal": 9,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": false,
+          "route_ordinal": 10,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": true,
+          "route_ordinal": 11,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": true,
+          "route_ordinal": 12,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": false,
+          "route_ordinal": 13,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": true,
+          "route_ordinal": 14,
+          "single_group_identity_inferred_from_population": true
+        },
+        {
+          "module_declarations": {
+            "anonymous_collision_group_types": [
+              [
+                "sampled_image",
+                "sampler",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer",
+                "uniform_buffer"
+              ]
+            ],
+            "collision_group_count": 1,
+            "declarations_with_set_binding": 7,
+            "descriptor_declarations": 7,
+            "descriptor_type_counts": {
+              "sampled_image": 1,
+              "sampler": 1,
+              "uniform_buffer": 5
+            },
+            "distinct_set_binding_pairs": 1,
+            "heterogeneous_type_groups": 1,
+            "module_declarations_only": true,
+            "unknown_type_declarations": 0
+          },
+          "position_collision_groups": 1,
+          "position_descriptor_roots": 6,
+          "projected": true,
+          "route_ordinal": 15,
+          "single_group_identity_inferred_from_population": true
+        }
+      ],
+      "status": "OBSERVED_P05_TOP_VERTEX_HOST_DESCRIPTOR_GROUPS"
+    },
+    "prior_host_memory_run": 49233188292,
+    "prior_unity_run": 49184470751,
+    "production": false,
+    "source_routes": 16,
+    "source_stage": {
+      "XAPK": false,
+      "attribute_only_delta_except_diagnostic_name": true,
+      "changed_forwardbase_route_ordinals": [
+        2,
+        5
+      ],
+      "device": false,
+      "exact_host_witness_replay": true,
+      "expected_routes": [
+        16,
+        5,
+        8
+      ],
+      "game": false,
+      "identical_native_keyword_routes": true,
+      "prior_pin_run": 49181369434,
+      "production": false,
+      "request_sha256": "0d3d3c495486984a446e13deb6e0a94a207bdb09af1512ebcacb437f9039b509",
+      "shader_sha256": [
+        "8bad5496554042ee83a14d59baadfc0fb74c4d5159c60d7167d67bd5a64374e5",
+        "2618af191bb3cde4220c8e5320bba99ea61cbf925f67215b359ddb7f239beb25"
+      ],
+      "status": "STAGED_P05_TOP_VARYING_UNITY_WITNESS",
+      "unchanged_forwardbase_routes": 14,
+      "unchanged_other_pass_routes": 13
+    },
+    "static_only": true,
+    "status": "OBSERVED_P05_TOP_VERTEX_UNITY_DESCRIPTOR_AUDIT",
+    "unity_version": "2021.3.45f2"
+  }
+}
