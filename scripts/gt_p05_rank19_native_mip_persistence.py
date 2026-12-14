@@ -20,8 +20,10 @@ def dump(path,v):
     with path.open("x") as f:json.dump(v,f,sort_keys=True,indent=2);f.write("\n")
 def previous():
     source.previous()
+    failed=json.loads((source.BASE/"p05-rank19-native-mip-persistence-blocked-49274882010.json").read_text())
+    need(failed["run"]==49274882010 and failed["head"]=="9985a563f98d434300ec58e05ae6abf6fe99c18a" and failed["failed_step"]==3 and failed["error_code"]=="generic_importer_prior" and failed["expected_historical_run"]==46370838625 and failed["erroneous_authored_literal"]==127370838625 and not failed["source_checkout_reached"] and not failed["unity_executed"] and failed["cleanup_pass"],"reference_repair_prior")
     old=json.loads((source.BASE/"actual-46370838625.json").read_text())
-    need(old["run"]==127370838625 and old["conclusion"]=="success" and old["artifact_digest_independently_verified"] and old["all_four_generic_importer_with_native_storage_proof"] and old["native_storage_identity_verified"] and old["all_four_native_transactions_accepted"] and all(x["importer_kind"]=="generic_asset" and x["all_five_snapshot_checks"] and x["all_five_storage_fields"] for x in old["routes"]),"generic_importer_prior")
+    need(old["run"]==46370838625 and old["conclusion"]=="success" and old["artifact_digest_independently_verified"] and old["all_four_generic_importer_with_native_storage_proof"] and old["native_storage_identity_verified"] and old["all_four_native_transactions_accepted"] and all(x["importer_kind"]=="generic_asset" and x["all_five_snapshot_checks"] and x["all_five_storage_fields"] for x in old["routes"]),"generic_importer_prior")
     blocked=json.loads((source.BASE/"p05-rank18-rank20-native-mip-persistence-blocked-49266016438.json").read_text())
     need(blocked["run"]==49266016438 and blocked["head"]=="f351c46dd14962c78979f648567d7bc21e1b9e2d" and blocked["editor_phase"]==4 and blocked["source_stage_step_pass"] and not blocked["exact_failing_predicate_verified"] and blocked["cleanup_pass"],"post_import_block")
     r=json.loads(PROOF.read_text());q=r["observed"]
