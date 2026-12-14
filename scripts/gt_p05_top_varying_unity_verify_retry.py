@@ -34,11 +34,14 @@ def renamed(text,old,new):
     return out
 
 FAILURE=prior.contract.BASE/"p05-top-varying-unity-witness-failed-49182331276.json"
+RETRY_FAILURE=prior.contract.BASE/"p05-top-varying-unity-verify-retry-failed-49183385071.json"
 
 def failed_stage():
     previous();r=json.loads(FAILURE.read_text());s=r["observed_stage"]
     need(r["run"]==49182331276 and r["head"]=="bc3f1146861f4c604d1f673866e0fce89c84612e" and r["conclusion"]=="failure" and r["failed_step"]==7 and r["failed_phase"]=="verify" and r["failure_type"]=="TypeError" and r["editor_aggregate"]["arms"]==r["editor_aggregate"]["compiled"]==2 and r["cleanup_pass"] and not r["independent_aggregate_pass"] and not r["final_emitted_module_report_available"],"retry_receipt")
     need(s["status"]=="STAGED_P05_TOP_VARYING_UNITY_WITNESS" and s["exact_host_witness_replay"] and s["attribute_only_delta_except_diagnostic_name"] and s["changed_forwardbase_route_ordinals"]==AFFECTED and s["expected_routes"]==COUNTS,"retry_scope")
+    second=json.loads(RETRY_FAILURE.read_text())
+    need(second["run"]==49183385071 and second["head"]=="b898d0746f05cc998c375baf3571f73a1eeb404d" and second["conclusion"]=="failure" and second["failed_step"]==7 and second["failed_phase"]=="verify" and second["failure_type"]=="TypeError" and second["editor_aggregate"]["arms"]==second["editor_aggregate"]["compiled"]==2 and second["cleanup_pass"] and not second["independent_aggregate_pass"] and second["observed_stage"]==s and second["trace_frames"][-1]=={"file":"gt_p05_top_varying_unity_verify_retry.py","function":"verify","line":134},"second_retry_receipt")
     return s
 
 def stage(a):
@@ -126,12 +129,17 @@ def pair_summary(vs,fs,interfaces):
     need(n==complete+unknown and complete==matches+mismatches,"pair_partition")
     return dict(vertex_module_count=len(vs),fragment_module_count=len(fs),pair_combinations=n,complete_combinations=complete,type_match_combinations=matches,type_mismatch_combinations=mismatches,unresolved_combinations=unknown,interpolation_difference_combinations=interp,all_combinations_complete_type_match=n>0 and matches==n)
 
+def arm_path(project,arm,kind):
+    need(type(arm) is int and arm in (0,1) and kind in ("shader","bundle"),"arm_path_scope")
+    if kind=="shader":return project/"Assets"/f"GTNative{arm}.shader"
+    return project/"ProbeResults"/f"Private{arm}"/f"gt-native{arm}"
+
 def verify(a):
     expected=failed_stage();s=json.loads(a.staged.read_text());need(s==expected,"exact_failed_stage_replay")
     need(s["status"]=="STAGED_P05_TOP_VARYING_UNITY_WITNESS" and s["exact_host_witness_replay"] and s["changed_forwardbase_route_ordinals"]==AFFECTED and s["attribute_only_delta_except_diagnostic_name"] and s["identical_native_keyword_routes"],"stage_receipt")
     raw=(a.project/"GTNativeRequests.json").read_bytes();need(sha(raw)==s["request_sha256"],"request_sha")
     req=json.loads(raw);need([len(p["routes"]) for p in req["passes"]]==COUNTS,"request_scope")
-    names=[native.NAMES[1],PINNED];shaders=[(a.project/"Assets/GTNative%d.shader"%i).read_bytes() for i in range(2)]
+    names=[native.NAMES[1],PINNED];shaders=[arm_path(a.project,i,"shader").read_bytes() for i in range(2)]
     need([sha(x) for x in shaders]==s["shader_sha256"] and [exported_shader_identity(x.decode()) for x in shaders]==names and native.sl.unity_varying_semantics(renamed(shaders[1].decode(),PINNED,names[0])).encode()==shaders[0],"shader_replay")
     u=json.loads((a.project/"ProbeResults/gt-native-editor.json").read_text())
     need(u["unityVersion"]=="2021.3.45f2" and u["androidVulkanOnly"] and u["requestSha256"]==s["request_sha256"] and len(u["arms"])==2 and not u["variantCollectionCreated"],"editor_receipt")
@@ -142,7 +150,7 @@ def verify(a):
             if not r["compiled"]:
                 reports.append(dict(arm=i,compiled=False,errors=r["errors"],checkpoint=r["checkpoint"] if r["checkpoint"] in ("import","build","check") else "unknown",full_native_route_population=False,forwardbase=[]))
                 maps.append({});continue
-            data=(a.project/"ProbeResults/Private%d/gt-native%d"%(i,i)).read_bytes()
+            data=arm_path(a.project,i,"bundle").read_bytes()
             need(0<len(data)<=256*1024*1024 and sha(data)==r["bundleSha256"] and r["errors"]==0,"bundle_sha")
             interfaces={}
             # First run the already proven module decoder and route census
@@ -169,10 +177,29 @@ def verify(a):
             if b["all_combinations_complete_type_match"] and not c["all_combinations_complete_type_match"]:regressed.append(j)
     untouched={(p,i,m) for p,c in enumerate(COUNTS) for i in range(c) for m in (0,4) if p!=0 or i not in AFFECTED}
     common=untouched&set(maps[0])&set(maps[1])
-    return dict(status="OBSERVED_P05_TOP_VARYING_UNITY_VERIFY_RETRY",prior_failed_run=49182331276,exact_failed_stage_replay=True,stable_decoder_replay_each_compiled_arm=True,source_stage=s,unity_version=u["unityVersion"],android_vulkan_only=True,arms=reports,both_full_native_route_population=full,pinned_candidate_compiled=reports[1]["compiled"],baseline_mismatch_route_ordinals=baseline_mismatches,corrected_route_ordinals=repaired,regressed_route_ordinals=regressed,untouched_expected_module_entries=len(untouched),untouched_common_module_entries=len(common),untouched_debug_stripped_module_sets_equal=sum(maps[0][k]==maps[1][k] for k in common),actual_unity_emitted_two_route_type_repair_verified=bool(full and baseline_mismatches==repaired==AFFECTED and not regressed and all(c["all_combinations_complete_type_match"] for c in after)),actual_runtime_route_verified=False,actual_fragment_execution_verified=False,actual_visibility_verified=False,rgb_value_equivalence_verified=False,original_runtime_cause_verified=False,production=False,game=False,device=False,XAPK=False)
+    return dict(status="OBSERVED_P05_TOP_VARYING_UNITY_VERIFY_RETRY",prior_failed_run=49182331276,prior_retry_failed_run=49183385071,exact_failed_stage_replay=True,path_precedence_regression_control=True,stable_decoder_replay_each_compiled_arm=True,source_stage=s,unity_version=u["unityVersion"],android_vulkan_only=True,arms=reports,both_full_native_route_population=full,pinned_candidate_compiled=reports[1]["compiled"],baseline_mismatch_route_ordinals=baseline_mismatches,corrected_route_ordinals=repaired,regressed_route_ordinals=regressed,untouched_expected_module_entries=len(untouched),untouched_common_module_entries=len(common),untouched_debug_stripped_module_sets_equal=sum(maps[0][k]==maps[1][k] for k in common),actual_unity_emitted_two_route_type_repair_verified=bool(full and baseline_mismatches==repaired==AFFECTED and not regressed and all(c["all_combinations_complete_type_match"] for c in after)),actual_runtime_route_verified=False,actual_fragment_execution_verified=False,actual_visibility_verified=False,rgb_value_equivalence_verified=False,original_runtime_cause_verified=False,production=False,game=False,device=False,XAPK=False)
 
 def selftest():
     failed_stage();old.selftest()
+    # Read actual fixture files using the very same path builder as verify().
+    # Explicitly prove the former operator order raises the observed TypeError.
+    with tempfile.TemporaryDirectory(prefix="gt-arm-path-fixture-") as td:
+        root=Path(td)
+        for i in (0,1):
+            for kind,relative in (("shader",f"Assets/GTNative{i}.shader"),("bundle",f"ProbeResults/Private{i}/gt-native{i}")):
+                expected=root/relative
+                expected.parent.mkdir(parents=True,exist_ok=True)
+                payload=(kind+str(i)).encode()
+                expected.write_bytes(payload)
+                need(arm_path(root,i,kind)==expected and arm_path(root,i,kind).read_bytes()==payload,"path_fixture")
+        try:root/"Assets/GTNative%d.shader"%0
+        except TypeError:pass
+        else:raise AssertionError("old Path precedence not reproduced")
+        for i,k in ((-1,"shader"),(2,"bundle"),(True,"shader"),(0,"other")):
+            try:arm_path(root,i,k)
+            except ValueError:pass
+            else:raise AssertionError("invalid arm path accepted")
+    print("GT_P05_TOP_VARYING_UNITY_PATH_CONTROLS_PASS")
     a='\n'.join(['OpEntryPoint Vertex %1 "main" %5','OpDecorate %5 Location 0','%2 = OpTypeFloat 32','%3 = OpTypeVector %2 4','%4 = OpTypePointer Output %3','%5 = OpVariable %4 Output'])
     v=prior.interface(a,"Vertex","Output")
     b=a.replace("Vertex","Fragment").replace("Output","Input")
@@ -206,7 +233,7 @@ def main():
         with a.out.open("x") as f:json.dump(q,f,sort_keys=True,indent=2);f.write("\n")
         print("GT_P05_TOP_VARYING_UNITY_VERIFY_RETRY_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
     except Exception as e:
-        allowed={"pin_receipt","pin_scope","shader_identity","population","route_identity","projection","route_population","attribute_only","delta_scope","baseline_block","exact_reverse","exact_host_witness_replay","source_replay","module_tool","smolv","module_extent","module_model","module_strip","interface_parse","pair_budget","pair_partition","stage_receipt","request_sha","request_scope","shader_replay","editor_receipt","shader_sha","bundle_sha","paths","retry_receipt","retry_scope","exact_failed_stage_replay","raw_module_container","stable_decoder_replay","reader_fixture"}
+        allowed={"pin_receipt","pin_scope","shader_identity","population","route_identity","projection","route_population","attribute_only","delta_scope","baseline_block","exact_reverse","exact_host_witness_replay","source_replay","module_tool","smolv","module_extent","module_model","module_strip","interface_parse","pair_budget","pair_partition","stage_receipt","request_sha","request_scope","shader_replay","editor_receipt","shader_sha","bundle_sha","paths","retry_receipt","retry_scope","exact_failed_stage_replay","raw_module_container","stable_decoder_replay","reader_fixture","second_retry_receipt","arm_path_scope","path_fixture"}
         print("GT_P05_TOP_VARYING_UNITY_VERIFY_RETRY_BLOCKED phase="+a.mode+" type="+type(e).__name__+" code="+(str(e) if str(e) in allowed else "unclassified"))
         # Only fixed, reviewed source basenames, line numbers and identifier
         # function names; never print exception text, locals, code lines or paths.

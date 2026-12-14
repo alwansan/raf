@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_FOURTEENTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "base": "b898d0746f05cc998c375baf3571f73a1eeb404d",
+  "prior_route_run": 49183385070,
+  "prior_receipt_blob": "eeb2a42ac37b7d92b9b07b33ef2d8c2102bfc4e8",
+  "expected": {
+    "rank": 14,
+    "source_materials": 1,
+    "scene_slots": 6,
+    "all_owner_slots": 6,
+    "source_stage_slots": 70,
+    "source_unique_programs": 55,
+    "distinct_parameter_blobs": 42,
+    "exact_pairs": [
+      8,
+      13,
+      8,
+      2
+    ],
+    "projected_pairs": [
+      8,
+      0,
+      0,
+      0
+    ],
+    "combined_entrypoints": 78
+  },
+  "helper_pins": 61,
+  "scope": "Exact rank14 private source route replay, original parameter identities, named Vulkan compilation for 31 exact and 8 compatible candidate-only projected pairs. Do not assume projection shares original runtime mapping or shader identity. Signed Ubuntu apt, independent partition and private cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,4 +1,4 @@
-name: GT P05 top varying Unity exact candidate verifier retry (NO PLAYER)
+name: GT P05 top varying Unity verifier path-precedence fix (NO PLAYER)
 on:
   push:
     branches: [feature/android-native-port]
@@ -83,7 +83,7 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_mesh_discard_diagnostic.py)" = 7ae05e1ed5f536539add8edbdeb067d01cf84db7 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_mesh_discard_diagnostic.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_stage_interface.py)" = c0884a089f56065262145b3d8a2653655c19f8a4 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_stage_interface.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_varying_pin_witness.py)" = ef385c39159ec3296a083d72b66b16096f36706d || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_varying_pin_witness.py'; exit 1; }
-          test "$(git hash-object --no-filters -- scripts/gt_p05_top_varying_unity_verify_retry.py)" = 7729c4b836a4b0446b122771dc0d8ea1173308fe || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_varying_unity_verify_retry.py'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_varying_unity_verify_retry.py)" = f772a6a49492c646127b96ca35cdc5334e3c32cf || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_varying_unity_verify_retry.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_varying_unity_witness.py)" = 770697e94169ea94eac604257f0b35c38c72b72d || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_varying_unity_witness.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_weighted_residual_engine_pragma.py)" = 2f7192295dbffcf9085880e6cea298987340de84 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_weighted_residual_engine_pragma.py'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_weighted_residual_mesh_stage_split.py)" = 71cbbf8084a12600033ea13fe93234f458782d78 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_weighted_residual_mesh_stage_split.py'; exit 1; }
@@ -101,6 +101,7 @@ jobs:
           test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_consumers.py)" = d89421694f7b492ce5b050282c7dab244a3f9d73 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_full_b46_native_arrays/shader_consumers.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_full_b46_native_arrays/shader_program_census.py'; exit 1; }
           test "$(git hash-object --no-filters -- tools/gt_top_engine_orphan_routes/audit.py)" = bd76e2358f4a4b6879a21aeab077094b27376e39 || { printf '%s\n' 'GT_PIN_MISMATCH tools/gt_top_engine_orphan_routes/audit.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-varying-unity-verify-retry-failed-49183385071.json)" = 9eecf84d622488142848516f3c1a3a02773b97ef || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-varying-unity-verify-retry-failed-49183385071.json'; exit 1; }
           python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
           python3 -B -m unittest tools.gt_full_b46_native_arrays.shader_program_census.Controls -v
           python3 -B -m scripts.gt_p03_shader_dependency_graph --selftest
@@ -167,7 +168,7 @@ jobs:
           from pathlib import Path
           q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-top-varying-unity-verify-retry-bundle-safe.json").read_text());s=q["source_stage"]
           assert q["status"]=="OBSERVED_P05_TOP_VARYING_UNITY_VERIFY_RETRY" and q["android_vulkan_only"] and q["unity_version"]=="2021.3.45f2"
-          assert q["prior_failed_run"]==49182331276 and q["exact_failed_stage_replay"] and q["stable_decoder_replay_each_compiled_arm"]
+          assert q["prior_failed_run"]==49182331276 and q["prior_retry_failed_run"]==49183385071 and q["exact_failed_stage_replay"] and q["path_precedence_regression_control"] and q["stable_decoder_replay_each_compiled_arm"]
           old=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/p05-top-varying-unity-witness-failed-49182331276.json").read_text())
           assert s==old["observed_stage"]
           assert s["prior_pin_run"]==49181369434 and s["exact_host_witness_replay"] and s["changed_forwardbase_route_ordinals"]==[2,5] and s["unchanged_forwardbase_routes"]==14 and s["unchanged_other_pass_routes"]==13 and s["attribute_only_delta_except_diagnostic_name"] and s["identical_native_keyword_routes"] and s["expected_routes"]==[16,5,8]

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_VARYING_UNITY_PATH_PRECEDENCE_FIX",
+  "base": "b898d0746f05cc998c375baf3571f73a1eeb404d",
+  "prior_failed_run": 49183385071,
+  "prior_failure_blob": "9eecf84d622488142848516f3c1a3a02773b97ef",
+  "prior_observed_editor_compiled_arms": 2,
+  "prior_failure_frame": {
+    "file": "scripts/gt_p05_top_varying_unity_verify_retry.py",
+    "function": "verify",
+    "line": 134
+  },
+  "source_line_cause": "Path slash evaluated before percent formatting. Fix both shader and bundle paths with f-string components.",
+  "expected": {
+    "exact_previous_shader_and_request_hashes": true,
+    "regression_control_actual_fixture_paths": 4,
+    "native_routes": [
+      16,
+      5,
+      8
+    ],
+    "untouched_stage_entries": 54
+  },
+  "helper_pins": 67,
+  "scope": "Fix only verifier path construction, reproduce previous TypeError on authored fixture, read four real fixture files and reject invalid path scopes. Exact previous A/B replay with stable and independent decoder. No shader changes, no assumed emitted linkage or visibility result.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
