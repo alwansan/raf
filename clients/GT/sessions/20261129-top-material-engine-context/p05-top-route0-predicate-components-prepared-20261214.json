@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_ROUTE0_PREDICATE_COMPONENTS",
+  "base": "7f6da296a948c0d2858e47a46ee9f316d7bf3adf",
+  "prior_binding_run": 49385752761,
+  "prior_binding_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-actual-49385752761.json",
+  "prior_binding_receipt_blob": "db133ebd7b15c99344b966c88cce43a23cbe01b4",
+  "prior_source_run": 49377814903,
+  "script": "scripts/gt_p05_top_route0_predicate_components.py",
+  "script_blob": "507f4e03dc8f4a1c340683a36a5471f5c2af3ef7",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-predicate-components.yml",
+  "workflow_blob": "54c667ca53b604f32a335edb7d61ea6084e8e65a",
+  "pins": 156,
+  "scope": "Exact source-only replay of original source pair, fixed host SPIR-V, previous discard inputs, original material/texture payload and _ST/scalar name join. Trace direct kill predicate lane dependencies conservatively with sample-result components kept separate from sample-coordinate ancestry, direct compare opcode and kill branch polarity, source uniform member component classes and input varying counts; explicit unsupported/path/alias limitations, no guessed channels or runtime numeric claims. Synthetic alpha/red/unknown operation controls and independent safe aggregate. Prior actual isolated Unity software Vulkan material binding witness retained. No original shader runtime, production integration, full export/player/game/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
