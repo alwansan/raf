@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK21_MATERIAL_PROPERTY_STAGE_JOIN",
+  "base": "c609f0034840faf23380222108815f0f001f23f8",
+  "script": "scripts/gt_p05_twenty_first_weighted_residual_property_join.py",
+  "workflow": ".github/workflows/raft-gt-p05-twenty-first-weighted-residual-property-join.yml",
+  "pins": 142,
+  "prior_native_run": 49244917851,
+  "source_materials": 1,
+  "source_scene_slots": 0,
+  "source_all_owner_slots": 4,
+  "declared_properties": 6,
+  "source_stage_records": 24,
+  "source_stage_records_by_pass": [
+    10,
+    10,
+    4
+  ],
+  "scope": "Exact original compiled candidate replay and source Material saved property families/texture UV and serialized stage resource/keyword join, no actual runtime binding or export identity.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
