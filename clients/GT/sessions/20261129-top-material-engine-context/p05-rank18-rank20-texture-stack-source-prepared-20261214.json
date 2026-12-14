@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_TEXTURE_STACK_SOURCE",
+  "base": "ce7a53c827d4bf2f7368756d8eca7cc12fdf005d",
+  "prior_metadata_source_run": 49320631193,
+  "prior_metadata_persistence_run": 49331328350,
+  "prior_metadata_source_receipt_blob": "f18a0a7eb94c0aa0e515888d4cb8510b7829f6c4",
+  "prior_metadata_persistence_receipt_blob": "012b97940c1d3d525e4aeeef7fae7df3e22d34f3",
+  "script": "scripts/gt_p05_rank18_rank20_texture_stack_source.py",
+  "script_blob": "ce9ccdb6c7088b91c50573afeae471986a52d6b8",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-texture-stack-source.yml",
+  "workflow_blob": "0e9a9e0edcc6461ca5ca4aca96e98bc584375fed",
+  "pins": 232,
+  "scope": "Source-only same exact Material tree metadata replay. Classify m_BuildTextureStacks explicitly empty/nonempty sequence or mapping, absent, unsupported. No inferred default, no entry names, pointers or payloads. Bounded shape counts; retain distinct nonempty/unassessed semantics, no Unity or original persistence. Authored negative and nonempty fixtures; independent shape population and cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
