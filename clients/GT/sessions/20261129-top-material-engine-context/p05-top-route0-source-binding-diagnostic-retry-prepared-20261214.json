@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_ROUTE0_SOURCE_BINDING_DIAGNOSTIC_RETRY",
+  "base": "313721c2754c38010ea048f7744d3fd85838e2be",
+  "failed_run": 49379976152,
+  "failed_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-failed-49379976152.json",
+  "failed_receipt_blob": "c05dde6607e005fcbe24b14e08cb2e8f2a688fb2",
+  "script": "scripts/gt_p05_top_route0_source_binding.py",
+  "script_blob": "f81b18ba60195a70fa678b7506bcd756af25976e",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-source-binding.yml",
+  "workflow_blob": "7d183c3c8e9ce3409299e80758e251f1fbe8a363",
+  "editor": "android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs",
+  "editor_blob": "1a0db6dbf48d29789fbe59e4efbe59a79a4106ec",
+  "pins": 279,
+  "scope": "Previous editor exit2 after verified source stage; exact failure cause unknown because private cleanup removed logs/result. Narrow instrumentation-only retry: distinct environment, shader admission, texture native storage/readability, material API/persistence, per-draw allocation/submit/readback/write and asset snapshot phases; bounded allowlisted exception class, compiler error codes and shader error count, run identity, passed row flag counts and readback extent counts before cleanup, no raw logs, names, paths or numeric values emitted. Positive and negative authored diagnostic controls. Exact source replay, shader shell, GPU draws, oracle, independent YAML, strict pass gates unchanged. No full export/player or runtime/visual claim.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

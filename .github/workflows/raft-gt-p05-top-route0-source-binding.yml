@@ -319,10 +319,11 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_discard_texture_source.py)" = 458c59968cc4b8852c28022ed3c4a67419439cd5 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_discard_texture_source.py'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-material-join-actual-49376037164.json)" = 70618678d43e001a486cdf2092eba4851b963647 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-material-join-actual-49376037164.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-values-actual-49094044349.json)" = fbbc2390bb3b8ef2831bf8000e9c470daddc84ce || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-values-actual-49094044349.json'; exit 1; }
-          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_source_binding.py)" = 50e0351d5e36dc03470cb739a81a12f1be34c4fa || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_source_binding.py'; exit 1; }
-          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs)" = c5af0f8b65e01d424fe94901a55b7ff0737d75a5 || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_source_binding.py)" = f81b18ba60195a70fa678b7506bcd756af25976e || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_source_binding.py'; exit 1; }
+          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs)" = 1a0db6dbf48d29789fbe59e4efbe59a79a4106ec || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-texture-source-actual-49377814903.json)" = f6894e93250035088d0d4a106aec3378fc40c5f9 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-texture-source-actual-49377814903.json'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_rank17_native_texenv_binding.py)" = 29077ebe31ee81cb3a7b064bc27b7a218ae7c39d || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank17_native_texenv_binding.py'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-failed-49379976152.json)" = c05dde6607e005fcbe24b14e08cb2e8f2a688fb2 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-failed-49379976152.json'; exit 1; }
           python3 -B -m scripts.gt_p05_top_route0_source_binding selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.
@@ -463,6 +464,12 @@ jobs:
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -force-vulkan -force-device-index 0 -job-worker-count 2 -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+      - name: Classify editor failure privately before cleanup
+        if: always() && steps.unity.outcome == 'failure'
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-p05-native-mip-project/GTPrivate gt-mip-import-private
+          python3 -B -m scripts.gt_p05_top_route0_source_binding diagnose --guard "$GITHUB_WORKSPACE/gt-mip-import-private" --project "$GITHUB_WORKSPACE/gt-p05-native-mip-project" --run-id "$GT_MIP_RUN_ID"
       - name: Independently verify native YAML raw bytes and generated identities
         run: |
           set -euo pipefail
