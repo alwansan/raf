@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_LIVE_CHECKPOINT_HISTORY_COMPACTION",
+  "base": "2a12c4ce93f71eeb6100049ffa20733dd700f839",
+  "history": [
+    {
+      "path": "clients/GT/history/20261214-before-rank14-material-state.json",
+      "sha": "517b510053c0f0705c700cd77ee1adae2a0c9e18"
+    },
+    {
+      "path": "clients/GT/history/20261214-before-rank14-material-plan.json",
+      "sha": "6f4e7241a01712811f6c684fdece9a49f4c4cb84"
+    }
+  ],
+  "old_live_bytes": {
+    "state": 248154,
+    "plan": 260241
+  },
+  "new_live_bytes": {
+    "state": 103578,
+    "plan": 115665
+  },
+  "only_changed_field": "latest_sh_paired_member_load_actual_checkpoint.next",
+  "exact_raw_reversible_replacement": true,
+  "all_other_json_values_unchanged": true,
+  "ledger_manifests_unchanged": true,
+  "ledger_parts": 32,
+  "guard_unchanged": true,
+  "max_json_bytes": 262144,
+  "max_parts": 32,
+  "guard_actual_observed": false,
+  "production": false,
+  "device": false,
+  "game": false,
+  "XAPK": false
+}
