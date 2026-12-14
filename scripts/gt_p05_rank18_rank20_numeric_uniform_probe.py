@@ -9,6 +9,7 @@ from scripts import gt_p05_rank18_rank20_metadata_persistence as meta
 BASE,need,sha,dump=meta.BASE,meta.need,meta.sha,meta.dump
 EDITOR=Path("android-port/Experiments/GT/Editor/P05Rank18Rank20NumericUniformProbe.cs")
 PROOF=BASE/"p05-rank18-rank20-metadata-persistence-actual-49331328350.json"
+BLOCKED=BASE/"p05-rank18-rank20-numeric-uniform-phase-diagnostic-blocked-49336240859.json"
 def previous():
     meta.previous();r=json.loads(PROOF.read_text());q=r["observed"]
     need(r["run"]==49331328350 and r["head"]=="24e7c54fd9565d930a41db920e4a299ec6d489b7"
@@ -18,6 +19,15 @@ def previous():
          and q["admitted_source_metadata_persistence_verified"] and q["metadata_fields_yaml_exact"]==10
          and q["saved_numeric_binary32_lanes"]==65 and q["authored_reference_getters_verified"]
          and not q["strict_source_numeric_api_exact"] and not q["source_shader_uniform_execution_verified"],"metadata_receipt")
+    b=json.loads(BLOCKED.read_text());v=b["editor_phase"];u=v["uniform_rows"]
+    need(b["run"]==49336240859 and b["head"]=="8e7ddbe96227c3b54240fa82ce497e27e82c0886"
+         and b["job"]==151818738511 and b["conclusion"]=="failure" and b["actual_observed"]
+         and b["source_stage_pass"] and b["cleanup_pass"] and b["editor_evidence_step_pass"]
+         and b["artifact_api_and_upload_log_digest_agree"] and not b["uniform_probe_gate_pass"]
+         and v["phase"]==6519 and len(u)==2 and u[0]["rank"]==18 and u[0]["completed_properties"]==4
+         and u[0]["readback_counts"]==dict(lanes=10,source_exact=7,getter_exact=7,reference_exact=10,candidate_repeat_exact=10,reference_repeat_exact=10)
+         and u[1]["rank"]==20 and u[1]["sourceFloatFlagged"]==1 and u[1]["sourceFloatFlagsOr"]==1
+         and u[1]["currentProperty"]==1 and not u[1]["referenceInputsExact"] and u[1]["completed_properties"]==0,"prior_uniform_blocked")
     return r
 def property_block(text):
     m=re.search(r"\bProperties\s*\{",text);need(m is not None,"property_block")
@@ -39,6 +49,13 @@ def property_block(text):
             if depth==0:return text[start:i+1]
         i+=1
     raise ValueError("property_block_end")
+def source_hidden_prefix(block,name):
+    need(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*",name) is not None,"property_identifier")
+    lines=re.findall(r"^[ \t]*((?:\[[^\]\r\n]+\][ \t]*)*)"+re.escape(name)+r"[ \t]*\(",block,re.M)
+    need(len(lines)==1,"property_declaration_line")
+    attrs=re.findall(r"\[([^\]\r\n]+)\]",lines[0])
+    need(attrs.count("HideInInspector")<=1,"duplicate_hidden_flag")
+    return "[HideInInspector] " if "HideInInspector" in attrs else ""
 def pass_code(name=None,kind=None):
     if name is None:decl="";value="float4(0.25,-0.5,1.25,1.0)"
     else:
@@ -55,7 +72,9 @@ def make_shaders(root,n):
     props=[];passes=[pass_code()];refs=[pass_code()]
     for i,(name,kind) in enumerate(items):
         passes.append(pass_code(name,kind));rn="_GTRef%d"%i
-        props.append(rn+' ("Reference", '+("Color) = (0,0,0,1)" if kind=="color" else "Float) = 0"))
+        prefix=source_hidden_prefix(block,name)
+        need(not prefix or kind=="float","unsupported_hidden_color")
+        props.append(prefix+rn+' ("Reference", '+("Color) = (0,0,0,1)" if kind=="color" else "Float) = 0"))
         refs.append(pass_code(rn,kind))
     def shader(name,p,ps):return ('Shader "Hidden/'+name+'"\n{\n'+p+'\n SubShader {'+"".join(ps)+'\n }\n}\n').encode()
     return {
@@ -125,6 +144,12 @@ def verify(a):
 def selftest():
     previous();meta.selftest();need(EDITOR.is_file(),"editor")
     need(property_block('Shader "X" { Properties { _T ("}", 2D) = "white" {} /* } */ } SubShader {} }')=='Properties { _T ("}", 2D) = "white" {} /* } */ }',"property_fixture")
+    block='Properties {\n [HideInInspector] [Toggle] _F ("F", Float) = 0\n _G ("G", Range(0,1)) = 1\n}'
+    need(source_hidden_prefix(block,"_F")=="[HideInInspector] " and source_hidden_prefix(block,"_G")=="","hidden_flag_fixture")
+    for name in ("_Missing","_"):
+        try:source_hidden_prefix(block,name)
+        except ValueError:pass
+        else:raise AssertionError("absent declaration accepted")
     n=dict(ordinal=0,rank=18,colors=[],floats=[dict(bits=[word(2)])]);w=dict(colors=[],floatBits=[word(2)])
     a=[word(2)]+PADDING
     row=dict(ordinal=0,rank=18,passCount=2,declarationExact=True,cloneStoredExact=True,originalUnchanged=True,controlExact=True,

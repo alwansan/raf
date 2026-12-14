@@ -1,0 +1,781 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_PARTIAL_P05_RANK18_RANK20_NUMERIC_UNIFORM_PHASE_DIAGNOSTIC",
+  "run": 49336240859,
+  "job": 151818738511,
+  "head": "8e7ddbe96227c3b54240fa82ce497e27e82c0886",
+  "conclusion": "failure",
+  "artifact": 16780884248,
+  "artifact_size_bytes": 2613,
+  "artifact_digest": "sha256:df0260d335d0d0ff0690e11edaf58844a687425b86d13249c346cb7057b97f7f",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "source_stage_pass": true,
+  "source_stage": {
+    "XAPK": false,
+    "bound_slots": 4,
+    "declared_color_entries": 3,
+    "declared_float_entries": 9,
+    "declared_numeric_binary32_lanes": 21,
+    "declared_numeric_properties": 12,
+    "declared_probe_lanes": 21,
+    "declared_probe_properties": 12,
+    "device": false,
+    "diagnostic_shader_count": 4,
+    "distinct_targets": 4,
+    "exact_readability_source_replay": true,
+    "exact_source_derived_candidate_bytes": true,
+    "game": false,
+    "materials": 2,
+    "null_slots": 1,
+    "original_shader_body_execution_claim": false,
+    "previously_compared_module_sets": [
+      42,
+      26
+    ],
+    "previously_compiled_routes": [
+      21,
+      13
+    ],
+    "prior_candidate_runs": [
+      49218779716,
+      49221474672
+    ],
+    "prior_candidate_texenv_run": 49306259528,
+    "prior_gpu_run": 49286827391,
+    "prior_metadata_persistence_run": 49331328350,
+    "prior_metadata_source_run": 49320631193,
+    "prior_property_runs": [
+      49220098803,
+      49223785165
+    ],
+    "prior_raw_persistence_run": 49327280268,
+    "prior_readability_run": 49285128324,
+    "production": false,
+    "same_source_material_numeric_texenv_join": true,
+    "saved_color_entries": 6,
+    "saved_float_entries": 41,
+    "saved_numeric_binary32_lanes": 65,
+    "saved_numeric_entries": 47,
+    "source_custom_queue_count": 1,
+    "source_default_queue_count": 1,
+    "source_empty_override_maps": 2,
+    "source_explicit_empty_keyword_lanes": 6,
+    "source_identifiers_published": false,
+    "source_metadata_field_slots": 10,
+    "source_metadata_values_published": false,
+    "source_passes": [
+      2,
+      2
+    ],
+    "source_payloads_published": false,
+    "source_properties": [
+      8,
+      9
+    ],
+    "source_uv_components": 20,
+    "status": "STAGED_P05_RANK18_RANK20_NUMERIC_UNIFORM_PROBE",
+    "texture_slots": 5,
+    "undeclared_saved_binary32_lanes": 44,
+    "undeclared_saved_numeric_entries": 35
+  },
+  "editor_phase": {
+    "XAPK": false,
+    "activeColorSpace": "Linear",
+    "allSavedComplete": false,
+    "calibration": [
+      {
+        "colorTransforms": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "colorUlp": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "colorVector": [
+          3,
+          1
+        ],
+        "flags": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "getColor": [
+          2,
+          1
+        ],
+        "getVector": [
+          2,
+          1
+        ],
+        "otherFlags": 0,
+        "properties": 1,
+        "serialized": [
+          3,
+          1
+        ],
+        "storedMissing": 0,
+        "vectorTransforms": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "vectorUlp": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "colorTransforms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "colorUlp": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "colorVector": [
+          3,
+          1
+        ],
+        "flags": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "getColor": [
+          3,
+          1
+        ],
+        "getVector": [
+          3,
+          1
+        ],
+        "otherFlags": 0,
+        "properties": 1,
+        "serialized": [
+          3,
+          1
+        ],
+        "storedMissing": 0,
+        "vectorTransforms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "vectorUlp": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "colorTransforms": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "colorUlp": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "colorVector": [
+          3,
+          1
+        ],
+        "flags": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "getColor": [
+          2,
+          1
+        ],
+        "getVector": [
+          2,
+          1
+        ],
+        "otherFlags": 0,
+        "properties": 1,
+        "serialized": [
+          3,
+          1
+        ],
+        "storedMissing": 0,
+        "vectorTransforms": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "vectorUlp": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "colorControls": true,
+    "complete": false,
+    "device": false,
+    "editor_receipt_present": true,
+    "failure_type": "InvalidOperationException",
+    "game": false,
+    "materials": [
+      {
+        "afterReload": true,
+        "allSavedAfter": true,
+        "allSavedAfterRewrite": true,
+        "allSavedBefore": true,
+        "allSavedColorCount": 3,
+        "allSavedFloatCount": 18,
+        "beforeSave": true,
+        "candidateSupported": true,
+        "emptyKeywordApiAfter": true,
+        "emptyKeywordApiBefore": true,
+        "materialShaderNamesExact": true,
+        "metadataAfterReload": true,
+        "metadataBeforeSave": true,
+        "numericAfterReload": false,
+        "numericBeforeSave": false,
+        "numericColorCount": 2,
+        "numericFloatCount": 2,
+        "numericMismatchAfter": 2,
+        "numericMismatchBefore": 2,
+        "ordinal": 0,
+        "rank": 18,
+        "reapplyAttempted": true,
+        "reapplyColor": {
+          "colorTransforms": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "colorUlp": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "colorVector": [
+            6,
+            2
+          ],
+          "flags": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "getColor": [
+            4,
+            2
+          ],
+          "getVector": [
+            4,
+            2
+          ],
+          "otherFlags": 0,
+          "properties": 2,
+          "serialized": [
+            6,
+            2
+          ],
+          "storedMissing": 0,
+          "vectorTransforms": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "vectorUlp": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "reapplyMismatch": [
+          0,
+          2,
+          0
+        ],
+        "referenceAfter": true,
+        "referenceBefore": true,
+        "rewriteColor": {
+          "colorTransforms": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "colorUlp": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "colorVector": [
+            6,
+            2
+          ],
+          "flags": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "getColor": [
+            4,
+            2
+          ],
+          "getVector": [
+            4,
+            2
+          ],
+          "otherFlags": 0,
+          "properties": 2,
+          "serialized": [
+            6,
+            2
+          ],
+          "storedMissing": 0,
+          "vectorTransforms": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "vectorUlp": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "rewriteMismatch": [
+          0,
+          2,
+          0
+        ],
+        "setterColor": {
+          "colorTransforms": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "colorUlp": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "colorVector": [
+            6,
+            2
+          ],
+          "flags": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "getColor": [
+            4,
+            2
+          ],
+          "getVector": [
+            4,
+            2
+          ],
+          "otherFlags": 0,
+          "properties": 2,
+          "serialized": [
+            6,
+            2
+          ],
+          "storedMissing": 0,
+          "vectorTransforms": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "vectorUlp": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "setterMismatch": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "afterReload": true,
+        "allSavedAfter": true,
+        "allSavedAfterRewrite": true,
+        "allSavedBefore": true,
+        "allSavedColorCount": 3,
+        "allSavedFloatCount": 23,
+        "beforeSave": true,
+        "candidateSupported": true,
+        "emptyKeywordApiAfter": true,
+        "emptyKeywordApiBefore": true,
+        "materialShaderNamesExact": true,
+        "metadataAfterReload": true,
+        "metadataBeforeSave": true,
+        "numericAfterReload": true,
+        "numericBeforeSave": true,
+        "numericColorCount": 1,
+        "numericFloatCount": 7,
+        "numericMismatchAfter": 0,
+        "numericMismatchBefore": 0,
+        "ordinal": 1,
+        "rank": 20,
+        "reapplyAttempted": false,
+        "reapplyColor": null,
+        "reapplyMismatch": [],
+        "referenceAfter": true,
+        "referenceBefore": true,
+        "rewriteColor": {
+          "colorTransforms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "colorUlp": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "colorVector": [
+            3,
+            1
+          ],
+          "flags": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "getColor": [
+            3,
+            1
+          ],
+          "getVector": [
+            3,
+            1
+          ],
+          "otherFlags": 0,
+          "properties": 1,
+          "serialized": [
+            3,
+            1
+          ],
+          "storedMissing": 0,
+          "vectorTransforms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "vectorUlp": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rewriteMismatch": [
+          0,
+          0,
+          0
+        ],
+        "setterColor": {
+          "colorTransforms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "colorUlp": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "colorVector": [
+            3,
+            1
+          ],
+          "flags": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "getColor": [
+            3,
+            1
+          ],
+          "getVector": [
+            3,
+            1
+          ],
+          "otherFlags": 0,
+          "properties": 1,
+          "serialized": [
+            3,
+            1
+          ],
+          "storedMissing": 0,
+          "vectorTransforms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "vectorUlp": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "setterMismatch": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "materialsComplete": false,
+    "metadataComplete": false,
+    "numericComplete": false,
+    "phase": 6519,
+    "prior_blocked_run": 49312388078,
+    "prior_color_representation_run": 49323159492,
+    "prior_diagnostic_run": 49314599539,
+    "prior_metadata_source_run": 49320631193,
+    "prior_raw_persistence_run": 49327280268,
+    "prior_write_order_run": 49319260295,
+    "privateGuard": true,
+    "production": false,
+    "projectColorSpace": "Linear",
+    "rawPersistenceComplete": false,
+    "run_identity_verified": true,
+    "softwareVulkanFloatTarget": true,
+    "source_numeric_classes": [
+      {
+        "color_lanes": {
+          "finite_nonzero": 8,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 0
+        },
+        "float_lanes": {
+          "finite_nonzero": 2,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 0
+        },
+        "rank": 18,
+        "scope": "declared"
+      },
+      {
+        "color_lanes": {
+          "finite_nonzero": 4,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 0
+        },
+        "float_lanes": {
+          "finite_nonzero": 4,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 3
+        },
+        "rank": 20,
+        "scope": "declared"
+      },
+      {
+        "color_lanes": {
+          "finite_nonzero": 9,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 3
+        },
+        "float_lanes": {
+          "finite_nonzero": 13,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 5
+        },
+        "rank": 18,
+        "scope": "all_saved"
+      },
+      {
+        "color_lanes": {
+          "finite_nonzero": 9,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 3
+        },
+        "float_lanes": {
+          "finite_nonzero": 15,
+          "infinity": 0,
+          "nan": 0,
+          "negative_zero": 0,
+          "positive_zero": 8
+        },
+        "rank": 20,
+        "scope": "all_saved"
+      }
+    ],
+    "status": "OBSERVED_P05_RANK18_RANK20_SAVED_MATERIAL_EDITOR_PHASE",
+    "texture_rows": 4,
+    "texturesUnchangedDuringBinding": false,
+    "uniformProbeComplete": false,
+    "uniform_rows": [
+      {
+        "candidatePassCount": 5,
+        "cloneSavedExact": true,
+        "cloneStoredExact": true,
+        "cloneWitnessExact": true,
+        "completed_properties": 4,
+        "controlExact": true,
+        "currentProperty": 3,
+        "declarationExact": true,
+        "deviceAdmitted": true,
+        "expected_properties": 4,
+        "formatAdmitted": true,
+        "ordinal": 0,
+        "originalUnchanged": true,
+        "passPopulationExact": true,
+        "rank": 18,
+        "readback_counts": {
+          "candidate_repeat_exact": 10,
+          "getter_exact": 7,
+          "lanes": 10,
+          "reference_exact": 10,
+          "reference_repeat_exact": 10,
+          "source_exact": 7
+        },
+        "referenceInputsExact": true,
+        "referencePassCount": 5,
+        "shadersAdmitted": true,
+        "sourceColorFlagged": 0,
+        "sourceFloatFlagged": 0,
+        "sourceFloatFlagsOr": 0,
+        "targetExact": true
+      },
+      {
+        "candidatePassCount": 9,
+        "cloneSavedExact": true,
+        "cloneStoredExact": true,
+        "cloneWitnessExact": true,
+        "completed_properties": 0,
+        "controlExact": false,
+        "currentProperty": 1,
+        "declarationExact": true,
+        "deviceAdmitted": true,
+        "expected_properties": 8,
+        "formatAdmitted": true,
+        "ordinal": 1,
+        "originalUnchanged": false,
+        "passPopulationExact": true,
+        "rank": 20,
+        "readback_counts": {
+          "candidate_repeat_exact": 0,
+          "getter_exact": 0,
+          "lanes": 0,
+          "reference_exact": 0,
+          "reference_repeat_exact": 0,
+          "source_exact": 0
+        },
+        "referenceInputsExact": false,
+        "referencePassCount": 9,
+        "shadersAdmitted": true,
+        "sourceColorFlagged": 0,
+        "sourceFloatFlagged": 1,
+        "sourceFloatFlagsOr": 1,
+        "targetExact": false
+      }
+    ]
+  },
+  "editor_evidence_step_pass": true,
+  "unity_exit_code": 2,
+  "runner_run": 49336242316,
+  "offline_run": 49336240940,
+  "plan_run": 49336240367,
+  "cleanup_pass": true,
+  "independent_aggregate_pass": false,
+  "uniform_probe_gate_pass": false,
+  "strict_material_gate_pass": false,
+  "partial_count_aggregate_rank18": true,
+  "rank18_reference_match_lanes": 10,
+  "rank18_source_match_lanes": 7,
+  "rank18_getter_match_lanes": 7,
+  "rank20_reference_float_setup_blocked": true,
+  "rank20_source_float_flag_or": 1,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_NUMERIC_UNIFORM_HIDDEN_FLAG_RETRY",
+  "base": "d30d01e69c9bd3981daf1c5c9209c59a888028a9",
+  "prior_blocked_run": 49336240859,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-numeric-uniform-phase-diagnostic-blocked-49336240859.json",
+  "prior_receipt_blob": "5bc591c4988a68d1e14daddc6798363cf4b963e4",
+  "script": "scripts/gt_p05_rank18_rank20_numeric_uniform_probe.py",
+  "script_blob": "a7d8585aa1ad99b2ccd4b36e781015920f065b53",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20NumericUniformProbe.cs",
+  "editor_blob": "4b130ab6a2a336078ce52215dd3169abc1c0879c",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-numeric-uniform-probe.yml",
+  "workflow_blob": "8397910e5f7ef797f647465cf52a93158b55352b",
+  "pins": 244,
+  "scope": "Retain prior exact rank18 partial result and rank20 phase6519 float flag1. Parse exact source ShaderLab declaration attribute HideInInspector into the independent authored float reference declaration, require Unity source/reference flags equal and only zero/HideInInspector allowed; no changes to source candidate bytes/values, no weakening of stored data or repeated readback checks. Source API exactness remains separate, no original-body execution or in-game proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

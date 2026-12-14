@@ -400,8 +400,14 @@ public static class P05Rank18Rank20NumericUniformProbe {
    }
    foreach(var slot in n.floats){
     r.phase=6519;row.currentProperty=i;int idx=sourceShader.FindPropertyIndex(slot.name);
-    Need(idx>=0&&(sourceShader.GetPropertyType(idx)==ShaderPropertyType.Float||sourceShader.GetPropertyType(idx)==ShaderPropertyType.Range)&&sourceShader.GetPropertyFlags(idx)==0);
-    string k="_GTRef"+i;reference.SetFloat(k,Float(slot.bits[0]));Need(Bits(reference.GetFloat(k))==slot.bits[0]);i++;
+    Need(idx>=0&&(sourceShader.GetPropertyType(idx)==ShaderPropertyType.Float||sourceShader.GetPropertyType(idx)==ShaderPropertyType.Range));
+    var flags=sourceShader.GetPropertyFlags(idx);
+    // Only the observed, source-authenticated editor visibility flag is admitted.
+    // Reference declaration must independently retain the same exact flag.
+    Need(flags==0||flags==ShaderPropertyFlags.HideInInspector);
+    string k="_GTRef"+i;int ri=referenceShader.FindPropertyIndex(k);
+    Need(ri>=0&&referenceShader.GetPropertyType(ri)==ShaderPropertyType.Float&&referenceShader.GetPropertyFlags(ri)==flags);
+    reference.SetFloat(k,Float(slot.bits[0]));Need(Bits(reference.GetFloat(k))==slot.bits[0]);i++;
    }
    row.referenceInputsExact=i==count;Need(row.referenceInputsExact);r.phase=6520;
    row.targetExact=rt.Create()&&rt.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat&&read.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat;Need(row.targetExact);
