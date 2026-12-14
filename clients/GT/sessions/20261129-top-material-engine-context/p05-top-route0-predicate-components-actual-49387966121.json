@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_ROUTE0_PREDICATE_COMPONENTS_PASS",
+  "run": 49387966121,
+  "job": 152004077441,
+  "head": "bf0611737fdd922bf1b74d299004fea4d0381a9c",
+  "conclusion": "success",
+  "artifact": 16807078462,
+  "artifact_size_bytes": 924,
+  "artifact_digest": "sha256:ef25b979fceec047694d52412ce3841be8bf7e3e85ef34f7805214bee5c8617c",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49387966008,
+  "plan_run": 49387966060,
+  "observed": {
+    "XAPK": false,
+    "actual_discard_cause_verified": false,
+    "actual_shader_runtime_verified": false,
+    "coordinate_scope_limitations": [],
+    "device": false,
+    "direct_condition": {
+      "complete_supported_lane_walk": true,
+      "input_lane_count": 0,
+      "input_variable_count": 0,
+      "merge_lane_nodes": 1,
+      "sample_components": [
+        {
+          "lanes": [
+            3
+          ],
+          "ordinal": 0,
+          "result_width": 4
+        }
+      ],
+      "uniform_components": [
+        {
+          "lanes": [
+            0
+          ],
+          "member_class": "saved_scalar"
+        }
+      ],
+      "unsupported_categories": [],
+      "visited_lane_nodes": 13
+    },
+    "direct_condition_opcode": "OpINotEqual",
+    "exact_host_module_replay": true,
+    "exact_source_replay": true,
+    "game": false,
+    "kill_branch_polarity": "true",
+    "numeric_values_published": false,
+    "prior_binding_run": 49385752761,
+    "prior_source_run": 49377814903,
+    "production": false,
+    "sample_coordinates": [
+      {
+        "coordinate": {
+          "complete_supported_lane_walk": false,
+          "input_lane_count": 2,
+          "input_variable_count": 1,
+          "merge_lane_nodes": 0,
+          "sample_components": [],
+          "uniform_components": [
+            {
+              "lanes": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "member_class": "sampled_texture_ST"
+            }
+          ],
+          "unsupported_categories": [
+            "local_memory_alias_or_reaching_store"
+          ],
+          "visited_lane_nodes": 24
+        },
+        "coordinate_width": 2,
+        "ordinal": 0,
+        "sample_opcode": "OpImageSampleImplicitLod"
+      }
+    ],
+    "sample_results_in_module": 7,
+    "sampled_value_component_class": "a",
+    "sampled_value_lane_slice_complete": true,
+    "source_identifiers_published": false,
+    "source_only": true,
+    "source_payloads_published": false,
+    "static_lane_union_not_path_or_value_proof": true,
+    "status": "OBSERVED_P05_ROUTE0_PREDICATE_COMPONENTS"
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
