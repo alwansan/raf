@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_FIFTEENTH_MATERIAL_PROPERTY_STAGE_JOIN",
+  "base": "6d90581d2acd3e4e8a9c60f46f5a1bccd7bb2b27",
+  "prior_native_run": 49189968455,
+  "prior_receipt_blob": "de90189f4c65b3b5fcade9e797ccd60702e7dd46",
+  "expected": {
+    "rank": 15,
+    "source_materials": 1,
+    "scene_slots": 3,
+    "all_owner_slots": 3,
+    "declared_properties": 19,
+    "stage_records": 70,
+    "stage_records_by_pass": [
+      24,
+      26,
+      16,
+      4
+    ],
+    "source_shadow_fixed_bit_count": 1
+  },
+  "helper_pins": 104,
+  "scope": "Exact rank15 native and explicit candidate hash replay, verified original material identity, saved property families and original default parity, source resource/serialized keyword joins. No assumed saved completeness or runtime binding, no Unity rerun/full export/player/production.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
