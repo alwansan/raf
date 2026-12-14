@@ -179,6 +179,15 @@ jobs:
               assert all(t not in f.read_text() for t in ('ExecuteEvents.Execute(','.onClick.Invoke(','.SendMessage(','.LoadScene(','Input.ResetInputAxes(','.Enable(','.Disable(','QueueStateEvent(','InputSystem.Update(','.handled=','.ActivateControlScheme(','.PerformPairingWithDevice(','.AssociateActionsWithUser(','.ApplyBindingOverride(','.bindingMask=','.devices='))
           print('RAFT_ORIGINAL_ELIGIBILITY_PRIOR read_only_preflight_admitted=true original_final_zero_controls=true host_controls=20 repair_claim=false')
           PY
+      - name: Require bounded private editor heartbeat before source acquisition
+        run: |
+          set -euo pipefail
+          v=clients/IN_GAME_PROOF/touch-menu/input-path-resolution
+          test "$(git hash-object "$v/private_editor_heartbeat.sh")" = 6e98ebff3056fccd4c131ff15bccbc032fa46c7f
+          test "$(git hash-object "$v/private_native_editor_heartbeat.sh")" = e5fc5922fc0d3f812a5294a7f4f5874f6a1af422
+          test "$(git hash-object "$v/private_editor_heartbeat_selftest.py")" = dce6dd03f255f5f2a0196bb2c1c3d8fc6fc6bb50
+          test "$(git hash-object clients/IN_GAME_PROOF/touch-menu/receiver-original/private_native_editor.sh)" = 717481d5a57b3dc8e4f6c5edcc3b5d30f92c7222
+          python3 -B "$v/private_editor_heartbeat_selftest.py"
       - name: Admit authored path resolution and original exact diagnostic controls
         run: |
           set -euo pipefail
@@ -1192,10 +1201,12 @@ jobs:
           timeout 900s docker pull "$base" > "$RUNNER_TEMP/native-image-pull.log" 2>&1
           test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
           mkdir "$RUNNER_TEMP/native-private-docker"
-          cp clients/IN_GAME_PROOF/touch-menu/receiver-original/private_native_editor.sh "$RUNNER_TEMP/native-private-docker/private-editor.sh"
-          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/native-private-docker/Dockerfile"
+          v=clients/IN_GAME_PROOF/touch-menu/input-path-resolution
+          cp "$v/private_native_editor_heartbeat.sh" "$RUNNER_TEMP/native-private-docker/private-editor.sh"
+          cp "$v/private_editor_heartbeat.sh" "$RUNNER_TEMP/native-private-docker/private_editor_heartbeat.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'COPY private_editor_heartbeat.sh /opt/gt-private-bin/private_editor_heartbeat.sh' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor /opt/gt-private-bin/private_editor_heartbeat.sh' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/native-private-docker/Dockerfile"
           timeout 180s docker build --pull=false --tag raft-independent-native-proof:local "$RUNNER_TEMP/native-private-docker" > "$RUNNER_TEMP/native-image-build.log" 2>&1
-          docker run --rm --network none --entrypoint /bin/bash raft-independent-native-proof:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
+          docker run --rm --network none --entrypoint /bin/bash raft-independent-native-proof:local -c 'test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)" && test -x /opt/gt-private-bin/private_editor_heartbeat.sh && bash -n /opt/gt-private-bin/private_editor_heartbeat.sh && test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer'
           test "$(df -Pk /mnt | awk 'NR==2 {print $4}')" -gt 16777216
           sudo fallocate -l 12G /mnt/raft-independent-proof.swap
           sudo chmod 600 /mnt/raft-independent-proof.swap
