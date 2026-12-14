@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_MESH_ROUTE_PAIR_DRAW",
+  "base": "1c1a2c6bd67e3ea3ae5c51ed4dc989f04eb4e509",
+  "script": "scripts/gt_p05_top_mesh_route_pair_draw.py",
+  "script_blob": "e1b009b6179fa44d2e5ebcb46bdedf256773a7b2",
+  "editor": "android-port/Experiments/GT/Editor/P05TopMeshRoutePairDrawProbe.cs",
+  "editor_blob": "7b55265bb1821c935702dfcd7734b8c117ef68cc",
+  "workflow": ".github/workflows/raft-gt-p05-top-mesh-route-pair-draw.yml",
+  "workflow_blob": "895bd5e0a4cfec4a83b4852ae7d654de9c06fb3c",
+  "pins": 157,
+  "prior_timed_out_shard_run": 49282275749,
+  "prior_cancelled_sweep_run": 49236083892,
+  "prior_marker_run": 49226461168,
+  "prior_descriptor_run": 49234756732,
+  "selected_routes": [
+    0,
+    1
+  ],
+  "draws_expected": 90,
+  "views": 3,
+  "backgrounds": 2,
+  "arms_per_background": 15,
+  "files": 28,
+  "unity_timeout_minutes": 40,
+  "scope": "Replay exact 18-row host preflight, native export and source Mesh/Material identity. Test only two new routes 0 and 1 (previous four-route run did not preserve classified pixels). Same original-fragment and marker arms, both backgrounds, repeated readbacks, and all three original authored camera views. No relaxed thresholds. On an interrupted editor, independently classify only fully completed views after exact request/asset and readback checks, publish safe aggregate only; strict full success still requires complete 90 draws and successful editor/verification. Private cleanup always. Prior checkpoint91 records Camera.Render returned for draw123, 122 completed readbacks; cause of delay not proven. No actual original runtime route, scene, PC pixel parity, game/device/production/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
