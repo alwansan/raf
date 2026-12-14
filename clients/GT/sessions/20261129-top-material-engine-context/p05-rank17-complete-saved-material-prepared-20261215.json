@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_RANK17_COMPLETE_SAVED_MATERIAL",
+  "base": "53661347a81b67ad37da9d443321545f25656768",
+  "prior_declared_material_run": 49393967074,
+  "prior_declared_material_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-candidate-material-properties-actual-49393967074.json",
+  "prior_declared_material_receipt_blob": "4e96b05cd55e3a5b2c06f328e1589355ce6cf3e1",
+  "script": "scripts/gt_p05_rank17_complete_saved_material.py",
+  "script_blob": "6e77c0f7490266c69128865852b62933792025cf",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-complete-saved-material.yml",
+  "workflow_blob": "18e2cf96e562f8bf8976defb873fc2a7ace59240",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank17CompleteSavedMaterial.cs",
+  "editor_blob": "e1250f411468212325b9655c8cefdecc0a586e9f",
+  "pins": 237,
+  "scope": "Exact full saved numeric maps for same original Materials weights3/15: 55 Float entries and 4 Color entries (71 binary32 lanes), including 49 undeclared entries/61 lanes. Preserve declared ten Float API bits and independently compare all serialized values after save/reload, plus prior native source textures, TexEnv, candidate identity and metadata stability. No keyword state written; original four invalid keyword entries remain unproven. No inference about undeclared runtime effects, source shader execution, original exported GUID, full player/game/device/production/XAPK.",
+  "rank1_observation": {
+    "run": 49390403334,
+    "job": 152012748403,
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 18,
+    "active_step": 19,
+    "failed_steps": []
+  },
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
