@@ -1,0 +1,996 @@
+{
+  "date": "2026-12-15",
+  "status": "ACTUAL_P05_ROUTE0_COLOR_INPUT_CLOSURE_PASS",
+  "run": 49398175458,
+  "job": 152040369137,
+  "head": "89e3b0f83fa8e20f1f8f4b3a2387f4514a58fc20",
+  "conclusion": "success",
+  "artifact": 16811543462,
+  "artifact_size_bytes": 1774,
+  "artifact_digest": "sha256:ce2f926d892ac034fa220fe6ec8b0376a05afac16fdedf6fa93a4059d5a71630",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49398175342,
+  "plan_run": 49398175350,
+  "observed": {
+    "XAPK": false,
+    "actual_gpu_color_binding_verified": false,
+    "actual_runtime_numeric_color_cause_verified": false,
+    "conservative_same_root_store_union": true,
+    "device": false,
+    "distinct_texture_targets": [
+      {
+        "bc_decode_state": "decoded_bc_chain",
+        "bc_format": 12,
+        "decoded_mips": 1,
+        "height": 256,
+        "mips": 1,
+        "ordinal": 0,
+        "payload_bytes": 65536,
+        "payload_state": "inline_original_bytes_verified",
+        "texture_class": "Texture2D",
+        "width": 256
+      },
+      {
+        "bc_decode_state": "decoded_bc_chain",
+        "bc_format": 12,
+        "decoded_mips": 1,
+        "height": 256,
+        "mips": 1,
+        "ordinal": 1,
+        "payload_bytes": 65536,
+        "payload_state": "inline_original_bytes_verified",
+        "texture_class": "Texture2D",
+        "width": 256
+      },
+      {
+        "bc_decode_state": "decoded_bc_chain",
+        "bc_format": 12,
+        "decoded_mips": 1,
+        "height": 256,
+        "mips": 1,
+        "ordinal": 2,
+        "payload_bytes": 65536,
+        "payload_state": "inline_original_bytes_verified",
+        "texture_class": "Texture2D",
+        "width": 256
+      }
+    ],
+    "distinct_verified_payload_bytes": 196608,
+    "distinct_verified_payloads": 3,
+    "exact_color_graph_replay": true,
+    "exact_prior_source_replay": true,
+    "fields": [
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 1,
+        "loads": 3,
+        "ordinal": 0,
+        "shape": {
+          "array_size": 0,
+          "columns": 3,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "globals",
+        "buffer_ordinal": 0,
+        "loads": 4,
+        "ordinal": 1,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "globals",
+        "buffer_ordinal": 0,
+        "loads": 3,
+        "ordinal": 2,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 4,
+        "loads": 5,
+        "ordinal": 3,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 4,
+        "loads": 24,
+        "ordinal": 4,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": true,
+          "rows": 4
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 4,
+        "loads": 6,
+        "ordinal": 5,
+        "shape": {
+          "array_size": 0,
+          "columns": 3,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 4,
+        "loads": 6,
+        "ordinal": 6,
+        "shape": {
+          "array_size": 0,
+          "columns": 3,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 2,
+        "loads": 4,
+        "ordinal": 7,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "globals",
+        "buffer_ordinal": 0,
+        "loads": 3,
+        "ordinal": 8,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 2,
+        "loads": 4,
+        "ordinal": 9,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 2,
+        "loads": 4,
+        "ordinal": 10,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 2,
+        "loads": 4,
+        "ordinal": 11,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 3,
+        "ordinal": 12,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 5,
+        "ordinal": 13,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 3,
+        "ordinal": 14,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 3,
+        "ordinal": 15,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 3,
+        "ordinal": 16,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 3,
+        "ordinal": 17,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 3,
+        "ordinal": 18,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 3,
+        "loads": 3,
+        "ordinal": 19,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      },
+      {
+        "buffer_class": "other_source_buffer",
+        "buffer_ordinal": 2,
+        "loads": 9,
+        "ordinal": 20,
+        "shape": {
+          "array_size": 0,
+          "columns": 4,
+          "matrix": false,
+          "rows": 1
+        }
+      }
+    ],
+    "game": false,
+    "input_varying_variables": 4,
+    "materials": [
+      {
+        "all_owner_slots": 3542,
+        "resources": [
+          {
+            "declared_family": "texture",
+            "pointer_state": "verified_local",
+            "resource_ordinal": 0,
+            "saved_state": "saved_bound",
+            "target_ordinal": 0
+          },
+          {
+            "declared_family": "texture",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 1,
+            "saved_state": "saved_bound",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 2,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 3,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 4,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 5,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 6,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          }
+        ],
+        "scene_slots": 3541,
+        "uniform_fields": [
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 0,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 1,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "sampled_texture_scale_offset"
+          },
+          {
+            "declared_family": "color",
+            "field_ordinal": 2,
+            "saved_numeric_class": "saved_numeric_nonzero",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 3,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 4,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 5,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 6,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 7,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 8,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 9,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 10,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 11,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 12,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 13,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 14,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 15,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 16,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 17,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 18,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 19,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 20,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          }
+        ]
+      },
+      {
+        "all_owner_slots": 3548,
+        "resources": [
+          {
+            "declared_family": "texture",
+            "pointer_state": "verified_local",
+            "resource_ordinal": 0,
+            "saved_state": "saved_bound",
+            "target_ordinal": 1
+          },
+          {
+            "declared_family": "texture",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 1,
+            "saved_state": "saved_bound",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 2,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 3,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 4,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 5,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 6,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          }
+        ],
+        "scene_slots": 3547,
+        "uniform_fields": [
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 0,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 1,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "sampled_texture_scale_offset"
+          },
+          {
+            "declared_family": "color",
+            "field_ordinal": 2,
+            "saved_numeric_class": "saved_numeric_nonzero",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 3,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 4,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 5,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 6,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 7,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 8,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 9,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 10,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 11,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 12,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 13,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 14,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 15,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 16,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 17,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 18,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 19,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 20,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          }
+        ]
+      },
+      {
+        "all_owner_slots": 3634,
+        "resources": [
+          {
+            "declared_family": "texture",
+            "pointer_state": "verified_local",
+            "resource_ordinal": 0,
+            "saved_state": "saved_bound",
+            "target_ordinal": 2
+          },
+          {
+            "declared_family": "texture",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 1,
+            "saved_state": "saved_bound",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 2,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 3,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 4,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 5,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          },
+          {
+            "declared_family": "not_declared",
+            "pointer_state": "not_applicable",
+            "resource_ordinal": 6,
+            "saved_state": "not_saved",
+            "target_ordinal": null
+          }
+        ],
+        "scene_slots": 3633,
+        "uniform_fields": [
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 0,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 1,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "sampled_texture_scale_offset"
+          },
+          {
+            "declared_family": "color",
+            "field_ordinal": 2,
+            "saved_numeric_class": "saved_numeric_nonzero",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 3,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 4,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 5,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 6,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 7,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 8,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 9,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 10,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 11,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 12,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 13,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 14,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 15,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 16,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 17,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 18,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 19,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          },
+          {
+            "declared_family": "not_declared",
+            "field_ordinal": 20,
+            "saved_numeric_class": "not_saved",
+            "texture_name_relation": "no_saved_texture_name_relation"
+          }
+        ]
+      }
+    ],
+    "numeric_values_published": false,
+    "one_payload_proof_per_distinct_color_target": true,
+    "prior_color_graph_run": 49369637849,
+    "prior_source_run": 49377814903,
+    "prior_survival_run": 49390403334,
+    "production": false,
+    "resources": [
+      {
+        "kind": "t",
+        "ordinal": 0,
+        "source_symbol_join": true
+      },
+      {
+        "kind": "s",
+        "ordinal": 1,
+        "source_symbol_join": true
+      },
+      {
+        "kind": "t",
+        "ordinal": 2,
+        "source_symbol_join": true
+      },
+      {
+        "kind": "s",
+        "ordinal": 3,
+        "source_symbol_join": true
+      },
+      {
+        "kind": "t",
+        "ordinal": 4,
+        "source_symbol_join": true
+      },
+      {
+        "kind": "s",
+        "ordinal": 5,
+        "source_symbol_join": true
+      },
+      {
+        "kind": "t",
+        "ordinal": 6,
+        "source_symbol_join": true
+      }
+    ],
+    "sample_rows": [
+      {
+        "exact_image_sampler_operand_roots": true,
+        "opcode": "OpImageSampleImplicitLod",
+        "ordinal": 0,
+        "resource_ordinals": [
+          0,
+          1
+        ]
+      },
+      {
+        "exact_image_sampler_operand_roots": true,
+        "opcode": "OpImageSampleImplicitLod",
+        "ordinal": 1,
+        "resource_ordinals": [
+          2,
+          3
+        ]
+      },
+      {
+        "exact_image_sampler_operand_roots": true,
+        "opcode": "OpImageSampleImplicitLod",
+        "ordinal": 2,
+        "resource_ordinals": [
+          2,
+          3
+        ]
+      },
+      {
+        "exact_image_sampler_operand_roots": true,
+        "opcode": "OpImageSampleImplicitLod",
+        "ordinal": 3,
+        "resource_ordinals": [
+          2,
+          3
+        ]
+      },
+      {
+        "exact_image_sampler_operand_roots": true,
+        "opcode": "OpImageSampleImplicitLod",
+        "ordinal": 4,
+        "resource_ordinals": [
+          2,
+          3
+        ]
+      },
+      {
+        "exact_image_sampler_operand_roots": true,
+        "opcode": "OpImageSampleExplicitLod",
+        "ordinal": 5,
+        "resource_ordinals": [
+          4,
+          5
+        ]
+      },
+      {
+        "exact_image_sampler_operand_roots": true,
+        "opcode": "OpImageSampleExplicitLod",
+        "ordinal": 6,
+        "resource_ordinals": [
+          5,
+          6
+        ]
+      }
+    ],
+    "source_identifiers_published": false,
+    "source_only": true,
+    "source_payloads_published": false,
+    "source_stream_files": 0,
+    "source_stream_provider_bytes_verified": 0,
+    "status": "OBSERVED_P05_ROUTE0_COLOR_INPUT_CLOSURE",
+    "uniform_buffer_count": 5,
+    "uniform_loads": 105,
+    "unresolved_uniform_load_counts": {}
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
