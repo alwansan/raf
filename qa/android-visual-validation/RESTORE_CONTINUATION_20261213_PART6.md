@@ -1,5 +1,7 @@
 # RESTORE_CONTINUATION_20261213_PART6 — Android visual validation
 
+> **انتقل السجل الحي إلى [RESTORE_CONTINUATION_20261214_PART7.md](RESTORE_CONTINUATION_20261214_PART7.md).** PART6 محفوظ تاريخيًا دون حذف، ونسخته السابقة مثبتة عند 2f192a00cdf7d37a16a7c51fae644aa89afab9ab. أضف التحديثات إلى PART7 فقط.
+
 Active continuation of [PART5](RESTORE_CONTINUATION_20261209_PART5.md), immutable history at [b0f72cb00092c8710c61e504ec824f0df5ed0fc9](https://github.com/alwansan/raf/commit/b0f72cb00092c8710c61e504ec824f0df5ed0fc9), blob 2b6bbc8d64838b4e465c74678d539c5f56083e36, 992289 UTF-8 bytes. Read this file first and append new evidence HERE; do not overwrite PART5 history. Entry chain RESTORE_AR -> PART1 -> PART2 -> PART3 -> PART4 -> PART5 -> PART6. Scope: write only qa/android-visual-validation; GT feature/android-native-port, WM experiment/white-mesh-batch, EM qa/android-emulator, IN_GAME experiment/raft-in-game-proof read-only. No duplicate dispatch, raw private original/ZIP/frame retrieval, production changes, physical native ARM64/phone or APK/XAPK delivery. Baseline4/4,24 screenshots,1200 GL,58800 ROI at test head16faa2074158078487b9bc4e0365d1dcdd752d19; G0–G6 open. Independent original-game lab admission remains BLOCKED_NO_ADMITTED_RUNNABLE_AUTHORIZED_CANDIDATE.
 
 ## Resume checkpoint — 13 December 2026 Baghdad
