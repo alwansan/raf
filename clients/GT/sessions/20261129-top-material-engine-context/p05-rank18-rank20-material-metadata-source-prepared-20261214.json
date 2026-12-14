@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_MATERIAL_METADATA_SOURCE",
+  "base": "225dfb62cbd04846c4bb97c2539a3daf6b644c4a",
+  "script": "scripts/gt_p05_rank18_rank20_material_metadata_source.py",
+  "script_blob": "2644391bd07c39bf89852546678f3cd04cde776c",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-material-metadata-source.yml",
+  "workflow_blob": "8cfe19053b903ea27b161f9ebb41815f7bff0bec",
+  "pins": 229,
+  "prior_property_runs": [
+    49220098803,
+    49223785165
+  ],
+  "expected_materials": 2,
+  "expected_metadata_field_slots": 10,
+  "scope": "Replay original property-stage joins with private saved tree object identity and original owner SHA guards; classify original queue, GI flags, instancing, double-sided GI, tag map, and additional presence only. Retain original 47 saved numeric entries/65 lanes/5 TexEnv/6 empty keyword-pass lanes; no guessed defaults or actual persistence. No Unity/full export.",
+  "actual_observed": false,
+  "source_only": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
