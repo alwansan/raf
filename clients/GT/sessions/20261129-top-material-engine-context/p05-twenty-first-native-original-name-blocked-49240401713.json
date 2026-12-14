@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK21_NATIVE_PREPARATION_BLOCKED",
+  "run": 49240401713,
+  "job": 151485255871,
+  "head": "e589bb81643825685579138b4191e3d360c1aec7",
+  "conclusion": "failure",
+  "failed_step": 5,
+  "stage_error": "classified_stage_block:public_native_scope",
+  "authored_controls_pass": true,
+  "pins_pass": true,
+  "cleanup_pass": true,
+  "artifact": null,
+  "unity_executed": false,
+  "runner_run": 49240401969,
+  "plan_run": 49240401651,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
