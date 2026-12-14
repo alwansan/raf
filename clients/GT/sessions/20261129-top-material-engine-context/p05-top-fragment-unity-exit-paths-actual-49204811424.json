@@ -1,0 +1,1442 @@
+{
+  "date": "2026-12-14",
+  "head": "5d1dacf07533e30b4efff38c9eb2388309f12a64",
+  "conclusion": "success",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49204811153,
+  "plan_run": 49204811179,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "status": "ACTUAL_P05_TOP_FRAGMENT_UNITY_EXIT_PATHS",
+  "run": 49204811424,
+  "job": 151370490097,
+  "artifact": 16713249697,
+  "artifact_zip_bytes": 2589,
+  "artifact_sha256": "24816cf11959d9065f5f4ab4715f4cfaa50034874ace7512d8eabd00319268c2",
+  "observed": {
+    "XAPK": false,
+    "actual_branch_feasibility_verified": false,
+    "actual_fragment_invocation_verified": false,
+    "actual_output_value_verified": false,
+    "actual_resource_binding_verified": false,
+    "actual_runtime_route_verified": false,
+    "actual_visibility_verified": false,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "analyzed_route_count": 16,
+        "arm": 0,
+        "focused_routes_fully_analyzed": true,
+        "route_count": 16,
+        "rows": [
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 0,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 1,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 5,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 2,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 6,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "phi": 1,
+                    "undefined": 2
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 3,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 6,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "phi": 1,
+                    "undefined": 2
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 4,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 5,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 5,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 6,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 7,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 8,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 9,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 10,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 11,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 12,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 13,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 14,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 15,
+            "structural_flag_matches": 1
+          }
+        ]
+      },
+      {
+        "analyzed_route_count": 16,
+        "arm": 1,
+        "focused_routes_fully_analyzed": true,
+        "route_count": 16,
+        "rows": [
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 0,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 1,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 5,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 2,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 6,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "phi": 1,
+                    "undefined": 2
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 3,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 6,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "phi": 1,
+                    "undefined": 2
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 4,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 5,
+                    "Uniform": 10,
+                    "UniformConstant": 1,
+                    "constant": 10,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 80,
+                  "entry_only": true,
+                  "reachable_blocks": 80,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 10,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 5,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 6,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 7,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 8,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 9,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 10,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 11,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 12,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": false,
+            "route_ordinal": 13,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 14,
+            "structural_flag_matches": 1
+          },
+          {
+            "analyzed_modules": 1,
+            "blocked_modules": 0,
+            "fragment_modules": 1,
+            "host_named_flags": {
+              "return_with_direct_store": true,
+              "return_without_direct_store": false,
+              "terminating_discard_path": true,
+              "unreachable_exit_path": false
+            },
+            "modules": [
+              {
+                "observation": {
+                  "conditional_ancestry_counts": {
+                    "Input": 1,
+                    "Uniform": 6,
+                    "UniformConstant": 1,
+                    "constant": 6,
+                    "image_operation": 1,
+                    "undefined": 1
+                  },
+                  "entry_blocks": 16,
+                  "entry_only": true,
+                  "reachable_blocks": 16,
+                  "reachable_calls": 0,
+                  "reachable_conditional_blocks": 6,
+                  "reachable_demotes": 0,
+                  "reachable_direct_color0_stores": 1,
+                  "reachable_unresolved_memory_writes": 0,
+                  "return_with_direct_store": true,
+                  "return_without_direct_store": false,
+                  "structural_paths_not_dynamic_feasibility": true,
+                  "terminating_discard_path": true,
+                  "unreachable_exit_path": false
+                },
+                "state": "analyzed"
+              }
+            ],
+            "projected": true,
+            "route_ordinal": 15,
+            "structural_flag_matches": 1
+          }
+        ]
+      }
+    ],
+    "device": false,
+    "exact_unity_interface_replay": true,
+    "focused_route_ordinals": [
+      2,
+      5
+    ],
+    "game": false,
+    "original_runtime_cause_verified": false,
+    "prior_host_run": 49203569272,
+    "prior_unity_run": 49184470751,
+    "production": false,
+    "source_routes": 16,
+    "source_stage": {
+      "XAPK": false,
+      "attribute_only_delta_except_diagnostic_name": true,
+      "changed_forwardbase_route_ordinals": [
+        2,
+        5
+      ],
+      "device": false,
+      "exact_host_witness_replay": true,
+      "expected_routes": [
+        16,
+        5,
+        8
+      ],
+      "game": false,
+      "identical_native_keyword_routes": true,
+      "prior_pin_run": 49181369434,
+      "production": false,
+      "request_sha256": "0d3d3c495486984a446e13deb6e0a94a207bdb09af1512ebcacb437f9039b509",
+      "shader_sha256": [
+        "8bad5496554042ee83a14d59baadfc0fb74c4d5159c60d7167d67bd5a64374e5",
+        "2618af191bb3cde4220c8e5320bba99ea61cbf925f67215b359ddb7f239beb25"
+      ],
+      "status": "STAGED_P05_TOP_VARYING_UNITY_WITNESS",
+      "unchanged_forwardbase_routes": 14,
+      "unchanged_other_pass_routes": 13
+    },
+    "static_only": true,
+    "status": "OBSERVED_P05_TOP_FRAGMENT_UNITY_EXIT_PATHS",
+    "unity_version": "2021.3.45f2"
+  }
+}

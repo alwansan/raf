@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_EIGHTEENTH_WEIGHTED_RESIDUAL_NAMED_PAIRS",
+  "base": "5d1dacf07533e30b4efff38c9eb2388309f12a64",
+  "prior_translation_run": 49204811278,
+  "prior_receipt_blob": "1caef4be8ac512715cd7cee84b1232100804d989",
+  "helper_pins": 60,
+  "expected": {
+    "rank": 18,
+    "source_materials": 1,
+    "scene_slots": 1,
+    "all_owner_slots": 1,
+    "source_unique_programs": 24,
+    "source_stage_records": 38,
+    "parameter_blobs": 19,
+    "exact_pairs": 17,
+    "projected_pairs": 4,
+    "entrypoints": 42
+  },
+  "scope": "Exact source route replay and authenticated byte identity for 24 original programs, resource/constant buffer naming and combined Vulkan entrypoints for 17 exact and 4 candidate-only projected pairs, no original missing stage or runtime mapping claim. Signed Ubuntu apt, no Unity/full export.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
