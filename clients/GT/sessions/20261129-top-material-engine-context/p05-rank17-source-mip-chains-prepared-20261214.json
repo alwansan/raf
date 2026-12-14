@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK17_SOURCE_MIP_CHAINS",
+  "base": "a77708a9889257cc6a11edbd6584f542f157427d",
+  "prior_run": 49349175654,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-texture-source-closure-actual-49349175654.json",
+  "prior_receipt_blob": "e6a089fb9884f21a5e654a48b114a4c0e1ac6e49",
+  "script": "scripts/gt_p05_rank17_source_mip_chains.py",
+  "script_blob": "583997900476b0f107b1cdc2cecbcf6c1d7e1c23",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-source-mip-chains.yml",
+  "workflow_blob": "a7dc8145bf172d80419153851d1fd351b5937a8f",
+  "pins": 189,
+  "scope": "Replay exact prior rank17 closure and five distinct streamed source Texture2D targets. Dual independent authenticated range reads, serialized BC descriptor and block extents, per-level DDS decode and exact counts, unknown format/count not guessed. Source-only, no new original payload publication, no Unity or player.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
