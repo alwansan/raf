@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK18_RANK20_NATIVE_GPU_PASS",
+  "run": 49286827391,
+  "job": 151644770166,
+  "head": "8e539d635ada7854f85b4a8c9ffa36e8293a7272",
+  "artifact": 16750724634,
+  "artifact_size_bytes": 1300,
+  "artifact_digest": "sha256:d70f0e377e9845b54b61e58c3e7d18228bdb3ec8145c29c67560ac556b6ac141",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "strict_gpu_gate_pass": true,
+  "runner_run": 49286827288,
+  "plan_run": 49286827189,
+  "offline_run": 49286827549,
+  "observed": {
+    "XAPK": false,
+    "all_texels_verified": false,
+    "bytes": 11534416,
+    "calibration": [
+      {
+        "bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "format": 10,
+        "mips": 4,
+        "ordinal": 0,
+        "samples": 85,
+        "srgb": false
+      },
+      {
+        "bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "format": 10,
+        "mips": 4,
+        "ordinal": 1,
+        "samples": 85,
+        "srgb": true
+      },
+      {
+        "bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "format": 12,
+        "mips": 4,
+        "ordinal": 2,
+        "samples": 85,
+        "srgb": false
+      },
+      {
+        "bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "format": 12,
+        "mips": 4,
+        "ordinal": 3,
+        "samples": 85,
+        "srgb": true
+      }
+    ],
+    "calibration_pass": true,
+    "calibration_samples": 340,
+    "device": false,
+    "exact_before_after_levels": 46,
+    "explicit_integer_load_only": true,
+    "game": false,
+    "linear_color_space": true,
+    "mips": 46,
+    "oracle_after_bad_channels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "oracle_before_bad_channels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "oracle_tolerance_lsb": 3,
+    "original_export_guid_verified": false,
+    "original_material_binding_verified": false,
+    "original_pixels_published": false,
+    "original_usage_runtime_semantics_verified": false,
+    "prior_run": 49285128324,
+    "private_guard_verified": true,
+    "production": false,
+    "rows": [
+      {
+        "asset_and_meta_unchanged_during_gpu_reads": true,
+        "exact_before_after_levels": 12,
+        "mips": 12,
+        "nonreadable_after_reload": true,
+        "oracle_after_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_before_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ordinal": 0,
+        "samples_per_snapshot": 597
+      },
+      {
+        "asset_and_meta_unchanged_during_gpu_reads": true,
+        "exact_before_after_levels": 12,
+        "mips": 12,
+        "nonreadable_after_reload": true,
+        "oracle_after_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_before_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ordinal": 1,
+        "samples_per_snapshot": 597
+      },
+      {
+        "asset_and_meta_unchanged_during_gpu_reads": true,
+        "exact_before_after_levels": 12,
+        "mips": 12,
+        "nonreadable_after_reload": true,
+        "oracle_after_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_before_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ordinal": 2,
+        "samples_per_snapshot": 597
+      },
+      {
+        "asset_and_meta_unchanged_during_gpu_reads": true,
+        "exact_before_after_levels": 10,
+        "mips": 10,
+        "nonreadable_after_reload": true,
+        "oracle_after_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_before_bad_channels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ordinal": 3,
+        "samples_per_snapshot": 469
+      }
+    ],
+    "software_vulkan_editor": true,
+    "source_color_spaces_exact": 4,
+    "source_mip_gpu_sampling_verified": true,
+    "source_nonreadable_count": 4,
+    "source_payloads_published": false,
+    "source_readability_and_raw_replay_exact": true,
+    "source_sampler_fields_exact": 24,
+    "source_samples_per_snapshot": 2260,
+    "status": "OBSERVED_P05_RANK18_RANK20_NATIVE_GPU",
+    "texture_filtering_verified": false,
+    "textures": 4,
+    "total_source_sample_observations": 4520,
+    "unity_version": "2021.3.45f2"
+  },
+  "source_stage": {
+    "XAPK": false,
+    "bytes": 11534416,
+    "calibration_cases": 4,
+    "calibration_samples": 340,
+    "device": false,
+    "exact_readability_source_replay": true,
+    "game": false,
+    "mips": 46,
+    "original_pixels_published": false,
+    "prior_run": 49285128324,
+    "production": false,
+    "source_payloads_published": false,
+    "source_samples_per_snapshot": 2260,
+    "source_snapshots": 2,
+    "status": "STAGED_P05_RANK18_RANK20_NATIVE_GPU",
+    "textures": 4
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
