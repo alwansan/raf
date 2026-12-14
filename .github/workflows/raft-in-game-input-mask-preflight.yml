@@ -1,0 +1,170 @@
+name: RAFT independent source-free cloned binding mask contrast
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-input-mask-preflight.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-mask-preflight-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Require original binding and previous preflight receipts
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          n="$p/touch-menu/original-input-mask"
+          test "$(git hash-object "$p/actual-input-binding-49183706372-1.json")" = e4f6c48cf980fe61c0a120b38e17d6e30970c9d6
+          test "$(git hash-object "$p/binding-preflight-49182578121-1.json")" = a441314e0689a25d9703ed5ee2d71e90f130e580
+          test "$(git hash-object "$n/RaftProofInputMaskContrast.cs")" = a75cf73cedc1372bbfe6c36486410f242aae3a16
+          test "$(git hash-object "$n/RaftProofInputMaskProbe.cs")" = 4b000b72e7ca9ee71263530f4f89469ebb916c43
+          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
+          test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
+          python3 -B "$p/editor_diagnostics.py" --self-test
+          bash -n "$p/private_canary_editor.sh"
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          a=json.loads((p/'binding-preflight-49182578121-1.json').read_text())
+          assert a['conclusion']=='success' and a['receipt']['admitted'] and a['receipt']['binding_pair_exact']
+          b=json.loads((p/'actual-input-binding-49183706372-1.json').read_text())
+          t,m=b['markers']['RAFT_INDEPENDENT_ORIGINAL_BINDING_RUNTIME']
+          assert b['conclusion']=='success' and b['run_id']==49183706372
+          assert t['trial']=='touch' and t['binding_history_admitted'] and t['source_device_isolated'] and t['source_device_final_resolved']
+          assert t['point_exact_controls']==t['click_exact_controls']==0 and t['router_outcome']=='UI_PRESERVED_BOTH'
+          assert all(d['controls']==0 and d['asset_mask'] and not d['action_mask'] and not d['map_mask'] and d['asset']==d['map']=='INCLUDED' for d in t['devices'])
+          assert m['trial']=='mouse' and m['source_device_count']==0 and not b['interpretation']['mask_causality_confirmed']
+          print('RAFT_MASK_PREFLIGHT_PRIOR actual_final_zero_controls=true asset_mask_present=true no_live_mutation=true')
+          PY
+      - name: Prepare authored editor-only project and pinned private wrapper
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p proof-canary/Assets/Editor proof-canary/ProjectSettings proof-canary/Packages proof-native-private "$RUNNER_TEMP/module-safe"
+          printf 'm_EditorVersion: 2021.3.45f2\n' > proof-canary/ProjectSettings/ProjectVersion.txt
+          printf '{"dependencies":{"com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > proof-canary/Packages/manifest.json
+          p=clients/IN_GAME_PROOF/touch-menu
+          n="$p/original-input-mask"
+          cp "$n/RaftProofInputMaskContrast.cs" "$n/RaftProofInputMaskProbe.cs" proof-canary/Assets/Editor/
+          test "$(find proof-canary/Assets/Editor -type f -name '*.cs' | wc -l)" = 2
+          printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
+          cp proof-native-private/installed.json proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/module-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/module-docker"
+          cp clients/IN_GAME_PROOF/private_canary_editor.sh "$RUNNER_TEMP/module-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/module-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-module:local "$RUNNER_TEMP/module-docker" > "$RUNNER_TEMP/module-image-build.log" 2>&1
+      - name: Execute authored disabled-clone mask contrasts only
+        id: editor
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-module:local
+          projectPath: proof-canary
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Admit exact package and ten ordered cloned mask controls
+        if: always() && (steps.editor.outcome == 'success' || steps.editor.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private proof-canary
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/module-safe/editor-diagnostics.json"
+          python3 -B - <<'PY'
+          import os,json,re,collections
+          from pathlib import Path
+          from clients.IN_GAME_PROOF.editor_diagnostics import bounded_lines
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          p=Path('proof-native-private')
+          labels=['MASK_EXCLUDES_BOTH','MASK_PRESERVES_MOUSE','MOUSE_UNCHANGED','MASK_ALREADY_TOUCH','EXACT_DEVICE_EXCLUDED','ACTION_MASK_REMAINS','MAP_MASK_REMAINS','OVERRIDE_PRESERVED','NO_ASSET_MASK','DISABLED_ORIGINAL']
+          status='OBSERVED|NOT_EXACT_SOURCE|NO_ASSET_MASK|BOUND|CLONE_NOT_EQUIVALENT|BASELINE_MISMATCH|CONTRAST_UNADMITTED|UNAVAILABLE'
+          detail=re.compile(r'RAFT_MASK_DETAIL run=([0-9]+-[0-9]+) case=('+'|'.join(labels)+r') status=('+status+r')'+''.join(' '+k+r'=(true|false)' for k in ('admitted','baseline','restored','original_unchanged','disabled_clone','no_loss'))+''.join(' '+k+r'=([0-9]{1,3}),([0-9]{1,3}),([0-9]{1,3})' for k in ('point','click','total_point','total_click')))
+          rows=[]; details=[];bad=0;compiler=collections.Counter();overflow=False
+          for f in (p/'editor.log',p/'editor-stdout.log'):
+              if not f.is_file():continue
+              for raw in bounded_lines(f):
+                  if len(raw)>1048576:continue
+                  line=raw.rstrip('\r\n')
+                  if f.name=='editor.log' and line.startswith(('RAFT_MASK_CONTROL ','RAFT_MASK_PACKAGE ','RAFT_MASK_COMPLETE ')):
+                      if len(rows)<32:rows.append(line)
+                      else:overflow=True
+                  if f.name=='editor.log' and line.startswith('RAFT_MASK_DETAIL '):
+                      m=detail.fullmatch(line)
+                      if not m or m[1]!=run or len(details)>=10:bad+=1
+                      else:
+                          v=m.groups()
+                          q=dict(case=v[1],status=v[2])
+                          q.update({k:x=='true' for k,x in zip(('admitted','baseline','restored','original_unchanged','disabled_clone','no_loss'),v[3:9])})
+                          for i,k in enumerate(('point','click','total_point','total_click')):
+                              q[k]=list(map(int,v[9+i*3:12+i*3]))
+                          details.append(q)
+                  e=re.search(r'\berror\s+(CS[0-9]{4})\b',line)
+                  if not e:continue
+                  for name,tag in (('RaftProofInputMaskContrast.cs','HELPER'),('RaftProofInputMaskProbe.cs','PROBE')):
+                      loc=re.search(re.escape(name)+r'\(([0-9]{1,5}),([0-9]{1,5})\)',line)
+                      if loc and len(compiler)<32:
+                          compiler[(tag,int(loc[1]),int(loc[2]),e[1])]+=1
+          diagnostics=dict(run_id=run,fixture_only=True,compiler_locations=[dict(source=k[0],line=k[1],column=k[2],code=k[3],count=v) for k,v in sorted(compiler.items())],details=details,malformed=bad,raw_log_exported=False)
+          print('RAFT_MASK_PREFLIGHT_DIAGNOSTIC '+json.dumps(diagnostics,sort_keys=True))
+          (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'failure-diagnostic.json').write_text(json.dumps(diagnostics,sort_keys=True)+'\n')
+          package=[x for x in rows if x.startswith('RAFT_MASK_PACKAGE ')]==['RAFT_MASK_PACKAGE run='+run+' exact_package=true']
+          controls=[x for x in rows if x.startswith('RAFT_MASK_CONTROL ')]
+          want=['RAFT_MASK_CONTROL run='+run+' case='+label+' admitted=true' for label in labels]
+          complete=[x for x in rows if x.startswith('RAFT_MASK_COMPLETE ')]==['RAFT_MASK_COMPLETE run='+run+' cases=10 authored_devices=true clone_only=true original_game=false']
+          exit_code=(p/'editor-exit-code').read_text().strip() if (p/'editor-exit-code').is_file() else ''
+          observed=[x['case'] for x in details]
+          expected=[[0,1,0],[0,1,0],[1,1,1],[1,1,1],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+          pair_ok=observed==labels and all(x['status']=='OBSERVED' and all(x[k] for k in ('admitted','baseline','restored','original_unchanged','disabled_clone','no_loss')) and x['point']==x['click']==v and all(0<=n<=512 for k in ('total_point','total_click') for n in x[k]) for x,v in zip(details[:8],expected)) and [x['status'] for x in details[8:]]==['NO_ASSET_MASK','NOT_EXACT_SOURCE'] and not any(x['admitted'] for x in details[8:])
+          receipt=dict(run_id=run,fixture_only=True,editor_only=True,original_game=False,android_runtime=False,package_exact=package,editor_exit_zero=exit_code=='0',ordered_controls_exact=controls==want,observed_controls=len(controls),complete_exact=complete,details_exact=pair_ok,clone_only=True,original_mask_causality_confirmed=False,original_menu_repair_verified=False,white_mesh_repair_verified=False)
+          receipt['admitted']=package and controls==want and complete and pair_ok and exit_code=='0' and not bad and not overflow and not compiler
+          print('RAFT_MASK_PREFLIGHT_RECEIPT '+json.dumps(receipt,sort_keys=True))
+          (Path(os.environ['RUNNER_TEMP'])/'module-safe'/'metadata.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          assert receipt['admitted']
+          PY
+      - name: Publish only bounded authored mask receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-input-mask-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/module-safe/metadata.json
+            ${{ runner.temp }}/module-safe/editor-diagnostics.json
+            ${{ runner.temp }}/module-safe/failure-diagnostic.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Delete private editor logs and authored temporary project
+        if: always()
+        run: sudo rm -rf proof-canary proof-native-private "$RUNNER_TEMP/module-safe" "$RUNNER_TEMP/module-docker" "$RUNNER_TEMP/module-image-pull.log" "$RUNNER_TEMP/module-image-build.log"
