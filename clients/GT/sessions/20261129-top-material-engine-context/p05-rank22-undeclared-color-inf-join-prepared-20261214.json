@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK22_UNDECLARED_COLOR_INF_JOIN",
+  "base": "fdb06ff1e30af9bdc2e55843179bc250557c2a76",
+  "script": "scripts/gt_p05_rank22_undeclared_color_inf_join.py",
+  "workflow": ".github/workflows/raft-gt-p05-rank22-undeclared-color-inf-join.yml",
+  "prior_diagnostic_run": 49258624513,
+  "prior_native_run": 49253256655,
+  "pins": 153,
+  "scope": "Reproduce exact three diagnostic rows, only one undeclared positive infinity component preserved in source-only family census, verify 0x7f800000 and exact source resource-name occurrences, no global reader change or runtime binding/value parity. Authenticated candidate and resource topology replay.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
