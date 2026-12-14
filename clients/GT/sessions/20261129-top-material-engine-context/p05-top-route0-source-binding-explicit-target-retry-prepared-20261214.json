@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_ROUTE0_SOURCE_BINDING_EXPLICIT_FLOAT_TARGET_RETRY",
+  "base": "a4f49b729f36b035c8d90078b8917e6079a41faa",
+  "failed_run": 49381809900,
+  "failed_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-target-blocked-49381809900.json",
+  "failed_receipt_blob": "9d54fab08c93ab6796bec0a95faf88b350965f2e",
+  "script": "scripts/gt_p05_top_route0_source_binding.py",
+  "script_blob": "08170891a7667f77d671d69cea21e86c162de463",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-source-binding.yml",
+  "workflow_blob": "afb0361daaa9aee9f07d0759fea8a24e3e3b0745",
+  "editor": "android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs",
+  "editor_blob": "c3124e3cc7dc90623ff04aac6aebb5b54263ed4f",
+  "pins": 280,
+  "scope": "Prior verified editor phase220 first draw temporary target admission failed, exact conjunct unknown. Replace temporary RenderTexture with owned RenderTextureDescriptor exact R32G32B32A32_SFloat, explicit Create/IsCreated and graphicsFormat, no depth/mips/MSAA/sRGB, validate readback Texture2D format, release owned target. Add separate allocation/admission phases and exact created target count, require 15/15. Preserve source replay, exact source texture/material native storage, original shader-independent authored probe, per-pixel alpha oracle and perturbation/strict gate, private diagnostics and cleanup. No change to production shader/source assets; CI required; no full export/player/game/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

@@ -319,11 +319,12 @@ jobs:
           test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_discard_texture_source.py)" = 458c59968cc4b8852c28022ed3c4a67419439cd5 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_discard_texture_source.py'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-material-join-actual-49376037164.json)" = 70618678d43e001a486cdf2092eba4851b963647 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-material-join-actual-49376037164.json'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-values-actual-49094044349.json)" = fbbc2390bb3b8ef2831bf8000e9c470daddc84ce || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-values-actual-49094044349.json'; exit 1; }
-          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_source_binding.py)" = f81b18ba60195a70fa678b7506bcd756af25976e || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_source_binding.py'; exit 1; }
-          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs)" = 1a0db6dbf48d29789fbe59e4efbe59a79a4106ec || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs'; exit 1; }
+          test "$(git hash-object --no-filters -- scripts/gt_p05_top_route0_source_binding.py)" = 08170891a7667f77d671d69cea21e86c162de463 || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_top_route0_source_binding.py'; exit 1; }
+          test "$(git hash-object --no-filters -- android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs)" = c3124e3cc7dc90623ff04aac6aebb5b54263ed4f || { printf '%s\n' 'GT_PIN_MISMATCH android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-texture-source-actual-49377814903.json)" = f6894e93250035088d0d4a106aec3378fc40c5f9 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-texture-source-actual-49377814903.json'; exit 1; }
           test "$(git hash-object --no-filters -- scripts/gt_p05_rank17_native_texenv_binding.py)" = 29077ebe31ee81cb3a7b064bc27b7a218ae7c39d || { printf '%s\n' 'GT_PIN_MISMATCH scripts/gt_p05_rank17_native_texenv_binding.py'; exit 1; }
           test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-failed-49379976152.json)" = c05dde6607e005fcbe24b14e08cb2e8f2a688fb2 || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-failed-49379976152.json'; exit 1; }
+          test "$(git hash-object --no-filters -- clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-target-blocked-49381809900.json)" = 9d54fab08c93ab6796bec0a95faf88b350965f2e || { printf '%s\n' 'GT_PIN_MISMATCH clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-target-blocked-49381809900.json'; exit 1; }
           python3 -B -m scripts.gt_p05_top_route0_source_binding selftest
           # These four tools are Ubuntu packages. Do not let unrelated third-party
           # runner repositories block the job, and keep signature verification on.
@@ -481,7 +482,7 @@ jobs:
           from pathlib import Path
           q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-native-mip-safe.json").read_text())
           assert q["status"]=="OBSERVED_P05_ROUTE0_SOURCE_BINDING" and q["prior_run"]==49377814903 and q["unity_version"]=="2021.3.45f2"
-          assert q["software_vulkan_editor"] and q["authored_shell_only"] and q["material_count"]==q["texture_count"]==3 and q["source_bytes"]==q["source_texels"]==196608 and q["alpha_tolerance_lsb"]==3
+          assert q["software_vulkan_editor"] and q["exact_float_targets_created"]==15 and q["authored_shell_only"] and q["material_count"]==q["texture_count"]==3 and q["source_bytes"]==q["source_texels"]==196608 and q["alpha_tolerance_lsb"]==3
           rows=q["rows"];assert [r["ordinal"] for r in rows]==[0,1,2]
           for r in rows:
               assert all(r[k] for k in ("independent_native_yaml_exact","material_texenv_scalar_yaml_exact","source_readability_exact","asset_and_meta_unchanged"))

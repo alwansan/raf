@@ -20,7 +20,7 @@ public static class P05Route0SourceBinding {
  }
  [Serializable] public class Result {
   public string runId,unityVersion,shaderGuid,failureKind;public long shaderLocal;
-  public bool complete,softwareVulkan,linear,privateGuard;public int phase;public Row[] rows;
+  public bool complete,softwareVulkan,linear,privateGuard;public int phase,exactFloatTargets;public Row[] rows;
  }
  static void Need(bool b){if(!b)throw new InvalidOperationException("route0_binding_predicate");}
  static string Sha(byte[] b){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(b)).Replace("-","").ToLowerInvariant();}
@@ -36,17 +36,28 @@ public static class P05Route0SourceBinding {
   return new[]{Bits(z.x),Bits(z.y),Bits(o.x),Bits(o.y)}.SequenceEqual(q.uvBits);
  }
  static void Draw(Material m,int pass,int w,int h,string dst,Result r,int phase){
-  r.phase=phase;var rt=RenderTexture.GetTemporary(w,h,0,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
-  var previous=RenderTexture.active;Texture2D read=null;CommandBuffer cmd=null;
+  r.phase=phase;
+  var previous=RenderTexture.active;Texture2D read=null;CommandBuffer cmd=null;RenderTexture rt=null;
   try{
-   Need(rt!=null&&rt.IsCreated()&&rt.format==RenderTextureFormat.ARGBFloat);
+   // GetTemporary's creation/legacy format predicate failed in the previous
+   // run. Use an owned, explicitly created linear float32 target; no fallback.
+   var descriptor=new RenderTextureDescriptor(w,h,GraphicsFormat.R32G32B32A32_SFloat,0);
+   descriptor.msaaSamples=1;descriptor.volumeDepth=1;descriptor.dimension=TextureDimension.Tex2D;
+   descriptor.useMipMap=false;descriptor.autoGenerateMips=false;descriptor.enableRandomWrite=false;
+   rt=new RenderTexture(descriptor);
+   r.phase=phase+5;Need(rt!=null);
+   r.phase=phase+6;Need(rt.Create());
+   r.phase=phase+7;Need(rt.IsCreated());
+   r.phase=phase+8;Need(rt.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat);
+   r.phase=phase+9;Need(rt.width==w&&rt.height==h&&rt.antiAliasing==1&&!rt.sRGB&&!rt.useMipMap&&rt.depth==0);
+   r.exactFloatTargets++;
    r.phase=phase+1;cmd=new CommandBuffer();cmd.SetRenderTarget(rt);cmd.SetViewport(new Rect(0,0,w,h));cmd.ClearRenderTarget(false,true,new Color(-9,-9,-9,-9));
    cmd.DrawProcedural(Matrix4x4.identity,m,pass,MeshTopology.Triangles,3,1);
    Graphics.ExecuteCommandBuffer(cmd);
-   r.phase=phase+2;RenderTexture.active=rt;read=new Texture2D(w,h,TextureFormat.RGBAFloat,false,true);
+   r.phase=phase+2;RenderTexture.active=rt;read=new Texture2D(w,h,TextureFormat.RGBAFloat,false,true);Need(read!=null&&read.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat&&read.width==w&&read.height==h);
    r.phase=phase+3;read.ReadPixels(new Rect(0,0,w,h),0,0,false);read.Apply(false,false);
    r.phase=phase+4;var data=read.GetRawTextureData<byte>();Need(data.Length==w*h*16&&!File.Exists(dst));File.WriteAllBytes(dst,data.ToArray());
-  }finally{RenderTexture.active=previous;if(cmd!=null)cmd.Release();if(read!=null)UnityEngine.Object.DestroyImmediate(read);RenderTexture.ReleaseTemporary(rt);}
+  }finally{RenderTexture.active=previous;if(cmd!=null)cmd.Release();if(read!=null)UnityEngine.Object.DestroyImmediate(read);if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}}
  }
  public static void Run(){
   string root=Path.GetFullPath(Path.Combine(Application.dataPath,"..")),priv=P(root,"GTPrivate");
@@ -98,7 +109,7 @@ public static class P05Route0SourceBinding {
     }finally{UnityEngine.Object.DestroyImmediate(control);}
     r.phase=b+80;row.assetsUnchanged=hashes.SequenceEqual(paths.Select(x=>Hash(P(root,x))))&&MatExact(m,sh,t,a,q);Need(row.assetsUnchanged&&!ShaderUtil.ShaderHasError(sh));
    }
-   r.phase=0;r.complete=true;code=0;
+   r.phase=450;Need(r.exactFloatTargets==15);r.phase=0;r.complete=true;code=0;
   }catch(Exception e){r.failureKind=e.GetType().Name;Debug.LogError("GT_P05_ROUTE0_BINDING_EDITOR_BLOCKED phase="+r.phase+" type="+r.failureKind);}
   finally{try{File.WriteAllText(P(priv,"result.json"),JsonUtility.ToJson(r,true));}catch{code=2;}EditorApplication.Exit(code);}
  }

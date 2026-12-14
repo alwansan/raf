@@ -101,7 +101,7 @@ def verify(a):
     prior=previous();root=a.project;p=root/"GTPrivate";c=json.loads((p/"input.json").read_text());r=json.loads((p/"result.json").read_text())
     expected={"Assets/Editor/"+EDITOR.name,SHADER,"GTPrivate/input.json",*("GTPrivate/t%d.raw"%i for i in range(3))}
     state=json.loads((p/"input-state.json").read_text());need(set(state)==expected and all(native.sha((root/k).read_bytes())==v for k,v in state.items()),"input_drift")
-    need((root/SHADER).read_text()==shader_text(c["textureName"],c["floatName"],c["stName"]) and c["runId"]==r["runId"]==a.run_id and r["unityVersion"]=="2021.3.45f2" and r["phase"]==0 and all(r[k] is True for k in ("complete","privateGuard","softwareVulkan","linear")),"editor_result")
+    need((root/SHADER).read_text()==shader_text(c["textureName"],c["floatName"],c["stName"]) and c["runId"]==r["runId"]==a.run_id and r["unityVersion"]=="2021.3.45f2" and r["phase"]==0 and r["exactFloatTargets"]==15 and all(r[k] is True for k in ("complete","privateGuard","softwareVulkan","linear")),"editor_result")
     marker=a.guard/"editor-output-private";driver=a.guard/"unity-driver.tsv";need(marker.is_file() and marker.read_text().strip()==a.run_id and driver.is_file() and len(driver.read_text().splitlines())==3,"private_guard")
     need([x["ordinal"] for x in c["items"]]==[x["ordinal"] for x in r["rows"]]==list(range(3)),"population")
     shader_meta=yaml.load((root/(SHADER+".meta")).read_text(),Loader=native.UniqueLoader);need(shader_meta["guid"]==r["shaderGuid"] and "ShaderImporter" in shader_meta and r["shaderLocal"]>0,"shader_identity")
@@ -125,14 +125,14 @@ def verify(a):
         alpha=alpha_compare(raw,(p/("alpha%d.bin"%i)).read_bytes())
         rows.append(dict(ordinal=i,independent_native_yaml_exact=True,material_texenv_scalar_yaml_exact=True,source_readability_exact=True,asset_and_meta_unchanged=True,source_st_gpu_exact=st,source_scalar_gpu_exact=scalar,perturbed_st_gpu_exact=control_st,perturbed_scalar_gpu_exact=control_float,alpha=alpha))
     passed=all(all(x[k] for k in ("source_st_gpu_exact","source_scalar_gpu_exact","perturbed_st_gpu_exact","perturbed_scalar_gpu_exact")) and x["alpha"]["within_tolerance"] for x in rows)
-    return dict(status="OBSERVED_P05_ROUTE0_SOURCE_BINDING",prior_run=49377814903,unity_version=r["unityVersion"],software_vulkan_editor=True,authored_shell_only=True,material_count=3,texture_count=3,source_bytes=196608,source_texels=196608,alpha_tolerance_lsb=3,rows=rows,all_source_binding_witnesses_pass=passed,original_shader_execution_verified=False,original_export_guid_verified=False,original_runtime_binding_verified=False,actual_discard_cause_verified=False,source_identifiers_published=False,source_payloads_published=False,original_pixels_published=False,production=False,game=False,device=False,XAPK=False)
+    return dict(status="OBSERVED_P05_ROUTE0_SOURCE_BINDING",prior_run=49377814903,unity_version=r["unityVersion"],software_vulkan_editor=True,exact_float_targets_created=15,authored_shell_only=True,material_count=3,texture_count=3,source_bytes=196608,source_texels=196608,alpha_tolerance_lsb=3,rows=rows,all_source_binding_witnesses_pass=passed,original_shader_execution_verified=False,original_export_guid_verified=False,original_runtime_binding_verified=False,actual_discard_cause_verified=False,source_identifiers_published=False,source_payloads_published=False,original_pixels_published=False,production=False,game=False,device=False,XAPK=False)
 
 # Strict count-only diagnostics for a failed isolated editor run. Never emit
 # exception messages, source names, shader text, values, paths, or raw logs.
 SAFE_EXCEPTIONS={"InvalidOperationException","NullReferenceException","ArgumentException","ArgumentNullException","ArgumentOutOfRangeException","IOException","UnauthorizedAccessException","UnityException","FileNotFoundException","IndexOutOfRangeException","NotSupportedException","MissingReferenceException","InvalidCastException","OverflowException"}
-PHASES={0,1,*range(101,110)}
+PHASES={0,1,450,*range(101,110)}
 for b in (200,300,400):
-    PHASES.update(b+i for i in (*range(19),*range(20,25),*range(30,35),*range(40,45),50,*range(60,65),*range(70,75),80))
+    PHASES.update(b+i for i in (*range(19),*range(20,50),50,*range(60,80),80))
 def classify_failure(result,log,run_id,guard,readbacks):
     valid=type(result) is dict and result.get("runId")==run_id and result.get("unityVersion")=="2021.3.45f2" and type(result.get("phase")) is int and result["phase"] in PHASES
     # A marker before runId initialization is useful but not a trusted result.
@@ -144,6 +144,8 @@ def classify_failure(result,log,run_id,guard,readbacks):
     rows=result.get("rows") if valid else None
     counts={k:sum(type(r) is dict and r.get(k) is True for r in rows) if type(rows) is list and len(rows)<=3 else 0 for k in flags}
     phase=result["phase"] if valid else None
+    target_count=result.get("exactFloatTargets") if valid else None
+    target_count=target_count if type(target_count) is int and 0<=target_count<=15 else None
     kind=result.get("failureKind") if valid else None
     if kind is not None:kind=kind if type(kind) is str and kind in SAFE_EXCEPTIONS else "other"
     return dict(status="OBSERVED_P05_ROUTE0_SOURCE_BINDING_FAILURE_DIAGNOSTIC",guard_run_exact=guard is True,
@@ -151,7 +153,7 @@ def classify_failure(result,log,run_id,guard,readbacks):
         marker_count=min(64,len(observed)),marker_phase=observed[-1][0] if observed else None,
         marker_exception_class=observed[-1][1] if observed else None,
         csharp_compiler_error_codes=code,shader_error_lines=shader_errors,
-        completed_editor_row_flags=counts,complete_result=bool(valid and result.get("complete") is True),
+        completed_editor_row_flags=counts,exact_float_targets_created=target_count,complete_result=bool(valid and result.get("complete") is True),
         readbacks_present=sum(x>0 for x in readbacks),readbacks_exact_extent=sum(x==n for x,n in zip(readbacks,[16,16,1048576,16,16]*3,strict=True)),
         readbacks_expected=15,original_identifiers_published=False,source_payloads_published=False,actual_gpu_binding_verified=False)
 def diagnostic(a):
@@ -184,12 +186,12 @@ def selftest():
     raw=(bytes([127,0])+bytes(6)+struct.pack("<HHI",0xf800,0,0))*4096
     vals=struct.pack("<4f",*[127/255]*4)*65536
     need(alpha_compare(raw,vals)["within_tolerance"] and not alpha_compare(raw,bytes(len(vals)))["within_tolerance"],"alpha_control")
-    result=dict(runId="fixture",unityVersion="2021.3.45f2",phase=223,failureKind="InvalidOperationException",rows=[dict(rawReloadExact=True),None,None],complete=False)
+    result=dict(runId="fixture",unityVersion="2021.3.45f2",phase=223,failureKind="InvalidOperationException",exactFloatTargets=1,rows=[dict(rawReloadExact=True),None,None],complete=False)
     log='GT_P05_ROUTE0_BINDING_EDITOR_BLOCKED phase=223 type=InvalidOperationException\nsecret_source_path error CS1234\nShader error in secret_source_identifier\n'
     q=classify_failure(result,log,"fixture",True,[16,0,0,0,0]*3)
-    need(q["result_identity_exact"] and q["phase"]==223 and q["marker_phase"]==223 and q["csharp_compiler_error_codes"]==["CS1234"] and q["shader_error_lines"]==1 and q["completed_editor_row_flags"]["rawReloadExact"]==1 and q["readbacks_exact_extent"]==3 and "secret_source" not in json.dumps(q),"failure_classifier_positive")
+    need(q["result_identity_exact"] and q["phase"]==223 and q["marker_phase"]==223 and q["csharp_compiler_error_codes"]==["CS1234"] and q["shader_error_lines"]==1 and q["completed_editor_row_flags"]["rawReloadExact"]==1 and q["exact_float_targets_created"]==1 and q["readbacks_exact_extent"]==3 and "secret_source" not in json.dumps(q),"failure_classifier_positive")
     q=classify_failure(dict(result,runId="stale",failureKind="secret_source"),"GT_P05_ROUTE0_BINDING_EDITOR_BLOCKED phase=999 type=secret_source","fixture",False,[0]*15)
-    need(not q["result_identity_exact"] and q["phase"] is None and q["marker_phase"] is None and "secret_source" not in json.dumps(q),"failure_classifier_negative")
+    need(not q["result_identity_exact"] and q["phase"] is None and q["marker_phase"] is None and q["exact_float_targets_created"] is None and "secret_source" not in json.dumps(q),"failure_classifier_negative")
     print("GT_P05_ROUTE0_SOURCE_BINDING_CONTROLS_PASS")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("selftest","stage","verify","diagnose"))
