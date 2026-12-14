@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_RANK20_COMPLETE_SAVED_MATERIAL",
+  "base": "efb50a61e9ac74cdd651c6e8a6ea08ef462809e3",
+  "script": "scripts/gt_p05_rank18_rank20_complete_saved_material.py",
+  "script_blob": "9261eba9438e077d656acea97dc64642ba140497",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank18Rank20CompleteSavedMaterial.cs",
+  "editor_blob": "6feeba1ca9304a90a4c4d2c3b04318e977f8b07c",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-rank20-complete-saved-material.yml",
+  "workflow_blob": "4cf10209d8a9dc55285a0528d4e9f964adddc2bd",
+  "pins": 220,
+  "prior_candidate_texenv_run": 49306259528,
+  "prior_candidate_texenv_receipt_blob": "4153ddd0452bf6c1fdfed29fd0a365e5b2f1bddc",
+  "prior_property_runs": [
+    49220098803,
+    49223785165
+  ],
+  "prior_saved_serialization_helper_blob": "9d6527ae120658d61789c18ca3f529aabd822cc4",
+  "scope": "Two uniquely selected original Materials, scene weights [1,0], all-owner weights [1,4]. Exact prior property join and same source saved container/keyword tree, exact TexEnv replay; 41 floats/6 colors/47 saved numeric entries/65 binary32 lanes including 12 declared (21 lanes) and 35 undeclared (44 lanes), 6 explicit empty keyword/pass lanes. Material API declared values and full SerializedObject before save/after reload, independent YAML, preserve five slots, four native textures and 20 UV components. No runtime effect claim for undeclared entries, variant execution or original GUID restoration. No full export/player; CI required.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
