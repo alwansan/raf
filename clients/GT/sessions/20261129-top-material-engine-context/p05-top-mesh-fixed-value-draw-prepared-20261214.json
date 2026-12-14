@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TOP_MESH_FIXED_VALUE_DRAW",
+  "base": "a81832c686e33e15c8247e06c868a64b69ab1b6c",
+  "prior_preflight_run": 49207295382,
+  "prior_preflight_receipt_blob": "65feafe17d8419ebb90e99424d3903d068c0627f",
+  "prior_negative_mesh_run": 49185852704,
+  "helper_pins": 143,
+  "expected": {
+    "fixed_routes": [
+      2,
+      5
+    ],
+    "diagnostic_shaders": 4,
+    "staged_files": 32,
+    "views": 3,
+    "backgrounds": 2,
+    "readbacks": 114
+  },
+  "scope": "One new full-export draw justified by new successful sentinel preflight. Check exact four diagnostic hashes before expensive export. Same authenticated original Mesh/Material identity, camera, light, dual clears and repeated readbacks. Compare fixed pinned original to discard bypass and diagnostic sentinel; per-pixel palette class consistency and explicit inconclusive/negative states. Linux software Vulkan editor only, not actual game or Android. No XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

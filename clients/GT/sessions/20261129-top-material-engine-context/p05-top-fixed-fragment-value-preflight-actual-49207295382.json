@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-14",
+  "head": "a81832c686e33e15c8247e06c868a64b69ab1b6c",
+  "conclusion": "success",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49207295303,
+  "plan_run": 49207295430,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "status": "ACTUAL_P05_TOP_FIXED_FRAGMENT_VALUE_PREFLIGHT",
+  "run": 49207295382,
+  "job": 151378562839,
+  "artifact": 16715397125,
+  "artifact_zip_bytes": 1139,
+  "artifact_sha256": "3c0f53379506462eca571f8ece24d03eb5b788e6e8a3ca62407d12ad3280062d",
+  "observed": {
+    "XAPK": false,
+    "actual_fragment_invocation_verified": false,
+    "actual_numeric_value_verified": false,
+    "actual_runtime_binding_verified": false,
+    "actual_visibility_verified": false,
+    "device": false,
+    "diagnostic_only": true,
+    "exact_fixed_draw_shader_replay": true,
+    "exact_pinned_stage_replay": true,
+    "focused_route_ordinals": [
+      2,
+      5
+    ],
+    "game": false,
+    "host_compiler_only": true,
+    "marker_meanings": {
+      "blue": "finite_rgb_signed_zero",
+      "cyan": "finite_rgb_nonzero",
+      "red": "any_rgba_nonfinite"
+    },
+    "prior_dependency_run": 49205990983,
+    "prior_mesh_run": 49185852704,
+    "production": false,
+    "rows": [
+      {
+        "arms": [
+          {
+            "image_samples": 7,
+            "integer_bit_classification_ops_present": false,
+            "kill": 1,
+            "kind": "pinned_original",
+            "shader_sha256": "c7c49e2863078df55a385c6b75adea7758954fabdf52d1f66badd4236757dbdd",
+            "termination": 1,
+            "vulkan11_valid": true
+          },
+          {
+            "image_samples": 7,
+            "integer_bit_classification_ops_present": false,
+            "kill": 0,
+            "kind": "pinned_discard_bypass",
+            "shader_sha256": "f3319e616279c536e6ecbaf4f465eacd29221c923fecd1c6ca081e73af71b877",
+            "termination": 0,
+            "vulkan11_valid": true
+          },
+          {
+            "image_samples": 7,
+            "integer_bit_classification_ops_present": true,
+            "kill": 0,
+            "kind": "pinned_value_sentinel",
+            "shader_sha256": "2a6ef8502e7f08c702c2e60bd70d2df75f6a0d4613a1564c81d9843f6b15c5cd",
+            "termination": 0,
+            "vulkan11_valid": true
+          }
+        ],
+        "prior_fixed_pinned_sha256": "c7c49e2863078df55a385c6b75adea7758954fabdf52d1f66badd4236757dbdd",
+        "route_ordinal": 2,
+        "single_discard_reversible_delta": true,
+        "source_output_read_by_sentinel": true,
+        "source_vertex_and_other_passes_preserved": true
+      },
+      {
+        "arms": [
+          {
+            "image_samples": 7,
+            "integer_bit_classification_ops_present": false,
+            "kill": 1,
+            "kind": "pinned_original",
+            "shader_sha256": "c1ab75866bd43fccd09d126f0b3c7fefb26b4e6b5151b53f00444bb8a65e8fa2",
+            "termination": 1,
+            "vulkan11_valid": true
+          },
+          {
+            "image_samples": 7,
+            "integer_bit_classification_ops_present": false,
+            "kill": 0,
+            "kind": "pinned_discard_bypass",
+            "shader_sha256": "83474d0021bf3bf71d1c1cfe78c0da3e1b58fc864543c900d32804564d95778b",
+            "termination": 0,
+            "vulkan11_valid": true
+          },
+          {
+            "image_samples": 7,
+            "integer_bit_classification_ops_present": true,
+            "kill": 0,
+            "kind": "pinned_value_sentinel",
+            "shader_sha256": "54a6f819fc480cf19ac516cf5fbebdd909e1a48316fc22373cc08c853450b10c",
+            "termination": 0,
+            "vulkan11_valid": true
+          }
+        ],
+        "prior_fixed_pinned_sha256": "c1ab75866bd43fccd09d126f0b3c7fefb26b4e6b5151b53f00444bb8a65e8fa2",
+        "route_ordinal": 5,
+        "single_discard_reversible_delta": true,
+        "source_output_read_by_sentinel": true,
+        "source_vertex_and_other_passes_preserved": true
+      }
+    ],
+    "status": "OBSERVED_P05_TOP_FIXED_FRAGMENT_VALUE_PREFLIGHT",
+    "unity_executed": false
+  }
+}
