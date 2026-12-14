@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK18_SCENE_GEOMETRY_SOURCE",
+  "base": "d1f9d4426ce90d7c13b20cee4ab292b71bb03cf2",
+  "prior_property_run": 49220098803,
+  "prior_uniform_run": 49338454434,
+  "prior_stack_persistence_run": 49338049817,
+  "uniform_receipt_blob": "d736f620ce845a953a29a310af4f7ae33fadb27a",
+  "stack_receipt_blob": "f0d2e11df856de7d1f145791f1a4687abf63c9ae",
+  "script": "scripts/gt_p05_rank18_scene_geometry_source.py",
+  "script_blob": "bcab076c483650a226031c455195cf156c06b28b",
+  "workflow": ".github/workflows/raft-gt-p05-rank18-scene-geometry-source.yml",
+  "workflow_blob": "a1fdf2efb4cacff277024a4f568cecbd7319cd0a",
+  "pins": 235,
+  "scope": "Authenticate exact rank18 scene Renderer and original Material slot by same property-stage replay, inspect typed GameObject component membership and MeshRenderer->MeshFilter or SkinnedMeshRenderer direct Mesh pointer, verify exact source buffer/stream range/vertex channel/index/submesh geometry using pinned ZIP2 helper. Distinguish unsupported renderer or geometry from successful join; no invented slot/submesh mapping, transform or original export/GPU/runtime equivalence. Bounded safe aggregates, no original identifiers or payload publication.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
