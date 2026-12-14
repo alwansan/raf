@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_ROUTE0_SOURCE_BINDING",
+  "base": "98459c8432111ff06f84c9d8fe063060759b6371",
+  "prior_run": 49377814903,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-texture-source-actual-49377814903.json",
+  "prior_receipt_blob": "f6894e93250035088d0d4a106aec3378fc40c5f9",
+  "script": "scripts/gt_p05_top_route0_source_binding.py",
+  "script_blob": "50e0351d5e36dc03470cb739a81a12f1be34c4fa",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-source-binding.yml",
+  "workflow_blob": "2d2c169322b040637de5aa921149f0623fa04600",
+  "editor": "android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs",
+  "editor_blob": "c5af0f8b65e01d424fe94901a55b7ff0737d75a5",
+  "pins": 278,
+  "scope": "Exact source replay, three original inline BC3 Texture2D payloads, source scalar and derived _ST property names and stored float32/UV bits. Disposable native assets with exact sampler/readability/color fields and authored two-property Material shell. Save/reload generated identities, independent YAML bytes/refs/values, Unity Linux software Vulkan procedural draws (not Blit override): source ST and scalar, explicit perturbation controls on transient Material clones, integer Load alpha for all 196608 texels compared privately to DDS oracle at 3 LSB and only identity or whole vertical flip; preserve asset/meta hashes. No source shader body, original material/export GUID, actual runtime sampling/filtering/discard/game or Android device proof. No full export/player/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

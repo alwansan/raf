@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_ROUTE0_DISCARD_TEXTURE_SOURCE_PASS",
+  "run": 49377814903,
+  "job": 151967915545,
+  "head": "98459c8432111ff06f84c9d8fe063060759b6371",
+  "conclusion": "success",
+  "artifact": 16800959996,
+  "artifact_size_bytes": 1250,
+  "artifact_digest": "sha256:3c4e9a466e9853f6931e617076b2fcf6021b9a2016a821df431a9bdb17f3bbe5",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49377814470,
+  "plan_run": 49377814570,
+  "observed": {
+    "XAPK": false,
+    "actual_android_import_verified": false,
+    "actual_runtime_uniform_binding_verified": false,
+    "actual_sample_component_or_kill_cause_verified": false,
+    "all_three_bound_pointers_verified": true,
+    "all_three_static_payloads_verified": true,
+    "device": false,
+    "distinct_saved_float32_values": 1,
+    "distinct_saved_uv_transforms": 1,
+    "distinct_targets": [
+      {
+        "content": {
+          "alpha_class_counts": [
+            {
+              "full_alpha": 750,
+              "intermediate_alpha": 9543,
+              "level": 0,
+              "texels": 65536,
+              "zero_alpha": 55243
+            }
+          ],
+          "mip_observation": {
+            "complete_image_size_state": "exact",
+            "decoded_lower_mips": 0,
+            "decoded_mips": 1,
+            "format": 12,
+            "height": 256,
+            "levels": [
+              {
+                "bytes": 65536,
+                "dds_decode_verified": true,
+                "height": 256,
+                "independent_range_digest_equal": true,
+                "level": 0,
+                "nonconstant": true,
+                "width": 256
+              }
+            ],
+            "mips": 1,
+            "nonconstant_mips": 1,
+            "payload_bytes": 65536,
+            "width": 256
+          },
+          "state": "decoded_bc_chain"
+        },
+        "ordinal": 0,
+        "payload_bytes": 65536,
+        "payload_state": "inline_original_bytes_verified",
+        "texture_class": "Texture2D"
+      },
+      {
+        "content": {
+          "alpha_class_counts": [
+            {
+              "full_alpha": 10257,
+              "intermediate_alpha": 4876,
+              "level": 0,
+              "texels": 65536,
+              "zero_alpha": 50403
+            }
+          ],
+          "mip_observation": {
+            "complete_image_size_state": "exact",
+            "decoded_lower_mips": 0,
+            "decoded_mips": 1,
+            "format": 12,
+            "height": 256,
+            "levels": [
+              {
+                "bytes": 65536,
+                "dds_decode_verified": true,
+                "height": 256,
+                "independent_range_digest_equal": true,
+                "level": 0,
+                "nonconstant": true,
+                "width": 256
+              }
+            ],
+            "mips": 1,
+            "nonconstant_mips": 1,
+            "payload_bytes": 65536,
+            "width": 256
+          },
+          "state": "decoded_bc_chain"
+        },
+        "ordinal": 1,
+        "payload_bytes": 65536,
+        "payload_state": "inline_original_bytes_verified",
+        "texture_class": "Texture2D"
+      },
+      {
+        "content": {
+          "alpha_class_counts": [
+            {
+              "full_alpha": 7430,
+              "intermediate_alpha": 3944,
+              "level": 0,
+              "texels": 65536,
+              "zero_alpha": 54162
+            }
+          ],
+          "mip_observation": {
+            "complete_image_size_state": "exact",
+            "decoded_lower_mips": 0,
+            "decoded_mips": 1,
+            "format": 12,
+            "height": 256,
+            "levels": [
+              {
+                "bytes": 65536,
+                "dds_decode_verified": true,
+                "height": 256,
+                "independent_range_digest_equal": true,
+                "level": 0,
+                "nonconstant": true,
+                "width": 256
+              }
+            ],
+            "mips": 1,
+            "nonconstant_mips": 1,
+            "payload_bytes": 65536,
+            "width": 256
+          },
+          "state": "decoded_bc_chain"
+        },
+        "ordinal": 2,
+        "payload_bytes": 65536,
+        "payload_state": "inline_original_bytes_verified",
+        "texture_class": "Texture2D"
+      }
+    ],
+    "distinct_verified_payload_bytes": 196608,
+    "distinct_verified_payloads": 3,
+    "exact_prior_material_join_replay": true,
+    "game": false,
+    "materials": [
+      {
+        "all_owner_slots": 3542,
+        "pointer_state": "verified_local",
+        "scene_slots": 3541,
+        "target_ordinal": 0,
+        "unsaved_uniform_name_relation": "sampled_texture_scale_offset",
+        "uv_components": 4,
+        "uv_identity": true
+      },
+      {
+        "all_owner_slots": 3548,
+        "pointer_state": "verified_local",
+        "scene_slots": 3547,
+        "target_ordinal": 1,
+        "unsaved_uniform_name_relation": "sampled_texture_scale_offset",
+        "uv_components": 4,
+        "uv_identity": true
+      },
+      {
+        "all_owner_slots": 3634,
+        "pointer_state": "verified_local",
+        "scene_slots": 3633,
+        "target_ordinal": 2,
+        "unsaved_uniform_name_relation": "sampled_texture_scale_offset",
+        "uv_components": 4,
+        "uv_identity": true
+      }
+    ],
+    "numeric_uniform_values_published": false,
+    "one_payload_proof_per_target": true,
+    "original_pixels_published": false,
+    "prior_join_run": 49376037164,
+    "prior_values_run": 49094044349,
+    "production": false,
+    "saved_float_shape": {
+      "array_size": 0,
+      "buffer_name_class": "globals",
+      "columns": 1,
+      "matrix": false,
+      "rows": 1
+    },
+    "source_identifiers_published": false,
+    "source_only": true,
+    "source_payloads_published": false,
+    "source_stream_files": 0,
+    "source_stream_provider_bytes_verified": 0,
+    "status": "OBSERVED_P05_TOP_ROUTE0_DISCARD_TEXTURE_SOURCE",
+    "unsaved_uniform_shape": {
+      "array_size": 0,
+      "buffer_name_class": "globals",
+      "columns": 4,
+      "matrix": false,
+      "rows": 1
+    },
+    "verified_payload_slot_bytes": 196608,
+    "verified_payload_slots": 3,
+    "verified_pointer_slots": 3
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
