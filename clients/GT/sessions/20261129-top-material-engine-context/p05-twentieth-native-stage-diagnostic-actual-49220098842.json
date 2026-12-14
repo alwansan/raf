@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_RANK20_NATIVE_STAGE_DIAGNOSTIC_PROPERTY_SERIALIZER_BLOCKED",
+  "run": 49220098842,
+  "job": 151419509686,
+  "head": "0583090d98a9d1c2ca1c24d2bb0e81f69355a84f",
+  "artifact": 16720706225,
+  "artifact_size_bytes": 693,
+  "artifact_digest": "sha256:32261d71e9d80fe4956da55237114cf48514f3bbac6cacd6cd70e28fb820626a",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49220098782,
+  "plan_run": 49220098793,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "callback_phases": [
+      "audit_callback_entered"
+    ],
+    "candidate_stage_ready": false,
+    "device": false,
+    "errors": [
+      {
+        "boundary": "audit_capture",
+        "code": "unclassified",
+        "frames": [
+          {
+            "line": 90,
+            "module": "gt_p05_twentieth_native_stage_diagnostic.py"
+          },
+          {
+            "line": 120,
+            "module": "gt_p05_twentieth_weighted_residual_native_original_name.py"
+          },
+          {
+            "line": 113,
+            "module": "gt_p05_twentieth_weighted_residual_native_original_name.py"
+          },
+          {
+            "line": 81,
+            "module": "gt_original_921_keyword_routes.py"
+          }
+        ],
+        "type": "PrivateContractError"
+      }
+    ],
+    "game": false,
+    "prior_blocked_run": 49218779557,
+    "production": false,
+    "public_mask_observations": [],
+    "route_body_observations": [
+      {
+        "completed": true,
+        "route_body_ordinal": 0
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 1
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 2
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 3
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 4
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 5
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 6
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 7
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 8
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 9
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 10
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 11
+      },
+      {
+        "completed": true,
+        "route_body_ordinal": 12
+      }
+    ],
+    "source_only": true,
+    "stage": null,
+    "status": "OBSERVED_P05_RANK20_NATIVE_STAGE_DIAGNOSTIC",
+    "unity_executed": false
+  }
+}

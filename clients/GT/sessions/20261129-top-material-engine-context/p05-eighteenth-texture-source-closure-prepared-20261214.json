@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_EIGHTEENTH_TEXTURE_SOURCE_CLOSURE",
+  "base": "0583090d98a9d1c2ca1c24d2bb0e81f69355a84f",
+  "script": "scripts/gt_p05_eighteenth_texture_source_closure.py",
+  "script_blob": "6273e779afbafd6019b3b1243a5006c42b0f4e20",
+  "workflow": ".github/workflows/raft-gt-p05-eighteenth-texture-source-closure.yml",
+  "pins": 156,
+  "prior_property_run": 49220098803,
+  "source_materials": 1,
+  "source_texture_slots": 4,
+  "source_bound": 3,
+  "source_null": 1,
+  "source_payload_budget_per_slot": 67108864,
+  "additional_stream_file_budget": 268435456,
+  "scope": "Exact previous property join replay; resolve original texture pointers and classes in authenticated owners, reconcile per-slot texture/sampler records, verify inline or exact manifest path stream range payload only. Unproved paths or budget limits remain blocked. No same-export GUID, Android binding or render proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

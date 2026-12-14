@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_TWENTIETH_NATIVE_PROPERTY_CONTRACT_REPAIR",
+  "base": "0583090d98a9d1c2ca1c24d2bb0e81f69355a84f",
+  "script": "scripts/gt_p05_twentieth_native_property_contract_repair.py",
+  "script_blob": "071305ec5798120a401b84b8eb387b2c93d38ad9",
+  "workflow": ".github/workflows/raft-gt-p05-twentieth-native-property-contract-repair.yml",
+  "pins": 107,
+  "prior_diagnostic_run": 49220098842,
+  "prior_blocked_run": 49218779557,
+  "expected_routes": [
+    8,
+    5
+  ],
+  "expected_route_stage_comparisons": 26,
+  "scope": "Reproduce actual private property serializer failure, only opt in to existing supported original flag/drawer serializer if category PROPERTY_FLAGS_OR_ATTRIBUTES and source flag/type guards agree. Require exact property fragment and name/type/default parity in both arms; original public masks determine ForwardAdd pragma. If different category or unsupported property, fail closed. No source attribute removal, production or visual proof.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
