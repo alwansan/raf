@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_RANK17_INVALID_KEYWORD_PERSISTENCE",
+  "base": "e4d013247de5df7ad7f99126d6ab326717951072",
+  "script": "scripts/gt_p05_rank17_invalid_keyword_persistence.py",
+  "script_blob": "f51d120cf061aecd7b04689f00ba0df27ff14ee0",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank17InvalidKeywordPersistence.cs",
+  "editor_blob": "0e1c15dbfa708633cd1eceb234a5a14754b40373",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-invalid-keyword-persistence.yml",
+  "workflow_blob": "bde7379adc5f37b2bb64f53f3677538e010751c2",
+  "pins": 245,
+  "prior_metadata_persistence_run": 49403835713,
+  "prior_metadata_persistence_receipt_blob": "d6c6d00c457be082a33f4f975b4e0752dc8f4871",
+  "scope": "Exact same private source Material tree, capture two original distinct invalid keyword names shared by both Materials (4 entries). Write only m_InvalidKeywords via SerializedObject, never call keyword activation APIs. Require exact separate 0 valid/2 invalid/0 disabled buckets per Material before save and after import, zero enabled candidate keywords, independent exact source-name YAML comparison; reject name mutation, promotion, duplicate and disabled-pass mutation. Preserve all previous 59 numeric entries/71 lanes/10 metadata fields/12 TexEnv/48 UV/5 native targets/57 mips and identity gates. No actual original variant execution, original GUID, texture-stack contents, production/game/device/XAPK. No full export/player.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
