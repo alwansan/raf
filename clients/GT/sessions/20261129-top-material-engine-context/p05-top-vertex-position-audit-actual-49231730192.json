@@ -1,0 +1,993 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_TOP_VERTEX_POSITION_AUDIT_PASS",
+  "run": 49231730192,
+  "job": 151456979498,
+  "head": "5089238b326d105cae2cb0fd743e72594a98cfdd",
+  "artifact": 16726200277,
+  "artifact_size_bytes": 1518,
+  "artifact_digest": "sha256:f6523d82fb83a50b9495ce68e9c8dfe6098b8343175111e870a2bfe9adc21894",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "conclusion": "success",
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49231730086,
+  "plan_run": 49231730299,
+  "actual_observed": true,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "observed": {
+    "XAPK": false,
+    "actual_clip_values_verified": false,
+    "actual_route_execution_verified": false,
+    "actual_uniform_binding_verified": false,
+    "actual_visibility_verified": false,
+    "authored_matrix_fixture": {
+      "ambiguous_memory_writes": 0,
+      "direct_position_stores": 1,
+      "entry_blocks": 1,
+      "entry_only": true,
+      "position_ancestry": {
+        "descriptor_roots": 1,
+        "descriptor_roots_by_storage": {
+          "Uniform": 1
+        },
+        "descriptor_roots_with_set_binding": 1,
+        "distinct_set_binding_pairs": 1,
+        "input_roots": 1,
+        "input_roots_with_location": 1,
+        "operation_counts": {
+          "OpAccessChain": 1,
+          "OpConstant": 1,
+          "OpLoad": 2,
+          "OpVariable": 2,
+          "OpVectorTimesMatrix": 1
+        },
+        "set_binding_collision_groups": 0,
+        "ssa_nodes": 7,
+        "storage_classes": [
+          "Input",
+          "Uniform"
+        ],
+        "undef_nodes": 0,
+        "unresolved_boundaries": []
+      },
+      "position_interface_float32x4": true,
+      "position_member": false,
+      "reachable_blocks": 1,
+      "reachable_calls": 0,
+      "return_with_direct_position_store": true,
+      "return_without_direct_position_store": false,
+      "syntactic_not_runtime": true
+    },
+    "device": false,
+    "dynamic_marker_route_identity_runtime_unknown": true,
+    "dynamic_rows": [
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 82,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 82,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 0
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 289,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 289,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 1
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 353,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 353,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 2
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 356,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 356,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 3
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 380,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 380,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 4
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 377,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 377,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 5
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 292,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 292,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 6
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 316,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 316,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 7
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 313,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 313,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 8
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 82,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 82,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 9
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 85,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 85,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 10
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 109,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 109,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 11
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 106,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 106,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 12
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 85,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 85,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": false,
+        "route_ordinal": 13
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 109,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 109,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 14
+      },
+      {
+        "observation": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 106,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 106,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "projected": true,
+        "route_ordinal": 15
+      }
+    ],
+    "exact_fixed_source_and_marker_hash_replay": true,
+    "focused_rows": [
+      {
+        "dynamic_module_byte_equal": true,
+        "dynamic_position_summary_equal": true,
+        "fixed": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 353,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 353,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "fixed_marker_module_equal": true,
+        "matching_dynamic": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 353,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 353,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "pinned": false,
+        "route_ordinal": 2
+      },
+      {
+        "dynamic_module_byte_equal": true,
+        "dynamic_position_summary_equal": true,
+        "fixed": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 353,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 353,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "fixed_marker_module_equal": true,
+        "matching_dynamic": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 353,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 353,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "pinned": true,
+        "route_ordinal": 2
+      },
+      {
+        "dynamic_module_byte_equal": true,
+        "dynamic_position_summary_equal": true,
+        "fixed": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 377,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 377,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "fixed_marker_module_equal": true,
+        "matching_dynamic": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 377,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 377,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "pinned": false,
+        "route_ordinal": 5
+      },
+      {
+        "dynamic_module_byte_equal": true,
+        "dynamic_position_summary_equal": true,
+        "fixed": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 377,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 377,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "fixed_marker_module_equal": true,
+        "matching_dynamic": {
+          "ambiguous_memory_writes": 0,
+          "direct_position_stores": 1,
+          "entry_blocks": 377,
+          "entry_only": true,
+          "position_ancestry": {
+            "descriptor_roots": 0,
+            "descriptor_roots_by_storage": {},
+            "descriptor_roots_with_set_binding": 0,
+            "distinct_set_binding_pairs": 0,
+            "input_roots": 0,
+            "input_roots_with_location": 0,
+            "operation_counts": {
+              "OpLoad": 1,
+              "OpVariable": 1
+            },
+            "set_binding_collision_groups": 0,
+            "ssa_nodes": 2,
+            "storage_classes": [
+              "Private"
+            ],
+            "undef_nodes": 0,
+            "unresolved_boundaries": [
+              "memory_value"
+            ]
+          },
+          "position_interface_float32x4": true,
+          "position_member": false,
+          "reachable_blocks": 377,
+          "reachable_calls": 0,
+          "return_with_direct_position_store": true,
+          "return_without_direct_position_store": false,
+          "syntactic_not_runtime": true
+        },
+        "pinned": true,
+        "route_ordinal": 5
+      }
+    ],
+    "game": false,
+    "host_vulkan11": true,
+    "prior_negative_run": 49226461168,
+    "production": false,
+    "reference_unity_module_not_compiled": true,
+    "reference_unity_source_authenticated": true,
+    "source_marker_positive_control_prior_only": true,
+    "source_routes": 16,
+    "status": "OBSERVED_P05_TOP_VERTEX_POSITION_AUDIT",
+    "unity_executed": false
+  }
+}
