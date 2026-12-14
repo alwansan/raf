@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-14",
+  "status": "PREPARED_P05_RANK17_CANDIDATE_TEXENV_BINDING",
+  "base": "19257e13e8457a1f6647a5a7d66fd7a0415e40be",
+  "prior_texenv_run": 49365332886,
+  "prior_candidate_run": 49202455065,
+  "prior_native_gpu_run": 49363252922,
+  "script": "scripts/gt_p05_rank17_candidate_texenv_binding.py",
+  "script_blob": "8c6571d8dcf43b67b96670d7777e2d807adf4a47",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-candidate-texenv-binding.yml",
+  "workflow_blob": "c611fe3997b8118630f8363604b410e75135bd99",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank17CandidateTexEnvBinding.cs",
+  "editor_blob": "af4845774c98d279db9a2208ffa0c0918e3e8d1a",
+  "pins": 231,
+  "scope": "Advance beyond previously proven authored TexEnv shell by replaying exact original-name source-derived shader candidate from 49202455065 and independently verifying its candidate and control digests. Two disposable Materials, six original texture names, 12 slots (7 local bound/5 null), five native texture assets, 48 source UV components, 57 mips and 22413432 exact original bytes. Require editor support, four passes, eleven properties, six Texture2D and five Float/Range as strict candidate-admission predicates, exact API/YAML pointers and UVs before save/after reload and unchanged texture/meta. Preserve known source/native GPU/readability proofs; compare prior shell stage marker and bounded final receipt. No source shader pass execution, numeric/keyword restoration, original export GUID or full player/device/game/XAPK. Independent workflow; no cancellation/duplicate of active Rank1 source-bound survival.",
+  "rank1_observation": {
+    "run": 49390403334,
+    "job": 152012748403,
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 11,
+    "active_step": 12,
+    "failed_steps": []
+  },
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
