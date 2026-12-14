@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_RANK17_MATERIAL_METADATA_PERSISTENCE",
+  "base": "20b6bbe70cdc0ebf4d29554e1d14ae1d3fbce324",
+  "script": "scripts/gt_p05_rank17_material_metadata_persistence.py",
+  "script_blob": "5f4dc8da6710a0cad8351c7d29aa52ad2ec0ee4e",
+  "editor": "android-port/Experiments/GT/Editor/P05Rank17MaterialMetadataPersistence.cs",
+  "editor_blob": "9f713131f29301c6b88ee26c1a90f307a9e90ec8",
+  "workflow": ".github/workflows/raft-gt-p05-rank17-material-metadata-persistence.yml",
+  "workflow_blob": "06d161f3c9bc46992d5383d2b892c608640e05b4",
+  "pins": 242,
+  "prior_metadata_run": 49401991692,
+  "prior_metadata_receipt_blob": "7c9e2e7a34ceb15843dbf0bb38e083786b773f33",
+  "prior_complete_saved_run": 49395833897,
+  "scope": "Same two exact source-derived original-name shader candidates; capture admitted private metadata from the same original saved-property iteration. Verify four source scalar fields per Material with exact API/SerializedObject before save and after reload, independent YAML ten fields including two raw default queue sentinels and two empty override maps. Retain all prior 59 numeric entries/71 binary32 lanes/10 declared API bits/12 TexEnv/48 UV/5 native textures/57 mips and candidate identity. No write of the four original invalid keyword entries; keyword persistence and runtime variant selection remain separate. Texture stack contents, original export GUID, game/device/production/XAPK unproven. No full export/player.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
