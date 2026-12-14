@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-14",
+  "status": "ACTUAL_P05_SIXTEENTH_NATIVE_ORIGINAL_NAME_COMPILE_NEGATIVE",
+  "run": 49194581779,
+  "job": 151337418698,
+  "head": "31dc27c258e71de44cab715239d691a6d0971a38",
+  "conclusion": "success",
+  "artifact": 16709279178,
+  "artifact_zip_bytes": 1746,
+  "artifact_sha256": "ddfa9573479ddf30d1eefd6b4ca9715a8bd0c0d4da2f430ab1b31401e7ccac99",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_digest_locally_verified": false,
+  "artifact_crc_verified": false,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49194581356,
+  "plan_run": 49194581340,
+  "observed": {
+    "XAPK": false,
+    "android_vulkan_only": true,
+    "arms": [
+      {
+        "arm": 0,
+        "checkpoint": "check",
+        "compiled": false,
+        "errors": 1
+      },
+      {
+        "arm": 1,
+        "checkpoint": "check",
+        "compiled": false,
+        "errors": 1
+      }
+    ],
+    "both_full_exact": false,
+    "common_route_stage_entries": 0,
+    "device": false,
+    "different_debug_stripped_module_sets": 0,
+    "equal_debug_stripped_module_sets": 0,
+    "game": false,
+    "original_materials_staged": false,
+    "original_name_compile_verified": false,
+    "original_runtime_keyword_mapping_verified": false,
+    "original_stage_sharing_verified": false,
+    "per_pass_module_parity": [
+      {
+        "common": 0,
+        "equal": 0,
+        "pass_ordinal": 0
+      }
+    ],
+    "production": false,
+    "same_export_guid_verified": false,
+    "single_untagged_pass_module_parity": false,
+    "source_stage": {
+      "XAPK": false,
+      "device": false,
+      "exact_source_translation_route_replay": true,
+      "expected_routes": [
+        1
+      ],
+      "game": false,
+      "host_entrypoints": 2,
+      "name_only_control_same_source_bodies": true,
+      "named_reflected_offsets": 45,
+      "native_pass_count": 1,
+      "no_variant_pragmas": true,
+      "original_source_name_verified": true,
+      "prior_named_pairs_run": 49193344206,
+      "production": false,
+      "request_sha256": "e52e79ceca435cf7d4a7975733b61b20f590d41df1cf21a605091c9f4f7501de",
+      "shader_sha256": [
+        "1b5dcf22eec93b0628b1d38f60e2bb2db1da84c36496080418509832f8abe402",
+        "79333156c40ba6a28670e26bc3327683155b5b5ee03141fdd572874e824f7903"
+      ],
+      "source_empty_keyword_route": true,
+      "source_exact_pairs": 1,
+      "source_projected_pairs": 0,
+      "source_properties": 0,
+      "source_stage_slots": 2,
+      "source_unique_programs": 2,
+      "status": "STAGED_P05_SIXTEENTH_NATIVE_ORIGINAL_NAME"
+    },
+    "status": "OBSERVED_P05_SIXTEENTH_NATIVE_ORIGINAL_NAME",
+    "unity_version": "2021.3.45f2"
+  },
+  "actual_observed": true,
+  "actual_candidate_compilation_pass": false,
+  "diagnostic": {
+    "compiler": "Unity Vulkan explicit use_dxc",
+    "entry": "gt_fs_main",
+    "failure": "generated SPIR-V is invalid: Expected Coordinate to be float scalar or vector",
+    "matching_log_occurrences": 3,
+    "affected_arms": 2,
+    "exact_failing_instruction_unverified": true
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
