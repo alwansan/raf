@@ -1,0 +1,185 @@
+{
+  "run_id": 49302733455,
+  "job_id": 151699019506,
+  "head_sha": "0702d527bfdf114e158eee9e877b22013d70e7af",
+  "workflow_blob": "a9f6cc26c52e6e88032129ff83d67a86caf6cd62",
+  "conclusion": "success",
+  "main_steps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "conclusion": "success"
+    }
+  ],
+  "census": {
+    "all_binding_paths_recovered": false,
+    "lexical_path_categories_only": true,
+    "live_action_asset_identity_verified": false,
+    "live_input_repair_verified": false,
+    "method_referenced_user_strings_only": true,
+    "original_dll_executed": false,
+    "original_game_assembly": {
+      "click": {
+        "actions": 0,
+        "bindings": 0,
+        "composite_or_part": 0,
+        "group_bearing": 0,
+        "path_categories": {
+          "EMPTY": 0,
+          "GAMEPAD": 0,
+          "KEYBOARD": 0,
+          "MOUSE": 0,
+          "OTHER_LAYOUT": 0,
+          "OTHER_PATH": 0,
+          "PEN": 0,
+          "POINTER_OTHER": 0,
+          "POINTER_TOP_LEVEL": 0,
+          "TOUCH_OTHER": 0,
+          "TOUCH_PRIMARY": 0,
+          "TOUCH_TOP_LEVEL": 0,
+          "TOUCH_WILDCARD": 0
+        }
+      },
+      "conventional_pair_maps_with_two_bindings_each": 0,
+      "conventional_point_click_maps": 0,
+      "distinct_string_handles": 4488,
+      "input_action_json_literals": 0,
+      "json_shape_candidates": 0,
+      "maps": 0,
+      "method_bodies": 19118,
+      "pair_maps_with_any_lexical_touch_or_pointer_paths": 0,
+      "pair_maps_with_zero_lexical_touch_or_pointer_paths": 0,
+      "point": {
+        "actions": 0,
+        "bindings": 0,
+        "composite_or_part": 0,
+        "group_bearing": 0,
+        "path_categories": {
+          "EMPTY": 0,
+          "GAMEPAD": 0,
+          "KEYBOARD": 0,
+          "MOUSE": 0,
+          "OTHER_LAYOUT": 0,
+          "OTHER_PATH": 0,
+          "PEN": 0,
+          "POINTER_OTHER": 0,
+          "POINTER_TOP_LEVEL": 0,
+          "TOUCH_OTHER": 0,
+          "TOUCH_PRIMARY": 0,
+          "TOUCH_TOP_LEVEL": 0,
+          "TOUCH_WILDCARD": 0
+        }
+      },
+      "string_instructions": 7246
+    },
+    "original_identifiers_or_code_exported": false,
+    "original_input_system_provider": {
+      "click": {
+        "actions": 1,
+        "bindings": 4,
+        "composite_or_part": 0,
+        "group_bearing": 4,
+        "path_categories": {
+          "EMPTY": 0,
+          "GAMEPAD": 0,
+          "KEYBOARD": 0,
+          "MOUSE": 1,
+          "OTHER_LAYOUT": 1,
+          "OTHER_PATH": 0,
+          "PEN": 1,
+          "POINTER_OTHER": 0,
+          "POINTER_TOP_LEVEL": 0,
+          "TOUCH_OTHER": 0,
+          "TOUCH_PRIMARY": 0,
+          "TOUCH_TOP_LEVEL": 0,
+          "TOUCH_WILDCARD": 1
+        }
+      },
+      "conventional_pair_maps_with_two_bindings_each": 0,
+      "conventional_point_click_maps": 1,
+      "distinct_string_handles": 1395,
+      "input_action_json_literals": 1,
+      "json_shape_candidates": 1,
+      "maps": 2,
+      "method_bodies": 5595,
+      "pair_maps_with_any_lexical_touch_or_pointer_paths": 1,
+      "pair_maps_with_zero_lexical_touch_or_pointer_paths": 0,
+      "point": {
+        "actions": 1,
+        "bindings": 3,
+        "composite_or_part": 0,
+        "group_bearing": 3,
+        "path_categories": {
+          "EMPTY": 0,
+          "GAMEPAD": 0,
+          "KEYBOARD": 0,
+          "MOUSE": 1,
+          "OTHER_LAYOUT": 0,
+          "OTHER_PATH": 0,
+          "PEN": 1,
+          "POINTER_OTHER": 0,
+          "POINTER_TOP_LEVEL": 0,
+          "TOUCH_OTHER": 0,
+          "TOUCH_PRIMARY": 0,
+          "TOUCH_TOP_LEVEL": 0,
+          "TOUCH_WILDCARD": 1
+        }
+      },
+      "string_instructions": 3375
+    },
+    "original_menu_repair_verified": false,
+    "original_sha_verified": true,
+    "run_id": "49302733455-1",
+    "serialized_scene_assets_scanned": false,
+    "status": "AUTHENTIC_ORIGINAL_STATIC_INPUT_LITERAL_CENSUS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16759353396,
+    "size_bytes": 826,
+    "digest": "sha256:f6b8e13f83a05b3ecc82e0a4b18877d30210ed27e73aa41da431a700b1d1796d",
+    "archive_opened": false
+  },
+  "cleanup_pass": true,
+  "interpretation": {
+    "original_game_method_referenced_json_shape_candidates": 0,
+    "package_default_like_pair_has_touch_wildcard_paths": true,
+    "package_pair_binding_counts_differ_from_live_observation": true,
+    "package_pair_live_identity_verified": false,
+    "serialized_scene_assets_scanned": false,
+    "live_input_repair_verified": false,
+    "original_menu_repair_verified": false,
+    "white_mesh_repair_verified": false
+  }
+}
