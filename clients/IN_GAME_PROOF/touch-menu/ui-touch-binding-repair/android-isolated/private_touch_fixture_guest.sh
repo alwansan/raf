@@ -40,7 +40,42 @@ trap finish EXIT
 test -c /dev/kvm
 sudo chmod a+rw /dev/kvm
 image='system-images;android-30;google_apis;x86_64'
-bounded sdk 600s sdkmanager "$image" platform-tools emulator 'platforms;android-30' 'build-tools;35.0.0' > "$d/sdk.log" 2>&1
+phase=sdk
+sdk="$ANDROID_HOME"
+log="$d"
+ready() {
+    test -x "$sdk/platform-tools/adb" && test -x "$sdk/emulator/emulator" &&
+    test -x "$sdk/build-tools/35.0.0/apksigner" && test -x "$sdk/build-tools/35.0.0/d8" &&
+    test -x "$sdk/build-tools/35.0.0/aapt" && test -x "$sdk/build-tools/35.0.0/zipalign" &&
+    test -s "$sdk/platforms/android-30/android.jar" &&
+    test -s "$sdk/system-images/android-30/google_apis/x86_64/system.img" &&
+    test -s "$sdk/system-images/android-30/google_apis/x86_64/package.xml"
+}
+ok=0
+for attempt in 1 2 3; do
+    rc=0
+    timeout --kill-after=10s 600s sdkmanager "$image" platform-tools emulator 'platforms;android-30' 'build-tools;35.0.0' > "$log/sdk-$attempt.log" 2>&1 || rc=$?
+    network=false; disk=false; license=false
+    grep -aiE 'timed out|connection reset|unknownhost|failed to download|HTTP[^[:alnum:]]+(429|5[0-9][0-9])' "$log/sdk-$attempt.log" >/dev/null && network=true
+    grep -aiE 'no space left|disk full|not enough space' "$log/sdk-$attempt.log" >/dev/null && disk=true
+    grep -aiE 'license.*(not accepted|not been accepted|not agreed)' "$log/sdk-$attempt.log" >/dev/null && license=true
+    present=false; if ready; then present=true; fi
+    echo "RAFT_GUEST_SDK attempt=$attempt exit=$rc files_present=$present network_signal=$network disk_signal=$disk license_signal=$license"
+    if [[ "$rc" = 0 && "$present" = true ]]; then ok=1; break; fi
+    if [[ "$disk" = true || "$license" = true ]]; then break; fi
+    if [[ "$attempt" != 3 ]]; then sleep 10; fi
+done
+test "$ok" = 1
+# Fail closed if adb cannot enumerate devices or if any device is attached.
+timeout 30s adb start-server > "$log/adb-start.log" 2>&1
+timeout 30s adb devices > "$log/adb-devices.log" 2>&1
+python3 - "$log/adb-devices.log" <<'PY'
+import sys
+from pathlib import Path
+lines = [x.strip() for x in Path(sys.argv[1]).read_text().splitlines() if x.strip()]
+assert lines == ["List of devices attached"]
+PY
+echo "RAFT_TOUCH_GUEST_SDK_READY files_present=true clean_devices=true"
 bounded signature 60s apksigner verify "$apk" > "$d/signature.log" 2>&1
 phase=helper_build
 h=clients/IN_GAME_PROOF/touch-menu/unity-source-contrast
