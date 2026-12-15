@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_ROUTE0_UNIFORM_GPU",
+  "base": "5b7e1e0afdf3a0bea27752c6468668cb00b9f39c",
+  "script": "scripts/gt_p05_top_route0_uniform_gpu.py",
+  "script_blob": "4c331d3ac7f7261b70c8d143d1ada552f41dfef8",
+  "editor": "android-port/Experiments/GT/Editor/P05TopRoute0UniformGpuProbe.cs",
+  "editor_blob": "a9a89e985da7957899a5cf1b7a27466a0b727c23",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-uniform-gpu.yml",
+  "workflow_blob": "fb6ca80a743ded7f3e923f0a6ea39df8851744a8",
+  "pins": 374,
+  "prior_uniform_preflight_run": 49423415870,
+  "prior_survival_run": 49390403334,
+  "scope": "Exact host single-read replay and source Color/BC3/ST/scalar reconstruction, private full graphics export with same authenticated original mesh/route0 as prior 181-pixel marker. 24 separate diagnostic fragments (21 fields), 3 source texture/Color arms, 75 material clones, 152 draws across two backgrounds on Float32 RGBA target. Verify marker mask, unchanged assets, exact input/route identity, per-slice background-independent stable output and finite zero/nonzero/nonfinite counts (no guessed engine values). Two source control slices per material: ST bits and Color sRGB-or-raw expected relation. Combined selector excluded. No actual original fragment/runtime/game/device/XAPK claim. Safe aggregates only, strict observation gate and private cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

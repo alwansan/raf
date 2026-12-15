@@ -1,0 +1,962 @@
+name: GT P05 Rank1 original mesh single uniform Float32 GPU observations (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-p05-top-route0-uniform-gpu.yml
+      - scripts/gt_p05_top_route0_uniform_gpu.py
+      - android-port/Experiments/GT/Editor/P05TopRoute0UniformGpuProbe.cs
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-zip2-real-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-native-export:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DOTNET_PROCESSOR_COUNT: '2'
+      GT_MIP_IMAGE: raft-gt-p05-top-mesh-draw:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            config
+            tools
+            android-port/Experiments/ExportLineage
+            android-port/Experiments/GT/Editor
+            clients/GT/sessions/20261129-top-material-engine-context
+            clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322
+            Raft/Raft_Data/Managed
+      - name: Pin actual prior receipts and exact native export and guard dependencies
+        run: |
+          set -euo pipefail
+          check_pin() {
+            local path="$1" expected="$2" actual
+            if [[ ! "$expected" =~ ^[0-9a-f]{40}$ ]]; then
+              printf 'GT_PIN_INVALID_LENGTH path=%s\n' "$path"
+              return 1
+            fi
+            if ! actual="$(git hash-object --no-filters -- "$path")"; then
+              printf 'GT_PIN_READ_FAILED path=%s\n' "$path"
+              return 1
+            fi
+            if [ "$actual" != "$expected" ]; then
+              printf 'GT_PIN_MISMATCH path=%s expected=%s actual=%s\n' "$path" "$expected" "$actual"
+              return 1
+            fi
+          }
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_mesh_discard_diagnostic.py").read_text())'
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          check_pin 'android-port/Experiments/ExportLineage/ExportLineage.csproj' '7e3fd92ce4f1b093780266c619c46b7871513f66'
+          check_pin 'android-port/Experiments/ExportLineage/Program.cs' 'aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d'
+          check_pin 'android-port/Experiments/ExportLineage/RaftExportLineage.cs' '4b84a325bb1766583adb4ba6cfd9a23225f23bb9'
+          check_pin 'android-port/Experiments/GT/Editor/P05NativeRoutesProbe.cs' 'b5baae6c618e63000629b9de0641730ba0d735c8'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshDrawProbe.cs' '2ebe99a74add08d10be1c70fb641718b8f3b30d0'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshFixedRouteMarkerDrawProbe.cs' '089f81a95630ab85a35a632c21e672449836a375'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshFixedValueDrawProbe.cs' '08ebecd0daca2e9d08209ff0445920adcd1a1ee7'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshStageSplitProbe.cs' 'c96fbfb3044fe40cfe8513ec220332ee007102ba'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshVaryingDrawProbe.cs' '1ceaf461fbe778aff6f945efc355341af46758c0'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshVisibilityProbe.cs' 'cc7313b16a31211bec983a9544cd4b72b222e409'
+          check_pin 'clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/artifact-provenance.json' '3e94e8126ab2856d88fec7a24e87823e8042238b'
+          check_pin 'clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-quality.json' 'e84301e716f4dfdcb7966a3b74654de893cbb435'
+          check_pin 'clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322/gt-twentythree-shader-postrestore-summary-safe.json' '079e4f87592e3ce91f08e99386b36b7a9002df79'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json' 'a0473403abfef0d09f20021a43df93eb8f7b47ce'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-expanded-shader-pointer-closure-actual-49067826587.json' '0ef1f3d90eb9e072bf4db4dab26c39ec8d367a2e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-mixed-array-storage-actual-49032831228.json' '092b3c1815972f2a5c429e999c4e4775f625a550'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-native-array-b46-targets-actual-49037673301.json' '779fc61055c346e20370df7b9535e8e93d3b5d5f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-dependency-graph-actual-49064482203.json' 'bee7bb9be13951779b0ed0f62ab6b3e10a670862'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-original-shader-supplemental-provider-boundary-actual-49066220336.json' 'c7163b323f26dbf26070a364244e073197f1301e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-production-shaped-array-policy-bundle-actual-49064482259.json' '4a951bf2392961c800fe6a8c6c5f912b3d7c2c0d'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-source-bound-b46-traversal-actual-49051656881.json' 'ee333141c209a844c8b7ec228796e6b22132a645'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-supplemental-material-same-export-join-actual-49068686716.json' 'ebefa1f7ed084509b3749cb58ae41c26fcae310b'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-unity-array-linear-bundle-actual-49036846739.json' '7c6c33373f3439f43449e6f679f893f68ca61f75'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p03-unity-original-material-slot-import-actual-49050704587.json' 'c347ecbbbebfcca52058f9e1e8da611fdea8c62c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-empty-program-dependency-role-actual-49071137978.json' 'd89c6fbaa85e2ed59f1fad2ab7fd779344f80149'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-full-original-shader-program-census-actual-49069471967.json' '4de0cc8c58fed7a74be8bcd983a5550357bf3cea'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-historical-post23-weighted-residual-actual-49078007504.json' '26e0282d51f262b8bf9dddc398fb041cee4e5a6c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fixed-fragment-value-preflight-actual-49207295382.json' '65feafe17d8419ebb90e99424d3903d068c0627f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-alpha-order-actual-49179224894.json' '3b1b5653fae3eb36a921360adf0fd58d72a353ea'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-alpha-source-actual-49177146035.json' '3da63fdfde6c0d0add77f09bf5d42b5c5b83f1ca'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-exit-paths-actual-49203569272.json' 'f5392af26f3a0833518c5288b08c7ea7a5f72a6c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-exit-paths-failed-49202455043.json' 'be101ee04d66ff66637e401e82ec4b55bc9387c4'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-output-contract-actual-49173212136.json' 'a6a302bdd7e2e3d6029a40f47bed3826d305aff2'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-store-trace-actual-49176103740.json' '0a3bc8c34412d70db2f0ad4652756f06d0f8a577'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-termination-audit-actual-49146351807.json' '548248088babd7345dbe17fb40b12ae2d5cfee4e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-unity-exit-paths-actual-49204811424.json' '2c0193616aca21b866c59886b246c8919222a618'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-fragment-unity-resource-dependency-actual-49205990983.json' '18f6aec6b4ef8bee6ec1e248ec6ab7e5249629b5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-discard-diagnostic-actual-49161164139.json' '3b0272c5400403abaf2c30f25d53ebaeb56f4539'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-discard-diagnostic-failed-49147432493.json' '86136402cc5aada203b9069950cc346d5ed57f14'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-fixed-value-draw-actual-49208400268.json' '4abbcc009349cfd3f6403652aebeec9fc7eebb6b'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-stage-split-actual-49135580862.json' '65f67bb85b8baabbc6f284651a1259c11216ea8f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-stage-split-failed-49131385798.json' '362eb6d27fa7c0de35de37ede37649b46e0cde0e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-varying-draw-actual-49185852704.json' '5499b70a02138e5cb5649a41708967308f8b5cfa'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-visibility-editor-tag-retry-actual-49122928476.json' '140beeb715bfb4c05549268fc3d25ea1cdbb5088'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-stage-interface-actual-49180302208.json' 'e470b96a955e7ed5f39d4035ae979f6a987721d5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-varying-pin-witness-actual-49181369434.json' 'ef7d80cefb4e527e2cec1c610747134236da8591'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-varying-unity-verify-retry-actual-49184470751.json' '251daa281c382739d289349322ae2dd45b8eb106'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-varying-unity-verify-retry-failed-49183385071.json' '9eecf84d622488142848516f3c1a3a02773b97ef'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-varying-unity-witness-failed-49182331276.json' '492f8de2de1863a11cdb4defea42710be0dcfea8'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-engine-bundle-actual-49087478293.json' '1fc4d26a62be983013434ed317c49fc4def96ccd'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-import-actual-49105171919.json' 'e466165a39a27e3f416f42b8ebfd97588ccff3df'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-material-values-actual-49094044349.json' 'fbbc2390bb3b8ef2831bf8000e9c470daddc84ce'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-draw-actual-49114709891.json' '92873f00e3229b6a70349f1fc60b046dfe6d6dfb'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-draw-failed-49110916373.json' 'd244167b3839f69f857c7088a9918a7d7809b1f4'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-mesh-visibility-actual-49123945496.json' '7e84b5b0af78466bdf9a9a0b374c7f99345e8f3e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-named-routes-actual-49082132310.json' 'ff11dd3d74fa90fe71518c17b8480527f39e04f8'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-native-routes-actual-49090239032.json' '459d0b51af5d541154ca5bce55eb201415e2826e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-original-name-unity-actual-49104221101.json' 'a33ab1e47a22034ed85469e5e81ee0b0835a358b'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-orphan-projection-actual-49085707588.json' '0d5162dfaf43ff6d88072950b14c561e6f94ced4'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-private-translation-actual-49080619662.json' 'a85206109b08e65dcd1c162b05c22169316b57b1'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-unity-actual-49083101570.json' '7440adeda6ee37593b987a9ec7fa4b8d71e6997e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-weighted-same-export-shader-priority-actual-49075483588.json' 'eb55a0ddcb3c37162214c18b7c83587e3c7952e0'
+          check_pin 'config/mesh-stream-ranges.json' '1f5c1bc39490c037583553615e6d7c31570a7eb5'
+          check_pin 'scripts/audit_original_mesh_positions.py' '460eaf143834e65076d8009c8f133989cda2f190'
+          check_pin 'scripts/b03_original_renderer_materials.py' '58f25940697add7de42c480c2e61bb30caad7fa8'
+          check_pin 'scripts/b04_restore_original_color_settings.py' 'ada921dc53b667f531e6787f38ae6bc97ea4171f'
+          check_pin 'scripts/b05_verify_material_texenv_bindings.py' '730550c9851e3ce974ee97037c489eba1e7347d5'
+          check_pin 'scripts/b43_material_keyword_fidelity.py' 'f1ec0fe2e2eae256abd37c4befc91311db2d65e2'
+          check_pin 'scripts/b45_install_original_blur.py' '2bd281b0f39bc8c82114c758e932ce29eedec24d'
+          check_pin 'scripts/fetch_verified_mesh_ranges.py' '1cf9241dc66a6ddb850f95b9b7aa59882d384566'
+          check_pin 'scripts/gt_decode_smolv.cpp' '4d6abc4ebab4b721f2e823895e15702535844256'
+          check_pin 'scripts/gt_external_original_texture_links.py' '43ea561b4719303ec42892af2e5c1b4156afcee4'
+          check_pin 'scripts/gt_full_original_export_texenvs.py' '537252b3d9b949c6bfe2ae2797cf6a4a4923fab8'
+          check_pin 'scripts/gt_keyword_candidate_plan.py' '82ad01eb4887298eae81bd6cc0f6f5e96930d4e5'
+          check_pin 'scripts/gt_material_route_keyword_state.py' '41acaf172defa25aa7324e8de5f1f1f1740ac68e'
+          check_pin 'scripts/gt_native_array_contract_v2.py' '9c3cdcb1de33d866c363c1c5e49ab0ac97143eae'
+          check_pin 'scripts/gt_original_921_all_variants.py' '3ab23da40c1cfd8e77af5721e4bdd3d72fe749a9'
+          check_pin 'scripts/gt_original_921_keyword_routes.py' '1672c7e9ad6698c2703d57dc30c760f4bd4a41af'
+          check_pin 'scripts/gt_original_921_semantics.py' 'cfcfb698e0d5aca84dc622cd2d29b66ac2b767a4'
+          check_pin 'scripts/gt_original_921_shaderlab.py' '33d08da56c3e11fb18f4ce511e8bfc17279edf67'
+          check_pin 'scripts/gt_p03_full_native_export_audit.py' '7ebb5a38b1846f90e6df56ca7023250ebb148516'
+          check_pin 'scripts/gt_p03_native_array_b46_target_probe.py' '5130ed9a65ddb57c7ceffcf8dff9bbe31ff82b98'
+          check_pin 'scripts/gt_p03_private_unity_array_probe.py' '8fd4147391c0f5a2eab34b4af5ea0fbbe70bcc6e'
+          check_pin 'scripts/gt_p03_shader_dependency_graph.py' '756b7a439cca77fbdf4f2f6dc3d99362c0cb65ab'
+          check_pin 'scripts/gt_p03_source_bound_b46.py' 'e42c936478dc5e172021486d525fcf9caa7bc773'
+          check_pin 'scripts/gt_p03_split_source_bridge.py' '13c8e28d197d5427231e37cb1436f051da64bbbb'
+          check_pin 'scripts/gt_p03_supplemental_material_export_join.py' '13438f52269458be7b16f71f9d769d4cbdc33bb3'
+          check_pin 'scripts/gt_p05_full_original_shader_program_census.py' 'f6ff14321231a4acc55d342f1e7beff0d1c67216'
+          check_pin 'scripts/gt_p05_historical_post23_weighted_residual.py' '8c67c22371209b812ff1d35e6103205e39c63c93'
+          check_pin 'scripts/gt_p05_original_renderer_shader_fanout.py' '7967afd305483b9353b2a018070cd981387b412e'
+          check_pin 'scripts/gt_p05_top_fixed_fragment_value_preflight.py' '273a75b0a30e8608f56f7af47bd23db8fe0b5fe0'
+          check_pin 'scripts/gt_p05_top_fragment_alpha_order.py' '9273d786cdd8994c7198c8a7cbabf81793706fb6'
+          check_pin 'scripts/gt_p05_top_fragment_alpha_source.py' '046071bc27dbdca00bfd42cbb6b1c92bfb7934d8'
+          check_pin 'scripts/gt_p05_top_fragment_exit_paths.py' '1cd8a7f36ee37c892292235c866c580df3834ca4'
+          check_pin 'scripts/gt_p05_top_fragment_output_contract.py' '7ae560b3bd387317a3d981037f5814cb428fdd9a'
+          check_pin 'scripts/gt_p05_top_fragment_store_trace.py' '095a65e83d26dbad500e062d6f2193d7963f7519'
+          check_pin 'scripts/gt_p05_top_fragment_termination_audit.py' '07b8d4a1110e7e2cd50d697c4edc06134ec3e7bb'
+          check_pin 'scripts/gt_p05_top_fragment_unity_exit_paths.py' '2564eedf623ce99c99787565bad82b963cb72a34'
+          check_pin 'scripts/gt_p05_top_fragment_unity_resource_dependency.py' 'abb30274b74745b8895b168da8c76bf7aaf6a44a'
+          check_pin 'scripts/gt_p05_top_mesh_discard_diagnostic.py' '7ae05e1ed5f536539add8edbdeb067d01cf84db7'
+          check_pin 'scripts/gt_p05_top_mesh_fixed_route_marker_draw.py' '22ff23bd42c4b7f1096ddb4c61fcb30800e4c1a9'
+          check_pin 'scripts/gt_p05_top_mesh_fixed_value_draw.py' '8ba0d93e681cb68562f73b0b4038a30d3f30299b'
+          check_pin 'scripts/gt_p05_top_mesh_varying_draw.py' 'b120395186d0a554b2b7aea14ad19c13ee69ac4f'
+          check_pin 'scripts/gt_p05_top_stage_interface.py' 'c0884a089f56065262145b3d8a2653655c19f8a4'
+          check_pin 'scripts/gt_p05_top_varying_pin_witness.py' 'ef385c39159ec3296a083d72b66b16096f36706d'
+          check_pin 'scripts/gt_p05_top_varying_unity_verify_retry.py' 'f772a6a49492c646127b96ca35cdc5334e3c32cf'
+          check_pin 'scripts/gt_p05_top_varying_unity_witness.py' '770697e94169ea94eac604257f0b35c38c72b72d'
+          check_pin 'scripts/gt_p05_top_weighted_residual_engine_pragma.py' '2f7192295dbffcf9085880e6cea298987340de84'
+          check_pin 'scripts/gt_p05_top_weighted_residual_material_import.py' '87ca8ce8b122bca7a9a208d455443f7cd4718cb9'
+          check_pin 'scripts/gt_p05_top_weighted_residual_material_values.py' '277f5d847dd35c4345978c463cc9f9bd7b79f045'
+          check_pin 'scripts/gt_p05_top_weighted_residual_mesh_draw.py' '806b70c0652bcfdfc2dced402436fb4a5ee288cb'
+          check_pin 'scripts/gt_p05_top_weighted_residual_mesh_stage_split.py' '71cbbf8084a12600033ea13fe93234f458782d78'
+          check_pin 'scripts/gt_p05_top_weighted_residual_mesh_visibility.py' '9143d4dc1910d21bd118a7a51597b0c4b32c4b9b'
+          check_pin 'scripts/gt_p05_top_weighted_residual_named_routes.py' 'f97d1bfd742373a83f9d617c00403c35e804e1f8'
+          check_pin 'scripts/gt_p05_top_weighted_residual_native_routes.py' 'bf71f987f3c2c7700e4f0c1a40dd25aaf588d44d'
+          check_pin 'scripts/gt_p05_top_weighted_residual_original_name_unity.py' '1a2da8ac042d3641d979c96b2ae55ed10e40057e'
+          check_pin 'scripts/gt_p05_top_weighted_residual_raw_install.py' 'b17209e7c5d66c4aa8c13d846dbfe795a39af239'
+          check_pin 'scripts/gt_p05_top_weighted_residual_same_export_material.py' '59f030b635f7936fd30781af3d7499b489a6d348'
+          check_pin 'scripts/gt_p05_top_weighted_residual_translation.py' '109f5924b773a7c0dc441aa054316b2da2e377df'
+          check_pin 'scripts/gt_p05_top_weighted_residual_unity.py' '5a06b59776176161dad55b3020f19b10e0c75c34'
+          check_pin 'scripts/gt_p05_transitive_program_gap_boundary.py' 'a9de0f9c3cc2ac7ad924d979f4a3058682c3a3b4'
+          check_pin 'scripts/gt_p05_weighted_same_export_shader_priority.py' 'a8736b49cdf38704eff6f62fb2da85d120a2439f'
+          check_pin 'scripts/gt_particle108_source_pixel_parity.py' '7cc1c8069cb76038ea40c7222719fcb2f8bc9537'
+          check_pin 'scripts/gt_patch_bc3_export_decoder.py' 'd38b8c698cbc834a499cb5457edf86112064ccdc'
+          check_pin 'scripts/gt_recover_original_array_storage_v2.py' '61fbd7294876c91aa4000a2066dd89a7e70b43ba'
+          check_pin 'scripts/gt_stage_serialized_owners.py' '76db7a879bed01ab1cbcaa96161d22715f0fc8b2'
+          check_pin 'scripts/gt_verify_921_shader_bundle.py' '1ca7907a7d0614acf733d9711a6eb68659e7eee1'
+          check_pin 'scripts/gt_verify_native_array_mips.py' 'af73d466bf124202d2d331d8a7da23401d27b460'
+          check_pin 'scripts/gt_verify_original_mesh_export.py' '77e6a626ac9542b6704ac1a46bc454ba7983e2bf'
+          check_pin 'scripts/gt_verify_original_native_array_export_v2.py' '7dd8cc803c63e95e682fd511242314ee43ff4862'
+          check_pin 'scripts/gt_zip2_export_resources.py' '3b1f047b99686d6fe1c12f506c071f2d45d344e9'
+          check_pin 'scripts/gt_zip2_payloads.py' '71e76236e5709e55c96251b60c050005c1be0515'
+          check_pin 'scripts/inline_verified_mesh_ranges.py' 'c5aba062fecf29ca0f681b7055961ccbb60a45ba'
+          check_pin 'scripts/patch_export_lineage.py' '25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38'
+          check_pin 'scripts/probe_w2_color_space_settings.py' '417193c4ca05c33331ceeb81009c328777e3b783'
+          check_pin 'scripts/restore_builtin_shaders.py' 'fd5b3e5765da38b95c59c7ac6ae69a5eece3bd0c'
+          check_pin 'scripts/stage_export_managed_providers.py' 'd4412311e6b0b84c531dfa9937499ca6a42857a6'
+          check_pin 'scripts/t3_audit_exported_material_programs.py' 'add696ec8bc1f480cce805bf00f10644d189b872'
+          check_pin 'scripts/verify_export_lineage.py' 'e1304ef81abfa2c8c9e33c5509d68c75e743dd12'
+          check_pin 'scripts/verify_exported_material_texture_links.py' '26e2a4166fda46bbfee6d413376c0aa021589aa3'
+          check_pin 'scripts/w1_recover_graphics_programs.py' 'fce7fe2ac6635f9e67e03ea4aa8ec7b462603352'
+          check_pin 'tools/gt_full_b46_native_arrays/shader_consumers.py' 'd89421694f7b492ce5b050282c7dab244a3f9d73'
+          check_pin 'tools/gt_full_b46_native_arrays/shader_program_census.py' 'facf483ea4ec9ae8d1c12d615ff005d899a81c4f'
+          check_pin 'tools/gt_top_engine_cohort_payload/mip_census.py' '3f7294e303457685a84050ffffcd7b2a2a9d64bc'
+          check_pin 'tools/gt_top_engine_mip_import/private-editor.sh' '445200bdb79aa8f2c7c43e9416b386e4263e0e88'
+          check_pin 'tools/gt_top_engine_orphan_routes/audit.py' 'bd76e2358f4a4b6879a21aeab077094b27376e39'
+          check_pin 'scripts/gt_p05_top_vertex_position_audit.py' '61ee632b6583621b6dea5a43b72b120a0eaed46f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-fixed-route-marker-draw-actual-49226461168.json' '982a54ca6bfc91cc5f01cb84cc48b74e9f53996d'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-vertex-unity-descriptor-audit-actual-49234756732.json' '933334e8acb6b5aad64b91f490e0e45043a1f7fe'
+          check_pin 'scripts/gt_p05_top_mesh_route_sweep_draw.py' '179412af3f4d47cbc83c2cda72f086fedae31c4a'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshRouteSweepDrawProbe.cs' 'd47bf0c9da2fff37f20d07125cc624ddc9ef1ab3'
+          check_pin 'scripts/gt_p05_top_mesh_route_shard_draw.py' '96cfa6caca7f03957ab1f78f86c20633f80e60e1'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshRouteShardDrawProbe.cs' '7c34a32dfabb56cfa3bdc3c8d61b62878653adc5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-route-sweep-draw-blocked-49236083892.json' '810c0c38163779c8fa13abc2b30eb68dc699935a'
+          check_pin 'scripts/gt_p05_top_mesh_route_pair_draw.py' 'e1b009b6179fa44d2e5ebcb46bdedf256773a7b2'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopMeshRoutePairDrawProbe.cs' '7b55265bb1821c935702dfcd7734b8c117ef68cc'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-route-shard-draw-blocked-49282275749.json' 'a20b86177eb86d43d37394033c634fa6b2018e14'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-fragment-discriminator-actual-49308244310.json' 'd1c0ce868bb89f2cea55d6aadaa0859f57d1b80d'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-mesh-route-pair-draw-partial-49294297660.json' '19615be0bfc0183c642160bcbfa589a5196b1846'
+          check_pin 'scripts/gt_p05_top_route0_fragment_discriminator.py' '004bf7b220eee8cc0dc728ea5259056adb260542'
+          check_pin 'scripts/gt_p05_top_route0_fragment_draw.py' 'fdf7f9e4b3c067969fea3ca8e2df0a8dd633010d'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopRoute0FragmentDrawProbe.cs' '397a7d92feae1984aae87493978669817fb68c81'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-fragment-draw-partial-49310474495.json' '2ec9ce2f0941d59b008b034ea37399fe824437c9'
+          check_pin 'scripts/gt_p05_top_route0_bypass_draw.py' '97bebb5026cedaf6acc7100e36b845840dec9fab'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopRoute0BypassDrawProbe.cs' 'eed031f68593ed33bfdd86b1439ff7189665cd41'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bypass-draw-actual-49325199250.json' '6dde8edfcb9e80cc620183a407ce55af2aabee2c'
+          check_pin 'scripts/gt_p05_top_route0_sentinel_draw.py' '170b72a00cf41dd72928b7488495b0883818a2b9'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopRoute0SentinelDrawProbe.cs' '4a19b0feff19ac6c7ad9095b0a265c534346f042'
+          echo GT_P05_ROUTE0_DRAW_ALL_162_PINS_PASS
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_weighted_residual_same_export_material.py").read_text())'
+          python3 -B -m scripts.gt_p05_weighted_same_export_shader_priority --selftest
+          python3 -B -m scripts.gt_p05_top_weighted_residual_same_export_material --selftest
+          python3 -B -m scripts.gt_p05_top_weighted_residual_native_routes selftest
+          python3 -B -m scripts.gt_p05_top_weighted_residual_raw_install --selftest
+          python3 -B -m scripts.gt_p05_top_weighted_residual_material_import selftest
+          python3 -B -m scripts.gt_p05_top_mesh_discard_diagnostic selftest
+          python3 -B -m scripts.gt_p05_top_mesh_varying_draw selftest
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_route0_sentinel_draw.py").read_text())'
+          check_pin 'android-port/Experiments/GT/Editor/P05CubeCoordinateCastProbe.cs' '0f0c71a021870a4b2125a0b0ddea1f74ed173b51'
+          check_pin 'android-port/Experiments/GT/Editor/P05CubeSamplingCompilerFixtureProbe.cs' 'df4155ae4ab0a1dc1dbaadcccec13ccb6e7414e3'
+          check_pin 'android-port/Experiments/GT/Editor/P05EighteenthRouteCompilerProbe.cs' '01c22d585a9ad6993cbf8e75bdd4d39cc783b410'
+          check_pin 'android-port/Experiments/GT/Editor/P05EighteenthSingleActiveManifestRepairProbe.cs' 'b677e79ac75a8baa809c2984f8fe60d59de14dfe'
+          check_pin 'android-port/Experiments/GT/Editor/P05EighteenthSingleActiveRouteProbe.cs' 'f20c31942f31fda7d223fc0ba444cfb9a0bb9085'
+          check_pin 'android-port/Experiments/GT/Editor/P05EleventhExactStrip.cs' 'f5be1d727e5b95369b6464c22b2f62896199aa04'
+          check_pin 'android-port/Experiments/GT/Editor/P05EleventhUnityPairsProbe.cs' '2c4ec5b6f7bcf285d07a0dd8d5bf7c6b23ab758f'
+          check_pin 'android-port/Experiments/GT/Editor/P05NativeMipPersistence.cs' '7faf857268fd9c2111a3ea79f379cd0073da7eb2'
+          check_pin 'android-port/Experiments/GT/Editor/P05Rank17NativeGpu.cs' '5da0b2ac3e8a359e7991946d889bc498b5ce859f'
+          check_pin 'android-port/Experiments/GT/Editor/P05Rank17NativeMipPersistence.cs' '9e36feab53d74291f3065af606e3fb35f81d2e34'
+          check_pin 'android-port/Experiments/GT/Editor/P05Rank17NativeReadability.cs' 'f88cd005b8abcb9b7a382229113b46633972e95c'
+          check_pin 'android-port/Experiments/GT/Editor/P05Rank19NativeGpu.cs' 'f475841b1b875003b8a15977bca4b5c18c216c82'
+          check_pin 'android-port/Experiments/GT/Editor/P05Rank19NativeMipPersistence.cs' '78e9787b082b3dae6c6f257200c76b5a7fdc25e7'
+          check_pin 'android-port/Experiments/GT/Editor/P05Rank19NativeReadability.cs' '5ececc5a1896300724318c5dfac92e2211c0eeae'
+          check_pin 'android-port/Experiments/GT/Editor/P05SecondUnityPairsProbe.cs' '360de4f9bbb0361bca454f130477478b41a049da'
+          check_pin 'android-port/Experiments/GT/Editor/P05SixteenthCompilerDifferentialProbe.cs' '98c315c1c60a2cfc1e689151cf6a2f5a83ef82b6'
+          check_pin 'android-port/Experiments/GT/Editor/P05SixteenthUnityUntaggedProbe.cs' '14ebdcf66f14aaf249b6e03616d1db85f4342ebf'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/actual-46370838625.json' 'd5c2664a5cd93fda382cff1c6fb5b9c3d962547c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/actual-46378364282.json' '0fe1f8d0f7dbdce943b4478c3a7b4df0b499041a'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-cube-coordinate-cast-actual-49217586497.json' '40949418dd7edd128e35dcfcca59dd7bd57b49ea'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-cube-sampling-compiler-fixture-actual-49216446514.json' 'f43d97f3599f2ffd4576bee03db8f383e63df4ae'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-default-compiler-retry-negative-49208400353.json' '4fabe8e9efbdba5422093cdbe708e60c0708cd19'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-native-cube-cast-repair-actual-49218779716.json' '9cc992dedc491671b6c0b3c3a16396cc133d42f5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-route-compiler-isolation-negative-49209460441.json' '655628acb2a50529ac3bb241ce567aa57582a9c0'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-sample-operand-audit-actual-49215276838.json' '2b589416e42866f0bd37559e20c68f6692c9a083'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-single-active-manifest-repair-actual-49212922973.json' 'b47a367d13f29d8dba4b5681aa9f750c3837ecd6'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-single-active-route-compiler-negative-49210619873.json' 'ea71fe9b83085b829443e4930c571c76cb5bbc35'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-texture-source-closure-actual-49221474509.json' '26283d887c2064c61b0164559818730e744b12d9'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-texture-stream-blocked-49222560496.json' 'a062b74dfbeaf2824c30e7830c03723f814e1b8c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-texture-stream-payload-actual-49223785047.json' '0ff1d737dc1be3f793fa5c3ee5074672086a54c6'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-weighted-residual-named-pairs-actual-49205991063.json' '4c32fabd51865a86bf2eb5e0eb8bcef76d1c891d'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-weighted-residual-native-original-name-negative-49207295501.json' 'fe902ed3706a90abb9f60b87354be60ec8c8aa44'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-weighted-residual-property-join-actual-49220098803.json' 'ba8b51d49acc7f372190dfb3c47adb998f5c703f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighteenth-weighted-residual-translation-routes-actual-49204811278.json' '1caef4be8ac512715cd7cee84b1232100804d989'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eighth-weighted-residual-property-join-actual-49155719985.json' 'e7d154c44d767ca6f2f5252603322af7c27a8681'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eleventh-weighted-residual-native-exact-strip-actual-49170790993.json' 'a65eb95862487018d40f5941949f89f7e5e18573'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-eleventh-weighted-residual-property-join-actual-49171785486.json' '008c73286a6db9181a1badf7488e1a19bd94e56c'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-fifteenth-weighted-residual-property-join-actual-49191146640.json' '37f7b77b856cfefc4308b49bb4ff9e20f13a9ea3'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-fifth-weighted-residual-named-pairs-failed-49133453818.json' '5e81e88bb552d690feecf257cd04d5bf173e8eca'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-fifth-weighted-residual-property-join-actual-49137686125.json' 'c17eca4199d1af8759764aa7883bc8e467c44d57'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-fourteenth-weighted-residual-property-join-actual-49186652219.json' '50d7ea937f96652cbe5f9225f3a204617aa35bcc'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-fourth-weighted-residual-property-join-actual-49130247069.json' '029c2ad1a70c108dd7a978bb04cbbb3cfb39dc4f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-nineteenth-weighted-residual-named-pairs-actual-49210619842.json' '21f1960dd5fc5cb059c71b74cf9d5fa8439a137a'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-nineteenth-weighted-residual-native-original-name-actual-49213980223.json' 'ba808c69e414f4346732fa6f40d920f086cf5696'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-nineteenth-weighted-residual-property-join-actual-49215276738.json' '843f5281e25073a057a1fcee5fae547980abd5b7'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-nineteenth-weighted-residual-translation-routes-actual-49209460408.json' '3986ed8aaa799f1966e0eb09abff27606b9daef7'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-ninth-weighted-residual-property-join-actual-49161164309.json' '95bf6b5883d759d9afa017221241b05ba8adb3a5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-native-mip-persistence-actual-49356921972.json' '4c48a06d31da53082faf391c3d9f956e00c53fba'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-native-mip-persistence-blocked-49354887513.json' '90aafeee482d2b50ccebb004d83d95260bc27199'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-native-readability-actual-49361183187.json' 'a09194b2c04fe86827e4770897632d73bb8c0f86'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-native-readability-blocked-49359075919.json' 'ae475849ab8a2a32d618752df126e2b85d926645'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-source-mip-chains-actual-49352991248.json' '3496ca4348a02992c59a4d70c6a35468c030c4bb'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank17-texture-source-closure-actual-49349175654.json' 'e6a089fb9884f21a5e654a48b114a4c0e1ac6e49'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-native-mip-persistence-actual-49269271001.json' '3c26fc883190503d1d19957dc9df195a92a5c109'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-native-mip-persistence-blocked-49266016438.json' '3d941d33c4b64083cf7edbf6e45095057b4a3df7'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-same-export-identity-actual-49225136474.json' '664e0576ccd2b1041147f7a9840f807e7994a4a1'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank18-rank20-source-mip-chains-actual-49264253031.json' '9f27d73ee121e3e710b8f007eecd4b55e95272bb'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank19-native-mip-persistence-actual-49276148617.json' 'ab1a2039e193dde5b538a7d5f3ecad31a469e384'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank19-native-mip-persistence-blocked-49274882010.json' 'f19a1824c6b9a8d278c6f21e20affff2d13db843'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank19-native-readability-actual-49278133983.json' 'a0ed4019a1ecc973a7205cdc201d0bbe877190b5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank19-source-mip-chains-actual-49270994574.json' 'a75a43adcc1dbfe07481504feec4cb56c50dcace'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank19-texture-source-closure-actual-49269270814.json' '1e0bda4d5b6f4174a2be71a87c6fb9831208f994'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank19-texture-source-closure-blocked-49267514018.json' '7eb15ad890d71f3ea8dd5b730e05211431fd8b70'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-rank22-undeclared-color-inf-join-actual-49260476049.json' '4eb5a2a0dd1d2ac3c23709893d057b2613254755'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-engine-bundle-actual-49102431485.json' '1d638750fe596d4df7132422502548ee3f928ce5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-hybrid-routes-actual-49106991757.json' 'd6c02de896313e844ab21335304080c16f287247'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-named-pairs-actual-49099509564.json' '485d0f22f8d41356259a803969d67df15a63b1bf'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-original-name-actual-49112746319.json' 'e31b6e7200999e66b24cc6d637ba40a31370a1e2'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-property-join-actual-49106051354.json' '3ba3ffe81b6bdee9342a1e22bf1f1495e994b044'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-route-audit-actual-49097715389.json' '0e81ef4aef3622dc0d434655f6db3369728749aa'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-same-export-material-actual-49100478626.json' '03510e903b8488d91d4f70e7bc9ad413ffec1eb6'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-shadow-witness-actual-49103292993.json' '6210f254a3d5e966d08a1013cec59637a5c2d4d0'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-translation-actual-49094906931.json' '3af8acc396c419bd70ab218d3d851212337cc2c4'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-second-weighted-residual-unity-pairs-actual-49101397850.json' '122a527ae4472a96d4fde8c5411fe364f0616765'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-seventeenth-weighted-residual-named-pairs-actual-49201184592.json' '11396e86823dbdde605896ebe72e70498db2b980'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-seventeenth-weighted-residual-native-original-name-actual-49202455065.json' 'f1c36fa568d54b0d7c3090aa36883d061bde2be8'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-seventeenth-weighted-residual-property-join-actual-49203569357.json' 'ff0c35db7229b04ca2b4cc97deb5c75ed6dc0f71'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-seventeenth-weighted-residual-translation-routes-actual-49200200002.json' '4f1d80f23e2f416987a02c5e6dc2f280fd026f27'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-seventh-weighted-residual-property-join-actual-49151602360.json' '38b6ce80a67755daba08af51fd234fc370829da9'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-sixteenth-compiler-differential-actual-49195715999.json' '883c7f9bb38c4e5ad2afb99811946c38f76da14f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-sixteenth-weighted-residual-named-pairs-actual-49193344206.json' '630dd5958204881d5ef517fc77df35251fb861df'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-sixteenth-weighted-residual-native-original-name-negative-49194581779.json' '28768a10867b8a30bccbfca77c96c864531852c1'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-sixteenth-weighted-residual-property-join-actual-49197869128.json' '83805018ebf45a5963ec39335b72710608151778'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-sixteenth-weighted-residual-translation-routes-actual-49192245926.json' '802450fff4e6f50f49962fdc8c40a188c9e506b4'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-sixth-weighted-residual-property-join-actual-49144049383.json' 'd558bd7a70942dafa0c404ef48a6e42df91e26d3'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-tenth-weighted-residual-property-join-actual-49165404395.json' 'c27dbe1bbbe3e0611d90f4a1a526d76dbfda5bc3'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-third-weighted-residual-property-join-actual-49120786405.json' '13d2a64705fe24ab258cb3b6c8f83764349b4f19'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-thirteenth-weighted-residual-property-join-actual-49182331218.json' '08e3a2ac83aa11362f7e58ce4401cc692ca57dce'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-property-join-actual-49093056883.json' '60965abf26ef17f597e73aa5cbaadab367aa716b'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-raw-install-actual-49092055701.json' '0a27b4efc703ffb2f906b45ecac6c97b913ce3d3'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-weighted-residual-same-export-material-actual-49084754602.json' '2d35fa72cf5d0c13b595ed94bb1363a82ec0023e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-native-property-contract-repair-actual-49221474672.json' 'feb13f25a8cfb22103868adff0fc49ca6adc17bc'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-native-stage-diagnostic-actual-49220098842.json' 'a3b73ce48c010046202c057de026a60124adfd8f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-property-join-blocked-49222560432.json' 'aad263a521f64b42410b92808f2df0a991f005b1'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-texture-stream-payload-actual-49228974871.json' '999dbd6200ef0174266a49d5b58c6ce3f074a830'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-weighted-residual-named-pairs-actual-49217586528.json' '75c3e2cdd54bb5b84ab570236f9a89b5fed11195'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-weighted-residual-native-stage-blocked-49218779557.json' '225ca431302ecc66f8c9f4797004c272c8b4dbd0'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-weighted-residual-property-join-actual-49223785165.json' 'dcc9796e9479e0ea8212fa51fc42ca17f32a883a'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-twentieth-weighted-residual-translation-routes-actual-49216445352.json' '652f8ccc59ca169ed14bb084a0982ab99eef32a8'
+          check_pin 'scripts/a12_shader_parameter_decode.py' 'c057b630bfcab8d093ac77601b6e20d91215b20c'
+          check_pin 'scripts/b15_texture_sampler_parity.py' '0f5d3620b23ec29c3c9bff88e374107a49063cca'
+          check_pin 'scripts/b22_verify_material_scalars.py' 'f90bebc6c93f37b487f9e100c36aeee0d7a3d673'
+          check_pin 'scripts/b25_foam_cb_namebridge.py' 'a21be69327a7a862de392b1a5aee53dcdd16d345'
+          check_pin 'scripts/b44_verify_material_colors.py' 'a90596c5845de7e8078b6716441f48c282bf9ac2'
+          check_pin 'scripts/gt_native_texture_route_sampler.py' '771cfdaa16f47305f020d944c67ec3ed4fd39437'
+          check_pin 'scripts/gt_original_921_cb_hlsl.py' '975bb92f79598b2c3179ee4fa301da1e29160e1f'
+          check_pin 'scripts/gt_original_921_cb_layout.py' '61f668c59055f453f05334438aef3a0b5665010b'
+          check_pin 'scripts/gt_original_921_resource_rebind.py' '53440b6e09f13c691bc4c5ade48cb27c87f6a027'
+          check_pin 'scripts/gt_p05_cube_coordinate_cast.py' 'ba7453e4f6c8f75c4e889929f3002be974c312d9'
+          check_pin 'scripts/gt_p05_cube_sampling_compiler_fixture.py' 'ced8ae0db9be5120a7c96263dd4a1e25508af224'
+          check_pin 'scripts/gt_p05_eighteenth_default_compiler_retry.py' 'c063ae053006c006613fc818604b379c0b5cad26'
+          check_pin 'scripts/gt_p05_eighteenth_native_cube_cast_repair.py' '0afa3a1d1d0445a0785260ea03511284e48b8041'
+          check_pin 'scripts/gt_p05_eighteenth_route_compiler_isolation.py' '1b83da918d549ef5bb6b828189c2bd0976b23782'
+          check_pin 'scripts/gt_p05_eighteenth_sample_operand_audit.py' '1ec6ae779f104d23717f918b69670afb526d490d'
+          check_pin 'scripts/gt_p05_eighteenth_single_active_route_compiler.py' '7f0ca9034c4fc9ffa7db3af04a71acb6b6b5151c'
+          check_pin 'scripts/gt_p05_eighteenth_texture_source_closure.py' '6273e779afbafd6019b3b1243a5006c42b0f4e20'
+          check_pin 'scripts/gt_p05_eighteenth_texture_stream_payload_retry.py' '76521614639b3e07fa06b4c04e61bcd9ca04543f'
+          check_pin 'scripts/gt_p05_eighteenth_texture_stream_payload.py' '87b8bd0fc301480b9dec1fbb2ba89984e8c99775'
+          check_pin 'scripts/gt_p05_eighteenth_weighted_residual_named_pairs.py' 'fe820b6d677cb1ce2d66589ada64eae68008173d'
+          check_pin 'scripts/gt_p05_eighteenth_weighted_residual_native_original_name.py' '80db48aaabe487e195ca2ffec0596f66ba155dac'
+          check_pin 'scripts/gt_p05_eighteenth_weighted_residual_property_join.py' 'd51f137dca71e360fd8ad2e9ab5eef61465ebd44'
+          check_pin 'scripts/gt_p05_eighteenth_weighted_residual_translation_routes.py' '0dccea01c00d3df424808081359d6d113d1f2442'
+          check_pin 'scripts/gt_p05_nineteenth_weighted_residual_named_pairs.py' 'ebd5ef0a918d292e7313f839544a95de61cab331'
+          check_pin 'scripts/gt_p05_nineteenth_weighted_residual_native_original_name.py' '95f84ccdce751acc72dab3d24e7c3cc2b025ee5a'
+          check_pin 'scripts/gt_p05_nineteenth_weighted_residual_property_join.py' 'f3cef2733c13ee4d9c701c27b737db55ca96d2aa'
+          check_pin 'scripts/gt_p05_nineteenth_weighted_residual_translation_routes.py' '81ab716dfabf77f4a92f51f27a26e83bd3c7dbcc'
+          check_pin 'scripts/gt_p05_rank17_native_gpu.py' '86a4dbdf1c0be5c81e71d800eca91d2425f3958d'
+          check_pin 'scripts/gt_p05_rank17_native_mip_persistence.py' '73c81e8873a37d20b1d0603e797f8814d26a594c'
+          check_pin 'scripts/gt_p05_rank17_native_readability.py' '2b4f6513f441887b0630d6d979c423dd39bffaef'
+          check_pin 'scripts/gt_p05_rank17_source_mip_chains.py' '583997900476b0f107b1cdc2cecbcf6c1d7e1c23'
+          check_pin 'scripts/gt_p05_rank17_texture_source_closure.py' 'a38705047a6150335a98a05fe6367a0d630d516b'
+          check_pin 'scripts/gt_p05_rank18_rank20_native_mip_persistence.py' 'f6b21ea7eeab05b35ed2a050f39baeca2e863c37'
+          check_pin 'scripts/gt_p05_rank18_rank20_source_mip_chains.py' '3bd46d28371da216aac7a4fba30729b4db8a2cf0'
+          check_pin 'scripts/gt_p05_rank19_native_gpu.py' '69a46c0f7456965bad0f151011ea71b879008b3e'
+          check_pin 'scripts/gt_p05_rank19_native_mip_persistence.py' '3bf4bb15d60ea993127656e90faecce853732a38'
+          check_pin 'scripts/gt_p05_rank19_native_readability.py' '7e5b765f4e54b35582f1bc8497be48bca707084c'
+          check_pin 'scripts/gt_p05_rank19_source_mip_chains.py' 'f9784712398a8a3eccea74d428b72efc29780f90'
+          check_pin 'scripts/gt_p05_rank19_texture_source_closure.py' 'e5812c77661ca0fc06a7c24bfee1bfc1502ebe4e'
+          check_pin 'scripts/gt_p05_second_weighted_residual_fixed_shadow.py' 'd075a981ae1beb6de76fa95fa98f63d1534c596e'
+          check_pin 'scripts/gt_p05_second_weighted_residual_hybrid_routes.py' '14c0a09b57a4e9b603e115c4c302be11d9c7f0da'
+          check_pin 'scripts/gt_p05_second_weighted_residual_named_pairs.py' 'a9db4a456c89b9c8dfd2b6dcdcc3b2d365c85ddc'
+          check_pin 'scripts/gt_p05_second_weighted_residual_property_join.py' '81ede9a95513cd175ec99a1aa3b1e866d2fe1b48'
+          check_pin 'scripts/gt_p05_second_weighted_residual_route_audit.py' '40b00c9e2082584034c33cc7784cd6dde7b3ceae'
+          check_pin 'scripts/gt_p05_second_weighted_residual_same_export_material.py' '67701e8db1e03880d25f94a498e243a9c454cc7d'
+          check_pin 'scripts/gt_p05_second_weighted_residual_translation.py' '2e9641becde21be7924d10aa655e97c81e25540d'
+          check_pin 'scripts/gt_p05_second_weighted_residual_unity_pairs.py' 'b4c1882108430d8213dd2b850b9d78e8a9540675'
+          check_pin 'scripts/gt_p05_seventeenth_weighted_residual_named_pairs.py' 'db80f6179f42a0e1ad13a61e4e754df3b9d36e7f'
+          check_pin 'scripts/gt_p05_seventeenth_weighted_residual_native_original_name.py' '75f32240e283d3c217df70835c9e162274785708'
+          check_pin 'scripts/gt_p05_seventeenth_weighted_residual_property_join.py' '029c7f9206566a0977783ddd43b33d611b1a2c85'
+          check_pin 'scripts/gt_p05_seventeenth_weighted_residual_translation_routes.py' '2fa5d95b64164caec0df7cf8b25e436d4624bdca'
+          check_pin 'scripts/gt_p05_sixteenth_compiler_differential.py' '244b7fb15137a3a24b70ee959bb030d5d13fd2e9'
+          check_pin 'scripts/gt_p05_sixteenth_weighted_residual_named_pairs.py' '394a8c58efb146efed2759b67f69358542350dc5'
+          check_pin 'scripts/gt_p05_sixteenth_weighted_residual_native_original_name.py' 'c672c76be2cad2044c21bee967a50ba3c67ce8cb'
+          check_pin 'scripts/gt_p05_sixteenth_weighted_residual_translation_routes.py' '400a8f031e1a02a266184dcb7781cd8cf7f6033b'
+          check_pin 'scripts/gt_p05_top_weighted_residual_property_join.py' 'd67b0c60c8ff5b2f87f14b72969070f0660aeece'
+          check_pin 'scripts/gt_p05_twentieth_native_property_contract_repair.py' '071305ec5798120a401b84b8eb387b2c93d38ad9'
+          check_pin 'scripts/gt_p05_twentieth_native_stage_diagnostic.py' '858963e0eae75d99adb2c10e85232a6b8ae829b9'
+          check_pin 'scripts/gt_p05_twentieth_texture_stream_payload.py' '540c2e5b8d6f2f729b2acb09852fe0fc75d746f4'
+          check_pin 'scripts/gt_p05_twentieth_weighted_residual_named_pairs.py' '55d51e49af2723e04461a147f7f45123ad23af9d'
+          check_pin 'scripts/gt_p05_twentieth_weighted_residual_native_original_name.py' '8062940a1ab88ef45df4858994526add919f699f'
+          check_pin 'scripts/gt_p05_twentieth_weighted_residual_property_join_retry.py' '858ae61af12c723602ea8d9499f646b9ca8caf7f'
+          check_pin 'scripts/gt_p05_twentieth_weighted_residual_property_join.py' '575959a595c933275717ffd58ac47c02216a6d54'
+          check_pin 'scripts/gt_p05_twentieth_weighted_residual_translation_routes.py' '22a10382df13e6e3ea4ceb6e77247e5fbd62cf4b'
+          check_pin 'scripts/gt_resource_register_contract.py' '04e0d8e6f89794247b6d4c0a8ebdd558b724f20a'
+          check_pin 'scripts/gt_translate_next_remaining_23_shader48.py' '8f0687e5095df8ed61f690762d9401ce6cb92451'
+          check_pin 'scripts/t3_original_921_dxbc_semantic_join.py' '8a7b0178f4502d7c163a7c8a313e7f754cd68162'
+          check_pin 'scripts/t3_original_921_material_property_contract.py' 'a558776036c87cafdae0a4885a5669a10bd76e05'
+          check_pin 'scripts/t3_particle108_shaderlab_property_parity.py' '3671da55c287391dedc92651e2a1b3499e121b75'
+          check_pin 'scripts/t3_particle108_source_propstate.py' '0eeba8c40ff5a3ff77cd5c4ee625b5ecf307f8d1'
+          check_pin 'scripts/w1_recover_depth_passes.py' '087d655e618abb9a8a8e773968af877dd413a0fb'
+          check_pin 'tools/gt_top_engine_mip_import/audit.py' '350f2d039cd35f1fb79ae86a0f14111fa6a4e2b2'
+          check_pin 'tools/gt_top_engine_mip_import/MipRead.compute' '0d49844e3ab69a3d4911add31fd086448db7db10'
+          check_pin 'tools/gt_top_resource_closure/selected_source_abi.py' '2a4aec8593273c7e6d311d2ab7fe2dd768668ad7'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-sentinel-draw-actual-49344785065.json' 'c3194f9610e2da5e30df7b130a408f483718a4d3'
+          check_pin 'scripts/gt_p05_top_route0_output_provenance.py' 'cbc2447a04c806137b2b9e3256d6eca33457c09a'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-output-provenance-actual-49369637849.json' '71b772fa57d9999d766dfa9de6384d650b9fc3a3'
+          check_pin 'scripts/gt_p05_top_route0_kill_frontier.py' '522b6cc45f8cfa6004e9c4251a2e27b76f868419'
+          check_pin 'scripts/gt_p05_top_route0_discard_material_join.py' 'b8e9c59ce76cacd43d09cdcd246e47091971550e'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-unity-fragment-descriptor-actual-49373647199.json' 'ed179bac3187ae68e4cb1dc2e7735d0c01128162'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-kill-frontier-actual-49371626891.json' '20d3fb207ab7e3e256cd5f9b01272b1dbd6cf197'
+          check_pin 'scripts/gt_p05_top_route0_discard_texture_source.py' '458c59968cc4b8852c28022ed3c4a67419439cd5'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-material-join-actual-49376037164.json' '70618678d43e001a486cdf2092eba4851b963647'
+          check_pin 'scripts/gt_p05_top_route0_source_binding.py' '08170891a7667f77d671d69cea21e86c162de463'
+          check_pin 'android-port/Experiments/GT/Editor/P05Route0SourceBinding.cs' 'c3124e3cc7dc90623ff04aac6aebb5b54263ed4f'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-discard-texture-source-actual-49377814903.json' 'f6894e93250035088d0d4a106aec3378fc40c5f9'
+          check_pin 'scripts/gt_p05_rank17_native_texenv_binding.py' '29077ebe31ee81cb3a7b064bc27b7a218ae7c39d'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-failed-49379976152.json' 'c05dde6607e005fcbe24b14e08cb2e8f2a688fb2'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-target-blocked-49381809900.json' '9d54fab08c93ab6796bec0a95faf88b350965f2e'
+          check_pin 'scripts/gt_p05_top_route0_predicate_components.py' '507f4e03dc8f4a1c340683a36a5471f5c2af3ef7'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-source-binding-actual-49385752761.json' 'db133ebd7b15c99344b966c88cce43a23cbe01b4'
+          check_pin 'scripts/gt_p05_top_route0_bound_survival.py' 'e6f74143008f6c9c4cb2eda4e18c191d789f968f'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopRoute0BoundSurvivalProbe.cs' '9c3c163daae1721474bb1634465c808fd9231574'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-predicate-components-actual-49387966121.json' 'aad951b2317dd8b9fed70a21b3ebe8d52da00e61'
+          python3 -B -m scripts.gt_p05_top_route0_sentinel_draw selftest
+          python3 -B -m scripts.gt_p05_top_route0_source_binding selftest
+          python3 -B -m scripts.gt_p05_top_route0_predicate_components --selftest
+          python3 -B -m scripts.gt_p05_top_route0_bound_survival selftest
+          check_pin 'scripts/gt_p05_top_route0_color_input_closure.py' '144915974c00af411e7577165f792c94a9bca7d6'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-bound-survival-actual-49390403334.json' 'fa0d99449855c6b2fe1175c5b616bbdacbc2b58d'
+          check_pin 'scripts/gt_p05_top_route0_uniform_direct_read.py' 'e3e55903ec19a5b32c241e3a540a77375270805a'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-actual-49420134797.json' '152aefb573dc3de3464303641755832550b096bf'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-input-closure-actual-49398175458.json' '11f46647801a7130b8038ac0e8ce1bedcb5309ed'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-uniform-direct-read-combined-blocked-49422130982.json' '522e5418602b2a62c3362c764d76bfc5a2e4a881'
+          check_pin 'scripts/gt_p05_top_route0_color_binding.py' '41cab667c08673279117cfa7396d33298e9ea1e6'
+          check_pin 'android-port/Experiments/GT/Editor/P05Route0ColorBinding.cs' '7f5eb571961047cf95f9ec44c0adeda8f4f47791'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-material-admission-blocked-49415190570.json' 'da0cf6bfef0b8dc7cf21672c05c15b8e7b2be764'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-color-binding-getcolor-divergence-blocked-49418443783.json' 'daa84aa090268d647964a103414c56a964901264'
+          check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-uniform-direct-read-actual-49423415870.json' 'f6156c2d854498d163967263f646f61d5e970703'
+          check_pin 'scripts/gt_p05_top_route0_uniform_gpu.py' '4c331d3ac7f7261b70c8d143d1ada552f41dfef8'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopRoute0UniformGpuProbe.cs' 'a9a89e985da7957899a5cf1b7a27466a0b727c23'
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_route0_uniform_gpu.py").read_text())'
+          python3 -B -m scripts.gt_p05_top_route0_uniform_gpu selftest
+          # These four tools are Ubuntu packages. Do not let unrelated third-party
+          # runner repositories block the job, and keep signature verification on.
+          test -r /etc/apt/sources.list.d/ubuntu.sources
+          apt_source=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_source[@]}" update -qq
+          sudo apt-get "${apt_source[@]}" install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          python3 -B -m scripts.gt_p03_full_native_export_audit --selftest
+          python3 -B -c 'from scripts.gt_p03_production_shaped_input import admission;admission();print("GT_P03_SHAPED_ADMISSION_PASS")'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          python3 - "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh" <<'PY'
+          import sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);s=p.read_text();anchor="umask 077\n"
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+'test "$VK_ICD_FILENAMES" = /usr/share/vulkan/icd.d/lvp_icd.x86_64.json\nsha256sum /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so /usr/lib/x86_64-linux-gnu/libvulkan.so.1 > "$private/unity-driver.tsv"\n')
+          p.write_text(s)
+          PY
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          if test "${2:-runtime}" = native; then
+            DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends g++ libvulkan-dev glslang-tools spirv-tools
+          fi
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee AS gt-runtime
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          RUN rm /tmp/gt-signed-setup.sh
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 600s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          mkdir -m 700 gt-mip-import-private
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Compile pinned exporter in native Class187 mode
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --mesh-lineage --native-texture-arrays --compute-lineage
+          python3 -m scripts.gt_patch_bc3_export_decoder --tool-source ar-host
+          echo "186108e478686524b4703dc7280015bd8eb58cd0939b4e270c4114c69c8d755a  ar-host/Source/AssetRipper.Export.Modules.Textures/TextureConverter.cs" | sha256sum -c -
+          timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-p03-full-ar" > "$RUNNER_TEMP/gt-p03-full-build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/gt-p03-full-build.log"; exit 1; }
+          dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" --probe-tool
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable manifest checkout dedicated to source candidate replay
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-native-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Replay exact source Color texture inputs and single-read host preflight
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_top_route0_uniform_gpu inputs --checkout "$GITHUB_WORKSPACE/zip2-native-original" --work "$RUNNER_TEMP/gt-p05-bound-source" --project "$RUNNER_TEMP/gt-p05-bound-inputs" --out "$RUNNER_TEMP/gt-p05-bound-inputs-safe.json" --run-id "$GT_MIP_RUN_ID"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-bound-source" "$RUNNER_TEMP/gt-p05-bound-source-replay-project"
+          rm -f -- "$RUNNER_TEMP/gt-p05-native-mip-stage-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-bound-source" && test ! -e "$RUNNER_TEMP/gt-p05-bound-source-replay-project"
+      - name: Recreate exact Android-proved A/B and authenticate fixed-source routes before export
+        run: |
+          set -euo pipefail
+          timeout 4500s python3 -B -m scripts.gt_p05_top_mesh_varying_draw native --checkout "$GITHUB_WORKSPACE/zip2-native-original" --work "$RUNNER_TEMP/gt-p05-native" --project "$RUNNER_TEMP/gt-p05-raw-candidate" --out "$RUNNER_TEMP/gt-p05-native-stage-safe.json"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-native" zip2-native-original
+          rm -f -- "$RUNNER_TEMP/gt-p05-native-stage-private.log" "$RUNNER_TEMP/gt-p05-mesh-varying-native-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-native" && test ! -e zip2-native-original && test ! -e zip2-original
+      - name: Preflight exact candidate discard bypass across all 16 ForwardBase routes before full export
+        run: |
+          set -euo pipefail
+          timeout 900s python3 -B -m scripts.gt_p05_top_mesh_discard_diagnostic preflight --candidate "$RUNNER_TEMP/gt-p05-raw-candidate/Assets/GTNative1.shader" --native-request "$RUNNER_TEMP/gt-p05-raw-candidate/GTNativeRequests.json" --out "$RUNNER_TEMP/gt-p05-mesh-discard-preflight-safe.json"
+          timeout 1800s python3 -B -m scripts.gt_p05_top_mesh_route_pair_draw check --candidate "$RUNNER_TEMP/gt-p05-raw-candidate/Assets/GTNative1.shader" --pinned-candidate "$RUNNER_TEMP/gt-p05-raw-candidate/GTPinned.shader" --native-request "$RUNNER_TEMP/gt-p05-raw-candidate/GTNativeRequests.json" --out "$RUNNER_TEMP/gt-p05-mesh-fixed-marker-check-safe.json"
+          rm -f -- "$RUNNER_TEMP/gt-p05-mesh-draw-preflight-private.log"
+          rm -f "$RUNNER_TEMP/gt-p05-mesh-fixed-marker-check-private.log"
+      - name: Immutable full original graphics ZIP2 checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Check full checkout includes every manifest-selected graphics source part
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          from scripts.gt_zip2_export_resources import choose
+          from scripts.gt_zip2_payloads import manifest,source_parts,SourceFailure
+          root=Path("zip2-original").absolute()
+          records=manifest(root);names=choose(records,"full")
+          assert len(names)==134 and sum(records[n][1] for n in names)==7532909297
+          failures=Counter();parts=0
+          allowed={"zip2_plain_file_missing_or_wrong_size","zip2_split_directory_missing","zero_length_split_original","zip2_split_parts_missing_duplicate_or_extra","unsafe_split_readme","zip2_split_part_size_mismatch"}
+          for n in names:
+              kind,size,_=records[n]
+              try:parts+=len(source_parts(root/"Raft"/n,kind,size))
+              except SourceFailure as e:failures[str(e) if str(e) in allowed else "other_source_failure"]+=1
+          print("GT_P05_FULL_CHECKOUT_PART_CENSUS "+json.dumps({"planned_resources":len(names),"available_resources":len(names)-sum(failures.values()),"available_parts":parts,"failures":dict(failures)},sort_keys=True))
+          assert not failures
+          PY
+      - name: Stage canonical managed providers and all 134 original graphics files
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/gt-p03-full-private"
+          root="$RUNNER_TEMP/gt-p03-full-private/original/Raft_Data"
+          python3 -B -m scripts.stage_export_managed_providers --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" --destination "$root/Managed"
+          test -s "$root/Managed/Assembly-CSharp.dll"
+          test ! -e "$root/Managed/PlayFab_o.dll"
+          if ! timeout 2400s python3 -B -m scripts.gt_zip2_export_resources --zip2-checkout zip2-original --input-root "$root" --profile full --byte-budget 10000000000 --report "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" > "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" 2>&1; then
+            python3 -B - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-resource-stage-private.log"
+          s=p.read_text(errors="replace") if p.is_file() else ""
+          allowed={"zip2_plain_file_missing_or_wrong_size","zip2_split_directory_missing","zero_length_split_original","zip2_split_parts_missing_duplicate_or_extra","unsafe_split_readme","zip2_split_part_size_mismatch","insufficient_space_for_authentic_graphics_stage","original_resource_sha256_or_size_mismatch","original_resource_exceeds_manifest_size","original_graphics_profile_exceeds_budget","refuse_overwrite_nonoriginal_export_input","zip2_reference_changed_before_commit","original_graphics_target_appeared","graphics_destination_pointer_changed"}
+          found=re.findall(r"(?m)^(?:scripts\.gt_zip2_payloads\.)?SourceFailure: ([a-z_]+)$",s)
+          label=found[-1] if found and found[-1] in allowed else "unclassified"
+          print("GT_P05_FULL_GRAPHICS_STAGE_BLOCKED code="+label)
+          PY
+            exit 2
+          fi
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-resource-stage-private.json").read_text())
+          assert q["original_resources_verified"]==134 and q["original_bytes_materialized_or_reused"]==7532909297
+          assert q["git_lfs_used"] is False and q["original_payload_sha256_and_size_verified"]
+          print("GT_P03_FULL_GRAPHICS_STAGE_PASS")
+          PY
+      - name: Authenticate every full graphics and canonical managed input before export
+        id: source_auth
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m scripts.gt_p03_full_native_export_audit --phase source --source "$RUNNER_TEMP/gt-p03-full-private/original/Raft_Data" --checkout "$GITHUB_WORKSPACE/zip2-original" --out "$RUNNER_TEMP/gt-p03-full-native-input-safe.json"
+      - name: Recreate production Mesh inlining with independent pristine serialized owner root
+        id: shape
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          timeout 3600s python3 -B -m scripts.gt_p03_production_shaped_input --source "$d/original/Raft_Data" --owners "$d/pristine" --checkout "$GITHUB_WORKSPACE/zip2-original" --cache "$d/mesh-cache" --manifest "$GITHUB_WORKSPACE/config/mesh-stream-ranges.json" --source-receipt "$RUNNER_TEMP/gt-p03-full-native-input-safe.json" --out "$RUNNER_TEMP/gt-p03-shaped-input-safe.json"
+      - name: Actual full-install native export from Mesh-inlined private working copy
+        id: full_export
+        env:
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/gt-p03-full-private/mesh-trace.json
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-p03-full-private/trace.json
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          if ! timeout 1800s dotnet "$RUNNER_TEMP/gt-p03-full-ar/ExportLineage.dll" "$d/original" "$d/export" --full-install > "$d/export.log" 2>&1; then
+            python3 -B - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-p03-full-private/export.log"
+          s=p.read_text(errors="replace")
+          print("GT_P03_FULL_EXPORT_FAILURE "+json.dumps({"log_bytes":p.stat().st_size,"exception_types":sorted(set(re.findall(r"\b(?:System|AssetRipper)\.[A-Za-z.]+Exception\b",s))),"started":"Starting export" in s,"completed":"=== COMPLETED ===" in s},sort_keys=True))
+          PY
+            exit 2
+          fi
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          test -d "$d/export/ExportedProject/Assets"
+          echo GT_P03_FULL_NATIVE_EXPORT_COMPLETED
+      - name: Replay original Mesh and stage exact fixed-route vertex marker controls
+        id: full_audit
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-p03-full-private"
+          timeout 3600s python3 -B -m scripts.gt_p05_top_route0_uniform_gpu stage --binding "$RUNNER_TEMP/gt-p05-bound-inputs" --binding-stage "$RUNNER_TEMP/gt-p05-bound-inputs-safe.json" --run-id "$GT_MIP_RUN_ID" --source "$d/pristine" --supplemental "$d/original/Raft_Data" --checkout "$GITHUB_WORKSPACE/zip2-original" --project "$d/export/ExportedProject" --trace "$d/trace.json" --mesh-trace "$d/mesh-trace.json" --source-report "$RUNNER_TEMP/gt-p03-full-native-input-safe.json" --shape-report "$RUNNER_TEMP/gt-p03-shaped-input-safe.json" --candidate "$RUNNER_TEMP/gt-p05-raw-candidate/Assets/GTNative1.shader" --pinned-candidate "$RUNNER_TEMP/gt-p05-raw-candidate/GTPinned.shader" --native-request "$RUNNER_TEMP/gt-p05-raw-candidate/GTNativeRequests.json" --fixed-preflight "$RUNNER_TEMP/gt-p05-raw-candidate/GTFixedPreflight.json" --staged "$RUNNER_TEMP/gt-p05-native-stage-safe.json" --preflight "$RUNNER_TEMP/gt-p05-mesh-discard-preflight-safe.json" --marker-preflight "$RUNNER_TEMP/gt-p05-mesh-fixed-marker-check-safe.json" --probe "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" --out "$RUNNER_TEMP/gt-p05-mesh-draw-stage-safe.json"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-bound-inputs"
+          test ! -e "$RUNNER_TEMP/gt-p05-bound-inputs"
+          printf "m_EditorVersion: 2021.3.45f2\n" > "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project/ProjectSettings/ProjectVersion.txt"
+          cat > "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project/ProjectSettings/ProjectSettings.asset" <<'SETTINGS'
+          %YAML 1.1
+          %TAG !u! tag:unity3d.com,2011:
+          --- !u!129 &1
+          PlayerSettings:
+            serializedVersion: 26
+            m_ActiveColorSpace: 1
+          SETTINGS
+          rm -rf -- "$d" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original Raft "$RUNNER_TEMP/gt-p05-raw-candidate"
+          rm -f -- "$RUNNER_TEMP/gt-p05-mesh-draw-stage-private.log" "$RUNNER_TEMP/gt-p05-mesh-varying-stage-private.log"
+          test ! -e "$d" && test ! -e zip2-original
+      - name: Draw original mesh with all single uniform read variants
+        id: unity_import
+        timeout-minutes: 85
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-p05-top-mesh-draw:local
+          projectPath: gt-p05-mesh-draw-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+          buildsPath: gt-p05-mesh-draw-private-build
+      - name: Retain bounded editor phase and failure evidence before private cleanup
+        id: editor_receipt
+        if: always() && steps.full_audit.outcome == 'success'
+        run: |
+          set -euo pipefail
+          sudo -n python3 -B - "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" "$GITHUB_WORKSPACE/gt-mip-import-private" "$RUNNER_TEMP/gt-p05-mesh-draw-stage-safe.json" "$RUNNER_TEMP/gt-p05-mesh-draw-editor-safe.json" "$(id -u)" "$(id -g)" <<'PY'
+          import json,os,re,stat,sys
+          from pathlib import Path
+          root,private,stage,out=map(Path,sys.argv[1:5]);uid,gid=map(int,sys.argv[5:7])
+          def read(base,relative,limit):
+              p=base/relative
+              if not p.exists():return None
+              st=p.lstat()
+              assert p.resolve().is_relative_to(base.resolve()) and stat.S_ISREG(st.st_mode) and st.st_nlink==1 and 0<st.st_size<=limit
+              return p.read_bytes()
+          raw=read(root,"ProbeResults/gt-mesh-draw.json",1024*1024)
+          s=json.loads(stage.read_text())
+          q=dict(status="OBSERVED_P05_TOP_MESH_VARYING_DRAW_EDITOR_PHASE",editor_receipt_present=raw is not None,complete=False,draws=None,views=None,phase=None,failure_type=None,request_identity_verified=False,production=False,game=False,device=False,XAPK=False)
+          if raw is not None:
+              r=json.loads(raw)
+              q["request_identity_verified"]=r.get("requestSha256")==s["request_sha256"]
+              assert type(r["checkpoint"]) is int and r["checkpoint"] in (1,10,20,30,40,50,60,61,62,63,80,90,91,911,912,913,914,92,93,100)
+              assert type(r["currentDraw"]) is int and 0<=r["currentDraw"]<=152
+              q["checkpoint"]=r["checkpoint"];q["current_draw"]=r["currentDraw"]
+              for k in ("softwareVulkan","linear","identityMatches","meshShapeMatches","nativeForwardBaseVerified","stateForwardBaseVerified","vertexMarkerForwardBaseVerified","referenceMarkerVerified","discardBypassForwardBaseVerified","pinnedStateForwardBaseVerified","forcedRoutesForwardBaseVerified","valueRoutesForwardBaseVerified","bindingInputExact","bindingReadabilityExact","bindingSamplerExact","sourceColorStorageExact","uniformRoutesVerified","floatTargetExact","complete"):
+                  assert type(r[k]) is bool
+                  q[k]=r[k]
+              for k,n in (("draws",152),("views",1),("textureBindings",3),("materialBindings",75)):
+                  assert type(r[k]) is int and 0<=r[k]<=n
+                  q[k]=r[k]
+              phases={"admission","identity","scene","forwardbase","binding","draw","complete"}
+              kinds={None,"","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException","NullReferenceException","UnityException","IOException","NotSupportedException","FileNotFoundException"}
+              q["phase"]=r["phase"] if r["phase"] in phases else "other"
+              q["failure_type"]=r.get("failureType") if r.get("failureType") in kinds else "other"
+              if q["complete"]:assert q["checkpoint"]==100 and q["current_draw"]==152 and q["request_identity_verified"] and q["nativeForwardBaseVerified"] and q["stateForwardBaseVerified"] and q["vertexMarkerForwardBaseVerified"] and q["referenceMarkerVerified"] and q["discardBypassForwardBaseVerified"] and q["pinnedStateForwardBaseVerified"] and q["forcedRoutesForwardBaseVerified"] and q["valueRoutesForwardBaseVerified"] and q["draws"]==152 and q["views"]==1 and q["textureBindings"]==3 and q["materialBindings"]==75 and q["bindingInputExact"] and q["bindingReadabilityExact"] and q["bindingSamplerExact"] and q["sourceColorStorageExact"] and q["uniformRoutesVerified"] and q["floatTargetExact"]
+          else:
+              log=read(private,"editor.log",64*1024*1024)
+              q["private_log_present"]=log is not None
+              q["csharp_error_occurrences"]=len(re.findall(rb"\berror CS[0-9]{4}\b",log or b""))
+              q["shader_error_occurrences"]=len(re.findall(rb"Shader error in ",log or b""))
+          with out.open("x") as f:json.dump(q,f,sort_keys=True,indent=2);f.write("\n")
+          os.chown(out,uid,gid);os.chmod(out,0o600)
+          print("GT_P05_TOP_ROUTE0_UNIFORM_GPU_EDITOR_PHASE_SAFE "+json.dumps(q,sort_keys=True,separators=(",",":")))
+          PY
+      - name: Independently classify fixed-camera visibility and preserve evidence scope
+        id: import_verify
+        if: always() && steps.full_audit.outcome == 'success' && steps.editor_receipt.outcome == 'success'
+        run: |
+          set -euo pipefail
+          # The private Unity wrapper retains umask 077. Transfer only the
+          # authenticated readback inputs to this runner, never broaden access.
+          # No source asset content or verifier/threshold is modified.
+          sudo -n python3 -B - "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" "$(id -u)" "$(id -g)" "$RUNNER_TEMP/gt-p05-mesh-draw-stage-safe.json" <<'PY'
+          import hashlib,json,os,stat,sys
+          from pathlib import Path,PurePosixPath
+          phase="root"
+          try:
+              root=Path(sys.argv[1]);uid,gid=map(int,sys.argv[2:4]);stage=Path(sys.argv[4])
+              assert root.is_absolute() and root.name=="gt-p05-mesh-draw-project" and root.resolve(strict=True)==root and uid>0
+              directories={root};files={}
+              def check_dir(p):
+                  st=p.lstat()
+                  assert stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode)
+                  directories.add(p)
+              check_dir(root)
+              def record(relative,maximum,exact=None,required=True):
+                  rel=PurePosixPath(relative)
+                  assert type(relative) is str and relative==rel.as_posix() and not rel.is_absolute() and all(x not in (".","..","") for x in rel.parts) and "\\" not in relative
+                  p=root
+                  for component in rel.parts[:-1]:
+                      p=p/component
+                      if not p.exists() and not p.is_symlink() and not required:return None
+                      check_dir(p)
+                  p=root.joinpath(*rel.parts)
+                  if not p.exists() and not p.is_symlink() and not required:return None
+                  st=p.lstat()
+                  assert stat.S_ISREG(st.st_mode) and st.st_nlink==1 and 0<st.st_size<=maximum
+                  if exact is not None:assert st.st_size==exact
+                  assert p not in files
+                  files[p]=st.st_size
+                  return p
+              phase="request"
+              request=record("GTMeshDrawRequest.json",1024*1024)
+              s=json.loads(stage.read_text())
+              raw=request.read_bytes()
+              assert s["status"]=="STAGED_P05_ROUTE0_UNIFORM_GPU" and hashlib.sha256(raw).hexdigest()==s["request_sha256"]
+              q=json.loads(raw)
+              assert q["width"]==q["height"]==192 and len(q["files"])==52
+              phase="readbacks"
+              receipt=record("ProbeResults/gt-mesh-draw.json",1024*1024)
+              r=json.loads(receipt.read_bytes());completed=r["views"]
+              assert r["requestSha256"]==s["request_sha256"] and type(completed) is int and completed==1
+              assert type(r["draws"]) is int and r["draws"]==152
+              assert r["complete"] is True and r["checkpoint"]==100
+              arms=("clear",)+tuple("arm%d-%s"%(i,n) for i in range(3) for n in ("marker",*("uniform%02d"%j for j in range(24))))
+              assert s["readback_arms"]==list(arms) and s["background_count"]==2 and s["draw_count_expected"]==152
+              for i in range(completed):
+                  for bg in range(2):
+                      for arm in arms:
+                          record("ProbeResults/view-%d-bg%d-%s.rgba"%(i,bg,arm),192*192*16,192*192*16)
+              phase="binding_inputs"
+              cfg=record("GTPrivate/input.json",32768)
+              assert hashlib.sha256(cfg.read_bytes()).hexdigest()==q["bindingConfigSha"]
+              for i in range(3):record("GTPrivate/t%d.raw"%i,65536,65536)
+              phase="staged_assets"
+              assets=[f["path"] for f in q["files"]]
+              assert len(set(assets))==52
+              for path in assets:
+                  assert PurePosixPath(path).parts[0]=="Assets"
+                  record(path,256*1024*1024,required=False)
+              phase="private_handoff"
+              # Apply ownership/mode to allowlist entries only. All readers remain
+              # runner-private; never chmod the whole tree or private Unity logs.
+              for p in sorted(directories,key=lambda x:len(x.parts)):
+                  os.chown(p,uid,gid,follow_symlinks=False);os.chmod(p,0o700)
+              for p,size in files.items():
+                  os.chown(p,uid,gid,follow_symlinks=False);os.chmod(p,0o600)
+                  st=p.lstat()
+                  assert st.st_uid==uid and st.st_gid==gid and stat.S_IMODE(st.st_mode)==0o600 and st.st_size==size
+              print("GT_P05_MESH_DRAW_PRIVATE_HANDOFF_PASS readbacks=%d files=%d"%(completed*152,len(files)))
+          except Exception as e:
+              print("GT_P05_MESH_DRAW_PRIVATE_HANDOFF_BLOCKED phase="+phase+" type="+type(e).__name__)
+              raise SystemExit(2)
+          PY
+          python3 -B -m scripts.gt_p05_top_route0_uniform_gpu verify --probe "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" --staged "$RUNNER_TEMP/gt-p05-mesh-draw-stage-safe.json" --out "$RUNNER_TEMP/gt-p05-mesh-draw-safe.json"
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-mesh-draw-safe.json").read_text())
+          s=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-mesh-draw-stage-safe.json").read_text())
+          assert q["status"]=="OBSERVED_P05_ROUTE0_UNIFORM_GPU" and s["status"]=="STAGED_P05_ROUTE0_UNIFORM_GPU"
+          assert q["prior_uniform_preflight_run"]==s["prior_uniform_preflight_run"]==49423415870 and q["prior_survival_run"]==s["prior_survival_run"]==49390403334
+          assert q["software_vulkan_editor"] and q["editor_complete"] and q["draw_count"]==s["draw_count_expected"]==152 and q["completed_views"]==1 and q["background_count"]==2
+          assert q["native_transient_texture_bindings"]==3 and q["material_clone_bindings"]==75
+          assert q["all_staged_files_unchanged"] and q["source_payloads_replayed"] and q["source_color_storage_exact"] and q["exact_float_target"] and q["original_mesh_material_object_identity_verified"]
+          assert s["original_vertex_count"]==10648 and s["original_index_count"]==15972 and s["source_mesh_geometry_exact"] and s["same_export_material_and_mesh_trace"]
+          assert s["source_binding_stage_exact"] and s["exact_single_preflight_replay"] and s["uniform_variants"]==24 and s["staged_files_expected"]==52 and not s["combined_variant_used"]
+          m=q["marker_rows"];assert [r["ordinal"] for r in m]==list(range(3))
+          for r in m:
+              assert 0<=r["marker_pixels"]<=192*192 and len(r["bad_marker_pixels"])==2 and all(0<=n<=192*192 for n in r["bad_marker_pixels"])
+              assert r["marker_valid"]==(r["marker_pixels"]==181 and r["same_background_masks"] and r["bad_marker_pixels"]==[0,0])
+          assert q["positive_marker_valid"]==(q["distinct_backgrounds"] and q["all_marker_masks_equal"] and all(r["marker_valid"] for r in m))
+          rows=q["rows"];assert [(r["material_ordinal"],r["slice_ordinal"]) for r in rows]==[(i,j) for i in range(3) for j in range(24)]
+          for r in rows:
+              j=r["slice_ordinal"];field=j if j<5 else 4 if j<=7 else j-3
+              assert r["field_ordinal"]==field and r["width"]==(3 if field in (0,5,6) else 4)
+              assert r["role"]==("source_texture_st_control" if field==1 else "saved_color_control" if field==2 else "unsaved_source_field")
+              assert r["coverage_pixels"]==m[r["material_ordinal"]]["marker_pixels"]
+              assert 0<=r["background_independent_pixels"]<=r["coverage_pixels"] and 0<=r["distinct_inside_values"]<=r["coverage_pixels"]
+              assert 0<=r["outside_changed_pixels"]<=192*192-r["coverage_pixels"]
+              assert r["stable_uniform_value"]==(r["coverage_pixels"]>0 and r["background_independent_pixels"]==r["coverage_pixels"] and r["distinct_inside_values"]==1 and r["outside_changed_pixels"]==0)
+              assert set(r["lane_counts"])=={"finite_zero","finite_nonzero","nonfinite"} and all(type(n) is int and n>=0 for n in r["lane_counts"].values())
+              assert sum(r["lane_counts"].values())==(r["width"] if r["stable_uniform_value"] else 0)
+              if r["role"]=="unsaved_source_field":assert r["control_matches_source"] is None
+              if not r["stable_uniform_value"]:assert r["control_matches_source"] is None
+          assert q["all_uniform_slices_stable"]==all(r["stable_uniform_value"] and r["authored_padding_zero"] is not False for r in rows)
+          controls=[r for r in rows if r["role"]!="unsaved_source_field"]
+          assert len(controls)==6 and q["source_controls_pass"]==all(r["control_matches_source"] is True for r in controls)
+          z=q["stable_unsaved_slice_ordinals_across_materials"];assert z==sorted(set(z)) and all(type(j) is int and 0<=j<24 and j not in (1,2) and all(rows[i*24+j]["stable_uniform_value"] for i in range(3)) for j in z)
+          assert q["valid_isolated_uniform_observation"]==(q["positive_marker_valid"] and q["all_uniform_slices_stable"] and q["source_controls_pass"])
+          assert q["authored_camera_lighting"] and q["original_fragment_replaced_for_diagnostic"]
+          assert not any(q[k] for k in ("actual_original_runtime_binding_verified","actual_black_output_cause_verified","source_identifiers_published","source_payloads_published","numeric_values_published","original_pixels_published","production","game","device","XAPK"))
+          print("GT_P05_ROUTE0_UNIFORM_GPU_INDEPENDENT_PASS")
+          PY
+      - name: Scrub all original input copies, full export, traces and private logs
+        if: always()
+        id: cleanup
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-p03-full-private" "$RUNNER_TEMP/gt-p03-full-ar" ar-host zip2-original zip2-native-original Raft
+          rm -f -- "$RUNNER_TEMP/gt-p03-full-build.log" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.json" "$RUNNER_TEMP/gt-p03-full-resource-stage-private.log" "$RUNNER_TEMP/gt-p03-full-native-source-private.log" "$RUNNER_TEMP/gt-p03-full-native-audit-private.log" "$RUNNER_TEMP/gt-p03-shaped-input-private.log" "$RUNNER_TEMP/gt-p03-split-source-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p03-full-private" && test ! -e "$RUNNER_TEMP/gt-p03-full-ar" && test ! -e zip2-original && test ! -e zip2-native-original && test ! -e Raft
+          test ! -e "$RUNNER_TEMP/gt-p03-shaped-input-private.log" && test ! -e "$RUNNER_TEMP/gt-p03-split-source-private.log"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-raw-candidate" "$RUNNER_TEMP/gt-p05-native"
+          rm -f -- "$RUNNER_TEMP/gt-p05-raw-install-private.log" "$RUNNER_TEMP/gt-p05-native-stage-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-raw-candidate" && test ! -e "$RUNNER_TEMP/gt-p05-native" && test ! -e "$RUNNER_TEMP/gt-p05-raw-install-private.log" && test ! -e "$RUNNER_TEMP/gt-p05-native-stage-private.log"
+          sudo rm -rf "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" "$GITHUB_WORKSPACE/gt-p05-mesh-draw-private-build" "$GITHUB_WORKSPACE/gt-mip-import-private"
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
+          rm -f "$RUNNER_TEMP/gt-p05-mesh-draw-stage-private.log" "$RUNNER_TEMP/gt-p05-mesh-draw-verify-private.log" "$RUNNER_TEMP/gt-p05-mesh-draw-preflight-private.log"
+          test ! -e "$GITHUB_WORKSPACE/gt-p05-mesh-draw-project" && test ! -e "$GITHUB_WORKSPACE/gt-p05-mesh-draw-private-build" && test ! -e "$GITHUB_WORKSPACE/gt-mip-import-private" && test ! -e "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f "$RUNNER_TEMP/gt-p05-mesh-fixed-marker-check-private.log" "$RUNNER_TEMP/gt-p05-mesh-fixed-marker-stage-private.log" "$RUNNER_TEMP/gt-p05-mesh-fixed-marker-verify-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-sweep-check-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-sweep-stage-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-sweep-verify-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-shard-check-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-shard-stage-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-shard-verify-private.log"
+          rm -f "$RUNNER_TEMP/gt-p05-mesh-route-pair-check-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-pair-stage-private.log" "$RUNNER_TEMP/gt-p05-mesh-route-pair-verify-private.log"
+          rm -rf -- "$RUNNER_TEMP/gt-p05-bound-inputs" "$RUNNER_TEMP/gt-p05-bound-source" "$RUNNER_TEMP/gt-p05-bound-source-replay-project" "$RUNNER_TEMP/gt-p05-bound-source-uniform-preflight" "$RUNNER_TEMP/gt-p05-bound-source-uniform-project"
+          rm -f -- "$RUNNER_TEMP/gt-p05-uniform-gpu-inputs-private.log" "$RUNNER_TEMP/gt-p05-uniform-gpu-stage-private.log" "$RUNNER_TEMP/gt-p05-uniform-gpu-verify-private.log"
+          rm -f -- "$RUNNER_TEMP/gt-p05-bound-survival-stage-private.log" "$RUNNER_TEMP/gt-p05-bound-survival-verify-private.log" "$RUNNER_TEMP/gt-p05-native-mip-stage-private.log"
+          test ! -e "$RUNNER_TEMP/gt-p05-bound-inputs" && test ! -e "$RUNNER_TEMP/gt-p05-bound-source" && test ! -e "$RUNNER_TEMP/gt-p05-bound-source-replay-project" && test ! -e "$RUNNER_TEMP/gt-p05-bound-source-uniform-preflight" && test ! -e "$RUNNER_TEMP/gt-p05-bound-source-uniform-project"
+          echo GT_P03_FULL_NATIVE_EXPORT_PRIVATE_CLEANUP_PASS
+      - name: Publish only safe source and classified full-export evidence
+        if: always() && steps.cleanup.outcome == 'success' && steps.source_auth.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-p05-top-route0-uniform-gpu-safe
+          path: |
+            ${{ runner.temp }}/gt-p03-full-native-input-safe.json
+            ${{ runner.temp }}/gt-p03-shaped-input-safe.json
+            ${{ runner.temp }}/gt-p05-native-stage-safe.json
+            ${{ runner.temp }}/gt-p05-mesh-discard-preflight-safe.json
+            ${{ runner.temp }}/gt-p05-mesh-fixed-marker-check-safe.json
+            ${{ runner.temp }}/gt-p05-bound-inputs-safe.json
+            ${{ runner.temp }}/gt-p05-mesh-draw-stage-safe.json
+            ${{ runner.temp }}/gt-p05-mesh-draw-safe.json
+            ${{ runner.temp }}/gt-p05-mesh-draw-editor-safe.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require completed isolated uniform observation
+        if: always() && steps.source_auth.outcome == 'success'
+        run: |
+          test '${{ steps.full_export.outcome }}' = success
+          test '${{ steps.full_audit.outcome }}' = success
+          test '${{ steps.unity_import.outcome }}' = success
+          test '${{ steps.editor_receipt.outcome }}' = success
+          test '${{ steps.import_verify.outcome }}' = success
+          python3 -B -c 'import json,os; from pathlib import Path; q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-p05-mesh-draw-safe.json").read_text()); assert q["editor_complete"] is True and q["completed_views"]==1 and q["draw_count"]==152 and q["valid_isolated_uniform_observation"] is True'
