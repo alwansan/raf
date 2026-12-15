@@ -45,9 +45,11 @@ jobs:
           test "$(git hash-object "$p/touch-menu/ui-touch-binding-repair/isolated/RaftProofIsolatedUiTouchRepair.cs")" = d0106a5f4e9388742c66b242bef2fb3120378ae5
           test "$(git hash-object "$p/actual-ui-touch-repair-49612979819-1.json")" = 0367922d71726619bc0168e7c25e04d8f2dd3845
           test "$(git hash-object "$p/ui-touch-binding-android-live-49608803377-1.json")" = e2f07afeb6f5dc4d3d98a1f8671fa2971be5c35a
+          test "$(git hash-object "$p/ui-touch-binding-android-isolated-49665057148-1.json")" = 6e637cb47d30ad18c50650915b8e19111fedddea
+          test "$(git hash-object "$p/touch-menu/input-path-resolution/prepare_guest_host.sh")" = adb2f151dbe24c7764307935342340ed6586965d
           test "$(git hash-object "$p/ui-touch-binding-android-49602451940-1.json")" = 84f6f3b4192cf82a9bd05d47b9e0c620f09dae67
           test "$(git hash-object "$n/traffic_driver.py")" = 20deeb2a87ea50cd7437de62e73277a714d1740e
-          test "$(git hash-object "$n/private_touch_fixture_guest.sh")" = 3e3703cac915f95fa2bc1647e15c34d452835cfc
+          test "$(git hash-object "$n/private_touch_fixture_guest.sh")" = 651d13d85bccac65aac7cf4b46c59ec8dec80961
           test "$(git hash-object "$p/input-system-traffic-android-49144665816-1.json")" = 5c572e3e4586aefa594621dd8dd9b4d02ccb199b
           test "$(git hash-object "$d/RaftProofTrafficBuild.cs")" = f39ff7f3424bf8027f9a69f3b49443eaad649b2d
           test "$(git hash-object "$d/traffic_driver.py")" = ad1e70452d795ab747cc7a2d6cd0c2478571b7a6
@@ -91,7 +93,15 @@ jobs:
           assert f['markers']['RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS']['compiler_error_codes']=={'CS1739':4}
           assert not f['markers']['RAFT_TRAFFIC_ANDROID_BUILD_DIAGNOSTIC']['apk_present']
           n=p/'touch-menu/ui-touch-binding-repair/android-isolated'
-          assert (n/'private_touch_fixture_guest.sh').read_text().replace('touch-menu/ui-touch-binding-repair/android-isolated/traffic_driver.py','touch-menu/input-system-traffic-android/traffic_driver.py')==(d/'private_touch_fixture_guest.sh').read_text()
+          host=(p/'touch-menu/input-path-resolution/prepare_guest_host.sh').read_text()
+          block=host[host.index('ready() {'):host.index('timeout 30s emulator -help-gpu')]
+          prior=(d/'private_touch_fixture_guest.sh').read_text()
+          old=next(line+'\n' for line in prior.splitlines() if line.startswith('bounded sdk 600s sdkmanager '))
+          new='phase=sdk\nsdk="$ANDROID_HOME"\nlog="$d"\n'+block+'echo "RAFT_TOUCH_GUEST_SDK_READY files_present=true clean_devices=true"\n'
+          assert prior.count(old)==1
+          assert (n/'private_touch_fixture_guest.sh').read_text().replace('touch-menu/ui-touch-binding-repair/android-isolated/traffic_driver.py','touch-menu/input-system-traffic-android/traffic_driver.py')==prior.replace(old,new)
+          sdk=json.loads((p/'ui-touch-binding-android-isolated-49665057148-1.json').read_text())
+          assert sdk['run_id']==49665057148 and sdk['conclusion']=='failure' and sdk['first_failed_step']==8 and sdk['sdk']['exit']==1 and sdk['cleanup_passed'] and sdk['interpretation']['build_pass'] and not sdk['interpretation']['guest_started']
           v=json.loads((p/'ui-touch-binding-preflight-49600105843-1.json').read_text())
           assert v['run_id']==49600105843 and v['conclusion']=='failure' and v['cleanup_passed']
           z=v['receipt'];assert z['controls_exact'] and z['event_history_exact'] and z['editor_exit_zero'] and len(z['cases'])==6
@@ -222,7 +232,7 @@ jobs:
           PY
           test '${{ steps.build.outcome }}' = success
       - name: Exercise clean Android touch and mouse trials
-        run: timeout --kill-after=20s 1800s bash clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/private_touch_fixture_guest.sh
+        run: timeout --kill-after=20s 3300s bash clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/private_touch_fixture_guest.sh
       - name: Require actual scoped touch button effect and separate mouse transport
         run: |
           python3 -B - <<'PY'
