@@ -1,0 +1,33 @@
+{
+  "run_id": 49594269193,
+  "job_id": 152719844125,
+  "head_sha": "6e1f96a6c0b8e91ceed23e52b74c1f2b7e6b88b2",
+  "workflow_blob": "6b67d77081496ec21d44be29b411f33f8287c35a",
+  "probe_blob": "1937b4d1d426a45a3b3fe1721d294feaa21f1c53",
+  "conclusion": "failure",
+  "first_failed_step": 6,
+  "editor_exit_code": 1,
+  "package_exact": true,
+  "compiler_locations": [],
+  "gate_failure_counts": {
+    "TOUCH_EVENTS": 1
+  },
+  "completed_cases": [],
+  "cleanup_passed": true,
+  "artifact": {
+    "id": 16906082391,
+    "digest": "sha256:97673616bfd2310de7f2e83c290472174dffb459efedafb08023f0f518ab618f",
+    "size_in_bytes": 864,
+    "downloaded": false
+  },
+  "interpretation": {
+    "first_case": "ALL_DISABLED",
+    "first_case_late": false,
+    "preceding_binding_and_scope_checks_reached": true,
+    "touch_callback_predicate_failed": true,
+    "individual_callback_or_transport_failure_unclassified": true,
+    "original_game": false,
+    "original_menu_repair_verified": false,
+    "white_mesh_repair_verified": false
+  }
+}
