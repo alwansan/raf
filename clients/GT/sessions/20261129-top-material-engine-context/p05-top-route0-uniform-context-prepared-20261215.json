@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_ROUTE0_UNIFORM_CONTEXT",
+  "base": "ce6b5646b6461d30fa7058af058bf41f72cea76f",
+  "script": "scripts/gt_p05_top_route0_uniform_context.py",
+  "script_blob": "b224468e801412b32e77cefb105e834acec4930e",
+  "editor": "android-port/Experiments/GT/Editor/P05TopRoute0UniformContextProbe.cs",
+  "editor_blob": "b3e414bc2e65f2b550a38637a2ac222b86ce5085",
+  "workflow": ".github/workflows/raft-gt-p05-top-route0-uniform-context.yml",
+  "workflow_blob": "4ffe133575af8a2f24a7162fbb61908a8857dec6",
+  "pins": 378,
+  "prior_uniform_gpu_run": 49425478052,
+  "scope": "Compare identical single-pass diagnostic clones via explicit CommandBuffer.DrawMesh versus ordinary enabled MeshRenderer in same authored camera/light/mesh/material/Float32 context. Source-exact first ForwardBase pass preserved byte-for-byte, only two other Pass nodes removed, rename only. 25 clones, 75 material bindings, 304 draws including 4 clears; verify exact prior explicit aggregate replay, marker mask cross-context equality, all per-context stability and source controls before paired raw-bit deltas admitted. No guessed engine values, original shader fragment output/game/Android/runtime causality not inferred. Preserve original 52 staged assets plus 25 context clones; safe numeric counts/ordinals only, private cleanup and strict admission gate.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}

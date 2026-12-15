@@ -1,0 +1,501 @@
+{
+  "date": "2026-12-15",
+  "status": "ACTUAL_P05_RANK2_TO17_ACTIVE_STATIC_CENSUS_PASS",
+  "run": 49428412384,
+  "job": 152146828708,
+  "head": "ce6b5646b6461d30fa7058af058bf41f72cea76f",
+  "conclusion": "success",
+  "artifact": 16827797198,
+  "artifact_size_bytes": 1755,
+  "artifact_digest": "sha256:178844034db9d6cf8951ae25c3874709c60573c5c9629a71bbc136294640f378",
+  "artifact_api_and_upload_log_digest_agree": true,
+  "artifact_local_zip_crc_verified": false,
+  "actual_observed": true,
+  "independent_aggregate_pass": true,
+  "cleanup_pass": true,
+  "runner_run": 49428412223,
+  "plan_run": 49428412206,
+  "observed": {
+    "XAPK": false,
+    "attempt_budget": 12,
+    "attempts": [
+      {
+        "attempt_ordinal": 0,
+        "eligible_scene_slots_sharing_pair": 580,
+        "geometry": null,
+        "geometry_state": "streamed_deferred",
+        "rank": 2
+      },
+      {
+        "attempt_ordinal": 1,
+        "eligible_scene_slots_sharing_pair": 408,
+        "geometry": null,
+        "geometry_state": "streamed_deferred",
+        "rank": 2
+      },
+      {
+        "attempt_ordinal": 2,
+        "eligible_scene_slots_sharing_pair": 284,
+        "geometry": {
+          "bind_pose_count": 0,
+          "index_count_buffer": 792,
+          "index_width_bytes": 2,
+          "populated_vertex_channel_count": 4,
+          "source_buffer_sha256_computed": true,
+          "source_stream_file_sha256_verified": false,
+          "source_submesh_extents_verified": true,
+          "streamed_vertex_payload": false,
+          "streamed_vertex_range_bytes": 0,
+          "submesh_count": 1,
+          "submeshes": [
+            {
+              "index_count": 792,
+              "topology": 0,
+              "vertex_count": 162
+            }
+          ],
+          "vertex_channel_count": 14,
+          "vertex_count": 162,
+          "vertex_payload_bytes": 7776
+        },
+        "geometry_state": "inline_geometry_verified",
+        "rank": 2
+      }
+    ],
+    "device": false,
+    "eligible_mesh_material_groups": 93,
+    "eligible_static_pointer_slots": 2947,
+    "exact_priority_and_property_replay": true,
+    "game": false,
+    "original_export_guid_verified": false,
+    "original_runtime_visibility_verified": false,
+    "original_variant_execution_verified": false,
+    "prior_priority_run": 49078007504,
+    "prior_rank17_geometry_run": 49426754068,
+    "production": false,
+    "rank1_excluded": true,
+    "rank_rows": [
+      {
+        "all_owner_slots": 1772,
+        "eligible_mesh_material_groups": 17,
+        "rank": 2,
+        "renderer_classes": {
+          "MeshRenderer": 1772
+        },
+        "scene_slots": 1772,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 1771,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 1,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 5
+      },
+      {
+        "all_owner_slots": 923,
+        "eligible_mesh_material_groups": 4,
+        "rank": 3,
+        "renderer_classes": {
+          "MeshRenderer": 919
+        },
+        "scene_slots": 919,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 919,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 1
+      },
+      {
+        "all_owner_slots": 107,
+        "eligible_mesh_material_groups": 7,
+        "rank": 4,
+        "renderer_classes": {
+          "MeshRenderer": 107
+        },
+        "scene_slots": 107,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 67,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 40,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 5
+      },
+      {
+        "all_owner_slots": 76,
+        "eligible_mesh_material_groups": 6,
+        "rank": 5,
+        "renderer_classes": {
+          "MeshRenderer": 75
+        },
+        "scene_slots": 75,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 65,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 8,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 2,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 4
+      },
+      {
+        "all_owner_slots": 80,
+        "eligible_mesh_material_groups": 6,
+        "rank": 6,
+        "renderer_classes": {
+          "MeshRenderer": 66
+        },
+        "scene_slots": 66,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 64,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 0,
+          "renderer_disabled": 2,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 5
+      },
+      {
+        "all_owner_slots": 60,
+        "eligible_mesh_material_groups": 49,
+        "rank": 7,
+        "renderer_classes": {
+          "MeshRenderer": 59
+        },
+        "scene_slots": 59,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 57,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 2,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 3
+      },
+      {
+        "all_owner_slots": 32,
+        "eligible_mesh_material_groups": 0,
+        "rank": 8,
+        "renderer_classes": {
+          "LineRenderer": 8,
+          "SkinnedMeshRenderer": 19
+        },
+        "scene_slots": 27,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 27,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 4
+      },
+      {
+        "all_owner_slots": 22,
+        "eligible_mesh_material_groups": 0,
+        "rank": 9,
+        "renderer_classes": {
+          "ParticleSystemRenderer": 4,
+          "SkinnedMeshRenderer": 17
+        },
+        "scene_slots": 21,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 21,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 3
+      },
+      {
+        "all_owner_slots": 20,
+        "eligible_mesh_material_groups": 0,
+        "rank": 10,
+        "renderer_classes": {
+          "ParticleSystemRenderer": 18
+        },
+        "scene_slots": 18,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 18,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 3
+      },
+      {
+        "all_owner_slots": 16,
+        "eligible_mesh_material_groups": 1,
+        "rank": 11,
+        "renderer_classes": {
+          "MeshRenderer": 13
+        },
+        "scene_slots": 13,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 1,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 10,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 2,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 4
+      },
+      {
+        "all_owner_slots": 7,
+        "eligible_mesh_material_groups": 3,
+        "rank": 12,
+        "renderer_classes": {
+          "MeshRenderer": 6
+        },
+        "scene_slots": 6,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 3,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 3,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 2
+      },
+      {
+        "all_owner_slots": 6,
+        "eligible_mesh_material_groups": 0,
+        "rank": 13,
+        "renderer_classes": {
+          "LineRenderer": 6
+        },
+        "scene_slots": 6,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 6,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 1
+      },
+      {
+        "all_owner_slots": 6,
+        "eligible_mesh_material_groups": 0,
+        "rank": 14,
+        "renderer_classes": {
+          "MeshRenderer": 6
+        },
+        "scene_slots": 6,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 6,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 1
+      },
+      {
+        "all_owner_slots": 3,
+        "eligible_mesh_material_groups": 0,
+        "rank": 15,
+        "renderer_classes": {
+          "MeshRenderer": 3
+        },
+        "scene_slots": 3,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 0,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 3,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 1
+      },
+      {
+        "all_owner_slots": 2,
+        "eligible_mesh_material_groups": 0,
+        "rank": 16,
+        "renderer_classes": {
+          "MeshRenderer": 2
+        },
+        "scene_slots": 2,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 2,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 1
+      },
+      {
+        "all_owner_slots": 18,
+        "eligible_mesh_material_groups": 0,
+        "rank": 17,
+        "renderer_classes": {
+          "MeshRenderer": 1
+        },
+        "scene_slots": 1,
+        "slot_state_counts": {
+          "eligible_static_mesh_pointer": 0,
+          "gameobject_membership_unresolved": 0,
+          "hierarchy_inactive": 1,
+          "hierarchy_unresolved": 0,
+          "mesh_pointer_unresolved": 0,
+          "meshfilter_unresolved": 0,
+          "multiple_material_slots": 0,
+          "other_renderer_class": 0,
+          "renderer_disabled": 0,
+          "renderer_enabled_unknown": 0,
+          "renderer_identity_unresolved": 0
+        },
+        "source_materials": 2
+      }
+    ],
+    "selected_candidate": {
+      "attempt_ordinal": 2,
+      "eligible_scene_slots_sharing_pair": 284,
+      "geometry": {
+        "bind_pose_count": 0,
+        "index_count_buffer": 792,
+        "index_width_bytes": 2,
+        "populated_vertex_channel_count": 4,
+        "source_buffer_sha256_computed": true,
+        "source_stream_file_sha256_verified": false,
+        "source_submesh_extents_verified": true,
+        "streamed_vertex_payload": false,
+        "streamed_vertex_range_bytes": 0,
+        "submesh_count": 1,
+        "submeshes": [
+          {
+            "index_count": 792,
+            "topology": 0,
+            "vertex_count": 162
+          }
+        ],
+        "vertex_channel_count": 14,
+        "vertex_count": 162,
+        "vertex_payload_bytes": 7776
+      },
+      "material_saved_families": {
+        "saved_bound_texture_slots": 6,
+        "saved_color_entries": 5,
+        "saved_float_entries": 25,
+        "saved_int_entries": 0,
+        "saved_texture_slots": 9
+      },
+      "rank": 2
+    },
+    "selected_inline_geometry_verified": true,
+    "selection_policy": "rank_then_shared_active_slots_then_private_identity",
+    "serialized_activity_only": true,
+    "source_all_owner_slots": 3150,
+    "source_object_identifiers_published": false,
+    "source_only": true,
+    "source_payloads_published": false,
+    "source_scene_slots": 3101,
+    "source_world_transform_verified": false,
+    "status": "OBSERVED_P05_RANK2_TO17_ACTIVE_STATIC_CENSUS",
+    "streamed_geometry_deferred": true,
+    "unity_executed": false
+  },
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
