@@ -44,18 +44,34 @@ namespace RaftIndependentProof
         }
         sealed class Events
         {
-            public int point,down,up,other;
+            public int point,down,up,canceled,other,raw;
             public void Attach(InputAction p,InputAction c,InputDevice expected)
             {
-                p.performed+=x=>{if(ReferenceEquals(x.control.device,expected))point++;else other++;};
-                c.performed+=x=>{if(!ReferenceEquals(x.control.device,expected))other++;
-                    else if(x.ReadValue<float>()>0.5f)down++;else up++;};
+                p.performed+=x=>{if(x.control!=null&&ReferenceEquals(x.control.device,expected))point++;else other++;};
+                c.performed+=x=>{if(x.control==null||!ReferenceEquals(x.control.device,expected))other++;
+                    else if(x.ReadValue<float>()!=0f)down++;else up++;};
+                c.canceled+=x=>{if(x.control!=null&&ReferenceEquals(x.control.device,expected))canceled++;else other++;};
             }
+            public int Release=>up+canceled;
         }
         static void Touch(Touchscreen t,int id,Vector2 pos, UnityEngine.InputSystem.TouchPhase phase)
         {
-            InputSystem.QueueStateEvent(t,new TouchState{touchId=id,position=pos,phase=phase});
+            InputSystem.QueueStateEvent(t,new TouchState{touchId=id,position=pos,phase=phase,
+                pressure=phase==UnityEngine.InputSystem.TouchPhase.Ended?0f:1f});
             InputSystem.Update();
+        }
+        static void Evidence(string run,string mode,bool late,string phase,Events e,Touchscreen t,Vector2 pos)
+        {
+            int pressed=0,position=0;
+            foreach(var finger in t.touches)
+            {
+                if(finger.press.isPressed)pressed++;
+                if(finger.position.ReadValue()==pos)position++;
+            }
+            Debug.Log("RAFT_UI_BINDING_EVENT run="+run+" mode="+mode+" late="+B(late)+" phase="+phase+
+                " raw="+e.raw+" point="+e.point+" down="+e.down+" zero="+e.up+" canceled="+e.canceled+" other="+e.other+
+                " slot_pressed="+pressed+" slot_position="+position+" primary_pressed="+B(t.primaryTouch.press.isPressed)+
+                " primary_position="+B(t.primaryTouch.position.ReadValue()==pos));
         }
         static void Case(string run,string mode,bool late)
         {
@@ -140,20 +156,34 @@ namespace RaftIndependentProof
                     SameControls(oldOC,OtherControls(other))&&SameControls(oldMC,OtherControls(move)),"OTHER_CONTROLS");
                 Need(asset.bindingMask.HasValue&&Same(asset.bindingMask.Value,mask.Value)&&ReferenceEquals(user.actions,asset)&&!user.hasMissingRequiredDevices,"USER_AFTER");
                 // Count actual InputAction callbacks from authored devices, never invoke UI handlers.
+                // Drain enable/pairing initial-state processing before counting the authored gesture.
+                InputSystem.Update();
                 var touchEvents=new Events();touchEvents.Attach(p,c,t);
                 int otherBefore=touchEvents.other;
-                Touch(t,1,new Vector2(10,20),UnityEngine.InputSystem.TouchPhase.Began);
-                Touch(t,1,new Vector2(30,40),UnityEngine.InputSystem.TouchPhase.Moved);
-                Touch(t,1,new Vector2(30,40),UnityEngine.InputSystem.TouchPhase.Ended);
-                Need(touchEvents.point>0&&touchEvents.down>0&&touchEvents.up>0&&touchEvents.other==otherBefore,"TOUCH_EVENTS");
-                int tp=touchEvents.point,td=touchEvents.down,tu=touchEvents.up;
-                Touch(unpaired,1,new Vector2(50,60),UnityEngine.InputSystem.TouchPhase.Began);
-                Touch(unpaired,1,new Vector2(50,60),UnityEngine.InputSystem.TouchPhase.Ended);
-                Need(touchEvents.point==tp&&touchEvents.down==td&&touchEvents.up==tu&&touchEvents.other==otherBefore,"UNPAIRED_EVENTS");
+                Action<InputEventPtr,InputDevice> raw=(evt,device)=>{
+                    if(ReferenceEquals(device,t)&&(evt.IsA<StateEvent>()||evt.IsA<DeltaStateEvent>()))touchEvents.raw++;
+                };
+                InputSystem.onEvent+=raw;
+                try
+                {
+                    Touch(t,11,new Vector2(10,20),UnityEngine.InputSystem.TouchPhase.Began);
+                    Evidence(run,mode,late,"BEGAN",touchEvents,t,new Vector2(10,20));
+                    Touch(t,11,new Vector2(30,40),UnityEngine.InputSystem.TouchPhase.Moved);
+                    Evidence(run,mode,late,"MOVED",touchEvents,t,new Vector2(30,40));
+                    Touch(t,11,new Vector2(30,40),UnityEngine.InputSystem.TouchPhase.Ended);
+                    Evidence(run,mode,late,"ENDED",touchEvents,t,new Vector2(30,40));
+                    Need(touchEvents.raw>=3&&touchEvents.point>0&&touchEvents.down>0&&touchEvents.Release>0&&touchEvents.other==otherBefore,"TOUCH_EVENTS");
+                    int tp=touchEvents.point,td=touchEvents.down,tu=touchEvents.up,tc=touchEvents.canceled,tr=touchEvents.raw;
+                    Touch(unpaired,11,new Vector2(50,60),UnityEngine.InputSystem.TouchPhase.Began);
+                    Touch(unpaired,11,new Vector2(50,60),UnityEngine.InputSystem.TouchPhase.Ended);
+                    Evidence(run,mode,late,"UNPAIRED",touchEvents,t,new Vector2(30,40));
+                    Need(touchEvents.point==tp&&touchEvents.down==td&&touchEvents.up==tu&&touchEvents.canceled==tc&&touchEvents.raw==tr&&touchEvents.other==otherBefore,"UNPAIRED_EVENTS");
+                }
+                finally{InputSystem.onEvent-=raw;}
                 var mouseEvents=new Events();mouseEvents.Attach(p,c,m);
                 InputSystem.QueueStateEvent(m,new MouseState{position=new Vector2(20,30)}.WithButton(MouseButton.Left));InputSystem.Update();
                 InputSystem.QueueStateEvent(m,new MouseState{position=new Vector2(25,35)});InputSystem.Update();
-                Need(mouseEvents.point>0&&mouseEvents.down>0&&mouseEvents.up>0,"MOUSE_EVENTS");
+                Need(mouseEvents.point>0&&mouseEvents.down>0&&mouseEvents.Release>0&&mouseEvents.other==0,"MOUSE_EVENTS");
                 int keys=0,pads=0;other.performed+=_=>keys++;move.performed+=_=>pads++;
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.Space));InputSystem.Update();
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());InputSystem.Update();
