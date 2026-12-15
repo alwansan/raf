@@ -1,0 +1,98 @@
+{
+  "run_id": 49595772615,
+  "job_id": 152725212814,
+  "head_sha": "ab43a37d9e5bf7f337284e2a8e70bb233d363870",
+  "workflow_blob": "fe1489afaa2e721b40cc40a77c98758b7df33f29",
+  "probe_blob": "6b9e9856ab17a0339e88344fbde169fae4c2a9c8",
+  "conclusion": "failure",
+  "first_failed_step": 6,
+  "editor_exit_code": 1,
+  "cleanup_passed": true,
+  "artifact": {
+    "id": 16905568624,
+    "digest": "sha256:aa67c53d02587a85567365916f7bac9573ff6ce7de7844137daaec8e152cfeaa",
+    "size_in_bytes": 1022,
+    "downloaded": false
+  },
+  "receipt": {
+    "admitted": false,
+    "cases": [],
+    "compiler_locations": [],
+    "complete_exact": false,
+    "controls_exact": false,
+    "editor_exit_zero": false,
+    "editor_only": true,
+    "event_details": [
+      {
+        "canceled": 0,
+        "down": 0,
+        "late": false,
+        "mode": "ALL_DISABLED",
+        "other": 0,
+        "phase": "BEGAN",
+        "point": 0,
+        "primary_position": true,
+        "primary_pressed": true,
+        "raw": 1,
+        "slot_position": 1,
+        "slot_pressed": 1,
+        "zero": 0
+      },
+      {
+        "canceled": 0,
+        "down": 0,
+        "late": false,
+        "mode": "ALL_DISABLED",
+        "other": 0,
+        "phase": "MOVED",
+        "point": 0,
+        "primary_position": true,
+        "primary_pressed": true,
+        "raw": 2,
+        "slot_position": 1,
+        "slot_pressed": 1,
+        "zero": 0
+      },
+      {
+        "canceled": 0,
+        "down": 0,
+        "late": false,
+        "mode": "ALL_DISABLED",
+        "other": 0,
+        "phase": "ENDED",
+        "point": 0,
+        "primary_position": true,
+        "primary_pressed": false,
+        "raw": 3,
+        "slot_position": 1,
+        "slot_pressed": 0,
+        "zero": 0
+      }
+    ],
+    "event_history_exact": false,
+    "fixture_only": true,
+    "gate_failure_counts": {
+      "TOUCH_EVENTS": 1
+    },
+    "malformed": 0,
+    "original_game": false,
+    "package_exact": true,
+    "required_supported": false,
+    "run_id": "49595772615-1",
+    "ui_handler_verified": false,
+    "white_mesh_repair_verified": false
+  },
+  "interpretation": {
+    "exact_authored_device_state_observed": true,
+    "raw_events": 3,
+    "point_callbacks": 0,
+    "press_callbacks": 0,
+    "release_callbacks": 0,
+    "all_previous_binding_scope_checks_reached": true,
+    "wildcard_path_control_resolution_not_sufficient_for_callbacks": true,
+    "mutation_timing_or_path_causality_unproven": true,
+    "original_game": false,
+    "original_menu_repair_verified": false,
+    "white_mesh_repair_verified": false
+  }
+}
