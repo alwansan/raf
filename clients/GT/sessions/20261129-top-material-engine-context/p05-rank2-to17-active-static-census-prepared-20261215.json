@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-15",
+  "status": "PREPARED_P05_RANK2_TO17_ACTIVE_STATIC_CENSUS",
+  "base": "12d5369be404f90acfb1b57be77a9b46f55ad580",
+  "script": "scripts/gt_p05_active_static_census.py",
+  "script_blob": "7da59a94a706b10bcbde93402107b71b96524446",
+  "workflow": ".github/workflows/raft-gt-p05-active-static-census.yml",
+  "workflow_blob": "07bb863f01b1892c174ae713b9228e4d8ca67d4d",
+  "pins": 112,
+  "prior_rank17_geometry_run": 49426754068,
+  "prior_priority_run": 49078007504,
+  "scope": "Exact rank17 property/priority replay captures distinct original rank2..17 identities. Reconcile 3101 scene slots and all-owner weights, static renderer membership, complete serialized-active local parent chain, single Material and typed MeshFilter/mesh pointer. Count every scene slot once with explicit exclusion reasons. Group eligible slots by exact private mesh/material pair, choose highest original rank then largest shared active group; up to12 attempts, defer external streamed payloads, verify inline mesh source buffers/submesh extents, uint16/uint32 triangle index values, no skinning, exact source material shader and saved-family census. No runtime activation/visibility inference, world transform, original GUID/variant, Unity or game proof. Rank1 existing GPU job excluded and not restarted. Count-only independent verifier and private cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "game": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
