@@ -1,0 +1,109 @@
+{
+  "run_id": 49665057148,
+  "job_id": 152973755897,
+  "head_sha": "89017cacd1c1fac4d4ba844228f0528b48d54987",
+  "workflow_blob": "21ab43a9e766b959e07da45fba467535855931c0",
+  "conclusion": "failure",
+  "main_steps_passed": 9,
+  "main_steps_total": 11,
+  "first_failed_step": 8,
+  "skipped_step": 9,
+  "cleanup_passed": true,
+  "markers": {
+    "RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS": [
+      {
+        "cause_confirmed": false,
+        "compiler_error_codes": {},
+        "editor_entered": true,
+        "editor_log_present": true,
+        "exception_type_counts": {},
+        "exit_code": 0,
+        "game_runtime": false,
+        "known_gate_failure_counts": {},
+        "last_expected_checkpoint": "ENTRY",
+        "observed_signal_counts": {
+          "asset_import_signal": 1102,
+          "domain_reload_signal": 4,
+          "script_compile_signal": 6
+        },
+        "oversized_line_count": 0,
+        "run_bound_checkpoint_counts": {
+          "ENTRY": 1
+        },
+        "run_id": "49665057148-1",
+        "scene_census": [],
+        "scene_failure_counts": {},
+        "sdk_transitions": [],
+        "unknown_gate_count": 0,
+        "white_mesh_repair_verified": false,
+        "wrong_run_marker_count": 0
+      }
+    ],
+    "RAFT_TRAFFIC_ANDROID_BUILD_DIAGNOSTIC": [
+      {
+        "apk_present": true,
+        "authored_compiler_locations": [],
+        "build_pass": false,
+        "exit_code": 0,
+        "fixture_only": true,
+        "input_exact": true,
+        "original_game": false,
+        "pass_exact": true,
+        "phase_exact": true,
+        "reports": [
+          {
+            "errors": 0,
+            "result": "Succeeded",
+            "warnings": 1
+          }
+        ],
+        "run_id": "49665057148-1"
+      }
+    ],
+    "RAFT_TRAFFIC_ANDROID_BUILD_RECEIPT": [
+      {
+        "apk_present": true,
+        "apk_sha256": "558df05e15fec7cf427b751928929732c04ef28515ab6f11df211e0593849b2b",
+        "arm64_il2cpp": true,
+        "authored_compiler_locations": [],
+        "build_pass": true,
+        "exit_code": 0,
+        "fixture_only": true,
+        "input_exact": true,
+        "original_game": false,
+        "pass_exact": true,
+        "phase_exact": true,
+        "reports": [
+          {
+            "errors": 0,
+            "result": "Succeeded",
+            "warnings": 1
+          }
+        ],
+        "run_id": "49665057148-1"
+      }
+    ]
+  },
+  "sdk": {
+    "exit": 1,
+    "started_at": "2026-12-15T22:48:09.9755495Z",
+    "ended_at": "2026-12-15T22:48:23.6265133Z",
+    "root_cause_known": false,
+    "retry_attempted": false
+  },
+  "artifact": {
+    "id": 16938849334,
+    "size_in_bytes": 1147,
+    "digest": "sha256:583c53f665a895c1add9df8f6d5f264f3175b2430fa55e46d71288d0b4c170c4",
+    "downloaded": false
+  },
+  "interpretation": {
+    "build_pass": true,
+    "guest_started": false,
+    "fixture_runtime_tested": false,
+    "original_game": false,
+    "original_menu_repair_verified": false,
+    "white_mesh_repair_verified": false,
+    "physical_device_tested": false
+  }
+}
