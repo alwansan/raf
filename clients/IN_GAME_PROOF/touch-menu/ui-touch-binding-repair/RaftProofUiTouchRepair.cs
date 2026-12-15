@@ -55,14 +55,14 @@ namespace RaftIndependentProof
             public InputAction action;
             public InputBinding[] bindings;
             public InputBinding? mask;
-            public bool enabled;
+            public bool enabled,allowTouchDelta;
             public readonly List<InputControl> controls=new List<InputControl>();
-            public State(InputAction a)
+            public State(InputAction a,bool allowTouch)
             {
-                action=a;enabled=a.enabled;mask=a.bindingMask;
+                action=a;enabled=a.enabled;mask=a.bindingMask;allowTouchDelta=allowTouch;
                 bindings=new InputBinding[a.bindings.Count];
                 for(int i=0;i<bindings.Length;i++)bindings[i]=a.bindings[i];
-                if(enabled)foreach(var c in a.controls)if(!(c.device is Touchscreen))controls.Add(c);
+                if(enabled)foreach(var c in a.controls)if(!allowTouchDelta||!(c.device is Touchscreen))controls.Add(c);
             }
             public bool Same(int delta,string path,string group)
             {
@@ -76,7 +76,7 @@ namespace RaftIndependentProof
                 if(enabled)
                 {
                     var now=new List<InputControl>();
-                    foreach(var c in action.controls)if(!(c.device is Touchscreen))now.Add(c);
+                    foreach(var c in action.controls)if(!allowTouchDelta||!(c.device is Touchscreen))now.Add(c);
                     if(now.Count!=controls.Count)return false;
                     foreach(var c in now)if(!controls.Contains(c))return false;
                 }
@@ -104,7 +104,7 @@ namespace RaftIndependentProof
         public static Result Apply(InputSystemUIInputModule module)
         {
             var r=new Result();InputAction p=null,c=null;InputActionMap map=null;InputActionAsset asset=null;
-            List<State> states=null;InputBinding? assetMask=null,mapMask=null;
+            List<State> states=null,others=null;InputBinding? assetMask=null,mapMask=null;
             InputDevice[] assetDevices=null,mapDevices=null;InputUser owner=default;
             bool began=false;
             try
@@ -169,9 +169,20 @@ namespace RaftIndependentProof
                 foreach(var a in map.actions)
                 {
                     if(a.bindings.Count>64||a.controls.Count>4096){r.status="ACTION_BOUND";return r;}
-                    var s=new State(a);states.Add(s);if(s.enabled)r.enabledActions++;
+                    var s=new State(a,ReferenceEquals(a,p)||ReferenceEquals(a,c));states.Add(s);if(s.enabled)r.enabledActions++;
                 }
                 r.uiActions=states.Count;
+                others=new List<State>();
+                if(asset.actionMaps.Count>64){r.status="ACTION_BOUND";return r;}
+                foreach(var otherMap in asset.actionMaps)
+                {
+                    if(ReferenceEquals(otherMap,map))continue;
+                    foreach(var a in otherMap.actions)
+                    {
+                        if(others.Count>=256||a.bindings.Count>64||a.controls.Count>4096){r.status="ACTION_BOUND";return r;}
+                        others.Add(new State(a,false));
+                    }
+                }
                 began=true;
                 map.Disable();
                 p.AddBinding(PointPath,groups:group);c.AddBinding(ClickPath,groups:group);
@@ -181,6 +192,7 @@ namespace RaftIndependentProof
                     int delta=ReferenceEquals(s.action,p)||ReferenceEquals(s.action,c)?1:0;
                     if(!s.Same(delta,ReferenceEquals(s.action,p)?PointPath:ClickPath,group))throw new InvalidOperationException();
                 }
+                foreach(var s in others)if(!s.Same(0,null,null))throw new InvalidOperationException();
                 if(!SameMask(assetMask,asset.bindingMask)||!SameMask(mapMask,map.bindingMask)||
                     !ScopeSame(assetDevices,asset.devices)||!ScopeSame(mapDevices,map.devices)||
                     !owner.valid||!ReferenceEquals(owner.actions,asset)||!owner.controlScheme.HasValue||
@@ -213,6 +225,7 @@ namespace RaftIndependentProof
                     }
                     bool ok=RestoreStates(states);
                     foreach(var s in states)ok&=s.Same(0,null,null);
+                    foreach(var s in others)ok&=s.Same(0,null,null);
                     ok&=SameMask(assetMask,asset.bindingMask)&&SameMask(mapMask,map.bindingMask)&&
                         ScopeSame(assetDevices,asset.devices)&&ScopeSame(mapDevices,map.devices);
                     if(ok){r.rollbackVerified=true;r.status="ROLLED_BACK";}
