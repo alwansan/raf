@@ -1,0 +1,328 @@
+{
+  "run_id": 49668311666,
+  "job_id": 152985301642,
+  "head_sha": "742e51a39698536069b5f1ae01442873db1a6004",
+  "workflow_blob": "7b6a03f30df4209f63f67f75d07489bb47bd4cf0",
+  "conclusion": "success",
+  "main_steps_passed": 11,
+  "main_steps_total": 11,
+  "cleanup_passed": true,
+  "sdk_attempt": 1,
+  "markers": {
+    "RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS": [
+      {
+        "cause_confirmed": false,
+        "compiler_error_codes": {},
+        "editor_entered": true,
+        "editor_log_present": true,
+        "exception_type_counts": {},
+        "exit_code": 0,
+        "game_runtime": false,
+        "known_gate_failure_counts": {},
+        "last_expected_checkpoint": "ENTRY",
+        "observed_signal_counts": {
+          "asset_import_signal": 1102,
+          "domain_reload_signal": 3,
+          "script_compile_signal": 6
+        },
+        "oversized_line_count": 0,
+        "run_bound_checkpoint_counts": {
+          "ENTRY": 1
+        },
+        "run_id": "49668311666-1",
+        "scene_census": [],
+        "scene_failure_counts": {},
+        "sdk_transitions": [],
+        "unknown_gate_count": 0,
+        "white_mesh_repair_verified": false,
+        "wrong_run_marker_count": 0
+      }
+    ],
+    "RAFT_TRAFFIC_ANDROID_BUILD_RECEIPT": [
+      {
+        "apk_present": true,
+        "apk_sha256": "f3f2f99259f0a64ee6293fae0c7cf946fd017514e9ceabb4d3d89e96d6b7bd21",
+        "arm64_il2cpp": true,
+        "authored_compiler_locations": [],
+        "build_pass": true,
+        "exit_code": 0,
+        "fixture_only": true,
+        "input_exact": true,
+        "original_game": false,
+        "pass_exact": true,
+        "phase_exact": true,
+        "reports": [
+          {
+            "errors": 0,
+            "result": "Succeeded",
+            "warnings": 1
+          }
+        ],
+        "run_id": "49668311666-1"
+      }
+    ],
+    "RAFT_TOUCH_GUEST_PLATFORM": [
+      {
+        "api": 30,
+        "fixture_only": true,
+        "guest_abi": "x86_64",
+        "installed_primary_abi": "arm64-v8a",
+        "original_game": false,
+        "package_rehash_exact": true,
+        "requested_gpu": "lavapipe",
+        "shell_uid": 2000
+      }
+    ],
+    "RAFT_TRAFFIC_ANDROID_TRIAL": [
+      {
+        "after": {
+          "calls": 1,
+          "current": true,
+          "effect": true,
+          "mouse": {
+            "down": 0,
+            "handled": 0,
+            "other": 0,
+            "point": 0,
+            "positive": 0,
+            "raw": 0,
+            "rows": 0,
+            "up": 0
+          },
+          "seq": 20,
+          "touch": {
+            "down": 1,
+            "handled": 0,
+            "other": 0,
+            "point": 1,
+            "positive": 1,
+            "raw": 2,
+            "rows": 1,
+            "up": 1
+          }
+        },
+        "android_recent_source_exact": true,
+        "before": {
+          "calls": 0,
+          "current": true,
+          "effect": false,
+          "mouse": {
+            "down": 0,
+            "handled": 0,
+            "other": 0,
+            "point": 0,
+            "positive": 0,
+            "raw": 0,
+            "rows": 0,
+            "up": 0
+          },
+          "seq": 2,
+          "touch": {
+            "down": 0,
+            "handled": 0,
+            "other": 0,
+            "point": 0,
+            "positive": 0,
+            "raw": 0,
+            "rows": 0,
+            "up": 0
+          }
+        },
+        "binding_scope": {
+          "malformed": 0,
+          "proof": {
+            "click": 10,
+            "point": 10
+          },
+          "proof_admitted": true,
+          "scope_admitted": true
+        },
+        "case_pass": true,
+        "clean_start": true,
+        "dispatch_attempts": 1,
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "instrumentation_receipt": {
+          "down_transport": true,
+          "empty_roots": 1,
+          "failure": "NONE",
+          "other_roots": 0,
+          "receipt_valid": true,
+          "scope_exact": true,
+          "scope_samples": 2,
+          "stage": "COMPLETE",
+          "up_transport": true,
+          "verified": true
+        },
+        "malformed_count": 0,
+        "observation_admitted": true,
+        "original_game": false,
+        "other_source_click_absent": true,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "preexisting_fresh_match": false,
+        "process_execution_instrumented": false,
+        "recent_queue_parsed": true,
+        "run_id": "49668311666-1",
+        "same_device_positive": true,
+        "sample_count": 20,
+        "source_actions_observed": true,
+        "source_raw_observed": true,
+        "synthetic_source": true,
+        "trial": "touch",
+        "ui_effect_observed": true,
+        "white_mesh_repair_verified": false
+      },
+      {
+        "after": {
+          "calls": 0,
+          "current": true,
+          "effect": false,
+          "mouse": {
+            "down": 0,
+            "handled": 0,
+            "other": 0,
+            "point": 0,
+            "positive": 0,
+            "raw": 0,
+            "rows": 0,
+            "up": 0
+          },
+          "seq": 16,
+          "touch": {
+            "down": 0,
+            "handled": 0,
+            "other": 0,
+            "point": 0,
+            "positive": 0,
+            "raw": 0,
+            "rows": 0,
+            "up": 0
+          }
+        },
+        "android_recent_source_exact": true,
+        "before": {
+          "calls": 0,
+          "current": true,
+          "effect": false,
+          "mouse": {
+            "down": 0,
+            "handled": 0,
+            "other": 0,
+            "point": 0,
+            "positive": 0,
+            "raw": 0,
+            "rows": 0,
+            "up": 0
+          },
+          "seq": 2,
+          "touch": {
+            "down": 0,
+            "handled": 0,
+            "other": 0,
+            "point": 0,
+            "positive": 0,
+            "raw": 0,
+            "rows": 0,
+            "up": 0
+          }
+        },
+        "binding_scope": {
+          "malformed": 0,
+          "proof": null,
+          "proof_admitted": false,
+          "scope_admitted": true
+        },
+        "case_pass": false,
+        "clean_start": true,
+        "dispatch_attempts": 1,
+        "fixture_only": true,
+        "fresh_target_rows": 2,
+        "instrumentation_receipt": {
+          "down_transport": true,
+          "empty_roots": 1,
+          "failure": "NONE",
+          "other_roots": 0,
+          "receipt_valid": true,
+          "scope_exact": true,
+          "scope_samples": 2,
+          "stage": "COMPLETE",
+          "up_transport": true,
+          "verified": true
+        },
+        "malformed_count": 0,
+        "observation_admitted": true,
+        "original_game": false,
+        "other_source_click_absent": true,
+        "physical_device_tested": false,
+        "pid_stable": true,
+        "preexisting_fresh_match": false,
+        "process_execution_instrumented": false,
+        "recent_queue_parsed": true,
+        "run_id": "49668311666-1",
+        "same_device_positive": false,
+        "sample_count": 16,
+        "source_actions_observed": false,
+        "source_raw_observed": false,
+        "synthetic_source": true,
+        "trial": "mouse",
+        "ui_effect_observed": false,
+        "white_mesh_repair_verified": false
+      }
+    ],
+    "RAFT_TRAFFIC_ANDROID_COMPARISON": [
+      {
+        "apk_sha256": "f3f2f99259f0a64ee6293fae0c7cf946fd017514e9ceabb4d3d89e96d6b7bd21",
+        "comparison_pass": false,
+        "distinct_processes": true,
+        "fixture_only": true,
+        "helper_sha256": "0c2426bd5c447e9e6559c6f0f26a38e15917d8e1ef12c472ccf21b571c9b695c",
+        "mouse_case_pass": false,
+        "original_game": false,
+        "physical_device_tested": false,
+        "run_id": "49668311666-1",
+        "same_installed_bytes": true,
+        "touch_case_pass": true,
+        "white_mesh_repair_verified": false
+      }
+    ],
+    "RAFT_UI_BINDING_ANDROID_COMPARISON": [
+      {
+        "apk_sha256": "f3f2f99259f0a64ee6293fae0c7cf946fd017514e9ceabb4d3d89e96d6b7bd21",
+        "comparison_pass": false,
+        "distinct_processes": true,
+        "fixture_only": true,
+        "helper_sha256": "0c2426bd5c447e9e6559c6f0f26a38e15917d8e1ef12c472ccf21b571c9b695c",
+        "mouse_actions_required": false,
+        "mouse_case_pass": false,
+        "mouse_transport_observed": true,
+        "original_game": false,
+        "physical_device_tested": false,
+        "run_id": "49668311666-1",
+        "same_installed_bytes": true,
+        "touch_case_pass": true,
+        "touch_repair_fixture_pass": true,
+        "white_mesh_repair_verified": false
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16941018303,
+    "size_in_bytes": 5050,
+    "digest": "sha256:2a5985a0ff2baad1e5e9bb549e2ddc62584293d85720bebcf6b65e6edcab5fe0",
+    "downloaded": false
+  },
+  "interpretation": {
+    "fixture_only": true,
+    "source_map_actions": 22,
+    "source_map_enabled_actions": 22,
+    "keyboard_gamepad_synthetic_callbacks_before_after_gate": true,
+    "original_map_not_modified_by_candidate": true,
+    "paired_scope_verified": true,
+    "actual_authored_button_effect": true,
+    "mouse_transport_only": true,
+    "original_menu_repair_verified": false,
+    "white_mesh_repair_verified": false,
+    "physical_device_tested": false
+  }
+}
