@@ -147,10 +147,13 @@ namespace RaftIndependentProof
                 {status="SCOPE_CHANGED";Dispose();return;}
                 List<InputDevice> devices;
                 if(!Scope(out devices)){status="SCOPE_CHANGED";Dispose();return;}
-                if(!SameDevices(copy.devices,devices))copy.devices=new ReadOnlyArray<InputDevice>(devices.ToArray());
-                if(!CloneExact()){status="SCOPE_CHANGED";Dispose();return;}
-                foreach(var a in new[]{point,click})foreach(var c in a.controls)
-                    if(!devices.Contains(c.device)){status="SCOPE_CHANGED";Dispose();return;}
+                if(!SameDevices(copy.devices,devices))
+                {
+                    copy.devices=new ReadOnlyArray<InputDevice>(devices.ToArray());
+                    if(!CloneExact()){status="SCOPE_CHANGED";Dispose();return;}
+                    foreach(var a in new[]{point,click})foreach(var c in a.controls)
+                        if(!devices.Contains(c.device)){status="SCOPE_CHANGED";Dispose();return;}
+                }
             }
             catch(Exception){status="SCOPE_CHANGED";Dispose();}
             finally{syncing=false;}
@@ -159,7 +162,7 @@ namespace RaftIndependentProof
         {
             // DevicePaired/Unpaired notifications can occur during an input update.
             // Read only the already-associated original scope, not the event device.
-            if(u==owner)Sync();
+            if(u.valid&&owner.valid&&u.id==owner.id)Sync();
         }
         void ActionChanged(object o,InputActionChange change)
         {
@@ -195,8 +198,8 @@ namespace RaftIndependentProof
                 if(!mask.HasValue||String.IsNullOrEmpty(mask.Value.groups)||mask.Value.groups.Length>256||
                     mask.Value.groups.Contains(";")||!String.IsNullOrEmpty(mask.Value.path)||!String.IsNullOrEmpty(mask.Value.action))
                 {status="GROUP_SHAPE";return;}
-                foreach(var q in oldRefs)
-                    if(q&&q!=oldPoint&&q!=oldClick&&(ReferenceEquals(q.action,originalPoint)||ReferenceEquals(q.action,originalClick)))
+                for(int i=2;i<oldRefs.Length;i++)
+                    if(oldRefs[i]&&(ReferenceEquals(oldRefs[i].action,originalPoint)||ReferenceEquals(oldRefs[i].action,originalClick)))
                     {status="SHARED_SLOT";return;}
                 if(oldRefs[0]==oldRefs[1]){status="SHARED_SLOT";return;}
                 var modules=Resources.FindObjectsOfTypeAll<InputSystemUIInputModule>();
