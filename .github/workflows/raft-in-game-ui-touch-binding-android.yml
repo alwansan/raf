@@ -1,0 +1,247 @@
+name: RAFT independent Android scoped UI touch binding
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-in-game-ui-touch-binding-android.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-independent-ui-touch-binding-android-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fixture:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/raft-in-game-proof'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 115
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF
+      - name: Admit exact metadata success, editor traffic limitation and proven transport
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          d="$p/touch-menu/input-system-traffic-android"
+          n="$p/touch-menu/ui-touch-binding-repair/android"
+          test "$(git hash-object "$p/input-system-action-49140226277-1.json")" = 95cbebe9a34f5cf45a6b4d630f95e3bb9eac6e72
+          test "$(git hash-object "$p/input-system-traffic-49143432314-1.json")" = d2c32a8c14d9cbe91828664cb7761ae9cf7af6fd
+          test "$(git hash-object "$p/module-runtime-49122350630-1.json")" = db977679bd283fe890649a60c9f4fff4547910d0
+          test "$(git hash-object "$p/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs")" = fabf0c44c544743687447b0737587cd0469b18bc
+          test "$(git hash-object "$p/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs")" = 9c8a3ce4df84e8e7f33915818344c68e893e85c4
+          test "$(git hash-object "$d/RaftProofTrafficFixture.cs")" = 4028fe4e4f3b7ecb2fdacf3e68bda933050b73cb
+          test "$(git hash-object "$p/ui-touch-binding-preflight-49600105843-1.json")" = a5e92b4441f974e3faaf1ec16da6195cf0f1d8c3
+          test "$(git hash-object "$p/input-system-traffic-android-49145540703-1.json")" = d4732763912201672089b2c4380896565a3a056c
+          test "$(git hash-object "$p/actual-input-path-resolution-49415527334-1.json")" = aab082076df1f855e26cc4843c7b6f8ffa4ded1a
+          test "$(git hash-object "$p/touch-menu/input-path-resolution/RaftProofPathResolution.cs")" = f58852fbdff7f63c887df835de761735dd0536e9
+          test "$(git hash-object "$n/RaftProofTrafficFixture.cs")" = 27d956a3cc8c4309b24ce01a46951536c3c6eb31
+          test "$(git hash-object "$n/traffic_driver.py")" = 3fa8f1ca82138152d7bf5ba24ed6bf27b66decfb
+          test "$(git hash-object "$n/private_touch_fixture_guest.sh")" = 28dd508d5cdd5077584d311dd3c59a17c5d5efe7
+          test "$(git hash-object "$p/input-system-traffic-android-49144665816-1.json")" = 5c572e3e4586aefa594621dd8dd9b4d02ccb199b
+          test "$(git hash-object "$d/RaftProofTrafficBuild.cs")" = f39ff7f3424bf8027f9a69f3b49443eaad649b2d
+          test "$(git hash-object "$d/traffic_driver.py")" = ad1e70452d795ab747cc7a2d6cd0c2478571b7a6
+          test "$(git hash-object "$d/private_touch_fixture_guest.sh")" = aeeb1396f0692072f34a4e717af9e72531f38c76
+          test "$(git hash-object "$p/touch-menu/module-runtime-audit/private_touch_fixture_guest.sh")" = 3531fcd1599b314292d7f2507fa02b28d1c90c97
+          test "$(git hash-object "$p/touch-menu/module-runtime-audit/unity_source_driver.py")" = 77ac21b9d6dabed3c2f3704978afdedd886cdf9b
+          test "$(git hash-object "$p/touch-menu/unity-source-contrast/SourceInstrumentation.java")" = 8388491dad64bab460694489c918e455d0bfe02a
+          test "$(git hash-object "$p/touch-menu/input-source-explicit/AndroidManifest.xml")" = 51eab4f8b3b078b75e760c30c1910418fb0743de
+          test "$(git hash-object "$p/touch-menu/input-source-explicit/source_receipt.py")" = 6191e0463402303c8d2faf3c9ab5fb27ba3b1442
+          test "$(git hash-object "$p/touch-menu/input-module-lineage/private_touch_fixture_driver.py")" = 8792121332a17446a833323bda7b9e08e3401519
+          test "$(git hash-object "$p/touch-menu/receiver-compiler-fixture/guest_launch_receipt.py")" = 9d9d8918ddcaf58f48027135bcfcd63f5f09583d
+          test "$(git hash-object "$p/touch-menu/receiver-resolver-fixture/guest_startup_receipt.py")" = b31fb1250c9ecb28dc7b78fb924ee669f95814d3
+          test "$(git hash-object "$p/touch_menu_receipt.py")" = b1f16de4149d34ce927c27e52c3ef1e093e58a20
+          test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
+          test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
+          test "$(git hash-object "$p/integrated-menu/private_native_maven_probe.sh")" = 5ed5d48f1bbdb32d920c69d8c505fdbc75dd7373
+          bash -n "$d/private_touch_fixture_guest.sh"
+          bash -n "$p/private_canary_editor.sh"
+          bash -n "$n/private_touch_fixture_guest.sh"
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$d/traffic_driver.py" --self-test
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$n/traffic_driver.py" --self-test
+          python3 -B "$p/editor_diagnostics.py" --self-test
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('clients/IN_GAME_PROOF')
+          a=json.loads((p/'input-system-action-49140226277-1.json').read_text())
+          t=a['markers']['RAFT_INPUT_ACTION_RECEIPT']
+          assert a['conclusion']=='success' and t['admitted'] and t['ordered_exact_controls']==12 and t['package_version']=='1.7.0'
+          e=json.loads((p/'input-system-traffic-49143432314-1.json').read_text())
+          q=e['markers']['RAFT_TRAFFIC_RECEIPT']
+          assert e['conclusion']=='failure' and q['ordered_exact_controls']==6 and q['failed_controls']==['MOUSE_ACTION']
+          o=q['independent_action_observations'][1]
+          assert o['raw']==3 and o['point_state'] and o['point_bound'] and o['click_bound'] and o['valid'] and o['direct_point']==o['direct_nonzero']==0
+          r=json.loads((p/'module-runtime-49122350630-1.json').read_text())
+          assert r['conclusion']=='success' and r['markers']['UNITY_SOURCE_COMPARISON'][0]['comparison_pass'] and not r['original_game']
+          d=p/'touch-menu/input-system-traffic-android'
+          assert (d/'private_touch_fixture_guest.sh').read_text().replace('touch-menu/input-system-traffic-android/traffic_driver.py','touch-menu/module-runtime-audit/unity_source_driver.py')==(p/'touch-menu/module-runtime-audit/private_touch_fixture_guest.sh').read_text()
+          f=json.loads((p/'input-system-traffic-android-49144665816-1.json').read_text())
+          assert f['run_id']==49144665816 and f['conclusion']=='failure'
+          assert f['markers']['RAFT_INDEPENDENT_EDITOR_DIAGNOSTICS']['compiler_error_codes']=={'CS1739':4}
+          assert not f['markers']['RAFT_TRAFFIC_ANDROID_BUILD_DIAGNOSTIC']['apk_present']
+          n=p/'touch-menu/ui-touch-binding-repair/android'
+          assert (n/'private_touch_fixture_guest.sh').read_text().replace('touch-menu/ui-touch-binding-repair/android/traffic_driver.py','touch-menu/input-system-traffic-android/traffic_driver.py')==(d/'private_touch_fixture_guest.sh').read_text()
+          v=json.loads((p/'ui-touch-binding-preflight-49600105843-1.json').read_text())
+          assert v['run_id']==49600105843 and v['conclusion']=='failure' and v['cleanup_passed']
+          z=v['receipt'];assert z['controls_exact'] and z['event_history_exact'] and z['editor_exit_zero'] and len(z['cases'])==6
+          assert all(x['outcome']=='CALLBACK_FAILURE' and x['masks_preserved'] and x['other_controls_preserved'] for x in z['cases'])
+          a=json.loads((p/'input-system-traffic-android-49145540703-1.json').read_text())
+          assert a['run_id']==49145540703 and a['cleanup_pass']
+          t,m=a['markers']['RAFT_TRAFFIC_ANDROID_TRIAL']
+          assert t['trial']=='touch' and t['case_pass'] and t['same_device_positive'] and t['ui_effect_observed']
+          assert m['trial']=='mouse' and not m['source_raw_observed']
+          q=json.loads((p/'actual-input-path-resolution-49415527334-1.json').read_text())
+          assert q['run_id']==49415527334 and q['path_resolution'][0]['outcome']=='BOTH_EXPECTED_ROLES_NOT_FOUND' and not q['comparison']['world_entry_verified']
+          print('RAFT_UI_BINDING_ANDROID_PRIOR nonplay_callbacks_inconclusive=true prior_android_touch_positive=true original_paths_missing=true')
+          PY
+      - name: Prepare only authored Unity project and pinned editor
+        run: |
+          set -euo pipefail
+          umask 077
+          p=proof-canary
+          s=clients/IN_GAME_PROOF
+          mkdir -p "$p/Assets/Editor" "$p/Assets/Scripts" "$p/ProjectSettings" "$p/Packages" proof-native-private "$RUNNER_TEMP/touch-safe"
+          printf 'm_EditorVersion: 2021.3.45f2\n' > "$p/ProjectSettings/ProjectVersion.txt"
+          printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.androidjni":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > "$p/Packages/manifest.json"
+          cp "$s/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs" "$s/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs" "$s/touch-menu/input-path-resolution/RaftProofPathResolution.cs" "$s/touch-menu/ui-touch-binding-repair/android/RaftProofTrafficFixture.cs" "$p/Assets/Scripts/"
+          cp "$s/touch-menu/input-system-traffic-android/RaftProofTrafficBuild.cs" "$p/Assets/Editor/"
+          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 5
+          printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
+          cp proof-native-private/installed.json proof-native-private/packet.json
+          printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/touch-image-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/touch-docker"
+          cp "$s/private_canary_editor.sh" "$RUNNER_TEMP/touch-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/touch-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-independent-touch:local "$RUNNER_TEMP/touch-docker" > "$RUNNER_TEMP/touch-image-build.log" 2>&1
+      - name: Check only official Maven endpoints before authored fixture build
+        run: |
+          set -euo pipefail
+          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-12T18:24:25Z
+          timeout --kill-after=5s 1800s docker run --rm --entrypoint /bin/bash -v "$GITHUB_WORKSPACE/clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh:/canary-probe.sh:ro" raft-independent-touch:local /canary-probe.sh editor_image
+      - name: Build authored ARM64 IL2CPP Vulkan touch fixture
+        id: build
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-independent-touch:local
+          projectPath: proof-canary
+          targetPlatform: Android
+          buildMethod: RaftIndependentProof.RaftProofBuildEntry.Build
+          versioning: None
+          allowDirtyBuild: true
+          manualExit: true
+          dockerMemoryLimit: 13g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          androidExportType: androidPackage
+          buildName: TouchFixture
+          buildsPath: proof-native-private/builds
+          androidVersionCode: ${{ github.run_number }}
+      - name: Admit actual ARM64 IL2CPP fixture build
+        if: always() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" proof-native-private
+          python3 -B clients/IN_GAME_PROOF/editor_diagnostics.py --private-dir proof-native-private --out "$RUNNER_TEMP/touch-safe/editor.json"
+          python3 -B - <<'PY'
+          import hashlib,json,os,re,zipfile
+          from pathlib import Path
+          d=Path('proof-native-private')
+          safe=Path(os.environ['RUNNER_TEMP'])/'touch-safe'
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          editor=json.loads((safe/'editor.json').read_text())
+          lines=(d/'editor.log').read_text(errors='replace').splitlines() if (d/'editor.log').is_file() else []
+          input_exact=lines.count('RAFT_TRAFFIC_BUILD_INPUT run='+run+' both_backends=true fixture_only=true')==1
+          phase_exact=lines.count('RAFT_TRAFFIC_ANDROID_BUILD run='+run+' phase=BUILD')==1
+          pass_exact=lines.count('RAFT_TRAFFIC_ANDROID_BUILD_PASS run='+run+' fixture_only=true original_game=false')==1
+          reports=[re.fullmatch(r'RAFT_TRAFFIC_ANDROID_REPORT run='+re.escape(run)+r' result=(Succeeded|Failed|Cancelled|Unknown) errors=([0-9]+) warnings=([0-9]+)',l) for l in lines]
+          reports=[dict(result=m[1],errors=int(m[2]),warnings=int(m[3])) for m in reports if m]
+          apk=d/'builds/TouchFixture.apk'
+          q=dict(run_id=run,fixture_only=True,original_game=False,input_exact=input_exact,phase_exact=phase_exact,pass_exact=pass_exact,reports=reports,exit_code=editor['exit_code'],apk_present=apk.is_file(),build_pass=False)
+          files={'RaftProofTrafficFixture.cs':'FIXTURE','RaftProofTrafficBuild.cs':'BUILD','RaftProofInputSystemTraffic.cs':'OBSERVER','RaftProofModuleProcessAudit.cs':'CLASSIFIER'}
+          symbols=('AddAction','expectedControlType','expectedControlLayout','InputSystemUIInputModule','InputActionReference','InputActionAsset','activeInputHandler','SerializedObject','BuildPlayer','ENABLE_INPUT_SYSTEM')
+          locs={}
+          for f in (d/'editor.log',d/'editor-stdout.log'):
+              if not f.is_file():continue
+              with f.open(errors='replace') as stream:
+                  for line in stream:
+                      if len(line)>1048576:continue
+                      m=re.search(r'\berror\s+(CS[0-9]{4})\b',line)
+                      if not m:continue
+                      for filename,label in files.items():
+                          loc=re.search(re.escape(filename)+r'\(([0-9]{1,5}),([0-9]{1,5})\)',line)
+                          if loc:
+                              syms=tuple(v for v in symbols if re.search(r'\b'+re.escape(v)+r'\b',line))
+                              k=(label,int(loc[1]),int(loc[2]),m[1],syms)
+                              if k in locs or len(locs)<64:locs[k]=locs.get(k,0)+1
+                              break
+          q['authored_compiler_locations']=[dict(source=k[0],line=k[1],column=k[2],code=k[3],known_symbols=list(k[4]),count=v) for k,v in sorted(locs.items())]
+          (safe/'build-diagnostic.json').write_text(json.dumps(q,sort_keys=True)+'\n')
+          print('RAFT_TRAFFIC_ANDROID_BUILD_DIAGNOSTIC '+json.dumps(q,sort_keys=True))
+          assert input_exact and phase_exact and pass_exact and editor['exit_code']==0 and apk.is_file()
+          assert len(reports)==1 and reports[0]['result']=='Succeeded' and reports[0]['errors']==0
+          with zipfile.ZipFile(apk) as z:
+              names=set(z.namelist())
+              assert {'lib/arm64-v8a/libunity.so','lib/arm64-v8a/libil2cpp.so'}<=names
+              assert {n.split('/')[1] for n in names if re.fullmatch(r'lib/[^/]+/lib(?:unity|il2cpp)\.so',n)}=={'arm64-v8a'}
+          with apk.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          q.update(build_pass=True,arm64_il2cpp=True,apk_sha256=digest)
+          (safe/'build.json').write_text(json.dumps(q,sort_keys=True)+'\n')
+          print('RAFT_TRAFFIC_ANDROID_BUILD_RECEIPT '+json.dumps(q,sort_keys=True))
+          PY
+          test '${{ steps.build.outcome }}' = success
+      - name: Exercise clean Android touch and mouse trials
+        run: timeout --kill-after=20s 1800s bash clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android/private_touch_fixture_guest.sh
+      - name: Require actual scoped touch button effect and separate mouse transport
+        run: |
+          python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'touch-safe'
+          run=os.environ['WM01_LAYOUT_RUN_ID']
+          b=json.loads((p/'build.json').read_text())
+          c=json.loads((p/'binding-comparison.json').read_text())
+          assert c['run_id']==run and c['apk_sha256']==b['apk_sha256'] and c['same_installed_bytes'] and c['distinct_processes'] and c['touch_repair_fixture_pass'] and c['mouse_transport_observed']
+          for case in ('touch','mouse'):
+              r=json.loads((p/(case+'-traffic.json')).read_text())
+              l=json.loads((p/(case+'-launch.json')).read_text())
+              assert r['run_id']==l['run_id']==run and r['trial']==case
+              assert l['launch_admitted'] and l['launch_attempts']==1
+              assert all(r[k] for k in ('clean_start','pid_stable','android_recent_source_exact','observation_admitted'))
+              assert r['instrumentation_receipt']['verified'] and r['dispatch_attempts']==1
+              assert not r['original_game'] and not r['physical_device_tested'] and not r['white_mesh_repair_verified'] and not r['process_execution_instrumented']
+              assert r['binding_scope']['scope_admitted'] and r['binding_scope']['malformed']==0
+              if case=='touch':
+                  assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
+                  assert r['binding_scope']['proof_admitted']
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true original_game=false mouse_actions_not_required=true')
+          PY
+      - name: Publish only bounded authored fixture receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-ui-touch-binding-android-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/touch-safe/*.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Remove authored APK project screenshots and private logs
+        if: always()
+        run: |
+          timeout --kill-after=5s 15s adb -s emulator-5554 emu kill >/dev/null 2>&1 || true
+          sudo rm -rf proof-canary proof-native-private "$RUNNER_TEMP/touch-safe" "$RUNNER_TEMP/touch-docker" "$RUNNER_TEMP/touch-image-pull.log" "$RUNNER_TEMP/touch-image-build.log"
