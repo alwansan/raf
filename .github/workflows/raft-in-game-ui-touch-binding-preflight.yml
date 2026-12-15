@@ -32,7 +32,8 @@ jobs:
           n="$p/touch-menu/ui-touch-binding-repair"
           test "$(git hash-object "$p/actual-input-path-resolution-49415527334-1.json")" = aab082076df1f855e26cc4843c7b6f8ffa4ded1a
           test "$(git hash-object "$p/touch-menu/input-path-resolution/RaftProofPathResolution.cs")" = f58852fbdff7f63c887df835de761735dd0536e9
-          test "$(git hash-object "$n/RaftProofUiTouchBindingProbe.cs")" = 1937b4d1d426a45a3b3fe1721d294feaa21f1c53
+          test "$(git hash-object "$n/RaftProofUiTouchBindingProbe.cs")" = 6b9e9856ab17a0339e88344fbde169fae4c2a9c8
+          test "$(git hash-object "$p/ui-touch-binding-preflight-49594269193-1.json")" = 4585d7f69e889122f9de4283be00f3e593475089
           test "$(git hash-object "$p/private_canary_editor.sh")" = d49bb5c7f896c0751ca22b599ff9853cd69f6a96
           test "$(git hash-object "$p/editor_diagnostics.py")" = 16abeeb00a4f6ac9b06ca4a4e46aef5be4097f11
           python3 -B "$p/editor_diagnostics.py" --self-test
@@ -109,10 +110,12 @@ jobs:
           from clients.IN_GAME_PROOF.editor_diagnostics import bounded_lines
           run=os.environ['WM01_LAYOUT_RUN_ID']
           p=Path('proof-native-private')
-          rows=[];package=[];complete=[];bad=0;errors=collections.Counter();gates=collections.Counter()
+          rows=[];events=[];package=[];complete=[];bad=0;errors=collections.Counter();gates=collections.Counter()
           codes='USER MASK BASELINE PAIR_SCOPE MODE PARTIAL_OR_REQUIRED_REJECT REJECT_SCOPE EXACT_DELTA APPEND_GROUP UNCHANGED_SCOPE ENABLE_STATE LATE_FILTER TOUCH_RESOLUTION UNPAIRED_FILTER OTHER_CONTROLS USER_AFTER TOUCH_EVENTS UNPAIRED_EVENTS MOUSE_EVENTS OTHER_EVENTS EDITOR PACKAGE'.split()
           base=re.compile(r'RAFT_UI_BINDING_CONTROL run=([0-9]+-[0-9]+) mode=(ALL_DISABLED|PAIR_DISABLED|LIVE) late=(true|false) outcome=(SUPPORTED|REJECTED_NO_CHANGE)(.*)')
           suffix=re.compile(r' point=([0-9]{1,2}) click=([0-9]{1,2}) exact_delta=true masks_preserved=true unpaired_excluded=true other_controls_preserved=true touch_events=true mouse_events=true keyboard_events=true gamepad_events=true')
+          event_counts='raw point down zero canceled other slot_pressed slot_position'.split()
+          event=re.compile(r'RAFT_UI_BINDING_EVENT run=([0-9]+-[0-9]+) mode=(ALL_DISABLED|PAIR_DISABLED|LIVE) late=(true|false) phase=(BEGAN|MOVED|ENDED|UNPAIRED)'+''.join(' '+k+r'=([0-9]{1,4})' for k in event_counts)+r' primary_pressed=(true|false) primary_position=(true|false)')
           for f in (p/'editor.log',p/'editor-stdout.log'):
               if not f.is_file():continue
               for raw in bounded_lines(f):
@@ -125,6 +128,14 @@ jobs:
                       if line.startswith('RAFT_UI_BINDING_COMPLETE '):
                           if len(complete)<3:complete.append(line)
                           else:bad+=1
+                      if line.startswith('RAFT_UI_BINDING_EVENT '):
+                          v=event.fullmatch(line)
+                          if not v or v[1]!=run or len(events)>=16:bad+=1
+                          else:
+                              data=dict(mode=v[2],late=v[3]=='true',phase=v[4])
+                              data.update({k:int(x) for k,x in zip(event_counts,v.groups()[4:12])})
+                              data.update(primary_pressed=v[13]=='true',primary_position=v[14]=='true')
+                              events.append(data)
                       if line.startswith('RAFT_UI_BINDING_CONTROL '):
                           m=base.fullmatch(line)
                           if not m or m[1]!=run or len(rows)>=4:bad+=1
@@ -141,12 +152,19 @@ jobs:
           expected=[('ALL_DISABLED',False),('ALL_DISABLED',True),('PAIR_DISABLED',False),('LIVE',False)]
           order=[(r['mode'],r['late']) for r in rows]==expected
           required=order and all(r['outcome']=='SUPPORTED' for r in rows[:2])
+          supported=[(r['mode'],r['late']) for r in rows if r['outcome']=='SUPPORTED']
+          events_exact=[(x['mode'],x['late'],x['phase']) for x in events]==[(m,l,p) for m,l in supported for p in ('BEGAN','MOVED','ENDED','UNPAIRED')]
+          if events_exact:
+              for i in range(0,len(events),4):
+                  a,b,c,d=events[i:i+4]
+                  events_exact &= a['raw']>=1 and b['raw']>=2 and c['raw']>=3 and c['point']>0 and c['down']>0 and c['zero']+c['canceled']>0 and c['other']==0
+                  events_exact &= all(c[k]==d[k] for k in ('raw','point','down','zero','canceled','other'))
           exit_code=(p/'editor-exit-code').read_text().strip() if (p/'editor-exit-code').is_file() else ''
           receipt=dict(run_id=run,fixture_only=True,editor_only=True,original_game=False,ui_handler_verified=False,white_mesh_repair_verified=False,
               package_exact=package==['RAFT_UI_BINDING_PACKAGE run='+run+' exact=true'],editor_exit_zero=exit_code=='0',controls_exact=order,required_supported=required,
               complete_exact=complete==['RAFT_UI_BINDING_COMPLETE run='+run+' cases=4 fixture_only=true original_game=false ui_handler_verified=false'],
-              cases=rows,malformed=bad,gate_failure_counts=dict(gates),compiler_locations=[dict(line=k[0],column=k[1],code=k[2],count=v) for k,v in sorted(errors.items())])
-          receipt['admitted']=receipt['package_exact'] and receipt['editor_exit_zero'] and order and required and receipt['complete_exact'] and not bad and not errors and not gates
+              cases=rows,event_details=events,event_history_exact=bool(events_exact),malformed=bad,gate_failure_counts=dict(gates),compiler_locations=[dict(line=k[0],column=k[1],code=k[2],count=v) for k,v in sorted(errors.items())])
+          receipt['admitted']=receipt['package_exact'] and receipt['editor_exit_zero'] and order and required and events_exact and receipt['complete_exact'] and not bad and not errors and not gates
           print('RAFT_UI_BINDING_PREFLIGHT_RECEIPT '+json.dumps(receipt,sort_keys=True))
           safe=Path(os.environ['RUNNER_TEMP'])/'module-safe'
           (safe/'metadata.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
