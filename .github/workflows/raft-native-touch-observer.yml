@@ -41,3 +41,17 @@ jobs:
         run: |
           bash -n qa/native-touch/stage_obb.sh
           bash -n qa/native-touch/guest.sh
+          bash -n qa/native-touch/emulator.sh
+  guest-preflight:
+    if: github.repository == 'alwansan/raf'
+    needs: observer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: qa/native-touch
+      - name: Check clean API 30 guest transport without building or installing Raft
+        run: bash qa/native-touch/emulator.sh --boot-only
