@@ -116,21 +116,17 @@ namespace RaftAndroid.TouchInput
             if(!ExactOwner()||!source.devices.HasValue||!sourceMap.devices.HasValue||owner.pairedDevices.Count>64)return false;
             foreach(var d in owner.pairedDevices)
                 if(d!=null&&d.added&&d.enabled&&Contains(source.devices,d)&&Contains(sourceMap.devices,d)&&!devices.Contains(d))devices.Add(d);
-            // A gamepad-only PlayerInput can leave the Android panel unclaimed.
-            // Admit only one native touchscreen to the private UI actions, never
-            // to gameplay. Never take a screen from another local player.
+            // Android may expose several native touchscreen endpoints. With one
+            // local user and no paired screen, permit only unclaimed native inputs
+            // on this UI clone. Never add them to PlayerInput or gameplay maps.
             if(Application.platform==RuntimePlatform.Android && InputUser.all.Count==1 &&
                 InputSystem.devices.Count<=64 && !devices.Exists(d=>d is Touchscreen))
             {
-                Touchscreen panel=null;
+                foreach(var d in owner.pairedDevices)if(d is Touchscreen)return true;
                 foreach(var d in InputSystem.devices)
-                {
-                    if(!(d is Touchscreen screen)||!screen.native||!screen.added||!screen.enabled)continue;
-                    if(panel!=null)return true;
-                    panel=screen;
-                }
-                if(panel!=null && !InputUser.FindUserPairedToDevice(panel).HasValue)
-                    devices.Add(panel);
+                    if(d is Touchscreen && d.native && d.added && d.enabled &&
+                        !InputUser.FindUserPairedToDevice(d).HasValue)
+                        devices.Add(d);
             }
             return true;
         }
