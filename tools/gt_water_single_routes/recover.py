@@ -9,7 +9,9 @@ import sys
 from UnityPy.files import SerializedFile
 from UnityPy.streams import EndianBinaryReader
 from tools.gt_skybox_shader_wrapper import wrapper
-from tools.gt_skybox_compiler_control.control import decode_bundle
+from tools.gt_skybox_compiler_control.control import decode_bundle, remove_dxc
+from tools.gt_skybox_source_register_join import audit as linkage
+from tools.gt_skybox_offset_differential import audit as isolated
 
 # Original Shader48 object fingerprints, then the authored property population.
 TARGETS = {
@@ -39,19 +41,78 @@ def failure(err):
     text = str(err)
     return text if re.fullmatch(r"[a-z0-9_]{1,90}", text) else type(err).__name__
 
+def recover(tree, private, report):
+    w=wrapper
+    parsed=tree["m_ParsedForm"]
+    table,=[w.records(x) for platform,x in w.decoded_platforms(tree) if platform==4]
+    pairs,orphans,passes,programs=w.enumerate_all(parsed,table,variants=w.stage_variants,
+        permutation=w.variant_key,linker=w.linked_program,topology=(1,1,0,2))
+    routes,_=w.keyword_routes(parsed,pairs,orphans,passes)
+    w.single_route(routes)
+    layout,_=w.shaderlab_layout(parsed,passes,expected_property_count=len(parsed["m_PropInfo"]["m_Props"]),
+                              allow_next23b_texture_hdr_flags=True)
+    report["phase"]="translation"
+    dirs={}
+    for i,(key,item) in enumerate(programs.items()):
+        folder=private/("program-%03d"%i)
+        folder.mkdir()
+        dirs[key]=folder.name
+        q=w.translate(item["source_code"],item["stage"],folder)
+        need(all(q[k] for k in ("vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid")),"translation")
+    report["phase"]="bindings"
+    w.stage_parameter_records(pairs,orphans,passes,table,private,dirs)
+    named=json.loads((private/"original-private-parameter-records.json").read_text())["stage_records"]
+    need([row["stage"] for row in named]==[1,0],"stage_order")
+    layouts=[r["source_constant_buffer_layouts"] for r in named]
+    sources=[]
+    bases=[]
+    for i,(stage,filename) in enumerate((("vs","mesh-input-bound"),("fs","named-constant-buffers"))):
+        d=private/("bound-stage-%03d"%i)
+        code=(d/(filename+".hlsl")).read_text()
+        code=w.unity_varying_semantics(w.pin_varying_locations(code,1-i))
+        code,n=re.subn(r"\bmain(?=\s*\()", "gt_"+stage+"_main", code)
+        need(n==1,"entrypoint")
+        sources.append(w.unity_resource_bindings(code,stage))
+        bases.append(w.read_reflection(d/"varying-bound.spv"))
+    # Unity strips vk::location. A D3D varying after SV_POSITION can be
+    # renumbered. Require the exact producer and consumer registers to move
+    # together with identical types; never infer identity from types alone.
+    report["phase"]="interfaces"
+    original_v=linkage.reflected_registers(bases[0],"outputs","o")
+    original_f=linkage.reflected_registers(bases[1],"inputs","v")
+    need(all(k==loc for stage in (original_v,original_f) for k,(_,loc) in stage.items()),"reference_locations")
+    mesh=w.read_reflection(private/"bound-stage-000/mesh-input-bound.spv")
+    body=isolated.isolated_body(*sources)
+    hlsl=private/"paired.hlsl"
+    hlsl.write_text(body)
+    final=[]
+    offsets=0
+    for i,(stage,suffix,macro,entry) in enumerate(isolated.STAGES):
+        report["phase"]="final_"+stage
+        result=isolated.compile_entry(hlsl,private/(stage+".spv"),suffix,entry,macro)
+        offsets+=w.verify_final_offsets(result,layouts[i],stage)
+        need(isolated.resource_parity(result,bases[i])==len(named[i]["source_texture_sampler_bindings"]),
+             "resource_parity")
+        final.append(result)
+    report["phase"]="register_join"
+    joined=linkage.join(linkage.reflected_registers(final[0],"outputs","o"),
+                        linkage.reflected_registers(final[1],"inputs","v"),original_v,original_f)
+    need(joined["all_original_registers_linked"],"register_mismatch")
+    need(w.interface(final[0],"inputs")==w.interface(mesh,"inputs"),"mesh_input_mismatch")
+    need(w.interface(final[1],"outputs")==w.interface(bases[1],"outputs"),"fragment_output_mismatch")
+    # Unity 2021 DXC emitted an invalid image coordinate for simulation.
+    # Use Unity's default Vulkan compiler without changing the sampling code.
+    shader=remove_dxc(w.attach(layout,body).encode()).decode()
+    w.verify_entrypoints(shader,private,routes=[[[]]])
+    return shader,dict(entrypoints=2,offsets=offsets,linked=len(original_f),
+                       locations_preserved=joined["absolute_original_vulkan_locations_preserved"])
+
 def build_one(tree, private):
     private.mkdir(mode=0o700)
     report = {}
     try:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            shader = wrapper.build(tree, private, report)
-        proof = report["final_wrapper_validation"]
-        need(proof["entrypoints"] == 2 and report["translated_original_programs"] == 2
-             and proof["fragment_outputs"] > 0 and proof["mesh_inputs"] > 0,
-             "original_program_proof")
-        need("DummyShaderTextExporter" not in shader and shader.count("HLSLPROGRAM") == 1,
-             "program_population")
-        return shader, proof
+            return recover(tree,private,report)
     except Exception as err:
         print("WATER_RECOVERY_BLOCKED", private.name, report.get("phase","init"),failure(err),flush=True)
         raise
