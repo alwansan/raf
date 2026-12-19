@@ -36,6 +36,17 @@ def samples(log, token):
     return rows
 
 
+def material_sample(log, token):
+    rows = [line.split() for line in log.splitlines() if line.startswith('RAFT_MATERIALS ')]
+    if not rows:
+        return None
+    require(len(rows) == 1 and len(rows[0]) == 7 and rows[0][1] == token and
+            all(re.fullmatch('[0-9]{1,5}', x) for x in rows[0][2:]), 'material_record')
+    sky, raft, bad_raft, fire, bad_fire = map(int, rows[0][2:])
+    require(sky <= 2 and bad_raft <= raft <= 16384 and bad_fire <= fire <= 16384, 'material_counts')
+    return sky, raft, bad_raft, fire, bad_fire
+
+
 class Trial:
     def __init__(self):
         self.phase = 'OPEN'
@@ -118,12 +129,20 @@ def run():
     trial = Trial()
     captures = []
     look_samples = []
+    inspected = None
     until = time.monotonic()+960
     previous = None
     while time.monotonic() < until:
         time.sleep(1)
         require(adb('shell','pidof',PACKAGE) == pid, 'player_restarted')
-        rows = samples(adb('logcat','-d','--pid='+pid,'-v','raw','Unity:I','*:S'),token)
+        log = adb('logcat','-d','--pid='+pid,'-v','raw','Unity:I','*:S')
+        rows = samples(log,token)
+        if inspected is None:
+            inspected = material_sample(log, token)
+            if inspected is not None:
+                sky, raft, bad_raft, fire, bad_fire = inspected
+                print('NATIVE_WORLD_MATERIALS sky=%s foundation=%d bad_foundation=%d fire=%d bad_fire=%d loaded_only=true' %
+                      (('absent','azure','other')[sky],raft,bad_raft,fire,bad_fire),flush=True)
         if len(rows)<2 or rows[-1].seq == previous:
             continue
         b = rows[-1]
@@ -155,6 +174,8 @@ def run():
             center = (40, 18, 120, 63)
             diff = ImageChops.difference(look_samples[0].crop(center),frame.crop(center)).convert('L')
             require(sum(diff.histogram()[12:]) >= 180, 'no_center_response')
+            require(inspected is not None, 'world_material_sample_missing')
+            require(not inspected[2] and not inspected[4], 'original_texture_or_program_mismatch')
             print('NATIVE_TOUCH_WORLD_PASS gestures=5 local_camera=true samples=3 look_stick=true yaw_changed=true visual_parity=false')
             return
         else:

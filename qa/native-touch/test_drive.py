@@ -3,6 +3,16 @@ from drive import Trial, samples, Sample
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_world_material_observation(self):
+        from drive import material_sample
+        row='RAFT_MATERIALS nonce 1 4 0 0 0'
+        self.assertIsNone(material_sample('no observation','nonce'))
+        self.assertEqual(material_sample(row,'nonce'),(1,4,0,0,0))
+        self.assertEqual(material_sample('RAFT_MATERIALS nonce 1 4 0 2 1','nonce')[-1],1)
+        for bad in [row.replace('nonce','stale'),row+'\n'+row,'RAFT_MATERIALS nonce 1 0 1 0 0']:
+            with self.assertRaises(RuntimeError):
+                material_sample(bad,'nonce')
+
     def test_session_and_redaction(self):
         from diagnostics import summarize
         import json

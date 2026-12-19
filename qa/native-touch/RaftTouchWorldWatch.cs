@@ -113,10 +113,62 @@ namespace RaftAndroid.QA
                 Mathf.Abs(Mathf.DeltaAngle(yaw, playerCamera.transform.eulerAngles.y)) >= 3f) turned = true;
         }
 
+        // Original sharedassets0 material 22, shaders 2424/2440/2442 and
+        // globalgamemanagers.assets shader 15. Loaded identity is not draw proof.
+        bool inspected;
+        static bool Program(Material m, string expected)
+        {
+            return m && m.shader && m.shader.isSupported && m.passCount > 0 &&
+                m.shader.name.Trim() == expected;
+        }
+
+        static bool Slot(Material m, string slot, string expected, int size, bool array = false)
+        {
+            var tex = m.HasProperty(slot) ? m.GetTexture(slot) : null;
+            if (!tex || tex.name != expected || tex.width != size || tex.height != size) return false;
+            if (!array) return tex is Texture2D;
+            var layers = tex as Texture2DArray;
+            return layers && layers.depth == 2;
+        }
+
+        void InspectWorld()
+        {
+            if (inspected) return;
+            inspected = true;
+            int raft = 0, fire = 0, badRaft = 0, badFire = 0;
+            var sky = RenderSettings.skybox;
+            int skyState = !sky ? 0 : Program(sky,"Azure[Sky]/Pixel Dynamic Cloud") ? 1 : 2;
+            var materials = Resources.FindObjectsOfTypeAll<Material>();
+            if (materials.Length > 16384) { Debug.Log("RAFT_MATERIALS " + token + " LIMIT"); return; }
+            foreach (var m in materials) {
+                if (!m) continue;
+                string name = m.name;
+                if (name.EndsWith(" (Instance)", StringComparison.Ordinal))
+                    name = name.Substring(0,name.Length-11);
+                if (name == "Foundation3") {
+                    raft++;
+                    if (!Program(m,"BlockPaint") ||
+                        !Slot(m,"_Diffuse","Foundation3_AlbedoTransparency",1024) ||
+                        !Slot(m,"_Normal","Foundation3_Normal",1024) ||
+                        !Slot(m,"_MetallicRPaintMaskGSmoothnessA","Foundation3_MetallicSmoothness_PaintMask",1024) ||
+                        !Slot(m,"_PatternArray","Tapestry_Array",1024,true)) badRaft++;
+                } else if (name == "Fire2" || name == "Fire2_Candle" || name == "Fire2_Candle02" ||
+                           name == "Fire2_Smallblobs" || name == "Fire2_Smoke") {
+                    fire++;
+                    if (!Program(m,name == "Fire2_Smoke" ? "FireParticles_Amplify_AlphaBlended" : "FireParticles_Amplify") ||
+                        !Slot(m,"_MainTex","Voronoibasecolor",1024) ||
+                        !Slot(m,"_MainTexture","SoftCircle",512)) badFire++;
+                }
+            }
+            Debug.Log("RAFT_MATERIALS " + token + " " + skyState + " " + raft + " " + badRaft +
+                " " + fire + " " + badFire);
+        }
+
         string Gameplay(out int x, out int y)
         {
             x = y = 0;
             if (down == 3 && up == 3) {
+                InspectWorld();
                 var button = GameObject.Find("RaftAndroidTouchPanel");
                 if (button) foreach (var b in button.GetComponentsInChildren<Button>())
                     if (b.name == "Show Xbox" && Point(b,out x,out y)) break;
