@@ -31,6 +31,9 @@ public sealed class StickTrial : MonoBehaviour {
         var binding=host.GetType().GetField("binding",flags).GetValue(host) as RaftAndroid.TouchInput.AndroidUiTouchBinding;
         if(binding==null)return "ABSENT";
         if(!binding.applied)return "RELEASED";
+        if(binding.status!="NATIVE_UI" || binding.pairedTouchDevices!=0)return "PAIRING";
+        foreach(var user in UnityEngine.InputSystem.Users.InputUser.all)
+            foreach(var device in user.pairedDevices)if(device is Touchscreen)return "PAIRING";
         if(!binding.Valid) {
             var type=binding.GetType();
             if((int)type.GetField("originalDisableCount",flags).GetValue(binding)!=0)return "DISABLED";
@@ -39,7 +42,7 @@ public sealed class StickTrial : MonoBehaviour {
             if(!(bool)type.GetMethod("LiveTouch",flags).Invoke(binding,null))return "SCOPE";
             return "REFERENCES";
         }
-        return binding.Point.bindings[2].groups=="Touch" && binding.Click.bindings[2].groups=="Touch" ? "OK" : "GROUP";
+        return binding.Point.bindings[2].groups=="Fixture" && binding.Click.bindings[2].groups=="Fixture" ? "OK" : "GROUP";
     }
     int overlap, held, released;
     void Start() {

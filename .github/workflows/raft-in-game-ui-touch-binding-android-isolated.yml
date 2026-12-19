@@ -1,4 +1,4 @@
-name: RAFT Android production Move and Look stick gestures in the miniature Unity fixture
+name: RAFT unpaired Android native screen button and dual sticks after paired Touch control
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -27,7 +27,7 @@ jobs:
             clients/IN_GAME_PROOF
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ca864d45e584006e11b158416270f78c1ce4eb80
+          ref: 5a61307a5e0fa154ca7f88d32501a9a020af1019
           path: native-binding
           sparse-checkout: |
             android-port/Runtime/Touch
@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           dir=native-binding/android-port/Runtime/Touch
           test "$(git hash-object "$dir/AndroidUiTouchHost.cs")" = 696a8c5755a913edc7dda0ec09c7b6b2ff3e6e27
-          test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = ad032c3159580277f87deddb90ca782777dade3f
+          test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = f043e852b4942516f5b63629f79987136def0bd2
           test "$(git hash-object "$dir/AndroidTouchPathResolution.cs")" = 011582aa3e7dad26de842c8cf6567740140b62f4
       - name: Admit exact metadata success, editor traffic limitation and proven transport
         run: |
@@ -270,7 +270,7 @@ jobs:
           change('if(repair!=null)repair.Dispose();','repair=null;')
           assert '.Apply(module)' not in source and 'repair.Dispose()' not in source
           change('if(!repair.applied){Fail();return;}',
-                 '''if(!repair.applied||repair.status!="ARMED"||repair.pairedTouchDevices!=0)
+                 '''if(!repair.applied||(repair.status!="ARMED" && repair.status!="NATIVE_UI")||repair.pairedTouchDevices!=0)
                               {Fail();return;}
                               var late=new List<InputDevice>();
                               foreach(var device in InputSystem.devices)if(device is Touchscreen)late.Add(device);
@@ -392,6 +392,51 @@ jobs:
                                   observer=null;
                                   stableButtonSamples++;
                                   Debug.Log("RAFT_STICKS BUTTON_SEALED");
+                                  priorBinding=repair;
+                                  user.ActivateControlScheme("Fixture");
+                                  var panels=new List<InputDevice>();
+                                  foreach(var d in user.pairedDevices)if(d is Touchscreen)panels.Add(d);
+                                  foreach(var d in panels)user.UnpairDevice(d);
+                                  feedback.color=Color.red;
+                                  return;
+                              }
+                              if(stableButtonSamples==6 || stableButtonSamples==7)
+                              {
+                                  foreach(var d in user.pairedDevices)if(d is Touchscreen){Fail();return;}
+                                  var hostNow=UnityEngine.Object.FindObjectOfType<global::RaftAndroid.TouchInput.AndroidUiTouchHost>();
+                                  if(!hostNow)return;
+                                  var slotNow=hostNow.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                                  var candidate=slotNow.GetValue(hostNow) as RaftProofIsolatedUiTouchRepair;
+                                  if(candidate==null || !candidate.Valid || ReferenceEquals(candidate,priorBinding))return;
+                                  if(!priorBinding.rollbackVerified || candidate.pairedTouchDevices!=0 ||
+                                      candidate.status!="NATIVE_UI" || asset.bindingMask.Value.groups!="Fixture" ||
+                                      module.point.action!=candidate.Point || module.leftClick.action!=candidate.Click)
+                                  {Fail();return;}
+                                  InputDevice nativePanel=null;
+                                  foreach(var action in new[]{candidate.Point,candidate.Click})
+                                  {
+                                      int found=0;
+                                      foreach(var control in action.controls)if(control.device is Touchscreen)
+                                      {
+                                          if(!control.device.native || IsPaired(control.device) ||
+                                              (nativePanel!=null && nativePanel!=control.device)){Fail();return;}
+                                          nativePanel=control.device;found++;
+                                      }
+                                      if(found==0){Fail();return;}
+                                  }
+                                  if(stableButtonSamples==6)
+                                  {
+                                      if(calls!=1 || !Hit()){Fail();return;}
+                                      repair=candidate;
+                                      stableButtonSamples++;
+                                      Debug.Log("RAFT_STICKS NATIVE_READY");
+                                      return;
+                                  }
+                                  if(calls==1)return;
+                                  if(calls!=2 || feedback.color!=Color.green || !ReferenceEquals(candidate,repair))
+                                  {Fail();return;}
+                                  stableButtonSamples++;
+                                  Debug.Log("RAFT_STICKS NATIVE_BUTTON");
                                   gameObject.AddComponent<StickTrial>();
                               }
                               return;
@@ -531,7 +576,7 @@ jobs:
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
                   assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==3
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true dual_sticks=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true dual_sticks=true native_unpaired_button=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()

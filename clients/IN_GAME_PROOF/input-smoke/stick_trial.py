@@ -27,6 +27,10 @@ def exercise(adb,pid,focus,live,line,size):
         print("RAFT_STICK_MISSING",pattern,flush=True)
         raise RuntimeError("stick_timeout")
     wait("RAFT_STICKS BUTTON_SEALED")
+    wait("RAFT_STICKS NATIVE_READY")
+    assert pid()==live and focus()
+    adb("shell","input","tap",str(w//2),str(h//2))
+    wait("RAFT_STICKS NATIVE_BUTTON")
     wait("RAFT_STICKS OVERLAY_VISIBLE")
     print("RAFT_STICK_PHASE button_sealed=true overlay_visible=true",flush=True)
     centers=[]
