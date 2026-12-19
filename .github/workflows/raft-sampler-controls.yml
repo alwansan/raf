@@ -1,0 +1,69 @@
+name: Calibrate terrain inline sampler metadata on Unity Android
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - scripts/InstancedBatchProbe.cs
+      - .github/workflows/raft-sampler-controls.yml
+      - scripts/gt_sampler_controls.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-sampler-controls
+  cancel-in-progress: false
+jobs:
+  original-water:
+    if: github.repository == 'alwansan/raf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only independent ambient verifier and existing pinned tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+      - name: Stage two isolated inline-sampler controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          mkdir -p WaterProbe/{Assets/Editor,Packages,ProjectSettings}
+          cp scripts/InstancedBatchProbe.cs WaterProbe/Assets/Editor/
+          echo '{"dependencies":{}}' > WaterProbe/Packages/manifest.json
+          echo 'm_EditorVersion: 2021.3.45f2' > WaterProbe/ProjectSettings/ProjectVersion.txt
+          python3 -B -m scripts.gt_sampler_controls stage
+      - name: Compile private per-shader Android bundles
+        id: unity
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: WaterProbe
+          targetPlatform: Android
+          buildMethod: InstancedBatchProbe.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2
+      - name: Compare serialized Vulkan inline-sampler records with original packed codes
+        if: always() && steps.unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" WaterProbe
+          python3 -B -m scripts.gt_sampler_controls verify
+      - name: Remove private inputs, project and bundles
+        if: always()
+        run: sudo rm -rf -- WaterProbe zip2-original "$RUNNER_TEMP/water-owner" "$RUNNER_TEMP/water-decoder"
