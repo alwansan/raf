@@ -74,6 +74,16 @@ class DiagnosticTests(unittest.TestCase):
 
 
 class TrialTests(unittest.TestCase):
+    def test_display_owner(self):
+        from unittest.mock import patch
+        from drive import PACKAGE as PKG, focused
+        row='  mCurrentFocus=Window{ef11 u0 '+PKG+'/com.unity3d.player.UnityPlayerActivity}'
+        for dump in (row,'mFocusedApp='+PKG+'/Activity','mCurrentFocus=null',
+                     row.replace(PKG,'other.'+PKG),row.replace('u0','u10'),row+'\n'+row,''):
+            with patch('drive.adb',return_value=dump) as adb:
+                self.assertEqual(focused(),dump==row)
+                adb.assert_called_once_with('shell','dumpsys','window','displays')
+
     def setUp(self):
         self.t = Trial()
         self.seq = 0

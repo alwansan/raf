@@ -151,6 +151,12 @@ def preserve(image, stage):
         out.write(data)
 
 
+def focused():
+    dump = adb('shell','dumpsys','window','displays')
+    rows = [l.strip() for l in dump.splitlines() if 'mCurrentFocus=' in l]
+    return len(rows) == 1 and bool(re.fullmatch(
+        r'mCurrentFocus=Window\{\S+ u0 '+re.escape(PACKAGE)+r'/[^ }\s]+\}',rows[0]))
+
 def screen():
     png = adb('exec-out','screencap','-p',binary=True)
     require(len(png) < 32000000, 'capture_size')
@@ -195,8 +201,7 @@ def run():
         print('NATIVE_TOUCH_OBS',b.seq,b.state,b.down,b.up,b.frames,flush=True)
         if b.state not in (trial.phase,'FINISH','PLAYABLE'):
             continue
-        focus = adb('shell','dumpsys','window','windows')
-        require(any('mCurrentFocus=' in line and PACKAGE+'/' in line for line in focus.splitlines()), 'focus')
+        require(focused(), 'focus')
         size, frame, crop = screen()
         action = trial.decide(rows,size)
         if not action:
