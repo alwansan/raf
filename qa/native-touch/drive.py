@@ -6,7 +6,7 @@ import subprocess
 import time
 from collections import namedtuple
 
-from PIL import Image
+from PIL import Image, ImageChops
 from world_pixels import check_frames
 
 PACKAGE = 'com.alwansan.raft.androidtest'
@@ -117,6 +117,7 @@ def run():
     require(re.fullmatch('[1-9][0-9]*',pid), 'pid')
     trial = Trial()
     captures = []
+    look_samples = []
     until = time.monotonic()+960
     previous = None
     while time.monotonic() < until:
@@ -143,10 +144,22 @@ def run():
                 trial.phase = 'SHOW'
                 print('NATIVE_TOUCH_CAMERA_FRAMES samples=3',flush=True)
         elif action[0] == 'confirmed':
-            check_frames([captures[-1],frame,frame])
+            require(bool(look_samples), 'missing_pre_drag_capture')
+            look_samples.append(frame)
+            if len(look_samples) < 3:
+                trial.last,trial.frames = b.seq,b.frames
+                continue
+            check_frames(look_samples)
+            # Compare the same world region before and after the drag, with
+            # the gamepad open in both images and the stick outside this crop.
+            center = (40, 18, 120, 63)
+            diff = ImageChops.difference(look_samples[0].crop(center),frame.crop(center)).convert('L')
+            require(sum(diff.histogram()[12:]) >= 180, 'no_center_response')
             print('NATIVE_TOUCH_WORLD_PASS gestures=5 local_camera=true samples=3 look_stick=true yaw_changed=true visual_parity=false')
             return
         else:
+            if action[0] == 'swipe' and trial.phase == 'TURNED':
+                look_samples.append(frame)
             adb('shell','input',*action)
     raise RuntimeError('timeout_'+trial.phase)
 
