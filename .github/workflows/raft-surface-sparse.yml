@@ -1,0 +1,114 @@
+name: Validate sparse TextureOffset and particle masks on Android Vulkan
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - scripts/InstancedBatchProbe.cs
+      - .github/workflows/raft-surface-sparse.yml
+      - scripts/gt_surface_sparse.py
+      - scripts/SparseLightFilter.cs
+      - scripts/gt_surface41.py
+      - scripts/gt_surface_cube.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-surface-sparse
+  cancel-in-progress: false
+jobs:
+  original-water:
+    if: github.repository == 'alwansan/raf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only independent ambient verifier and existing pinned tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tools/gt_original_light_hierarchy/audit.py
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_light_same_export/audit.py
+            /tools/gt_light_same_export/stage_trace.py
+            /tools/gt_ambient_same_export/
+            /tools/gt_skybox_exact_provider/
+            /tools/gt_skybox_shader_program/
+            /tools/gt_skybox_shader_wrapper/
+            /tools/gt_skybox_offset_differential/
+            /tools/gt_skybox_source_register_join/
+            /tools/gt_skybox_editor_import/
+            /tools/gt_skybox_compiler_control/
+            /tools/gt_water_single_routes/
+      - name: Read only the immutable owner and manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets34.assets
+      - name: Install host tools and verify ZIP2 payload
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout zip2-original --path Raft_Data/sharedassets1.assets --path Raft_Data/sharedassets34.assets --destination "$RUNNER_TEMP/water-owner" --report "$RUNNER_TEMP/water-owner.json"
+      - name: Install public translation tools for exact private wrapper
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          smolv="$RUNNER_TEMP/water-decoder"
+          mkdir "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+      - name: Recover and verify original stages, shader states, semantics and offsets
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p WaterProbe/{Assets/Editor,Packages,ProjectSettings}
+          cp scripts/InstancedBatchProbe.cs scripts/SparseLightFilter.cs WaterProbe/Assets/Editor/
+          echo '{"dependencies":{}}' > WaterProbe/Packages/manifest.json
+          echo 'm_EditorVersion: 2021.3.45f2' > WaterProbe/ProjectSettings/ProjectVersion.txt
+          python3 -B -m scripts.gt_surface_sparse stage "$RUNNER_TEMP/water-owner/Raft/Raft_Data" WaterProbe
+      - name: Compile private per-shader Android bundles
+        id: unity
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: WaterProbe
+          targetPlatform: Android
+          buildMethod: InstancedBatchProbe.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2
+      - name: Decode both Vulkan stages independently for each shader
+        if: always() && steps.unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" WaterProbe
+          python3 -B -m scripts.gt_surface_sparse verify WaterProbe "$RUNNER_TEMP/water-decoder/decode"
+      - name: Remove private inputs, project and bundles
+        if: always()
+        run: sudo rm -rf -- WaterProbe zip2-original "$RUNNER_TEMP/water-owner" "$RUNNER_TEMP/water-decoder"

@@ -77,7 +77,7 @@ def plan(data,number,targets=TARGETS):
         pairs.append(dict(subshader=0,**{"pass":0},vs=vs,fs=fs))
     result=[]
     for index,ps in enumerate(parsed["m_SubShaders"][0]["m_Passes"]):
-        mode=MODES[index]
+        mode="ShadowCaster" if number==729 and index==2 else MODES[index]
         tags=dict(ps["m_State"]["m_Tags"]["tags"])
         if number==2406 and index==2:
             need("LIGHTMODE" not in tags,"unexpected_lightmode")
@@ -90,17 +90,22 @@ def plan(data,number,targets=TARGETS):
             if index==0:
                 need("DIRECTIONAL" in keys,"base_direction")
                 keys=keys-{"DIRECTIONAL"}
-            if index==3:
+            if mode=="ShadowCaster":
                 # Unity injects this pass macro; it is not a switchable variant.
                 fixed="UNITY_PASS_SHADOWCASTER"
-                need((fixed in keys)==(number in (2443,721,231,2406,2427,938,879)),"shadow_pass_macro")
+                need((fixed in keys)==(number in (2443,721,231,2406,2427,938,879,729)),"shadow_pass_macro")
                 keys=keys-{fixed}
             rows.append((tuple(sorted(keys)),pair))
         keys=[k for k,_ in rows]
         need(len(keys)==len(set(keys)),"duplicate_mask")
-        if index==1:
-            need(set(map(frozenset,keys))==expected_lights(),"forward_add_lights")
-        elif index==3:
+        if index==0 and counts[0]==6:
+            expected={frozenset(probe+extra) for probe in ([],["LIGHTPROBE_SH"],["LIGHTPROBE_SH","VERTEXLIGHT_ON"])
+                      for extra in ([],["INSTANCING_ON"])}
+            need(set(map(frozenset,keys))==expected,"sparse_light_masks")
+        elif index==1:
+            lights=expected_lights() if counts[1]==13 else {frozenset([light]) for light in LIGHTS}
+            need(set(map(frozenset,keys))==lights,"forward_add_lights")
+        elif mode=="ShadowCaster":
             expected={frozenset([shadow]+extra) for shadow in ("SHADOWS_DEPTH","SHADOWS_CUBE")
                       for extra in (([],["INSTANCING_ON"]) if counts[index]==4 else ([],))}
             need(set(map(frozenset,keys))==expected,"shadow_routes")
@@ -133,19 +138,27 @@ def recover(data,number,root,report,targets=TARGETS):
                 align=True
             report["phase"]="paired_blocks"
             bodies[ordinal]=paired_blocks(folder,selected[pair["vs"]["program_ref"]]["source_code"],align)
-            if index==1:
+            if index==1 and len(keys)==13:
                 report["phase"]="cube_canonical"
                 bodies[ordinal]=forward_add(bodies[ordinal],keys[ordinal],folder)
-        if index in (1,3):
-            pragmas=(["#pragma multi_compile_fwdadd_fullshadows"] if index==1 else
-                     ["#pragma multi_compile SHADOWS_DEPTH SHADOWS_CUBE"])
-            if index==3 and len(keys)==4: pragmas.append("#pragma multi_compile_instancing")
+        sparse=index==0 and len(keys)==6
+        shadow=index==3 or (number==729 and index==2)
+        if index==1 or shadow or sparse:
+            if sparse:
+                pragmas=["#pragma multi_compile __ LIGHTPROBE_SH","#pragma multi_compile __ VERTEXLIGHT_ON",
+                         "#pragma multi_compile_instancing"]
+            elif shadow:
+                pragmas=["#pragma multi_compile SHADOWS_DEPTH SHADOWS_CUBE"]
+                if len(keys)==4: pragmas.append("#pragma multi_compile_instancing")
+            else:
+                pragmas=["#pragma multi_compile_fwdadd_fullshadows" if len(keys)==13 else
+                         "#pragma multi_compile "+" ".join(sorted(LIGHTS))]
             names=sorted(set().union(*keys))
             body=routed_stage([dict(enabled=k,program=i) for i,k in enumerate(keys)],names,bodies)
         else:
             pragmas,body=strict_engine_router(keys,bodies)
         program=w.attach(w.MARKER,"\n".join([*pragmas,body]))
-        if index==1:
+        if index==1 and len(keys)==13:
             need(program.count("#pragma use_dxc vulkan")==1,"cube_dxc_pragma")
             print("SURFACE_DXC_FORWARD_ADD",number,len(keys),flush=True)
         else:
