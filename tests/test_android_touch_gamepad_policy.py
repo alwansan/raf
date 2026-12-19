@@ -115,7 +115,9 @@ class TouchGamepadContract(unittest.TestCase):
         self.assertIn("image.raycastTarget = true;", SOURCE)
         self.assertIn("text.raycastTarget = false;", SOURCE)
         self.assertIn("Screen.safeArea", SOURCE)
-        self.assertIn("stick.useIsolatedInputActions = true;", SOURCE)
+        # Input System 1.7 isolated actions share the primary touch position.
+        self.assertIn("stick.useIsolatedInputActions = false;", SOURCE)
+        self.assertNotIn("stick.useIsolatedInputActions = true;", SOURCE)
         self.assertIn("area.xMin / Screen.width", SOURCE)
         self.assertIn("area.yMax / Screen.height", SOURCE)
 

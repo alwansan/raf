@@ -116,6 +116,22 @@ namespace RaftAndroid.TouchInput
             if(!ExactOwner()||!source.devices.HasValue||!sourceMap.devices.HasValue||owner.pairedDevices.Count>64)return false;
             foreach(var d in owner.pairedDevices)
                 if(d!=null&&d.added&&d.enabled&&Contains(source.devices,d)&&Contains(sourceMap.devices,d)&&!devices.Contains(d))devices.Add(d);
+            // A gamepad-only PlayerInput can leave the Android panel unclaimed.
+            // Admit only one native touchscreen to the private UI actions, never
+            // to gameplay. Never take a screen from another local player.
+            if(Application.platform==RuntimePlatform.Android && InputUser.all.Count==1 &&
+                InputSystem.devices.Count<=64 && !devices.Exists(d=>d is Touchscreen))
+            {
+                Touchscreen panel=null;
+                foreach(var d in InputSystem.devices)
+                {
+                    if(!(d is Touchscreen screen)||!screen.native||!screen.added||!screen.enabled)continue;
+                    if(panel!=null)return true;
+                    panel=screen;
+                }
+                if(panel!=null && !InputUser.FindUserPairedToDevice(panel).HasValue)
+                    devices.Add(panel);
+            }
             return true;
         }
         bool OriginalExact(bool controls)
@@ -135,8 +151,7 @@ namespace RaftAndroid.TouchInput
                 !mask.Value.Matches(point.bindings[2])||!mask.Value.Matches(click.bindings[2]))return false;
             return SameControls(originalPoint,point,true)&&SameControls(originalClick,click,true);
         }
-        // Never pair a device here. Restrict the private UI asset to the
-        // original owner's current effective, paired device scope.
+        // Refresh the private UI scope without changing any InputUser pairing.
         void Sync()
         {
             if(disposed||!applied||syncing)return;
@@ -241,10 +256,10 @@ namespace RaftAndroid.TouchInput
                     var p=AndroidTouchPathResolution.Describe(originalPoint,d,true);var c=AndroidTouchPathResolution.Describe(originalClick,d,false);
                     if(!p.admitted||!c.admitted||p.findRole!=0||c.findRole!=0)
                     {status="EXISTING_OR_UNKNOWN_TOUCH_PATH";return;}
-                    if(devices.Contains(d))pairedTouchDevices++;
+                    if(devices.Contains(d) && InputUser.FindUserPairedToDevice(d).HasValue)pairedTouchDevices++;
                 }
                 // Android can add and pair its touchscreen on the first gesture.
-                // Arm the clone now; Sync follows only the original owner.
+                // Sync reevaluates native eligibility and owner scope before input.
                 foreach(var map in source.actionMaps)foreach(var a in map.actions)
                 {
                     if(states.Count>=256||a.bindings.Count>128||(a.enabled&&a.controls.Count>4096)){status="ACTION_BOUND";return;}
@@ -283,12 +298,13 @@ namespace RaftAndroid.TouchInput
                 if(swapFailure!=null){status=swapFailure;Dispose();return;}
                 foreach(var a in new[]{point,click})foreach(var c in a.controls)
                     if(!devices.Contains(c.device)){status="CLONE_SCOPE";Dispose();return;}
-                if(pairedTouchDevices>0&&!LiveTouch()){status="NO_LIVE_TOUCH";Dispose();return;}
+                bool hasScreen=devices.Exists(d=>d is Touchscreen);
+                if(hasScreen&&!LiveTouch()){status="NO_LIVE_TOUCH";Dispose();return;}
                 // The disable counter protects the synchronous swap. Device changes
                 // later can disable/re-enable actions during binding resolution.
                 // Continue checking every live action, mask and reference in Valid.
                 InputSystem.onActionChange-=ActionChanged;subscribed=false;
-                applied=true;status=pairedTouchDevices>0?"APPLIED":"ARMED";
+                applied=true;status=pairedTouchDevices>0?"APPLIED":hasScreen?"NATIVE_UI":"ARMED";
                 InputUser.onChange+=UserChanged;InputSystem.onBeforeUpdate+=Sync;
             }
             catch(Exception){status="UNAVAILABLE";Dispose();}
