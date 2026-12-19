@@ -1,4 +1,4 @@
-name: RAFT automatic production UI host with late Android touchscreen and registered mouse
+name: RAFT automatic UI rebind across a simulated NoInput action map transition
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -228,6 +228,47 @@ jobs:
                               foreach(var device in InputSystem.devices)if(device is Touchscreen)late.Add(device);
                               foreach(var device in late)Pair(device);
                               if(!IsPaired(fixtureTouch)||IsPaired(excluded)){Fail();return;}''')
+          change('int continuityStage;', '''int continuityStage;
+                  InputActionMap noInput;
+                  float disabledAt;
+                  RaftProofIsolatedUiTouchRepair priorBinding;''')
+          change('asset.AddActionMap(map);','''asset.AddActionMap(map);
+                          noInput=new InputActionMap("NoInput");
+                          noInput.AddAction("Idle",InputActionType.Button).AddBinding("<Keyboard>/escape",groups:"Fixture");
+                          asset.AddActionMap(noInput);''')
+          change('if(!ready)','''if(continuityStage==20)
+                          {
+                              if(Time.realtimeSinceStartup-disabledAt<1.0f)return;
+                              if(priorBinding.applied || !priorBinding.rollbackVerified || module.enabled ||
+                                  module.point!=pointRef || module.leftClick!=clickRef || !noInput.enabled)
+                              {Fail();return;}
+                              module.enabled=true;
+                              noInput.Disable();
+                              point.actionMap.Enable();
+                              continuityStage=21;
+                              return;
+                          }
+                          if(!ready)''')
+          change('if(continuityStage==0){QueueOther(true);continuityStage=1;return;}', '''if(continuityStage==21)
+                              {
+                                  var liveHost=UnityEngine.Object.FindObjectOfType<global::RaftAndroid.TouchInput.AndroidUiTouchHost>();
+                                  if(!liveHost)return;
+                                  var slot=liveHost.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                                  repair=slot.GetValue(liveHost) as RaftProofIsolatedUiTouchRepair;
+                                  if(repair==null || !repair.applied)return;
+                                  if(ReferenceEquals(priorBinding,repair) || !repair.Valid || !IsPaired(fixtureTouch) ||
+                                     repair.originalEnabledActions!=25 || repair.pairedTouchDevices<1 || noInput.enabled)
+                                  {Fail();return;}
+                                  QueueOther(true);continuityStage=3;return;
+                              }
+                              if(continuityStage==0){QueueOther(true);continuityStage=1;return;}''')
+          change('QueueOther(true);continuityStage=3;return;\n                    }','''priorBinding=repair;
+                                  module.enabled=false;
+                                  point.actionMap.Disable();
+                                  noInput.Enable();
+                                  disabledAt=Time.realtimeSinceStartup;
+                                  continuityStage=20;return;
+                              }''')
           path.write_text(source)
           print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
           PY
@@ -360,7 +401,7 @@ jobs:
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
                   assert r['binding_scope']['proof_admitted']
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()
