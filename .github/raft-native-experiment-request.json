@@ -1,5 +1,5 @@
 {
-  "request_id": "histogram-world-a79619d5d9",
-  "requested_from_sha": "a79619d5d9eede5dfce6bc9d97497379e18d4477",
-  "reason": "Correct stale two-kernel editor expectation from 50488539480. Keep original KEyeHistogram and all shader, touch, depth, FFT, world and encrypted visual checks. Private, no release."
+  "request_id": "display-focus-0231260e",
+  "requested_from_sha": "0231260e0593ad1ff0467b59d0993e3dcf2a95b7",
+  "reason": "API30 50512649719 confirms windows scope cannot observe focus. Include display check, original histogram, water registry, touch and encrypted review. Private only."
 }
