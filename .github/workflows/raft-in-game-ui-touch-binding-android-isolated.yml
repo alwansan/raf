@@ -1,4 +1,4 @@
-name: RAFT independent Android isolated large-map UI touch repair
+name: RAFT production touch binding on isolated Android Unity button
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -25,6 +25,19 @@ jobs:
           lfs: false
           sparse-checkout: |
             clients/IN_GAME_PROOF
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6d5d59e429f0eaa7ee89484211a2a1dd168bbd3b
+          path: native-binding
+          sparse-checkout: android-port/Runtime/Touch
+          persist-credentials: false
+          lfs: false
+      - name: Verify production binding and path resolver bytes
+        run: |
+          set -euo pipefail
+          dir=native-binding/android-port/Runtime/Touch
+          test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = b0ae44f5610fd24073d5af8f905d56ceb3c8edc1
+          test "$(git hash-object "$dir/AndroidTouchPathResolution.cs")" = 011582aa3e7dad26de842c8cf6567740140b62f4
       - name: Admit exact metadata success, editor traffic limitation and proven transport
         run: |
           set -euo pipefail
@@ -42,7 +55,7 @@ jobs:
           test "$(git hash-object "$p/actual-input-path-resolution-49415527334-1.json")" = aab082076df1f855e26cc4843c7b6f8ffa4ded1a
           test "$(git hash-object "$p/touch-menu/input-path-resolution/RaftProofPathResolution.cs")" = f58852fbdff7f63c887df835de761735dd0536e9
           test "$(git hash-object "$n/RaftProofTrafficFixture.cs")" = 57a7ddfb4f1884d67acd556cdc6d54fc3650b807
-          test "$(git hash-object "$p/touch-menu/ui-touch-binding-repair/isolated/RaftProofIsolatedUiTouchRepair.cs")" = d0106a5f4e9388742c66b242bef2fb3120378ae5
+          test "$(git hash-object "$p/touch-menu/ui-touch-binding-repair/isolated/RaftProofIsolatedUiTouchRepair.cs")" = 240955041a49e08f1b8c0c149b975038216cbee8
           test "$(git hash-object "$p/actual-ui-touch-repair-49612979819-1.json")" = 0367922d71726619bc0168e7c25e04d8f2dd3845
           test "$(git hash-object "$p/ui-touch-binding-android-live-49608803377-1.json")" = e2f07afeb6f5dc4d3d98a1f8671fa2971be5c35a
           test "$(git hash-object "$p/ui-touch-binding-android-isolated-49665057148-1.json")" = 6e637cb47d30ad18c50650915b8e19111fedddea
@@ -135,7 +148,14 @@ jobs:
           mkdir -p "$p/Assets/Editor" "$p/Assets/Scripts" "$p/ProjectSettings" "$p/Packages" proof-native-private "$RUNNER_TEMP/touch-safe"
           printf 'm_EditorVersion: 2021.3.45f2\n' > "$p/ProjectSettings/ProjectVersion.txt"
           printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.androidjni":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > "$p/Packages/manifest.json"
-          cp "$s/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs" "$s/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs" "$s/touch-menu/input-path-resolution/RaftProofPathResolution.cs" "$s/touch-menu/ui-touch-binding-repair/android-isolated/RaftProofTrafficFixture.cs" "$s/touch-menu/ui-touch-binding-repair/isolated/RaftProofIsolatedUiTouchRepair.cs" "$p/Assets/Scripts/"
+          cp "$s/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs" "$s/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs" "$s/touch-menu/input-path-resolution/RaftProofPathResolution.cs" "$s/touch-menu/ui-touch-binding-repair/android-isolated/RaftProofTrafficFixture.cs" "$p/Assets/Scripts/"
+          dir=native-binding/android-port/Runtime/Touch
+          cp "$dir/AndroidUiTouchBinding.cs" "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/"
+          # Only the authored harness changes type name. No changes to production binding code.
+          sed -i 's/RaftProofIsolatedUiTouchRepair/global::RaftAndroid.TouchInput.AndroidUiTouchBinding/g' "$p/Assets/Scripts/RaftProofTrafficFixture.cs"
+          grep -Fq 'global::RaftAndroid.TouchInput.AndroidUiTouchBinding.Apply(module)' "$p/Assets/Scripts/RaftProofTrafficFixture.cs"
+          cmp "$dir/AndroidUiTouchBinding.cs" "$p/Assets/Scripts/AndroidUiTouchBinding.cs"
+          echo "RAFT_PRODUCTION_BINDING_STAGED fixture=true original_game=false"
           cp "$s/touch-menu/input-system-traffic-android/RaftProofTrafficBuild.cs" "$p/Assets/Editor/"
           test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 6
           printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
