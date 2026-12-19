@@ -69,7 +69,7 @@ def plan(data,number):
     return layout,result,passes,programs,table,parsed["m_Name"]
 
 
-def paired_blocks(folder,dxbc,align):
+def paired_blocks(folder,dxbc,align,*,combined=False):
     # Reconstruct shared members by original offsets before generating padding.
     # Do not merge layouts between passes or keyword permutations.
     named=json.loads((folder/"original-private-parameter-records.json").read_text())["stage_records"]
@@ -131,7 +131,15 @@ def paired_blocks(folder,dxbc,align):
     if align:
         fs,added=batch.linkage.align_fragment(vs,fs,ov,of)
         need(added>0,"alignment_no_change")
-    body="\n".join([*shared,batch.isolated.isolated_body(vs,fs)])
+    if combined:
+        # Unity 2021's DXC front end preprocesses both entries together,
+        # before either SHADER_STAGE macro has been defined.
+        from scripts.gt_original_921_shaderlab import combine_stages
+        stages=combine_stages(vs,fs)
+        need("GT_SKYBOX_STAGE_SELECTION" not in stages,"combined_stage_guard")
+    else:
+        stages=batch.isolated.isolated_body(vs,fs)
+    body="\n".join([*shared,stages])
     source=folder/"aligned.hlsl"
     source.write_text(body)
     final=[]
@@ -144,7 +152,13 @@ def paired_blocks(folder,dxbc,align):
     mesh=w.read_reflection(folder/"bound-stage-000/mesh-input-bound.spv")
     need(w.interface(final[0],"inputs")==w.interface(mesh,"inputs") and
          w.interface(final[1],"outputs")==w.interface(ref[1],"outputs"),"aligned_endpoint_drift")
-    joined=batch.linkage.join(regs(final[0],"outputs","o"),regs(final[1],"inputs","v"),ov,of)
+    def stage_regs(index,side,prefix):
+        if not combined: return regs(final[index],side,prefix)
+        tag="gt_vs_" if index==0 else "gt_fs_"
+        rows=[dict(row,name=re.sub(r"(^|\.)"+tag+r"(?="+prefix+r"[0-9]+$)",r"\1",row["name"]))
+              for row in final[index].get(side,[])]
+        return regs({side:rows},side,prefix)
+    joined=batch.linkage.join(stage_regs(0,"outputs","o"),stage_regs(1,"inputs","v"),ov,of)
     need(joined["all_original_registers_linked"],"aligned_register_mismatch")
     if align: print("PARTICLE_REGISTER_REJOIN",len(of),added)
     return body

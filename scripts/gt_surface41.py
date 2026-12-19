@@ -147,7 +147,8 @@ def recover(data,number,root,report,targets=TARGETS):
                 if str(exc)!="register_mismatch": raise
                 align=True
             report["phase"]="paired_blocks"
-            bodies[ordinal]=paired_blocks(folder,selected[pair["vs"]["program_ref"]]["source_code"],align)
+            bodies[ordinal]=paired_blocks(folder,selected[pair["vs"]["program_ref"]]["source_code"],align,
+                                          combined=index==1 and len(keys) in (13,52))
             if index==1 and len(keys) in (13,52):
                 report["phase"]="cube_canonical"
                 bodies[ordinal]=forward_add(bodies[ordinal],keys[ordinal],folder)
