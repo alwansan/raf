@@ -11,18 +11,38 @@ FIELD = '64c5f8c4b33adddd8ff393d794656c18d60fb2131d68ccbb26240deadfc6293f'
 BLOCK = b'GTSharedSkyGlobals'
 SHADER = 'Assets/Original.shader'
 
+VERTEX = b'#if defined(SHADER_STAGE_VERTEX) && !defined(SHADER_STAGE_FRAGMENT)\n'
+FRAGMENT = b'#elif defined(SHADER_STAGE_FRAGMENT) && !defined(SHADER_STAGE_VERTEX)\n'
+END = b'#else\n#error GT_SKYBOX_STAGE_SELECTION\n#endif'
+SCALAR = re.compile(rb'(?m)^float ([a-zA-Z_]\w*) : packoffset\(c2\.z\);$')
+
 def bind(source, field_digest):
-    # Paired translation hoists the only repeated scalar as a loose global.
-    hits = [m for m in re.finditer(rb'(?m)^float ([a-zA-Z_]\w*);$', source)
-            if hashlib.sha256(m[1]).hexdigest() == field_digest]
-    c.require(len(hits) == 1 and BLOCK not in source, 'shared_scalar_shape')
-    m = hits[0]
-    c.require(len(re.findall(rb'\bfloat\s+'+m[1]+rb'\s*;',source))==1,'duplicate_scalar')
-    c.require(len(re.findall(rb'\b'+m[1]+rb'\b', source)) >= 3, 'shared_scalar_usage')
-    # Both authenticated source stages store this value at byte 40 = c2.z.
-    decl = b'cbuffer '+BLOCK+b' {\nfloat '+m[1]+b' : packoffset(c2.z);\n};'
-    out = source[:m.start()]+decl+source[m.end():]
-    c.require(out.count(decl)==1 and out.replace(decl,m[0])==source,'reversal')
+    # The editor replay uses stage-isolated HLSL. The two declarations have
+    # identical original names and offsets but separate stage-private blocks.
+    c.require(BLOCK not in source and all(source.count(x)==1 for x in (VERTEX,FRAGMENT,END)),
+              'stage_selectors')
+    head, rest = source.split(VERTEX)
+    vs, rest = rest.split(FRAGMENT)
+    fs, tail = rest.split(END)
+    stripped, hits = [], []
+    for role, body in ((b'vs',vs),(b'fs',fs)):
+        matches=[m for m in SCALAR.finditer(body) if c.hash_bytes(m[1])==field_digest]
+        c.require(len(matches)==1,'shared_scalar_shape')
+        m=matches[0]
+        buffers=[b for b in re.finditer(rb'(?m)^cbuffer gt_'+role+rb'_raft921_cb\d+_Globals[^{]*\{[^{}]*\};',body)
+                 if b.start()<m.start()<b.end()]
+        c.require(len(buffers)==1,'shared_scalar_owner')
+        c.require(len(re.findall(rb'\b'+m[1]+rb'\b',body))>=2,'shared_scalar_usage')
+        other=body[:m.start()]+body[m.end():]
+        c.require(not re.search(rb'\bfloat\s+'+m[1]+rb'\b',other),'duplicate_scalar')
+        hits.append(m)
+        stripped.append(other)
+    c.require(hits[0][0]==hits[1][0],'stage_drift')
+    decl=b'cbuffer '+BLOCK+b' {\n'+hits[0][0]+b'\n};\n'
+    out=head+decl+VERTEX+stripped[0]+FRAGMENT+stripped[1]+END+tail
+    restored=[body[:m.start()]+m[0]+body[m.start():] for body,m in zip(stripped,hits)]
+    c.require(out.count(hits[0][0])==1 and
+              head+VERTEX+restored[0]+FRAGMENT+restored[1]+END+tail==source,'reversal')
     return out
 
 def check_control(root, receipt):
@@ -48,7 +68,7 @@ def stage(root, safe):
     expected['candidateSha256']=c.hash_bytes(candidate)
     ep.write_text(json.dumps(expected))
     out=dict(candidate=c.digest(p),manifest=c.digest(ep),source_control=CONTROL,
-             changed_declarations=1,shared_scalar_offset=40,production=False)
+             original_declarations=2,shared_declarations=1,shared_scalar_offset=40,production=False)
     (safe/'shared-stage.json').write_text(json.dumps(out))
     print('SKY_SHARED_STAGE',json.dumps(out))
 
@@ -79,16 +99,21 @@ def verify(root,safe,decoder,outcome):
     print('SKY_SHARED_COMPILED',json.dumps(out))
 
 def test():
-    field=c.hash_bytes(b'_Fixture')
-    sample=b'float _Fixture;\nfloat vert(){return _Fixture;}\nfloat frag(){return _Fixture;}'
-    out=bind(sample,field)
-    c.require(out.count(b'packoffset(c2.z)')==1 and out.endswith(sample.split(b';',1)[1]),'output')
-    for bad in (sample+sample, sample.replace(b'float _Fixture;',b'float2 _Fixture;'),
-                sample+b'\ncbuffer '+BLOCK+b' {};',sample.split(b'float frag')[0]):
-        try: bind(bad,field)
+    digest=c.hash_bytes(b'_Fixture')
+    field=b'float _Fixture : packoffset(c2.z);'
+    def stage(role):
+        return b'cbuffer gt_'+role+b'_raft921_cb0_Globals : register(b0) {\n'+field+b'\n};\nfloat read(){return _Fixture;}\n'
+    sample=VERTEX+stage(b'vs')+FRAGMENT+stage(b'fs')+END
+    out=bind(sample,digest)
+    c.require(out.count(field)==1 and out.index(field)<out.index(VERTEX)
+              and out.count(b'return _Fixture;')==2,'output')
+    for bad in (sample.replace(field,field+b'\n'+field,1),sample.replace(b'c2.z',b'c2.y',1),
+                sample+b'\ncbuffer '+BLOCK+b' {};',sample.replace(b'gt_fs_',b'gt_vs_'),
+                sample.replace(b'return _Fixture;',b'return 0;',1),sample.replace(FRAGMENT,b'')):
+        try: bind(bad,digest)
         except ValueError: continue
         raise AssertionError('bad input admitted')
-    print('SKY_SHARED_CONTROLS_PASS cases=5')
+    print('SKY_SHARED_CONTROLS_PASS cases=7')
 
 if __name__=='__main__':
     if sys.argv[1:] == ['test']: test()
