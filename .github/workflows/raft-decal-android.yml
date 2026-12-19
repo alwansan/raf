@@ -1,4 +1,4 @@
-name: Original decals: 1156 source keyword sets (Android Vulkan)
+name: Original decals - 1156 source keyword sets (Android Vulkan)
 on:
   push:
     branches: [feature/android-native-port]
