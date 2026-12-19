@@ -1,0 +1,90 @@
+name: Check combined landscape source replay against production ShaderLab audit
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-landscape-replay.yml
+      - scripts/gt_install_landscape.py
+      - scripts/gt_landscape_join.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-landscape-replay
+  cancel-in-progress: false
+jobs:
+  landscape:
+    if: github.repository == 'alwansan/raf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            config
+            tools
+            android-port/Experiments/ExportLineage
+            android-port/Experiments/GT/Editor
+            clients/GT/sessions/20261129-top-material-engine-context
+            clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322
+            Raft/Raft_Data/Managed
+      - name: Immutable manifest checkout dedicated to source candidate replay
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-native-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets35.assets
+      - name: Install public translation tools for exact private wrapper
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Check five byte-identical candidates in one process with actual audit limits
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout zip2-native-original --path Raft_Data/resources.assets --path Raft_Data/sharedassets1.assets --path Raft_Data/sharedassets29.assets --path Raft_Data/sharedassets35.assets --destination "$RUNNER_TEMP/grass-owner" --report "$RUNNER_TEMP/grass-owner.json"
+          umask 077
+          python3 -B - "$RUNNER_TEMP/grass-owner/Raft/Raft_Data" <<'PY'
+          import sys, tempfile
+          from pathlib import Path
+          from scripts import gt_install_landscape as land
+          from scripts import t3_audit_exported_material_programs as audit
+          data=Path(sys.argv[1])
+          joins=land.join.original(data)
+          original=land.contract.texture_sampler_bindings
+          candidates=land.replay(data)
+          assert land.contract.texture_sampler_bindings is original
+          assert set(candidates)=={s for _,s,_ in joins}
+          with tempfile.TemporaryDirectory() as tmp:
+              root=Path(tmp)
+              for key,(name,raw) in candidates.items():
+                  print("LANDSCAPE_AUDIT_BYTES",key[1],len(raw),audit.MAX_SHADER,flush=True)
+                  assert land.prior.exported_shader_identity(raw.decode())==name
+                  path=root/(str(key[1])+".shader")
+                  path.write_bytes(raw)
+                  path.with_suffix(".shader.meta").write_text("guid: "+land.prior.sha(raw)[:32]+"\n")
+              profiles=audit._shader_profiles(list(root.iterdir()))
+              assert len(profiles)==5
+              assert all(not r["dummy"] and not r["unbalanced"] and r["programmed"]>0 for r in profiles.values())
+              print("LANDSCAPE_PRODUCTION_PROFILE_PASS",len(profiles),"materials",len(joins),"slots",sum(len(t) for _,_,t in joins))
+          PY
+      - name: Remove private original owner
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/grass-owner" zip2-native-original
