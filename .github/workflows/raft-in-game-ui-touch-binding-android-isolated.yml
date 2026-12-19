@@ -1,4 +1,4 @@
-name: RAFT Android Unity late touch pairing and module-owned UI actions
+name: RAFT Unity late touch plus registered Android mouse on the same APK
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -284,7 +284,15 @@ jobs:
           PY
           test '${{ steps.build.outcome }}' = success
       - name: Exercise clean Android touch and mouse trials
-        run: timeout --kill-after=20s 3300s bash clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/private_touch_fixture_guest.sh
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/IN_GAME_PROOF/input-smoke/mouse.c)" = 5c3329ee1e3fbf64c801edb7e04add3f253abe0c
+          gcc -static -O2 -Wall -Werror clients/IN_GAME_PROOF/input-smoke/mouse.c -o "$RUNNER_TEMP/raft-mouse"
+          guest=clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/private_touch_fixture_guest.sh
+          test "$(grep -cx 'phase=complete' "$guest")" = 1
+          sed -i '/^phase=complete$/i bounded registered_mouse 260s python3 -B clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/registered_mouse.py' "$guest"
+          bash -n "$guest"
+          timeout --kill-after=20s 3300s bash "$guest"
       - name: Require actual scoped touch button effect and separate mouse transport
         run: |
           python3 -B - <<'PY'
