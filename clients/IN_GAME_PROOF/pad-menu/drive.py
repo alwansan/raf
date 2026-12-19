@@ -46,6 +46,25 @@ def observe(lines, run, sent, before):
 def adb(*args):
     return sp.check_output(['adb','-s','emulator-5554',*args],timeout=15,stderr=sp.DEVNULL).decode(errors='replace').strip()
 
+def screen(pid):
+    from PIL import Image
+    import io
+    check(adb('shell','pidof',PKG)==pid,'capture_pid')
+    focus=adb('shell','dumpsys','window','windows')
+    check(any('mCurrentFocus=' in l and PKG+'/' in l for l in focus.splitlines()),'capture_focus')
+    png=sp.check_output(['adb','-s','emulator-5554','exec-out','screencap','-p'],timeout=35)
+    check(png.startswith(b'\\x89PNG') and len(png)<32_000_000,'screencap')
+    with Image.open(io.BytesIO(png)) as im:
+        check(320<=min(im.size) and max(im.size)<=4096,'resolution')
+        # Drop status/navigation bars; no screenshot leaves this process.
+        w,h=im.size
+        return im.crop((w//10,h//10,w-w//10,h-h//10)).convert('RGB').resize((160,90))
+
+def difference(before,after):
+    from PIL import ImageChops
+    diff=ImageChops.difference(before,after).convert('L')
+    return sum(diff.histogram()[20:])
+
 def run_game():
     run=os.environ['WM01_LAYOUT_RUN_ID']
     check(re.fullmatch('[0-9]+-[0-9]+',run),'run')
@@ -77,12 +96,17 @@ def run_game():
                 if seq==last: continue
                 if state=='VERIFIED':
                     check(adb('shell','pidof',PKG)==pid,'final_pid')
+                    changed=difference(baseline,screen(pid))
+                    print('RAFT_PAD_FRAME changed_pixels=%d sample_pixels=14400'%changed,flush=True)
+                    check(changed>=144,'no_visible_change')
                     print('RAFT_PAD_PASS original_menu=true button_south=true exact_receiver=1 new_world_panel=true world_entry=false',flush=True)
                     return
                 print('RAFT_PAD_STATE seq=%d state=%s steps=%d'%(seq,state,steps),flush=True)
                 if sent or state in ('WAIT','BLOCKED') or seq<last+2: continue
+                if state=='TARGET' and not all('state=TARGET ' in x for x in lines[-2:]): continue
                 check(steps<12,'navigation_bound')
                 if state=='TARGET':
+                    baseline=screen(pid)
                     sent=True
                     before=seq
                     key='a'
