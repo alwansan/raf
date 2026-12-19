@@ -1,5 +1,5 @@
 {
-  "request_id": "post29-water-sky-50470456518",
-  "reason": "Validate the post23 to post29 transition on the full export: six exact Android candidate digests, original GUIDs, unchanged material/meta hashes, then native Android import and build without publication.",
-  "requested_from_sha": "e584b4a4af7b06612da6eced05773bcc3935eb27"
+  "request_id": "post29-engine-providers-50470754484",
+  "reason": "Resolve missing built-in resource owners from pinned ZIP2 and verify full export plus post29 material and shader checks in a private Android build.",
+  "requested_from_sha": "de4e29e22300b26ab47d6a30d4b0b30d4e7d60fc"
 }

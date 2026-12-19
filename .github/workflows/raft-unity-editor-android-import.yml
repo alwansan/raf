@@ -257,6 +257,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m scripts.w1_full_engine_sources --zip2-checkout zip2-original --destination "$RUNNER_TEMP/w1-original"
+          # The full-engine registry covers serialized shader owners only.
+          # Cold caches lack both built-in Unity resource providers.
+          python3 -m scripts.w1_stage_zip2_owners --zip2-checkout zip2-original --destination "$RUNNER_TEMP/w1-original"
           python3 - <<'PY'
           import os,re,shutil,subprocess
           from pathlib import Path
