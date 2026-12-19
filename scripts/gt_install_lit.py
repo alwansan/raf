@@ -67,7 +67,7 @@ def install(root):
     project = root/"project/ExportedProject"
     trace = json.loads(prior.read_bounded(root/"private-export-lineage.json",40_000_000))
     protected = json.loads(prior.read_bounded(root/"gt-full-smoke-private-unchanged-material-meta.json",80_000_000))
-    before = json.loads(prior.read_bounded(root/"gt-effects-postrestore-safe.json",65536))
+    before = json.loads(prior.read_bounded(root/"gt-surfaces-postrestore-safe.json",65536))
     need(before == prior.audit(project,rank_dummy_targets=True), "post40_drift")
     wanted = dict(before["dummy_shader_material_counts_by_name_digest"])
     plan = []
