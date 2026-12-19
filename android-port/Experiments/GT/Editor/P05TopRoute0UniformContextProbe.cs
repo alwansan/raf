@@ -93,8 +93,10 @@ public static class MipImportValidation {
   if(sh==null||m==null||m.shader!=sh||sh.subshaderCount!=1||sh.passCount!=1||m.passCount!=1||sh.GetPassCountInSubshader(0)!=1)return false;
   var d=ShaderUtil.GetShaderData(sh);var active=d.ActiveSubshader;
   if(d.ActiveSubshaderIndex!=0||active==null||active.PassCount!=1)return false;
-  var key=new ShaderTagId("LightMode");var expected=new ShaderTagId("ForwardBase");
-  return sh.FindPassTagValue(0,key)==expected&&sh.FindPassTagValue(0,0,key)==expected&&active.GetPass(0).FindTagValue(key)==expected;
+  var key=new ShaderTagId("LightMode");
+  // Match the original three-pass check: exported tag values can be uppercase.
+  bool Forward(ShaderTagId tag)=>String.Equals(tag.name,"ForwardBase",StringComparison.OrdinalIgnoreCase);
+  return Forward(sh.FindPassTagValue(0,key))&&Forward(sh.FindPassTagValue(0,0,key))&&Forward(active.GetPass(0).FindTagValue(key));
  }
  static void Draw(Camera c,RenderTexture target,Texture2D read,string path,Receipt r){
   r.currentDraw=r.draws+1;Mark(r,90);c.Render();Mark(r,91);var old=RenderTexture.active;
@@ -167,9 +169,14 @@ public static class MipImportValidation {
   var binding=JsonUtility.FromJson<BindingConfig>(System.Text.Encoding.UTF8.GetString(input));
   var args=Environment.GetCommandLineArgs();int pos=Array.IndexOf(args,"-gtMipRunId");
   Need(pos>=0&&pos+1<args.Length&&binding.runId==args[pos+1]&&binding.items.Length==3&&binding.stName==binding.textureName+"_ST");
+  Mark(r,601);
   var uniformShaders=q.contextPaths.Select(p=>AssetDatabase.LoadAssetAtPath<Shader>(p)).ToArray();
   Need(uniformShaders.All(sh=>sh!=null&&sh.isSupported&&!ShaderUtil.ShaderHasError(sh))&&uniformShaders.Distinct().Count()==25);
+  Mark(r,602);
   var uniformMaterials=uniformShaders.Select(sh=>{var m=new Material(mat);m.shader=sh;return m;}).ToArray();
+  Mark(r,603);
+  Need(uniformShaders.All(sh=>sh.subshaderCount==1&&sh.passCount==1&&sh.GetPassCountInSubshader(0)==1));
+  Mark(r,604);
   r.uniformRoutesVerified=uniformMaterials.Select((m,i)=>SingleForwardBase(uniformShaders[i],m)).All(x=>x);
   Need(r.uniformRoutesVerified);
   var textures=new Texture2D[3];var bound=new Material[3,25];
