@@ -13,7 +13,11 @@ def check(value, reason):
 def observe(lines, run, sent, before):
     states = []
     entries = []
+    edges = []
     for i, line in enumerate(lines):
+        if line.startswith('RAFT_PAD_EDGE '):
+            check(line in ('RAFT_PAD_EDGE run='+run+' phase=MENU','RAFT_PAD_EDGE run='+run+' phase=WORLD'),'edge_run')
+            if line.endswith('phase=MENU'): edges.append(i)
         if line.startswith(PREFIX):
             entries.append((i,line))
         if not line.startswith('RAFT_PAD '):
@@ -28,15 +32,20 @@ def observe(lines, run, sent, before):
     downs = [x for x in states if x[3]]
     panels = [x for x in states if x[1]=='OPEN']
     if not sent:
+        check(not edges,'premature_edge')
         check(len(entries)==1 and not downs and not panels,'premature_transition')
         return states[-1][1],len(states)
     check(len(downs)<=1 and len(entries)<=2,'duplicate')
     check(before>0 and len(states)>=before and states[before-1][1]=='TARGET','selection')
+    check(len(edges)<=1,'duplicate_edge')
     if downs:
+        check(len(edges)==1 and states[before-1][0]<edges[0]<downs[0][0],'native_edge')
         check(downs[0][1:3]==('TARGET',1) and states[before-1][0]<downs[0][0],'pad_edge')
     if len(entries)==2:
         check(entries[1][1]==PREFIX+'ENTRY run='+run+' count=1 exact_argument=true phase=0','wrong_receiver')
-        check(downs and downs[0][0]<entries[1][0],'entry_order')
+        if not downs or downs[0][0]>=entries[1][0]:
+            print('RAFT_PAD_ORDER edges=%d downs=%d panels=%d entries=%d'%(len(edges),len(downs),len(panels),len(entries)),flush=True)
+            raise RuntimeError('entry_order')
     if panels:
         check(len(entries)==2 and entries[1][0]<panels[0][0],'panel_order')
         if len(panels)>=2 and states[-1][1]=='OPEN':
@@ -173,7 +182,7 @@ def run_game():
                 check(p.isdecimal() and (pid is None or pid==p),'pid')
                 pid=p
                 log=adb('logcat','-d','--pid='+pid,'-v','raw','Unity:I','*:S')
-                lines=[x.strip() for x in log.splitlines() if x.startswith(('RAFT_PAD ',PREFIX))]
+                lines=[x.strip() for x in log.splitlines() if x.startswith(('RAFT_PAD ','RAFT_PAD_EDGE ',PREFIX))]
                 state,seq=observe(lines,run,sent,before)
                 check(seq>=last,'history_lost')
                 if seq==last: continue

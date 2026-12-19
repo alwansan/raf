@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
@@ -81,7 +82,30 @@ namespace RaftIndependentProof
                 rendered++;
             }
         }
+        void OnEnable(){InputSystem.onEvent+=PadEvent;}
+        void OnDisable(){InputSystem.onEvent-=PadEvent;}
         void OnDestroy(){Camera.onPostRender-=Rendered;}
+
+        // Observe the incoming native state before action callbacks or EventSystem
+        // dispatch. A short down/up can fit entirely between two MonoBehaviour updates.
+        Gamepad sourcePad;
+        bool held;
+        void PadEvent(InputEventPtr evt, InputDevice device)
+        {
+            var pad=device as Gamepad;
+            if(pad==null || !pad.native || evt.handled ||
+               (!evt.IsA<StateEvent>() && !evt.IsA<DeltaStateEvent>()))return;
+            float value;
+            if(!pad.buttonSouth.ReadValueFromEvent(evt,out value))return;
+            if(sourcePad!=null && sourcePad!=pad)return;
+            bool now=value>=0.5f;
+            if(held==now)return;
+            held=now;
+            if(!now || !panel || run==null || !Application.isFocused || submitted)return;
+            sourcePad=pad;
+            Debug.Log("RAFT_PAD_EDGE run="+run+" phase="+(openSamples>=2?"WORLD":"MENU"));
+            Sample(pad,true);
+        }
         string WorldState(bool down)
         {
             var scene=SceneManager.GetActiveScene();
@@ -140,15 +164,15 @@ namespace RaftIndependentProof
             Camera.onPostRender+=Rendered;
             return "SUBMIT";
         }
-        void Update()
+        void Update(){Sample(Gamepad.current,false);}
+        void Sample(Gamepad pad,bool down)
         {
             if (!Application.isFocused || seq >= 1200) return;
             if(openSamples>=2){
                 if(worldSeq>=1800) return;
-                bool edge=Gamepad.current!=null && Gamepad.current.buttonSouth.wasPressedThisFrame;
-                if(!edge && Time.unscaledTime<next) return;
+                if(!down && Time.unscaledTime<next) return;
                 next=Time.unscaledTime+(submitted?1f:.5f);
-                string world=WorldState(edge);
+                string world=WorldState(down);
                 Debug.Log("RAFT_WORLD run="+run+" seq="+(++worldSeq)+" state="+world+" frames="+rendered);
                 return;
             }
@@ -164,8 +188,6 @@ namespace RaftIndependentProof
                 run = route.runId;
             }
             var es = EventSystem.current;
-            var pad = Gamepad.current;
-            bool down = pad != null && pad.buttonSouth.wasPressedThisFrame;
             if (!down && Time.unscaledTime < next) return;
             next = Time.unscaledTime + 0.5f;
             bool open = panel.gameObject.activeInHierarchy;

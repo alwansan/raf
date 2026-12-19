@@ -8,6 +8,7 @@ ENTRY='RAFT_PROOF_RECEIVER_ENTRY run='+R+' count=1 exact_argument=true phase=0'
 def row(i,state,down=0):
     return f'RAFT_PAD run={R} seq={i} state={state} pad=1 down={down}'
 PRE=[READY,row(1,'NONE'),row(2,'TARGET'),row(3,'TARGET')]
+EDGE='RAFT_PAD_EDGE run='+R+' phase=MENU'
 POST=[row(4,'TARGET',1),ENTRY,row(5,'OPEN'),row(6,'OPEN')]
 
 class Pad(unittest.TestCase):
@@ -72,19 +73,25 @@ class Pad(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'screencap'): screen('123')
     def test_observed(self):
         self.assertEqual(observe(PRE,R,False,0),('TARGET',3))
-        self.assertEqual(observe(PRE+POST,R,True,3),('VERIFIED',6))
+        self.assertEqual(observe(PRE+[EDGE]+POST,R,True,3),('VERIFIED',6))
+    def test_native_event_required_before_sample(self):
+        for history in (PRE+POST,PRE+[EDGE,EDGE]+POST,PRE+[POST[0],EDGE]+POST[1:],
+                        PRE+[EDGE.replace(R,'8-1')]+POST,PRE+[EDGE.replace('MENU','WORLD')]+POST):
+            with self.assertRaises(RuntimeError):observe(history,R,True,3)
+        self.assertEqual(observe(PRE+[EDGE],R,True,3),('WAIT',3))
+        self.assertEqual(observe(PRE+[EDGE]+POST[:1],R,True,3),('WAIT',4))
     def test_transient_panel(self):
-        self.assertEqual(observe(PRE+POST[:-1],R,True,3)[0],'WAIT')
+        self.assertEqual(observe(PRE+[EDGE]+POST[:-1],R,True,3)[0],'WAIT')
     def test_reject(self):
-        for log in (PRE+POST+[ENTRY],PRE+POST[1:],PRE+[POST[1],POST[0]]+POST[2:],
-                    PRE+[POST[0],ENTRY.replace('true','false')]+POST[2:],
-                    PRE+[POST[0].replace('pad=1','pad=0')]+POST[1:],
-                    PRE+[row(4,'INVALID',1)],PRE+POST[:1]+POST[2:],
-                    PRE+[row(4,'TARGET',1),row(5,'TARGET',1)],
-                    PRE+[POST[0].replace('123-1','123-2')],PRE+POST[:-1]+[row(7,'OPEN')]):
+        for log in (PRE+[EDGE]+POST+[ENTRY],PRE+[EDGE]+POST[1:],PRE+[EDGE]+[POST[1],POST[0]]+POST[2:],
+                    PRE+[EDGE]+[POST[0],ENTRY.replace('true','false')]+POST[2:],
+                    PRE+[EDGE]+[POST[0].replace('pad=1','pad=0')]+POST[1:],
+                    PRE+[EDGE]+[row(4,'INVALID',1)],PRE+[EDGE]+POST[:1]+POST[2:],
+                    PRE+[EDGE]+[row(4,'TARGET',1),row(5,'TARGET',1)],
+                    PRE+[EDGE]+[POST[0].replace('123-1','123-2')],PRE+[EDGE]+POST[:-1]+[row(7,'OPEN')]):
             with self.subTest(log=log), self.assertRaises(RuntimeError): observe(log,R,True,3)
     def test_no_early_activation(self):
-        with self.assertRaises(RuntimeError): observe(PRE+POST,R,False,0)
+        with self.assertRaises(RuntimeError): observe(PRE+[EDGE]+POST,R,False,0)
     def test_pixel_threshold(self):
         a=Image.new('RGB',(160,90),'black')
         self.assertEqual(difference(a,a),0)
