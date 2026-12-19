@@ -1,0 +1,99 @@
+name: Verify corrected Grass routes with exact source shader name on Android
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - scripts/InstancedBatchProbe.cs
+      - .github/workflows/raft-grass-original-name.yml
+      - scripts/gt_grass_original_name.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-grass-original-name
+  cancel-in-progress: false
+jobs:
+  original-water:
+    if: github.repository == 'alwansan/raf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            config
+            tools
+            android-port/Experiments/ExportLineage
+            android-port/Experiments/GT/Editor
+            clients/GT/sessions/20261129-top-material-engine-context
+            clients/GT/sessions/20261126-complete-handoff/evidence/actions/43929698985/14264742322
+            Raft/Raft_Data/Managed
+      - name: Immutable manifest checkout dedicated to source candidate replay
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-native-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Install public translation tools for exact private wrapper
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          smolv="$RUNNER_TEMP/water-decoder"
+          mkdir "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+      - name: Recover and verify original stages, shader states, semantics and offsets
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p WaterProbe/{Assets/Editor,Packages,ProjectSettings}
+          cp scripts/InstancedBatchProbe.cs WaterProbe/Assets/Editor/
+          echo '{"dependencies":{}}' > WaterProbe/Packages/manifest.json
+          echo 'm_EditorVersion: 2021.3.45f2' > WaterProbe/ProjectSettings/ProjectVersion.txt
+          timeout 4500s python3 -B -m scripts.gt_p05_top_mesh_varying_draw native --checkout "$GITHUB_WORKSPACE/zip2-native-original" --work "$RUNNER_TEMP/gt-p05-native" --project "$RUNNER_TEMP/gt-p05-raw-candidate" --out "$RUNNER_TEMP/gt-p05-native-stage-safe.json"
+          python3 -B -m scripts.gt_grass_original_name stage WaterProbe "$RUNNER_TEMP/gt-p05-raw-candidate"
+      - name: Compile private per-shader Android bundles
+        id: unity
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: WaterProbe
+          targetPlatform: Android
+          buildMethod: InstancedBatchProbe.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2
+      - name: Decode both Vulkan stages independently for each shader
+        if: always() && steps.unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" WaterProbe
+          python3 -B -m scripts.gt_grass_original_name verify WaterProbe "$RUNNER_TEMP/water-decoder/decode"
+      - name: Remove private inputs, project and bundles
+        if: always()
+        run: sudo rm -rf -- WaterProbe zip2-native-original "$RUNNER_TEMP/gt-p05-native" "$RUNNER_TEMP/gt-p05-raw-candidate" "$RUNNER_TEMP/water-decoder"
