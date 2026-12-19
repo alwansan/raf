@@ -70,10 +70,11 @@ public sealed class StickTrial : MonoBehaviour {
                 foreach(var t in Touchscreen.current.touches)if(t.press.isPressed)fingers++;
             bool forward=move.y>0.45f && Mathf.Abs(move.x)<0.15f;
             bool turn=look.x< -0.45f && Mathf.Abs(look.y)<0.15f;
+            if(fingers==2)WaitFor(forward?(turn?"BOTH_ACTIVE":"MOVE_ONLY"):(turn?"LOOK_ONLY":"NEITHER"));
             if(fingers==2 && forward && turn) {
                 if(++overlap==2){together=true;Debug.Log("RAFT_STICKS BOTH");}
             }
-            if(fingers==1 && forward && look.magnitude<0.05f) {
+            if(together && fingers==1 && forward && look.magnitude<0.05f) {
                 if(++held==2){single=true;Debug.Log("RAFT_STICKS LEFT_HELD");}
             }
             if(fingers==0 && together && single && move.magnitude<0.05f && look.magnitude<0.05f) {
@@ -95,7 +96,7 @@ public sealed class StickTrial : MonoBehaviour {
                 pad=owner;
                 if(s.name==(stage==0?"Move":"Look"))target=s;
             }
-            if(!target || !target.useIsolatedInputActions ||
+            if(!target || target.useIsolatedInputActions ||
                 target.control!=(stage==0?pad.leftStick:pad.rightStick)){Fail();return;}
             var rt=(RectTransform)target.transform;
             var xy=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));
