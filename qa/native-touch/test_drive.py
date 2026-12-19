@@ -87,6 +87,21 @@ class TrialTests(unittest.TestCase):
         self.assertIsNone(self.step('CONTROL',5,50))
         self.assertEqual(self.step('TURNED',5,52),('confirmed',))
 
+    def test_walk_requires_release_and_camera(self):
+        self.t.phase,self.t.edges,self.t.frames = 'TURNED',5,32
+        ready = Sample(8,'TURNED',205,570,1280,720,5,5,40)
+        self.assertIsNone(self.step('WALKED',5,35))
+        self.assertIsNone(self.step('TURNED',5,37,x=0))
+        self.seq=8
+        self.assertEqual(self.t.walk(ready),('swipe',205,570,205,450,650))
+        with self.assertRaisesRegex(RuntimeError,'walk_order'):
+            self.t.walk(ready)
+        self.assertIsNone(self.step('WALKED',5,44))
+        self.assertIsNone(self.step('CONTROL',6,48))
+        with self.assertRaisesRegex(RuntimeError,'walking_camera'):
+            self.step('WALKED',6,39)
+        self.assertEqual(self.step('WALKED',6,52),('walked',))
+
     def test_no_shortcut(self):
         self.assertIsNone(self.step('PLAYABLE',0,100))
         self.assertIsNone(self.step('CREATE',0))

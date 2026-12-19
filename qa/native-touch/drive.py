@@ -53,6 +53,14 @@ class Trial:
         self.edges = self.last = self.frames = 0
         self.typed = self.finished = False
 
+    def walk(self, b):
+        require(self.phase == b.state == 'TURNED' and self.edges == b.up == b.down == 5 and
+                b.seq > self.last and b.frames > self.frames and 2 <= b.x < b.w-2 and
+                20 <= b.y < b.h-2, 'walk_order')
+        self.phase, self.edges = 'WALKED', 6
+        self.last, self.frames = b.seq, b.frames
+        return ('swipe', b.x, b.y, b.x, max(3,b.y-b.h//6), 650)
+
     def decide(self, rows, size):
         if len(rows) < 2:
             return None
@@ -80,10 +88,15 @@ class Trial:
             self.finished = True
             self.last = b.seq
             return ('keyevent','KEYCODE_ENTER')
+        if self.phase == 'WALKED' and b.state == 'WALKED':
+            require(self.edges == 6 and self.frames < a.frames < b.frames, 'walking_camera')
+            return ('walked',)
         if self.phase in ('SHOW','LOOK','TURNED') and b.state == ('PLAYABLE' if self.phase == 'SHOW' else self.phase):
             require(self.frames < a.frames < b.frames, 'camera_stalled')
             if self.phase == 'TURNED':
                 require(self.edges == 5, 'turn_edges')
+                if (a.x,a.y) != (b.x,b.y) or not (2 <= b.x < b.w-2 and 20 <= b.y < b.h-2):
+                    return None
                 return ('confirmed',)
             if (a.x,a.y) != (b.x,b.y) or not (2 <= b.x < b.w-2 and 2 <= b.y < b.h-2):
                 return None
@@ -176,7 +189,10 @@ def run():
             require(sum(diff.histogram()[12:]) >= 180, 'no_center_response')
             require(inspected is not None, 'world_material_sample_missing')
             require(not inspected[2] and not inspected[4], 'original_texture_or_program_mismatch')
-            print('NATIVE_TOUCH_WORLD_PASS gestures=5 local_camera=true samples=3 look_stick=true yaw_changed=true visual_parity=false')
+            print('NATIVE_TOUCH_LOOK_PASS gestures=5 local_camera=true samples=3 yaw_changed=true',flush=True)
+            adb('shell','input',*trial.walk(b))
+        elif action[0] == 'walked':
+            print('NATIVE_TOUCH_WORLD_PASS gestures=6 local_camera=true samples=3 look_stick=true yaw_changed=true move_stick=true forward_relative_to_raft=true visual_parity=false')
             return
         else:
             if action[0] == 'swipe' and trial.phase == 'TURNED':

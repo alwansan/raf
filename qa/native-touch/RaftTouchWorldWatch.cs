@@ -102,6 +102,39 @@ namespace RaftAndroid.QA
         float yaw;
         bool stickMoved, turned;
 
+        OnScreenStick move;
+        Transform deck, walker;
+        Vector3 origin, forward;
+        bool walking, leftInput, walked;
+        int walkStart, released;
+
+        void StartWalk()
+        {
+            if (!turned || !deck || !walker || !playerCamera || !move || !move.isActiveAndEnabled) return;
+            // Reconstruct the initial position in the moving raft's frame each tick.
+            origin = deck.InverseTransformPoint(walker.position);
+            forward = deck.InverseTransformDirection(playerCamera.transform.forward);
+            forward.y = 0;
+            if (forward.sqrMagnitude < 0.1f) return;
+            forward.Normalize();
+            walkStart = renders;
+            walking = true;
+        }
+
+        void CheckWalk()
+        {
+            if (!walking || down != 6 || !move || !move.isActiveAndEnabled || !deck || !walker) return;
+            var stick = move.control as UnityEngine.InputSystem.Controls.StickControl;
+            if (stick == null || !(stick.device is Gamepad pad) || stick != pad.leftStick ||
+                !look || look.control != pad.rightStick) return;
+            if (up == 5 && stick.ReadValue().y > 0.25f) leftInput = true;
+            if (up == 6 && released == 0) released = Time.frameCount;
+            if (!leftInput || renders <= walkStart || (released != 0 && Time.frameCount-released > 5)) return;
+            Vector3 delta = walker.position - deck.TransformPoint(origin);
+            float advance = Vector3.Dot(delta,deck.TransformDirection(forward));
+            if (advance >= 0.15f && delta.sqrMagnitude < 9f) walked = true;
+        }
+
         void CheckLook()
         {
             if (!look || !look.isActiveAndEnabled || !playerCamera || down != 5 || turned) return;
@@ -182,7 +215,15 @@ namespace RaftAndroid.QA
                     return "LOOK";
                 }
             }
-            return turned && down == 5 && up == 5 && renders > dragStart+2 ? "TURNED" : "CONTROL";
+            if (turned && down == 5 && up == 5 && renders > dragStart+2) {
+                var overlay = GameObject.Find("RaftAndroidOptionalTouchGamepad");
+                if (overlay) foreach (var s in overlay.GetComponentsInChildren<OnScreenStick>()) {
+                    if (s.name != "Move" || s.controlPath != "<Gamepad>/leftStick" || !Hit(s,true,out x,out y)) continue;
+                    move = s;
+                    return "TURNED";
+                }
+            }
+            return walked && down == 6 && up == 6 && renders > walkStart+2 ? "WALKED" : "CONTROL";
         }
 
         void OnEnable() { Camera.onPostRender += Rendered; }
@@ -241,6 +282,9 @@ namespace RaftAndroid.QA
                 !player || !player.gameObject.activeInHierarchy || !object.Equals(Field(player,"isLocalPlayer"),true) ||
                 !raft || !raft.gameObject.activeInHierarchy || !water || !water.gameObject.activeInHierarchy ||
                 !cam || !cam.isActiveAndEnabled || cam.targetTexture != null) return "SPAWN";
+            if (down >= 5 && (cam != playerCamera || deck != raft || walker != player.transform)) return "SPAWN";
+            deck = raft;
+            walker = player.transform;
             if (cam != playerCamera) { playerCamera = cam; renders = 0; lastFrame = -1; }
             return renders >= 4 && Time.frameCount-lastFrame <= 2 ? Gameplay(out x,out y) : "CAMERA";
         }
@@ -252,6 +296,7 @@ namespace RaftAndroid.QA
             if (screen != null) {
                 if (screen.primaryTouch.press.wasPressedThisFrame) {
                     down++;
+                    if (down == 6) StartWalk();
                     if (down == 5 && look && playerCamera) {
                         yaw = playerCamera.transform.eulerAngles.y;
                         dragStart = renders;
@@ -260,11 +305,13 @@ namespace RaftAndroid.QA
                 if (screen.primaryTouch.press.wasReleasedThisFrame) up++;
             }
             CheckLook();
+            CheckWalk();
             if (Time.unscaledTime < next || !Application.isFocused) return;
             next = Time.unscaledTime + 1f;
             int x,y;
             var state = Observe(out x,out y);
             if (state == "LOADING" || state == "SPAWN" || state == "WAIT") {
+                move = null; walking = walked = leftInput = false;
                 playerCamera = null; renders = 0; lastFrame = -1; look = null; turned = stickMoved = false;
             }
             Debug.Log("RAFT_TRIAL " + token + " " + (++seq) + " " + state + " " + x + " " + y +
