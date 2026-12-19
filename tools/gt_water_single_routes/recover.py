@@ -64,6 +64,19 @@ def recover(tree, private, report, number):
         w.single_route(routes)
     layout,_=w.shaderlab_layout(parsed,passes,expected_property_count=len(parsed["m_PropInfo"]["m_Props"]),
                               allow_original_per_renderer_and_drawer=dual,allow_next23b_texture_hdr_flags=True)
+    body,proof=recover_pair(pairs,orphans,passes,programs,table,private,report)
+    # Unity 2021 DXC emitted an invalid image coordinate for simulation.
+    # Use Unity's default Vulkan compiler without changing the sampling code.
+    shader=remove_dxc(w.attach(layout,body).encode()).decode()
+    if dual:
+        shader = shader.replace("HLSLPROGRAM\n","HLSLPROGRAM\n#pragma multi_compile __ "+displacement.KEY+"\n",1)
+    w.verify_entrypoints(shader,private,routes=masks)
+    return shader,dict(entrypoints=2*len(masks[0]),**proof)
+
+def recover_pair(pairs,orphans,passes,programs,table,private,report):
+    """Translate one original pair including its own variant parameter overrides."""
+    w=wrapper
+    need(len(pairs)==1 and not orphans and len(programs)==2,"single_linked_pair")
     report["phase"]="translation"
     dirs={}
     for i,(key,item) in enumerate(programs.items()):
@@ -113,14 +126,8 @@ def recover(tree, private, report, number):
     need(joined["all_original_registers_linked"],"register_mismatch")
     need(w.interface(final[0],"inputs")==w.interface(mesh,"inputs"),"mesh_input_mismatch")
     need(w.interface(final[1],"outputs")==w.interface(bases[1],"outputs"),"fragment_output_mismatch")
-    # Unity 2021 DXC emitted an invalid image coordinate for simulation.
-    # Use Unity's default Vulkan compiler without changing the sampling code.
-    shader=remove_dxc(w.attach(layout,body).encode()).decode()
-    if dual:
-        shader = shader.replace("HLSLPROGRAM\n","HLSLPROGRAM\n#pragma multi_compile __ "+displacement.KEY+"\n",1)
-    w.verify_entrypoints(shader,private,routes=masks)
-    return shader,dict(entrypoints=2*len(masks[0]),offsets=offsets,linked=len(original_f),
-                       locations_preserved=joined["absolute_original_vulkan_locations_preserved"])
+    return body,dict(offsets=offsets,linked=len(original_f),
+                     locations_preserved=joined["absolute_original_vulkan_locations_preserved"])
 
 def build_one(tree, private, number):
     private.mkdir(mode=0o700)

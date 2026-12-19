@@ -42,7 +42,10 @@ def check_routes(parsed, pairs):
             raise ValueError('displacement_stage_metadata')
 
 
-def verify_bundle(path, name, decoder):
+def verify_bundle(path, name, decoder, *, keyword=KEY):
+    if not isinstance(keyword,str) or not keyword.isidentifier():
+        raise ValueError("invalid_bundle_keyword")
+    masks={frozenset(),frozenset([keyword])}
     import UnityPy
     tree, = [o.read_typetree() for o in UnityPy.load(str(path)).objects if o.type.name=='Shader']
     parsed=tree['m_ParsedForm']
@@ -52,7 +55,7 @@ def verify_bundle(path, name, decoder):
     if platform!=18:
         raise ValueError('displacement_platform')
     entries=records(segments)
-    verify_routes(parsed,entries,engine_routes=[MASKS],smolv_decoder=str(decoder),
+    verify_routes(parsed,entries,engine_routes=[masks],smolv_decoder=str(decoder),
                   expected_counts=(2,),strict_engine=True)
     p=parsed['m_SubShaders'][0]['m_Passes'][0]
     ids={row['m_BlobIndex'] for stage in ('progVertex','progFragment')
