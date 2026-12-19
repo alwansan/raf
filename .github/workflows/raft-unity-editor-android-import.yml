@@ -3964,6 +3964,135 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_landscape "$RUNNER_TEMP"
 
+      - name: Recover all twelve original programs; bounded FFT HLSLcc compiler-lowering control
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_fft_utilities_restore \
+            --original "$RUNNER_TEMP/gt-native-remaining-original/Raft_Data" \
+            --private "$RUNNER_TEMP/gt-fft-private" \
+            --compiler-control hlslcc \
+            --out "$RUNNER_TEMP/gt-fft-utilities-safe.json"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          from scripts.gt_fft_utilities_restore import STATUS
+          q=json.loads((Path(os.environ['RUNNER_TEMP'])/'gt-fft-utilities-safe.json').read_text())
+          assert q['status']==STATUS
+          assert q['candidate_shader_sha256']=='4d6e4815130daca16fdec13b4572f19c24c978e99787ba6f57658e4578759a69'
+          assert q['compiler_control']=='hlslcc'
+          assert q['compiler_control_only_dxc_pragma_removed'] is True
+          assert q['original_passes']==7 and q['original_keyword_pairs']==7
+          assert q['original_distinct_D3D11_programs']==12
+          assert q['named_ShaderLab_entrypoints_compiled']==14
+          assert q['Unity_import_proven'] is False and q['APK_OBB_XAPK_created'] is False
+          PY
+      - name: Stage isolated original-derived candidate and exact source receipt digest
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B - <<'PY'
+          import json,os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          q=json.loads((temp/'gt-fft-utilities-safe.json').read_text())
+          project=Path('gt-fft-utilities-unity')
+          for child in ('Assets/Editor','Packages','ProjectSettings'):
+              (project/child).mkdir(parents=True,exist_ok=False)
+          shutil.copyfile(temp/'gt-fft-private/fft-utilities-private.shader',project/'Assets/GTFFTUtilities.shader')
+          shutil.copyfile('android-port/Experiments/GT/Editor/FFTUtilitiesShaderValidation.cs',project/'Assets/Editor/FFTUtilitiesShaderValidation.cs')
+          shutil.copyfile(temp/'gt-fft-utilities-safe.json',project/'SourceReceipt.json')
+          (project/'CandidateCompiler.txt').write_text(q['compiler_control']+'\n')
+          (project/'CandidateSha256.txt').write_text(q['candidate_shader_sha256']+'\n')
+          (project/'Packages/manifest.json').write_text('{"dependencies":{}}\n')
+          (project/'ProjectSettings/ProjectVersion.txt').write_text('m_EditorVersion: 2021.3.45f2\n')
+          PY
+      - name: Compile isolated shader bundle in Unity Android Vulkan (NO APK)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: gt-fft-utilities-unity
+          targetPlatform: Android
+          buildMethod: RaftGT.FFTUtilitiesShaderValidation.Validate
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 12g
+          customParameters: -job-worker-count 2
+      - name: Independently decode all seven actual Vulkan vertex and fragment routes
+        run: |
+          set -euo pipefail
+          project="$GITHUB_WORKSPACE/gt-fft-utilities-unity"
+          smolv="$RUNNER_TEMP/gt-fft-smolv"
+          mkdir -p "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_verify_921_shader_bundle \
+            --bundle "$project/ProbeResults/Private/gt-fft-utilities" \
+            --source "$project/Assets/GTFFTUtilities.shader" \
+            --receipt "$project/ProbeResults/gt-fft-utilities-unity-safe.json" \
+            --fft-source-receipt "$RUNNER_TEMP/gt-fft-utilities-safe.json" \
+            --smolv-decoder "$smolv/decode" --fft-utilities \
+            --out "$RUNNER_TEMP/gt-fft-utilities-bundle-safe.json"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          source=json.loads((temp/'gt-fft-utilities-safe.json').read_text())
+          unity=json.loads(Path('gt-fft-utilities-unity/ProbeResults/gt-fft-utilities-unity-safe.json').read_text())
+          bundle=json.loads((temp/'gt-fft-utilities-bundle-safe.json').read_text())
+          assert unity['unityVersion']=='2021.3.45f2' and unity['errors']==0
+          assert unity['compilerControl']==source['compiler_control']=='hlslcc'
+          assert unity['passCount']==7 and unity['registeredKeywordVariants']==1
+          assert unity['privateBundleCompiled'] is True and unity['androidVulkanOnly'] is True
+          assert unity['gamePlayerBuilt'] is False and unity['devicePixelsProven'] is False
+          assert bundle['compiled_program_table_verified'] is True
+          assert bundle['vertex_and_fragment_entrypoints_verified'] is True
+          assert bundle['vertex_routes_by_pass']==bundle['fragment_routes_by_pass']==[1]*7
+          assert bundle['candidate_sha256']==unity['candidateSha256']==source['candidate_shader_sha256']
+          assert bundle['all_referenced_spirv_validated'] is True
+          assert bundle['original_source_receipt_contract_verified'] is True
+          assert bundle['bundle_sha256']==unity['bundleSha256']
+          assert bundle['bundle_bytes']==unity['bundleBytes']
+          assert bundle['unity_receipt_byte_commitments_verified'] is True
+          print('GT_FFT_UTILITIES_SEVEN_ACTUAL_VULKAN_VSFS_ROUTES_VERIFIED noAPK=true')
+          PY
+      - name: Install seven FFT Utilities passes at the trace-resolved original GUID and recheck water
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="$GITHUB_WORKSPACE/gt-fft-utilities-unity"
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_fft_utilities_original \
+            --original "$RUNNER_TEMP/gt-native-remaining-original/Raft_Data" \
+            --project "$RUNNER_TEMP/project/ExportedProject" \
+            --trace "$RUNNER_TEMP/private-export-lineage.json" \
+            --candidate "$project/Assets/GTFFTUtilities.shader" \
+            --source-receipt "$RUNNER_TEMP/gt-fft-utilities-safe.json" \
+            --unity-receipt "$project/ProbeResults/gt-fft-utilities-unity-safe.json" \
+            --bundle-receipt "$RUNNER_TEMP/gt-fft-utilities-bundle-safe.json" \
+            --bundle "$project/ProbeResults/Private/gt-fft-utilities" \
+            --smolv-decoder "$RUNNER_TEMP/gt-fft-smolv/decode" \
+            --backup "$RUNNER_TEMP/gt-fft-backup" --out "$RUNNER_TEMP/gt-fft-install-safe.json"
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import os
+          from scripts.verify_water_render_contract import inspect
+          from scripts.t3_audit_exported_material_programs import audit
+          project=Path(os.environ["RUNNER_TEMP"])/"project/ExportedProject"
+          fft=inspect(project)["shader_contracts"]["UltimateWater/Utilities/FFT Utilities"]
+          assert fft["contract_satisfied"] and fft["observed"]["subshader_pass_counts"]==[7]
+          assert audit(project)["counts"]["material_docs_using_dummy_Shader"]==0
+          print("GT_FFT_EXPORT seven_passes=true linked_dummy=0")
+          PY
+      - name: Discard isolated FFT bundle, translation and private backup
+        if: always()
+        run: |
+          sudo rm -rf -- "$GITHUB_WORKSPACE/gt-fft-utilities-unity" "$RUNNER_TEMP/gt-fft-private" "$RUNNER_TEMP/gt-fft-smolv" "$RUNNER_TEMP/gt-fft-backup"
+
       - name: Delete all pristine remaining shader source owners after post23 recovery
         if: always()
         shell: bash
@@ -4028,6 +4157,7 @@ jobs:
             ${{ runner.temp }}/gt-surfaces-postrestore-safe.json
             ${{ runner.temp }}/gt-lit-postrestore-safe.json
             ${{ runner.temp }}/gt-landscape-postrestore-safe.json
+            ${{ runner.temp }}/gt-fft-install-safe.json
             ${{ runner.temp }}/t3-native-material-shader-quality.json
             ${{ runner.temp }}/t5-native-material-texture-links.txt
             ${{ runner.temp }}/w1-native-water-contract-summary.json
