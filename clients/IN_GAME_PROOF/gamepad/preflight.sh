@@ -22,13 +22,43 @@ aapt package -M AndroidManifest.xml -I "$jar" -F probe.apk
 zip -q probe.apk classes.dex
 keytool -genkeypair -keystore test.jks -storepass android -keypass android -alias demo -keyalg RSA -dname CN=Test
 apksigner sign --ks test.jks --ks-pass pass:android probe.apk
-export ANDROID_SERIAL=emulator-5554
-printf 'no\n' | avdmanager create avd -n padqa -k "$image" --force >/dev/null
+export ANDROID_AVD_HOME="$RUNNER_TEMP/pad-avd"
+mkdir "$ANDROID_AVD_HOME"
+test -s "$sdk/system-images/android-30/google_apis/x86_64/system.img"
+adb start-server
+test "$(adb devices | awk 'NF && NR>1 {n++} END{print n+0}')" = 0
+emulator -version
+df -h "$RUNNER_TEMP"
+printf 'no\n' | avdmanager create avd -n padqa -k "$image" -p "$ANDROID_AVD_HOME/padqa.avd" --force
+emulator -list-avds | grep -Fx padqa
 emulator -avd padqa -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu lavapipe -accel on > emulator.log 2>&1 &
 emu=$!
-trap 'kill "$emu" || true' EXIT
-timeout 240 adb wait-for-device
-timeout 240 bash -c 'until [[ $(adb shell getprop sys.boot_completed | tr -d "\r") == 1 ]]; do sleep 2; done'
+cleanup() {
+    rc=$?
+    if (( rc != 0 )); then
+        tail -60 emulator.log
+        adb devices
+    fi
+    kill "$emu" 2>/dev/null || true
+}
+trap cleanup EXIT
+export ANDROID_SERIAL=emulator-5554
+booted=0
+for i in {1..100}; do
+    if [[ "$(timeout 8 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+        booted=1
+        break
+    fi
+    if ! kill -0 "$emu" 2>/dev/null; then
+        echo "::error::Android emulator terminated before boot"
+        exit 2
+    fi
+    sleep 4
+done
+test "$booted" = 1
+test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 30
+test "$(adb shell getprop ro.product.cpu.abi | tr -d '\r')" = x86_64
+echo "PADQA booted api=30 abi=x86_64"
 adb root
 timeout 30 adb wait-for-device
 adb shell id
@@ -43,4 +73,4 @@ adb logcat -d -s PADQA:I AndroidRuntime:E -v brief | tee pad.log
 test "$(grep -c 'EDGE ' pad.log)" = 4
 test "$(grep -c 'CLICK ' pad.log)" = 1
 grep -F 'CLICK count=1 focused=true edges=4 invalid=false' pad.log
-! grep -q 'invalid=true' pad.log
+if grep -q 'invalid=true' pad.log; then exit 1; fi
