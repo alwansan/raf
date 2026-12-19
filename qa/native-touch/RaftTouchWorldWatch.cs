@@ -5,6 +5,7 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.OnScreen;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -65,8 +66,14 @@ namespace RaftAndroid.QA
         bool Point(Selectable control, out int x, out int y)
         {
             x = y = 0;
+            return control && control.IsInteractable() && Hit(control, false, out x, out y);
+        }
+
+        bool Hit(Behaviour control, bool drag, out int x, out int y)
+        {
+            x = y = 0;
             var es = EventSystem.current;
-            if (!control || !control.isActiveAndEnabled || !control.IsInteractable() ||
+            if (!control || !control.isActiveAndEnabled ||
                 !es || !es.currentInputModule || !es.currentInputModule.isActiveAndEnabled) return false;
             var canvas = control.GetComponentInParent<Canvas>();
             var rect = control.transform as RectTransform;
@@ -82,11 +89,48 @@ namespace RaftAndroid.QA
                 hits.Clear();
                 es.RaycastAll(new PointerEventData(es) { position = new Vector2(px+dx, py+dy) }, hits);
                 if (hits.Count == 0 || !hits[0].gameObject ||
-                    ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != control.gameObject)
+                    (drag ? ExecuteEvents.GetEventHandler<IDragHandler>(hits[0].gameObject) :
+                            ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)) != control.gameObject)
                     return false;
             }
             x = px; y = Screen.height - 1 - py;
             return true;
+        }
+
+        OnScreenStick look;
+        int dragStart, dragEnd;
+        float yaw;
+        bool stickMoved, turned;
+
+        void CheckLook()
+        {
+            if (!look || !look.isActiveAndEnabled || !playerCamera || down != 5 || turned) return;
+            var stick = look.control as UnityEngine.InputSystem.Controls.StickControl;
+            if (stick == null || !(stick.device is Gamepad) || stick != ((Gamepad)stick.device).rightStick) return;
+            if (up == 4 && stick.ReadValue().x < -0.25f) stickMoved = true;
+            if (up == 5 && dragEnd == 0) dragEnd = Time.frameCount;
+            if (stickMoved && renders > dragStart && (dragEnd == 0 || Time.frameCount - dragEnd <= 4) &&
+                Mathf.Abs(Mathf.DeltaAngle(yaw, playerCamera.transform.eulerAngles.y)) >= 3f) turned = true;
+        }
+
+        string Gameplay(out int x, out int y)
+        {
+            x = y = 0;
+            if (down == 3 && up == 3) {
+                var button = GameObject.Find("RaftAndroidTouchPanel");
+                if (button) foreach (var b in button.GetComponentsInChildren<Button>())
+                    if (b.name == "Show Xbox" && Point(b,out x,out y)) break;
+                return "PLAYABLE";
+            }
+            if (down == 4 && up == 4) {
+                var overlay = GameObject.Find("RaftAndroidOptionalTouchGamepad");
+                if (overlay) foreach (var s in overlay.GetComponentsInChildren<OnScreenStick>()) {
+                    if (s.name != "Look" || s.controlPath != "<Gamepad>/rightStick" || !Hit(s,true,out x,out y)) continue;
+                    look = s;
+                    return "LOOK";
+                }
+            }
+            return turned && down == 5 && up == 5 && renders > dragStart+2 ? "TURNED" : "CONTROL";
         }
 
         void OnEnable() { Camera.onPostRender += Rendered; }
@@ -146,7 +190,7 @@ namespace RaftAndroid.QA
                 !raft || !raft.gameObject.activeInHierarchy || !water || !water.gameObject.activeInHierarchy ||
                 !cam || !cam.isActiveAndEnabled || cam.targetTexture != null) return "SPAWN";
             if (cam != playerCamera) { playerCamera = cam; renders = 0; lastFrame = -1; }
-            return renders >= 4 && Time.frameCount-lastFrame <= 2 ? "PLAYABLE" : "CAMERA";
+            return renders >= 4 && Time.frameCount-lastFrame <= 2 ? Gameplay(out x,out y) : "CAMERA";
         }
 
         void Update()
@@ -154,14 +198,23 @@ namespace RaftAndroid.QA
             if (seq >= 1800) { enabled = false; return; }
             var screen = Touchscreen.current;
             if (screen != null) {
-                if (screen.primaryTouch.press.wasPressedThisFrame) down++;
+                if (screen.primaryTouch.press.wasPressedThisFrame) {
+                    down++;
+                    if (down == 5 && look && playerCamera) {
+                        yaw = playerCamera.transform.eulerAngles.y;
+                        dragStart = renders;
+                    }
+                }
                 if (screen.primaryTouch.press.wasReleasedThisFrame) up++;
             }
+            CheckLook();
             if (Time.unscaledTime < next || !Application.isFocused) return;
             next = Time.unscaledTime + 1f;
             int x,y;
             var state = Observe(out x,out y);
-            if (state != "PLAYABLE" && state != "CAMERA") { playerCamera = null; renders = 0; lastFrame = -1; }
+            if (state == "LOADING" || state == "SPAWN" || state == "WAIT") {
+                playerCamera = null; renders = 0; lastFrame = -1; look = null; turned = stickMoved = false;
+            }
             Debug.Log("RAFT_TRIAL " + token + " " + (++seq) + " " + state + " " + x + " " + y +
                 " " + Screen.width + " " + Screen.height + " " + down + " " + up + " " + renders);
         }

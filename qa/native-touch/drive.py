@@ -69,6 +69,20 @@ class Trial:
             self.finished = True
             self.last = b.seq
             return ('keyevent','KEYCODE_ENTER')
+        if self.phase in ('SHOW','LOOK','TURNED') and b.state == ('PLAYABLE' if self.phase == 'SHOW' else self.phase):
+            require(self.frames < a.frames < b.frames, 'camera_stalled')
+            if self.phase == 'TURNED':
+                require(self.edges == 5, 'turn_edges')
+                return ('confirmed',)
+            if (a.x,a.y) != (b.x,b.y) or not (2 <= b.x < b.w-2 and 2 <= b.y < b.h-2):
+                return None
+            self.last,self.frames = b.seq,b.frames
+            self.edges += 1
+            if self.phase == 'SHOW':
+                self.phase = 'LOOK'
+                return ('swipe',b.x,b.y,b.x,b.y,260)
+            self.phase = 'TURNED'
+            return ('swipe',b.x,b.y,max(3,b.x-b.w//7),b.y,1400)
         if self.phase == 'WORLD' and b.state == 'PLAYABLE':
             require(self.typed and self.edges == 3 and self.frames < a.frames < b.frames and
                     a.frames >= 4, 'camera')
@@ -126,8 +140,12 @@ def run():
             captures.append(frame)
             if len(captures) == 3:
                 check_frames(captures)
-                print('NATIVE_TOUCH_WORLD_PASS gestures=3 local_camera=true samples=3 visual_parity=false')
-                return
+                trial.phase = 'SHOW'
+                print('NATIVE_TOUCH_CAMERA_FRAMES samples=3',flush=True)
+        elif action[0] == 'confirmed':
+            check_frames([captures[-1],frame,frame])
+            print('NATIVE_TOUCH_WORLD_PASS gestures=5 local_camera=true samples=3 look_stick=true yaw_changed=true visual_parity=false')
+            return
         else:
             adb('shell','input',*action)
     raise RuntimeError('timeout_'+trial.phase)
