@@ -1,4 +1,4 @@
-name: RAFT unpaired Android native screen button and dual sticks after paired Touch control
+name: RAFT native UI and continuous forward hold after lifting Look on Android
 on:
   push:
     branches: [experiment/raft-in-game-proof]

@@ -88,7 +88,9 @@ public final class SourceInstrumentation extends Instrumentation {
                 SystemClock.sleep(400);
                 send(262,2,x,y-dy,rx-dx,ry);
                 send(2,1,x,y-dy,rx,ry);
-                SystemClock.sleep(450);
+                // Hold the first pointer stationary across slow translated frames.
+                // No extra drag may restore the Move value during this interval.
+                SystemClock.sleep(2000);
                 send(1,1,x,y-dy,rx,ry);
                 down=up=true;
             } else {

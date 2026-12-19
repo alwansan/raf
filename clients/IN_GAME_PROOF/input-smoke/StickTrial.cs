@@ -44,7 +44,9 @@ public sealed class StickTrial : MonoBehaviour {
         }
         return binding.Point.bindings[2].groups=="Fixture" && binding.Click.bindings[2].groups=="Fixture" ? "OK" : "GROUP";
     }
-    int overlap, held, released;
+    int overlap, held, released, oneFingerFrames;
+    bool interrupted;
+    float firstHeld;
     void Start() {
         started=Time.realtimeSinceStartup;
         overlay=gameObject.AddComponent<AndroidTouchGamepadOverlay>();
@@ -73,15 +75,37 @@ public sealed class StickTrial : MonoBehaviour {
                 foreach(var t in Touchscreen.current.touches)if(t.press.isPressed)fingers++;
             bool forward=move.y>0.45f && Mathf.Abs(move.x)<0.15f;
             bool turn=look.x< -0.45f && Mathf.Abs(look.y)<0.15f;
-            if(fingers==2)WaitFor(forward?(turn?"BOTH_ACTIVE":"MOVE_ONLY"):(turn?"LOOK_ONLY":"NEITHER"));
-            if(fingers==2 && forward && turn) {
-                if(++overlap==2){together=true;Debug.Log("RAFT_STICKS BOTH");}
+            bool centered=look.magnitude<0.05f;
+            if(fingers==2) {
+                WaitFor(forward?(turn?"BOTH_ACTIVE":"MOVE_ONLY"):(turn?"LOOK_ONLY":"NEITHER"));
+                if(!together) {
+                    overlap=forward && turn?overlap+1:0;
+                    if(overlap==2){together=true;Debug.Log("RAFT_STICKS BOTH");}
+                }
             }
-            if(together && fingers==1 && forward && look.magnitude<0.05f) {
-                if(++held==2){single=true;Debug.Log("RAFT_STICKS LEFT_HELD");}
+            if(!together)return;
+            if(fingers==1) {
+                oneFingerFrames++;
+                WaitFor(forward?(centered?"MOVE_HELD":"LOOK_PENDING"):
+                    (centered?"MOVE_LOST":"BOTH_DRIFT"));
+                if(!forward || (held>0 && !centered)) {
+                    interrupted=true;
+                    Debug.Log("RAFT_STICKS INTERRUPTED");
+                    Fail();return;
+                }
+                if(centered) {
+                    if(held++==0)firstHeld=Time.realtimeSinceStartup;
+                    if(!single && held>=2 && Time.realtimeSinceStartup-firstHeld>=0.25f) {
+                        single=true;
+                        Debug.Log("RAFT_STICKS LEFT_HELD");
+                    }
+                }
             }
-            if(fingers==0 && together && single && move.magnitude<0.05f && look.magnitude<0.05f) {
-                if(++released==3){Debug.Log(bindingLost?"RAFT_STICKS BINDING_FAILED":"RAFT_STICKS BOTH_RELEASED");stage++;}
+            if(fingers==0) {
+                if(released==0)WaitFor("LIFT_FRAMES "+oneFingerFrames+" "+held);
+                if(!single || interrupted){Fail();return;}
+                released=move.magnitude<0.05f && centered?released+1:0;
+                if(released==3){Debug.Log(bindingLost?"RAFT_STICKS BINDING_FAILED":"RAFT_STICKS BOTH_RELEASED");stage++;}
             }
             return;
         }
