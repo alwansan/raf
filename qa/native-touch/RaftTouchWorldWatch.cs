@@ -1,0 +1,169 @@
+// Passive observation for a clean emulator trial. No Unity event dispatch or scene manipulation.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace RaftAndroid.QA
+{
+    public sealed class RaftTouchWorldWatch : MonoBehaviour
+    {
+        string token;
+        int seq, down, up, renders, lastFrame = -1;
+        float next;
+        Camera playerCamera;
+        Component box;
+        readonly List<RaycastResult> hits = new List<RaycastResult>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            if (Application.platform != RuntimePlatform.Android ||
+                SystemInfo.graphicsDeviceType != GraphicsDeviceType.Vulkan) return;
+            string id;
+            try {
+                using (var unity = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var activity = unity.GetStatic<AndroidJavaObject>("currentActivity"))
+                using (var intent = activity.Call<AndroidJavaObject>("getIntent"))
+                    id = intent.Call<string>("getStringExtra", "raftQaTrial");
+            } catch (Exception) { return; }
+            if (String.IsNullOrEmpty(id) || id.Length != 16 ||
+                !System.Text.RegularExpressions.Regex.IsMatch(id, "^[a-f0-9]{16}$")) return;
+            var root = new GameObject("QA touch witness");
+            DontDestroyOnLoad(root);
+            root.AddComponent<RaftTouchWorldWatch>().token = id;
+        }
+
+        static object Field(Component c, string name)
+        {
+            if (!c || c.GetType().Assembly.GetName().Name != "Assembly-CSharp") return null;
+            var f = c.GetType().GetField(name, BindingFlags.Public | BindingFlags.NonPublic |
+                BindingFlags.Instance | BindingFlags.Static);
+            return f == null ? null : f.GetValue(c);
+        }
+
+        static Component One(string name)
+        {
+            var type = Type.GetType(name + ", Assembly-CSharp");
+            if (type == null || !typeof(Component).IsAssignableFrom(type)) return null;
+            var found = UnityEngine.Object.FindObjectsOfType(type);
+            return found.Length == 1 ? found[0] as Component : null;
+        }
+
+        static bool Bound(Button b, Component receiver, string method)
+        {
+            return b && receiver && b.onClick.GetPersistentEventCount() == 1 &&
+                b.onClick.GetPersistentTarget(0) == receiver && b.onClick.GetPersistentMethodName(0) == method &&
+                b.onClick.GetPersistentListenerState(0) != UnityEngine.Events.UnityEventCallState.Off;
+        }
+
+        bool Point(Selectable control, out int x, out int y)
+        {
+            x = y = 0;
+            var es = EventSystem.current;
+            if (!control || !control.isActiveAndEnabled || !control.IsInteractable() ||
+                !es || !es.currentInputModule || !es.currentInputModule.isActiveAndEnabled) return false;
+            var canvas = control.GetComponentInParent<Canvas>();
+            var rect = control.transform as RectTransform;
+            if (!canvas || !rect || !canvas.rootCanvas || canvas.rootCanvas.targetDisplay != 0) return false;
+            canvas = canvas.rootCanvas;
+            Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            if (canvas.renderMode != RenderMode.ScreenSpaceOverlay && (!cam || !cam.isActiveAndEnabled)) return false;
+            var p = RectTransformUtility.WorldToScreenPoint(cam, rect.TransformPoint(rect.rect.center));
+            if (!(p.x >= 3 && p.x < Screen.width-3 && p.y >= 3 && p.y < Screen.height-3)) return false;
+            int px = Mathf.FloorToInt(p.x), py = Mathf.FloorToInt(p.y);
+            for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 2; dy++) {
+                hits.Clear();
+                es.RaycastAll(new PointerEventData(es) { position = new Vector2(px+dx, py+dy) }, hits);
+                if (hits.Count == 0 || !hits[0].gameObject ||
+                    ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != control.gameObject)
+                    return false;
+            }
+            x = px; y = Screen.height - 1 - py;
+            return true;
+        }
+
+        void OnEnable() { Camera.onPostRender += Rendered; }
+        void OnDisable() { Camera.onPostRender -= Rendered; }
+        void Rendered(Camera cam)
+        {
+            if (playerCamera && playerCamera == cam && Time.frameCount != lastFrame) {
+                renders++; lastFrame = Time.frameCount;
+            }
+        }
+
+        string Observe(out int x, out int y)
+        {
+            x = y = 0;
+            var scene = SceneManager.GetActiveScene();
+            if (!scene.isLoaded || scene.buildIndex < 0) return "WAIT";
+            if (scene.buildIndex == 0) {
+                if (!box || !box.gameObject.activeInHierarchy) {
+                    box = One("NewGameBox");
+                    if (!box) {
+                        var menu = One("StartMenuScreen");
+                        Button target = null;
+                        foreach (var b in UnityEngine.Object.FindObjectsOfType<Button>()) {
+                            if (b.name != "New Game" || !Bound(b,menu,"ShowBox")) continue;
+                            if (target) return "AMBIGUOUS";
+                            target = b;
+                        }
+                        return Point(target,out x,out y) ? "OPEN" : "WAIT";
+                    }
+                }
+                var input = Field(box,"inputfield_GameName") as InputField;
+                var create = Field(box,"createGameButton") as Button;
+                if (!input || !Bound(create,box,"Button_CreateNewGame")) return "WAIT";
+                if (input.text.Length == 0)
+                    return input.isFocused ? "TYPE" : Point(input,out x,out y) ? "NAME" : "WAIT";
+                if (input.text != "RaftProof") return "EDITING";
+                if (input.isFocused) return "FINISH";
+                if (!object.Equals(Field(box,"multiplayerAllowed"),false)) return "ONLINE";
+                return Point(create,out x,out y) ? "CREATE" : "WAIT";
+            }
+            var net = One("Raft_Network");
+            var manager = One("GameManager");
+            var loader = Field(net,"loadSceneManager") as Component;
+            var load = Field(loader,"loadPanel") as GameObject;
+            var wait = Field(loader,"waitPanel") as GameObject;
+            if (!object.Equals(Field(loader,"IsGameSceneLoaded"),true) ||
+                !object.Equals(Field(loader,"IsLoadingScene"),false) ||
+                !object.Equals(Field(loader,"IsLoadingLobbyScene"),false) ||
+                !load || load.activeInHierarchy || !wait || wait.activeInHierarchy) return "LOADING";
+            var player = Field(net,"localPlayer") as Component;
+            var raft = Field(manager,"raftTransform") as Transform;
+            var water = Field(manager,"water") as Component;
+            var cam = Field(player,"camera") as Camera;
+            if (!object.Equals(Field(net,"isHost"),true) || !object.Equals(Field(manager,"IsInNewGame"),true) ||
+                !object.Equals(Field(net,"gameManagerStartCalled"),true) ||
+                !player || !player.gameObject.activeInHierarchy || !object.Equals(Field(player,"isLocalPlayer"),true) ||
+                !raft || !raft.gameObject.activeInHierarchy || !water || !water.gameObject.activeInHierarchy ||
+                !cam || !cam.isActiveAndEnabled || cam.targetTexture != null) return "SPAWN";
+            if (cam != playerCamera) { playerCamera = cam; renders = 0; lastFrame = -1; }
+            return renders >= 4 && Time.frameCount-lastFrame <= 2 ? "PLAYABLE" : "CAMERA";
+        }
+
+        void Update()
+        {
+            if (seq >= 1800) { enabled = false; return; }
+            var screen = Touchscreen.current;
+            if (screen != null) {
+                if (screen.primaryTouch.press.wasPressedThisFrame) down++;
+                if (screen.primaryTouch.press.wasReleasedThisFrame) up++;
+            }
+            if (Time.unscaledTime < next || !Application.isFocused) return;
+            next = Time.unscaledTime + 1f;
+            int x,y;
+            var state = Observe(out x,out y);
+            if (state != "PLAYABLE" && state != "CAMERA") { playerCamera = null; renders = 0; lastFrame = -1; }
+            Debug.Log("RAFT_TRIAL " + token + " " + (++seq) + " " + state + " " + x + " " + y +
+                " " + Screen.width + " " + Screen.height + " " + down + " " + up + " " + renders);
+        }
+    }
+}

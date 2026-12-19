@@ -1,0 +1,35 @@
+name: Compile Android touch world observer against original Unity interfaces
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - qa/native-touch/**
+      - .github/workflows/raft-native-touch-observer.yml
+permissions:
+  contents: read
+jobs:
+  observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            qa/native-touch
+            Raft/Raft_Data/Managed
+      - name: Compile passive observer with real game Unity and InputSystem APIs
+        run: |
+          set -euo pipefail
+          sdk=$(dotnet --list-sdks | tail -1)
+          csc="$(cut -d '[' -f2 <<< "$sdk" | tr -d ']')/$(cut -d ' ' -f1 <<< "$sdk")/Roslyn/bincore/csc.dll"
+          refs=()
+          for name in mscorlib netstandard System System.Core UnityEngine.CoreModule UnityEngine.AndroidJNIModule UnityEngine.UIModule UnityEngine.UI Unity.InputSystem UnityEngine.TextRenderingModule UnityEngine.InputLegacyModule; do
+            file="Raft/Raft_Data/Managed/$name.dll"
+            test -s "$file"
+            refs+=("-reference:$file")
+          done
+          dotnet "$csc" -nologo -nostdlib -langversion:9 -target:library -out:"$RUNNER_TEMP/observer.dll" "${refs[@]}" qa/native-touch/RaftTouchWorldWatch.cs
+          test -s "$RUNNER_TEMP/observer.dll"
+          echo OBSERVER_API_COMPILE_PASS
