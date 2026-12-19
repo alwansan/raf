@@ -12,7 +12,7 @@ class DiagnosticTests(unittest.TestCase):
             record('water','active_shader_passes','sceneIndex=1; depth=6; fft=7; foam=unsupported; blur=hidden'),
             record('render','scene_shader_snapshot','scene=private; material_slots=172; internal_error_shaders=1'),
             record('unity','Error','Invalid pass number (3) for Graphics.Blit'),
-            record('unity','Log','RAFT_TOUCH_BINDING scene=1 state=ARMED\\nstack'),
+            record('unity','Log','RAFT_TOUCH_BINDING scene=1 state=ARMED\nstack'),
             record('unity','Error','Shader error','stale'),'{'], 's')
         self.assertEqual(rows,['active_shader_passes sceneIndex=1 depth=6 fft=7 foam=unsupported',
                                 'scene_shader_snapshot material_slots=172 internal_error_shaders=1'])
@@ -62,7 +62,7 @@ class TrialTests(unittest.TestCase):
     def test_log_binding(self):
         line='RAFT_TRIAL ab 1 OPEN 640 300 1280 720 0 0 0'
         self.assertEqual(samples(line,'ab')[0].x,640)
-        for bad in [line.replace('ab','xx'),line.replace('OPEN','ONLINE'),line+'\\n'+line]:
+        for bad in [line.replace('ab','xx'),line.replace('OPEN','ONLINE'),line+'\n'+line]:
             with self.assertRaises(RuntimeError):
                 samples(bad,'ab')
 
