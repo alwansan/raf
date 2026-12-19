@@ -1,4 +1,4 @@
-name: RAFT active Touch scheme switch and return after NoInput on Unity Android
+name: RAFT Unity real tap under Touch-only binding mask after UI reactivation
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -179,6 +179,25 @@ jobs:
                           match=re.search(r"RAFT_CYCLE [a-zA-Z0-9= ]{1,160}|RAFT_TOUCH_BINDING scene=-?[0-9]+ state=[A-Z_]{1,60}",row)
                           if match:print(match[0],flush=True)
           '''+anchor)
+          # Only the touch process requests the final Touch mask, before launch.
+          launcher=driver.resolve().parents[2]/'receiver-compiler-fixture/guest_launch_receipt.py'
+          original=launcher.read_text()
+          marker='"-n",expected,timeout=45'
+          assert original.count(marker)==1
+          modified=original.replace(marker,'"-n",expected,"--ez","qaTouchMask",os.environ.get("RAFT_QA_TOUCH_MASK","false"),timeout=45')
+          compile(modified,str(launcher),'exec')
+          launcher.write_text(modified)
+          marker='launch=subprocess.run([sys.executable,'
+          assert updated.count(marker)==1
+          updated=updated.replace(marker,'os.environ["RAFT_QA_TOUCH_MASK"]="true" if case=="touch" else "false"'+chr(10)+'    '+marker)
+          marker='    final["binding_scope"]=scope_proof(logs,run,live)'
+          assert updated.count(marker)==1
+          updated=updated.replace(marker,marker+'''
+              if case=="touch":
+                  proof="RAFT_MASK_BUTTON run="+run+" touch_only=true"
+                  hits=[m for line in logs.splitlines() if (m:=LINE.fullmatch(line)) and int(m[1])==live and m[2].strip()=="Unity" and m[3].strip()==proof]
+                  final["touch_only_button"]=len(hits)==1
+                  print("RAFT_MASK_BUTTON_COUNT",len(hits),flush=True)''')
           compile(updated,str(driver),'exec')
           driver.write_text(updated)
           text=guest.read_text()
@@ -308,6 +327,36 @@ jobs:
                                   noInput.Enable();
                                   disabledAt=Time.realtimeSinceStartup;
                                   continuityStage=20;return;''')
+          change('int continuityStage;', '''int continuityStage;
+                  bool touchOnly;
+                  string ExpectedMask { get { return touchOnly ? "Touch" : "Fixture"; } }''')
+          change('user.controlScheme.Value.bindingGroup!="Fixture"','user.controlScheme.Value.bindingGroup!=ExpectedMask')
+          change('asset.bindingMask.Value.groups!="Fixture"','asset.bindingMask.Value.groups!=ExpectedMask')
+          change('if(continuityStage>=21 && continuityStage<=23)','if(continuityStage>=21 && continuityStage<=24)')
+          change('string expectedGroup=continuityStage==22?', 'string expectedGroup=(continuityStage==22||continuityStage==24)?')
+          change('if(continuityStage==22)','if(continuityStage==22||continuityStage==24)')
+          change('if(continuityStage<23)','if(continuityStage<23||continuityStage==24)')
+          change('user.ActivateControlScheme(continuityStage==21?', '''if(continuityStage==24){continuityStage=25;return;}
+                                      user.ActivateControlScheme(continuityStage==21?''')
+          change('observer=new RaftProofInputSystemTraffic(system,module);','''if(continuityStage==4)
+                              {
+                                  using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                                  using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))
+                                  using(var intent=activity.Call<AndroidJavaObject>("getIntent"))
+                                      touchOnly=intent.Call<bool>("getBooleanExtra","qaTouchMask",false);
+                                  if(touchOnly)
+                                  {
+                                      priorBinding=repair;
+                                      user.ActivateControlScheme("Touch");
+                                      continuityStage=24;
+                                      return;
+                                  }
+                              }
+                              observer=new RaftProofInputSystemTraffic(system,module);''')
+          change('proofReported=true;', '''if(touchOnly && ScopeValid() && point.controls.Count==0 && click.controls.Count==0 &&
+                                     repair.Point.bindings[2].groups=="Touch" && repair.Click.bindings[2].groups=="Touch")
+                                      Debug.Log("RAFT_MASK_BUTTON run="+runId+" touch_only=true");
+                                  proofReported=true;''')
           path.write_text(source)
           print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
           PY
@@ -439,8 +488,8 @@ jobs:
               assert r['binding_scope']['scope_admitted'] and r['binding_scope']['malformed']==0
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
-                  assert r['binding_scope']['proof_admitted']
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+                  assert r['binding_scope']['proof_admitted'] and r['touch_only_button']
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()
