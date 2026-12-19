@@ -11,7 +11,7 @@ def main():
     assert RUN.fullmatch(run) and os.environ['ANDROID_SERIAL']=='emulator-5554'
     assert adb('shell','getprop','ro.kernel.qemu').strip()=='1'
     previous = json.loads((root/'binding-comparison.json').read_text())
-    assert previous['run_id']==run and previous['touch_repair_fixture_pass']
+    assert previous['run_id']==run and previous['touch_case_pass'] and previous['same_installed_bytes'] and previous['distinct_processes']
     assert installed(PKG,Path('proof-native-private/builds/TouchFixture.apk'),
                      temp/'mouse-installed.apk')==previous['apk_sha256']
     adb('shell','am','force-stop',PKG)
@@ -40,11 +40,12 @@ def main():
                 break
         else:raise RuntimeError('registered_mouse_not_ready')
         assert pid()==live and focus()
-        adb('shell','/data/local/tmp/raft-mouse')
-        time.sleep(5)
-        assert pid()==live and focus()
-        logs=adb('logcat','-d','-v','threadtime')
-        report=classify(parse(logs,run,live),before,'mouse')
+        from held_mouse import registered_mouse
+        with registered_mouse(adb):
+            time.sleep(5)
+            assert pid()==live and focus()
+            logs=adb('logcat','-d','-v','threadtime')
+            report=classify(parse(logs,run,live),before,'mouse')
         report.update(run_id=run,registered_mouse=True,synthetic_source=True,
                       scope_admitted=scope_proof(logs,run,live)['scope_admitted'])
         report['case_pass']=all(report[k] for k in ('scope_admitted','observation_admitted',
