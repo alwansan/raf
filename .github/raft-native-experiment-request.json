@@ -1,5 +1,5 @@
 {
-  "request_id": "post35-scene-providers-50471360854",
-  "reason": "Repair missing original level0 through level5 providers in step 54. Verify both shader batches on the same full export without publication.",
-  "requested_from_sha": "2ba864c4a41dac383e578d26f84f33eb71766067"
+  "request_id": "post60-landscape-zero-linked-dummy-8ccbc5894f",
+  "reason": "Run all five authenticated shader batches and same-export landscape joins. Require zero linked dummy shaders before the private Android build. No publication.",
+  "requested_from_sha": "8ccbc5894fdbc542f7b84ea984c2fa44deef2f8b"
 }
