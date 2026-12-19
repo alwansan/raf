@@ -56,6 +56,27 @@ def share_matrix(body,index):
     return common+batch.isolated.isolated_body(vs.replace(decl,""),fs.replace(decl,""))
 
 
+def compact_graph_reads(code):
+    # The translator emits a switch per DXBC register. Compress only the
+    # 512 scalar array elements after proving all 2048 lanes individually.
+    # The final y lane is a real field, not anonymous padding.
+    cases=[]
+    for i in range(512):
+        y="GraphValues_Length" if i==511 else "0.0"
+        cases.append("case %d: return float4(GraphValues[%d], %s, 0.0, 0.0);"%(i+8,i,y))
+    old="\n".join(cases)
+    start="switch (index) {"
+    need(code.count(start)==1 and code.count(old)==1,"array_read_shape")
+    compact="""if (index >= 8u && index < 520u) {
+    return float4(GraphValues[index-8u], index==519u ? GraphValues_Length : 0.0, 0.0, 0.0);
+}
+"""
+    result=code.replace(old,"").replace(start,compact+start)
+    need(result.count("GraphValues[index-8u]")==1 and
+         result.replace(compact,"")==code.replace(old,""),"array_read_replay")
+    return result
+
+
 def split_array(code,buffers):
     # D3D packs the length at c519.y, within the final scalar-array stride.
     # Vulkan forbids any member in that stride. Give the original array a
@@ -108,7 +129,9 @@ def graph_bind(pairs,orphans,passes,table,private,dirs):
             verify_named_constant_buffers(bound,1,buffers)
             verify_vertex_inputs(bound,folder)
         else:
-            code=w.rebind_constant_buffers((bound/"resource-bound.hlsl").read_text(),buffers)
+            code=w.rebind_constant_buffers((bound/"resource-bound.hlsl").read_text(),buffers,
+                                            original_array_padding_zero=True)
+            code=compact_graph_reads(code)
             target=bound/"named-constant-buffers.hlsl"
             target.write_text(split_array(code,buffers))
             spv=target.with_suffix(".spv")
