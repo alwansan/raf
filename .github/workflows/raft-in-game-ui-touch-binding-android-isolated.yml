@@ -259,16 +259,15 @@ jobs:
                                   if(ReferenceEquals(priorBinding,repair) || !repair.Valid || !IsPaired(fixtureTouch) ||
                                      repair.originalEnabledActions!=25 || repair.pairedTouchDevices<1 || noInput.enabled)
                                   {Fail();return;}
-                                  QueueOther(true);continuityStage=3;return;
+                                  QueueOther(true); continuityStage=3; return;
                               }
                               if(continuityStage==0){QueueOther(true);continuityStage=1;return;}''')
-          change('QueueOther(true);continuityStage=3;return;\n                    }','''priorBinding=repair;
+          change('QueueOther(true);continuityStage=3;return;','''priorBinding=repair;
                                   module.enabled=false;
                                   point.actionMap.Disable();
                                   noInput.Enable();
                                   disabledAt=Time.realtimeSinceStartup;
-                                  continuityStage=20;return;
-                              }''')
+                                  continuityStage=20;return;''')
           path.write_text(source)
           print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
           PY
