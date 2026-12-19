@@ -1,5 +1,5 @@
 {
-  "request_id": "post60-landscape-zero-linked-dummy-8ccbc5894f",
-  "reason": "Run all five authenticated shader batches and same-export landscape joins. Require zero linked dummy shaders before the private Android build. No publication.",
-  "requested_from_sha": "8ccbc5894fdbc542f7b84ea984c2fa44deef2f8b"
+  "request_id": "post60-chain-c9f2c3a91d",
+  "reason": "Validate corrected post40 receipt chain and final same-export material joins in the serialized private build.",
+  "requested_from_sha": "c9f2c3a91d7fd34644f3d64b7891a11813c20260"
 }
