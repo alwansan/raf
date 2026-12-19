@@ -73,7 +73,7 @@ def recover(tree, private, report, number):
     w.verify_entrypoints(shader,private,routes=masks)
     return shader,dict(entrypoints=2*len(masks[0]),**proof)
 
-def recover_pair(pairs,orphans,passes,programs,table,private,report):
+def recover_pair(pairs,orphans,passes,programs,table,private,report,*,bind_pair=wrapper.stage_parameter_records):
     """Translate one original pair including its own variant parameter overrides."""
     w=wrapper
     need(len(pairs)==1 and not orphans and len(programs)==2,"single_linked_pair")
@@ -86,7 +86,7 @@ def recover_pair(pairs,orphans,passes,programs,table,private,report):
         q=w.translate(item["source_code"],item["stage"],folder)
         need(all(q[k] for k in ("vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid")),"translation")
     report["phase"]="bindings"
-    w.stage_parameter_records(pairs,orphans,passes,table,private,dirs)
+    bind_pair(pairs,orphans,passes,table,private,dirs)
     named=json.loads((private/"original-private-parameter-records.json").read_text())["stage_records"]
     need([row["stage"] for row in named]==[1,0],"stage_order")
     layouts=[r["source_constant_buffer_layouts"] for r in named]

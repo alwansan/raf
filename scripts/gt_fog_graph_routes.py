@@ -1,5 +1,6 @@
 """Replay each forward route independently, including its source parameter blob."""
 import hashlib
+import re
 import json
 import sys
 from pathlib import Path
@@ -45,6 +46,81 @@ def plan(data, number):
     return parsed["m_Name"],layout,masks,pairs,passes,programs,table
 
 
+def share_matrix(body,index):
+    # The exact two fog variants use byte offsets 608 and 624 respectively.
+    decl="column_major float4x4 _Azure_UpMatrix : packoffset(c%d.x);"%(38+index)
+    vs,fs=batch.linkage.split_body(body)
+    need(all(stage.count(decl)==1 and stage.count("_Azure_UpMatrix")>1 for stage in (vs,fs)),
+         "fog_matrix_declarations")
+    common="cbuffer GTSharedFogMatrix {\n"+decl+"\n};\n"
+    return common+batch.isolated.isolated_body(vs.replace(decl,""),fs.replace(decl,""))
+
+
+def split_array(code,buffers):
+    # D3D packs the length at c519.y, within the final scalar-array stride.
+    # Vulkan forbids any member in that stride. Give the original array a
+    # separate named block; retain all read expressions and original offsets.
+    original,=buffers
+    array,=[m for m in original["members"] if m["name"]=="GraphValues"]
+    length,=[m for m in original["members"] if m["name"]=="GraphValues_Length"]
+    need(original["name"]=="$Globals" and array["index"]==128 and array["array_size"]==512
+         and array["columns"]==1 and length["index"]==8308,"graph_layout")
+    decl="float GraphValues[512] : packoffset(c8.x);"
+    need(code.count(decl)==1 and "GTGraphArray" not in code,"graph_declaration")
+    slot=max(map(int,re.findall(r"register\([bstu](\d+)\)",code)))+1
+    block="cbuffer GTGraphArray : register(b%d) {\n%s\n};\n"%(slot,decl)
+    buffers[0]=dict(original,members=[m for m in original["members"] if m!=array])
+    buffers.append(dict(original,name="GTGraphArray",members=[array],structs=[],translated_binding=slot))
+    return block+code.replace(decl,"")
+
+
+def graph_bind(pairs,orphans,passes,table,private,dirs):
+    from scripts.a12_shader_parameter_decode import parse_parameter_blob
+    from scripts.b25_foam_cb_namebridge import original_name_registry
+    from scripts.gt_original_921_cb_layout import bind_constant_buffers,constant_buffer_lanes
+    from scripts.gt_original_921_cb_hlsl import verify_named_constant_buffers
+    from scripts.gt_original_921_resource_rebind import verify_rebound_resources
+    from scripts.gt_original_921_semantics import verify_vertex_inputs,verify_varyings,verify_vulkan_varying_pair
+    from scripts.gt_resource_register_contract import texture_sampler_bindings
+    pair,=pairs
+    shader_pass,=passes
+    names=original_name_registry(shader_pass["original_name_indices"])
+    rows=[]
+    dxbc=[]
+    for i,role in enumerate(("vs","fs")):
+        row=pair[role]
+        program=shader_pass["original_vertex_program" if i==0 else "original_fragment_program"]
+        index=program["m_ParameterBlobIndices"][row["player_bucket"]][row["bucket_ordinal"]]
+        need(0<=index<len(table),"parameter_index")
+        layout={}
+        parse_parameter_blob(table[index][1],private_layout=layout)
+        folder=private/dirs[row["program_ref"]]
+        dxbc.append((folder/"source.dxbc").read_bytes())
+        raw=(folder/"private.hlsl").read_text()
+        common=program["m_CommonParameters"]
+        bindings=texture_sampler_bindings(raw,common,names,layout["resources"])
+        bound=private/("bound-stage-%03d"%i)
+        verify_rebound_resources(folder,1-i,bindings,bound)
+        buffers=bind_constant_buffers(raw,common,names,layout)
+        for buffer in buffers:
+            buffer["original_named_lanes"]=constant_buffer_lanes(buffer)
+        if i==0:
+            verify_named_constant_buffers(bound,1,buffers)
+            verify_vertex_inputs(bound,folder)
+        else:
+            code=w.rebind_constant_buffers((bound/"resource-bound.hlsl").read_text(),buffers)
+            target=bound/"named-constant-buffers.hlsl"
+            target.write_text(split_array(code,buffers))
+            spv=target.with_suffix(".spv")
+            need(w.command(["glslangValidator","-V","-D","-S","frag","-e","main","-o",str(spv),str(target)])
+                 and w.command(["spirv-val","--target-env","vulkan1.1",str(spv)]),"graph_array_invalid")
+            need(w.verify_offsets(w.read_reflection(spv),buffers)==8,"graph_offsets")
+        rows.append(dict(stage=1-i,source_texture_sampler_bindings=bindings,source_constant_buffer_layouts=buffers))
+    verify_varyings(*dxbc)
+    verify_vulkan_varying_pair(private/"bound-stage-000",private/"bound-stage-001")
+    (private/"original-private-parameter-records.json").write_text(json.dumps(dict(stage_records=rows)))
+
+
 def build(data,number,private,report):
     name,layout,masks,pairs,passes,programs,table=plan(data,number)
     bodies=[]
@@ -52,7 +128,9 @@ def build(data,number,private,report):
         folder=private/str(index)
         folder.mkdir(parents=True)
         selected={pair[k]["program_ref"]:programs[pair[k]["program_ref"]] for k in ("vs","fs")}
-        body,proof=batch.recover_pair([pair],[],passes,selected,table,folder,report)
+        body,proof=batch.recover_pair([pair],[],passes,selected,table,folder,report,
+            bind_pair=graph_bind if number==727 else w.stage_parameter_records)
+        if number==12: body=share_matrix(body,index)
         bodies.append(body)
         print("FOG_GRAPH_PAIR",number,index,json.dumps(proof),flush=True)
     report["phase"]="paired_entrypoints"
