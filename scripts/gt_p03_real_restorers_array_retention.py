@@ -21,7 +21,7 @@ from scripts import restore_fmod_resource_layout as fmod
 TEST=Path("clients/GT/sessions/20261129-top-material-engine-context/p03-postrestorer-b46-integration-actual-49072788713.json")
 PINS={
     Path("scripts/gt_p03_postrestorer_array_retention.py"):"7e8aecc7558fb5f12cad8788cdcbcfa87008bf7c",
-    Path("scripts/gt_p03_production_v2_integration.py"):"6e71b5671dbfccfc2d93fae16fd37b2720097a25",
+    Path("scripts/gt_p03_production_v2_integration.py"):"16c0b73d42b5d7841f454313bc99bc6b7406a4db",
     Path("scripts/reembed_scene_bound_assets.py"):"5f170cad5f23fc971c09df92130791b6070f48e4",
     Path("scripts/restore_fmod_resource_layout.py"):"72b8ae290b0a3aefb71536074ca854e1d90a7455",
     Path("scripts/b04_restore_original_color_settings.py"):"ada921dc53b667f531e6787f38ae6bc97ea4171f",
