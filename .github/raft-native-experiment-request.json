@@ -1,5 +1,5 @@
 {
-  "request_id": "terrain-fft-333dc7ccc4",
-  "reason": "Replace pre-fix experiment; verify 1536 real material documents and seven FFT passes, preserve strict trial conditions, private player only.",
-  "requested_from_sha": "333dc7ccc4ed7bed044481085fd0c421da242da1"
+  "request_id": "world-touch-befeac6140",
+  "requested_from_sha": "befeac6140370bab95dd5209079c317a93914fed",
+  "reason": "Private integrated test of the signed original APK and OBB on a clean API 30 emulator. Require offline world creation, active local player camera, actual touch gamepad input, yaw and changing colored frames. No release."
 }
