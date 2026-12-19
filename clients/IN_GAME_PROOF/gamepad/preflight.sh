@@ -4,6 +4,9 @@ sdk=${ANDROID_HOME:?}
 export PATH="$sdk/build-tools/35.0.0:$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$PATH"
 image='system-images;android-30;google_apis;x86_64'
 sudo chmod a+rw /dev/kvm
+# Headless QEMU still links PulseAudio at startup.
+sudo apt-get -o Acquire::Retries=3 update -qq
+sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libgl1 libasound2t64
 gcc -static -O2 -Wall -Werror pad.c -o pad
 timeout 600 sdkmanager "$image" 'platforms;android-30' 'build-tools;35.0.0' emulator platform-tools >/dev/null
 jar="$sdk/platforms/android-30/android.jar"
