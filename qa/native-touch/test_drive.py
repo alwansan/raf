@@ -3,6 +3,16 @@ from drive import Trial, samples, Sample
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_review_ciphertext_only(self):
+        from drive import seal_world, Image
+        image = Image.new('RGB',(640,360),'teal')
+        with self.assertRaisesRegex(RuntimeError,'capture_phase'):
+            seal_world(image,'menu')
+        first = seal_world(image,'world1')
+        self.assertNotEqual(first,seal_world(image,'world1'))
+        self.assertNotIn(b'PNG\r\n',first)
+
+
     def test_fft_across_segments(self):
         import json
         from diagnostics import summarize, dispatch_summary, fft

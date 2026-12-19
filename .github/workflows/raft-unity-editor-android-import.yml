@@ -4587,6 +4587,9 @@ jobs:
           "$signer" verify --verbose "$GITHUB_WORKSPACE/builds/Android/RaftAndroidExperimental.apk" > "$RUNNER_TEMP/apk-signature-private.txt"
           echo 'RAFT_ANDROID_APK_SIGNATURE verified=true installVerified=false gameplayVerified=false'
       - name: Require verified touch, offline world and moving player camera before delivery
+        id: guest_world
+        env:
+          RAFT_WORLD_REVIEW: "1"
         if: ${{ inputs.publish_early_test || contains(github.event.head_commit.message, '[raft-device-test]') || contains(github.event.head_commit.message, '[raft-world-check]') }}
         shell: bash
         run: |
@@ -4599,6 +4602,16 @@ jobs:
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B qa/native-touch/test_drive.py -v
           export PATH="$RUNNER_TEMP/gt-p03-v2-venv/bin:$PATH"
           bash qa/native-touch/emulator.sh builds/Android/RaftAndroidExperimental.apk builds/Android/RaftAndroidExperimental.main.obb
+
+      - name: Retain encrypted gameplay crops for owner review only
+        if: ${{ always() && !cancelled() && (steps.guest_world.outcome == 'success' || steps.guest_world.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-world-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raft-world-review/*.cms
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0
 
       - name: Checkpoint signed audited APK and OBB before delivery packaging
         if: ${{ github.ref == 'refs/heads/feature/android-native-port' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[raft-device-test]')) || (github.event_name == 'workflow_dispatch' && inputs.publish_early_test)) }}

@@ -1,5 +1,7 @@
 """Drive an already installed, clean emulator player. No guessed tap positions."""
 import io
+import os
+from pathlib import Path
 import re
 import secrets
 import subprocess
@@ -120,13 +122,43 @@ def adb(*args, binary=False):
     return raw if binary else raw.decode().strip()
 
 
+def seal_world(image, stage):
+    require(stage in ('world1','world2','world3','look1','look2','walk'), 'capture_phase')
+    require(image.mode == 'RGB' and 256 <= image.height <= image.width <= 4096, 'world_extent')
+    # Only cropped gameplay pixels, no raw Android frames or metadata on disk.
+    picture = image.copy()
+    picture.thumbnail((1280,720),Image.Resampling.LANCZOS)
+    picture.info.clear()
+    buf = io.BytesIO()
+    picture.save(buf,format='PNG')
+    cert = Path(__file__).with_name('guest-review.pem')
+    data = subprocess.check_output(['openssl','cms','-encrypt','-binary','-aes-256-gcm',
+                                    '-outform','DER',str(cert)],input=buf.getvalue(),timeout=15)
+    require(data.startswith(b'0') and len(data) > len(buf.getvalue()), 'world_seal')
+    return data
+
+
+def preserve(image, stage):
+    if os.environ.get('RAFT_WORLD_REVIEW') != '1':
+        return
+    require(os.environ.get('GITHUB_REPOSITORY') == 'alwansan/raf' and
+            os.environ.get('ANDROID_SERIAL') == 'emulator-5554', 'review_environment')
+    root = Path(os.environ['RUNNER_TEMP'])/'raft-world-review'
+    root.mkdir(mode=0o700,exist_ok=True)
+    require(not root.is_symlink(), 'review_directory')
+    data = seal_world(image,stage)
+    with (root/(stage+'.cms')).open('xb') as out:
+        out.write(data)
+
+
 def screen():
     png = adb('exec-out','screencap','-p',binary=True)
     require(len(png) < 32000000, 'capture_size')
     with Image.open(io.BytesIO(png)) as image:
         w,h = image.size
         require(320 <= h <= w <= 4096, 'capture_dimensions')
-        return image.size,image.crop((w//10,h//10,w-w//10,h-h//10)).convert('RGB').resize((160,90))
+        crop = image.crop((w//10,h//10,w-w//10,h-h//10)).convert('RGB')
+        return image.size,crop.resize((160,90)),crop
 
 
 def run():
@@ -165,18 +197,20 @@ def run():
             continue
         focus = adb('shell','dumpsys','window','windows')
         require(any('mCurrentFocus=' in line and PACKAGE+'/' in line for line in focus.splitlines()), 'focus')
-        size, frame = screen()
+        size, frame, crop = screen()
         action = trial.decide(rows,size)
         if not action:
             continue
         if action[0] == 'capture':
             captures.append(frame)
+            preserve(crop,'world'+str(len(captures)))
             if len(captures) == 3:
                 check_frames(captures)
                 trial.phase = 'SHOW'
                 print('NATIVE_TOUCH_CAMERA_FRAMES samples=3',flush=True)
         elif action[0] == 'confirmed':
             require(bool(look_samples), 'missing_pre_drag_capture')
+            preserve(crop,'look'+str(len(look_samples)))
             look_samples.append(frame)
             if len(look_samples) < 3:
                 trial.last,trial.frames = b.seq,b.frames
@@ -192,6 +226,7 @@ def run():
             print('NATIVE_TOUCH_LOOK_PASS gestures=5 local_camera=true samples=3 yaw_changed=true',flush=True)
             adb('shell','input',*trial.walk(b))
         elif action[0] == 'walked':
+            preserve(crop,'walk')
             print('NATIVE_TOUCH_WORLD_PASS gestures=6 local_camera=true samples=3 look_stick=true yaw_changed=true move_stick=true forward_relative_to_raft=true visual_parity=false')
             return
         else:
