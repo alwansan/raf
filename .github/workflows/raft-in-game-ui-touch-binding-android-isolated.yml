@@ -139,6 +139,35 @@ jobs:
           assert live['conclusion']=='success' and live['comparison']['touch_repair_fixture_pass']
           print('RAFT_UI_BINDING_ANDROID_PRIOR original_map_bound_rejected=true live_small_map_fixture_positive=true isolated_large_map_not_yet_verified=true')
           PY
+      - name: Validate guest staging and compile the registered mouse before Unity
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/IN_GAME_PROOF/input-smoke/mouse.c)" = 28865d8c40a0aba6cdecdad056ac703f56c538ea
+          gcc -static -O2 -Wall -Werror clients/IN_GAME_PROOF/input-smoke/mouse.c -o "$RUNNER_TEMP/raft-mouse"
+          guest=clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/private_touch_fixture_guest.sh
+          test "$(git hash-object clients/IN_GAME_PROOF/input-smoke/held_mouse.py)" = 7923317176d0674cc3f8b65750ab3710ff1032a2
+          cp clients/IN_GAME_PROOF/input-smoke/held_mouse.py "$(dirname "$guest")/"
+          python3 - "$(dirname "$guest")/traffic_driver.py" "$guest" <<'PY'
+          import sys
+          from pathlib import Path
+          driver,guest=map(Path,sys.argv[1:])
+          text=driver.read_text()
+          start=text.index('    t0=time.monotonic()',text.index('def trial('))
+          end=text.index('    time.sleep(6)',start)
+          patch="""    from recent_window import capture
+              command=("shell","am","instrument","-w","-e","run",run,"-e","trial",case,"-e","x",str(point[0]),"-e","y",str(point[1]),HELPER+"/.SourceInstrumentation")
+              raw,osq=capture(adb,os_match,pre,point,"TOUCHSCREEN" if case=="touch" else "MOUSE",command)
+              transport=transport_receipt(raw)
+          """
+          updated=text[:start]+patch+text[end:]
+          compile(updated,str(driver),'exec')
+          driver.write_text(updated)
+          text=guest.read_text()
+          anchor='if [ "$driver_rc" != 0 ]; then'
+          assert text.count(anchor)==1
+          guest.write_text(text.replace(anchor,'bounded registered_mouse 260s python3 -B clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/registered_mouse.py || driver_rc=$?\n'+anchor))
+          PY
+          bash -n "$guest"
       - name: Prepare only authored Unity project and pinned editor
         run: |
           set -euo pipefail
@@ -285,33 +314,7 @@ jobs:
           test '${{ steps.build.outcome }}' = success
       - name: Exercise clean Android touch and mouse trials
         run: |
-          set -euo pipefail
-          test "$(git hash-object clients/IN_GAME_PROOF/input-smoke/mouse.c)" = 28865d8c40a0aba6cdecdad056ac703f56c538ea
-          gcc -static -O2 -Wall -Werror clients/IN_GAME_PROOF/input-smoke/mouse.c -o "$RUNNER_TEMP/raft-mouse"
           guest=clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/private_touch_fixture_guest.sh
-          test "$(git hash-object clients/IN_GAME_PROOF/input-smoke/held_mouse.py)" = 7923317176d0674cc3f8b65750ab3710ff1032a2
-          cp clients/IN_GAME_PROOF/input-smoke/held_mouse.py "$(dirname "$guest")/"
-          python3 - "$(dirname "$guest")/traffic_driver.py" "$guest" <<'PY'
-          import sys
-          from pathlib import Path
-          driver,guest=map(Path,sys.argv[1:])
-          text=driver.read_text()
-          start=text.index('    t0=time.monotonic()',text.index('def trial('))
-          end=text.index('    time.sleep(6)',start)
-          patch="""    from recent_window import capture
-              command=("shell","am","instrument","-w","-e","run",run,"-e","trial",case,"-e","x",str(point[0]),"-e","y",str(point[1]),HELPER+"/.SourceInstrumentation")
-              raw,osq=capture(adb,os_match,pre,point,"TOUCHSCREEN" if case=="touch" else "MOUSE",command)
-              transport=transport_receipt(raw)
-          """
-          updated=text[:start]+patch+text[end:]
-          compile(updated,str(driver),'exec')
-          driver.write_text(updated)
-          text=guest.read_text()
-          anchor='if [ "$driver_rc" != 0 ]; then'
-          assert text.count(anchor)==1
-          guest.write_text(text.replace(anchor,'bounded registered_mouse 260s python3 -B clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/registered_mouse.py || driver_rc=$?\\n'+anchor))
-          PY
-          bash -n "$guest"
           timeout --kill-after=20s 3300s bash "$guest"
       - name: Require actual scoped touch button effect and separate mouse transport
         run: |
