@@ -65,6 +65,74 @@ def difference(before,after):
     diff=ImageChops.difference(before,after).convert('L')
     return sum(diff.histogram()[20:])
 
+WORLD=re.compile(r'RAFT_WORLD run=([0-9]+-[0-9]+) seq=([0-9]+) state=([A-Za-z]+) frames=([0-9]+)')
+
+def world_rows(log,run):
+    rows=[]
+    for line in log.splitlines():
+        if not line.startswith('RAFT_WORLD '): continue
+        m=WORLD.fullmatch(line.strip())
+        check(m and m[1]==run and int(m[2])>0,'world_record')
+        seq,state,frames=int(m[2]),m[3],int(m[4])
+        check(not rows or seq==rows[-1][0]+1,'world_sequence')
+        check(state not in ('INVALID','ONLINE','BINDING'),'world_'+state)
+        rows.append((seq,state,frames))
+    return rows
+
+def active_render(rows,submit):
+    if len(rows)<2 or not submit: return False
+    a,b=rows[-2:]
+    return a[0]>submit and a[1]==b[1]=='RENDERED' and 4<=a[2]<b[2]
+
+def world_game(run,pid,pad,panel):
+    deadline=time.monotonic()+480
+    last=pressed=submit=steps=0
+    typed=finished=focused=False
+    while time.monotonic()<deadline:
+        time.sleep(1)
+        check(pad.poll() is None and adb('shell','pidof',PKG)==pid,'world_process')
+        rows=world_rows(adb('logcat','-d','--pid='+pid,'-v','raw','Unity:I','*:S'),run)
+        if not rows: continue
+        seq,state,frames=rows[-1]
+        if seq<=last: continue
+        print('RAFT_WORLD_STEP',seq,state,frames,flush=True)
+        for n,s,_ in rows:
+            if s=='SUBMIT':
+                check(pressed and n>pressed and submit in (0,n),'world_submit')
+                submit=n
+        if active_render(rows,submit):
+            frame=screen(pid)
+            delta=difference(panel,frame)
+            gray=frame.convert('L')
+            bins=sum(n>0 for n in gray.histogram())
+            pink=sum(r>210 and b>210 and g<55 for r,g,b in frame.getdata())
+            print('RAFT_WORLD_FRAME delta=%d levels=%d magenta=%d samples=14400'%(delta,bins,pink),flush=True)
+            check(delta>=1440 and bins>=32 and pink<144,'world_pixels')
+            print('RAFT_WORLD_PASS original_create=true offline=true local_player=true raft=true water_object=true camera_frames='+str(frames),flush=True)
+            return
+        if pressed or seq<last+2 or len(rows)<2 or rows[-2][1]!=state: continue
+        if state=='TYPE' and not typed:
+            adb('shell','input','text','RaftProof')
+            typed=True
+        elif state=='FINISH' and typed and not finished:
+            adb('shell','input','keyevent','KEYCODE_ENTER')
+            finished=True
+        elif state in ('NONE','up','down','left','right','FOCUS','CREATE'):
+            if state=='FOCUS':
+                if focused: continue
+                focused=True
+            if state=='CREATE':
+                check(typed,'name_not_entered')
+                pressed=seq
+            key='a' if state in ('FOCUS','CREATE') else ('down' if state=='NONE' else state)
+            pad.stdin.write((key+'\n').encode())
+            pad.stdin.flush()
+        else: continue
+        last=seq
+        steps+=1
+        check(steps<=24,'world_nav_limit')
+    raise RuntimeError('world_timeout')
+
 def run_game():
     run=os.environ['WM01_LAYOUT_RUN_ID']
     check(re.fullmatch('[0-9]+-[0-9]+',run),'run')
@@ -96,11 +164,12 @@ def run_game():
                 if seq==last: continue
                 if state=='VERIFIED':
                     check(adb('shell','pidof',PKG)==pid,'final_pid')
-                    changed=difference(baseline,screen(pid))
+                    panel=screen(pid)
+                    changed=difference(baseline,panel)
                     print('RAFT_PAD_FRAME changed_pixels=%d sample_pixels=14400'%changed,flush=True)
                     check(changed>=144,'no_visible_change')
                     print('RAFT_PAD_PASS original_menu=true button_south=true exact_receiver=1 new_world_panel=true world_entry=false',flush=True)
-                    return
+                    return world_game(run,pid,pad,panel)
                 print('RAFT_PAD_STATE seq=%d state=%s steps=%d'%(seq,state,steps),flush=True)
                 if sent or state in ('WAIT','BLOCKED') or seq<last+2: continue
                 if state=='TARGET' and not all('state=TARGET ' in x for x in lines[-2:]): continue

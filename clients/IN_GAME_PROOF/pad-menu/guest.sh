@@ -33,7 +33,7 @@ bounded pad_install 30s adb push "$RUNNER_TEMP/raft-pad" /data/local/tmp/raft-pa
 adb shell chmod 755 /data/local/tmp/raft-pad
 phase=gamepad_navigation
 rc=0
-bounded pad_menu 600s python3 -B clients/IN_GAME_PROOF/pad-menu/drive.py || rc=$?
+bounded pad_menu 1020s python3 -B clients/IN_GAME_PROOF/pad-menu/drive.py || rc=$?
 bounded pad_unroot 30s adb unroot
 bounded pad_reconnect 30s adb wait-for-device
 test "$(adb shell id -u | tr -d '\r')" = 2000

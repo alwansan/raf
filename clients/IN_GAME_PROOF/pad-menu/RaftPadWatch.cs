@@ -29,7 +29,7 @@ namespace RaftIndependentProof
         }
 
         // Only return a direction when the actual navigation graph reaches the target.
-        static string Direction(Selectable start, Button goal)
+        static string Direction(Selectable start, Selectable goal)
         {
             if (!start) return "NONE";
             if (start == goal) return "TARGET";
@@ -56,9 +56,90 @@ namespace RaftIndependentProof
             return "BLOCKED";
         }
 
+        int openSamples, worldSeq, menuScene, rendered, lastRender=-1;
+        bool submitted;
+        Camera playerCamera;
+        static object Field(Component c,string name)
+        {
+            if(!c || c.GetType().Assembly.GetName().Name!="Assembly-CSharp") return null;
+            var field=c.GetType().GetField(name,System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.Static);
+            return field==null ? null : field.GetValue(c);
+        }
+        static Component Unique(string name)
+        {
+            var type=System.Type.GetType(name+", Assembly-CSharp");
+            if(type==null || !typeof(Component).IsAssignableFrom(type)) return null;
+            var objects=UnityEngine.Object.FindObjectsOfType(type);
+            return objects.Length==1 ? objects[0] as Component : null;
+        }
+        void Rendered(Camera c)
+        {
+            if(playerCamera && c==playerCamera && Time.frameCount!=lastRender){
+                lastRender=Time.frameCount;
+                rendered++;
+            }
+        }
+        void OnDestroy(){Camera.onPostRender-=Rendered;}
+        string WorldState(bool down)
+        {
+            var scene=SceneManager.GetActiveScene();
+            if(submitted){
+                if(!scene.isLoaded || scene.buildIndex<0 || scene.buildIndex==menuScene) return "LOADING";
+                var net=Unique("Raft_Network");
+                var manager=Unique("GameManager");
+                if(!object.Equals(Field(manager,"IsInNewGame"),true) ||
+                   !object.Equals(Field(net,"isHost"),true) ||
+                   !object.Equals(Field(net,"gameManagerStartCalled"),true)) return "SCENE";
+                var player=Field(net,"localPlayer") as Component;
+                var raft=Field(manager,"raftTransform") as Transform;
+                var water=Field(manager,"water") as Component;
+                var cam=Field(player,"camera") as Camera;
+                if(!player || !object.Equals(Field(player,"isLocalPlayer"),true) ||
+                   !player.gameObject.activeInHierarchy || !raft || !raft.gameObject.activeInHierarchy ||
+                   !water || !water.gameObject.activeInHierarchy || !cam || !cam.isActiveAndEnabled)
+                    return "SPAWN";
+                if(cam!=playerCamera){playerCamera=cam;rendered=0;lastRender=-1;}
+                return rendered>=4 && Time.frameCount-lastRender<=2 ? "RENDERED" : "CAMERA";
+            }
+            if(!panel || scene.buildIndex!=menuScene) return "INVALID";
+            var box=Unique("NewGameBox");
+            if(!box || !box.gameObject.activeInHierarchy) return "WAIT";
+            var input=Field(box,"inputfield_GameName") as InputField;
+            var create=Field(box,"createGameButton") as Button;
+            var es=EventSystem.current;
+            if(!input || !create || !es || !input.isActiveAndEnabled || !input.IsInteractable()) return "WAIT";
+            var selected=es.currentSelectedGameObject;
+            var current=selected ? selected.GetComponent<Selectable>() : null;
+            if(input.text.Length==0){
+                if(input.isFocused) return "TYPE";
+                return current==input ? "FOCUS" : Direction(current,input);
+            }
+            if(input.text!="RaftProof") return "EDITING";
+            if(input.isFocused) return "FINISH";
+            if(!create.isActiveAndEnabled || !create.IsInteractable()) return "WAIT";
+            if(!object.Equals(Field(box,"multiplayerAllowed"),false)) return "ONLINE";
+            var receiver=box as MonoBehaviour;
+            if(!RaftProofMenuRoute.ExactReceiver(create,receiver,"Button_CreateNewGame")) return "BINDING";
+            if(current!=create) return Direction(current,create);
+            if(!down) return "CREATE";
+            submitted=true;
+            Camera.onPostRender+=Rendered;
+            return "SUBMIT";
+        }
         void Update()
         {
             if (!Application.isFocused || seq >= 1200) return;
+            if(openSamples>=2){
+                if(worldSeq>=1800) return;
+                bool edge=Gamepad.current!=null && Gamepad.current.buttonSouth.wasPressedThisFrame;
+                if(!edge && Time.unscaledTime<next) return;
+                next=Time.unscaledTime+(submitted?1f:.5f);
+                string world=WorldState(edge);
+                Debug.Log("RAFT_WORLD run="+run+" seq="+(++worldSeq)+" state="+world+" frames="+rendered);
+                return;
+            }
             if (!panel)
             {
                 if (run != null || Time.unscaledTime < next) return;
@@ -77,7 +158,7 @@ namespace RaftIndependentProof
             next = Time.unscaledTime + 0.5f;
             bool open = panel.gameObject.activeInHierarchy;
             string state = "WAIT";
-            if (open) state = "OPEN";
+            if (open){ state="OPEN";menuScene=route.sceneIndex;openSamples++; }
             else if (route && route.BindingExact() && route.expectedButton.IsInteractable() &&
                      route.expectedButton.isActiveAndEnabled && route.expectedReceiver.gameObject.activeInHierarchy &&
                      SceneManager.GetActiveScene().buildIndex == route.sceneIndex && es && es.isActiveAndEnabled &&
