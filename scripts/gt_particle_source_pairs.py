@@ -1,5 +1,7 @@
 """Check complete source branches, including VERTEXLIGHT_ON vertex-only rows."""
 import hashlib
+import re
+from scripts.gt_original_921_shaderlab import TOP_LEVEL, ordered_buffer
 import json
 from pathlib import Path
 import sys
@@ -67,23 +69,57 @@ def plan(data,number):
     return layout,result,passes,programs,table,parsed["m_Name"]
 
 
-def align_pair(folder):
-    # Only retry an already validated pair that lost its original register
-    # join after Unity-compatible semantics removed explicit Vulkan locations.
-    vs,fs=batch.linkage.split_body((folder/"paired.hlsl").read_text())
+def paired_blocks(folder,dxbc,align):
+    # Reconstruct shared members by original offsets before generating padding.
+    # Do not merge layouts between passes or keyword permutations.
+    named=json.loads((folder/"original-private-parameter-records.json").read_text())["stage_records"]
+    layouts=[row["source_constant_buffer_layouts"] for row in named]
+    common=set(b["name"] for b in layouts[0]) & set(b["name"] for b in layouts[1])
+    if "$Globals" in common:
+        for stage in layouts:
+            for b in stage:
+                if b["name"]=="$Globals":
+                    b["name"]="GTParticleGlobals"
+        common.remove("$Globals")
+        common.add("GTParticleGlobals")
+    layouts=w.paired_uniform_layouts(named)
+    sources=[]
+    definitions={}
+    for i,stage in enumerate(("vs","fs")):
+        raw=(folder/("bound-stage-%03d/resource-bound.hlsl"%i)).read_text()
+        code=w.rebind_constant_buffers(raw,layouts[i])
+        if i==0:
+            code,_=w.restore_vertex_inputs(code,dxbc)
+        code=w.unity_varying_semantics(w.pin_varying_locations(code,1-i))
+        code,n=re.subn(r"\bmain(?=\s*\()", "gt_"+stage+"_main",code)
+        need(n==1,"paired_entry")
+        code=w.unity_resource_bindings(code,stage)
+        def extract(m):
+            if m["kind"]!="cbuffer" or m["name"] not in common: return m[0]
+            definitions.setdefault(m["name"],[]).append(m["body"])
+            return ""
+        sources.append(TOP_LEVEL.sub(extract,code))
+    need(set(definitions)==common,"missing_shared_blocks")
+    shared=[]
+    for name,blocks in sorted(definitions.items()):
+        need(len(blocks)==2,"duplicate_shared_block")
+        fields=sorted({line for block in blocks for line in block.splitlines() if line.strip()})
+        need(all("packoffset(" in field for field in fields),"unmapped_shared_member")
+        shared.append(ordered_buffer("cbuffer "+name+" {\n"+"\n".join(fields)+"\n};"))
+    vs,fs=sources
     ref=[w.read_reflection(folder/("bound-stage-%03d/varying-bound.spv"%i)) for i in range(2)]
     regs=batch.linkage.reflected_registers
     ov,of=regs(ref[0],"outputs","o"),regs(ref[1],"inputs","v")
-    aligned,added=batch.linkage.align_fragment(vs,fs,ov,of)
-    need(aligned!=fs,"alignment_no_change")
-    body=batch.isolated.isolated_body(vs,aligned)
+    if align:
+        fs,added=batch.linkage.align_fragment(vs,fs,ov,of)
+        need(added>0,"alignment_no_change")
+    body="\n".join([*shared,batch.isolated.isolated_body(vs,fs)])
     source=folder/"aligned.hlsl"
     source.write_text(body)
-    named=json.loads((folder/"original-private-parameter-records.json").read_text())["stage_records"]
     final=[]
     for i,(stage,suffix,macro,entry) in enumerate(batch.isolated.STAGES):
         actual=batch.isolated.compile_entry(source,folder/("aligned-"+stage+".spv"),suffix,entry,macro)
-        w.verify_final_offsets(actual,named[i]["source_constant_buffer_layouts"],stage)
+        w.verify_final_offsets(actual,layouts[i],stage)
         need(batch.isolated.resource_parity(actual,ref[i])==len(named[i]["source_texture_sampler_bindings"]),
              "aligned_resource_drift")
         final.append(actual)
@@ -92,7 +128,7 @@ def align_pair(folder):
          w.interface(final[1],"outputs")==w.interface(ref[1],"outputs"),"aligned_endpoint_drift")
     joined=batch.linkage.join(regs(final[0],"outputs","o"),regs(final[1],"inputs","v"),ov,of)
     need(joined["all_original_registers_linked"],"aligned_register_mismatch")
-    print("PARTICLE_REGISTER_REJOIN",len(of),added)
+    if align: print("PARTICLE_REGISTER_REJOIN",len(of),added)
     return body
 
 
@@ -111,10 +147,13 @@ def recover(data,number,root,report):
             folder.mkdir()
             selected={pair[k]["program_ref"]:programs[pair[k]["program_ref"]] for k in ("vs","fs")}
             try:
-                bodies[ordinal],proof=batch.recover_pair([pair],[],passes,selected,table,folder,report)
+                align=False
+                batch.recover_pair([pair],[],passes,selected,table,folder,report)
             except ValueError as exc:
                 if str(exc)!="register_mismatch": raise
-                bodies[ordinal]=align_pair(folder)
+                align=True
+            report["phase"]="paired_blocks"
+            bodies[ordinal]=paired_blocks(folder,selected[pair["vs"]["program_ref"]]["source_code"],align)
         if index==1:
             pragmas=["#pragma multi_compile "+" ".join(sorted(LIGHTS))]
             body=routed_stage([dict(enabled=k,program=i) for i,k in enumerate(keys)],sorted(LIGHTS),bodies)
