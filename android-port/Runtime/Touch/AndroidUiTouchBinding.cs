@@ -17,6 +17,7 @@ namespace RaftAndroid.TouchInput
         public string status="UNAVAILABLE";
         public int originalMapActions,originalEnabledActions,pairedTouchDevices;
         public bool applied,rollbackVerified;
+        internal string swapFailure;
         public InputAction Point {get{return point;}}
         public InputAction Click {get{return click;}}
         InputSystemUIInputModule module;
@@ -261,10 +262,25 @@ namespace RaftAndroid.TouchInput
                 newPoint=InputActionReference.Create(point);newClick=InputActionReference.Create(click);
                 if(!OriginalExact(true)){status="ORIGINAL_CHANGED";Dispose();return;}
                 InputSystem.onActionChange+=ActionChanged;subscribed=true;swapped=true;
-                SwapIdle(originalPoint,()=>module.point=newPoint);
-                SwapIdle(originalClick,()=>module.leftClick=newClick);
-                if(!OriginalExact(true)||!CloneExact()||module.point!=newPoint||module.leftClick!=newClick)
-                {status="SWAP_REJECTED";Dispose();return;}
+                string slot="POINT";
+                try
+                {
+                    SwapIdle(originalPoint,()=>module.point=newPoint);
+                    slot="CLICK";
+                    SwapIdle(originalClick,()=>module.leftClick=newClick);
+                }
+                catch(Exception)
+                {
+                    swapFailure="SWAP_"+slot+"_EXCEPTION";
+                    status=swapFailure;Dispose();return;
+                }
+                // Keep rejection checks in their original order, but identify the
+                // first failed invariant even if teardown cannot verify rollback.
+                if(!OriginalExact(true)) swapFailure="SWAP_ORIGINAL";
+                else if(!CloneExact()) swapFailure="SWAP_CLONE";
+                else if(module.point!=newPoint) swapFailure="SWAP_POINT_REF";
+                else if(module.leftClick!=newClick) swapFailure="SWAP_CLICK_REF";
+                if(swapFailure!=null){status=swapFailure;Dispose();return;}
                 foreach(var a in new[]{point,click})foreach(var c in a.controls)
                     if(!devices.Contains(c.device)){status="CLONE_SCOPE";Dispose();return;}
                 if(pairedTouchDevices>0&&!LiveTouch()){status="NO_LIVE_TOUCH";Dispose();return;}

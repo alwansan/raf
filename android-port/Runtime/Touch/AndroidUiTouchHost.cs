@@ -38,13 +38,14 @@ namespace RaftAndroid.TouchInput
         void Release()
         {
             if (binding == null) return;
-            binding.Dispose();
-            if (!binding.rollbackVerified && current && current.isActiveAndEnabled &&
+            var previous = binding;
+            binding = null;
+            previous.Dispose();
+            if (!previous.rollbackVerified && current && current.isActiveAndEnabled &&
                 current.actionsAsset == owner) {
                 Report("ROLLBACK_UNVERIFIED");
                 enabled = false;
             }
-            binding = null;
         }
 
         void OnDisable() { Release(); }
@@ -82,6 +83,7 @@ namespace RaftAndroid.TouchInput
                 module.leftClick.action == null || !module.point.action.enabled || !module.leftClick.action.enabled) return;
             attempts++;
             binding = AndroidUiTouchBinding.Apply(module);
+            if (binding.swapFailure != null && binding.swapFailure != binding.status) Report(binding.swapFailure);
             Report(binding.status);
             if (binding.applied) {
                 attempts = 0;
