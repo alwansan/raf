@@ -386,56 +386,6 @@ namespace RaftAndroid.Platform
             SceneManager.sceneUnloaded -= SceneUnloaded;
             SceneManager.activeSceneChanged -= ActiveSceneChanged;
         }
-        // Observe the selected SubShader on the player, not a sum over source alternatives.
-        // Never load a shader, instantiate a material, or select a different quality level.
-        private System.Collections.IEnumerator ReportActiveWaterPasses(Scene scene)
-        {
-            yield return new WaitForSecondsRealtime(12f);
-            if (!isActiveAndEnabled || !scene.isLoaded || SceneManager.GetActiveScene() != scene) yield break;
-            try
-            {
-                string[] expected = {
-                    "UltimateWater/Depth/Depth Copy", "UltimateWater/Utilities/FFT Utilities",
-                    "UltimateWater/Spectrum/Water Spectrum", "UltimateWater/Foam/Global",
-                    "UltimateWater/Utilities/Blur (Subsurface Scattering)", "Sandbox/VolumetricLight"
-                };
-                int[] minimum = { 4, 7, 6, 2, 2, 5 };
-                string[] keys = { "depth", "fft", "spectrum", "foam", "blur", "volumetric" };
-                Shader[] selected = new Shader[expected.Length];
-                int[] counts = new int[expected.Length];
-                Shader[] loaded = Resources.FindObjectsOfTypeAll<Shader>();
-                if (loaded.Length > 4096) throw new InvalidOperationException("shader inventory limit");
-                foreach (Shader shader in loaded)
-                {
-                    if (!shader) continue;
-                    int index = Array.IndexOf(expected, shader.name);
-                    if (index < 0) continue;
-                    counts[index]++;
-                    selected[index] = shader;
-                }
-                var detail = new StringBuilder();
-                detail.Append("sceneIndex=").Append(scene.buildIndex)
-                      .Append("; api=").Append(SystemInfo.graphicsDeviceType)
-                      .Append("; quality=").Append(QualitySettings.GetQualityLevel());
-                int satisfied = 0;
-                for (int i = 0; i < expected.Length; i++)
-                {
-                    detail.Append("; ").Append(keys[i]).Append('=');
-                    if (counts[i] == 0) { detail.Append("not_loaded"); continue; }
-                    if (counts[i] != 1) { detail.Append("ambiguous"); continue; }
-                    if (!selected[i].isSupported) { detail.Append("unsupported"); continue; }
-                    int passes = selected[i].passCount;
-                    detail.Append(passes);
-                    if (passes >= minimum[i]) satisfied++;
-                }
-                detail.Append("; supported_pass_minima=").Append(satisfied).Append("/6; pixelProof=false");
-                RaftAndroid.Diagnostics.AndroidRuntimeLog.Write("water", "active_shader_passes", detail.ToString(), true);
-            }
-            catch (Exception ex)
-            {
-                RaftAndroid.Diagnostics.AndroidRuntimeLog.Write("water", "active_shader_passes.unavailable", ex.GetType().Name, true);
-            }
-        }
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
             sceneContentRevision++;
@@ -702,6 +652,56 @@ namespace RaftAndroid.Platform
         {
             activeSceneRevision++;
             RaftAndroid.Diagnostics.AndroidRuntimeLog.Write("scene", "active_changed", before.name + " -> " + after.name, true);
+        }
+        // Observe the selected SubShader on the player, not a sum over source alternatives.
+        // Never load a shader, instantiate a material, or select a different quality level.
+        private System.Collections.IEnumerator ReportActiveWaterPasses(Scene scene)
+        {
+            yield return new WaitForSecondsRealtime(12f);
+            if (!isActiveAndEnabled || !scene.isLoaded || SceneManager.GetActiveScene() != scene) yield break;
+            try
+            {
+                string[] expected = {
+                    "UltimateWater/Depth/Depth Copy", "UltimateWater/Utilities/FFT Utilities",
+                    "UltimateWater/Spectrum/Water Spectrum", "UltimateWater/Foam/Global",
+                    "UltimateWater/Utilities/Blur (Subsurface Scattering)", "Sandbox/VolumetricLight"
+                };
+                int[] minimum = { 4, 7, 6, 2, 2, 5 };
+                string[] keys = { "depth", "fft", "spectrum", "foam", "blur", "volumetric" };
+                Shader[] selected = new Shader[expected.Length];
+                int[] counts = new int[expected.Length];
+                Shader[] loaded = Resources.FindObjectsOfTypeAll<Shader>();
+                if (loaded.Length > 4096) throw new InvalidOperationException("shader inventory limit");
+                foreach (Shader shader in loaded)
+                {
+                    if (!shader) continue;
+                    int index = Array.IndexOf(expected, shader.name);
+                    if (index < 0) continue;
+                    counts[index]++;
+                    selected[index] = shader;
+                }
+                var detail = new StringBuilder();
+                detail.Append("sceneIndex=").Append(scene.buildIndex)
+                      .Append("; api=").Append(SystemInfo.graphicsDeviceType)
+                      .Append("; quality=").Append(QualitySettings.GetQualityLevel());
+                int satisfied = 0;
+                for (int i = 0; i < expected.Length; i++)
+                {
+                    detail.Append("; ").Append(keys[i]).Append('=');
+                    if (counts[i] == 0) { detail.Append("not_loaded"); continue; }
+                    if (counts[i] != 1) { detail.Append("ambiguous"); continue; }
+                    if (!selected[i].isSupported) { detail.Append("unsupported"); continue; }
+                    int passes = selected[i].passCount;
+                    detail.Append(passes);
+                    if (passes >= minimum[i]) satisfied++;
+                }
+                detail.Append("; supported_pass_minima=").Append(satisfied).Append("/6; pixelProof=false");
+                RaftAndroid.Diagnostics.AndroidRuntimeLog.Write("water", "active_shader_passes", detail.ToString(), true);
+            }
+            catch (Exception ex)
+            {
+                RaftAndroid.Diagnostics.AndroidRuntimeLog.Write("water", "active_shader_passes.unavailable", ex.GetType().Name, true);
+            }
         }
         private void OnApplicationPause(bool paused)
         {
