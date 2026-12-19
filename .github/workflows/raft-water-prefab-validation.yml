@@ -1,0 +1,30 @@
+name: Original water prefab validation guard
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - scripts/adapt_water_prefab_validation.py
+      - .github/workflows/raft-water-prefab-validation.yml
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Raft/Raft_Data/Managed
+            scripts
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check original CSharp9 callbacks without exporting source or starting Unity
+        run: |
+          set -euo pipefail
+          dll="$GITHUB_WORKSPACE/Raft/Raft_Data/Managed/Assembly-CSharp.dll"
+          dotnet tool install ilspycmd --version 11.2.0.10050 --tool-path "$RUNNER_TEMP/ilspy"
+          timeout 360s "$RUNNER_TEMP/ilspy/ilspycmd" -p -lv CSharp9_0 -o "$RUNNER_TEMP/ilspy-src" "$dll" > "$RUNNER_TEMP/ilspy.log" 2>&1
+          python3 -B scripts/adapt_water_prefab_validation.py "$RUNNER_TEMP/ilspy-src" "$dll" check
