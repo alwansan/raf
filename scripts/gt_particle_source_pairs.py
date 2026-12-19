@@ -85,6 +85,7 @@ def paired_blocks(folder,dxbc,align):
     layouts=w.paired_uniform_layouts(named)
     sources=[]
     definitions={}
+    shared_types={}
     for i,stage in enumerate(("vs","fs")):
         raw=(folder/("bound-stage-%03d/resource-bound.hlsl"%i)).read_text()
         code=w.rebind_constant_buffers(raw,layouts[i])
@@ -94,13 +95,30 @@ def paired_blocks(folder,dxbc,align):
         code,n=re.subn(r"\bmain(?=\s*\()", "gt_"+stage+"_main",code)
         need(n==1,"paired_entry")
         code=w.unity_resource_bindings(code,stage)
+        # A common instancing buffer may use different DXBC slots in
+        # the two stages. Hoist the exact matching structure before its
+        # cbuffer and normalize only translator-generated identifiers.
+        for block in layouts[i]:
+            if block["name"] not in common: continue
+            for index,record in enumerate(block["structs"]):
+                stem="gt_%s_raft921_cb%d"%(stage,block["source_slot"])
+                old=stem+"_type%d"%index
+                new="GTShared_%s_%d"%(block["name"],index)
+                match,=[m for m in TOP_LEVEL.finditer(code) if m["kind"]=="struct" and m["name"]==old]
+                definition=match[0].replace(old,new).replace(stem+"_pad",new+"_pad")
+                need(shared_types.setdefault(new,definition)==definition,"shared_struct_layout")
+                code=code[:match.start()]+code[match.end():]
+                code,n=re.subn(r"\b"+old+r"\b",new,code)
+                need(n==1,"shared_struct_reference")
+                for lane in range(record["size"]//4):
+                    code=code.replace("."+stem+"_pad"+str(lane), "."+new+"_pad"+str(lane))
         def extract(m):
             if m["kind"]!="cbuffer" or m["name"] not in common: return m[0]
             definitions.setdefault(m["name"],[]).append(m["body"])
             return ""
         sources.append(TOP_LEVEL.sub(extract,code))
     need(set(definitions)==common,"missing_shared_blocks")
-    shared=[]
+    shared=[shared_types[k] for k in sorted(shared_types)]
     for name,blocks in sorted(definitions.items()):
         need(len(blocks)==2,"duplicate_shared_block")
         fields=sorted({line for block in blocks for line in block.splitlines() if line.strip()})

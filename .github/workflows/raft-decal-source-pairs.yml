@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/raft-decal-source-pairs.yml
       - scripts/gt_decal_source_pairs.py
+      - scripts/gt_particle_source_pairs.py
 permissions:
   contents: read
 concurrency:
