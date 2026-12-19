@@ -1,4 +1,4 @@
-name: RAFT Unity real tap under Touch-only binding mask after UI reactivation
+name: RAFT Android production Move and Look stick gestures in the miniature Unity fixture
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -29,7 +29,9 @@ jobs:
         with:
           ref: 1fd610e03fac77d85fedd5c94fad277f625fd2e1
           path: native-binding
-          sparse-checkout: android-port/Runtime/Touch
+          sparse-checkout: |
+            android-port/Runtime/Touch
+            android-port/Runtime/Platform
           persist-credentials: false
           lfs: false
       - name: Verify production binding and path resolver bytes
@@ -198,8 +200,18 @@ jobs:
                   hits=[m for line in logs.splitlines() if (m:=LINE.fullmatch(line)) and int(m[1])==live and m[2].strip()=="Unity" and m[3].strip()==proof]
                   final["touch_only_button"]=len(hits)==1
                   print("RAFT_MASK_BUTTON_COUNT",len(hits),flush=True)''')
+          marker='    return final,live'
+          assert updated.count(marker)==1
+          updated=updated.replace(marker,'''    if case=="touch" and final.get("touch_only_button") and final.get("case_pass"):
+                  from stick_trial import exercise
+                  final["sticks"]=exercise(adb,pid,focus,live,LINE,q["size"])
+                  publish(final,root/"touch-traffic.json","RAFT_STICK_RESULT")
+              return final,live''')
           compile(updated,str(driver),'exec')
           driver.write_text(updated)
+          stick=Path('clients/IN_GAME_PROOF/input-smoke/stick_trial.py').read_text()
+          compile(stick,'stick_trial.py','exec')
+          driver.with_name('stick_trial.py').write_text(stick)
           text=guest.read_text()
           anchor='if [ "$driver_rc" != 0 ]; then'
           assert text.count(anchor)==1
@@ -218,6 +230,10 @@ jobs:
           cp "$s/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs" "$s/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs" "$s/touch-menu/input-path-resolution/RaftProofPathResolution.cs" "$s/touch-menu/ui-touch-binding-repair/android-isolated/RaftProofTrafficFixture.cs" "$p/Assets/Scripts/"
           dir=native-binding/android-port/Runtime/Touch
           cp "$dir/AndroidUiTouchHost.cs" "$dir/AndroidUiTouchBinding.cs" "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/"
+          overlay=native-binding/android-port/Runtime/Platform/AndroidTouchGamepadOverlay.cs
+          test "$(git hash-object "$overlay")" = 7886aaaf8339b5958c3a5274d21690f7539026ea
+          cp "$overlay" clients/IN_GAME_PROOF/input-smoke/StickTrial.cs "$p/Assets/Scripts/"
+          cmp "$overlay" "$p/Assets/Scripts/AndroidTouchGamepadOverlay.cs"
           # Vary the authored fixture only. Keep production binding bytes identical.
           python3 - "$p/Assets/Scripts/RaftProofTrafficFixture.cs" <<'PY'
           import sys
@@ -357,6 +373,8 @@ jobs:
                                      repair.Point.bindings[2].groups=="Touch" && repair.Click.bindings[2].groups=="Touch")
                                       Debug.Log("RAFT_MASK_BUTTON run="+runId+" touch_only=true");
                                   proofReported=true;''')
+          change('proofReported=true;','''proofReported=true;
+                                  if(touchOnly)gameObject.AddComponent<StickTrial>();''')
           path.write_text(source)
           print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
           PY
@@ -366,7 +384,7 @@ jobs:
           cmp "$dir/AndroidUiTouchBinding.cs" "$p/Assets/Scripts/AndroidUiTouchBinding.cs"
           echo "RAFT_PRODUCTION_BINDING_STAGED fixture=true original_game=false"
           cp "$s/touch-menu/input-system-traffic-android/RaftProofTrafficBuild.cs" "$p/Assets/Editor/"
-          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 8
+          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 10
           cmp "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/AndroidTouchPathResolution.cs"
           printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
           cp proof-native-private/installed.json proof-native-private/packet.json
@@ -488,7 +506,7 @@ jobs:
               assert r['binding_scope']['scope_admitted'] and r['binding_scope']['malformed']==0
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
-                  assert r['binding_scope']['proof_admitted'] and r['touch_only_button']
+                  assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==2
           print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
