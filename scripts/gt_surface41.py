@@ -61,6 +61,11 @@ def plan(data,number,targets=TARGETS):
     w.keyword_routes(parsed,pairs,orphans,passes)
     layout,_=w.shaderlab_layout(parsed,passes,expected_property_count=props,
           allow_out_of_range_defaults=number in (2415,2443,2406,2412,2427,722,938,879),allow_original_per_renderer_and_drawer=True,allow_next23b_texture_hdr_flags=True)
+    terrain=number in (718,724,576,939)
+    if terrain:
+        arrays={x["m_Name"] for x in parsed["m_PropInfo"]["m_Props"]
+                if x["m_Type"]==4 and x["m_DefTexture"]["m_TexDim"]==5}
+        need(arrays=={"_Diffuse","_NormalSAO"},"terrain_array_properties")
     names=parsed["m_KeywordNames"]
     def mask(row):
         return frozenset(names[i] for i in row["original_variant_metadata"]["m_KeywordIndices"])
@@ -98,7 +103,12 @@ def plan(data,number,targets=TARGETS):
             rows.append((tuple(sorted(keys)),pair))
         keys=[k for k,_ in rows]
         need(len(keys)==len(set(keys)),"duplicate_mask")
-        if index==0 and counts[0]==6:
+        if terrain and index in (1,3):
+            base=expected_lights() if index==1 else {frozenset([k]) for k in ("SHADOWS_DEPTH","SHADOWS_CUBE")}
+            expected={light.union(inst,alpha) for light in base for inst in ([],["INSTANCING_ON"])
+                      for alpha in ([],["_ALPHATEST_ON"])}
+            need(set(map(frozenset,keys))==expected,"terrain_light_masks")
+        elif index==0 and counts[0]==6:
             expected={frozenset(probe+extra) for probe in ([],["LIGHTPROBE_SH"],["LIGHTPROBE_SH","VERTEXLIGHT_ON"])
                       for extra in ([],["INSTANCING_ON"])}
             need(set(map(frozenset,keys))==expected,"sparse_light_masks")
@@ -138,7 +148,7 @@ def recover(data,number,root,report,targets=TARGETS):
                 align=True
             report["phase"]="paired_blocks"
             bodies[ordinal]=paired_blocks(folder,selected[pair["vs"]["program_ref"]]["source_code"],align)
-            if index==1 and len(keys)==13:
+            if index==1 and len(keys) in (13,52):
                 report["phase"]="cube_canonical"
                 bodies[ordinal]=forward_add(bodies[ordinal],keys[ordinal],folder)
         sparse=index==0 and len(keys)==6
@@ -151,14 +161,16 @@ def recover(data,number,root,report,targets=TARGETS):
                 pragmas=["#pragma multi_compile SHADOWS_DEPTH SHADOWS_CUBE"]
                 if len(keys)==4: pragmas.append("#pragma multi_compile_instancing")
             else:
-                pragmas=["#pragma multi_compile_fwdadd_fullshadows" if len(keys)==13 else
+                pragmas=["#pragma multi_compile_fwdadd_fullshadows" if len(keys) in (13,52) else
                          "#pragma multi_compile "+" ".join(sorted(LIGHTS))]
+            if number in (718,724,576,939):
+                pragmas.extend(["#pragma multi_compile_instancing","#pragma multi_compile __ _ALPHATEST_ON"])
             names=sorted(set().union(*keys))
             body=routed_stage([dict(enabled=k,program=i) for i,k in enumerate(keys)],names,bodies)
         else:
             pragmas,body=strict_engine_router(keys,bodies)
         program=w.attach(w.MARKER,"\n".join([*pragmas,body]))
-        if index==1 and len(keys)==13:
+        if index==1 and len(keys) in (13,52):
             need(program.count("#pragma use_dxc vulkan")==1,"cube_dxc_pragma")
             print("SURFACE_DXC_FORWARD_ADD",number,len(keys),flush=True)
         else:
