@@ -1,5 +1,5 @@
 {
-  "request_id": "post60-chain-c9f2c3a91d",
-  "reason": "Validate corrected post40 receipt chain and final same-export material joins in the serialized private build.",
-  "requested_from_sha": "c9f2c3a91d7fd34644f3d64b7891a11813c20260"
+  "request_id": "terrain-fft-333dc7ccc4",
+  "reason": "Replace pre-fix experiment; verify 1536 real material documents and seven FFT passes, preserve strict trial conditions, private player only.",
+  "requested_from_sha": "333dc7ccc4ed7bed044481085fd0c421da242da1"
 }
