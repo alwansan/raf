@@ -3930,6 +3930,12 @@ jobs:
           # Replay validated candidates from the untouched ZIP2 owners before cleanup.
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_water_sky install "$RUNNER_TEMP"
 
+      - name: Install Vulkan-verified fog, graph and particle programs on original export GUIDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_effects install "$RUNNER_TEMP"
+
       - name: Delete all pristine remaining shader source owners after post23 recovery
         if: always()
         shell: bash
@@ -3990,6 +3996,7 @@ jobs:
           path: |
             ${{ runner.temp }}/w1-native-material-shader-summary.json
             ${{ runner.temp }}/gt-post29-water-sky-safe.json
+            ${{ runner.temp }}/gt-effects-postrestore-safe.json
             ${{ runner.temp }}/t3-native-material-shader-quality.json
             ${{ runner.temp }}/t5-native-material-texture-links.txt
             ${{ runner.temp }}/w1-native-water-contract-summary.json
