@@ -39,10 +39,16 @@ def expected_lights():
     return masks
 
 
-def plan(data,number):
-    file,digest,props=TARGETS[number]
+def spec(number,targets):
+    row=targets[number]
+    if targets is TARGETS:
+        return (*row,(4,33,8,58),COUNTS)
+    return row
+
+
+def plan(data,number,targets=TARGETS):
+    file,digest,props,topology,counts=spec(number,targets)
     owner="sharedassets%d.assets"%file
-    topology=(4,33,8,58)
     with (data/owner).open("rb") as f:
         obj=batch.SerializedFile(batch.EndianBinaryReader(f)).objects[number]
         need(obj.type.name=="Shader" and hashlib.sha256(obj.get_raw_data()).hexdigest()==digest,"source_identity")
@@ -53,7 +59,7 @@ def plan(data,number):
         permutation=w.variant_key,linker=w.linked_program,topology=topology)
     w.keyword_routes(parsed,pairs,orphans,passes)
     layout,_=w.shaderlab_layout(parsed,passes,expected_property_count=props,
-          allow_out_of_range_defaults=number in (2415,2443),allow_original_per_renderer_and_drawer=True,allow_next23b_texture_hdr_flags=True)
+          allow_out_of_range_defaults=number in (2415,2443,2406,2412,2427,722,938,879),allow_original_per_renderer_and_drawer=True,allow_next23b_texture_hdr_flags=True)
     names=parsed["m_KeywordNames"]
     def mask(row):
         return frozenset(names[i] for i in row["original_variant_metadata"]["m_KeywordIndices"])
@@ -72,7 +78,10 @@ def plan(data,number):
     for index,ps in enumerate(parsed["m_SubShaders"][0]["m_Passes"]):
         mode=MODES[index]
         tags=dict(ps["m_State"]["m_Tags"]["tags"])
-        need(tags["LIGHTMODE"]==mode.upper(),"source_mode")
+        if number==2406 and index==2:
+            need("LIGHTMODE" not in tags,"unexpected_lightmode")
+        else:
+            need(tags["LIGHTMODE"]==mode.upper(),"source_mode")
         rows=[]
         for pair in pairs:
             if pair["pass"]!=index: continue
@@ -83,7 +92,7 @@ def plan(data,number):
             if index==3:
                 # Unity injects this pass macro; it is not a switchable variant.
                 fixed="UNITY_PASS_SHADOWCASTER"
-                need((fixed in keys)==(number in (2443,721,231)),"shadow_pass_macro")
+                need((fixed in keys)==(number in (2443,721,231,2406,2427,938,879)),"shadow_pass_macro")
                 keys=keys-{fixed}
             rows.append((tuple(sorted(keys)),pair))
         keys=[k for k,_ in rows]
@@ -92,16 +101,17 @@ def plan(data,number):
             need(set(map(frozenset,keys))==expected_lights(),"forward_add_lights")
         elif index==3:
             expected={frozenset([shadow]+extra) for shadow in ("SHADOWS_DEPTH","SHADOWS_CUBE")
-                      for extra in ([],["INSTANCING_ON"])}
+                      for extra in (([],["INSTANCING_ON"]) if counts[index]==4 else ([],))}
             need(set(map(frozenset,keys))==expected,"shadow_routes")
         else:
             strict_engine_router(keys,{n:"check" for n in range(len(keys))})
         result.append(rows)
+    need(tuple(map(len,result))==counts,"source_counts")
     return layout,result,passes,programs,table,parsed["m_Name"]
 
 
-def recover(data,number,root,report):
-    layout,groups,passes,programs,table,name=plan(data,number)
+def recover(data,number,root,report,targets=TARGETS):
+    layout,groups,passes,programs,table,name=plan(data,number,targets)
     blocks=layout.split(w.MARKER)
     need(len(blocks)==len(groups)+1,"pass_slots")
     code=blocks[0]
@@ -124,7 +134,8 @@ def recover(data,number,root,report):
             bodies[ordinal]=paired_blocks(folder,selected[pair["vs"]["program_ref"]]["source_code"],align)
         if index in (1,3):
             pragmas=(["#pragma multi_compile_fwdadd_fullshadows"] if index==1 else
-                     ["#pragma multi_compile SHADOWS_DEPTH SHADOWS_CUBE","#pragma multi_compile_instancing"])
+                     ["#pragma multi_compile SHADOWS_DEPTH SHADOWS_CUBE"])
+            if index==3 and len(keys)==4: pragmas.append("#pragma multi_compile_instancing")
             names=sorted(set().union(*keys))
             body=routed_stage([dict(enabled=k,program=i) for i,k in enumerate(keys)],names,bodies)
         else:
@@ -137,26 +148,26 @@ def recover(data,number,root,report):
     return code,name,all_keys
 
 
-def stage(data,root):
+def stage(data,root,targets=TARGETS):
     rows=[]
-    for number in TARGETS:
+    for number in targets:
         report={"phase":"plan"}
         folder=root/str(number)
         folder.mkdir(parents=True)
         try:
-            code,name,keys=recover(data,number,folder,report)
+            code,name,keys=recover(data,number,folder,report,targets)
         except Exception as err:
             print("SURFACE_BLOCKED",number,report,batch.failure(err))
             continue
         path="Assets/w%d.shader"%number
         (root/path).write_bytes(code.encode())
-        rows.append(dict(id=number,name=name,path=path,properties=TARGETS[number][2],
+        rows.append(dict(id=number,name=name,path=path,properties=targets[number][2],
                          passes=len(keys),sha=hashlib.sha256(code.encode()).hexdigest(),keys=keys))
     (root/"request.json").write_text(json.dumps(dict(rows=rows)))
-    need(rows,"particle_batch_empty")
+    need(rows,"surface_batch_empty")
 
 
-def verify(root,decoder):
+def verify(root,decoder,targets=TARGETS):
     import UnityPy
     import subprocess
     from scripts.gt_verify_921_shader_bundle import verify_routes,unity_vulkan_modules
@@ -173,7 +184,7 @@ def verify(root,decoder):
             table,=[w.records(parts) for platform,parts in w.decoded_platforms(tree) if platform==18]
             keys=[set(map(frozenset,group)) for group in row["keys"]]
             counts=tuple(map(len,keys))
-            need(counts==COUNTS,"route_population")
+            need(counts==spec(number,targets)[4],"route_population")
             verify_routes(parsed,table,engine_routes=keys,smolv_decoder=str(decoder),
                           expected_counts=counts,strict_engine=True)
             indices={item["m_BlobIndex"] for ps in parsed["m_SubShaders"][0]["m_Passes"]
@@ -188,7 +199,7 @@ def verify(root,decoder):
             passed.append(number)
         except Exception as err:
             print("SURFACE_ANDROID_BLOCKED",number,batch.failure(err))
-    need(sorted(passed)==sorted(TARGETS),"particle_batch_incomplete")
+    need(sorted(passed)==sorted(targets),"surface_batch_incomplete")
 
 
 if __name__=="__main__":
