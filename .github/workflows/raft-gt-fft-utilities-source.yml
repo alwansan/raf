@@ -31,12 +31,14 @@ jobs:
           sparse-checkout: |
             .github/workflows
             scripts
+            tools
+            config
             tests
             android-port/Experiments/GT/Editor
       - run: |
-          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 UnityPy==1.23.0
           python3 -m unittest discover -s tests -p 'test_gt_fft_utilities*.py' -v
-          python3 -m unittest tests.test_gt_install_fft_utilities_original -v
+          python3 -m unittest discover -s tests -p 'test_gt_install_fft_utilities_original.py' -v
           python3 -m unittest discover -s tests -p test_gt_original_921_bundle.py -v
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -60,7 +62,6 @@ jobs:
           selected={key:value for key,value in PINS.items() if key in ('Raft_Data/resources.assets','Raft_Data/sharedassets0.assets')}
           stage(Path('.gt-zip2'),Path(os.environ['RUNNER_TEMP'])/'gt-fft-original',pins=selected)
           PY
-          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
       - name: Recover all twelve original programs; bounded FFT HLSLcc compiler-lowering control
