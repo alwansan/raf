@@ -1,5 +1,5 @@
 name: RAFT original Android menu integration
-run-name: ${{ contains(github.event.head_commit.message, '[pad-menu]') && 'RAFT Android gamepad New World interaction' || 'RAFT Android isolated touch interaction' }}
+run-name: ${{ contains(github.event.head_commit.message, '[pad-menu]') && 'RAFT Android offline world entry and rendered player camera' || 'RAFT Android isolated touch interaction' }}
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -78,10 +78,10 @@ jobs:
           set -euo pipefail
           p=clients/IN_GAME_PROOF
           test "$(git hash-object "$p/gamepad/pad.c")" = ed04d2f28ef7d1549690c1c70be8bf633c4439fb
-          test "$(git hash-object "$p/pad-menu/guest.sh")" = 6ef20caf142a747fa6eaf7834a89aa0c0ff524e6
-          test "$(git hash-object "$p/pad-menu/RaftPadWatch.cs")" = ef71d09ac3dad536ef25d795abd0aa2a49d95ad2
-          test "$(git hash-object "$p/pad-menu/drive.py")" = 2d240bff8864d9cefd443b1344890bcb3e2dc925
-          test "$(git hash-object "$p/pad-menu/test_drive.py")" = fd8c9213901cdd9021f6a1bd8652b0f393fe9524
+          test "$(git hash-object "$p/pad-menu/guest.sh")" = cda65aa0cb52246de939004d9e7c1d5bbdec5b70
+          test "$(git hash-object "$p/pad-menu/RaftPadWatch.cs")" = d1c8addd1499867d1a744f01724d00a70df6edb4
+          test "$(git hash-object "$p/pad-menu/drive.py")" = 18d0cbe4812e3805b1bfba5b0fdb904e532139fd
+          test "$(git hash-object "$p/pad-menu/test_drive.py")" = c1be5572d1a80d7aba8f9e17a2ee15aba9824f40
           bash -n "$p/pad-menu/guest.sh"
           gcc -static -O2 -Wall -Werror "$p/gamepad/pad.c" -o "$RUNNER_TEMP/raft-pad"
           sudo apt-get -o Acquire::Retries=3 update -qq
@@ -1552,7 +1552,7 @@ jobs:
           v=clients/IN_GAME_PROOF/touch-menu/input-path-resolution
           test "$(git hash-object "$v/prepare_guest_host.sh")" = adb2f151dbe24c7764307935342340ed6586965d
           bash "$v/prepare_guest_host.sh" "$GITHUB_WORKSPACE/proof-native-private"
-      - name: Verify Android gamepad New World selection, exact receiver and visible panel transition
+      - name: Verify original Android New World panel, offline world entry and local player camera frames
         if: contains(github.event.head_commit.message, '[pad-menu]')
         run: bash clients/IN_GAME_PROOF/pad-menu/guest.sh
       - name: Compare original sources after isolated large-map UI touch repair
