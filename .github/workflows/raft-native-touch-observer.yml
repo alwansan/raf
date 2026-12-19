@@ -4,6 +4,7 @@ on:
     branches: [feature/android-native-port]
     paths:
       - qa/native-touch/**
+      - android-port/Runtime/Touch/**
       - .github/workflows/raft-native-touch-observer.yml
 permissions:
   contents: read
@@ -18,6 +19,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             qa/native-touch
+            android-port/Runtime/Touch
             Raft/Raft_Data/Managed
       - name: Compile passive observer with real game Unity and InputSystem APIs
         run: |
@@ -30,9 +32,10 @@ jobs:
             test -s "$file"
             refs+=("-reference:$file")
           done
-          dotnet "$csc" -nologo -nostdlib -langversion:9 -target:library -out:"$RUNNER_TEMP/observer.dll" "${refs[@]}" qa/native-touch/RaftTouchWorldWatch.cs
+          dotnet "$csc" -nologo -nostdlib -langversion:9 -target:library -out:"$RUNNER_TEMP/observer.dll" "${refs[@]}" qa/native-touch/RaftTouchWorldWatch.cs android-port/Runtime/Touch/*.cs
           test -s "$RUNNER_TEMP/observer.dll"
           echo OBSERVER_API_COMPILE_PASS
+          echo TOUCH_BINDING_API_COMPILE_PASS
       - name: Reject false touchscreen and camera progress
         run: |
           python3 -m pip install --user Pillow==11.3.0

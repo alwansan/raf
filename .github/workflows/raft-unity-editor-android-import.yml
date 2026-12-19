@@ -4349,6 +4349,12 @@ jobs:
           mkdir -p "$qa_root"
           cp qa/native-touch/RaftTouchWorldWatch.cs "$qa_root/"
           cmp qa/native-touch/RaftTouchWorldWatch.cs "$qa_root/RaftTouchWorldWatch.cs"
+          touch_root="$RUNNER_TEMP/project/ExportedProject/Assets/RaftAndroid/Touch"
+          mkdir -p "$touch_root"
+          for unit in AndroidUiTouchHost AndroidUiTouchBinding AndroidTouchPathResolution; do
+            cp "android-port/Runtime/Touch/$unit.cs" "$touch_root/"
+            cmp "android-port/Runtime/Touch/$unit.cs" "$touch_root/$unit.cs"
+          done
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_p03_production_v2_integration --phase stage \
             --project "$RUNNER_TEMP/project/ExportedProject" \
             --snapshot "$RUNNER_TEMP/gt-native-p03-v2-private-snapshot.json"
