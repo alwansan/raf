@@ -11,6 +11,41 @@ PRE=[READY,row(1,'NONE'),row(2,'TARGET'),row(3,'TARGET')]
 POST=[row(4,'TARGET',1),ENTRY,row(5,'OPEN'),row(6,'OPEN')]
 
 class Pad(unittest.TestCase):
+    def test_world_render_order(self):
+        from drive import world_rows, active_render
+        log='\n'.join('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,i,state,frames)
+                      for i,(state,frames) in enumerate([('SUBMIT',0),('LOADING',0),('RENDERED',5),('RENDERED',7)],1))
+        rows=world_rows(log,R)
+        self.assertTrue(active_render(rows,1))
+        for history,submit in [(rows,0),(rows,3),(rows[:-1],1),(rows[:-1]+[(4,'RENDERED',5)],1),
+                               (rows[:-1]+[(4,'SCENE',7)],1)]:
+            self.assertFalse(active_render(history,submit))
+        for bad in (log.replace(R,'9-9'),log.replace('seq=3','seq=5'),log.replace('LOADING','ONLINE'),
+                    log.replace('LOADING','BINDING')):
+            with self.assertRaises(RuntimeError): world_rows(bad,R)
+    def test_offline_flow(self):
+        import io
+        from unittest.mock import patch, Mock
+        from drive import world_game
+        pad=Mock()
+        pad.poll.return_value=None
+        pad.stdin=io.BytesIO()
+        history=[]
+        states=iter(['FOCUS','TYPE','FINISH','down','CREATE','SUBMIT','LOADING','RENDERED'])
+        keys=[]
+        def adb(*args):
+            if args[0]=='logcat':
+                state=next(states)
+                for n in range(2 if state!='SUBMIT' else 1):
+                    history.append('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,len(history)+1,state,5+n if state=='RENDERED' else 0))
+                return '\n'.join(history)
+            if args[1]=='pidof':return '123'
+            keys.append(args)
+        frame=Image.linear_gradient('L').resize((160,90)).convert('RGB')
+        with patch('drive.adb',side_effect=adb),patch('drive.time.sleep'),patch('drive.screen',return_value=frame),patch('builtins.print'):
+            world_game(R,'123',pad,Image.new('RGB',(160,90),'black'))
+        self.assertEqual(pad.stdin.getvalue(),b'a\ndown\na\n')
+        self.assertEqual(keys,[('shell','input','text','RaftProof'),('shell','input','keyevent','KEYCODE_ENTER')])
     def test_adb_binary_capture(self):
         import io
         from unittest.mock import patch
