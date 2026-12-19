@@ -80,8 +80,10 @@ jobs:
           test "$(git hash-object "$p/gamepad/pad.c")" = ed04d2f28ef7d1549690c1c70be8bf633c4439fb
           test "$(git hash-object "$p/pad-menu/guest.sh")" = cda65aa0cb52246de939004d9e7c1d5bbdec5b70
           test "$(git hash-object "$p/pad-menu/RaftPadWatch.cs")" = a375f7071a0a97aaa8907046e10cf13eee61595b
-          test "$(git hash-object "$p/pad-menu/drive.py")" = 0b1e78d8b814876c093c5309b0260f654753fc97
-          test "$(git hash-object "$p/pad-menu/test_drive.py")" = 0774c37f349d4879c0eedf6bbaec18bb8e1719e1
+          test "$(git hash-object "$p/pad-menu/drive.py")" = 15b6a7fd83de45787b717cb32eec95eb8e6f0462
+          test "$(git hash-object "$p/pad-menu/test_drive.py")" = 5d11fb38c2142c2933bb9956e4c28454d0c35698
+          test "$(git hash-object "$p/pad-menu/world_pixels.py")" = ce8fb6ad5ee3b5d223d7fa619bf7231aaa2d8bf9
+          test "$(git hash-object "$p/pad-menu/test_world_pixels.py")" = 5363f6a6b411fcf1c0c9b5e5a008511ea8c9f566
           bash -n "$p/pad-menu/guest.sh"
           gcc -static -O2 -Wall -Werror "$p/gamepad/pad.c" -o "$RUNNER_TEMP/raft-pad"
           sudo apt-get -o Acquire::Retries=3 update -qq
@@ -1274,6 +1276,7 @@ jobs:
           mkdir -p "$root/Assets/RaftIndependentProof/Editor"
           if [[ "$PAD_MENU" = true ]]; then
             python3 -B clients/IN_GAME_PROOF/pad-menu/test_drive.py -v
+            python3 -B clients/IN_GAME_PROOF/pad-menu/test_world_pixels.py -v
             cp clients/IN_GAME_PROOF/pad-menu/RaftPadWatch.cs "$root/Assets/RaftIndependentProof/"
           fi
           cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs "$root/Assets/RaftIndependentProof/"

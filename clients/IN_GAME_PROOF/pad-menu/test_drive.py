@@ -33,18 +33,19 @@ class Pad(unittest.TestCase):
         pad.poll.return_value=None
         pad.stdin=io.BytesIO()
         history=[]
-        states=iter(['FOCUS','TYPE','FINISH','down','CREATE','SUBMIT','LOADING','OVERLAY','PLAYABLE'])
+        states=iter(['FOCUS','TYPE','FINISH','down','CREATE','SUBMIT','LOADING','OVERLAY']+['PLAYABLE']*3)
         keys=[]
         def adb(*args):
             if args[0]=='logcat':
                 state=next(states)
                 for n in range(2 if state!='SUBMIT' else 1):
-                    history.append('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,len(history)+1,state,5+n if state=='PLAYABLE' else 0))
+                    history.append('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,len(history)+1,state,5+len(history) if state=='PLAYABLE' else 0))
                 return '\n'.join(history)
             if args[1]=='pidof':return '123'
             keys.append(args)
-        frame=Image.linear_gradient('L').resize((160,90)).convert('RGB')
-        with patch('drive.adb',side_effect=adb),patch('drive.time.sleep'),patch('drive.screen',return_value=frame),patch('builtins.print'):
+        gradient=Image.linear_gradient('L').resize((160,90))
+        frames=[Image.merge('RGB',(gradient,gradient.point(lambda x:min(255,x+i)),gradient)) for i in (36,56,76)]
+        with patch('drive.adb',side_effect=adb),patch('drive.time.sleep'),patch('drive.screen',side_effect=frames),patch('builtins.print'):
             world_game(R,'123',pad,Image.new('RGB',(160,90),'black'))
         self.assertEqual(pad.stdin.getvalue(),b'a\ndown\na\n')
         self.assertEqual(keys,[('shell','input','text','RaftProof'),('shell','input','keyevent','KEYCODE_ENTER')])

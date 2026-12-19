@@ -109,6 +109,16 @@ def world_game(run,pid,pad,panel):
             print('RAFT_WORLD_FRAME delta=%d levels=%d magenta=%d samples=14400'%(delta,bins,pink),flush=True)
             check(delta>=1440 and bins>=32 and pink<144,'world_pixels')
             print('RAFT_WORLD_PASS original_create=true offline=true local_player=true raft=true water_object=true loading_complete=true panels_hidden=true camera_frames='+str(frames),flush=True)
+            from world_pixels import check_frames
+            captures=[frame]
+            for _ in range(2):
+                time.sleep(2)
+                current=world_rows(adb('logcat','-d','--pid='+pid,'-v','raw','Unity:I','*:S'),run)
+                check(active_render(current,submit) and current[-1][2]>frames,'world_camera_stalled')
+                frames=current[-1][2]
+                captures.append(screen(pid))
+            check_frames(captures)
+            print('RAFT_FRAME_SANITY_PASS samples=3 visual_parity_proven=false',flush=True)
             return
         if pressed or seq<last+2 or len(rows)<2 or rows[-2][1]!=state: continue
         if state=='TYPE' and not typed:
