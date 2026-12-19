@@ -1,4 +1,4 @@
-name: RAFT Unity late touch plus registered Android mouse on the same APK
+name: RAFT automatic production UI host with late Android touchscreen and registered mouse
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -36,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           dir=native-binding/android-port/Runtime/Touch
+          test "$(git hash-object "$dir/AndroidUiTouchHost.cs")" = 696a8c5755a913edc7dda0ec09c7b6b2ff3e6e27
           test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = b0ae44f5610fd24073d5af8f905d56ceb3c8edc1
           test "$(git hash-object "$dir/AndroidTouchPathResolution.cs")" = 011582aa3e7dad26de842c8cf6567740140b62f4
       - name: Admit exact metadata success, editor traffic limitation and proven transport
@@ -190,7 +191,7 @@ jobs:
           printf '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.androidjni":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.ugui":"1.0.0","com.unity.inputsystem":"1.7.0"}}\n' > "$p/Packages/manifest.json"
           cp "$s/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs" "$s/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs" "$s/touch-menu/input-path-resolution/RaftProofPathResolution.cs" "$s/touch-menu/ui-touch-binding-repair/android-isolated/RaftProofTrafficFixture.cs" "$p/Assets/Scripts/"
           dir=native-binding/android-port/Runtime/Touch
-          cp "$dir/AndroidUiTouchBinding.cs" "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/"
+          cp "$dir/AndroidUiTouchHost.cs" "$dir/AndroidUiTouchBinding.cs" "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/"
           # Vary the authored fixture only. Keep production binding bytes identical.
           python3 - "$p/Assets/Scripts/RaftProofTrafficFixture.cs" <<'PY'
           import sys
@@ -212,7 +213,14 @@ jobs:
                       if(d is Touchscreen && repair==null)return;''')
           change('repair=RaftProofIsolatedUiTouchRepair.Apply(module);',
                  '''if(!point.enabled||!click.enabled||IsPaired(fixtureTouch)){Fail();return;}
-                              repair=RaftProofIsolatedUiTouchRepair.Apply(module);''')
+                              var host=UnityEngine.Object.FindObjectOfType<global::RaftAndroid.TouchInput.AndroidUiTouchHost>();
+                              if(!host || !host.isActiveAndEnabled)return;
+                              var field=host.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                              if(field==null){Fail();return;}
+                              repair=field.GetValue(host) as RaftProofIsolatedUiTouchRepair;
+                              if(repair==null)return;''')
+          change('if(repair!=null)repair.Dispose();','repair=null;')
+          assert '.Apply(module)' not in source and 'repair.Dispose()' not in source
           change('if(!repair.applied){Fail();return;}',
                  '''if(!repair.applied||repair.status!="ARMED"||repair.pairedTouchDevices!=0)
                               {Fail();return;}
@@ -224,11 +232,12 @@ jobs:
           print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
           PY
           sed -i 's/RaftProofIsolatedUiTouchRepair/global::RaftAndroid.TouchInput.AndroidUiTouchBinding/g' "$p/Assets/Scripts/RaftProofTrafficFixture.cs"
-          grep -Fq 'global::RaftAndroid.TouchInput.AndroidUiTouchBinding.Apply(module)' "$p/Assets/Scripts/RaftProofTrafficFixture.cs"
+          cmp "$dir/AndroidUiTouchHost.cs" "$p/Assets/Scripts/AndroidUiTouchHost.cs"
+          grep -Fq 'field.GetValue(host) as global::RaftAndroid.TouchInput.AndroidUiTouchBinding' "$p/Assets/Scripts/RaftProofTrafficFixture.cs"
           cmp "$dir/AndroidUiTouchBinding.cs" "$p/Assets/Scripts/AndroidUiTouchBinding.cs"
           echo "RAFT_PRODUCTION_BINDING_STAGED fixture=true original_game=false"
           cp "$s/touch-menu/input-system-traffic-android/RaftProofTrafficBuild.cs" "$p/Assets/Editor/"
-          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 7
+          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 8
           cmp "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/AndroidTouchPathResolution.cs"
           printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
           cp proof-native-private/installed.json proof-native-private/packet.json
@@ -336,6 +345,8 @@ jobs:
           run=os.environ['WM01_LAYOUT_RUN_ID']
           b=json.loads((p/'build.json').read_text())
           c=json.loads((p/'binding-comparison.json').read_text())
+          registered=json.loads((p/'registered-mouse.json').read_text())
+          assert registered['run_id']==run and registered['case_pass'] and registered['registered_mouse']
           assert c['run_id']==run and c['apk_sha256']==b['apk_sha256'] and c['same_installed_bytes'] and c['distinct_processes'] and c['touch_repair_fixture_pass'] and c['mouse_transport_observed']
           for case in ('touch','mouse'):
               r=json.loads((p/(case+'-traffic.json')).read_text())
@@ -349,7 +360,7 @@ jobs:
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
                   assert r['binding_scope']['proof_admitted']
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()
