@@ -95,7 +95,7 @@ def install(root):
     join.verify(root)
     trace=read("private-export-lineage.json",40_000_000)
     protected=read("gt-full-smoke-private-unchanged-material-meta.json",80_000_000)
-    candidates=replay(root/"gt-native-remaining-original/Raft_Data")
+    candidates=replay(root/"gt-native-remaining-original/Raft_Data",workers=2)
     writes=plan(project,trace,before,candidates)
     result=prior.commit(writes,lambda:verify(project,protected))
     (root/"gt-landscape-postrestore-safe.json").write_text(json.dumps(result,sort_keys=True))
