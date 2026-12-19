@@ -1,4 +1,5 @@
-name: RAFT independent original Android isolated large-map UI touch repair
+name: RAFT original Android menu integration
+run-name: ${{ contains(github.event.head_commit.message, '[pad-menu]') && 'RAFT Android gamepad New World interaction' || 'RAFT Android isolated touch interaction' }}
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -71,6 +72,20 @@ jobs:
             tools/gt_remaining_scene_lighting
             tools/gt_fire34_live_pipeline
             tools/gt_fire34_loader_compat
+      - name: Check gamepad witness and virtual device before acquiring original inputs
+        if: contains(github.event.head_commit.message, '[pad-menu]')
+        run: |
+          set -euo pipefail
+          p=clients/IN_GAME_PROOF
+          test "$(git hash-object "$p/gamepad/pad.c")" = ed04d2f28ef7d1549690c1c70be8bf633c4439fb
+          test "$(git hash-object "$p/pad-menu/guest.sh")" = 6ef20caf142a747fa6eaf7834a89aa0c0ff524e6
+          test "$(git hash-object "$p/pad-menu/RaftPadWatch.cs")" = ef71d09ac3dad536ef25d795abd0aa2a49d95ad2
+          test "$(git hash-object "$p/pad-menu/drive.py")" = f1e91447cb318634cb42aec7c21958cbf7088417
+          test "$(git hash-object "$p/pad-menu/test_drive.py")" = 1b7265f321947e81205f762df7d57a16ce7bfcdc
+          bash -n "$p/pad-menu/guest.sh"
+          gcc -static -O2 -Wall -Werror "$p/gamepad/pad.c" -o "$RUNNER_TEMP/raft-pad"
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libgl1 libasound2t64
       # Source-free streaming patch correction verified in 48119852347 (26/26).
       - name: Admit original exact binding and read-only eligibility preflight
         run: |
@@ -1249,12 +1264,18 @@ jobs:
           d="$RUNNER_TEMP/in-game-private"
           timeout 600s python3 -B -m clients.IN_GAME_PROOF.install_candidate --project "$d/project/ExportedProject" --join "$d/joined.json" --packet "$d/candidate/input.json" --shader "$d/candidate/candidate.shader" --installed-plan "$d/installed.json" --out "$RUNNER_TEMP/wm01-scope-safe/candidate-install.json" --run-id "$WM01_LAYOUT_RUN_ID"
       - name: Stage the tested observer and private build entry after installation
+        env:
+          PAD_MENU: ${{ contains(github.event.head_commit.message, '[pad-menu]') }}
         run: |
           set -euo pipefail
           umask 077
           d="$RUNNER_TEMP/in-game-private"
           root="$d/project/ExportedProject"
           mkdir -p "$root/Assets/RaftIndependentProof/Editor"
+          if [[ "$PAD_MENU" = true ]]; then
+            python3 -B clients/IN_GAME_PROOF/pad-menu/test_drive.py -v
+            cp clients/IN_GAME_PROOF/pad-menu/RaftPadWatch.cs "$root/Assets/RaftIndependentProof/"
+          fi
           cp clients/IN_GAME_PROOF/RaftProofTargetObserver.cs clients/IN_GAME_PROOF/RaftProofSceneWatch.cs clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRoute.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBinding.cs "$root/Assets/RaftIndependentProof/"
           cp clients/IN_GAME_PROOF/integrated-menu/RaftProofMenuRouteEditor.cs clients/IN_GAME_PROOF/RaftProofComponentMenuBindingEditor.cs clients/IN_GAME_PROOF/RaftProofMenuObjectAudit.cs clients/IN_GAME_PROOF/RaftProofMenuSignatureAudit.cs "$root/Assets/RaftIndependentProof/Editor/"
           cp clients/IN_GAME_PROOF/touch-menu/RaftProofAndroidDisplay.cs clients/IN_GAME_PROOF/touch-menu/RaftProofMenuTouchWitness.cs "$root/Assets/RaftIndependentProof/"
@@ -1531,7 +1552,11 @@ jobs:
           v=clients/IN_GAME_PROOF/touch-menu/input-path-resolution
           test "$(git hash-object "$v/prepare_guest_host.sh")" = adb2f151dbe24c7764307935342340ed6586965d
           bash "$v/prepare_guest_host.sh" "$GITHUB_WORKSPACE/proof-native-private"
+      - name: Verify Android gamepad New World selection, exact receiver and visible panel transition
+        if: contains(github.event.head_commit.message, '[pad-menu]')
+        run: bash clients/IN_GAME_PROOF/pad-menu/guest.sh
       - name: Compare original sources after isolated large-map UI touch repair
+        if: "!contains(github.event.head_commit.message, '[pad-menu]')"
         run: |
           set -euo pipefail
           p=clients/IN_GAME_PROOF/touch-menu
