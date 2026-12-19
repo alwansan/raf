@@ -157,7 +157,8 @@ jobs:
           cmp "$dir/AndroidUiTouchBinding.cs" "$p/Assets/Scripts/AndroidUiTouchBinding.cs"
           echo "RAFT_PRODUCTION_BINDING_STAGED fixture=true original_game=false"
           cp "$s/touch-menu/input-system-traffic-android/RaftProofTrafficBuild.cs" "$p/Assets/Editor/"
-          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 6
+          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 7
+          cmp "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/AndroidTouchPathResolution.cs"
           printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
           cp proof-native-private/installed.json proof-native-private/packet.json
           printf '%s\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/run-id
