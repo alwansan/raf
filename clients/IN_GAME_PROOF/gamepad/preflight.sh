@@ -73,7 +73,7 @@ adb shell wm dismiss-keyguard
 adb shell am start -W -n org.raftqa.pad/.Probe
 printf 'down\na\n' | timeout 20 adb shell -T /data/local/tmp/raft-pad
 adb logcat -d -s PADQA:I AndroidRuntime:E -v brief | tee pad.log
-test "$(grep -c 'EDGE ' pad.log)" = 4
+test "$(grep -c 'EDGE ' pad.log)" = 6
 test "$(grep -c 'CLICK ' pad.log)" = 1
-grep -F 'CLICK count=1 focused=true edges=4 invalid=false' pad.log
+grep -F 'CLICK count=1 focused=true edges=6 fallbackEdges=2 invalid=false' pad.log
 if grep -q 'invalid=true' pad.log; then exit 1; fi

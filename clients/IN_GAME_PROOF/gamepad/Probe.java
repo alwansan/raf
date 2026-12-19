@@ -7,7 +7,12 @@ import android.widget.*;
 
 public class Probe extends Activity {
     private Button target;
-    private int id=-1, edges=0, clicks=0;
+    private int id=-1, edges=0, clicks=0, fallbackEdges=0;
+    private long buttonDownTime;
+    private static final int[] KEYS={KeyEvent.KEYCODE_DPAD_DOWN,KeyEvent.KEYCODE_DPAD_DOWN,
+        KeyEvent.KEYCODE_BUTTON_A,KeyEvent.KEYCODE_DPAD_CENTER,KeyEvent.KEYCODE_BUTTON_A,KeyEvent.KEYCODE_DPAD_CENTER};
+    private static final int[] ACTIONS={KeyEvent.ACTION_DOWN,KeyEvent.ACTION_UP,
+        KeyEvent.ACTION_DOWN,KeyEvent.ACTION_DOWN,KeyEvent.ACTION_UP,KeyEvent.ACTION_UP};
     private boolean invalid;
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -23,7 +28,7 @@ public class Probe extends Activity {
         first.setOnClickListener(v -> invalid=true);
         target.setOnClickListener(v -> {
             clicks++;
-            Log.i("PADQA","CLICK count="+clicks+" focused="+target.hasFocus()+" edges="+edges+" invalid="+invalid);
+            Log.i("PADQA","CLICK count="+clicks+" focused="+target.hasFocus()+" edges="+edges+" fallbackEdges="+fallbackEdges+" invalid="+invalid);
         });
         setContentView(box);
         first.requestFocus();
@@ -33,12 +38,17 @@ public class Probe extends Activity {
         InputDevice d=e.getDevice();
         if(d==null || !"Raft QA Controller".equals(d.getName())) return super.dispatchKeyEvent(e);
         if(id<0) id=d.getId();
+        // Android 11 redispatches unhandled BUTTON_A as DPAD_CENTER on stock buttons.
+        boolean fallback=(e.getFlags() & KeyEvent.FLAG_FALLBACK)!=0;
+        if(edges==2) buttonDownTime=e.getDownTime();
+        if(fallback) fallbackEdges++;
         invalid |= id<=0 || id!=d.getId() || !d.supportsSource(InputDevice.SOURCE_GAMEPAD)
             || !d.supportsSource(InputDevice.SOURCE_JOYSTICK) || e.getRepeatCount()!=0
-            || e.getKeyCode()!=(edges<2?KeyEvent.KEYCODE_DPAD_DOWN:KeyEvent.KEYCODE_BUTTON_A)
-            || e.getAction()!=edges%2 || edges>=4;
+            || edges>=KEYS.length || e.getKeyCode()!=KEYS[edges] || e.getAction()!=ACTIONS[edges]
+            || fallback!=(edges==3 || edges==5)
+            || (edges>=2 && e.getDownTime()!=buttonDownTime);
         edges++;
-        Log.i("PADQA","EDGE "+edges+" code="+e.getKeyCode()+" action="+e.getAction()+" invalid="+invalid);
+        Log.i("PADQA","EDGE "+edges+" code="+e.getKeyCode()+" action="+e.getAction()+" fallback="+fallback+" invalid="+invalid);
         return super.dispatchKeyEvent(e);
     }
 }
