@@ -80,6 +80,11 @@ def plan(data,number):
             if index==0:
                 need("DIRECTIONAL" in keys,"base_direction")
                 keys=keys-{"DIRECTIONAL"}
+            if index==3:
+                # Unity injects this pass macro; it is not a switchable variant.
+                fixed="UNITY_PASS_SHADOWCASTER"
+                need((fixed in keys)==(number in (2443,721,231)),"shadow_pass_macro")
+                keys=keys-{fixed}
             rows.append((tuple(sorted(keys)),pair))
         keys=[k for k,_ in rows]
         need(len(keys)==len(set(keys)),"duplicate_mask")
