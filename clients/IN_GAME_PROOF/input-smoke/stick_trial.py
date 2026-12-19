@@ -19,13 +19,29 @@ def exercise(adb,pid,focus,live,line,size):
             if rows:raise RuntimeError("duplicate_stick_stage")
             time.sleep(.35)
         raise RuntimeError("stick_timeout")
+    centers=[]
     for stage in range(2):
         m=wait(r"RAFT_STICKS TARGET %d (\d+) (\d+)"%stage)
         x,y=map(int,m.groups())
         assert 2<x<w-2 and 2<y<h-2
+        centers.append((x,y))
         tx,ty=(x,max(3,y-h//6)) if stage==0 else (max(3,x-w//7),y)
         print("RAFT_STICK_DRAG",stage,x,y,tx,ty,flush=True)
         adb("shell","input","swipe",str(x),str(y),str(tx),str(ty),"650" if stage==0 else "1400")
         wait("RAFT_STICKS RELEASE %d"%stage)
         print("RAFT_STICK_RELEASE_PASS",stage,flush=True)
-    return 2
+    from traffic_driver import HELPER,transport_receipt
+    import os
+    (x,y),(rx,ry)=centers
+    cmd=["shell","am","instrument","-w"]
+    for key,value in dict(run=os.environ["WM01_LAYOUT_RUN_ID"],trial="dual",x=x,y=y,rx=rx,ry=ry,dx=w//7,dy=h//6).items():
+        cmd.extend(["-e",key,str(value)])
+    assert pid()==live and focus()
+    receipt=transport_receipt(adb(*cmd,HELPER+"/.SourceInstrumentation",timeout=40))
+    assert receipt["verified"]
+    print("RAFT_STICK_DUAL_DISPATCH_PASS",flush=True)
+    wait("RAFT_STICKS BOTH")
+    wait("RAFT_STICKS LEFT_HELD")
+    wait("RAFT_STICKS BOTH_RELEASED")
+    print("RAFT_STICK_DUAL_PASS independent_release=true",flush=True)
+    return 3

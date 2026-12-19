@@ -213,6 +213,8 @@ jobs:
           compile(stick,'stick_trial.py','exec')
           driver.with_name('stick_trial.py').write_text(stick)
           text=guest.read_text()
+          assert text.count('"$h/SourceInstrumentation.java"')==1
+          text=text.replace('"$h/SourceInstrumentation.java"','"clients/IN_GAME_PROOF/input-smoke/SourceInstrumentation.java"')
           anchor='if [ "$driver_rc" != 0 ]; then'
           assert text.count(anchor)==1
           guest.write_text(text.replace(anchor,'bounded registered_mouse 360s python3 -B clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/registered_mouse.py || driver_rc=$?\n'+anchor))
@@ -378,7 +380,10 @@ jobs:
                                       Debug.Log("RAFT_MASK_BUTTON run="+runId+" touch_only=true");
                                   proofReported=true;''')
           change('proofReported=true;','''proofReported=true;
-                                  if(touchOnly)gameObject.AddComponent<StickTrial>();''')
+          #if UNITY_ANDROID && !UNITY_EDITOR
+                                  if(touchOnly)gameObject.AddComponent<StickTrial>();
+          #endif
+                                  ''')
           path.write_text(source)
           print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
           PY
@@ -509,8 +514,8 @@ jobs:
               assert r['binding_scope']['scope_admitted'] and r['binding_scope']['malformed']==0
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
-                  assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==2
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+                  assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==3
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true dual_sticks=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()

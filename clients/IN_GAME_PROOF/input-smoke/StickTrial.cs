@@ -14,14 +14,35 @@ public sealed class StickTrial : MonoBehaviour {
     AndroidTouchGamepadOverlay overlay;
     Gamepad pad;
     int stage, quiet;
-    bool pushed, failed;
+    bool pushed, failed, together, single;
+    int overlap, held, released;
     void Start() {
         overlay=gameObject.AddComponent<AndroidTouchGamepadOverlay>();
         if(!overlay.SetVisible(true)) Fail();
     }
     void Fail(){failed=true;Debug.Log("RAFT_STICKS FAIL");}
     void LateUpdate() {
-        if(failed || stage>=2)return;
+        if(failed || stage>2)return;
+        if(stage==2) {
+            if(pad==null || !pad.added){Fail();return;}
+            var move=pad.leftStick.ReadValue();
+            var look=pad.rightStick.ReadValue();
+            int fingers=0;
+            if(Touchscreen.current!=null)
+                foreach(var t in Touchscreen.current.touches)if(t.press.isPressed)fingers++;
+            bool forward=move.y>0.45f && Mathf.Abs(move.x)<0.15f;
+            bool turn=look.x< -0.45f && Mathf.Abs(look.y)<0.15f;
+            if(fingers==2 && forward && turn) {
+                if(++overlap==2){together=true;Debug.Log("RAFT_STICKS BOTH");}
+            }
+            if(fingers==1 && forward && look.magnitude<0.05f) {
+                if(++held==2){single=true;Debug.Log("RAFT_STICKS LEFT_HELD");}
+            }
+            if(fingers==0 && together && single && move.magnitude<0.05f && look.magnitude<0.05f) {
+                if(++released==3){Debug.Log("RAFT_STICKS BOTH_RELEASED");stage++;}
+            }
+            return;
+        }
         if(!overlay || !overlay.Visible || overlay.Editing){Fail();return;}
         if(quiet==0) {
             var panel=GameObject.Find("RaftAndroidOptionalTouchGamepad");
