@@ -1,5 +1,5 @@
 {
-  "request_id": "world-touch-205d4a4ac9",
-  "requested_from_sha": "205d4a4ac98afa19fe1c1850dadf8d2504ecc564",
-  "reason": "Supersedes unstarted 50491724170. Private signed APK/OBB on clean API30 emulator, scoped UI swap diagnostics, offline world entry, original deck and fire material slots, sky and water evidence, real touch camera rotation and frame checks. No release."
+  "request_id": "world-visual-246ccc4684",
+  "requested_from_sha": "246ccc4684585d2cf62908be079bdef0710c1042",
+  "reason": "Replace pending-only 50494581319 before it consumes build time. Require real menu touch, world, camera and walking relative to deck, FFT diagnostics and encrypted world captures for local inspection. No publication."
 }
