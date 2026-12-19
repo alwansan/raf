@@ -12,13 +12,19 @@ def exercise(adb,pid,focus,live,line,size):
                 m=line.fullmatch(raw)
                 if not m or int(m[1])!=live or m[2].strip()!="Unity":continue
                 text=m[3].strip()
-                if text=="RAFT_STICKS FAIL":raise RuntimeError("stick_fixture")
+                if text in ("RAFT_STICKS FAIL","RAFT_STICKS LOST_BINDING","RAFT_STICKS OVERLAY_ERROR"):
+                    print(text,flush=True)
+                    raise RuntimeError("stick_fixture")
                 match=re.fullmatch(pattern,text)
                 if match:rows.append(match)
             if len(rows)==1:return rows[0]
             if rows:raise RuntimeError("duplicate_stick_stage")
             time.sleep(.35)
+        print("RAFT_STICK_MISSING",pattern,flush=True)
         raise RuntimeError("stick_timeout")
+    wait("RAFT_STICKS BUTTON_SEALED")
+    wait("RAFT_STICKS OVERLAY_VISIBLE")
+    print("RAFT_STICK_PHASE button_sealed=true overlay_visible=true",flush=True)
     centers=[]
     for stage in range(2):
         m=wait(r"RAFT_STICKS TARGET %d (\d+) (\d+)"%stage)

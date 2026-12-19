@@ -379,11 +379,27 @@ jobs:
                                      repair.Point.bindings[2].groups=="Touch" && repair.Click.bindings[2].groups=="Touch")
                                       Debug.Log("RAFT_MASK_BUTTON run="+runId+" touch_only=true");
                                   proofReported=true;''')
-          change('proofReported=true;','''proofReported=true;
+          change('int calls,seq;', 'int calls,seq,stableButtonSamples;')
+          change('if(failed || seq>=120)return;', '''if(failed || seq>=120)return;
           #if UNITY_ANDROID && !UNITY_EDITOR
-                                  if(touchOnly)gameObject.AddComponent<StickTrial>();
-          #endif
-                                  ''')
+                          if(stableButtonSamples>=5)
+                          {
+                              if(stableButtonSamples==5)
+                              {
+                                  if(!observer.Valid || !ScopeValid() || calls!=1 || !Application.isFocused)
+                                  {Fail();return;}
+                                  observer.Dispose();
+                                  observer=null;
+                                  stableButtonSamples++;
+                                  Debug.Log("RAFT_STICKS BUTTON_SEALED");
+                                  gameObject.AddComponent<StickTrial>();
+                              }
+                              return;
+                          }
+          #endif''')
+          change('var mouse=new Totals();var touch=new Totals();', '''if(touchOnly && proofReported && calls==1 && feedback.color==Color.green)
+                              stableButtonSamples++;
+                          var mouse=new Totals();var touch=new Totals();''')
           path.write_text(source)
           print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
           PY

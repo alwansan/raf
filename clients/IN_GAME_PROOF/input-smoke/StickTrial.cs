@@ -15,14 +15,29 @@ public sealed class StickTrial : MonoBehaviour {
     Gamepad pad;
     int stage, quiet;
     bool pushed, failed, together, single;
+    bool BindingLive() {
+        var host=UnityEngine.Object.FindObjectOfType<RaftAndroid.TouchInput.AndroidUiTouchHost>();
+        if(!host || !host.isActiveAndEnabled || !Application.isFocused)return false;
+        var slot=host.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+        var binding=slot.GetValue(host) as RaftAndroid.TouchInput.AndroidUiTouchBinding;
+        return binding!=null && binding.Valid && binding.Point.bindings[2].groups=="Touch" &&
+            binding.Click.bindings[2].groups=="Touch";
+    }
     int overlap, held, released;
     void Start() {
         overlay=gameObject.AddComponent<AndroidTouchGamepadOverlay>();
-        if(!overlay.SetVisible(true)) Fail();
+        try {
+            if(!overlay.SetVisible(true)){Fail();return;}
+            Debug.Log("RAFT_STICKS OVERLAY_VISIBLE");
+        }catch(System.Exception){Debug.Log("RAFT_STICKS OVERLAY_ERROR");Fail();}
     }
     void Fail(){failed=true;Debug.Log("RAFT_STICKS FAIL");}
     void LateUpdate() {
         if(failed || stage>2)return;
+        if(!BindingLive()) {
+            if(quiet!=0 || stage==2){Debug.Log("RAFT_STICKS LOST_BINDING");Fail();}
+            return;
+        }
         if(stage==2) {
             if(pad==null || !pad.added){Fail();return;}
             var move=pad.leftStick.ReadValue();
