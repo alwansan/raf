@@ -4,6 +4,7 @@ on:
     branches: [feature/android-native-port]
     paths:
       - '.github/workflows/raft-gt-skybox-shared-scalar.yml'
+      - 'tools/gt_skybox_compiler_control/shared_scalar.py'
   workflow_dispatch:
 permissions:
   contents: read

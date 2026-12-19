@@ -17,6 +17,7 @@ def bind(source, field_digest):
             if hashlib.sha256(m[1]).hexdigest() == field_digest]
     c.require(len(hits) == 1 and BLOCK not in source, 'shared_scalar_shape')
     m = hits[0]
+    c.require(len(re.findall(rb'\bfloat\s+'+m[1]+rb'\s*;',source))==1,'duplicate_scalar')
     c.require(len(re.findall(rb'\b'+m[1]+rb'\b', source)) >= 3, 'shared_scalar_usage')
     # Both authenticated source stages store this value at byte 40 = c2.z.
     decl = b'cbuffer '+BLOCK+b' {\nfloat '+m[1]+b' : packoffset(c2.z);\n};'
