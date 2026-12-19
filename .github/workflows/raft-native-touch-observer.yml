@@ -4,6 +4,7 @@ on:
     branches: [feature/android-native-port]
     paths:
       - qa/native-touch/**
+      - scripts/t1_fft_dispatch_pair_audit.py
       - android-port/Runtime/Touch/**
       - .github/workflows/raft-native-touch-observer.yml
 permissions:
@@ -19,6 +20,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             qa/native-touch
+            scripts
             android-port/Runtime/Touch
             Raft/Raft_Data/Managed
       - name: Compile passive observer with real game Unity and InputSystem APIs

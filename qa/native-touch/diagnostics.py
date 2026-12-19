@@ -3,6 +3,11 @@ import json
 import re
 import subprocess
 from collections import Counter
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts import t1_fft_dispatch_pair_audit as fft
 
 ROOT = '/sdcard/Android/data/com.alwansan.raft.androidtest/files/raft-logs'
 FILE = re.compile(r'raft-(\d{8}T\d{9}-[a-f0-9]{8})-\d{4}\.jsonl')
@@ -18,18 +23,32 @@ FAULTS = {
 }
 
 
-def summarize(lines, session):
+def dispatch_summary(events):
+    report = fft.audit(events)
+    counts = {key: report[key] for key in ('before_count','paired_count','synchronous_thrown_count')}
+    counts['invalid'] = len(report['errors'])
+    counts['incomplete'] = len(report['unresolved_no_terminal_sequences'])
+    counts['gpu_execution_proven'] = False
+    counts['runtime_kernel_identity_proven'] = False
+    return counts
+
+
+def summarize(lines, session, events=None):
     counts = Counter()
     snapshots = []
     for line in lines:
         if len(line) > 131072:
             continue
         try:
-            row = json.loads(line)
+            row = json.loads(line, object_pairs_hook=fft.reject_duplicate_json_keys)
         except (ValueError, RecursionError):
             continue
         if not isinstance(row,dict) or row.get('session') != session:
             continue
+        if events is not None and row.get('operation') in (fft.BEFORE, fft.AFTER, fft.THREW):
+            if len(events) >= 32 or len(line) > 4096:
+                raise ValueError('dispatch_trace_limit')
+            events.append(row)
         detail = row.get('detail')
         if not isinstance(detail,str):
             continue
@@ -66,15 +85,20 @@ def collect():
     session, = sessions
     counts = Counter()
     snapshots = []
+    events = []
     for file in files:
         content = adb('head','-c','4325376',ROOT+'/'+file)
-        rows, totals = summarize(content.splitlines(),session)
+        rows, totals = summarize(content.splitlines(),session,events)
         snapshots.extend(rows)
         counts.update(totals)
     for row in snapshots[-24:]:
         print('NATIVE_DIAGNOSTIC',row)
     print('NATIVE_DIAGNOSTIC segments=%d snapshots=%d sampled_only=true' % (len(files),len(snapshots)),
           json.dumps(counts,sort_keys=True))
+    dispatch = dispatch_summary(events)
+    print('NATIVE_FFT_DISPATCH',json.dumps(dispatch,sort_keys=True))
+    if dispatch['synchronous_thrown_count'] or dispatch['invalid']:
+        raise SystemExit('original_fft_dispatch_fault')
     if any(counts[k] for k in FAULTS):
         raise SystemExit('render_fault_observed')
 

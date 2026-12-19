@@ -3,6 +3,30 @@ from drive import Trial, samples, Sample
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_fft_across_segments(self):
+        import json
+        from diagnostics import summarize, dispatch_summary, fft
+        def event(op,detail,session='one'):
+            return json.dumps(dict(area='water',operation=op,session=session,
+                                   detail='sequence=1; gpu_result=unverified; '+detail))
+        before=event(fft.BEFORE,'source_sha_prefix=8aa32937d423; original_findkernel_callsite_present=false; '
+                     'original_runtime_mapping=unverified; numeric_kernel_argument=4; original_exponent=7; '
+                     'shader_instance_session_local=11; pass_offset=0; group_xyz=1,128,1')
+        events=[]
+        summarize([before,event(fft.AFTER,'managed_dispatch_call_returned=true','other')],'one',events)
+        self.assertEqual(dispatch_summary(events)['incomplete'],1)
+        summarize([event(fft.AFTER,'managed_dispatch_call_returned=true')],'one',events)
+        result=dispatch_summary(events)
+        self.assertEqual(result['paired_count'],1)
+        self.assertFalse(result['gpu_execution_proven'])
+        self.assertFalse(result['runtime_kernel_identity_proven'])
+        self.assertGreater(dispatch_summary(events+[events[-1]])['invalid'],0)
+        events.pop()
+        summarize([event(fft.THREW,'managed_dispatch_threw=true; exception_kind=argument; '
+                         'original_runtime_mapping=unverified; water_rendering=unverified')],'one',events)
+        self.assertEqual(dispatch_summary(events)['synchronous_thrown_count'],1)
+        self.assertEqual(dispatch_summary([])['paired_count'],0)
+
     def test_world_material_observation(self):
         from drive import material_sample
         row='RAFT_MATERIALS nonce 1 4 0 0 0'
