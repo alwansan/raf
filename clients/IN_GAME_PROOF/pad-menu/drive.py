@@ -82,7 +82,7 @@ def world_rows(log,run):
 def active_render(rows,submit):
     if len(rows)<2 or not submit: return False
     a,b=rows[-2:]
-    return a[0]>submit and a[1]==b[1]=='RENDERED' and 4<=a[2]<b[2]
+    return a[0]>submit and a[1]==b[1]=='PLAYABLE' and 4<=a[2]<b[2]
 
 def world_game(run,pid,pad,panel):
     deadline=time.monotonic()+480
@@ -108,7 +108,7 @@ def world_game(run,pid,pad,panel):
             pink=sum(r>210 and b>210 and g<55 for r,g,b in frame.getdata())
             print('RAFT_WORLD_FRAME delta=%d levels=%d magenta=%d samples=14400'%(delta,bins,pink),flush=True)
             check(delta>=1440 and bins>=32 and pink<144,'world_pixels')
-            print('RAFT_WORLD_PASS original_create=true offline=true local_player=true raft=true water_object=true camera_frames='+str(frames),flush=True)
+            print('RAFT_WORLD_PASS original_create=true offline=true local_player=true raft=true water_object=true loading_complete=true panels_hidden=true camera_frames='+str(frames),flush=True)
             return
         if pressed or seq<last+2 or len(rows)<2 or rows[-2][1]!=state: continue
         if state=='TYPE' and not typed:

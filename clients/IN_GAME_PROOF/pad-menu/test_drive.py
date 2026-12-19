@@ -14,10 +14,12 @@ class Pad(unittest.TestCase):
     def test_world_render_order(self):
         from drive import world_rows, active_render
         log='\n'.join('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,i,state,frames)
-                      for i,(state,frames) in enumerate([('SUBMIT',0),('LOADING',0),('RENDERED',5),('RENDERED',7)],1))
+                      for i,(state,frames) in enumerate([('SUBMIT',0),('LOADING',0),('PLAYABLE',5),('PLAYABLE',7)],1))
         rows=world_rows(log,R)
         self.assertTrue(active_render(rows,1))
-        for history,submit in [(rows,0),(rows,3),(rows[:-1],1),(rows[:-1]+[(4,'RENDERED',5)],1),
+        for state in ('RENDERED','OVERLAY','CAMERA'):
+            self.assertFalse(active_render(world_rows(log.replace('PLAYABLE',state),R),1))
+        for history,submit in [(rows,0),(rows,3),(rows[:-1],1),(rows[:-1]+[(4,'PLAYABLE',5)],1),
                                (rows[:-1]+[(4,'SCENE',7)],1)]:
             self.assertFalse(active_render(history,submit))
         for bad in (log.replace(R,'9-9'),log.replace('seq=3','seq=5'),log.replace('LOADING','ONLINE'),
@@ -31,13 +33,13 @@ class Pad(unittest.TestCase):
         pad.poll.return_value=None
         pad.stdin=io.BytesIO()
         history=[]
-        states=iter(['FOCUS','TYPE','FINISH','down','CREATE','SUBMIT','LOADING','RENDERED'])
+        states=iter(['FOCUS','TYPE','FINISH','down','CREATE','SUBMIT','LOADING','OVERLAY','PLAYABLE'])
         keys=[]
         def adb(*args):
             if args[0]=='logcat':
                 state=next(states)
                 for n in range(2 if state!='SUBMIT' else 1):
-                    history.append('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,len(history)+1,state,5+n if state=='RENDERED' else 0))
+                    history.append('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,len(history)+1,state,5+n if state=='PLAYABLE' else 0))
                 return '\n'.join(history)
             if args[1]=='pidof':return '123'
             keys.append(args)

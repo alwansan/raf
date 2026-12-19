@@ -88,6 +88,18 @@ namespace RaftIndependentProof
             if(submitted){
                 if(!scene.isLoaded || scene.buildIndex<0 || scene.buildIndex==menuScene) return "LOADING";
                 var net=Unique("Raft_Network");
+                // LoadSceneManager.Load hides the overlays and enables input
+                // before clearing IsLoadingScene. Ignore earlier camera draws.
+                var loader=Field(net,"loadSceneManager") as Component;
+                var load=Field(loader,"loadPanel") as GameObject;
+                var wait=Field(loader,"waitPanel") as GameObject;
+                if(!loader || !object.Equals(Field(loader,"IsGameSceneLoaded"),true) ||
+                   !object.Equals(Field(loader,"IsLoadingScene"),false) ||
+                   !object.Equals(Field(loader,"IsLoadingLobbyScene"),false) ||
+                   !load || load.activeInHierarchy || !wait || wait.activeInHierarchy) {
+                    playerCamera=null;rendered=0;lastRender=-1;
+                    return "OVERLAY";
+                }
                 var manager=Unique("GameManager");
                 if(!object.Equals(Field(manager,"IsInNewGame"),true) ||
                    !object.Equals(Field(net,"isHost"),true) ||
@@ -101,7 +113,7 @@ namespace RaftIndependentProof
                    !water || !water.gameObject.activeInHierarchy || !cam || !cam.isActiveAndEnabled)
                     return "SPAWN";
                 if(cam!=playerCamera){playerCamera=cam;rendered=0;lastRender=-1;}
-                return rendered>=4 && Time.frameCount-lastRender<=2 ? "RENDERED" : "CAMERA";
+                return rendered>=4 && Time.frameCount-lastRender<=2 ? "PLAYABLE" : "CAMERA";
             }
             if(!panel || scene.buildIndex!=menuScene) return "INVALID";
             var box=Unique("NewGameBox");
