@@ -11,6 +11,16 @@ PRE=[READY,row(1,'NONE'),row(2,'TARGET'),row(3,'TARGET')]
 POST=[row(4,'TARGET',1),ENTRY,row(5,'OPEN'),row(6,'OPEN')]
 
 class Pad(unittest.TestCase):
+    def test_display_owner(self):
+        from unittest.mock import patch
+        from drive import PKG, focused
+        row='  mCurrentFocus=Window{ef11 u0 '+PKG+'/com.unity3d.player.UnityPlayerActivity}'
+        for dump in (row,'mFocusedApp='+PKG+'/Activity','mCurrentFocus=null',
+                     row.replace(PKG,'other.'+PKG),row.replace('u0','u10'),row+'\n'+row,''):
+            with patch('drive.adb',return_value=dump) as adb:
+                self.assertEqual(focused(),dump==row)
+                adb.assert_called_once_with('shell','dumpsys','window','displays')
+
     def test_world_render_order(self):
         from drive import world_rows, active_render
         log='\n'.join('RAFT_WORLD run=%s seq=%d state=%s frames=%d'%(R,i,state,frames)
@@ -55,7 +65,7 @@ class Pad(unittest.TestCase):
         from drive import screen, PKG
         raw=io.BytesIO()
         Image.new('RGB',(640,360),'blue').save(raw,format='PNG')
-        focus='mCurrentFocus=Window{ '+PKG+'/Activity}'
+        focus='mCurrentFocus=Window{abc u0 '+PKG+'/Activity}'
         with patch('drive.adb',side_effect=['123',focus]*2), patch('drive.sp.check_output',return_value=raw.getvalue()) as capture:
             self.assertEqual(screen('123').getpixel((0,0)),(0,0,255))
             capture.return_value=b'bad signature'

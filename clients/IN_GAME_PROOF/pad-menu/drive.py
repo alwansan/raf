@@ -46,12 +46,17 @@ def observe(lines, run, sent, before):
 def adb(*args):
     return sp.check_output(['adb','-s','emulator-5554',*args],timeout=15,stderr=sp.DEVNULL).decode(errors='replace').strip()
 
+def focused():
+    dump = adb('shell','dumpsys','window','displays')
+    rows = [l.strip() for l in dump.splitlines() if 'mCurrentFocus=' in l]
+    return len(rows) == 1 and bool(re.fullmatch(
+        r'mCurrentFocus=Window\{\S+ u0 '+re.escape(PKG)+r'/[^ }\s]+\}',rows[0]))
+
 def screen(pid):
     from PIL import Image
     import io
     check(adb('shell','pidof',PKG)==pid,'capture_pid')
-    focus=adb('shell','dumpsys','window','windows')
-    check(any('mCurrentFocus=' in l and PKG+'/' in l for l in focus.splitlines()),'capture_focus')
+    check(focused(),'capture_focus')
     png=sp.check_output(['adb','-s','emulator-5554','exec-out','screencap','-p'],timeout=35)
     check(png.startswith(bytes.fromhex('89504e470d0a1a0a')) and len(png)<32_000_000,'screencap')
     with Image.open(io.BytesIO(png)) as im:

@@ -80,8 +80,8 @@ jobs:
           test "$(git hash-object "$p/gamepad/pad.c")" = ed04d2f28ef7d1549690c1c70be8bf633c4439fb
           test "$(git hash-object "$p/pad-menu/guest.sh")" = cda65aa0cb52246de939004d9e7c1d5bbdec5b70
           test "$(git hash-object "$p/pad-menu/RaftPadWatch.cs")" = a375f7071a0a97aaa8907046e10cf13eee61595b
-          test "$(git hash-object "$p/pad-menu/drive.py")" = 15b6a7fd83de45787b717cb32eec95eb8e6f0462
-          test "$(git hash-object "$p/pad-menu/test_drive.py")" = 5d11fb38c2142c2933bb9956e4c28454d0c35698
+          test "$(git hash-object "$p/pad-menu/drive.py")" = d36128835bdb3b693f15a7d1b9a970fc7bc6700e
+          test "$(git hash-object "$p/pad-menu/test_drive.py")" = 0f53f7bef01e82b488727ea2e08abfb207688f86
           test "$(git hash-object "$p/pad-menu/world_pixels.py")" = ce8fb6ad5ee3b5d223d7fa619bf7231aaa2d8bf9
           test "$(git hash-object "$p/pad-menu/test_world_pixels.py")" = 5363f6a6b411fcf1c0c9b5e5a008511ea8c9f566
           bash -n "$p/pad-menu/guest.sh"
