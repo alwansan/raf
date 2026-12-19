@@ -144,7 +144,27 @@ namespace RaftAndroid.Editor
                 throw new BuildFailedException("Expected exactly 40 distinct existing original Unity scenes; refusing a partial Android APK.");
             Debug.Log("RAFT_ANDROID_SCENE_GATE originalScenes=40 uniquePaths=true");
 
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{UnityEngine.Rendering.GraphicsDeviceType.Vulkan});
+            if(Application.unityVersion!="2021.3.45f2" ||
+               EditorUserBuildSettings.activeBuildTarget!=BuildTarget.Android ||
+               !PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{UnityEngine.Rendering.GraphicsDeviceType.Vulkan}))
+                throw new InvalidOperationException();
+            // Retain the instanced variants validated by the Android bundle probes.
+            var graphics=AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset").Single();
+            var settings=new SerializedObject(graphics);
+            var stripping=settings.FindProperty("m_InstancingStripping");
+            if(stripping==null || stripping.propertyType!=SerializedPropertyType.Enum)
+                throw new InvalidOperationException("instancing_property_missing");
+            int keep=Array.FindIndex(stripping.enumNames,n=>String.Equals(n.Replace(" ",""),"KeepAll",StringComparison.OrdinalIgnoreCase));
+            if(keep<0) throw new InvalidOperationException("instancing_enum_missing");
+            stripping.enumValueIndex=keep;
+            settings.ApplyModifiedPropertiesWithoutUndo();
             AssetDatabase.SaveAssets();
+            settings.Update();
+            if(settings.FindProperty("m_InstancingStripping").enumValueIndex!=keep)
+                throw new InvalidOperationException("instancing_settings_drift");
+            Debug.Log("RAFT_ANDROID_GRAPHICS VulkanOnly=true instancing=KeepAll");
             Debug.Log("RAFT_ANDROID_NATIVE_CONFIG backend=" +
                       PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android) +
                       " architectures=" + PlayerSettings.Android.targetArchitectures +
