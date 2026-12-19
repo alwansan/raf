@@ -80,8 +80,8 @@ jobs:
           test "$(git hash-object "$p/gamepad/pad.c")" = ed04d2f28ef7d1549690c1c70be8bf633c4439fb
           test "$(git hash-object "$p/pad-menu/guest.sh")" = 6ef20caf142a747fa6eaf7834a89aa0c0ff524e6
           test "$(git hash-object "$p/pad-menu/RaftPadWatch.cs")" = ef71d09ac3dad536ef25d795abd0aa2a49d95ad2
-          test "$(git hash-object "$p/pad-menu/drive.py")" = f1e91447cb318634cb42aec7c21958cbf7088417
-          test "$(git hash-object "$p/pad-menu/test_drive.py")" = 1b7265f321947e81205f762df7d57a16ce7bfcdc
+          test "$(git hash-object "$p/pad-menu/drive.py")" = 2d240bff8864d9cefd443b1344890bcb3e2dc925
+          test "$(git hash-object "$p/pad-menu/test_drive.py")" = fd8c9213901cdd9021f6a1bd8652b0f393fe9524
           bash -n "$p/pad-menu/guest.sh"
           gcc -static -O2 -Wall -Werror "$p/gamepad/pad.c" -o "$RUNNER_TEMP/raft-pad"
           sudo apt-get -o Acquire::Retries=3 update -qq

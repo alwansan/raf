@@ -11,6 +11,17 @@ PRE=[READY,row(1,'NONE'),row(2,'TARGET'),row(3,'TARGET')]
 POST=[row(4,'TARGET',1),ENTRY,row(5,'OPEN'),row(6,'OPEN')]
 
 class Pad(unittest.TestCase):
+    def test_adb_binary_capture(self):
+        import io
+        from unittest.mock import patch
+        from drive import screen, PKG
+        raw=io.BytesIO()
+        Image.new('RGB',(640,360),'blue').save(raw,format='PNG')
+        focus='mCurrentFocus=Window{ '+PKG+'/Activity}'
+        with patch('drive.adb',side_effect=['123',focus]*2), patch('drive.sp.check_output',return_value=raw.getvalue()) as capture:
+            self.assertEqual(screen('123').getpixel((0,0)),(0,0,255))
+            capture.return_value=b'bad signature'
+            with self.assertRaisesRegex(RuntimeError,'screencap'): screen('123')
     def test_observed(self):
         self.assertEqual(observe(PRE,R,False,0),('TARGET',3))
         self.assertEqual(observe(PRE+POST,R,True,3),('VERIFIED',6))

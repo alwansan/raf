@@ -53,7 +53,7 @@ def screen(pid):
     focus=adb('shell','dumpsys','window','windows')
     check(any('mCurrentFocus=' in l and PKG+'/' in l for l in focus.splitlines()),'capture_focus')
     png=sp.check_output(['adb','-s','emulator-5554','exec-out','screencap','-p'],timeout=35)
-    check(png.startswith(b'\\x89PNG') and len(png)<32_000_000,'screencap')
+    check(png.startswith(bytes.fromhex('89504e470d0a1a0a')) and len(png)<32_000_000,'screencap')
     with Image.open(io.BytesIO(png)) as im:
         check(320<=min(im.size) and max(im.size)<=4096,'resolution')
         # Drop status/navigation bars; no screenshot leaves this process.
