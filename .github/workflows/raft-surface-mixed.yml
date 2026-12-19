@@ -6,6 +6,8 @@ on:
       - scripts/InstancedBatchProbe.cs
       - .github/workflows/raft-surface-mixed.yml
       - scripts/gt_surface_mixed.py
+      - scripts/gt_surface41.py
+      - scripts/gt_surface_cube.py
 permissions:
   contents: read
 concurrency:

@@ -12,6 +12,7 @@ from scripts.gt_runtime_keyword_contract import strict_engine_router
 need=batch.need
 w=batch.wrapper
 from scripts.gt_particle_source_pairs import paired_blocks
+from scripts.gt_surface_cube import forward_add
 TARGETS={
     2409:(0,"1e3d286e438625a89a73b8517034b927d3a16559c0adcf30f9e230abce9301e7",8),
     2410:(0,"5f6faa9db2c85c356d3e8d3669e3f1765a5cde949d25ed828d093e283e3d6635",13),
@@ -132,6 +133,9 @@ def recover(data,number,root,report,targets=TARGETS):
                 align=True
             report["phase"]="paired_blocks"
             bodies[ordinal]=paired_blocks(folder,selected[pair["vs"]["program_ref"]]["source_code"],align)
+            if index==1:
+                report["phase"]="cube_canonical"
+                bodies[ordinal]=forward_add(bodies[ordinal],keys[ordinal],folder)
         if index in (1,3):
             pragmas=(["#pragma multi_compile_fwdadd_fullshadows"] if index==1 else
                      ["#pragma multi_compile SHADOWS_DEPTH SHADOWS_CUBE"])
@@ -140,7 +144,13 @@ def recover(data,number,root,report,targets=TARGETS):
             body=routed_stage([dict(enabled=k,program=i) for i,k in enumerate(keys)],names,bodies)
         else:
             pragmas,body=strict_engine_router(keys,bodies)
-        code+=batch.remove_dxc(w.attach(w.MARKER,"\n".join([*pragmas,body])).encode()).decode()+blocks[index+1]
+        program=w.attach(w.MARKER,"\n".join([*pragmas,body]))
+        if index==1:
+            need(program.count("#pragma use_dxc vulkan")==1,"cube_dxc_pragma")
+            print("SURFACE_DXC_FORWARD_ADD",number,len(keys),flush=True)
+        else:
+            program=batch.remove_dxc(program.encode()).decode()
+        code+=program+blocks[index+1]
         all_keys.append(keys)
     report["phase"]="final"
     w.verify_entrypoints(code,root,routes=all_keys)
