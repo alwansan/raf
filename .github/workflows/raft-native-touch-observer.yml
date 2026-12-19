@@ -37,3 +37,7 @@ jobs:
         run: |
           python3 -m pip install --user Pillow==11.3.0
           python3 -B qa/native-touch/test_drive.py -v
+      - name: Verify guest script syntax
+        run: |
+          bash -n qa/native-touch/stage_obb.sh
+          bash -n qa/native-touch/guest.sh
