@@ -284,6 +284,10 @@ namespace RaftAndroid.TouchInput
                 foreach(var a in new[]{point,click})foreach(var c in a.controls)
                     if(!devices.Contains(c.device)){status="CLONE_SCOPE";Dispose();return;}
                 if(pairedTouchDevices>0&&!LiveTouch()){status="NO_LIVE_TOUCH";Dispose();return;}
+                // The disable counter protects the synchronous swap. Device changes
+                // later can disable/re-enable actions during binding resolution.
+                // Continue checking every live action, mask and reference in Valid.
+                InputSystem.onActionChange-=ActionChanged;subscribed=false;
                 applied=true;status=pairedTouchDevices>0?"APPLIED":"ARMED";
                 InputUser.onChange+=UserChanged;InputSystem.onBeforeUpdate+=Sync;
             }

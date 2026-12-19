@@ -175,9 +175,9 @@ namespace RaftAndroid.Platform
             var stick = rect.gameObject.AddComponent<OnScreenStick>();
             stick.controlPath = path;
             stick.movementRange = 110f;
-            // Keep pointer actions isolated when PlayerInput switches to the
-            // virtual Gamepad, preventing pointer-up jitter on drag.
-            stick.useIsolatedInputActions = true;
+            // Route each finger through its own EventSystem pointer. Input System
+            // 1.7's isolated actions read the touchscreen's primary position for both.
+            stick.useIsolatedInputActions = false;
         }
 
         private void AddButton(string label, string path, Vector2 anchor, Vector2 offset)
