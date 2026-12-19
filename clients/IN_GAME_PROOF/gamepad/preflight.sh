@@ -77,3 +77,16 @@ test "$(grep -c 'EDGE ' pad.log)" = 6
 test "$(grep -c 'CLICK ' pad.log)" = 1
 grep -F 'CLICK count=1 focused=true edges=6 centerEdges=2 invalid=false' pad.log
 if grep -q 'invalid=true' pad.log; then exit 1; fi
+
+# Compare the two WindowManager dump scopes on the same focused API 30 activity.
+for scope in windows displays; do
+    timeout 12 adb shell dumpsys window "$scope" > "$scope.txt"
+    echo "PADQA scope=$scope focus_rows=$(grep -c 'mCurrentFocus=' "$scope.txt" || true) matched=$(grep -c 'mCurrentFocus=.*org.raftqa.pad/' "$scope.txt" || true)"
+done
+python3 - <<'PY'
+import re
+from pathlib import Path
+rows = [l.strip() for l in Path('displays.txt').read_text().splitlines() if 'mCurrentFocus=' in l]
+assert len(rows)==1 and re.fullmatch(r'mCurrentFocus=Window\{\S+ u0 org\.raftqa\.pad/[^ }\s]+\}',rows[0]), 'display owner mismatch'
+print('PADQA_DISPLAY_FOCUS_PASS')
+PY
