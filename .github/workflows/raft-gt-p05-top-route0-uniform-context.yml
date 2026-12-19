@@ -772,7 +772,7 @@ jobs:
           if raw is not None:
               r=json.loads(raw)
               q["request_identity_verified"]=r.get("requestSha256")==s["request_sha256"]
-              assert type(r["checkpoint"]) is int and r["checkpoint"] in (1,10,20,30,40,50,60,61,62,63,80,90,91,911,912,913,914,92,93,100)
+              assert type(r["checkpoint"]) is int and r["checkpoint"] in (1,10,20,30,40,50,60,601,602,603,604,61,62,63,80,90,91,911,912,913,914,92,93,100)
               assert type(r["currentDraw"]) is int and 0<=r["currentDraw"]<=304
               q["checkpoint"]=r["checkpoint"];q["current_draw"]=r["currentDraw"]
               for k in ("softwareVulkan","linear","identityMatches","meshShapeMatches","nativeForwardBaseVerified","stateForwardBaseVerified","vertexMarkerForwardBaseVerified","referenceMarkerVerified","discardBypassForwardBaseVerified","pinnedStateForwardBaseVerified","forcedRoutesForwardBaseVerified","valueRoutesForwardBaseVerified","bindingInputExact","bindingReadabilityExact","bindingSamplerExact","sourceColorStorageExact","uniformRoutesVerified","floatTargetExact","complete"):
