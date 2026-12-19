@@ -1,5 +1,6 @@
 """Check complete source branches, including VERTEXLIGHT_ON vertex-only rows."""
 import hashlib
+import json
 from pathlib import Path
 import sys
 from tools.gt_water_single_routes import recover as batch
@@ -63,11 +64,40 @@ def plan(data,number):
         else:
             strict_engine_router(keys,{n:"check" for n in range(len(keys))})
         result.append(rows)
-    return layout,result,passes,programs,table
+    return layout,result,passes,programs,table,parsed["m_Name"]
+
+
+def align_pair(folder):
+    # Only retry an already validated pair that lost its original register
+    # join after Unity-compatible semantics removed explicit Vulkan locations.
+    vs,fs=batch.linkage.split_body((folder/"paired.hlsl").read_text())
+    ref=[w.read_reflection(folder/("bound-stage-%03d/varying-bound.spv"%i)) for i in range(2)]
+    regs=batch.linkage.reflected_registers
+    ov,of=regs(ref[0],"outputs","o"),regs(ref[1],"inputs","v")
+    aligned,added=batch.linkage.align_fragment(vs,fs,ov,of)
+    need(aligned!=fs,"alignment_no_change")
+    body=batch.isolated.isolated_body(vs,aligned)
+    source=folder/"aligned.hlsl"
+    source.write_text(body)
+    named=json.loads((folder/"original-private-parameter-records.json").read_text())["stage_records"]
+    final=[]
+    for i,(stage,suffix,macro,entry) in enumerate(batch.isolated.STAGES):
+        actual=batch.isolated.compile_entry(source,folder/("aligned-"+stage+".spv"),suffix,entry,macro)
+        w.verify_final_offsets(actual,named[i]["source_constant_buffer_layouts"],stage)
+        need(batch.isolated.resource_parity(actual,ref[i])==len(named[i]["source_texture_sampler_bindings"]),
+             "aligned_resource_drift")
+        final.append(actual)
+    mesh=w.read_reflection(folder/"bound-stage-000/mesh-input-bound.spv")
+    need(w.interface(final[0],"inputs")==w.interface(mesh,"inputs") and
+         w.interface(final[1],"outputs")==w.interface(ref[1],"outputs"),"aligned_endpoint_drift")
+    joined=batch.linkage.join(regs(final[0],"outputs","o"),regs(final[1],"inputs","v"),ov,of)
+    need(joined["all_original_registers_linked"],"aligned_register_mismatch")
+    print("PARTICLE_REGISTER_REJOIN",len(of),added)
+    return body
 
 
 def recover(data,number,root,report):
-    layout,groups,passes,programs,table=plan(data,number)
+    layout,groups,passes,programs,table,name=plan(data,number)
     blocks=layout.split(w.MARKER)
     need(len(blocks)==len(groups)+1,"pass_slots")
     code=blocks[0]
@@ -80,7 +110,11 @@ def recover(data,number,root,report):
             folder=root/("%d-%d"%(index,ordinal))
             folder.mkdir()
             selected={pair[k]["program_ref"]:programs[pair[k]["program_ref"]] for k in ("vs","fs")}
-            bodies[ordinal],proof=batch.recover_pair([pair],[],passes,selected,table,folder,report)
+            try:
+                bodies[ordinal],proof=batch.recover_pair([pair],[],passes,selected,table,folder,report)
+            except ValueError as exc:
+                if str(exc)!="register_mismatch": raise
+                bodies[ordinal]=align_pair(folder)
         if index==1:
             pragmas=["#pragma multi_compile "+" ".join(sorted(LIGHTS))]
             body=routed_stage([dict(enabled=k,program=i) for i,k in enumerate(keys)],sorted(LIGHTS),bodies)
@@ -91,19 +125,65 @@ def recover(data,number,root,report):
     report["phase"]="final"
     w.verify_entrypoints(code,root,routes=all_keys)
     print("PARTICLE_HOST",number,"routes",[len(x) for x in all_keys],"sha",hashlib.sha256(code.encode()).hexdigest())
-    return code
+    return code,name,all_keys
 
 
-if __name__=="__main__":
-    data,root=map(Path,sys.argv[1:])
-    passed=[]
+def stage(data,root):
+    rows=[]
     for number in TARGETS:
         report={"phase":"plan"}
         folder=root/str(number)
         folder.mkdir(parents=True)
         try:
-            recover(data,number,folder,report)
-            passed.append(number)
+            code,name,keys=recover(data,number,folder,report)
         except Exception as err:
             print("PARTICLE_BLOCKED",number,report,batch.failure(err))
-    need(set(passed)==set(TARGETS),"particle_batch_incomplete")
+            continue
+        path="Assets/w%d.shader"%number
+        (root/path).write_bytes(code.encode())
+        rows.append(dict(id=number,name=name,path=path,properties=TARGETS[number][3],
+                         passes=len(keys),sha=hashlib.sha256(code.encode()).hexdigest(),keys=keys))
+    (root/"request.json").write_text(json.dumps(dict(rows=rows)))
+    need(rows,"particle_batch_empty")
+
+
+def verify(root,decoder):
+    import UnityPy
+    import subprocess
+    from scripts.gt_verify_921_shader_bundle import verify_routes,unity_vulkan_modules
+    rows=json.loads((root/"request.json").read_text())["rows"]
+    passed=[]
+    for row in rows:
+        number=row["id"]
+        try:
+            need(hashlib.sha256((root/row["path"]).read_bytes()).hexdigest()==row["sha"],"asset_drift")
+            tree,=[o.read_typetree() for o in UnityPy.load(str(root/"private"/("water%d"%number))).objects
+                   if o.type.name=="Shader"]
+            parsed=tree["m_ParsedForm"]
+            need(parsed["m_Name"]==row["name"] and list(tree["platforms"])==[18],"shader_identity")
+            table,=[w.records(parts) for platform,parts in w.decoded_platforms(tree) if platform==18]
+            keys=[set(map(frozenset,group)) for group in row["keys"]]
+            counts=tuple(map(len,keys))
+            need(counts=={574:(4,5,4),2452:(8,5)}[number],"route_population")
+            verify_routes(parsed,table,engine_routes=keys,smolv_decoder=str(decoder),
+                          expected_counts=counts,strict_engine=True)
+            indices={item["m_BlobIndex"] for ps in parsed["m_SubShaders"][0]["m_Passes"]
+                     for role in ("progVertex","progFragment") for _,_,item in w.stage_variants(ps[role])}
+            for i in indices:
+                for module in unity_vulkan_modules(table[i][1]):
+                    if module[:4]==b"LOMS":
+                        module=subprocess.run([str(decoder)],input=module,check=True,capture_output=True,timeout=15).stdout
+                    subprocess.run(["spirv-val","--target-env","vulkan1.1","-"],input=module,
+                                   check=True,capture_output=True,timeout=20)
+            print("PARTICLE_ANDROID",number,counts,row["sha"])
+            passed.append(number)
+        except Exception as err:
+            print("PARTICLE_ANDROID_BLOCKED",number,batch.failure(err))
+    need(sorted(passed)==sorted(TARGETS),"particle_batch_incomplete")
+
+
+if __name__=="__main__":
+    cmd,a,b=sys.argv[1:]
+    if cmd=="stage": stage(Path(a),Path(b))
+    elif cmd=="verify": verify(Path(a),Path(b))
+    else: raise SystemExit(2)
