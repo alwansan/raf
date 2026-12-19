@@ -3,6 +3,7 @@ import re,time
 
 def exercise(adb,pid,focus,live,line,size):
     w,h=size
+    seen=set()
     def wait(pattern):
         deadline=time.monotonic()+15
         while time.monotonic()<deadline:
@@ -12,7 +13,10 @@ def exercise(adb,pid,focus,live,line,size):
                 m=line.fullmatch(raw)
                 if not m or int(m[1])!=live or m[2].strip()!="Unity":continue
                 text=m[3].strip()
-                if text in ("RAFT_STICKS FAIL","RAFT_STICKS LOST_BINDING","RAFT_STICKS OVERLAY_ERROR"):
+                if re.fullmatch(r"RAFT_STICKS [A-Z0-9_ -]{1,90}|RAFT_TOUCH_BINDING scene=-?[0-9]+ state=[A-Z_]{1,60}",text) and text not in seen:
+                    print(text,flush=True)
+                    seen.add(text)
+                if text in ("RAFT_STICKS BINDING_FAILED","RAFT_STICKS FAIL","RAFT_STICKS LOST_BINDING","RAFT_STICKS OVERLAY_ERROR"):
                     print(text,flush=True)
                     raise RuntimeError("stick_fixture")
                 match=re.fullmatch(pattern,text)

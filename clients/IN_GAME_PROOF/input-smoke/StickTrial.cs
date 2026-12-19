@@ -15,16 +15,35 @@ public sealed class StickTrial : MonoBehaviour {
     Gamepad pad;
     int stage, quiet;
     bool pushed, failed, together, single;
-    bool BindingLive() {
+    string lastHealth, lastWait;
+    bool bindingLost;
+    float started;
+    void WaitFor(string code) {
+        if(lastWait==code)return;
+        lastWait=code;
+        Debug.Log("RAFT_STICKS WAIT "+code);
+    }
+    string Health() {
+        if(!Application.isFocused)return "FOCUS";
         var host=UnityEngine.Object.FindObjectOfType<RaftAndroid.TouchInput.AndroidUiTouchHost>();
-        if(!host || !host.isActiveAndEnabled || !Application.isFocused)return false;
-        var slot=host.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
-        var binding=slot.GetValue(host) as RaftAndroid.TouchInput.AndroidUiTouchBinding;
-        return binding!=null && binding.Valid && binding.Point.bindings[2].groups=="Touch" &&
-            binding.Click.bindings[2].groups=="Touch";
+        if(!host || !host.isActiveAndEnabled)return "HOST";
+        var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+        var binding=host.GetType().GetField("binding",flags).GetValue(host) as RaftAndroid.TouchInput.AndroidUiTouchBinding;
+        if(binding==null)return "ABSENT";
+        if(!binding.applied)return "RELEASED";
+        if(!binding.Valid) {
+            var type=binding.GetType();
+            if((int)type.GetField("originalDisableCount",flags).GetValue(binding)!=0)return "DISABLED";
+            if(!(bool)type.GetMethod("OriginalExact",flags).Invoke(binding,new object[]{false}))return "ORIGINAL";
+            if(!(bool)type.GetMethod("CloneExact",flags).Invoke(binding,null))return "CLONE";
+            if(!(bool)type.GetMethod("LiveTouch",flags).Invoke(binding,null))return "SCOPE";
+            return "REFERENCES";
+        }
+        return binding.Point.bindings[2].groups=="Touch" && binding.Click.bindings[2].groups=="Touch" ? "OK" : "GROUP";
     }
     int overlap, held, released;
     void Start() {
+        started=Time.realtimeSinceStartup;
         overlay=gameObject.AddComponent<AndroidTouchGamepadOverlay>();
         try {
             if(!overlay.SetVisible(true)){Fail();return;}
@@ -34,10 +53,14 @@ public sealed class StickTrial : MonoBehaviour {
     void Fail(){failed=true;Debug.Log("RAFT_STICKS FAIL");}
     void LateUpdate() {
         if(failed || stage>2)return;
-        if(!BindingLive()) {
-            if(quiet!=0 || stage==2){Debug.Log("RAFT_STICKS LOST_BINDING");Fail();}
-            return;
-        }
+        try { Observe(); }
+        catch(System.Exception){Debug.Log("RAFT_STICKS OBSERVER_EXCEPTION");Fail();}
+    }
+    void Observe() {
+        string health=Health();
+        if(health!=lastHealth){Debug.Log("RAFT_STICKS BINDING "+health);lastHealth=health;}
+        if(Time.realtimeSinceStartup-started<1f)return;
+        if(health!="OK")bindingLost=true;
         if(stage==2) {
             if(pad==null || !pad.added){Fail();return;}
             var move=pad.leftStick.ReadValue();
@@ -54,19 +77,19 @@ public sealed class StickTrial : MonoBehaviour {
                 if(++held==2){single=true;Debug.Log("RAFT_STICKS LEFT_HELD");}
             }
             if(fingers==0 && together && single && move.magnitude<0.05f && look.magnitude<0.05f) {
-                if(++released==3){Debug.Log("RAFT_STICKS BOTH_RELEASED");stage++;}
+                if(++released==3){Debug.Log(bindingLost?"RAFT_STICKS BINDING_FAILED":"RAFT_STICKS BOTH_RELEASED");stage++;}
             }
             return;
         }
         if(!overlay || !overlay.Visible || overlay.Editing){Fail();return;}
         if(quiet==0) {
             var panel=GameObject.Find("RaftAndroidOptionalTouchGamepad");
-            if(!panel)return;
+            if(!panel){WaitFor("PANEL");return;}
             var sticks=panel.GetComponentsInChildren<OnScreenStick>();
-            if(sticks.Length!=2)return;
+            if(sticks.Length!=2){WaitFor("COUNT"+sticks.Length);return;}
             OnScreenStick target=null;
             foreach(var s in sticks) {
-                if(s.control==null)return;
+                if(s.control==null){WaitFor("CONTROL");return;}
                 var owner=s.control.device as Gamepad;
                 if(owner==null || (pad!=null && pad!=owner)){Fail();return;}
                 pad=owner;
@@ -77,6 +100,7 @@ public sealed class StickTrial : MonoBehaviour {
             var rt=(RectTransform)target.transform;
             var xy=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));
             Debug.Log("RAFT_STICKS TARGET "+stage+" "+Mathf.RoundToInt(xy.x)+" "+Mathf.RoundToInt(Screen.height-xy.y));
+            Debug.Log("RAFT_STICKS BOUNDS "+Screen.width+" "+Screen.height);
             quiet=1;
         }
         if(!pad.added){Fail();return;}

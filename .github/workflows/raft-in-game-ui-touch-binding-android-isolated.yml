@@ -217,7 +217,7 @@ jobs:
           text=text.replace('"$h/SourceInstrumentation.java"','"clients/IN_GAME_PROOF/input-smoke/SourceInstrumentation.java"')
           anchor='if [ "$driver_rc" != 0 ]; then'
           assert text.count(anchor)==1
-          guest.write_text(text.replace(anchor,'bounded registered_mouse 360s python3 -B clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/registered_mouse.py || driver_rc=$?\n'+anchor))
+          guest.write_text(text.replace(anchor,'if [ "$driver_rc" = 0 ]; then bounded registered_mouse 360s python3 -B clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/registered_mouse.py || driver_rc=$?; fi\n'+anchor))
           PY
           bash -n "$guest"
       - name: Check official Maven endpoints before downloading Unity
