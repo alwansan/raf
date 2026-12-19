@@ -12,13 +12,14 @@ need = prior.need
 PINS = {
     # Android shader bundle hashes refer to the tested source text, not the ZIP.
     # Runs 50471563901 (fog and graph), 50472842783 (particle and explosion).
+    727: "c2565b822d5bb325a2364a265946cc9a565ccba9c022d2796654b6d1f8445f7f",
     12: "77ae7bf4baba5d5e936b5d227ca8cb154943e684293887b387ec1a3641c1824b",
     720: "955bc4842142417ed0d65d8d01b6506e6db29f72af5a921fe203a42314ebb87a",
     726: "d508c63021f4c20cf8fba7d9e683122497883babddf0fe1316ff6949b4a31b9f",
     574: "569a2b0bc72e1120dc3798014ee31b6a7ae59ae17241610b35ebd604e54a3b46",
     2452: "f16cd6e2e95d78c61a6906b27b1d01e805c3992dc38dc75926c7e0dc19b47d9f",
 }
-WEIGHTS = {12:1, 720:1, 726:1, 574:3, 2452:1}
+WEIGHTS = {727:6, 12:1, 720:1, 726:1, 574:3, 2452:1}
 
 
 def replay(data):

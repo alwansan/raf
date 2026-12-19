@@ -56,53 +56,6 @@ def share_matrix(body,index):
     return common+batch.isolated.isolated_body(vs.replace(decl,""),fs.replace(decl,""))
 
 
-def graph_registers(raw,buffers):
-    from scripts.gt_original_921_cb_layout import BLOCK
-    from scripts.gt_original_921_cb_hlsl import prove_original_typed_padding_is_unread
-    block,=BLOCK.finditer(raw)
-    buf,=buffers
-    slot=int(block[2])
-    need(slot==buf["source_slot"] and int(block[3])==520,"graph_register_span")
-    array=re.search(r"\b(cb\d+_0(?:_\d+)?_m0)\[",block[0])[1]
-    pads={i for i in range(32,2080) if i%4 and i!=2077}
-    lanes=buf["original_named_lanes"]
-    need(len(lanes)==2080 and {i for i in range(32,2080) if lanes[i] is None}==pads,
-         "graph_padding_layout")
-    need(prove_original_typed_padding_is_unread(raw[block.end():],array,pads)>0,"graph_no_reads")
-    # Use the legacy full-span path. Its optional array-padding mode
-    # overwrites the register count with the last member's array length.
-    code=w.rebind_constant_buffers(raw,buffers)
-    need(code.count("case ")==520,"graph_missing_registers")
-    stem="raft921_cb%d_pad"%slot
-    def remove(m):
-        return "" if int(m[1]) in pads else m[0]
-    code=re.sub(r"(?m)^float "+stem+r"(\d+) : packoffset\([^)]+\);\n",remove,code)
-    def zero(m):
-        return "0.0" if int(m[1]) in pads else m[0]
-    return re.sub(r"\b"+stem+r"(\d+)\b",zero,code)
-
-
-def compact_graph_reads(code):
-    # The translator emits a switch per DXBC register. Compress only the
-    # 512 scalar array elements after proving all 2048 lanes individually.
-    # The final y lane is a real field, not anonymous padding.
-    cases=[]
-    for i in range(512):
-        y="GraphValues_Length" if i==511 else "0.0"
-        cases.append("case %d: return float4(GraphValues[%d], %s, 0.0, 0.0);"%(i+8,i,y))
-    old="\n".join(cases)
-    start="switch (index) {"
-    need(code.count(start)==1 and code.count(old)==1,"array_read_shape")
-    compact="""if (index >= 8u && index < 520u) {
-    return float4(GraphValues[index-8u], index==519u ? GraphValues_Length : 0.0, 0.0, 0.0);
-}
-"""
-    result=code.replace(old,"").replace(start,compact+start)
-    need(result.count("GraphValues[index-8u]")==1 and
-         result.replace(compact,"")==code.replace(old,""),"array_read_replay")
-    return result
-
-
 def split_array(code,buffers):
     # D3D packs the length at c519.y, within the final scalar-array stride.
     # Vulkan forbids any member in that stride. Give the original array a
@@ -155,8 +108,7 @@ def graph_bind(pairs,orphans,passes,table,private,dirs):
             verify_named_constant_buffers(bound,1,buffers)
             verify_vertex_inputs(bound,folder)
         else:
-            code=graph_registers((bound/"resource-bound.hlsl").read_text(),buffers)
-            code=compact_graph_reads(code)
+            code=w.rebind_constant_buffers((bound/"resource-bound.hlsl").read_text(),buffers)
             target=bound/"named-constant-buffers.hlsl"
             target.write_text(split_array(code,buffers))
             spv=target.with_suffix(".spv")

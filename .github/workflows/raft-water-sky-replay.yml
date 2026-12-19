@@ -1,10 +1,11 @@
-name: Replay six Android-verified sky and water candidates
+name: Replay twelve Vulkan-tested shaders from five owners
 on:
   push:
     branches: [feature/android-native-port]
     paths:
       - .github/workflows/raft-water-sky-replay.yml
       - scripts/gt_install_water_sky.py
+      - scripts/gt_install_effects.py
 permissions:
   contents: read
 concurrency:
@@ -52,20 +53,25 @@ jobs:
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
             /Raft/Raft_Data/resources.assets/
+            /Raft/Raft_Data/sharedassets0.assets/
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets29.assets
             /Raft/Raft_Data/globalgamemanagers.assets
       - name: Install host tools and verify ZIP2 payload
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
-          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout zip2-original --path Raft_Data/resources.assets --path Raft_Data/globalgamemanagers.assets --destination "$RUNNER_TEMP/water-owner" --report "$RUNNER_TEMP/water-owner.json"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout zip2-original --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets1.assets --path Raft_Data/sharedassets29.assets --path Raft_Data/globalgamemanagers.assets --destination "$RUNNER_TEMP/water-owner" --report "$RUNNER_TEMP/water-owner.json"
       - name: Install public translation tools for exact private wrapper
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
           dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
-      - name: Require exact Android shader hashes from both pristine owners
+      - name: Require exact Android shader hashes from pristine sky and water owners
         run: python3 -B -m scripts.gt_install_water_sky replay "$RUNNER_TEMP/water-owner/Raft/Raft_Data"
+      - name: Require original fog, Graphy, explosion and particle shader hashes
+        run: python3 -B -m scripts.gt_install_effects replay "$RUNNER_TEMP/water-owner/Raft/Raft_Data"
       - name: Remove staged owners
         if: always()
         run: rm -rf -- zip2-original "$RUNNER_TEMP/water-owner"
