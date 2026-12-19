@@ -90,7 +90,7 @@ public static class MipImportValidation {
   return zero&&a==1&&b==1&&c==1;
  }
  static bool SingleForwardBase(Shader sh,Material m){
-  if(sh==null||m==null||m.shader!=sh||sh.subshaderCount!=1||sh.passCount!=1||m.passCount!=1||sh.GetPassCountInSubshader(0)!=1)return false;
+  if(sh==null||m==null||m.shader!=sh||sh.subshaderCount<1||sh.passCount!=1||m.passCount!=1||sh.GetPassCountInSubshader(0)!=1)return false;
   var d=ShaderUtil.GetShaderData(sh);var active=d.ActiveSubshader;
   if(d.ActiveSubshaderIndex!=0||active==null||active.PassCount!=1)return false;
   var key=new ShaderTagId("LightMode");
@@ -175,7 +175,16 @@ public static class MipImportValidation {
   Mark(r,602);
   var uniformMaterials=uniformShaders.Select(sh=>{var m=new Material(mat);m.shader=sh;return m;}).ToArray();
   Mark(r,603);
-  Need(uniformShaders.All(sh=>sh.subshaderCount==1&&sh.passCount==1&&sh.GetPassCountInSubshader(0)==1));
+  // Compare imported subshader counts with the actual three-pass inputs.
+  // Unity may include inactive fallback subshaders in this count.
+  var originals=new[]{valueShaders[0]}.Concat(q.uniformPaths.Select(p=>AssetDatabase.LoadAssetAtPath<Shader>(p))).ToArray();
+  Need(originals.Length==25&&originals.All(sh=>sh!=null&&sh.isSupported&&!ShaderUtil.ShaderHasError(sh)&&sh.passCount==3));
+  Mark(r,605);
+  Need(uniformShaders.Select((sh,i)=>sh.subshaderCount==originals[i].subshaderCount).All(x=>x));
+  Mark(r,606);
+  Need(uniformShaders.All(sh=>sh.passCount==1));
+  Mark(r,607);
+  Need(uniformShaders.All(sh=>sh.GetPassCountInSubshader(0)==1));
   Mark(r,604);
   r.uniformRoutesVerified=uniformMaterials.Select((m,i)=>SingleForwardBase(uniformShaders[i],m)).All(x=>x);
   Need(r.uniformRoutesVerified);

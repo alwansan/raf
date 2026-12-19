@@ -449,7 +449,7 @@ jobs:
           python3 -B -m scripts.gt_p05_top_route0_uniform_gpu selftest
           check_pin 'clients/GT/sessions/20261129-top-material-engine-context/p05-top-route0-uniform-gpu-actual-49425478052.json' '432e0929af6cc862e024adc9426541efef2de324'
           check_pin 'scripts/gt_p05_top_route0_uniform_context.py' 'b224468e801412b32e77cefb105e834acec4930e'
-          check_pin 'android-port/Experiments/GT/Editor/P05TopRoute0UniformContextProbe.cs' '1d9ab3067b073973fd4750d9f6a0459769fed741'
+          check_pin 'android-port/Experiments/GT/Editor/P05TopRoute0UniformContextProbe.cs' 'b2ab048f53f2352457770679d35746ff6bfd5c2f'
           check_pin 'scripts/b49_shaderlab_pass_contract.py' 'b54d0174622de7da0d454a451e63023778696bb5'
           python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("scripts/gt_p05_top_route0_uniform_context.py").read_text())'
           python3 -B -m scripts.gt_p05_top_route0_uniform_context selftest
@@ -772,7 +772,7 @@ jobs:
           if raw is not None:
               r=json.loads(raw)
               q["request_identity_verified"]=r.get("requestSha256")==s["request_sha256"]
-              assert type(r["checkpoint"]) is int and r["checkpoint"] in (1,10,20,30,40,50,60,601,602,603,604,61,62,63,80,90,91,911,912,913,914,92,93,100)
+              assert type(r["checkpoint"]) is int and r["checkpoint"] in (1,10,20,30,40,50,60,601,602,603,604,605,606,607,61,62,63,80,90,91,911,912,913,914,92,93,100)
               assert type(r["currentDraw"]) is int and 0<=r["currentDraw"]<=304
               q["checkpoint"]=r["checkpoint"];q["current_draw"]=r["currentDraw"]
               for k in ("softwareVulkan","linear","identityMatches","meshShapeMatches","nativeForwardBaseVerified","stateForwardBaseVerified","vertexMarkerForwardBaseVerified","referenceMarkerVerified","discardBypassForwardBaseVerified","pinnedStateForwardBaseVerified","forcedRoutesForwardBaseVerified","valueRoutesForwardBaseVerified","bindingInputExact","bindingReadabilityExact","bindingSamplerExact","sourceColorStorageExact","uniformRoutesVerified","floatTargetExact","complete"):
