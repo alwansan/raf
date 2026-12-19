@@ -4475,6 +4475,10 @@ jobs:
           # memory cap (12,238,312 KiB peak process RSS; kernel OOM=2).
           # Trial 13g cap with one Editor job worker to reduce simultaneous
           # allocations; preserve every original shader and delivery gate.
+          # Run 50512969048 lost runner communication during the Editor step.
+          # Match the full-player proof's CPU budget; leave host scheduling
+          # capacity for the runner and diagnostics. No OOM was confirmed.
+          dockerCpuLimit: 2
           dockerMemoryLimit: 13g
           customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity
           buildMethod: ${{ ((github.event_name == 'workflow_dispatch' && inputs.build_mode == 'native') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[raft-native-build]'))) && 'RaftAndroid.Editor.AndroidNativeBuild.Build' || 'RaftAndroid.Editor.AndroidNativeBuild.ValidateSdkBindings' }}
