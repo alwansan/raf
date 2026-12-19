@@ -30,8 +30,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install Pillow
+          gcc -static -O2 -Wall -Werror ../input-smoke/mouse.c -o mouse
           cp ../input-smoke/Probe.java .
           sed -e '/^printf .*timeout 20 adb shell -T/,$d' -e 's/android:name=".Probe"/android:name=".Probe" android:screenOrientation="landscape"/' preflight.sh > smoke.sh
           grep -q 'am start -W' smoke.sh
+          echo 'adb push mouse /data/local/tmp/raft-mouse && adb shell chmod 755 /data/local/tmp/raft-mouse' >> smoke.sh
           echo 'python3 -B ../input-smoke/smoke.py' >> smoke.sh
           bash smoke.sh

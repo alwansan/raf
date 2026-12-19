@@ -44,3 +44,18 @@ action('TYPE',5,2)
 action('FINISH',7,2)
 wait('ENTER_PASS')
 print('ANDROID_INPUT_SMOKE_PASS',size,'changed_pixels',delta,'focus=true taps=2 text=true enter=true game=false')
+
+# Start a clean activity without the keyboard before attaching the test device.
+adb('shell','am','force-stop',pkg)
+adb('logcat','-c')
+adb('shell','am','start','-W','-n',pkg+'/.Probe')
+pid=adb('shell','pidof',pkg)
+assert pid.isdigit()
+wait('OPEN')
+assert touch.focused() and adb('shell','getprop','ro.kernel.qemu')=='1'
+adb('shell','/data/local/tmp/raft-mouse')
+down=wait('MOUSE_DOWN')
+up=wait('MOUSE_UP')
+assert down[0]==up[0]>0 and down[1]&1 and not up[1]&1
+assert adb('shell','pidof',pkg)==pid and touch.focused()
+print('ANDROID_MOUSE_DEVICE_PASS source=mouse same_device=true primary_down=true primary_up=true unity=false')

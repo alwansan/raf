@@ -6,6 +6,21 @@ import android.view.View;
 import android.widget.*;
 
 public class Probe extends Activity {
+    private int mouseId=-1;
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if(e.isFromSource(android.view.InputDevice.SOURCE_MOUSE)) {
+            android.view.InputDevice d=e.getDevice();
+            if(d==null || !"Raft QA Mouse".equals(d.getName()) || d.isVirtual()) return false;
+            if(e.getActionMasked()==android.view.MotionEvent.ACTION_DOWN &&
+                (e.getButtonState() & android.view.MotionEvent.BUTTON_PRIMARY)!=0) {
+                mouseId=e.getDeviceId();
+                Log.i("SMOKE","MOUSE_DOWN "+mouseId+" "+e.getButtonState());
+            }
+            if(e.getActionMasked()==android.view.MotionEvent.ACTION_UP && mouseId>0 &&
+                mouseId==e.getDeviceId()) Log.i("SMOKE","MOUSE_UP "+mouseId+" "+e.getButtonState());
+        }
+        return super.dispatchTouchEvent(e);
+    }
     private void point(View v, String label) {
         v.post(() -> {
             int[] xy = new int[2];
