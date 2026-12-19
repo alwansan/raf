@@ -1,5 +1,5 @@
 {
-  "request_id": "display-focus-0231260e",
-  "requested_from_sha": "0231260e0593ad1ff0467b59d0993e3dcf2a95b7",
-  "reason": "API30 50512649719 confirms windows scope cannot observe focus. Include display check, original histogram, water registry, touch and encrypted review. Private only."
+  "request_id": "native-touch-50541551434-e4693962",
+  "requested_from_sha": "e4693962a664a4bc7302630cb68377e2f2294b2f",
+  "reason": "50541551434 verified same-native-device UI press/release with 12 unpaired Android endpoints and independent simultaneous Move/Look. Verify original menu, offline world, camera and raft-relative motion with encrypted frames. Two CPU Unity budget after runner loss 50512969048. No publication."
 }
