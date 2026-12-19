@@ -1,0 +1,137 @@
+"""Drive an already installed, clean emulator player. No guessed tap positions."""
+import io
+import re
+import secrets
+import subprocess
+import time
+from collections import namedtuple
+
+from PIL import Image
+from world_pixels import check_frames
+
+PACKAGE = 'com.alwansan.raft.androidtest'
+Sample = namedtuple('Sample', 'seq state x y w h down up frames')
+
+
+def require(ok, reason):
+    if not ok:
+        raise RuntimeError(reason)
+
+
+def samples(log, token):
+    rows = []
+    for line in log.splitlines():
+        if not line.startswith('RAFT_TRIAL '):
+            continue
+        fields = line.split()
+        require(len(fields) == 11 and fields[1] == token and
+                all(re.fullmatch('[0-9]{1,9}', fields[i]) for i in (2,4,5,6,7,8,9,10)), 'bad_record')
+        r = Sample(int(fields[2]), fields[3], *map(int, fields[4:]))
+        require(r.state not in ('ONLINE','AMBIGUOUS'), 'unsafe_menu')
+        require(320 <= r.h <= r.w <= 4096 and 0 <= r.up <= r.down <= r.up+1, 'bad_display_or_edges')
+        if rows:
+            a = rows[-1]
+            require(r.seq == a.seq+1 and r.down >= a.down and r.up >= a.up, 'history')
+        rows.append(r)
+    return rows
+
+
+class Trial:
+    def __init__(self):
+        self.phase = 'OPEN'
+        self.edges = self.last = self.frames = 0
+        self.typed = self.finished = False
+
+    def decide(self, rows, size):
+        if len(rows) < 2:
+            return None
+        a,b = rows[-2:]
+        if a.seq <= self.last or a.state != b.state or (a.w,a.h) != (b.w,b.h):
+            return None
+        require((b.w,b.h) == size, 'display_mismatch')
+        if b.up < self.edges or b.down != b.up:
+            return None
+        require(b.up == self.edges, 'unexpected_touch')
+        if b.state == self.phase and b.state in ('OPEN','NAME','CREATE'):
+            if (a.x,a.y) != (b.x,b.y):
+                return None
+            require(2 <= b.x < b.w-2 and 2 <= b.y < b.h-2, 'tap_bounds')
+            self.phase = dict(OPEN='NAME', NAME='TYPE', CREATE='WORLD')[b.state]
+            self.edges += 1
+            self.last = b.seq
+            return ('swipe',b.x,b.y,b.x,b.y,260)
+        if self.phase == 'TYPE' and b.state == 'TYPE':
+            self.typed = True
+            self.phase = 'CREATE'
+            self.last = b.seq
+            return ('text','RaftProof')
+        if self.phase == 'CREATE' and b.state == 'FINISH' and not self.finished:
+            self.finished = True
+            self.last = b.seq
+            return ('keyevent','KEYCODE_ENTER')
+        if self.phase == 'WORLD' and b.state == 'PLAYABLE':
+            require(self.typed and self.edges == 3 and self.frames < a.frames < b.frames and
+                    a.frames >= 4, 'camera')
+            self.frames, self.last = b.frames,b.seq
+            return ('capture',)
+        return None
+
+
+def adb(*args, binary=False):
+    raw = subprocess.check_output(['adb','-s','emulator-5554',*map(str,args)],timeout=35)
+    return raw if binary else raw.decode().strip()
+
+
+def screen():
+    png = adb('exec-out','screencap','-p',binary=True)
+    require(len(png) < 32000000, 'capture_size')
+    with Image.open(io.BytesIO(png)) as image:
+        w,h = image.size
+        require(320 <= h <= w <= 4096, 'capture_dimensions')
+        return image.size,image.crop((w//10,h//10,w-w//10,h-h//10)).convert('RGB').resize((160,90))
+
+
+def run():
+    require(adb('shell','getprop','ro.kernel.qemu') == '1', 'emulator_required')
+    require(not any(PACKAGE in l for l in adb('shell','ps','-A').splitlines()), 'already_running')
+    token = secrets.token_hex(8)
+    component = adb('shell','cmd','package','resolve-activity','--brief',PACKAGE).splitlines()[-1]
+    require(re.fullmatch(re.escape(PACKAGE)+r'/[.a-zA-Z0-9_]+',component), 'launcher')
+    adb('shell','wm','dismiss-keyguard')
+    adb('shell','am','start','-W','-n',component,'--es','raftQaTrial',token)
+    pid = adb('shell','pidof',PACKAGE)
+    require(re.fullmatch('[1-9][0-9]*',pid), 'pid')
+    trial = Trial()
+    captures = []
+    until = time.monotonic()+960
+    previous = None
+    while time.monotonic() < until:
+        time.sleep(1)
+        require(adb('shell','pidof',PACKAGE) == pid, 'player_restarted')
+        rows = samples(adb('logcat','-d','--pid='+pid,'-v','raw','Unity:I','*:S'),token)
+        if len(rows)<2 or rows[-1].seq == previous:
+            continue
+        b = rows[-1]
+        previous = b.seq
+        print('NATIVE_TOUCH_OBS',b.seq,b.state,b.down,b.up,b.frames,flush=True)
+        if b.state not in (trial.phase,'FINISH','PLAYABLE'):
+            continue
+        focus = adb('shell','dumpsys','window','windows')
+        require(any('mCurrentFocus=' in line and PACKAGE+'/' in line for line in focus.splitlines()), 'focus')
+        size, frame = screen()
+        action = trial.decide(rows,size)
+        if not action:
+            continue
+        if action[0] == 'capture':
+            captures.append(frame)
+            if len(captures) == 3:
+                check_frames(captures)
+                print('NATIVE_TOUCH_WORLD_PASS gestures=3 local_camera=true samples=3 visual_parity=false')
+                return
+        else:
+            adb('shell','input',*action)
+    raise RuntimeError('timeout_'+trial.phase)
+
+
+if __name__ == '__main__':
+    run()

@@ -33,3 +33,7 @@ jobs:
           dotnet "$csc" -nologo -nostdlib -langversion:9 -target:library -out:"$RUNNER_TEMP/observer.dll" "${refs[@]}" qa/native-touch/RaftTouchWorldWatch.cs
           test -s "$RUNNER_TEMP/observer.dll"
           echo OBSERVER_API_COMPILE_PASS
+      - name: Reject false touchscreen and camera progress
+        run: |
+          python3 -m pip install --user Pillow==11.3.0
+          python3 -B qa/native-touch/test_drive.py -v
