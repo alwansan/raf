@@ -2,6 +2,23 @@ import unittest
 from drive import Trial, samples, Sample
 
 
+class DiagnosticTests(unittest.TestCase):
+    def test_session_and_redaction(self):
+        from diagnostics import summarize
+        import json
+        def record(area,op,detail,session='s'):
+            return json.dumps(dict(area=area,operation=op,detail=detail,session=session))
+        rows,counts=summarize([
+            record('water','active_shader_passes','sceneIndex=1; depth=6; fft=7; foam=unsupported; blur=hidden'),
+            record('render','scene_shader_snapshot','scene=private; material_slots=172; internal_error_shaders=1'),
+            record('unity','Error','Invalid pass number (3) for Graphics.Blit'),
+            record('unity','Log','RAFT_TOUCH_BINDING scene=1 state=ARMED\\nstack'),
+            record('unity','Error','Shader error','stale'),'{'], 's')
+        self.assertEqual(rows,['active_shader_passes sceneIndex=1 depth=6 fft=7 foam=unsupported',
+                                'scene_shader_snapshot material_slots=172 internal_error_shaders=1'])
+        self.assertEqual(dict(counts),{'pass':1,'binding_ARMED':1})
+
+
 class TrialTests(unittest.TestCase):
     def setUp(self):
         self.t = Trial()

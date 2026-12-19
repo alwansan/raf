@@ -1,0 +1,86 @@
+"""Extract numeric diagnostics from the clean emulator before it is discarded."""
+import json
+import re
+import subprocess
+from collections import Counter
+
+ROOT = '/sdcard/Android/data/com.alwansan.raft.androidtest/files/raft-logs'
+FILE = re.compile(r'raft-(\d{8}T\d{9}-[a-f0-9]{8})-\d{4}\.jsonl')
+FIELDS = {
+    ('water','active_shader_passes'): 'sceneIndex quality depth fft spectrum foam blur volumetric',
+    ('water','loaded_compute_shader_snapshot'): 'loaded_total inspected valid_objects',
+    ('render','scene_shader_snapshot'): 'visible_renderers_sampled material_slots null_materials null_shaders unsupported_shaders zero_pass_materials internal_error_shaders missing_mesh_assets',
+}
+FAULTS = {
+    'pass': r'invalid pass|pass index out of range',
+    'kernel': r'kernel .*not found|kernel at index .*invalid|invalid kernel',
+    'shader': r'shader error|shader .*not supported|hidden/internalerrorshader',
+}
+
+
+def summarize(lines, session):
+    counts = Counter()
+    snapshots = []
+    for line in lines:
+        if len(line) > 131072:
+            continue
+        try:
+            row = json.loads(line)
+        except (ValueError, RecursionError):
+            continue
+        if not isinstance(row,dict) or row.get('session') != session:
+            continue
+        detail = row.get('detail')
+        if not isinstance(detail,str):
+            continue
+        key = (str(row.get('area')), str(row.get('operation')))
+        if key in FIELDS:
+            fields = dict(part.partition('=')[::2] for part in detail.split('; '))
+            data = []
+            for name in FIELDS[key].split():
+                value = fields.get(name,'')
+                if re.fullmatch(r'[0-9]{1,8}|not_loaded|unsupported|ambiguous',value):
+                    data.append(name+'='+value)
+            if data:
+                snapshots.append(key[1]+' '+' '.join(data))
+        if key[1] in ('Error','Exception','Warning','Assert'):
+            for category, pattern in FAULTS.items():
+                if re.search(pattern,detail[:2048],re.I):
+                    counts[category] += 1
+        m = re.match(r'RAFT_TOUCH_BINDING scene=-?\d+ state=([A-Z_]{2,40})(?:\n|$)',detail)
+        if m:
+            counts['binding_'+m[1]] += 1
+    return snapshots,counts
+
+
+def adb(*args):
+    return subprocess.check_output(['adb','-s','emulator-5554','exec-out',*args],
+                                    timeout=12,stderr=subprocess.DEVNULL).decode(errors='replace')
+
+
+def collect():
+    files = sorted(x for x in adb('ls',ROOT).splitlines() if FILE.fullmatch(x))
+    sessions = {FILE.fullmatch(x)[1] for x in files}
+    if len(sessions) != 1 or len(files)>12:
+        raise ValueError('session')
+    session, = sessions
+    counts = Counter()
+    snapshots = []
+    for file in files:
+        content = adb('head','-c','4325376',ROOT+'/'+file)
+        rows, totals = summarize(content.splitlines(),session)
+        snapshots.extend(rows)
+        counts.update(totals)
+    for row in snapshots[-24:]:
+        print('NATIVE_DIAGNOSTIC',row)
+    print('NATIVE_DIAGNOSTIC segments=%d snapshots=%d sampled_only=true' % (len(files),len(snapshots)),
+          json.dumps(counts,sort_keys=True))
+    if any(counts[k] for k in FAULTS):
+        raise SystemExit('render_fault_observed')
+
+
+if __name__ == '__main__':
+    try:
+        collect()
+    except (ValueError, OSError, subprocess.SubprocessError):
+        raise SystemExit('native_diagnostics_unavailable')

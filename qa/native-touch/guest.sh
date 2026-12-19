@@ -34,4 +34,9 @@ digest=$(sha256sum "$obb" | cut -d' ' -f1)
 timeout 900s bash qa/native-touch/stage_obb.sh "$obb" "$pkg" "$version" "$digest"
 test "$(adb shell id -u | tr -d '\r')" = 2000
 echo NATIVE_TOUCH_INSTALL signed=true apk_digest_match=true obb_digest_match=true
-timeout 1080s python3 -B qa/native-touch/drive.py
+trial=0
+timeout 1080s python3 -B qa/native-touch/drive.py || trial=$?
+diagnostic=0
+timeout 100s python3 -B qa/native-touch/diagnostics.py || diagnostic=$?
+if (( trial != 0 )); then exit "$trial"; fi
+exit "$diagnostic"
