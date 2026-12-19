@@ -3952,6 +3952,12 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_surfaces install "$RUNNER_TEMP"
 
+      - name: Install 15 lit shaders after original GUID, source, Vulkan digest and route checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_lit install "$RUNNER_TEMP"
+
       - name: Delete all pristine remaining shader source owners after post23 recovery
         if: always()
         shell: bash
@@ -4014,6 +4020,7 @@ jobs:
             ${{ runner.temp }}/gt-post29-water-sky-safe.json
             ${{ runner.temp }}/gt-effects-postrestore-safe.json
             ${{ runner.temp }}/gt-surfaces-postrestore-safe.json
+            ${{ runner.temp }}/gt-lit-postrestore-safe.json
             ${{ runner.temp }}/t3-native-material-shader-quality.json
             ${{ runner.temp }}/t5-native-material-texture-links.txt
             ${{ runner.temp }}/w1-native-water-contract-summary.json
