@@ -1,4 +1,4 @@
-name: RAFT native UI and continuous forward hold after lifting Look on Android
+name: RAFT native screen inventory and same-device unpaired click before dual sticks
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -27,7 +27,7 @@ jobs:
             clients/IN_GAME_PROOF
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 5a61307a5e0fa154ca7f88d32501a9a020af1019
+          ref: 128da1c362c90d7dd9c2f0d0dc6f8cc1b7b554d3
           path: native-binding
           sparse-checkout: |
             android-port/Runtime/Touch
@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           dir=native-binding/android-port/Runtime/Touch
           test "$(git hash-object "$dir/AndroidUiTouchHost.cs")" = 696a8c5755a913edc7dda0ec09c7b6b2ff3e6e27
-          test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = f043e852b4942516f5b63629f79987136def0bd2
+          test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = 31e6d92785892369db50b5eae5dc79dc3ff44b1f
           test "$(git hash-object "$dir/AndroidTouchPathResolution.cs")" = 011582aa3e7dad26de842c8cf6567740140b62f4
       - name: Admit exact metadata success, editor traffic limitation and proven transport
         run: |
@@ -379,7 +379,28 @@ jobs:
                                      repair.Point.bindings[2].groups=="Touch" && repair.Click.bindings[2].groups=="Touch")
                                       Debug.Log("RAFT_MASK_BUTTON run="+runId+" touch_only=true");
                                   proofReported=true;''')
-          change('int calls,seq;', 'int calls,seq,stableButtonSamples;')
+          change('int calls,seq;', '''int calls,seq,stableButtonSamples,nativeDown,nativeUp;
+                  InputDevice downPanel;
+                  string lastPanelState;
+                  void NativeEdge(InputAction.CallbackContext ctx)
+                  {
+                      var panel=ctx.control.device;
+                      if(!(panel is Touchscreen) || !panel.native || IsPaired(panel) ||
+                          InputUser.FindUserPairedToDevice(panel).HasValue){Fail();return;}
+                      if(ctx.ReadValue<float>()>0)
+                      {
+                          if(nativeDown!=0 || nativeUp!=0){Fail();return;}
+                          downPanel=panel;nativeDown++;
+                      }
+                      else
+                      {
+                          if(nativeDown!=1 || panel!=downPanel || nativeUp!=0){Fail();return;}
+                          nativeUp++;
+                      }
+                  }''')
+          change('if(!failed)Debug.Log("RAFT_TRAFFIC_ANDROID_UNAVAILABLE run="+runId);',
+              '''if(!failed && stableButtonSamples>=5)Debug.Log("RAFT_STICKS FAIL");
+                  if(!failed)Debug.Log("RAFT_TRAFFIC_ANDROID_UNAVAILABLE run="+runId);''')
           change('if(failed || seq>=120)return;', '''if(failed || seq>=120)return;
           #if UNITY_ANDROID && !UNITY_EDITOR
                           if(stableButtonSamples>=5)
@@ -397,6 +418,17 @@ jobs:
                                   var panels=new List<InputDevice>();
                                   foreach(var d in user.pairedDevices)if(d is Touchscreen)panels.Add(d);
                                   foreach(var d in panels)user.UnpairDevice(d);
+                                  int totalPanels=0,nativeCount=0,unclaimed=0;
+                                  foreach(var dev in InputSystem.devices)if(dev is Touchscreen && dev.enabled && dev.added)
+                                  {
+                                      totalPanels++;
+                                      if(dev.native)
+                                      {
+                                          nativeCount++;
+                                          if(!InputUser.FindUserPairedToDevice(dev).HasValue)unclaimed++;
+                                      }
+                                  }
+                                  Debug.Log("RAFT_STICKS INVENTORY "+totalPanels+" "+nativeCount+" "+unclaimed+" "+InputUser.all.Count);
                                   feedback.color=Color.red;
                                   return;
                               }
@@ -407,20 +439,24 @@ jobs:
                                   if(!hostNow)return;
                                   var slotNow=hostNow.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
                                   var candidate=slotNow.GetValue(hostNow) as RaftProofIsolatedUiTouchRepair;
+                                  string panelState=candidate==null?"NONE":candidate.status+(candidate.Valid?"_LIVE":"_IDLE");
+                                  if(lastPanelState!=panelState){Debug.Log("RAFT_STICKS PANEL "+panelState);lastPanelState=panelState;}
                                   if(candidate==null || !candidate.Valid || ReferenceEquals(candidate,priorBinding))return;
                                   if(!priorBinding.rollbackVerified || candidate.pairedTouchDevices!=0 ||
                                       candidate.status!="NATIVE_UI" || asset.bindingMask.Value.groups!="Fixture" ||
                                       module.point.action!=candidate.Point || module.leftClick.action!=candidate.Click)
                                   {Fail();return;}
-                                  InputDevice nativePanel=null;
+                                  var nativePanels=new HashSet<InputDevice>();
                                   foreach(var action in new[]{candidate.Point,candidate.Click})
                                   {
                                       int found=0;
                                       foreach(var control in action.controls)if(control.device is Touchscreen)
                                       {
                                           if(!control.device.native || IsPaired(control.device) ||
-                                              (nativePanel!=null && nativePanel!=control.device)){Fail();return;}
-                                          nativePanel=control.device;found++;
+                                              InputUser.FindUserPairedToDevice(control.device).HasValue){Fail();return;}
+                                          if(action==candidate.Point)nativePanels.Add(control.device);
+                                          else if(!nativePanels.Contains(control.device)){Fail();return;}
+                                          found++;
                                       }
                                       if(found==0){Fail();return;}
                                   }
@@ -428,12 +464,15 @@ jobs:
                                   {
                                       if(calls!=1 || !Hit()){Fail();return;}
                                       repair=candidate;
+                                      candidate.Click.performed+=NativeEdge;
+                                      Debug.Log("RAFT_STICKS UI_PANELS "+nativePanels.Count);
                                       stableButtonSamples++;
                                       Debug.Log("RAFT_STICKS NATIVE_READY");
                                       return;
                                   }
                                   if(calls==1)return;
-                                  if(calls!=2 || feedback.color!=Color.green || !ReferenceEquals(candidate,repair))
+                                  candidate.Click.performed-=NativeEdge;
+                                  if(nativeDown!=1 || nativeUp!=1 || calls!=2 || feedback.color!=Color.green || !ReferenceEquals(candidate,repair))
                                   {Fail();return;}
                                   stableButtonSamples++;
                                   Debug.Log("RAFT_STICKS NATIVE_BUTTON");
@@ -576,7 +615,7 @@ jobs:
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
                   assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==3
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true dual_sticks=true native_unpaired_button=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true dual_sticks=true native_unpaired_button=true same_native_edges=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()
