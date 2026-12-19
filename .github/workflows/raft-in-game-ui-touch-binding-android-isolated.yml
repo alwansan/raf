@@ -218,6 +218,10 @@ jobs:
           guest.write_text(text.replace(anchor,'bounded registered_mouse 360s python3 -B clients/IN_GAME_PROOF/touch-menu/ui-touch-binding-repair/android-isolated/registered_mouse.py || driver_rc=$?\n'+anchor))
           PY
           bash -n "$guest"
+      - name: Check official Maven endpoints before downloading Unity
+        run: |
+          set -euo pipefail
+          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-12T18:24:25Z
       - name: Prepare only authored Unity project and pinned editor
         run: |
           set -euo pipefail
@@ -399,7 +403,6 @@ jobs:
       - name: Check only official Maven endpoints before authored fixture build
         run: |
           set -euo pipefail
-          timeout --kill-after=5s 1800s bash clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh host 2026-12-12T18:24:25Z
           timeout --kill-after=5s 1800s docker run --rm --entrypoint /bin/bash -v "$GITHUB_WORKSPACE/clients/IN_GAME_PROOF/integrated-menu/private_native_maven_probe.sh:/canary-probe.sh:ro" raft-independent-touch:local /canary-probe.sh editor_image
       - name: Build authored ARM64 IL2CPP Vulkan touch fixture
         id: build
