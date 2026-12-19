@@ -1,0 +1,21 @@
+name: Android API 30 gamepad navigation preflight
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - 'clients/IN_GAME_PROOF/gamepad/**'
+      - '.github/workflows/raft-gamepad-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  pad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: clients/IN_GAME_PROOF/gamepad
+      - name: Verify gamepad device, focus traversal and one real Android button click
+        working-directory: clients/IN_GAME_PROOF/gamepad
+        run: bash preflight.sh

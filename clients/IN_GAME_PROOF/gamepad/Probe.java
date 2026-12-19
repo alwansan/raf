@@ -1,0 +1,44 @@
+package org.raftqa.pad;
+import android.app.Activity;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.*;
+import android.widget.*;
+
+public class Probe extends Activity {
+    private Button target;
+    private int id=-1, edges=0, clicks=0;
+    private boolean invalid;
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        LinearLayout box=new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        Button first=new Button(this);
+        first.setText("First");
+        first.setFocusableInTouchMode(true);
+        target=new Button(this);
+        target.setText("Second");
+        box.addView(first);
+        box.addView(target);
+        first.setOnClickListener(v -> invalid=true);
+        target.setOnClickListener(v -> {
+            clicks++;
+            Log.i("PADQA","CLICK count="+clicks+" focused="+target.hasFocus()+" edges="+edges+" invalid="+invalid);
+        });
+        setContentView(box);
+        first.requestFocus();
+        Log.i("PADQA","READY");
+    }
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        InputDevice d=e.getDevice();
+        if(d==null || !"Raft QA Controller".equals(d.getName())) return super.dispatchKeyEvent(e);
+        if(id<0) id=d.getId();
+        invalid |= id<=0 || id!=d.getId() || !d.supportsSource(InputDevice.SOURCE_GAMEPAD)
+            || !d.supportsSource(InputDevice.SOURCE_JOYSTICK) || e.getRepeatCount()!=0
+            || e.getKeyCode()!=(edges<2?KeyEvent.KEYCODE_DPAD_DOWN:KeyEvent.KEYCODE_BUTTON_A)
+            || e.getAction()!=edges%2 || edges>=4;
+        edges++;
+        Log.i("PADQA","EDGE "+edges+" code="+e.getKeyCode()+" action="+e.getAction()+" invalid="+invalid);
+        return super.dispatchKeyEvent(e);
+    }
+}
