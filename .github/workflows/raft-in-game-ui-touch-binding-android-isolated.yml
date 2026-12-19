@@ -1,4 +1,4 @@
-name: RAFT automatic UI rebind across a simulated NoInput action map transition
+name: RAFT active Touch scheme switch and return after NoInput on Unity Android
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -242,7 +242,8 @@ jobs:
           change('asset.AddActionMap(map);','''asset.AddActionMap(map);
                           noInput=new InputActionMap("NoInput");
                           noInput.AddAction("Idle",InputActionType.Button).AddBinding("<Keyboard>/escape",groups:"Fixture");
-                          asset.AddActionMap(noInput);''')
+                          asset.AddActionMap(noInput);
+                          asset.AddControlScheme("Touch").WithRequiredDevice("<Touchscreen>");''')
           change('if(!ready)','''if(continuityStage==20)
                           {
                               if(Time.realtimeSinceStartup-disabledAt<1.0f)return;
@@ -260,18 +261,44 @@ jobs:
                               return;
                           }
                           if(!ready)''')
-          change('if(continuityStage==0){QueueOther(true);continuityStage=1;return;}', '''if(continuityStage==21)
+          change('if(continuityStage==0){QueueOther(true);continuityStage=1;return;}', '''if(continuityStage>=21 && continuityStage<=23)
                               {
                                   var liveHost=UnityEngine.Object.FindObjectOfType<global::RaftAndroid.TouchInput.AndroidUiTouchHost>();
                                   if(!liveHost)return;
                                   var slot=liveHost.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
                                   repair=slot.GetValue(liveHost) as RaftProofIsolatedUiTouchRepair;
                                   if(repair==null || !repair.applied)return;
+                                  if(ReferenceEquals(priorBinding,repair))return;
+                                  string expectedGroup=continuityStage==22?"Touch":"Fixture";
+                                  if(!priorBinding.rollbackVerified || priorBinding.applied ||
+                                     !user.controlScheme.HasValue || user.controlScheme.Value.bindingGroup!=expectedGroup ||
+                                     !asset.bindingMask.HasValue || asset.bindingMask.Value.groups!=expectedGroup ||
+                                     repair.Point.bindings[2].groups!=expectedGroup || repair.Click.bindings[2].groups!=expectedGroup ||
+                                     !ReferenceEquals(module.point.action,repair.Point) || !ReferenceEquals(module.leftClick.action,repair.Click))
+                                  {Fail();return;}
+                                  Debug.Log("RAFT_CYCLE group="+expectedGroup+" stage="+continuityStage);
                                   Debug.Log("RAFT_CYCLE fresh="+B(!ReferenceEquals(priorBinding,repair))+" valid="+B(repair.Valid)+
                                       " paired="+B(IsPaired(fixtureTouch))+" enabled="+repair.originalEnabledActions);
                                   if(ReferenceEquals(priorBinding,repair) || !repair.Valid || !IsPaired(fixtureTouch) ||
                                      repair.originalEnabledActions!=25 || repair.pairedTouchDevices<1 || noInput.enabled)
                                   {Fail();return;}
+                                  if(continuityStage<23)
+                                  {
+                                      if(continuityStage==22)
+                                      {
+                                          if(point.controls.Count!=0 || click.controls.Count!=0 ||
+                                              repair.Point.controls.Count==0 || repair.Click.controls.Count==0)
+                                          {Fail();return;}
+                                          foreach(var a in new[]{repair.Point,repair.Click})
+                                              foreach(var control in a.controls)
+                                                  if(!(control.device is Touchscreen) || !IsPaired(control.device))
+                                                  {Fail();return;}
+                                      }
+                                      priorBinding=repair;
+                                      user.ActivateControlScheme(continuityStage==21?"Touch":"Fixture");
+                                      continuityStage++;
+                                      return;
+                                  }
                                   QueueOther(true); continuityStage=3; return;
                               }
                               if(continuityStage==0){QueueOther(true);continuityStage=1;return;}''')
@@ -413,7 +440,7 @@ jobs:
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
                   assert r['binding_scope']['proof_admitted']
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()
