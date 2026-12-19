@@ -164,10 +164,46 @@ namespace RaftAndroid.QA
             return layers && layers.depth == 2;
         }
 
+        // Read only the original caches. Calling a lazy material getter here
+        // would create a binding that the player may never have used.
+        static object DepthField(object owner, string type, string field)
+        {
+            if (owner == null || owner.GetType().FullName != type ||
+                owner.GetType().Assembly.GetName().Name != "Assembly-CSharp") return null;
+            var member = owner.GetType().GetField(field, BindingFlags.Instance |
+                BindingFlags.Public | BindingFlags.NonPublic);
+            return member == null ? null : member.GetValue(owner);
+        }
+
+        static void DepthRoute(object owner, string type, string cache, string format, string route)
+        {
+            var material = DepthField(owner,type,cache) as Material;
+            var value = DepthField(owner,type,format);
+            if (!material || !(value is RenderTextureFormat fmt) || !material.shader ||
+                material.shader.name != "UltimateWater/Depth/Depth Copy") return;
+            Debug.Log("RAFT_DEPTH_ROUTE " + route + " " + (int)fmt + " " +
+                (material.shader.isSupported ? material.passCount : 0));
+        }
+
+        void InspectDepth()
+        {
+            try {
+                const string typeName = "UltimateWater.WaterCamera";
+                var type = Type.GetType(typeName + ", Assembly-CSharp");
+                if (type == null || !typeof(Component).IsAssignableFrom(type)) return;
+                var waterCam = playerCamera.GetComponent(type) as Behaviour;
+                if (!waterCam || !waterCam.isActiveAndEnabled) return;
+                DepthRoute(waterCam,typeName,"_DepthBlitCopyMaterialCache","_BlendedDepthTexturesFormat","deferred");
+                DepthRoute(DepthField(waterCam,typeName,"_DepthModule"),"UltimateWater.DepthModule",
+                    "_DepthBlitCache","_BlendedDepthFormat","module");
+            } catch (Exception) { Debug.Log("RAFT_DEPTH_UNAVAILABLE"); }
+        }
+
         void InspectWorld()
         {
             if (inspected) return;
             inspected = true;
+            InspectDepth();
             int raft = 0, fire = 0, badRaft = 0, badFire = 0;
             var sky = RenderSettings.skybox;
             int skyState = !sky ? 0 : Program(sky,"Azure[Sky]/Pixel Dynamic Cloud") ? 1 : 2;

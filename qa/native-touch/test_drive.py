@@ -3,6 +3,16 @@ from drive import Trial, samples, Sample
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_depth_route_boundaries(self):
+        import json
+        from diagnostics import summarize
+        for path,fmt,last in [('module',1,4),('module',14,1),('deferred',1,5),('deferred',15,2)]:
+            for passes in (last,last+1):
+                line=json.dumps(dict(area='unity',operation='Log',session='a',
+                                    detail='RAFT_DEPTH_ROUTE %s %d %d'%(path,fmt,passes)))
+                rows,_=summarize([line],'a')
+                self.assertIn('required_index=%d compatible=%d draw_proven=false'%(last,passes>last),rows[0])
+
     def test_review_ciphertext_only(self):
         from drive import seal_world, Image
         image = Image.new('RGB',(640,360),'teal')

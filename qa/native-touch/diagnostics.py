@@ -53,6 +53,16 @@ def summarize(lines, session, events=None):
         if not isinstance(detail,str):
             continue
         key = (str(row.get('area')), str(row.get('operation')))
+        if key == ('unity','Log'):
+            route = re.fullmatch(r'RAFT_DEPTH_ROUTE (module|deferred) ([0-9]{1,3}) ([0-9]{1,3})',
+                                 detail.partition('\n')[0].rstrip('\r'))
+            if route:
+                path, fmt, passes = route[1], int(route[2]), int(route[3])
+                # Original DepthModule.Process draws 0+1 or 3+4, and
+                # WaterCamera.RenderWaterDeferred draws 2 or 5.
+                last = (1 if path == 'module' else 2) + (3 if fmt == 1 else 0)
+                snapshots.append('depth_route=%s format=%d passes=%d required_index=%d compatible=%d draw_proven=false'
+                                 % (path,fmt,passes,last,int(passes > last)))
         if key in FIELDS:
             fields = dict(part.partition('=')[::2] for part in detail.split('; '))
             data = []
