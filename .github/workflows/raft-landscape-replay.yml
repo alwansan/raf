@@ -70,7 +70,13 @@ jobs:
           data=Path(sys.argv[1])
           joins=land.join.original(data)
           original=land.contract.texture_sampler_bindings
-          candidates=land.replay(data)
+          import time
+          start=time.monotonic()
+          candidates=land.replay(data,workers=2)
+          print("LANDSCAPE_PARALLEL_SECONDS",round(time.monotonic()-start),flush=True)
+          for (owner,number),(name,raw) in candidates.items():
+              if number!=854:
+                  assert land.prior.sha(raw)==land.PINS[number]
           assert land.contract.texture_sampler_bindings is original
           assert set(candidates)=={s for _,s,_ in joins}
           with tempfile.TemporaryDirectory() as tmp:

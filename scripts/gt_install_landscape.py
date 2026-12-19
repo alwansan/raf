@@ -21,21 +21,32 @@ PINS={
 }
 
 
-def replay(data):
-    need(PINS.keys()==terrain.TARGETS.keys(),"terrain_scope")
-    result={("resources.assets",854):("Grass",grass.replay(data))}
+def _terrain_owner(data,number):
+    # Each worker has its own sampler bindings and a private compiler directory.
+    owner,_,_,_,counts=terrain.TARGETS[number]
     original=contract.texture_sampler_bindings
     try:
         contract.texture_sampler_bindings=terrain.terrain_bindings
-        for number,digest in PINS.items():
-            owner,_,_,_,counts=terrain.TARGETS[number]
-            with tempfile.TemporaryDirectory(prefix="terrain-replay-") as tmp:
-                code,name,keys=surface.recover(data,number,Path(tmp),{},{number:terrain.TARGETS[number]})
-                raw=code.encode()
-                need(tuple(map(len,keys))==counts and prior.sha(raw)==digest,"terrain_android_drift")
-                result["sharedassets%d.assets"%owner,number]=(name,raw)
+        with tempfile.TemporaryDirectory(prefix="terrain-replay-") as tmp:
+            code,name,keys=surface.recover(data,number,Path(tmp),{},{number:terrain.TARGETS[number]})
+            raw=code.encode()
+            need(tuple(map(len,keys))==counts and prior.sha(raw)==PINS[number],"terrain_android_drift")
+            return ("sharedassets%d.assets"%owner,number),(name,raw)
     finally:
         contract.texture_sampler_bindings=original
+
+
+def replay(data,*,workers=1):
+    need(PINS.keys()==terrain.TARGETS.keys(),"terrain_scope")
+    need(workers in (1,2),"terrain_worker_limit")
+    result={("resources.assets",854):("Grass",grass.replay(data))}
+    if workers==1:
+        result.update(_terrain_owner(data,n) for n in PINS)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        from itertools import repeat
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            result.update(pool.map(_terrain_owner,repeat(data),PINS))
     need(len(result)==5 and len({prior.sha(raw) for _,raw in result.values()})==5,"landscape_alias")
     print("LANDSCAPE_SOURCE_REPLAY shaders=5 routes=461",flush=True)
     return result
