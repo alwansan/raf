@@ -41,7 +41,7 @@ def expected_lights():
 
 def spec(number,targets):
     row=targets[number]
-    if targets is TARGETS:
+    if len(row)==3 and row==TARGETS.get(number):
         return (*row,(4,33,8,58),COUNTS)
     return row
 
@@ -198,7 +198,9 @@ def verify(root,decoder,targets=TARGETS):
             print("SURFACE_ANDROID",number,counts,row["sha"])
             passed.append(number)
         except Exception as err:
-            print("SURFACE_ANDROID_BLOCKED",number,batch.failure(err))
+            detail=str(err)
+            if not re.fullmatch(r"original_[a-zA-Z0-9_ =]+",detail): detail=batch.failure(err)
+            print("SURFACE_ANDROID_BLOCKED",number,detail,flush=True)
     need(sorted(passed)==sorted(targets),"surface_batch_incomplete")
 
 

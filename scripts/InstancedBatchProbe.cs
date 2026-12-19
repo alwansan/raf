@@ -35,23 +35,29 @@ public static class InstancedBatchProbe {
                 throw new InvalidOperationException("instancing_settings_drift");
             Debug.Log("VULKAN_BUNDLE_INSTANCING "+stripping.enumNames[keep]);
             Directory.CreateDirectory("private");
-            var builds=rows.Select(row=>new AssetBundleBuild {
-                assetBundleName="water"+row.id, assetNames=new[]{row.path}
-            }).ToArray();
-            var manifest=BuildPipeline.BuildAssetBundles("private",builds,
-                BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle,BuildTarget.Android);
             foreach(var row in rows) {
+                // A single failing cube-shadow compile must not invalidate
+                // the manifest of unrelated shaders in the same run.
+                var bundle="water"+row.id;
+                var output=Path.Combine("private","batch-"+row.id);
+                Directory.CreateDirectory(output);
+                var build=new AssetBundleBuild {assetBundleName=bundle,assetNames=new[]{row.path}};
+                var manifest=BuildPipeline.BuildAssetBundles(output,new[]{build},
+                    BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle,BuildTarget.Android);
                 var shader=AssetDatabase.LoadAssetAtPath<Shader>(row.path);
                 bool ok=manifest!=null && shader && shader.name==row.name &&
                     ShaderUtil.GetPropertyCount(shader)==row.properties &&
                     shader.GetPassCountInSubshader(0)==row.passes && !ShaderUtil.ShaderHasError(shader) &&
                     manifest.GetAllAssetBundles().Contains("water"+row.id);
-                Debug.Log("PARTICLE_IMPORT id="+row.id+" verified="+ok);
-                if(ok) valid++;
+                Debug.Log("INSTANCED_IMPORT id="+row.id+" verified="+ok);
+                if(ok) {
+                    File.Copy(Path.Combine(output,bundle),Path.Combine("private",bundle),false);
+                    valid++;
+                }
             }
             if(valid!=rows.Length || valid==0) throw new InvalidOperationException();
         } catch(Exception ex) {
-            Debug.LogError("PARTICLE_IMPORT_FAILED "+ex.GetType().Name);
+            Debug.LogError("INSTANCED_IMPORT_FAILED "+ex.GetType().Name);
             EditorApplication.Exit(2);
             return;
         }
