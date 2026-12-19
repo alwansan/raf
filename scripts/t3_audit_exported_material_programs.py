@@ -60,6 +60,28 @@ def _read(path:Path,maximum:int):
     return path.read_text(encoding="utf-8-sig")
 
 
+# The four Android-decoded terrain sources exceed the ordinary audit cap.
+# Restrict larger reads by exact byte length AND digest from run 50477843564.
+LARGE_TERRAIN = {
+    10304581: "bcccfeab8bb3b4efd01bf301c931a2aa3dc64a01e1f5cb57273fdb5000a4c6c4",
+    10463795: "a915b901744c5e1c45fb35c01317032305a6f771b14d257b317721c709bdb7ed",
+    11685166: "09f92353bc0d3682eef47c467663dc5cfe56292eb70f2bfa529717014e9e41b0",
+    10217966: "540a50944d897c59982a689ca1d7d5adf0bae7d6513ea79df8c214b3cdda4139",
+}
+
+
+def _shader_text(path:Path):
+    size=path.stat().st_size
+    if size<=MAX_SHADER:
+        return _read(path,MAX_SHADER)
+    if size in LARGE_TERRAIN:
+        with path.open("rb") as stream:
+            data=stream.read(size+1)
+        if len(data)==size and sha256(data).hexdigest()==LARGE_TERRAIN[size]:
+            return data.decode("utf-8-sig")
+    raise ValueError("oversized_material_shader_audit_input")
+
+
 def _shader_profiles(entries:list[Path]):
     result={}
     for path in entries:
@@ -74,7 +96,7 @@ def _shader_profiles(entries:list[Path]):
         guid=ids[0].lower()
         if guid in RESERVED or guid in result:
             raise ValueError("reserved_or_duplicate_ShaderImporter_guid")
-        txt=_read(path,MAX_SHADER)
+        txt=_shader_text(path)
         profile=pass_coverage(txt)
         result[guid]={
             "identity": exported_shader_identity(txt),

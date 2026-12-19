@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/raft-landscape-replay.yml
       - scripts/gt_install_landscape.py
+      - scripts/t3_audit_exported_material_programs.py
       - scripts/gt_landscape_join.py
 permissions:
   contents: read
