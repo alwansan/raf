@@ -1,5 +1,5 @@
 {
-  "request_id": "post29-engine-providers-50470754484",
-  "reason": "Resolve missing built-in resource owners from pinned ZIP2 and verify full export plus post29 material and shader checks in a private Android build.",
-  "requested_from_sha": "de4e29e22300b26ab47d6a30d4b0b30d4e7d60fc"
+  "request_id": "post35-scene-providers-50471360854",
+  "reason": "Repair missing original level0 through level5 providers in step 54. Verify both shader batches on the same full export without publication.",
+  "requested_from_sha": "2ba864c4a41dac383e578d26f84f33eb71766067"
 }

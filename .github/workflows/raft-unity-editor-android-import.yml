@@ -266,6 +266,16 @@ jobs:
           from scripts.w1_stage_zip2_owners import fingerprint
           from scripts.w1_full_engine_sources import pins
           source=Path(os.environ['RUNNER_TEMP'])/'w1-original'
+          # Renderer/Shader48 selection authenticates six pristine scenes.
+          # Never use the mesh-inlined export as the original reference.
+          from scripts.b21_scene_lightmap_links import PIN as scene_pins, verify_source
+          from scripts.w1_stage_zip2_owners import stage
+          if set(scene_pins)!={f'level{i}' for i in range(6)}:
+              raise ValueError('shader_scene_scope_drift')
+          stage(Path('zip2-original'),source,{'Raft_Data/'+k:v for k,v in scene_pins.items()})
+          for name,pin in scene_pins.items():
+              verify_source(source/'Raft_Data'/name,pin)
+          print('GT_SHADER_SCENE_PROVIDERS_VERIFIED',len(scene_pins),sum(pin[0] for pin in scene_pins.values()))
           # Preserve feature-branch pointer identity as an independent check.
           # Only these three working-tree pointers are hydrated here; Git and ZIP2 stay unchanged.
           for name in ('resources.assets','sharedassets0.assets','sharedassets36.assets'):
