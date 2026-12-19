@@ -3,6 +3,7 @@ on:
   push:
     branches: [feature/android-native-port]
     paths:
+      - scripts/InstancedBatchProbe.cs
       - .github/workflows/raft-surface41.yml
       - scripts/gt_surface41.py
 permissions:
@@ -78,7 +79,7 @@ jobs:
           set -euo pipefail
           umask 077
           mkdir -p WaterProbe/{Assets/Editor,Packages,ProjectSettings}
-          cp scripts/ParticleBatchProbe.cs WaterProbe/Assets/Editor/
+          cp scripts/InstancedBatchProbe.cs WaterProbe/Assets/Editor/
           echo '{"dependencies":{}}' > WaterProbe/Packages/manifest.json
           echo 'm_EditorVersion: 2021.3.45f2' > WaterProbe/ProjectSettings/ProjectVersion.txt
           python3 -B -m scripts.gt_surface41 stage "$RUNNER_TEMP/water-owner/Raft/Raft_Data" WaterProbe
@@ -94,7 +95,7 @@ jobs:
           unityVersion: 2021.3.45f2
           projectPath: WaterProbe
           targetPlatform: Android
-          buildMethod: ParticleBatchProbe.Run
+          buildMethod: InstancedBatchProbe.Run
           manualExit: true
           versioning: None
           allowDirtyBuild: true
