@@ -323,9 +323,18 @@ namespace RaftAndroid.TouchInput
                 // a later game-driven module/asset replacement.
                 if(swapped&&module&&module.actionsAsset==source)
                 {
+                    // CustomInputConfig disables the module and switches away from
+                    // its map. Respect that state only for an already installed pair.
+                    bool suspended=applied&&!module.isActiveAndEnabled&&
+                        module.point==newPoint&&module.leftClick==newClick&&
+                        !originalPoint.enabled&&!originalClick.enabled;
+                    if(suspended)
+                        foreach(var action in sourceMap.actions)if(action.enabled){suspended=false;break;}
                     if(module.point==newPoint)module.point=oldPoint;
                     if(module.leftClick==newClick)module.leftClick=oldClick;
-                    restored=module.point==oldPoint&&module.leftClick==oldClick&&originalPoint.enabled&&originalClick.enabled;
+                    restored=module.point==oldPoint&&module.leftClick==oldClick&&
+                        (suspended ? !module.isActiveAndEnabled&&!originalPoint.enabled&&!originalClick.enabled :
+                            originalPoint.enabled&&originalClick.enabled);
                 }
                 if(copy)copy.Disable();
                 if(newPoint)UnityEngine.Object.Destroy(newPoint);
