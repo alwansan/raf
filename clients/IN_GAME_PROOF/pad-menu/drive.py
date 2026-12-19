@@ -1,0 +1,102 @@
+"""Route the emulator pad only via the original Unity selection and receiver."""
+import json, os, re, subprocess as sp, sys, time
+from pathlib import Path
+
+ROW = re.compile(r'RAFT_PAD run=([0-9]+-[0-9]+) seq=([0-9]+) state=(NONE|WAIT|BLOCKED|TARGET|up|down|left|right|INVALID|OPEN) pad=([01]) down=([01])')
+PREFIX = 'RAFT_PROOF_RECEIVER_'
+PKG = 'com.alwansan.raft.androidtest'
+
+def check(value, reason):
+    if not value:
+        raise RuntimeError(reason)
+
+def observe(lines, run, sent, before):
+    states = []
+    entries = []
+    for i, line in enumerate(lines):
+        if line.startswith(PREFIX):
+            entries.append((i,line))
+        if not line.startswith('RAFT_PAD '):
+            continue
+        m = ROW.fullmatch(line)
+        check(m and m[1] == run and int(m[2]) == len(states)+1, 'pad_history')
+        check(m[3] != 'INVALID', 'unexpected_press')
+        states.append((i,m[3],int(m[4]),int(m[5])))
+    if not states or not entries:
+        return 'WAIT',0
+    check(entries[0][1] == PREFIX+'READY run='+run, 'receiver_not_ready')
+    downs = [x for x in states if x[3]]
+    panels = [x for x in states if x[1]=='OPEN']
+    if not sent:
+        check(len(entries)==1 and not downs and not panels,'premature_transition')
+        return states[-1][1],len(states)
+    check(len(downs)<=1 and len(entries)<=2,'duplicate')
+    check(before>0 and len(states)>=before and states[before-1][1]=='TARGET','selection')
+    if downs:
+        check(downs[0][1:3]==('TARGET',1) and states[before-1][0]<downs[0][0],'pad_edge')
+    if len(entries)==2:
+        check(entries[1][1]==PREFIX+'ENTRY run='+run+' count=1 exact_argument=true phase=0','wrong_receiver')
+        check(downs and downs[0][0]<entries[1][0],'entry_order')
+    if panels:
+        check(len(entries)==2 and entries[1][0]<panels[0][0],'panel_order')
+        if len(panels)>=2 and states[-1][1]=='OPEN':
+            return 'VERIFIED',len(states)
+    return 'WAIT',len(states)
+
+def adb(*args):
+    return sp.check_output(['adb','-s','emulator-5554',*args],timeout=15,stderr=sp.DEVNULL).decode(errors='replace').strip()
+
+def run_game():
+    run=os.environ['WM01_LAYOUT_RUN_ID']
+    check(re.fullmatch('[0-9]+-[0-9]+',run),'run')
+    receipt=json.loads((Path(os.environ['RUNNER_TEMP'])/'wm01-scope-safe/receiver-build-safe.json').read_text())
+    check(receipt.get('run_id')==run and all(receipt.get(k) is True for k in
+        ('exact_receiver_annotation','exact_receiver_plan','exact_receiver_weave','exact_receiver_applied')),'receiver_build')
+    check(adb('shell','getprop','ro.kernel.qemu')=='1','not_emulator')
+    adb('shell','wm','dismiss-keyguard')
+    adb('logcat','-c')
+    with sp.Popen(['adb','-s','emulator-5554','shell','-T','/data/local/tmp/raft-pad'],stdin=sp.PIPE) as pad:
+        try:
+            time.sleep(4)
+            check(pad.poll() is None and 'Raft QA Controller' in adb('shell','dumpsys','input'),'pad_attach')
+            adb('shell','monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1')
+            pid=None
+            deadline=time.monotonic()+440
+            sent=False
+            before=last=steps=0
+            while time.monotonic()<deadline:
+                time.sleep(1)
+                check(pad.poll() is None,'pad_lost')
+                p=adb('shell','pidof',PKG)
+                check(p.isdecimal() and (pid is None or pid==p),'pid')
+                pid=p
+                log=adb('logcat','-d','--pid='+pid,'-v','raw','Unity:I','*:S')
+                lines=[x.strip() for x in log.splitlines() if x.startswith(('RAFT_PAD ',PREFIX))]
+                state,seq=observe(lines,run,sent,before)
+                check(seq>=last,'history_lost')
+                if seq==last: continue
+                if state=='VERIFIED':
+                    check(adb('shell','pidof',PKG)==pid,'final_pid')
+                    print('RAFT_PAD_PASS original_menu=true button_south=true exact_receiver=1 new_world_panel=true world_entry=false',flush=True)
+                    return
+                print('RAFT_PAD_STATE seq=%d state=%s steps=%d'%(seq,state,steps),flush=True)
+                if sent or state in ('WAIT','BLOCKED') or seq<last+2: continue
+                check(steps<12,'navigation_bound')
+                if state=='TARGET':
+                    sent=True
+                    before=seq
+                    key='a'
+                else:
+                    key='down' if state=='NONE' else state
+                check(key in ('up','down','left','right','a'),'key')
+                pad.stdin.write((key+'\n').encode())
+                pad.stdin.flush()
+                steps+=1
+                last=seq
+            raise RuntimeError('menu_timeout')
+        finally:
+            pad.stdin.close()
+            try: pad.wait(timeout=5)
+            except sp.TimeoutExpired: pad.kill()
+
+if __name__=='__main__': run_game()
