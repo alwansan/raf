@@ -1,4 +1,4 @@
-name: RAFT production touch binding on isolated Android Unity button
+name: RAFT Android Unity late touch pairing and module-owned UI actions
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -151,7 +151,38 @@ jobs:
           cp "$s/touch-menu/module-process-audit/RaftProofModuleProcessAudit.cs" "$s/touch-menu/input-system-traffic/RaftProofInputSystemTraffic.cs" "$s/touch-menu/input-path-resolution/RaftProofPathResolution.cs" "$s/touch-menu/ui-touch-binding-repair/android-isolated/RaftProofTrafficFixture.cs" "$p/Assets/Scripts/"
           dir=native-binding/android-port/Runtime/Touch
           cp "$dir/AndroidUiTouchBinding.cs" "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/"
-          # Only the authored harness changes type name. No changes to production binding code.
+          # Vary the authored fixture only. Keep production binding bytes identical.
+          python3 - "$p/Assets/Scripts/RaftProofTrafficFixture.cs" <<'PY'
+          import sys
+          from pathlib import Path
+          path=Path(sys.argv[1])
+          source=path.read_text()
+          def change(old,new):
+              global source
+              assert source.count(old)==1, old
+              source=source.replace(old,new)
+          change('i<18;i++','i<21;i++')
+          change('repair.originalMapActions!=22||repair.originalEnabledActions!=22',
+                 'repair.originalMapActions!=25||repair.originalEnabledActions!=25')
+          change('map.Enable();','''foreach(var a in map.actions)
+                              if(!ReferenceEquals(a,point)&&!ReferenceEquals(a,click))a.Enable();
+                          if(point.enabled||click.enabled){Fail();return;}''')
+          change('if(d==null||ReferenceEquals(d,excluded)||IsPaired(d))return;',
+                 '''if(d==null||ReferenceEquals(d,excluded)||IsPaired(d))return;
+                      if(d is Touchscreen && repair==null)return;''')
+          change('repair=RaftProofIsolatedUiTouchRepair.Apply(module);',
+                 '''if(!point.enabled||!click.enabled||IsPaired(fixtureTouch)){Fail();return;}
+                              repair=RaftProofIsolatedUiTouchRepair.Apply(module);''')
+          change('if(!repair.applied){Fail();return;}',
+                 '''if(!repair.applied||repair.status!="ARMED"||repair.pairedTouchDevices!=0)
+                              {Fail();return;}
+                              var late=new List<InputDevice>();
+                              foreach(var device in InputSystem.devices)if(device is Touchscreen)late.Add(device);
+                              foreach(var device in late)Pair(device);
+                              if(!IsPaired(fixtureTouch)||IsPaired(excluded)){Fail();return;}''')
+          path.write_text(source)
+          print("RAFT_FIXTURE_VARIANT actions=25 module_owned=true initial_touch=0 late_pair=true")
+          PY
           sed -i 's/RaftProofIsolatedUiTouchRepair/global::RaftAndroid.TouchInput.AndroidUiTouchBinding/g' "$p/Assets/Scripts/RaftProofTrafficFixture.cs"
           grep -Fq 'global::RaftAndroid.TouchInput.AndroidUiTouchBinding.Apply(module)' "$p/Assets/Scripts/RaftProofTrafficFixture.cs"
           cmp "$dir/AndroidUiTouchBinding.cs" "$p/Assets/Scripts/AndroidUiTouchBinding.cs"
@@ -276,7 +307,7 @@ jobs:
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
                   assert r['binding_scope']['proof_admitted']
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true original_game=false mouse_actions_not_required=true')
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()
