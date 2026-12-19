@@ -607,6 +607,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 -B scripts/adapt_water_prefab_validation.py "$RUNNER_TEMP/ilspy-src" "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed/Assembly-CSharp.dll" apply
           python3 scripts/overlay_ilspy_gameplay.py \
             --project "$RUNNER_TEMP/project/ExportedProject" \
             --ilspy "$RUNNER_TEMP/ilspy-src" \
