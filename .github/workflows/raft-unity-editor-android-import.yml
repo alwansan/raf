@@ -3920,6 +3920,13 @@ jobs:
           rm -rf -- "$RUNNER_TEMP/gt-next7p33-full-export-private" "$RUNNER_TEMP/gt-next7p33-original-export-backup"
           sudo rm -rf -- "$GITHUB_WORKSPACE/gt-next7p33-full-export-unity"
 
+      - name: Restore six Android Vulkan verified water and sky shaders on traced export GUIDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Replay validated candidates from the untouched ZIP2 owners before cleanup.
+          "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_water_sky install "$RUNNER_TEMP"
+
       - name: Delete all pristine remaining shader source owners after post23 recovery
         if: always()
         shell: bash
@@ -3979,6 +3986,7 @@ jobs:
           name: w1-native-export-reference-audit-${{ github.sha }}
           path: |
             ${{ runner.temp }}/w1-native-material-shader-summary.json
+            ${{ runner.temp }}/gt-post29-water-sky-safe.json
             ${{ runner.temp }}/t3-native-material-shader-quality.json
             ${{ runner.temp }}/t5-native-material-texture-links.txt
             ${{ runner.temp }}/w1-native-water-contract-summary.json
