@@ -1,0 +1,37 @@
+name: Android input and capture smoke without Unity
+on:
+  push:
+    branches: [experiment/raft-in-game-proof]
+    paths:
+      - .github/workflows/raft-input-smoke.yml
+      - clients/IN_GAME_PROOF/input-smoke/**
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            clients/IN_GAME_PROOF/input-smoke
+            clients/IN_GAME_PROOF/gamepad
+            clients/IN_GAME_PROOF/pad-menu
+      - uses: actions/checkout@v4
+        with:
+          ref: 57eb2566fd9e6601df02dbf5bbd99cb3eda71c72
+          path: native
+          persist-credentials: false
+          sparse-checkout: qa/native-touch
+      - name: Run real ADB input and screenshot routines against a landscape fixture
+        working-directory: clients/IN_GAME_PROOF/gamepad
+        run: |
+          set -euo pipefail
+          python3 -m pip install Pillow
+          cp ../input-smoke/Probe.java .
+          sed -e '/^printf .*timeout 20 adb shell -T/,$d' -e 's/android:name=".Probe"/android:name=".Probe" android:screenOrientation="landscape"/' preflight.sh > smoke.sh
+          grep -q 'am start -W' smoke.sh
+          echo 'python3 -B ../input-smoke/smoke.py' >> smoke.sh
+          bash smoke.sh

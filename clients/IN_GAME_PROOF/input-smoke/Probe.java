@@ -1,0 +1,40 @@
+package org.raftqa.pad;
+import android.app.Activity;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.*;
+
+public class Probe extends Activity {
+    private void point(View v, String label) {
+        v.post(() -> {
+            int[] xy = new int[2];
+            v.getLocationOnScreen(xy);
+            Log.i("SMOKE",label+" "+(xy[0]+v.getWidth()/2)+" "+(xy[1]+v.getHeight()/2));
+        });
+    }
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundColor(0xff123456);
+        Button open = new Button(this);
+        open.setText("Open");
+        EditText name = new EditText(this);
+        name.setSingleLine(true);
+        name.setVisibility(View.GONE);
+        name.setOnEditorActionListener((v,id,event) -> {
+            if ("RaftProof".equals(v.getText().toString())) Log.i("SMOKE","ENTER_PASS");
+            return true;
+        });
+        open.setOnClickListener(v -> {
+            box.setBackgroundColor(0xffdeaa66);
+            name.setVisibility(View.VISIBLE);
+            point(name,"NAME");
+        });
+        box.addView(open);
+        box.addView(name);
+        setContentView(box);
+        point(open,"OPEN");
+    }
+}
