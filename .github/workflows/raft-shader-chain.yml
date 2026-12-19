@@ -1,0 +1,31 @@
+name: Check five-stage shader receipt chain on synthetic materials
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-shader-chain.yml
+      - scripts/gt_shader_chain_fixture.py
+      - scripts/gt_install_water_sky.py
+      - scripts/gt_install_effects.py
+      - scripts/gt_install_surfaces.py
+      - scripts/gt_install_lit.py
+      - scripts/gt_install_landscape.py
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools
+            config
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check/bin/python" -m pip install --disable-pip-version-check Pillow==11.3.0 UnityPy==1.23.0 PyYAML==6.0.3 dnfile==0.18.0
+          "$RUNNER_TEMP/check/bin/python" -B -m scripts.gt_shader_chain_fixture
