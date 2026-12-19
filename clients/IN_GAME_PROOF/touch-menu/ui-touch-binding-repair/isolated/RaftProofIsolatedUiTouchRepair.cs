@@ -164,8 +164,28 @@ namespace RaftIndependentProof
             // Read only the already-associated original scope, not the event device.
             if(u.valid&&owner.valid&&u.id==owner.id)Sync();
         }
+        // Unity 1.7 SwapAction releases the last module-owned action.
+        // Only tolerate that synchronous release of the exact idle UI slot.
+        InputAction releasing;
+        int releases;
+        void SwapIdle(InputAction action,Action swap)
+        {
+            if(!action.enabled||action.phase!=InputActionPhase.Waiting)
+                throw new InvalidOperationException();
+            releasing=action;releases=0;
+            try{swap();}
+            finally
+            {
+                releasing=null;
+                if(releases==1&&!action.enabled&&ExactOwner())action.Enable();
+            }
+            if(releases>1||!action.enabled||action.phase!=InputActionPhase.Waiting)
+                throw new InvalidOperationException();
+        }
         void ActionChanged(object o,InputActionChange change)
         {
+            if(change==InputActionChange.ActionDisabled&&releasing!=null&&ReferenceEquals(o,releasing))
+            {releases++;return;}
             if(change==InputActionChange.ActionDisabled&&o is InputAction a&&a.actionMap!=null&&a.actionMap.asset==source)
                 originalDisableCount++;
             if(change==InputActionChange.ActionMapDisabled&&o is InputActionMap m&&m.asset==source)
@@ -241,7 +261,8 @@ namespace RaftIndependentProof
                 newPoint=InputActionReference.Create(point);newClick=InputActionReference.Create(click);
                 if(!OriginalExact(true)){status="ORIGINAL_CHANGED";Dispose();return;}
                 InputSystem.onActionChange+=ActionChanged;subscribed=true;swapped=true;
-                module.point=newPoint;module.leftClick=newClick;
+                SwapIdle(originalPoint,()=>module.point=newPoint);
+                SwapIdle(originalClick,()=>module.leftClick=newClick);
                 if(!OriginalExact(true)||!CloneExact()||module.point!=newPoint||module.leftClick!=newClick)
                 {status="SWAP_REJECTED";Dispose();return;}
                 foreach(var a in new[]{point,click})foreach(var c in a.controls)

@@ -310,7 +310,7 @@ jobs:
           test "$(git hash-object "$u/RaftProofUiTouchRepair.cs")" = 2a26199e22edb07c6f9155d453a50d90ae68f5cb
           test "$(git hash-object "$p/actual-ui-touch-repair-49612979819-1.json")" = 0367922d71726619bc0168e7c25e04d8f2dd3845
           test "$(git hash-object "$p/ui-touch-binding-android-isolated-49668311666-1.json")" = dc6a9127d9a5124d69bd808b2afe574140837e39
-          test "$(git hash-object "$u/isolated/RaftProofIsolatedUiTouchRepair.cs")" = e991ad8abc8a87b00fff88d60339788fe74dd34a
+          test "$(git hash-object "$u/isolated/RaftProofIsolatedUiTouchRepair.cs")" = 240955041a49e08f1b8c0c149b975038216cbee8
           test "$(git hash-object "$u/isolated/RaftProofOriginalSourceContrast.cs")" = 78f9097f32ddc75992278bdeac2ef3ce0f535b19
           test "$(git hash-object "$u/isolated/ui_repair_gate.py")" = 1e044593702775b95417788c3f898508a579858c
           test "$(PYTHONPATH="$GITHUB_WORKSPACE" python3 -B "$u/isolated/ui_repair_gate.py" --self-test)" = 'RAFT_ORIGINAL_ISOLATED_UI_REPAIR_SELF_TEST cases=22'
