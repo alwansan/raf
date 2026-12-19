@@ -27,7 +27,7 @@ jobs:
             clients/IN_GAME_PROOF
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 6d5d59e429f0eaa7ee89484211a2a1dd168bbd3b
+          ref: 1fd610e03fac77d85fedd5c94fad277f625fd2e1
           path: native-binding
           sparse-checkout: android-port/Runtime/Touch
           persist-credentials: false
@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           dir=native-binding/android-port/Runtime/Touch
           test "$(git hash-object "$dir/AndroidUiTouchHost.cs")" = 696a8c5755a913edc7dda0ec09c7b6b2ff3e6e27
-          test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = b0ae44f5610fd24073d5af8f905d56ceb3c8edc1
+          test "$(git hash-object "$dir/AndroidUiTouchBinding.cs")" = 5bbfb3f5abf76399e98984759d0450609e542da7
           test "$(git hash-object "$dir/AndroidTouchPathResolution.cs")" = 011582aa3e7dad26de842c8cf6567740140b62f4
       - name: Admit exact metadata success, editor traffic limitation and proven transport
         run: |
@@ -172,6 +172,13 @@ jobs:
               transport=transport_receipt(raw)
           """
           updated=text[:start]+patch+text[end:]
+          anchor='        scope=scope_proof(logs,run,p)'
+          assert updated.count(anchor)==1
+          updated=updated.replace(anchor,'''        if not preq or q["malformed_count"] or q["ready_count"]:
+                      for row in logs.splitlines():
+                          match=re.search(r"RAFT_CYCLE [a-zA-Z0-9= ]{1,160}|RAFT_TOUCH_BINDING scene=-?[0-9]+ state=[A-Z_]{1,60}",row)
+                          if match:print(match[0],flush=True)
+          '''+anchor)
           compile(updated,str(driver),'exec')
           driver.write_text(updated)
           text=guest.read_text()
@@ -239,7 +246,11 @@ jobs:
           change('if(!ready)','''if(continuityStage==20)
                           {
                               if(Time.realtimeSinceStartup-disabledAt<1.0f)return;
+                              Debug.Log("RAFT_CYCLE release="+B(!priorBinding.applied)+" rollback="+B(priorBinding.rollbackVerified)+
+                                  " point="+B(module.point==pointRef)+" click="+B(module.leftClick==clickRef)+
+                                  " idle="+B(!point.enabled&&!click.enabled)+" noInput="+B(noInput.enabled));
                               if(priorBinding.applied || !priorBinding.rollbackVerified || module.enabled ||
+                                  point.enabled || click.enabled || point.actionMap.enabled ||
                                   module.point!=pointRef || module.leftClick!=clickRef || !noInput.enabled)
                               {Fail();return;}
                               module.enabled=true;
@@ -256,6 +267,8 @@ jobs:
                                   var slot=liveHost.GetType().GetField("binding",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
                                   repair=slot.GetValue(liveHost) as RaftProofIsolatedUiTouchRepair;
                                   if(repair==null || !repair.applied)return;
+                                  Debug.Log("RAFT_CYCLE fresh="+B(!ReferenceEquals(priorBinding,repair))+" valid="+B(repair.Valid)+
+                                      " paired="+B(IsPaired(fixtureTouch))+" enabled="+repair.originalEnabledActions);
                                   if(ReferenceEquals(priorBinding,repair) || !repair.Valid || !IsPaired(fixtureTouch) ||
                                      repair.originalEnabledActions!=25 || repair.pairedTouchDevices<1 || noInput.enabled)
                                   {Fail();return;}
