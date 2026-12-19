@@ -1,4 +1,4 @@
-"""Recover four exact single-route water programs. No exported project mutation."""
+"""Recover five exact water programs. No exported project mutation."""
 import contextlib
 import hashlib
 import io
@@ -8,6 +8,7 @@ import re
 import sys
 from UnityPy.files import SerializedFile
 from UnityPy.streams import EndianBinaryReader
+from scripts import gt_water_displacement_routes as displacement
 from tools.gt_skybox_shader_wrapper import wrapper
 from tools.gt_skybox_compiler_control.control import decode_bundle, remove_dxc
 from tools.gt_skybox_source_register_join import audit as linkage
@@ -17,6 +18,7 @@ from tools.gt_skybox_offset_differential import audit as isolated
 TARGETS = {
     853: ("547f597cb8fc29e0bf24d0d0ff7fe8e82d67b4397476ab12567eb41a846a84a0", 0),
     855: ("3f8dbb7b3176b001d9a2c94460e958c21de37f71992f2d5e9917337c498fd1fe", 2),
+    865: (displacement.OBJECT_SHA, 6),
     884: ("4e5cc30861d3fc02365d63e966fca59b27f5f4722bd7bf4c4fceb514fad403de", 10),
     887: ("e0a268ebf7de10686788c2e19f829fd7977c40b0df1768b736f12f077aeec9f2", 3),
 }
@@ -41,16 +43,27 @@ def failure(err):
     text = str(err)
     return text if re.fullmatch(r"[a-z0-9_]{1,90}", text) else type(err).__name__
 
-def recover(tree, private, report):
+def recover(tree, private, report, number):
+    dual = number == 865
     w=wrapper
     parsed=tree["m_ParsedForm"]
     table,=[w.records(x) for platform,x in w.decoded_platforms(tree) if platform==4]
     pairs,orphans,passes,programs=w.enumerate_all(parsed,table,variants=w.stage_variants,
-        permutation=w.variant_key,linker=w.linked_program,topology=(1,1,0,2))
+        permutation=w.variant_key,linker=w.linked_program,topology=(1,2 if dual else 1,0,2))
     routes,_=w.keyword_routes(parsed,pairs,orphans,passes)
-    w.single_route(routes)
+    masks = [[[]]]
+    if dual:
+        displacement.check_routes(parsed,pairs)
+        route, = routes
+        masks = [[r["enabled"] for r in route["routes"]]]
+        need(masks == [[[],[displacement.KEY]]] and not orphans,"displacement_routes")
+        # The authenticated second route shares both parameter records and
+        # programs. Generate the common body once and compile both selections.
+        pairs = pairs[:1]
+    else:
+        w.single_route(routes)
     layout,_=w.shaderlab_layout(parsed,passes,expected_property_count=len(parsed["m_PropInfo"]["m_Props"]),
-                              allow_next23b_texture_hdr_flags=True)
+                              allow_original_per_renderer_and_drawer=dual,allow_next23b_texture_hdr_flags=True)
     report["phase"]="translation"
     dirs={}
     for i,(key,item) in enumerate(programs.items()):
@@ -103,16 +116,18 @@ def recover(tree, private, report):
     # Unity 2021 DXC emitted an invalid image coordinate for simulation.
     # Use Unity's default Vulkan compiler without changing the sampling code.
     shader=remove_dxc(w.attach(layout,body).encode()).decode()
-    w.verify_entrypoints(shader,private,routes=[[[]]])
-    return shader,dict(entrypoints=2,offsets=offsets,linked=len(original_f),
+    if dual:
+        shader = shader.replace("HLSLPROGRAM\n","HLSLPROGRAM\n#pragma multi_compile __ "+displacement.KEY+"\n",1)
+    w.verify_entrypoints(shader,private,routes=masks)
+    return shader,dict(entrypoints=2*len(masks[0]),offsets=offsets,linked=len(original_f),
                        locations_preserved=joined["absolute_original_vulkan_locations_preserved"])
 
-def build_one(tree, private):
+def build_one(tree, private, number):
     private.mkdir(mode=0o700)
     report = {}
     try:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            return recover(tree,private,report)
+            return recover(tree,private,report,number)
     except Exception as err:
         print("WATER_RECOVERY_BLOCKED", private.name, report.get("phase","init"),failure(err),flush=True)
         raise
@@ -127,7 +142,7 @@ def stage(owner, project):
         for number, (_, count) in TARGETS.items():
             tree=source(data.objects[number],number)
             try:
-                shader, proof=build_one(tree,project/("input%d"%number))
+                shader, proof=build_one(tree,project/("input%d"%number),number)
             except Exception:
                 continue
             path="Assets/w%d.shader"%number
@@ -149,9 +164,10 @@ def verify(project,decoder):
         need(row["properties"]==TARGETS[number][1] and row["path"]=="Assets/w%d.shader"%number and
              hashlib.sha256((project/row["path"]).read_bytes()).hexdigest()==row["sha"],"asset_drift")
         try:
-            proof=decode_bundle(project/"private"/("water%d"%number),row["name"],decoder)
+            verify_program = displacement.verify_bundle if number == 865 else decode_bundle
+            proof=verify_program(project/"private"/("water%d"%number),row["name"],decoder)
             need(proof["execution_models"]==[0,4] and proof["all_referenced_spirv_validated"],"spirv")
-            print("WATER_ANDROID_VERIFIED",number,json.dumps(proof,sort_keys=True))
+            print("WATER_ANDROID_VERIFIED",number,row["sha"],json.dumps(proof,sort_keys=True))
             verified.append(number)
         except Exception as err:
             print("WATER_ANDROID_BLOCKED",number,failure(err))
