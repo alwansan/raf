@@ -222,7 +222,8 @@ namespace RaftIndependentProof
                     {status="EXISTING_OR_UNKNOWN_TOUCH_PATH";return;}
                     if(devices.Contains(d))pairedTouchDevices++;
                 }
-                if(pairedTouchDevices<1){status="NO_PAIRED_TOUCH";return;}
+                // Android can add and pair its touchscreen on the first gesture.
+                // Arm the clone now; Sync follows only the original owner.
                 foreach(var map in source.actionMaps)foreach(var a in map.actions)
                 {
                     if(states.Count>=256||a.bindings.Count>128||(a.enabled&&a.controls.Count>4096)){status="ACTION_BOUND";return;}
@@ -245,23 +246,31 @@ namespace RaftIndependentProof
                 {status="SWAP_REJECTED";Dispose();return;}
                 foreach(var a in new[]{point,click})foreach(var c in a.controls)
                     if(!devices.Contains(c.device)){status="CLONE_SCOPE";Dispose();return;}
-                int live=0;foreach(var d in devices)if(d is Touchscreen)
-                {
-                    var p=RaftProofPathResolution.Describe(point,d,true);var c=RaftProofPathResolution.Describe(click,d,false);
-                    if(p.admitted&&c.admitted&&p.liveRole>0&&c.liveRole>0&&p.findLiveSame&&c.findLiveSame)live++;
-                }
-                if(live==0){status="NO_LIVE_TOUCH";Dispose();return;}
-                applied=true;status="APPLIED";
+                if(pairedTouchDevices>0&&!LiveTouch()){status="NO_LIVE_TOUCH";Dispose();return;}
+                applied=true;status=pairedTouchDevices>0?"APPLIED":"ARMED";
                 InputUser.onChange+=UserChanged;InputSystem.onBeforeUpdate+=Sync;
             }
             catch(Exception){status="UNAVAILABLE";Dispose();}
+        }
+        bool LiveTouch()
+        {
+            List<InputDevice> devices;
+            if(!Scope(out devices)||!SameDevices(copy.devices,devices))return false;
+            int live=0;
+            foreach(var d in devices)if(d is Touchscreen)
+            {
+                var p=RaftProofPathResolution.Describe(point,d,true);var c=RaftProofPathResolution.Describe(click,d,false);
+                if(!p.admitted||!c.admitted||p.liveRole<=0||c.liveRole<=0||!p.findLiveSame||!c.findLiveSame)return false;
+                live++;
+            }
+            return live>0;
         }
         public bool Valid
         {
             get
             {
                 try{return applied&&!disposed&&module&&module.point==newPoint&&module.leftClick==newClick&&
-                    OriginalExact(false)&&CloneExact();}
+                    OriginalExact(false)&&CloneExact()&&LiveTouch();}
                 catch(Exception){return false;}
             }
         }

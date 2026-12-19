@@ -7,7 +7,7 @@ P="RAFT_PROOF_UI_TOUCH_REPAIR_"
 STATUSES=("UNAVAILABLE","NOT_IDLE_EXACT_MODULE","NOT_IDLE","PAIR_SHAPE","LARGE_MAP_SHAPE",
     "GROUP_SHAPE","SHARED_SLOT","MODULE_BOUND","SHARED_MODULE","OWNER_BOUND","OWNER_SHAPE",
     "EXISTING_OR_UNKNOWN_TOUCH_PATH","NO_PAIRED_TOUCH","ACTION_BOUND","CLONE_MISMATCH",
-    "ORIGINAL_CHANGED","SWAP_REJECTED","CLONE_SCOPE","NO_LIVE_TOUCH","ROLLBACK_UNVERIFIED","APPLIED")
+    "ORIGINAL_CHANGED","SWAP_REJECTED","CLONE_SCOPE","NO_LIVE_TOUCH","ROLLBACK_UNVERIFIED","APPLIED","ARMED")
 PAT=re.compile(P+r"RESULT run=([0-9]+-[0-9]+) status=("+"|".join(STATUSES)+
     r") applied=(true|false) rollback=(true|false) ui_actions=([0-9]{1,3}) enabled_actions=([0-9]{1,3}) paired_touch=([0-9]{1,2})")
 EDGE=re.compile(P+r"EDGE run=([0-9]+-[0-9]+) mode=(TOUCH|MOUSE) phase=(DOWN|UP) frame=([0-9]{1,9}) valid=(true|false)")
@@ -30,9 +30,9 @@ def parse(log,run,pid):
         if not a or a[1]!=run or rows:
             bad+=1;continue
         r=dict(status=a[2],applied=a[3]=="true",rollback_verified=a[4]=="true",ui_actions=int(a[5]),enabled_actions=int(a[6]),paired_touch=int(a[7]))
-        if r["applied"]!=(r["status"]=="APPLIED") or (r["applied"] and r["rollback_verified"]) or not 0<=r["ui_actions"]<=257 or not 0<=r["enabled_actions"]<=256 or r["paired_touch"]>64:
+        if r["applied"]!=(r["status"] in ("APPLIED","ARMED")) or (r["applied"] and r["rollback_verified"]) or not 0<=r["ui_actions"]<=257 or not 0<=r["enabled_actions"]<=256 or r["paired_touch"]>64:
             bad+=1;continue
-        if r["applied"] and not (17<=r["ui_actions"]<=256 and r["enabled_actions"]>=2 and r["paired_touch"]>=1):
+        if r["applied"] and not (17<=r["ui_actions"]<=256 and r["enabled_actions"]>=2 and (r["paired_touch"]==0)==(r["status"]=="ARMED")):
             bad+=1;continue
         if r["status"]=="ROLLBACK_UNVERIFIED" and r["rollback_verified"]:
             bad+=1;continue
@@ -98,7 +98,12 @@ def self_test():
     r=p.replace("status=APPLIED applied=true","status=SWAP_REJECTED applied=false").replace("rollback=false","rollback=true")
     z=check(full=r+e.replace("valid=true","valid=false"),pre=r);assert z["result_observed"] and not z["applied_before_dispatch"]
     assert check(scene=dict(w,target_scene_seen=True))["target_scene_observed"] and not check(scene=dict(w,target_scene_seen=True))["white_mesh_repair_verified"]
-    print("RAFT_ORIGINAL_ISOLATED_UI_REPAIR_SELF_TEST cases=18")
+    armed=p.replace("APPLIED","ARMED").replace("paired_touch=1","paired_touch=0")
+    assert check(full=armed+e,pre=armed)["menu_touch_and_actions_verified"]
+    assert not check(full=armed+e.replace("valid=true","valid=false",1),pre=armed)["original_menu_touch_response_verified"]
+    assert not check(full=armed.replace("ARMED","APPLIED")+e)["result_observed"]
+    assert not check(full=p.replace("APPLIED","ARMED")+e)["result_observed"]
+    print("RAFT_ORIGINAL_ISOLATED_UI_REPAIR_SELF_TEST cases=22")
 if __name__=="__main__":
     if sys.argv[1:]==["--self-test"]:self_test()
     else:raise SystemExit(2)
