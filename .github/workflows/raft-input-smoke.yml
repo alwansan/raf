@@ -4,7 +4,11 @@ on:
     branches: [experiment/raft-in-game-proof]
     paths:
       - .github/workflows/raft-input-smoke.yml
-      - clients/IN_GAME_PROOF/input-smoke/**
+      - clients/IN_GAME_PROOF/input-smoke/Probe.java
+      - clients/IN_GAME_PROOF/input-smoke/Dual.java
+      - clients/IN_GAME_PROOF/input-smoke/held_mouse.py
+      - clients/IN_GAME_PROOF/input-smoke/mouse.c
+      - clients/IN_GAME_PROOF/input-smoke/smoke.py
 permissions:
   contents: read
 jobs:
@@ -31,9 +35,15 @@ jobs:
           set -euo pipefail
           python3 -m pip install Pillow
           gcc -static -O2 -Wall -Werror ../input-smoke/mouse.c -o mouse
-          cp ../input-smoke/Probe.java .
+          cp ../input-smoke/{Probe,Dual}.java .
           sed -e '/^printf .*timeout 20 adb shell -T/,$d' -e 's/android:name=".Probe"/android:name=".Probe" android:screenOrientation="landscape"/' preflight.sh > smoke.sh
+          sed -i 's/-d classes Probe.java/-d classes Probe.java Dual.java/; /<\/manifest>/i\ <instrumentation android:name=".Dual" android:targetPackage="org.raftqa.pad"/>
+          ' smoke.sh
           grep -q 'am start -W' smoke.sh
           echo 'adb push mouse /data/local/tmp/raft-mouse && adb shell chmod 755 /data/local/tmp/raft-mouse' >> smoke.sh
           echo 'python3 -B ../input-smoke/smoke.py' >> smoke.sh
+          cat >> smoke.sh <<'EOF'
+          timeout 45 adb shell am instrument -w org.raftqa.pad/.Dual | tee dual.log
+          grep -F 'RAFT_DUAL_PASS' dual.log
+          EOF
           bash smoke.sh
