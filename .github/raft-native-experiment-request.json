@@ -1,5 +1,5 @@
 {
-  "request_id": "world-touch-befeac6140",
-  "requested_from_sha": "befeac6140370bab95dd5209079c317a93914fed",
-  "reason": "Private integrated test of the signed original APK and OBB on a clean API 30 emulator. Require offline world creation, active local player camera, actual touch gamepad input, yaw and changing colored frames. No release."
+  "request_id": "world-touch-205d4a4ac9",
+  "requested_from_sha": "205d4a4ac98afa19fe1c1850dadf8d2504ecc564",
+  "reason": "Supersedes unstarted 50491724170. Private signed APK/OBB on clean API30 emulator, scoped UI swap diagnostics, offline world entry, original deck and fire material slots, sky and water evidence, real touch camera rotation and frame checks. No release."
 }
