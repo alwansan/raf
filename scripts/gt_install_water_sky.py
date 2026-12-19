@@ -69,6 +69,11 @@ def check_after(project, wanted, protected):
           "material_docs_using_local_custom_Shader", "material_docs_with_unknown_or_broken_Shader",
           "material_docs_using_dummy_Shader", "material_docs_using_non_dummy_Shader",
           "distinct_dummy_Shader_targets_referenced")] == [1536,750,786,0,92,694,31], "post29_counts")
+    verify_protected(project, protected)
+    return result
+
+
+def verify_protected(project, protected):
     assets = project/"Assets"
     current = {}
     for path in assets.rglob("*"):
@@ -76,7 +81,6 @@ def check_after(project, wanted, protected):
             with path.open("rb") as f:
                 current[str(path.relative_to(assets))] = hashlib.file_digest(f,"sha256").hexdigest()
     need(current == protected, "protected_asset_drift")
-    return result
 
 
 def commit(plan, verify):
