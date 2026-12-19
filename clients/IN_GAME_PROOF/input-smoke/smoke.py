@@ -53,9 +53,12 @@ pid=adb('shell','pidof',pkg)
 assert pid.isdigit()
 wait('OPEN')
 assert touch.focused() and adb('shell','getprop','ro.kernel.qemu')=='1'
-adb('shell','/data/local/tmp/raft-mouse')
-down=wait('MOUSE_DOWN')
-up=wait('MOUSE_UP')
-assert down[0]==up[0]>0 and down[1]&1 and not up[1]&1
-assert adb('shell','pidof',pkg)==pid and touch.focused()
-print('ANDROID_MOUSE_DEVICE_PASS source=mouse same_device=true primary_down=true primary_up=true unity=false')
+from held_mouse import registered_mouse
+with registered_mouse(adb):
+    down=wait('MOUSE_DOWN')
+    up=wait('MOUSE_UP')
+    assert down[0]==up[0]>0 and down[1]&1 and not up[1]&1
+    time.sleep(5)
+    assert adb('shell','pidof',pkg)==pid and touch.focused()
+    assert 'Raft QA Mouse' in adb('shell','dumpsys','input')
+print('ANDROID_MOUSE_DEVICE_PASS same_device=true primary_down=true primary_up=true held_seconds=5 explicit_detach=true unity=false')

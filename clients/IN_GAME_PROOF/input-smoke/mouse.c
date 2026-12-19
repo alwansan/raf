@@ -18,7 +18,9 @@ static void press(int key) {
     emit(EV_KEY,key,1); emit(EV_SYN,SYN_REPORT,0); usleep(160000);
     emit(EV_KEY,key,0); emit(EV_SYN,SYN_REPORT,0); usleep(500000);
 }
-int main(void) {
+int main(int argc, char **argv) {
+    int hold=argc==2 && !strcmp(argv[1],"hold");
+    if(argc!=1 && !hold) return 2;
     fd=open("/dev/uinput",O_WRONLY|O_NONBLOCK);
     check(fd>=0,"open emulator uinput");
     check(ioctl(fd,UI_SET_EVBIT,EV_KEY)==0,"keys");
@@ -34,6 +36,12 @@ int main(void) {
     emit(EV_REL,REL_X,1); emit(EV_SYN,SYN_REPORT,0);
     usleep(300000);
     press(BTN_LEFT);
+    if(hold) {
+        alarm(35);
+        puts("MOUSE_RELEASED"); fflush(stdout);
+        char line[16];
+        if(!fgets(line,sizeof line,stdin) || strcmp(line,"detach\n")) return 3;
+    }
     check(ioctl(fd,UI_DEV_DESTROY)==0,"destroy");
     close(fd);
     return 0;
