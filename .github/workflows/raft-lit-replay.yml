@@ -69,7 +69,17 @@ jobs:
           sudo apt-get install -y --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
           dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
       - name: Require complete source and byte-identical Android candidate hashes
-        run: python3 -B -m scripts.gt_install_lit replay "$RUNNER_TEMP/water-owner/Raft/Raft_Data"
+        run: |
+          python3 -B - "$RUNNER_TEMP/water-owner/Raft/Raft_Data" <<'PY'
+          from pathlib import Path
+          import sys,time
+          from scripts import gt_install_lit as lit
+          start=time.monotonic()
+          results=lit.replay(Path(sys.argv[1]),workers=2)
+          assert len(results)==15
+          assert {n:lit.prior.sha(raw) for (_,n),(_,raw) in results.items()}==lit.PINS
+          print("LIT_PARALLEL_SECONDS",round(time.monotonic()-start),"verified=15")
+          PY
       - name: Remove staged owners
         if: always()
         run: rm -rf -- zip2-original "$RUNNER_TEMP/water-owner"

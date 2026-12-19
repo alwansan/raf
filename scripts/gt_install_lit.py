@@ -28,22 +28,34 @@ PINS={
 WEIGHTS={106:5, 231:5, 721:3, 879:1, 938:1, 2406:4, 2409:2, 2410:1, 2412:1, 2415:2, 2421:3, 2427:3, 2438:5, 2441:4, 2443:2}
 
 
-def replay(data):
+def _lit_owner(data,number):
+    digest=PINS[number]
+    targets=surface.TARGETS if number in surface.TARGETS else mixed.TARGETS
+    file,_,_,_,counts=surface.spec(number,targets)
+    owner="sharedassets%d.assets"%file
+    with tempfile.TemporaryDirectory(prefix="verified-lit-") as tmp:
+        code,name,keys=surface.recover(data,number,Path(tmp),{},targets)
+        raw=code.encode()
+        need(tuple(map(len,keys))==counts and prior.sha(raw)==digest and
+             len(raw)<=prior.MAX_SHADER and prior.exported_shader_identity(code)==name and
+             code.count("#pragma use_dxc vulkan")==1 and b"DummyShaderTextExporter" not in raw,
+             "lit_candidate_drift")
+        return (owner,number),(name,raw)
+
+
+def replay(data,*,workers=1):
     result={}
     need(PINS.keys()==WEIGHTS.keys()==(surface.TARGETS.keys() | mixed.TARGETS.keys())-{722},
          "lit_pin_set")
-    for number,digest in PINS.items():
-        targets=surface.TARGETS if number in surface.TARGETS else mixed.TARGETS
-        file,_,_,_,counts=surface.spec(number,targets)
-        owner="sharedassets%d.assets"%file
-        with tempfile.TemporaryDirectory(prefix="verified-lit-") as tmp:
-            code,name,keys=surface.recover(data,number,Path(tmp),{},targets)
-            raw=code.encode()
-            need(tuple(map(len,keys))==counts and prior.sha(raw)==digest and
-                 len(raw)<=prior.MAX_SHADER and prior.exported_shader_identity(code)==name and
-                 code.count("#pragma use_dxc vulkan")==1 and b"DummyShaderTextExporter" not in raw,
-                 "lit_candidate_drift")
-            result[owner,number]=(name,raw)
+    need(workers in (1,2),"lit_worker_limit")
+    if workers==1:
+        result.update(_lit_owner(data,n) for n in PINS)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        from itertools import repeat
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            result.update(pool.map(_lit_owner,repeat(data),PINS))
+    need(len(result)==len(PINS),"lit_owner_count")
     print("LIT_SOURCE_REPLAY",len(result),"material_weight",sum(WEIGHTS.values()))
     return result
 
