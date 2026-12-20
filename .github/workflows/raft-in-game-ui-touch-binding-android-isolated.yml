@@ -1,4 +1,4 @@
-name: RAFT production TouchPointer and Show Xbox button before independent two-finger input
+name: RAFT Android hide and reopen virtual controller after dual input, verify fresh neutral pad and movement
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -628,8 +628,8 @@ jobs:
               assert r['binding_scope']['scope_admitted'] and r['binding_scope']['malformed']==0
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
-                  assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==3
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true touch_pointer=true show_xbox_tap=true dual_sticks=true native_unpaired_button=true same_native_edges=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+                  assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==4
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true touch_pointer=true show_xbox_tap=true dual_sticks=true controller_reopened=true native_unpaired_button=true same_native_edges=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()

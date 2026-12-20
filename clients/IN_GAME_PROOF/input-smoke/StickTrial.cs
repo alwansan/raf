@@ -62,6 +62,51 @@ public sealed class StickTrial : MonoBehaviour {
     }
     AndroidTouchUiPanel panel;
     bool requested,visible;
+    Gamepad detached;
+    int neutral;
+    void Reopen() {
+        if(!panel.Ready || overlay.Editing || bindingLost){Fail();return;}
+        if(stage==3) {
+            if(overlay.Visible)return;
+            if(pad==null || pad.added || GameObject.Find("RaftAndroidOptionalTouchGamepad")){Fail();return;}
+            detached=pad;
+            pad=null;
+            stage=4;
+            Debug.Log("RAFT_STICKS DETACHED");
+            return;
+        }
+        if(detached.added){Fail();return;}
+        if(!overlay.Visible){if(stage!=4)Fail();return;}
+        if(stage==4) {
+            var root=GameObject.Find("RaftAndroidOptionalTouchGamepad");
+            if(!root)return;
+            var sticks=root.GetComponentsInChildren<OnScreenStick>();
+            if(sticks.Length!=2){Fail();return;}
+            OnScreenStick move=null;
+            foreach(var stick in sticks) {
+                if(stick.control==null)return;
+                var owner=stick.control.device as Gamepad;
+                if(owner==null || !owner.added || owner==detached || (pad!=null && pad!=owner)){Fail();return;}
+                pad=owner;
+                if(stick.name=="Move" && stick.control==pad.leftStick)move=stick;
+                else if(stick.name!="Look" || stick.control!=pad.rightStick){Fail();return;}
+            }
+            if(!move || pad.leftStick.ReadValue().magnitude>0.05f || pad.rightStick.ReadValue().magnitude>0.05f){Fail();return;}
+            if(++neutral<3)return;
+            var rt=(RectTransform)move.transform;
+            var xy=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));
+            Debug.Log("RAFT_STICKS REOPEN "+Mathf.RoundToInt(xy.x)+" "+Mathf.RoundToInt(Screen.height-xy.y));
+            stage=5;
+            return;
+        }
+        if(!pad.added || pad.rightStick.ReadValue().magnitude>0.05f){Fail();return;}
+        var value=pad.leftStick.ReadValue();
+        if(value.y>0.45f && Mathf.Abs(value.x)<0.15f)pushed=true;
+        if(!pushed || value.magnitude>0.05f || Touchscreen.current==null || Touchscreen.current.primaryTouch.press.isPressed){
+            quiet=0;return;
+        }
+        if(++quiet==3){Debug.Log("RAFT_STICKS REOPEN_RELEASED");stage=6;}
+    }
     void ToggleTarget() {
         if(!panel.Ready || overlay.Visible){if(overlay.Visible)Fail();return;}
         Canvas.ForceUpdateCanvases();
@@ -80,7 +125,7 @@ public sealed class StickTrial : MonoBehaviour {
     }
     void Fail(){failed=true;Debug.Log("RAFT_STICKS FAIL");}
     void LateUpdate() {
-        if(failed || stage>2)return;
+        if(failed || stage>=6)return;
         try { Observe(); }
         catch(System.Exception){Debug.Log("RAFT_STICKS OBSERVER_EXCEPTION");Fail();}
     }
@@ -97,6 +142,7 @@ public sealed class StickTrial : MonoBehaviour {
             Debug.Log("RAFT_STICKS OVERLAY_VISIBLE");
             return;
         }
+        if(stage>=3){Reopen();return;}
         if(stage==2) {
             if(pad==null || !pad.added){Fail();return;}
             var move=pad.leftStick.ReadValue();

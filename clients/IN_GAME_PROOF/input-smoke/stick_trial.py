@@ -63,4 +63,16 @@ def exercise(adb,pid,focus,live,line,size):
     wait("RAFT_STICKS LEFT_HELD")
     wait("RAFT_STICKS BOTH_RELEASED")
     print("RAFT_STICK_DUAL_PASS independent_release=true",flush=True)
-    return 3
+    def toggle_pad():
+        assert pid()==live and focus()
+        adb("shell","input","swipe",str(toggle[1]),str(toggle[2]),str(toggle[1]),str(toggle[2]),"260")
+    toggle_pad()
+    wait("RAFT_STICKS DETACHED")
+    toggle_pad()
+    reopened=wait(r"RAFT_STICKS REOPEN (\d+) (\d+)")
+    mx,my=map(int,reopened.groups())
+    assert (mx,my)==centers[0] and pid()==live and focus()
+    adb("shell","input","swipe",str(mx),str(my),str(mx),str(max(3,my-h//6)),"650")
+    wait("RAFT_STICKS REOPEN_RELEASED")
+    print("RAFT_STICK_REOPEN_PASS old_removed=true fresh_neutral=true move_released=true",flush=True)
+    return 4
