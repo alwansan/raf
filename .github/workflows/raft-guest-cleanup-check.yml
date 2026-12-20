@@ -1,0 +1,19 @@
+name: Raft guest shutdown and cleanup regression
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-guest-cleanup-check.yml, qa/native-touch/emulator.sh, qa/native-touch/test_emulator_cleanup.sh]
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/native-touch
+      - run: |
+          bash -n qa/native-touch/emulator.sh
+          bash qa/native-touch/test_emulator_cleanup.sh

@@ -18,9 +18,24 @@ cleanup() {
     trap - EXIT
     if test -n "$pid"; then
         timeout 15s adb -s "$ANDROID_SERIAL" emu kill >/dev/null 2>&1 || true
-        kill "$pid" 2>/dev/null || true
+        # The AVD can still write state after adb acknowledges shutdown.
+        # Wait for the launched child before removing its private data.
+        if ! timeout 15s tail --pid="$pid" -f /dev/null -s 0.2; then
+            kill "$pid" 2>/dev/null || true
+            timeout 5s tail --pid="$pid" -f /dev/null -s 0.2 || kill -KILL "$pid" 2>/dev/null || true
+        fi
+        wait "$pid" 2>/dev/null || true
     fi
-    rm -rf -- "$root"
+    # A helper can briefly outlive the emulator. Keep genuine cleanup errors visible.
+    for attempt in 1 2 3; do
+        if rm -rf -- "$root"; then break; fi
+        if [[ "$attempt" == 3 ]]; then
+            echo 'NATIVE_GUEST_CLEANUP_FAILED' >&2
+            if [[ "$rc" == 0 ]]; then rc=1; fi
+            break
+        fi
+        sleep 1
+    done
     exit "$rc"
 }
 trap cleanup EXIT
