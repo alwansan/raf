@@ -54,8 +54,23 @@ class NativeWorkflowIsolationTests(unittest.TestCase):
         self.assertIn('--interval 15 --samples 1440',monitor['run'])
         # Run 43998306352 exhausted its 8 GiB swap before Bee exit 137.
         # Reserve more disk-backed swap, but refuse insufficient free disk.
-        self.assertIn('sudo fallocate -l 12G /mnt/raft-unity.swap',monitor['run'])
-        self.assertIn('16777216',monitor['run'])
+        self.assertIn('bash qa/runner-memory/reserve.sh',monitor['run'])
+        script=(ROOT/'qa/runner-memory/reserve.sh').read_text()
+        self.assertIn('sudo fallocate -l "${gib}G" /mnt/raft-unity.swap',script)
+        self.assertIn('sudo swapon /mnt/raft-unity.swap',script)
+        self.assertIn('reserve=4194304',script)
+        self.assertIn('reserve=33554432',script)
+        self.assertIn('combined=$((13+gib-1))',script)
+        # Execute the actual arithmetic only, never allocate swap in unit tests.
+        arithmetic=script[script.index('gib=$(('):script.index('test ! -e /mnt/raft-unity.swap')]
+        for reserve in (4,32):
+            for available,expected in ((11,None),(12,12),(16,16),(21,20)):
+                cmd=f'free={(reserve+available)*1048576}; reserve={reserve*1048576}\n'+arithmetic+'echo "$gib"'
+                result=subprocess.run(['bash','-eu','-c',cmd],text=True,capture_output=True)
+                if expected is None:
+                    self.assertNotEqual(result.returncode,0)
+                else:
+                    self.assertEqual((result.returncode,result.stdout.strip()),(0,str(expected)))
         build=next(step for step in job['steps']
                    if step.get('id')=='unity_build')
         self.assertEqual(build['uses'],'game-ci/unity-builder@v4')
