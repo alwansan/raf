@@ -38,6 +38,24 @@ def samples(log, token):
     return rows
 
 
+def surface_summary(log, token):
+    rows = [line.split() for line in log.splitlines() if line.startswith('RAFT_SURFACE ')]
+    if len(rows) != 1 or len(rows[0]) != 14 or rows[0][1] != token:
+        return None
+    fields = rows[0][2:]
+    if not all(re.fullmatch('[0-9]{1,5}', x) for x in fields):
+        return None
+    fmt, gpu, srgb, w, h, mips, quality, limit, shadows, cascades, soft, probes = map(int,fields)
+    if (max(srgb,soft,probes)>1 or not 1<=w<=16384 or not 1<=h<=16384 or
+            not 1<=mips<=max(w,h).bit_length() or shadows>2 or cascades not in (0,1,2,4)):
+        return None
+    return ('NATIVE_SURFACE format=%d graphics_format=%d srgb=%d size=%dx%d mips=%d '
+            'quality=%d mip_limit=%d shadows=%d cascades=%d soft_particles=%d probes=%d '
+            'source_shape_linear=%d draw_verified=false' %
+            (fmt,gpu,srgb,w,h,mips,quality,limit,shadows,cascades,soft,probes,
+             (w,h,mips,srgb)==(1024,1024,11,0)))
+
+
 def material_sample(log, token):
     rows = [line.split() for line in log.splitlines() if line.startswith('RAFT_MATERIALS ')]
     if not rows:
@@ -191,6 +209,8 @@ def run():
         if inspected is None:
             inspected = material_sample(log, token)
             if inspected is not None:
+                surface = surface_summary(log, token)
+                print(surface or 'NATIVE_SURFACE unavailable',flush=True)
                 sky, raft, bad_raft, fire, bad_fire = inspected
                 print('NATIVE_WORLD_MATERIALS sky=%s foundation=%d bad_foundation=%d fire=%d bad_fire=%d loaded_only=true' %
                       (('absent','azure','other')[sky],raft,bad_raft,fire,bad_fire),flush=True)

@@ -3,6 +3,17 @@ from drive import Trial, samples, Sample
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_surface_summary(self):
+        from drive import surface_summary
+        row = 'RAFT_SURFACE nonce 48 99 0 1024 1024 11 2 0 2 4 1 1'
+        self.assertIn('source_shape_linear=1',surface_summary(row,'nonce'))
+        self.assertIn('quality=2',surface_summary(row,'nonce'))
+        for other in (row.replace('99 0','99 1'),row.replace('11 2','10 2')):
+            self.assertIn('source_shape_linear=0',surface_summary(other,'nonce'))
+        for bad in ('',row+'\n'+row,row.replace('nonce','wrong'),row+' extra',
+                    row.replace('11 2','12 2'),row.replace('99 0','99 3')):
+            self.assertIsNone(surface_summary(bad,'nonce'))
+
     def test_depth_route_boundaries(self):
         import json
         from diagnostics import summarize

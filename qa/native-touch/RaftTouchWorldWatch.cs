@@ -199,6 +199,23 @@ namespace RaftAndroid.QA
             } catch (Exception) { Debug.Log("RAFT_DEPTH_UNAVAILABLE"); }
         }
 
+        // Observe the first loaded foundation normal without requesting a CPU copy.
+        void InspectSurface(Material m)
+        {
+            try {
+                var normal = m.HasProperty("_Normal") ? m.GetTexture("_Normal") as Texture2D : null;
+                if (!normal) return;
+                var fmt = normal.graphicsFormat;
+                bool srgb = UnityEngine.Experimental.Rendering.GraphicsFormatUtility.IsSRGBFormat(fmt);
+                Debug.Log("RAFT_SURFACE " + token + " " + (int)normal.format + " " + (int)fmt +
+                    " " + (srgb ? 1 : 0) + " " + normal.width + " " + normal.height +
+                    " " + normal.mipmapCount + " " + QualitySettings.GetQualityLevel() +
+                    " " + QualitySettings.masterTextureLimit + " " + (int)QualitySettings.shadows +
+                    " " + QualitySettings.shadowCascades + " " + (QualitySettings.softParticles ? 1 : 0) +
+                    " " + (QualitySettings.realtimeReflectionProbes ? 1 : 0));
+            } catch (Exception) { Debug.Log("RAFT_SURFACE_UNAVAILABLE"); }
+        }
+
         void InspectWorld()
         {
             if (inspected) return;
@@ -215,6 +232,7 @@ namespace RaftAndroid.QA
                 if (name.EndsWith(" (Instance)", StringComparison.Ordinal))
                     name = name.Substring(0,name.Length-11);
                 if (name == "Foundation3") {
+                    if (raft == 0) InspectSurface(m);
                     raft++;
                     if (!Program(m,"BlockPaint") ||
                         !Slot(m,"_Diffuse","Foundation3_AlbedoTransparency",1024) ||
