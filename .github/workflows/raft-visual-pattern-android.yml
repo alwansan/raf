@@ -1,0 +1,85 @@
+name: Raft serialized DXT5 foundation pattern array Android Vulkan readback
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-visual-pattern-android.yml, 'qa/pattern-android/**']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    environment: UNITY_LICENSE
+    steps:
+      - name: Verify activation inputs before preparing shader sources
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        shell: bash
+        run: |
+          set -eu
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo '::error::Unity activation inputs unavailable'
+            exit 1
+          fi
+          echo RAFT_BUNDLE_ACTIVATION_INPUTS_PRESENT
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tools
+            qa/visual-source
+            qa/pattern-android
+            qa/candle-android
+            qa/native-touch
+      - run: |
+          python3 -m pip install UnityPy==1.25.4 Pillow==12.3.0 texture2ddecoder PyYAML dnfile
+      - uses: actions/checkout@v4
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          persist-credentials: false
+          path: originals
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Raft/Raft_Data/sharedassets0.assets/
+      - name: Stage both original BC3 slices and independent RGBA references
+        run: |
+          set -euo pipefail
+          mkdir -p tiny/{Assets/Editor,Assets/Resources,Packages,ProjectSettings}
+          cp qa/pattern-android/Build.cs tiny/Assets/Editor/
+          cp qa/pattern-android/Candle.cs tiny/Assets/
+          cp qa/pattern-android/Sample.shader tiny/Assets/Resources/
+          echo '{"dependencies":{}}' > tiny/Packages/manifest.json
+          echo 'm_EditorVersion: 2021.3.45f2' > tiny/ProjectSettings/ProjectVersion.txt
+          PYTHONPATH=. python3 -B qa/pattern-android/stage.py originals/Raft/Raft_Data
+      - name: Build only the private Android pixel fixture
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: tiny
+          targetPlatform: Android
+          buildMethod: CandleBuild.Build
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 10g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1
+      - name: Read aggregate GPU readback counts in the disposable Android guest
+        run: |
+          set -euo pipefail
+          test -s tiny/Candle.apk
+          sed '/^if \[\[ "\$#" = 1 /,$d' qa/native-touch/emulator.sh > "$RUNNER_TEMP/candle-guest.sh"
+          grep -q NATIVE_GUEST_BOOT_PASS "$RUNNER_TEMP/candle-guest.sh"
+          ! grep -q 'guest.sh' "$RUNNER_TEMP/candle-guest.sh"
+          cat qa/pattern-android/guest.sh >> "$RUNNER_TEMP/candle-guest.sh"
+          bash "$RUNNER_TEMP/candle-guest.sh"
