@@ -31,7 +31,12 @@ def exercise(adb,pid,focus,live,line,size):
     assert pid()==live and focus()
     adb("shell","input","tap",str(w//2),str(h//2))
     wait("RAFT_STICKS NATIVE_BUTTON")
+    toggle=wait(r"RAFT_STICKS TOGGLE (\d+) (\d+)")
+    tx,ty=map(int,toggle.groups())
+    assert 2<tx<w-2 and 2<ty<h-2 and pid()==live and focus()
+    adb("shell","input","swipe",str(tx),str(ty),str(tx),str(ty),"260")
     wait("RAFT_STICKS OVERLAY_VISIBLE")
+    print("RAFT_STICK_PANEL_PASS real_toggle=true pointer_active=true",flush=True)
     print("RAFT_STICK_PHASE button_sealed=true overlay_visible=true",flush=True)
     centers=[]
     for stage in range(2):

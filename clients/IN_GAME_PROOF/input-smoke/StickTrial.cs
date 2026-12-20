@@ -10,6 +10,13 @@ namespace RaftAndroid.Diagnostics {
         public static void Write(string area,string operation,string detail,bool warning=false) {}
     }
 }
+namespace RaftAndroid.Platform {
+    // Report UI is not exercised in this fixture.
+    public sealed class AndroidTestDiagnostics : MonoBehaviour {
+        public string TouchReportPreview(){throw new System.InvalidOperationException();}
+        public void CopyTouchReport(){throw new System.InvalidOperationException();}
+    }
+}
 public sealed class StickTrial : MonoBehaviour {
     AndroidTouchGamepadOverlay overlay;
     Gamepad pad;
@@ -49,11 +56,27 @@ public sealed class StickTrial : MonoBehaviour {
     float firstHeld;
     void Start() {
         started=Time.realtimeSinceStartup;
-        overlay=gameObject.AddComponent<AndroidTouchGamepadOverlay>();
-        try {
-            if(!overlay.SetVisible(true)){Fail();return;}
-            Debug.Log("RAFT_STICKS OVERLAY_VISIBLE");
-        }catch(System.Exception){Debug.Log("RAFT_STICKS OVERLAY_ERROR");Fail();}
+        overlay=GetComponent<AndroidTouchGamepadOverlay>();
+        panel=GetComponent<AndroidTouchUiPanel>();
+        if(!panel || !overlay || overlay.Visible || !GetComponent<AndroidTouchPointer>()){Fail();return;}
+    }
+    AndroidTouchUiPanel panel;
+    bool requested,visible;
+    void ToggleTarget() {
+        if(!panel.Ready || overlay.Visible){if(overlay.Visible)Fail();return;}
+        Canvas.ForceUpdateCanvases();
+        foreach(var button in panel.GetComponentsInChildren<UnityEngine.UI.Button>()) {
+            if(button.name!="Show Xbox" || !button.IsInteractable())continue;
+            var rt=(RectTransform)button.transform;
+            var xy=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));
+            var es=UnityEngine.EventSystems.EventSystem.current;
+            var hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+            es.RaycastAll(new UnityEngine.EventSystems.PointerEventData(es){position=xy},hits);
+            if(hits.Count==0 || hits[0].gameObject.GetComponentInParent<UnityEngine.UI.Button>()!=button)return;
+            requested=true;
+            Debug.Log("RAFT_STICKS TOGGLE "+Mathf.FloorToInt(xy.x)+" "+(Screen.height-1-Mathf.FloorToInt(xy.y)));
+            return;
+        }
     }
     void Fail(){failed=true;Debug.Log("RAFT_STICKS FAIL");}
     void LateUpdate() {
@@ -66,6 +89,14 @@ public sealed class StickTrial : MonoBehaviour {
         if(health!=lastHealth){Debug.Log("RAFT_STICKS BINDING "+health);lastHealth=health;}
         if(Time.realtimeSinceStartup-started<1f)return;
         if(health!="OK")bindingLost=true;
+        if(!requested){ToggleTarget();return;}
+        if(!visible) {
+            if(!overlay.Visible)return;
+            if(!panel.Ready || overlay.Editing || bindingLost){Fail();return;}
+            visible=true;
+            Debug.Log("RAFT_STICKS OVERLAY_VISIBLE");
+            return;
+        }
         if(stage==2) {
             if(pad==null || !pad.added){Fail();return;}
             var move=pad.leftStick.ReadValue();

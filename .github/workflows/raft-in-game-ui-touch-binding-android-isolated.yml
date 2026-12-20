@@ -1,4 +1,4 @@
-name: RAFT native screen inventory and same-device unpaired click before dual sticks
+name: RAFT production TouchPointer and Show Xbox button before independent two-finger input
 on:
   push:
     branches: [experiment/raft-in-game-proof]
@@ -27,7 +27,7 @@ jobs:
             clients/IN_GAME_PROOF
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 128da1c362c90d7dd9c2f0d0dc6f8cc1b7b554d3
+          ref: 08ed276826f20e879ec578083acd14e814845e8c
           path: native-binding
           sparse-checkout: |
             android-port/Runtime/Touch
@@ -240,6 +240,15 @@ jobs:
           test "$(git hash-object "$overlay")" = 7742d6bb656d72a0e2a34ba5be27a90066e53498
           cp "$overlay" clients/IN_GAME_PROOF/input-smoke/StickTrial.cs "$p/Assets/Scripts/"
           cmp "$overlay" "$p/Assets/Scripts/AndroidTouchGamepadOverlay.cs"
+          platform=$(dirname "$overlay")
+          test "$(git hash-object "$platform/AndroidTouchUiPanel.cs")" = 0083da0f37b08f05ef94fcf2eac185549c5d332d
+          test "$(git hash-object "$platform/AndroidTouchPointer.cs")" = a7ec3b2951c6f6796f2724bab3150bc5a55cef3f
+          test "$(git hash-object "$platform/TouchPointerButtons.cs")" = 8ba716ed62e2ba89c3c4f926e5bc0d8c2e693d38
+          test "$(git hash-object "$platform/TouchPointerGesture.cs")" = 773435d2c085ea9393ce3c160a8f393f8898ae4f
+          for file in AndroidTouchUiPanel AndroidTouchPointer TouchPointerButtons TouchPointerGesture; do
+            cp "$platform/$file.cs" "$p/Assets/Scripts/"
+            cmp "$platform/$file.cs" "$p/Assets/Scripts/$file.cs"
+          done
           # Vary the authored fixture only. Keep production binding bytes identical.
           python3 - "$p/Assets/Scripts/RaftProofTrafficFixture.cs" <<'PY'
           import sys
@@ -380,6 +389,7 @@ jobs:
                                       Debug.Log("RAFT_MASK_BUTTON run="+runId+" touch_only=true");
                                   proofReported=true;''')
           change('int calls,seq;', '''int calls,seq,stableButtonSamples,nativeDown,nativeUp;
+                  GameObject mobileRoot;
                   InputDevice downPanel;
                   string lastPanelState;
                   void NativeEdge(InputAction.CallbackContext ctx)
@@ -429,6 +439,10 @@ jobs:
                                       }
                                   }
                                   Debug.Log("RAFT_STICKS INVENTORY "+totalPanels+" "+nativeCount+" "+unclaimed+" "+InputUser.all.Count);
+                                  mobileRoot=new GameObject("Mobile controls");
+                                  mobileRoot.AddComponent<global::RaftAndroid.Platform.AndroidTouchPointer>();
+                                  mobileRoot.AddComponent<global::RaftAndroid.Platform.AndroidTouchGamepadOverlay>();
+                                  mobileRoot.AddComponent<global::RaftAndroid.Platform.AndroidTouchUiPanel>();
                                   feedback.color=Color.red;
                                   return;
                               }
@@ -476,7 +490,7 @@ jobs:
                                   {Fail();return;}
                                   stableButtonSamples++;
                                   Debug.Log("RAFT_STICKS NATIVE_BUTTON");
-                                  gameObject.AddComponent<StickTrial>();
+                                  mobileRoot.AddComponent<StickTrial>();
                               }
                               return;
                           }
@@ -493,7 +507,7 @@ jobs:
           cmp "$dir/AndroidUiTouchBinding.cs" "$p/Assets/Scripts/AndroidUiTouchBinding.cs"
           echo "RAFT_PRODUCTION_BINDING_STAGED fixture=true original_game=false"
           cp "$s/touch-menu/input-system-traffic-android/RaftProofTrafficBuild.cs" "$p/Assets/Editor/"
-          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 10
+          test "$(find "$p/Assets" -name '*.cs' -type f | wc -l)" = 14
           cmp "$dir/AndroidTouchPathResolution.cs" "$p/Assets/Scripts/AndroidTouchPathResolution.cs"
           printf '{"run_id":"%s","fixture_only":true}\n' "$WM01_LAYOUT_RUN_ID" > proof-native-private/installed.json
           cp proof-native-private/installed.json proof-native-private/packet.json
@@ -615,7 +629,7 @@ jobs:
               if case=='touch':
                   assert all(r[k] for k in ('source_raw_observed','source_actions_observed','same_device_positive','other_source_click_absent','ui_effect_observed','case_pass'))
                   assert r['binding_scope']['proof_admitted'] and r['touch_only_button'] and r['sticks']==3
-          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true dual_sticks=true native_unpaired_button=true same_native_edges=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
+          print('RAFT_UI_BINDING_ANDROID_VERIFIED exact_live_module=true grouped_touch_actions=true actual_authored_button_effect=true automatic_host=true noinput_cycle=true touch_scheme_roundtrip=true touch_only_button=true touch_pointer=true show_xbox_tap=true dual_sticks=true native_unpaired_button=true same_native_edges=true actions=25 initial_touch=0 late_pair=true original_game=false mouse_actions_not_required=true')
           PY
       - name: Publish only bounded authored fixture receipts
         if: always()
