@@ -216,11 +216,43 @@ namespace RaftAndroid.QA
             } catch (Exception) { Debug.Log("RAFT_SURFACE_UNAVAILABLE"); }
         }
 
+        // A cross-frame exchange is not evidence of either individual Graphics.Blit.
+        System.Collections.IEnumerator ObserveFoam()
+        {
+            const string owner = "UltimateWater.Water";
+            const string module = "UltimateWater.Internal.Foam";
+            object previous = null;
+            RenderTexture oldA = null, oldB = null;
+            int pairs = 0, exchanges = 0, supported = 0, frame = -1;
+            Component water = null;
+            for (int sample = 0; sample < 12; sample++) {
+                yield return null;
+                try {
+                    if (sample == 0) water = One(owner);
+                    if (!water) break;
+                    var foam = DepthField(water, owner, "<Foam>k__BackingField");
+                    var a = DepthField(foam,module,"_FoamMapA") as RenderTexture;
+                    var b = DepthField(foam,module,"_FoamMapB") as RenderTexture;
+                    var mat = DepthField(foam,module,"_GlobalFoamSimulationMaterial") as Material;
+                    if (Program(mat,"UltimateWater/Foam/Global") && mat.passCount >= 2) supported++;
+                    if (!a || !b || a == b || !a.IsCreated() || !b.IsCreated() ||
+                        a.width != b.width || a.height != b.height || a.graphicsFormat != b.graphicsFormat)
+                        continue;
+                    pairs++;
+                    if (frame == Time.frameCount - 1 && ReferenceEquals(previous,foam) &&
+                        oldA && oldB && oldA == b && oldB == a) exchanges++;
+                    oldA = a; oldB = b; previous = foam; frame = Time.frameCount;
+                } catch (Exception) { break; }
+            }
+            Debug.Log("RAFT_FOAM_PAIR " + pairs + " " + exchanges + " " + supported);
+        }
+
         void InspectWorld()
         {
             if (inspected) return;
             inspected = true;
             InspectDepth();
+            StartCoroutine(ObserveFoam());
             int raft = 0, fire = 0, badRaft = 0, badFire = 0;
             var sky = RenderSettings.skybox;
             int skyState = !sky ? 0 : Program(sky,"Azure[Sky]/Pixel Dynamic Cloud") ? 1 : 2;

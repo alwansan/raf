@@ -54,6 +54,13 @@ def summarize(lines, session, events=None):
             continue
         key = (str(row.get('area')), str(row.get('operation')))
         if key == ('unity','Log'):
+            foam = re.fullmatch(r'RAFT_FOAM_PAIR ([0-9]{1,2}) ([0-9]{1,2}) ([0-9]{1,2})',
+                                detail.partition('\n')[0].rstrip('\r'))
+            if foam:
+                pairs, swaps, supported = map(int,foam.groups())
+                if pairs <= 12 and swaps <= max(0,pairs-1) and supported <= 12:
+                    snapshots.append('foam_pairs=%d adjacent_exchanges=%d supported_global=%d draw_proven=false'
+                                     % (pairs,swaps,supported))
             route = re.fullmatch(r'RAFT_DEPTH_ROUTE (module|deferred) ([0-9]{1,3}) ([0-9]{1,3})',
                                  detail.partition('\n')[0].rstrip('\r'))
             if route:

@@ -3,6 +3,21 @@ from drive import Trial, samples, Sample
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_foam_pair_evidence(self):
+        import json
+        from diagnostics import summarize
+        def capture(counts,session='a'):
+            line=json.dumps(dict(area='unity',operation='Log',session=session,
+                                 detail='RAFT_FOAM_PAIR '+counts))
+            return [x for x in summarize([line],'a')[0] if 'foam_pairs=' in x]
+        self.assertEqual(capture('12 11 12'),[
+            'foam_pairs=12 adjacent_exchanges=11 supported_global=12 draw_proven=false'])
+        self.assertIn('adjacent_exchanges=0',capture('0 0 0')[0])
+        self.assertFalse(capture('12 11 12','other'))
+        for invalid in ('1 1 1','13 0 0','2 0 13','0 1 0','1 0 0 extra','2 -1 1'):
+            self.assertFalse(capture(invalid))
+
+
     def test_surface_summary(self):
         from drive import surface_summary
         row = 'RAFT_SURFACE nonce 48 99 0 1024 1024 11 2 0 2 4 1 1'
