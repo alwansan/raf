@@ -1,5 +1,5 @@
 {
-  "request_id": "owner-phone-42faa07e",
-  "requested_from_sha": "42faa07ed483029824ac635ba1a050494f898550",
-  "reason": "Owner offered testing on ARM64 phone. Preserve audited, signed full build before guest checks as encrypted phone-only test. No publishing."
+  "request_id": "owner-phone-16f26611",
+  "requested_from_sha": "16f26611d658e49a60c6b8bb8ddf2d1b23fdcb1c",
+  "reason": "Replace disk-exhausted run using verified scratch cleanup, adaptive swap, particle and foam bindings, Maven mirror and private encrypted phone checkpoint."
 }

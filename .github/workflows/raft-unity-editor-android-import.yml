@@ -913,7 +913,7 @@ jobs:
             echo '::warning::Owner-only trial: genuine Foam2 stage rejected; original export shader retained unchanged; strict water contract must still match the explicit limitation request.'
             exit 0
           fi
-          timeout 300s python3 -m scripts.t2_foam_private_shaderlab_candidate \
+          timeout 300s python3 -m scripts.t2_foam_private_shaderlab_candidate --named \
             --source "$original" --packet "$foam/packet" \
             --manifest "$foam/packet.json" \
             --private-dest "$foam/original-foam-2pass.shader" \
