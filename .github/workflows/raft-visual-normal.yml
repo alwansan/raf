@@ -1,0 +1,28 @@
+name: Raft foundation normal recovery and lighting without Unity
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-visual-normal.yml, qa/visual-source/normal_probe.py]
+permissions:
+  contents: read
+jobs:
+  normal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/visual-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: originals
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /Raft/Raft_Data/sharedassets0.assets.resS/part-00023
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y astcenc
+          python3 -m pip install Pillow numpy texture2ddecoder
+      - run: python3 -B qa/visual-source/normal_probe.py originals/Raft/Raft_Data/sharedassets0.assets.resS/part-00023
