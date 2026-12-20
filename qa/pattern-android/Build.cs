@@ -16,7 +16,7 @@ public static class CandleBuild
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
         PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
         PlayerSettings.colorSpace=ColorSpace.Linear;
-        var data=File.ReadAllBytes("pattern.bin");
+        var data=System.IO.File.ReadAllBytes("pattern.bin");
         var array=new Texture2DArray(1024,1024,2,TextureFormat.DXT5,true,false);
         int offset=0;
         for(int layer=0;layer<2;layer++)
