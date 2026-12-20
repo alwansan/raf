@@ -4447,23 +4447,9 @@ jobs:
           sudo rm -rf /usr/local/lib/android/sdk/ndk /usr/local/lib/android/sdk/platforms /usr/local/lib/android/sdk/system-images /usr/local/lib/android/sdk/cmake /opt/hostedtoolcache/CodeQL
           sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
           test -d "$sdk_root/build-tools"
-          test "$(df -Pk /mnt | awk 'NR==2 {print $4}')" -gt 16777216
-          test ! -e /mnt/raft-unity.swap
-          # Preserve 6 GiB of free scratch space when adding swap. The prior
-          # 12 GiB reserve nearly filled during the Bee Player step (50543881017).
-          free_mib=$(df -Pm /mnt | awk 'NR==2 {print $4}')
-          reserve=$((free_mib-6144))
-          if ((reserve>20480)); then reserve=20480; fi
-          if ((reserve<12288)); then reserve=12288; fi
-          sudo fallocate -l "${reserve}M" /mnt/raft-unity.swap
-          sudo chmod 600 /mnt/raft-unity.swap
-          sudo mkswap /mnt/raft-unity.swap
-          sudo swapon /mnt/raft-unity.swap
+          bash qa/runner-memory/reserve.sh
           free -m
           df -h / /mnt
-          # Docker defaults to swap equal to RAM, even if the host has more.
-          bash qa/build-memory/limit.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/raft-budget.txt" >"$RUNNER_TEMP/raft-budget.log" 2>&1 &
-          echo "$!" > "$RUNNER_TEMP/raft-budget.pid"
           python3 -m scripts.ci_memory_watch --output "$RUNNER_TEMP/unity-memory.jsonl" --interval 15 --samples 1440 > /dev/null 2>&1 &
           echo "$!" > "$RUNNER_TEMP/unity-memory.pid"
       - name: Unity Editor 2021.3.45f2 Android import and compile
@@ -4514,11 +4500,7 @@ jobs:
           if [ -f "$RUNNER_TEMP/unity-memory.pid" ]; then
             kill "$(cat "$RUNNER_TEMP/unity-memory.pid")" 2>/dev/null || true
           fi
-          if [ -s "$RUNNER_TEMP/raft-budget.txt" ]; then
-            cat "$RUNNER_TEMP/raft-budget.txt"
-          else
-            echo '::warning::Unity swap limit update unverified'
-          fi
+          rm -f "$RUNNER_TEMP/raft-builder-bin/docker"
           echo "RAFT_UNITY_STEP_OUTCOME ${UNITY_STEP_OUTCOME:-not_started}"
           python3 -m scripts.ci_memory_watch --output "$RUNNER_TEMP/unity-memory.jsonl" --summarize
           sudo dmesg --notime > "$RUNNER_TEMP/unity-kernel-private.log" 2>/dev/null || true
@@ -4527,6 +4509,9 @@ jobs:
           from pathlib import Path
           path=Path(os.environ['RUNNER_TEMP'])/'unity-kernel-private.log'
           text=path.read_text(errors='replace') if path.exists() else ''
+          print('RAFT_OOM_SCOPE cgroup_events=%d global_events=%d unity_victims=%d' % (
+              text.count('constraint=CONSTRAINT_MEMCG'),text.count('constraint=CONSTRAINT_NONE'),
+              len(re.findall(r'Killed process [0-9]+ [(]Unity[)]',text))))
           print('RAFT_CI_KERNEL_OOM_EVIDENCE kernelReadable=' + str(bool(text)) + ' oomKillOccurrences=' + str(len(re.findall(r'Out of memory: Killed process|Memory cgroup out of memory|oom-kill:',text))))
           PY
       - name: Audit private native APK payload and ARM64 IL2CPP structure

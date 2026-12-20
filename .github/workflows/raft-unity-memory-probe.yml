@@ -1,0 +1,30 @@
+name: Raft isolated Docker memory budget test without Unity
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-unity-memory-probe.yml, qa/runner-memory/reserve.sh]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/runner-memory
+          persist-credentials: false
+      - name: Reserve disk with production script
+        run: bash qa/runner-memory/reserve.sh
+      - name: Verify real cgroup limits and unrelated container isolation
+        run: |
+          set -euo pipefail
+          test "$(command -v docker)" = "$RUNNER_TEMP/raft-builder-bin/docker"
+          touch "$RUNNER_TEMP/dummy.sh"
+          image=ubuntu:24.04
+          docker pull "$image"
+          cap=$(docker run --rm --memory=13g --cpus=2 --volume "$RUNNER_TEMP/dummy.sh:/entrypoint.sh:z" "$image" cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.swap.max)
+          swap=$(( $(stat -c %s /mnt/raft-unity.swap) - 1073741824 ))
+          test "$cap" = "$(printf '13958643712\n%s' "$swap")"
+          test "$(docker run --rm --memory=13g "$image" cat /sys/fs/cgroup/memory.swap.max)" = 13958643712
+          echo "RAFT_DOCKER_BUDGET_PASS ram_bytes=13958643712 swap_bytes=$swap unrelated_unchanged=true"
