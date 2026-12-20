@@ -58,6 +58,7 @@ jobs:
           done
           cp qa/candle-android/Build.cs tiny/Assets/Editor/
           cp qa/fft-mesh-android/Candle.cs tiny/Assets/
+          cp qa/fft-mesh-android/ClipReference.shader tiny/Assets/Resources/
           echo '{"dependencies":{}}' > tiny/Packages/manifest.json
           echo 'm_EditorVersion: 2021.3.45f2' > tiny/ProjectSettings/ProjectVersion.txt
           python3 -m scripts.gt_fft_utilities_restore --original owners --private "$RUNNER_TEMP/fft" --compiler-control hlslcc --out "$RUNNER_TEMP/fft.json"
