@@ -1,0 +1,35 @@
+name: Raft generated Gradle repository checks without Unity
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [android-port/Editor/AndroidGradleMirror.cs, qa/gradle-mirror/Program.cs, .github/workflows/raft-gradle-mirror-check.yml]
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            android-port/Editor
+            qa/gradle-mirror
+      - run: |
+          set -euo pipefail
+          dotnet new console --no-restore -o "$RUNNER_TEMP/probe"
+          cp android-port/Editor/AndroidGradleMirror.cs qa/gradle-mirror/Program.cs "$RUNNER_TEMP/probe/"
+          dotnet run --project "$RUNNER_TEMP/probe"
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - run: |
+          set -euo pipefail
+          base=https://maven-central.storage-download.googleapis.com/maven2
+          for item in org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.7.10/kotlin-stdlib-jdk8-1.7.10 org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6; do
+            curl --retry 2 -fsSL "$base/$item.jar" -o "$RUNNER_TEMP/check.jar"
+            unzip -tq "$RUNNER_TEMP/check.jar"
+          done
+          echo RAFT_GRADLE_MIRROR_JARS_PASS
