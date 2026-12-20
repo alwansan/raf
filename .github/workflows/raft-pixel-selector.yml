@@ -1,0 +1,61 @@
+name: Verify private pixel FFT selector against original managed code
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: ['scripts/raft_pixel_fft_trial.py', '.github/workflows/raft-pixel-selector.yml']
+permissions:
+  contents: read
+jobs:
+  selector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            Raft/Raft_Data/Managed
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Exercise the actual lifetime overlay and selector without Unity
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+        run: |
+          set -euo pipefail
+          dll="$GITHUB_WORKSPACE/Raft/Raft_Data/Managed/Assembly-CSharp.dll"
+          echo "0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e  $dll" | sha256sum --check
+          dotnet tool install ilspycmd --version 11.2.0.10050 --tool-path "$RUNNER_TEMP/ilspy"
+          mkdir "$RUNNER_TEMP/ilspy-src"
+          timeout 360s "$RUNNER_TEMP/ilspy/ilspycmd" -p -lv CSharp9_0 -o "$RUNNER_TEMP/ilspy-src" "$dll" > "$RUNNER_TEMP/ilspy.log" 2>&1
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import os,hashlib
+          from scripts.raft_pixel_fft_trial import select_pixel,stage_selector
+          from scripts.adapt_android_render_lifetimes import adapt,PINS
+          root=Path(os.environ['RUNNER_TEMP'])
+          stem='WavesRendererFFT'
+          source,=(root/'ilspy-src').rglob(stem+'.cs')
+          raw=source.read_bytes()
+          text=raw.decode('utf-8-sig')
+          assert hashlib.sha256(text.replace('\r\n','\n').encode()).hexdigest()==PINS[stem][0]
+          expected=adapt(stem,text)
+          rel=Path('Assets/Scripts/Assembly-CSharp')/source.name
+          backup=root/'original-render-lifetimes'/rel
+          live=root/'project/ExportedProject'/rel
+          for path,data in [(backup,raw),(live,expected.encode())]:
+              path.parent.mkdir(parents=True)
+              path.write_bytes(data)
+          print('PIXEL_FIRST',expected.index('new PixelShaderFFT(')<expected.index('new Dx11FFT('))
+          stage_selector(root)
+          result=live.read_bytes().decode()
+          assert result.count('raftForcePixelFft')==3
+          assert result.count('new PixelShaderFFT(')==result.count('new Dx11FFT(')==1
+          assert backup.read_bytes()==raw
+          for bad in [result,expected.replace('ForcePixelShader','Unknown'),expected.replace('new Dx11FFT(','new Unknown(')]:
+              try:select_pixel(bad)
+              except ValueError:continue
+              raise AssertionError('unexpected selector accepted')
+          print('RAFT_SELECTOR_VERIFIED original_hash=true rejected=3')
+          PY

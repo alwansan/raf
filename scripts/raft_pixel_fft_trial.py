@@ -10,22 +10,26 @@ DIGEST = 'c268ec44c563c613a94375a5b52a6ee98e24f86085750096cb7bfdf878894265'
 
 
 def select_pixel(text):
-    anchors = list(re.finditer(r'\bChooseBestFFTAlgorithm\s*\([^;{}]*\)\s*\{', text))
-    if len(anchors) != 1 or 'raftComputeFft' in text:
-        raise ValueError('ambiguous FFT selector')
-    start = anchors[0].end()
-    end = text.index('new PixelShaderFFT(', start)
+    from scripts.instrument_android_runtime_operations import body_bounds, executable_only
+    signature, = re.findall(r'\bChooseBestFFTAlgorithm\s*\([^;{}]*\)(?=\s*\{)', executable_only(text))
+    start, end = body_bounds(text, signature)
     region = text[start:end]
-    token = r'\b(?:UnityEngine\.)?SystemInfo\.supportsComputeShaders\b'
-    changed, count = re.subn(token, 'raftComputeFft', region)
-    if count != 1 or 'ForcePixelShader' not in region or region.count('new Dx11FFT(') != 1:
+    code = executable_only(region)
+    # ILSpy may place the pixel constructor first. Guard both branches across
+    # the entire selector and only override the existing force-pixel operand.
+    flags = list(re.finditer(r'\b(?:this\.)?_Data\.ForcePixelShader\b', code))
+    if (len(flags) != 1 or 'raftForcePixelFft' in text
+            or code.count('new Dx11FFT(') != 1 or code.count('new PixelShaderFFT(') != 1
+            or code.count('supportsComputeShaders') != 1):
         raise ValueError('FFT selection contract changed')
+    flag = flags[0]
+    changed = region[:flag.start()] + 'raftForcePixelFft' + region[flag.end():]
     override = '''
 #if UNITY_ANDROID && !UNITY_EDITOR
-            bool raftComputeFft = false;
+            bool raftForcePixelFft = true;
             UnityEngine.Debug.Log("RAFT_FFT_TRIAL requested=PixelShaderFFT");
 #else
-            bool raftComputeFft = UnityEngine.SystemInfo.supportsComputeShaders;
+            bool raftForcePixelFft = ''' + flag.group() + ''';
 #endif
 '''
     return text[:start] + override + changed + text[end:]
