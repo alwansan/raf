@@ -1,0 +1,41 @@
+name: Raft verified temporary source cleanup without Unity
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-reclaim-check.yml, qa/runner-memory/reclaim.sh]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/runner-memory
+      - run: |
+          set -euo pipefail
+          check="$GITHUB_WORKSPACE/qa/runner-memory/reclaim.sh"
+          sandbox=$(mktemp -d)
+          export GITHUB_WORKSPACE="$sandbox/work" RUNNER_TEMP="$sandbox/tmp"
+          src="$RUNNER_TEMP/project/ExportedProject"
+          dest="$GITHUB_WORKSPACE/unity-candidate"
+          mkdir -p "$src/Assets/Editor/RaftAndroid" "$src/ProjectSettings" "$RUNNER_TEMP"/{input,w1-original,gt-p03-v2-venv} "$GITHUB_WORKSPACE/zip2-original"
+          echo fixture > "$src/Assets/Editor/RaftAndroid/AndroidNativeBuild.cs"
+          echo fixture > "$src/ProjectSettings/ProjectSettings.asset"
+          echo manifest > "$GITHUB_WORKSPACE/zip2-original/RAFT_FILE_MANIFEST.tsv"
+          fallocate -l 32M "$RUNNER_TEMP/input/test"
+          cp -a "$src" "$dest"
+          ln -s "$RUNNER_TEMP/input/test" "$dest/link"
+          if bash "$check"; then exit 1; fi
+          rm "$dest/link"
+          echo drift > "$dest/extra"
+          if bash "$check"; then exit 1; fi
+          test -f "$RUNNER_TEMP/input/test"
+          rm "$dest/extra"
+          bash "$check"
+          test -s "$dest/ProjectSettings/ProjectSettings.asset"
+          test -d "$RUNNER_TEMP/gt-p03-v2-venv"
+          for d in "$src" "$RUNNER_TEMP/input" "$RUNNER_TEMP/w1-original" "$GITHUB_WORKSPACE/zip2-original"; do test ! -e "$d"; done
+          echo RAFT_RECLAIM_PASS links_rejected=true drift_rejected=true retained_candidate=true

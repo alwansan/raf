@@ -4447,6 +4447,7 @@ jobs:
           sudo rm -rf /usr/local/lib/android/sdk/ndk /usr/local/lib/android/sdk/platforms /usr/local/lib/android/sdk/system-images /usr/local/lib/android/sdk/cmake /opt/hostedtoolcache/CodeQL
           sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
           test -d "$sdk_root/build-tools"
+          bash qa/runner-memory/reclaim.sh
           bash qa/runner-memory/reserve.sh
           free -m
           df -h / /mnt
