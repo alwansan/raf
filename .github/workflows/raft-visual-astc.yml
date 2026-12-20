@@ -1,0 +1,45 @@
+name: Raft ASTC colour, mask and normal error measurements without Unity
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-visual-astc.yml, qa/visual-source/astc_probe.py]
+permissions:
+  contents: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [4, 6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/visual-source
+      - uses: actions/checkout@v4
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          persist-credentials: false
+          path: originals
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Raft/Raft_Data/globalgamemanagers
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/level1
+            /Raft/Raft_Data/sharedassets0.assets/
+            /Raft/Raft_Data/sharedassets0.assets.resS/part-00000
+            /Raft/Raft_Data/sharedassets0.assets.resS/part-00013
+            /Raft/Raft_Data/sharedassets0.assets.resS/part-00014
+            /Raft/Raft_Data/sharedassets0.assets.resS/part-00017
+            /Raft/Raft_Data/sharedassets0.assets.resS/part-00023
+            /Raft/Raft_Data/sharedassets0.assets.resS/part-00029
+      - run: python3 -m pip install --disable-pip-version-check UnityPy==1.25.4 Pillow==12.3.0 texture2ddecoder
+      - name: Install standalone Arm encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y astcenc
+      - run: python3 -B qa/visual-source/astc_probe.py originals/Raft/Raft_Data ${{ matrix.block }}
