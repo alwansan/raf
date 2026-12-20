@@ -1,0 +1,91 @@
+name: Raft six-scene particle selection through final shader assembly
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-visual-particle-scenes.yml, qa/visual-source/particle_scenes.py]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            qa/visual-source
+      - run: |
+          python3 -m pip install UnityPy==1.25.4 PyYAML dnfile
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Checkout immutable original ZIP2 6 scenes
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-source
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+
+      - name: Sparse restore only four pinned original shader-material owners
+        run: |
+          set -euo pipefail
+          git -C zip2-source sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' \
+            '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' \
+            '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' \
+            '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/resources.assets/*' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets'
+          test "$(git -C zip2-source rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+
+      - name: Verify six original scene hashes and four original owner hashes
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import stage
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b21_scene_lightmap_links import PIN, verify_source
+          from scripts.t3_original_renderer_shader_impact import SHADER_OWNERS_SELECTED
+
+          zip2 = Path("zip2-source")
+          dest = Path(os.environ["RUNNER_TEMP"]) / "t3-original-emitter"
+          selected = {"Raft_Data/" + n: SHADER_OWNERS[n] for n in SHADER_OWNERS_SELECTED}
+          report = stage(zip2, dest, selected)
+          assert len(report["owners"]) == 4
+          assert report["verified_bytes"] == 269007288
+          assert report["lfs_used"] is False
+          for name, pin in PIN.items():
+              src = zip2 / "Raft" / "Raft_Data" / name
+              verify_source(src, pin)
+              target = dest / "Raft_Data" / name
+              with src.open("rb") as infile, target.open("xb") as outfile:
+                  while chunk := infile.read(1024 * 1024):
+                      outfile.write(chunk)
+              verify_source(target, pin)
+          assert len(PIN) == 6
+          print("SHA_ORIGINAL_SIX_SCENES_FOUR_OWNERS_VERIFIED true")
+          PY
+
+      - name: Exercise original selectors, parameter binding and assembled programs
+        run: |
+          PYTHONPATH=. python3 -B qa/visual-source/particle_scenes.py "$RUNNER_TEMP/t3-original-emitter" zip2-source/RAFT_FILE_MANIFEST.tsv
