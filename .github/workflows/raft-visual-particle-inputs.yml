@@ -2,7 +2,7 @@ name: Raft fire and smoke source input recovery without Unity
 on:
   push:
     branches: [feature/android-native-port]
-    paths: [.github/workflows/raft-visual-particle-inputs.yml, qa/visual-source/particle_inputs.py]
+    paths: [scripts/gt_particle_vertex_inputs.py, .github/workflows/raft-visual-particle-inputs.yml, qa/visual-source/particle_inputs.py]
 permissions:
   contents: read
 jobs:

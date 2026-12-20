@@ -134,6 +134,9 @@ def recover(original, manifest, private, *, candle16=False):
                     (directory / "private.hlsl").read_text(encoding="utf-8"),
                     dxbc, stage, stage_program, source_pass["m_NameIndices"], names,
                     layout, directory / "named")
+                if stage == 1 and parsed["m_Name"] in ("FireParticles_Amplify_AlphaBlended","ParticleShader_Additive"):
+                    from scripts.gt_particle_vertex_inputs import restore_vertex_inputs
+                    programs[stage] = restore_vertex_inputs(programs[stage], dxbc)
                 offsets += matched
                 buffers += count
                 samples += stats["original_DXBC_sample_operand_pairs_verified"]

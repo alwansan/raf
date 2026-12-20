@@ -64,6 +64,17 @@ def check_route(program, table, indices, variant, folder):
     drift = sum(before[k][1:]!=v for k,v in expected.items())
     assert drift==3
     print('RAFT_PARTICLE_INPUT rows',len(rows),'drift',drift,'instance',len(system),flush=True)
+    from scripts.gt_particle_vertex_inputs import restore_vertex_inputs
+    production = restore_vertex_inputs(bound,dx)
+    assert production == fixed, 'production_must_match_independent_signature_repair'
+    assert restore_vertex_inputs(bound,dx+b'x') == bound
+    for invalid in (bound.replace('SPIRV_Cross_Input','bad_input'),bound+bound):
+        try:
+            restore_vertex_inputs(invalid,dx)
+        except ValueError:
+            continue
+        raise AssertionError('ambiguous_input_accepted')
+    print('RAFT_PRODUCTION_VERTEX_MATCH exact=true controls=3',flush=True)
     src,out = folder/'fixed.hlsl',folder/'fixed.spv'
     src.write_text(fixed)
     for cmd in (['glslangValidator','-V','-D','-S','vert','-e','main','-o',str(out),str(src)],

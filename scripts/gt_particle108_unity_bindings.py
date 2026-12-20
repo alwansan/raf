@@ -380,6 +380,9 @@ def recover(root:Path,manifest:Path,private_source:Path,private_dest:Path):
                     text,dxbc,stage,program,p["m_NameIndices"],names,layout,
                     private_dest/f"constant-buffers-{n}-{stage}")
                 counts["named_constant_buffer_offsets"]+=offsets
+                if stage == 1 and parsed["m_Name"] == "FireParticles_Amplify":
+                    from scripts.gt_particle_vertex_inputs import restore_vertex_inputs
+                    fixed = restore_vertex_inputs(fixed, dxbc)
                 pieces[stage]=fixed
                 counts["named_constant_buffer_layouts"]+=buffer_count
                 counts.update(stats)
