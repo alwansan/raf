@@ -24,3 +24,32 @@ public static class CandleBuild
         EditorApplication.Exit(0);
     }
 }
+
+// Only this disposable project uses the Google-hosted Maven Central mirror.
+// Unity passes the unityLibrary directory, not the Gradle project root.
+public sealed class CandleRepositories : UnityEditor.Android.IPostGenerateGradleAndroidProject
+{
+    public int callbackOrder { get { return 100; } }
+
+    public void OnPostGenerateGradleAndroidProject(string path)
+    {
+        var root = System.IO.Directory.GetParent(path).FullName;
+        const string repo = "maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }";
+        int changes = 0;
+        foreach (var name in new[] { "build.gradle", "settings.gradle" })
+        {
+            var file = System.IO.Path.Combine(root,name);
+            if (!System.IO.File.Exists(file)) continue;
+            var source = System.IO.File.ReadAllText(file);
+            var updated = System.Text.RegularExpressions.Regex.Replace(source,
+                @"(?m)^(?<indent>[ \t]*)(?=mavenCentral\s*\(\s*\)|gradlePluginPortal\s*\(\s*\))",
+                match => {
+                    changes++;
+                    return match.Value + repo + "\n" + match.Value;
+                });
+            if (updated != source) System.IO.File.WriteAllText(file,updated);
+        }
+        Debug.Log("RAFT_CANDLE_MAVEN_MIRROR insertions=" + changes);
+        if (changes == 0) throw new System.InvalidOperationException("Missing Gradle repository anchors");
+    }
+}
