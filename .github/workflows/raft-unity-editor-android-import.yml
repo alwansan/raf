@@ -4591,6 +4591,28 @@ jobs:
           test -n "$signer" && test -x "$signer"
           "$signer" verify --verbose "$GITHUB_WORKSPACE/builds/Android/RaftAndroidExperimental.apk" > "$RUNNER_TEMP/apk-signature-private.txt"
           echo 'RAFT_ANDROID_APK_SIGNATURE verified=true installVerified=false gameplayVerified=false'
+      - name: Seal audited signed phone trial for owner before emulator checks
+        id: seal_phone
+        if: ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && github.ref == 'refs/heads/feature/android-native-port' && contains(github.event.head_commit.message, '[raft-phone-trial]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          root=builds/Android
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          aapt=$(find "$sdk_root/build-tools" -mindepth 2 -maxdepth 2 -name aapt -type f | sort -V | tail -n 1)
+          "$aapt" dump badging "$root/RaftAndroidExperimental.apk" > "$RUNNER_TEMP/phone-badging.txt"
+          grep -Fq "package: name='com.alwansan.raft.androidtest' versionCode='$GITHUB_RUN_NUMBER'" "$RUNNER_TEMP/phone-badging.txt"
+          python3 scripts/seal_phone_trial.py "$root" "$RUNNER_TEMP/phone-sealed" qa/native-touch/guest-review.pem "$GITHUB_RUN_NUMBER"
+      - name: Retain encrypted owner test only for three days
+        if: ${{ steps.seal_phone.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-phone-sealed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/phone-sealed/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
       - name: Require verified touch, offline world and moving player camera before delivery
         id: guest_world
         env:
