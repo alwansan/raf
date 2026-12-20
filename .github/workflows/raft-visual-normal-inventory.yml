@@ -1,0 +1,27 @@
+name: Raft normal channel recovery across original shared texture mips
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: [.github/workflows/raft-visual-normal-inventory.yml, qa/visual-source/normal_inventory.py]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/visual-source
+      - uses: actions/checkout@v4
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Raft/Raft_Data/sharedassets0.assets/
+            /Raft/Raft_Data/sharedassets0.assets.resS/
+      - run: python3 -m pip install UnityPy==1.25.4 Pillow==12.3.0 texture2ddecoder
+      - run: python3 -B qa/visual-source/normal_inventory.py original/Raft/Raft_Data
