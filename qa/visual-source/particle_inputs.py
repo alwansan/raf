@@ -26,19 +26,53 @@ def check_route(program, table, indices, variant, folder):
     before = fields(raw)
     assert fields(bound)==before
     rows = input_signature(dx)
-    expected = {'v'+str(r['register']):(r['semantic'],r['index']) for r in rows if r['used']}
-    assert set(expected) == set(before)
-    drift = sum(before[k][1:]!=v for k,v in expected.items())
-    print('RAFT_PARTICLE_INPUT rows',len(rows),'drift',drift,flush=True)
-    if not drift:
-        return 0
-    fixed = patch_vertex(rows,read_reflection(folder/'original.spv'),bound,before)
+    user = [r for r in rows if not r['system']]
+    system = [r for r in rows if r['system']]
+    expected = {'v'+str(r['register']):(r['semantic'],r['index']) for r in user}
+    reflection = read_reflection(folder/'original.spv')
+    if system:
+        assert len(system)==1 and len(user)==3
+        sv = system[0]
+        assert (sv['semantic'],sv['index'],sv['system'],sv['register'],sv['mask'],sv['used']) == (
+            'SV_INSTANCEID',0,8,3,1,1)
+        builtin, = set(before)-set(expected)
+        assert before[builtin]==('uint','SV_INSTANCEID',0), 'instance_binding'
+        assert {v['name'] for v in reflection['inputs']}==set(expected)
+        # Validate the standard vertex inputs with the existing strict three-field
+        # checker, using a temporary view without the system field. Splice only
+        # semantic tokens into the original; keep the system declaration intact.
+        import re
+        from tools.gt_fire34_vertex_abi.audit import FIELD
+        body, = re.finditer(r'\bstruct\s+SPIRV_Cross_Input\s*\{([^{}]*)\}\s*;',bound,re.S)
+        members = list(FIELD.finditer(body.group(1)))
+        special, = [m for m in members if m.group(2)==builtin]
+        base = body.start(1)
+        ordinary = bound[:base+special.start()]+bound[base+special.end():]
+        validated = patch_vertex(user,reflection,ordinary,{k:before[k] for k in expected})
+        assert {k:v[1:] for k,v in fields(validated).items()}==expected
+        fixed = bound
+        for m in reversed(members):
+            if m.group(2)==builtin:
+                continue
+            stem,index = expected[m.group(2)]
+            token = stem+('0' if stem=='TEXCOORD' else '')
+            fixed = fixed[:base+m.start(3)]+token+fixed[base+m.end(3):]
+        expected[builtin]=before[builtin][1:]
+    else:
+        fixed = patch_vertex(rows,reflection,bound,before)
     assert {k:v[1:] for k,v in fields(fixed).items()}==expected
+    drift = sum(before[k][1:]!=v for k,v in expected.items())
+    assert drift==3
+    print('RAFT_PARTICLE_INPUT rows',len(rows),'drift',drift,'instance',len(system),flush=True)
     src,out = folder/'fixed.hlsl',folder/'fixed.spv'
     src.write_text(fixed)
     for cmd in (['glslangValidator','-V','-D','-S','vert','-e','main','-o',str(out),str(src)],
                 ['spirv-val','--target-env','vulkan1.1',str(out)]):
         subprocess.run(cmd,check=True,capture_output=True,timeout=45)
+    for spv in (folder/'original.spv',out):
+        asm = subprocess.run(['spirv-dis',str(spv)],capture_output=True,text=True,
+                             check=True,timeout=30).stdout
+        assert ('BuiltIn InstanceIndex' in asm)==bool(system)
     return drift
 
 
@@ -66,4 +100,4 @@ for key in (2440,2442,2417):
                 print('RAFT_PARTICLE_ERROR',key,n,type(exc).__name__,Path(last.filename).name,last.lineno,flush=True)
                 errors += 1
 print('RAFT_PARTICLE_RESULT compiled_routes',routes,'semantic_edits',edits,'errors',errors,'android_rendered=false')
-assert not errors and routes>=3
+assert not errors and routes==8 and edits==24
