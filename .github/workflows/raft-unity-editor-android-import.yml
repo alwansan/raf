@@ -4089,6 +4089,15 @@ jobs:
           assert audit(project)["counts"]["material_docs_using_dummy_Shader"]==0
           print("GT_FFT_EXPORT seven_passes=true linked_dummy=0")
           PY
+      - name: Install authenticated six-pass Base FFT only for private pixel trials
+        if: ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && contains(github.event.head_commit.message, '[raft-pixel-fft]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'rm -rf -- "$RUNNER_TEMP/pixel-fft-private"' EXIT
+          py="$RUNNER_TEMP/gt-p03-v2-venv/bin/python"
+          PYTHONPATH=. "$py" -B qa/pixel-fft-android/recover.py "$RUNNER_TEMP/gt-native-remaining-original/Raft_Data" "$RUNNER_TEMP/pixel-fft-private"
+          "$py" -B -m scripts.raft_pixel_fft_trial shader "$RUNNER_TEMP"
       - name: Discard isolated FFT bundle, translation and private backup
         if: always()
         run: |
@@ -4212,6 +4221,10 @@ jobs:
             --original-backup "$RUNNER_TEMP/original-render-lifetimes" \
             --managed-original "$RUNNER_TEMP/ilspy-src" \
             --backup "$RUNNER_TEMP/original-fft-dispatch-trace"
+      - name: Select original pixel FFT on Android in the private trial
+        if: ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && contains(github.event.head_commit.message, '[raft-pixel-fft]') }}
+        shell: bash
+        run: python3 -B -m scripts.raft_pixel_fft_trial selector "$RUNNER_TEMP"
       - name: Adapt original local startup and RGD paths without replacing game serialization
         shell: bash
         run: |
