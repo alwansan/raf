@@ -210,7 +210,44 @@ def assemble(parsed,stages,states,pass_targets):
     return candidate,shape
 
 
-def authenticate_and_stage(source,packet,manifest,dest):
+def bind_original_stages(source, stages):
+    import tempfile
+    import UnityPy
+    from scripts.b25_foam_cb_namebridge import original_name_registry
+    from scripts.gt_original_921_semantics import restore_vertex_inputs
+    from scripts.gt_particle108_unity_bindings import variant_parameter_layout, bind_stage_parameters
+    from scripts.w1_recover_depth_passes import stage_variants
+    obj = UnityPy.load(str(source/OWNER)).file.objects[OBJECT_ID]
+    if hashlib.sha256(obj.get_raw_data()).hexdigest()!=ORIGINAL_OBJECT_SHA256:
+        raise ValueError('foam_object_drift')
+    tree = obj.read_typetree()
+    table, = [records(parts) for platform,parts in decoded_platforms(tree) if platform==4]
+    result = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for pi,p in enumerate(tree['m_ParsedForm']['m_SubShaders'][0]['m_Passes']):
+            names = original_name_registry(p['m_NameIndices'])
+            for stage,field in ((1,'progVertex'),(0,'progFragment')):
+                program = p[field]
+                (bucket,ordinal,meta), = stage_variants(program)
+                dx,_ = linked_program(meta,table,stage)
+                if hashlib.sha256(dx).hexdigest()!=ORIGINAL_STAGE_SHA[pi,stage]:
+                    raise ValueError('foam_stage_drift')
+                raw = stages[pi,stage]
+                if stage:
+                    raw,n = restore_vertex_inputs(raw,dx)
+                    if n!=2:
+                        raise ValueError('foam_vertex_signature')
+                layout = variant_parameter_layout(program,table,bucket,ordinal)
+                bound,offsets,buffers,stats = bind_stage_parameters(raw,dx,stage,program,
+                    p['m_NameIndices'],names,layout,Path(tmp)/f'bind-{pi}-{stage}')
+                expected = {(0,1):(4,3,0),(0,0):(2,1,17),(1,1):(3,3,0),(1,0):(1,1,4)}
+                if (offsets,buffers,stats['original_DXBC_sample_operand_pairs_verified'])!=expected[pi,stage]:
+                    raise ValueError('foam_binding_counts')
+                result[pi,stage] = bound
+    return result
+
+
+def authenticate_and_stage(source,packet,manifest,dest,*,named=False):
     source,packet,manifest,dest=[Path(x).absolute() for x in (source,packet,manifest,dest)]
     if (not source.is_dir() or not _physical(source)
             or not _physical(packet) or not _physical(manifest)
@@ -226,6 +263,8 @@ def authenticate_and_stage(source,packet,manifest,dest):
         if not _physical(f) or not f.is_file() or f.stat().st_size!=ORIGINAL_STATE_BYTES:
             raise ValueError("original_pass_state_missing")
         states.append(f.read_text(encoding="utf-8"))
+    if named:
+        stages=bind_original_stages(source,stages)
     pass_targets=source_derived_pass_targets(source)
     candidate,shape=assemble(parsed,stages,states,pass_targets)
     dest.write_text(candidate,encoding="utf-8")
@@ -251,6 +290,7 @@ def main():
     ap=argparse.ArgumentParser()
     for name in ("source","packet","manifest","private_dest","out"):
         ap.add_argument("--"+name.replace("_","-"),required=True,type=Path)
+    ap.add_argument('--named',action='store_true')
     a=ap.parse_args()
     out=a.out.absolute()
     try:
@@ -258,7 +298,7 @@ def main():
                 or out.is_relative_to(a.source.absolute())
                 or out.is_relative_to(a.packet.absolute())):
             raise ValueError("unsafe_aggregate_report")
-        report=authenticate_and_stage(a.source,a.packet,a.manifest,a.private_dest)
+        report=authenticate_and_stage(a.source,a.packet,a.manifest,a.private_dest,named=a.named)
         code=0
     except BaseException as exc:
         report={"status":"blocked_private_foam_shaderlab",
