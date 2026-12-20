@@ -1,0 +1,34 @@
+name: Raft bounded Unity container swap test without player
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - qa/build-memory/limit.sh
+      - .github/workflows/raft-build-memory-check.yml
+permissions:
+  contents: read
+jobs:
+  budget:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/build-memory
+      - name: Test exact Unity memory flags and an unrelated negative control
+        run: |
+          set -euo pipefail
+          docker pull alpine:3.21
+          trap 'docker rm -f target unrelated >/dev/null 2>&1 || true' EXIT
+          for name in target unrelated; do
+            dir="$GITHUB_WORKSPACE"
+            if [[ "$name" == unrelated ]]; then dir="$RUNNER_TEMP"; fi
+            docker run -d --name "$name" --memory=13g --cpus=2 --workdir /github/workspace -v "$dir:/github/workspace:ro" alpine:3.21 sleep 120
+          done
+          before=$(docker inspect --format '{{.HostConfig.MemorySwap}}' unrelated)
+          timeout 30 bash qa/build-memory/limit.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/receipt"
+          test "$before" = "$(docker inspect --format '{{.HostConfig.MemorySwap}}' unrelated)"
+          docker exec target sh -c 'test "$(cat /sys/fs/cgroup/memory.max)" = 13958643712 && test "$(cat /sys/fs/cgroup/memory.swap.max)" = 21474836480'
+          cat "$RUNNER_TEMP/receipt"
+          echo RAFT_CGROUP_LIMIT_PASS
