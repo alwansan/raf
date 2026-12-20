@@ -27,10 +27,15 @@ class Program
             string comment = "// mavenCentral()\r\n";
             File.WriteAllText(file,original+original);
             File.WriteAllText(settings,comment+block);
-            Environment.SetEnvironmentVariable("GITHUB_ACTIONS","false");
+            Environment.SetEnvironmentVariable("GITHUB_REPOSITORY",null);
+            Environment.SetEnvironmentVariable("GITHUB_REF",null);
             policy.OnPostGenerateGradleAndroidProject(lib);
             Check(File.ReadAllText(file)==original+original);
-            Environment.SetEnvironmentVariable("GITHUB_ACTIONS","true");
+            Environment.SetEnvironmentVariable("GITHUB_REPOSITORY","alwansan/raf");
+            Environment.SetEnvironmentVariable("GITHUB_REF","refs/heads/other");
+            policy.OnPostGenerateGradleAndroidProject(lib);
+            Check(File.ReadAllText(file)==original+original);
+            Environment.SetEnvironmentVariable("GITHUB_REF","refs/heads/feature/android-native-port");
             policy.OnPostGenerateGradleAndroidProject(root);
             Check(File.ReadAllText(settings)==comment+block);
             for (int n=0;n<2;n++) {

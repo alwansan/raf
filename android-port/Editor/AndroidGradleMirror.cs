@@ -13,7 +13,8 @@ namespace RaftAndroid.Editor
 
         public void OnPostGenerateGradleAndroidProject(string path)
         {
-            if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") != "true")
+            if (Environment.GetEnvironmentVariable("GITHUB_REPOSITORY") != "alwansan/raf" ||
+                Environment.GetEnvironmentVariable("GITHUB_REF") != "refs/heads/feature/android-native-port")
                 return;
             var library = new DirectoryInfo(path);
             if (library.Name != "unityLibrary" || library.Parent == null) return;
