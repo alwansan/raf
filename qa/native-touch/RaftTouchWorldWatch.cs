@@ -227,6 +227,22 @@ namespace RaftAndroid.QA
                     if (!Program(m,name == "Fire2_Smoke" ? "FireParticles_Amplify_AlphaBlended" : "FireParticles_Amplify") ||
                         !Slot(m,"_MainTex","Voronoibasecolor",1024) ||
                         !Slot(m,"_MainTexture","SoftCircle",512)) badFire++;
+                } else if (name == "Fire2_Billboard") {
+                    // Original sharedassets0 material 284, shader 2429.
+                    fire++;
+                    if (!Program(m,"BillboardFade") ||
+                        !Slot(m,"_Diffuse","Default-Particle",64)) badFire++;
+                } else if (name == "Fire3_Glow" || name == "Fire4_Glow") {
+                    // Materials 289/290 use a different mask than Fire2.
+                    fire++;
+                    if (!Program(m,"FireParticles_Amplify") ||
+                        !Slot(m,"_MainTex","Voronoibasecolor",1024) ||
+                        !Slot(m,"_MainTexture","Default-Particle",64)) badFire++;
+                } else if (name == "Glow_Candle") {
+                    // Material 291, additive shader 2417.
+                    fire++;
+                    if (!Program(m,"ParticleShader_Additive") ||
+                        !Slot(m,"_MainTex","Default-Particle",64)) badFire++;
                 }
             }
             Debug.Log("RAFT_MATERIALS " + token + " " + skyState + " " + raft + " " + badRaft +
