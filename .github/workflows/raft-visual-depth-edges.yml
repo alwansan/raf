@@ -12,7 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pattern: [edges, precision]
+        # Precision already passed all 27 comparisons and 36 controls in 50586358411.
+        pattern: [edges]
     env:
       GIT_LFS_SKIP_SMUDGE: "1"
       DEBIAN_FRONTEND: noninteractive
