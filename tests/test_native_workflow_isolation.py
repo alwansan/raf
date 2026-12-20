@@ -55,22 +55,25 @@ class NativeWorkflowIsolationTests(unittest.TestCase):
         # Run 43998306352 exhausted its 8 GiB swap before Bee exit 137.
         # Reserve more disk-backed swap, but refuse insufficient free disk.
         self.assertIn('bash qa/runner-memory/reserve.sh',monitor['run'])
-        script=(ROOT/'qa/runner-memory/reserve.sh').read_text()
-        self.assertIn('sudo fallocate -l "${gib}G" /mnt/raft-unity.swap',script)
-        self.assertIn('sudo swapon /mnt/raft-unity.swap',script)
-        self.assertIn('reserve=4194304',script)
-        self.assertIn('reserve=33554432',script)
-        self.assertIn('combined=$((13+gib-1))',script)
-        # Execute the actual arithmetic only, never allocate swap in unit tests.
-        arithmetic=script[script.index('gib=$(('):script.index('test ! -e /mnt/raft-unity.swap')]
-        for reserve in (4,32):
-            for available,expected in ((11,None),(12,12),(16,16),(21,20)):
-                cmd=f'free={(reserve+available)*1048576}; reserve={reserve*1048576}\n'+arithmetic+'echo "$gib"'
-                result=subprocess.run(['bash','-eu','-c',cmd],text=True,capture_output=True)
-                if expected is None:
-                    self.assertNotEqual(result.returncode,0)
+        reserve=(ROOT/'qa/runner-memory/reserve.sh').read_text()
+        self.assertIn('sudo fallocate -l "${gib}G" /mnt/raft-unity.swap',reserve)
+        self.assertIn('sudo swapon /mnt/raft-unity.swap',reserve)
+        self.assertIn('combined=$((13+gib-1))',reserve)
+        # Exercise the production sizing logic only, never allocate swap here.
+        start=reserve.index('gib=$(( (free-reserve)/1048576 ))')
+        stop=reserve.index('test ! -e /mnt/raft-unity.swap',start)
+        for room,want in ((11,None),(12,12),(17,17),(20,20),(40,20)):
+            for floor in (4194304,33554432):
+                self.assertIn('reserve='+str(floor),reserve)
+                code='free=%d; reserve=%d\n'%(room*1048576+floor,floor)
+                result=subprocess.run(['bash','-eu','-c',code+reserve[start:stop]+'echo "$gib"'],
+                                      capture_output=True,text=True,timeout=5)
+                if want is None:
+                    self.assertEqual(result.returncode,1)
+                    self.assertIn('insufficient disk',result.stderr)
                 else:
-                    self.assertEqual((result.returncode,result.stdout.strip()),(0,str(expected)))
+                    self.assertEqual(result.returncode,0)
+                    self.assertEqual(result.stdout.strip(),str(want))
         build=next(step for step in job['steps']
                    if step.get('id')=='unity_build')
         self.assertEqual(build['uses'],'game-ci/unity-builder@v4')
