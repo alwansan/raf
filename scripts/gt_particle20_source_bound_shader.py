@@ -34,7 +34,14 @@ def original_particle20(original, manifest):
 
 def recover(original, manifest, private):
     _, tree = original_particle20(original, manifest)
+    return recover_shader(tree, original, private)
+
+
+def recover_shader(tree, original, private):
+    """Build the four keyword pairs after source authentication by the caller."""
     parsed = tree["m_ParsedForm"]
+    if parsed["m_Name"] != "ParticleShader":
+        raise ValueError("particle20_original_name_mismatch")
     table, = [records(parts) for platform, parts in decoded_platforms(tree) if platform == 4]
     pairs = exact_four_stage_links(parsed, table, table_records=14)
     if len({(stage, link[0]) for pair in pairs for stage, link in enumerate(pair)}) != 6:
@@ -67,6 +74,11 @@ def recover(original, manifest, private):
                 counters.update(stats)
                 counters["offsets"] += offsets
                 counters["buffers"] += buffers
+            from scripts.gt_particle_vertex_inputs import restore_vertex_inputs
+            restored = restore_vertex_inputs(stages[1], vertex[0])
+            if restored == stages[1]:
+                raise ValueError("particle20_unrecognized_vertex_program")
+            stages[1] = restored
             candidate, shape = assemble(parsed, stages[1], stages[0],
                                         source_models(vertex[0], fragment[0]), particle20=True)
             if (shape["original_authored_property_count"],
