@@ -43,12 +43,32 @@ BATCH = {**CHECKS,
 }
 
 
+# Private dispatch hypothesis only. 862 reuses the tested masked program
+# at index zero; 893 starts at the first active subshader. Neither claims
+# to reconstruct missing bytecode from the stripped Windows slots.
+DEPTH_BATCH = {**BATCH,
+    862: ('UltimateWater/Depth/Water Depth', 3, 'a26343907858359a5af95591d6d66db9f72581752d0f9e7650d03ec3da28ac80'),
+    893: ('UltimateWater/Underwater/Screen-Space Mask', 2, 'ce17c388e4fc49a1edf1bb4e2ca0564b9acbcd83ea3a5f58fb06c24b3c9ffede'),
+}
+
+
+def paired_depth(data, root):
+    if hashlib.sha256(data).hexdigest() != '0e06fcde29a9103a0df21ff05abd159c5f9de03f081bc431cc1515658aeac868':
+        raise ValueError('unexpected original depth candidate')
+    file = root / 'tiny/Assets/Resources/D862.shader'
+    file.parent.mkdir(parents=True)
+    file.write_bytes(data)
+    script = Path('qa/depth-pair/pair.py').resolve(strict=True)
+    subprocess.run([sys.executable, '-B', script], cwd=root, check=True)
+    return read_bounded(file, MAX_SHADER)
+
+
 def owner_for(key):
     return 'resources.assets' if key < 2000 else 'sharedassets0.assets'
 
 
-def install(assets, trace, candidates, *, batch=False):
-    checks = BATCH if batch else CHECKS
+def install(assets, trace, candidates, *, batch=False, depth_batch=False):
+    checks = DEPTH_BATCH if depth_batch else BATCH if batch else CHECKS
     if set(candidates) != set(checks):
         raise ValueError('incomplete water trial')
     plan = []
@@ -82,16 +102,19 @@ def install(assets, trace, candidates, *, batch=False):
           (len(plan), sum(row[1] for row in checks.values())))
 
 
-def recover(owner, root, *, batch=False):
+def recover(owner, root, *, batch=False, depth_batch=False):
     result = {}
-    for key in (BATCH if batch else CHECKS):
+    for key in (DEPTH_BATCH if depth_batch else BATCH if batch else CHECKS):
         surface = key in (2408, 2428)
         module = 'water-surface' if surface else 'water-detail'
+        entry = 'depth_routes' if key in (862, 893) else 'recover'
         source = owner.parent / owner_for(key)
         folder = root / str(key)
-        subprocess.run([sys.executable, '-B', f'qa/{module}/recover.py', source, folder, str(key)],
+        subprocess.run([sys.executable, '-B', f'qa/{module}/{entry}.py', source, folder, str(key)],
                        env=dict(os.environ, PYTHONPATH='.'), check=True)
         result[key] = read_bounded(folder / ('Surface.shader' if surface else 'Detail.shader'), MAX_SHADER)
+    if depth_batch:
+        result[862] = paired_depth(result[862], root)
     return result
 
 

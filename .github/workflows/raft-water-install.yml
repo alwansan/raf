@@ -2,7 +2,7 @@ name: Raft isolated underwater installer regression
 on:
   push:
     branches: [feature/android-native-port]
-    paths: ['scripts/water_detail_trial.py', 'qa/water-detail/install_test.py', '.github/workflows/raft-water-install.yml']
+    paths: ['qa/water-batch-depth/**', 'qa/depth-pair/pair.py', 'scripts/water_detail_trial.py', 'qa/water-detail/install_test.py', '.github/workflows/raft-water-install.yml']
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,8 @@ jobs:
             scripts
             qa/water-detail
             qa/water-surface
+            qa/water-batch-depth
+            qa/depth-pair
       - uses: actions/checkout@v4
         with:
           ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
@@ -39,4 +41,4 @@ jobs:
           mkdir owners
           cat original/Raft/Raft_Data/sharedassets0.assets/part-* > owners/sharedassets0.assets
           cat original/Raft/Raft_Data/resources.assets/part-* > owners/resources.assets
-          PYTHONPATH=. python3 -B qa/water-detail/install_test.py
+          PYTHONPATH=. python3 -B qa/water-batch-depth/install_test.py
