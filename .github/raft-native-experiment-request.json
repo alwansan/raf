@@ -1,5 +1,5 @@
 {
-  "request_id": "pixel-fft-b3d67761",
-  "requested_from_sha": "b3d677615d9b25ecbfb21ff00f817d639c5a7c6c",
-  "reason": "Isolate Adreno command failures seen in the main menu. Route wind waves through the six original pixel passes verified in run 50661993121, retain the encrypted signed pair, then check guest world entry."
+  "request_id": "force-pixel-8a78e476",
+  "requested_from_sha": "8a78e476a408343275d64e1cf91529e20e5beafb",
+  "reason": "Validate the corrected Android selector against integrated Unity, using the original six-pass shader. Selector preflight 50675920653 verified actual ILSpy branch order. Seal private checkpoint and test guest world entry."
 }
