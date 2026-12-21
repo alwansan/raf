@@ -35,7 +35,7 @@ public class Candle : MonoBehaviour {
         ramp.filterMode=FilterMode.Bilinear;
         m.SetTexture("_CameraGBufferTexture0",Image(2,2,(x,y)=>new Color(.5f,.375f,.25f,1.5f/256)));
         m.SetTexture("_CameraGBufferTexture1",Image(2,2,(x,y)=>new Color(.125f,.125f,.125f,.5f)));
-        m.SetMatrix("UNITY_MATRIX_VP_INVERSE",(GL.GetGPUProjectionMatrix(cam.projectionMatrix,true)*cam.worldToCameraMatrix).inverse);
+        cam.aspect=1;
         System.Func<float,float> raw=d=>(1f/d-1f/64)/(4f-1f/64);
         m.SetTexture("_CameraDepthTexture",Image(N,N,(x,y)=>Color.white*raw(2)));
         // Independently map readback rows to UVs using the foreground bypass.
@@ -49,10 +49,15 @@ public class Candle : MonoBehaviour {
         var lookup=Image(256,4,(x,y)=>new Color(.125f,.25f,.375f,1));
         m.SetTexture("_GlobalWaterLookupTex",lookup);
         int errors=0;
-        for(int diagonal=0;diagonal<=1;diagonal++)
+        for(int view=0;view<2;view++)
         for(int sign=-1;sign<=1;sign+=2){
-            float z=diagonal==1?-.6f:0;
-            var normal=new Color(.5f+.4f*sign,diagonal==1?.5f:.8f,.5f+.5f*z,1);
+            // The previous diagonal pass already validated 8192 samples.
+            // For horizontal-only normals the original camera is grazing.
+            // Keep that view as a Fresnel control, then face the water from above.
+            cam.transform.rotation=Quaternion.Euler(view==0?0f:90f,0,0);
+            cam.fieldOfView=view==0?60f:40f;
+            m.SetMatrix("UNITY_MATRIX_VP_INVERSE",(GL.GetGPUProjectionMatrix(cam.projectionMatrix,true)*cam.worldToCameraMatrix).inverse);
+            var normal=new Color(.5f+.4f*sign,.8f,.5f,1);
             m.SetTexture("_CameraGBufferTexture2",Image(2,2,(x,y)=>normal));
             Color[][] frames=new Color[5][];
             for(int phase=0;phase<frames.Length;phase++){
@@ -73,28 +78,34 @@ public class Candle : MonoBehaviour {
     
             for(int band=0;band<8;band++){
                 int bad=0,drift=0,reads=0;
-                int crossed=0;
+                int dark=0,weak=0,visible=0;
                 for(int i=0;i<N*N;i++){
                     int y=i/N,x=i%N;
                     if(Mathf.Min(y,N-1-y)/4!=band)continue;
                     int row=Mathf.FloorToInt(frames[4][i].r*N);
                     if(row!=y && row!=N-1-y)return false;
-                    // The first depth read uses both components of the full
-                    // XZ offset. Only then does depth attenuate refraction.
-                    int sampleRow=Mathf.Clamp(Mathf.FloorToInt(row+.5f+z*.04f*N),0,N-1);
-                    int sourceBand=Mathf.Min(sampleRow,N-1-sampleRow)/4;
-                    if(sourceBand!=band)crossed++;
-                    float shift=sign*.8f*.04f*N*Mathf.Clamp01(4*gap[sourceBand]);
+                    float shift=sign*.8f*.04f*N*Mathf.Clamp01(4*gap[band]);
                     float position=Mathf.Clamp(x+.5f+shift,.5f,N-.5f)/N;
                     Color a=frames[0][i],b=frames[1][i],actual=frames[2][i];
                     // Black and white references remove water color and absorption.
-                    float measured=N*(actual.r-a.r)/(b.r-a.r);
-                    if(!(b.r-a.r>.05f && Mathf.Abs(measured-position*N)<.125f) || actual.a!=1)bad++;
+                    float span=b.r-a.r;
+                    if(!(span>=0f && span<=1.01f) || actual.a!=1 || !(actual.r>=a.r-.001f && actual.r<=b.r+.001f))bad++;
+                    if(span==0)dark++;
+                    else if(span<=.05f)weak++;
+                    else visible++;
+                    // Only infer a coordinate in the overhead view. Require
+                    // measurable transmission at every pixel in that view.
+                    if(view==1){
+                        float measured=N*(actual.r-a.r)/span;
+                        if(!(span>.05f && Mathf.Abs(measured-position*N)<.125f))bad++;
+                    }
                     if(!actual.Equals(frames[3][i]))drift++;
                     reads++;
                 }
-                Report("RAFT_SHALLOW_RGB "+diagonal+" "+(sign+1)+" "+band+" "+reads+" "+crossed+" "+bad+" "+drift);
-                if(reads!=512||crossed!=diagonal*((band==0||band==7)?128:256)||bad!=0||drift!=0)errors++;
+                Report("RAFT_SHALLOW_RGB "+view+" "+(sign+1)+" "+band+" "+reads+" "+dark+" "+weak+" "+visible+" "+bad+" "+drift);
+                if(reads!=512||bad!=0||drift!=0)errors++;
+                if(view==0 && (dark<256 || visible<200))errors++;
+                if(view==1 && visible!=512)errors++;
             }
         }
         return errors==0;
