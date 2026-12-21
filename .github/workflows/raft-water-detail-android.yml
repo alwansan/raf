@@ -34,7 +34,7 @@ jobs:
             scripts
             tools
             qa/candle-android
-            qa/pixel-fft-android
+            qa/water-detail
             qa/native-touch
       - run: |
           python3 -m pip install UnityPy==1.25.4 PyYAML dnfile
