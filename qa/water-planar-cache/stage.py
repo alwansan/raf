@@ -14,16 +14,23 @@ cache = root / 'RenderTexturesCache.cs'
 source = cache.read_text()
 code = executable_only(source)
 counts = (code.count('class RenderTexturesUpdater'), code.count('RenderTexturesUpdater.EnsureInstance();'),
-          code.count('Utilities.Destroy('), code.count('OnApplicationQuit('))
+          code.count('.Destroy()'), code.count('OnApplicationQuit('))
 print('RAFT_PLANAR_CACHE_SHAPE', *counts, flush=True)
-# ILSpy includes the nested lifetime updater. Preserve its frame and quit
-# callbacks and all cache operations. Only the external destroy helper is
-# substituted in this disposable player, including its quit cleanup call.
+# Pinned MethodDef 17701 has ExtensionAttribute and forwards its only
+# argument directly to UnityEngine.Object.Destroy. Keep the cache verbatim.
 if counts != (1, 1, 3, 1):
     raise ValueError('cache owner contract changed')
-cache.write_text(source.replace('Utilities.Destroy(', 'UnityEngine.Object.Destroy('))
+if code.count('.Destroy(') != 3:
+    raise ValueError('unexpected cleanup overload')
 Path(dst).write_text("""using UnityEngine;
 using UltimateWater.Internal;
+namespace UltimateWater.Internal {
+    internal static class FixtureCleanup {
+        internal static void Destroy(this UnityEngine.Object target) {
+            UnityEngine.Object.Destroy(target);
+        }
+    }
+}
 internal class Allocator {
     class Target { public RenderTexture Texture; }
     Target _CurrentTarget;
