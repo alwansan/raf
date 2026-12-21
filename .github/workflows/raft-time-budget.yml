@@ -15,6 +15,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts
+            clients/GT/sessions/20261129-top-material-engine-context
+            android-port/Editor
+            android-port/Experiments/GT/Editor
             qa/runner-memory
             .github/workflows
       - run: |
