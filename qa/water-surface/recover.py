@@ -54,6 +54,58 @@ def keys(parsed,record):
     return frozenset(parsed['m_KeywordNames'][i] for i in record['original_variant_metadata']['m_KeywordIndices'])
 
 
+def assemble(parsed,passes,pairs,programs,grabs,private):
+    """Reinsert named GrabPasses; derive the exact Cartesian product per pass."""
+    from itertools import product
+    layout,_=shaderlab_layout(parsed,passes,expected_property_count=len(parsed['m_PropInfo']['m_Props']),
+                              allow_out_of_range_defaults=True)
+    subs=layout.split('SubShader {')
+    assert len(subs)==len(grabs)+1
+    for i,grab in enumerate(grabs,1):
+        if grab:
+            assert '\nPass {' in subs[i]
+            subs[i]=subs[i].replace('\nPass {','\nGrabPass { "'+grab+'" }\nPass {',1)
+    pieces='SubShader {'.join(subs).split('// Original stage programs attach here')
+    assert len(pieces)==len(passes)+1
+    text=pieces[0]
+    routes=[]
+    for row,tail in zip(passes,pieces[1:]):
+        items={}
+        for pair,body in zip(pairs,programs,strict=True):
+            if (pair['subshader'],pair['pass'])!=(row['subshader'],row['pass']):
+                continue
+            enabled=keys(parsed,pair['vs'])
+            assert enabled not in items
+            items[enabled]=body
+        fixed=set.intersection(*(set(x) for x in items))
+        varying=set.union(*(set(x) for x in items))-fixed
+        axes=[]
+        for axis in [('_PROJECTION_GRID_OFF','_PROJECTION_GRID'),('_WATER_FRONT','_WATER_BACK'),
+                     ('DIRECTIONAL','DIRECTIONAL_COOKIE','POINT','POINT_COOKIE','SPOT'),
+                     ('SHADOWS_DEPTH','SHADOWS_CUBE')]:
+            if varying.intersection(axis):
+                assert set(axis)<=varying
+                varying.difference_update(axis)
+                axes.append(axis)
+        assert varying<={'VERTEXLIGHT_ON','LIGHTPROBE_SH','UNITY_HDR_ON'}
+        axes.extend(('__',k) for k in sorted(varying))
+        expected={frozenset(fixed.union(values)-{'__'}) for values in product(*axes)}
+        assert expected==set(items)
+        lines=['HLSLPROGRAM','#pragma target 5.0','#pragma vertex gt_vs_main','#pragma fragment gt_fs_main']
+        lines.extend('#pragma multi_compile '+' '.join(axis) for axis in axes)
+        switches=sorted(set.union(*(set(x) for x in items))-fixed)
+        routes.append([])
+        for enabled,body in items.items():
+            routes[-1].append(sorted(enabled-fixed))
+            cond=' && '.join(('' if k in enabled else '!')+'defined('+k+')' for k in switches) or '1'
+            lines.extend(['#if '+cond,body,'#endif'])
+        text+='\n'.join(lines+['ENDHLSL'])+tail
+    assert text.count('GrabPass {')==sum(bool(g) for g in grabs)
+    verify_entrypoints(text,private,routes=routes)
+    (private/'Surface.shader').write_text(text)
+    print('RAFT_SURFACE_LAYOUT',len(passes),sum(map(len,routes)),sha256(text.encode()).hexdigest())
+
+
 def recover(owner,private,target):
     digest,topology,grabs=TARGETS[target]
     assert fingerprint(owner)==PINS['Raft_Data/sharedassets0.assets']
@@ -101,6 +153,7 @@ def recover(owner,private,target):
                         '#pragma fragment gt_fs_main',program,'ENDHLSL']) for program in programs]
     verify_entrypoints('\n'.join(blocks)+'\n',private,routes=[[[]] for _ in programs])
     print('RAFT_SURFACE_PROGRAMS_VERIFIED',target,len(programs),len(named))
+    assemble(parsed,passes,pairs,programs,grabs,private)
 
 
 if __name__=='__main__':
