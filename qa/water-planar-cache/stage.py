@@ -18,9 +18,11 @@ counts = (code.count('class RenderTexturesUpdater'), code.count('RenderTexturesU
 print('RAFT_PLANAR_CACHE_SHAPE', *counts, flush=True)
 # Pinned MethodDef 17701 has ExtensionAttribute and forwards its only
 # argument directly to UnityEngine.Object.Destroy. Keep the cache verbatim.
-if counts != (1, 1, 3, 1):
+# Update and Release each call MethodDef 17702 once. OnApplicationQuit
+# delegates to Release (0x060048DB), not a third direct destruction.
+if counts != (1, 1, 2, 1):
     raise ValueError('cache owner contract changed')
-if code.count('.Destroy(') != 3:
+if code.count('.Destroy(') != 2:
     raise ValueError('unexpected cleanup overload')
 Path(dst).write_text("""using UnityEngine;
 using UltimateWater.Internal;
