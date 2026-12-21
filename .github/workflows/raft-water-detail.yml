@@ -25,6 +25,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /Raft/Raft_Data/resources.assets/
+            /Raft/Raft_Data/sharedassets0.assets/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,9 +36,12 @@ jobs:
           bash scripts/ci_native_graphics_tools.sh
           python3 -m pip install UnityPy==1.25.4 PyYAML dnfile
           cat original/Raft/Raft_Data/resources.assets/part-* > "$RUNNER_TEMP/resources.assets"
+          cat original/Raft/Raft_Data/sharedassets0.assets/part-* > "$RUNNER_TEMP/sharedassets0.assets"
           failed=0
-          for id in 859 872 869; do
+          for id in 859 872 869 857 860 881 882 892 897 898 2413 2418 2423 2425 2431 2435 2437 2446 2449 2450; do
+            owner=resources.assets
+            if (( id > 2000 )); then owner=sharedassets0.assets; fi
             echo "RAFT_DETAIL_BEGIN $id"
-            PYTHONPATH=. python3 -B qa/water-detail/recover.py "$RUNNER_TEMP/resources.assets" "$RUNNER_TEMP/detail-$id" "$id" || failed=1
+            PYTHONPATH=. python3 -B qa/water-detail/recover.py "$RUNNER_TEMP/$owner" "$RUNNER_TEMP/detail-$id" "$id" || failed=1
           done
           exit "$failed"
