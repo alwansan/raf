@@ -38,7 +38,11 @@ public class Candle : MonoBehaviour {
         var tint=new Color(.5f,1,.25f,.5f);
         System.Func<int,Color> texel=x=>new Color(.75f,.25f,.5f,(x/16)*.25f);
         m.SetTexture("_MainTex",Image(N,N,(x,y)=>texel(x)));
-        m.SetVector("_Tint",tint);
+        int tintIndex=shader.FindPropertyIndex("_Tint");
+        if(tintIndex<0||shader.GetPropertyType(tintIndex)!=ShaderPropertyType.Color)return false;
+        m.SetColor("_Tint",tint);
+        var linear=tint.linear;
+        linear.a=tint.a;
         var behind=new Material(shader);
         var opaque=new Color(.125f,.875f,.5f,1);
         behind.SetTexture("_MainTex",Image(2,2,(x,y)=>opaque));
@@ -46,12 +50,16 @@ public class Candle : MonoBehaviour {
         behind.SetFloat("_Intensity",1);
         Color[] first=null;
         int errors=0;
-        for(int phase=0;phase<6;phase++){
+        // Material color properties are authored in sRGB. A vector override
+        // supplies raw shader values, independent of material color conversion.
+        var raw=new MaterialPropertyBlock();
+        raw.SetVector("_Tint",tint);
+        for(int phase=0;phase<7;phase++){
             float strength=phase==1?0:phase==2?.5f:1;
             m.SetFloat("_Intensity",strength);
             using(var cmd=new CommandBuffer()){
                 cmd.ClearRenderTarget(true,true,background);
-                cmd.DrawMesh(quad,Matrix4x4.Translate(Vector3.forward*2),m,0,0);
+                cmd.DrawMesh(quad,Matrix4x4.Translate(Vector3.forward*2),m,0,0,phase==6?raw:null);
                 if(phase==3||phase==4)cmd.DrawMesh(quad,Matrix4x4.Translate(Vector3.forward*(phase==3?3:1)),behind,0,0);
                 cam.AddCommandBuffer(CameraEvent.AfterEverything,cmd);
                 try{cam.Render();}finally{cam.RemoveCommandBuffer(CameraEvent.AfterEverything,cmd);}
@@ -61,9 +69,12 @@ public class Candle : MonoBehaviour {
             RenderTexture.active=null;
             var pixels=reader.GetPixels();
             if(phase==0)first=pixels;
-            int bad=0,alpha=0,drift=0;
+            int bad=0,alpha=0,drift=0,alternate=0;
             for(int i=0;i<pixels.Length;i++){
-                Color source=texel(i%N)*tint*strength;
+                Color source=texel(i%N)*(phase==6?tint:linear)*strength;
+                Color other=texel(i%N)*(phase==6?linear:tint)*strength;
+                Vector4 difference=pixels[i]-Color.Lerp(background,other,other.a);
+                if(difference.sqrMagnitude>1e-6f)alternate++;
                 Color expected=phase==4?opaque:Color.Lerp(background,source,source.a);
                 Color d=pixels[i]-expected;
                 if(!(d.r*d.r+d.g*d.g+d.b*d.b<1e-6f))bad++;
@@ -71,6 +82,8 @@ public class Candle : MonoBehaviour {
                 if((phase==3||phase==5)&&!pixels[i].Equals(first[i]))drift++;
             }
             Report("RAFT_OVERLAY_RGB "+phase+" "+pixels.Length+" "+bad+" "+alpha+" "+drift);
+            Report("RAFT_OVERLAY_STAGE alternate "+phase+" "+alternate);
+            if(phase!=4 && alternate!=(phase==1?0:3072))errors++;
             errors+=bad+alpha+drift;
         }
         return errors==0;

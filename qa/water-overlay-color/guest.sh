@@ -39,10 +39,10 @@ for attempt in 1 2; do
     if grep -qx 'RAFT_OVERLAY_PASS vulkan linear' "$root/markers"; then
         awk '
         $1=="RAFT_OVERLAY_RGB" {
-            if(NF!=6 || $2!~/^[0-5]$/ || $3!=4096 || $4!="0" || $5!="0" || $6!="0") bad=1
+            if(NF!=6 || $2!~/^[0-6]$/ || $3!=4096 || $4!="0" || $5!="0" || $6!="0") bad=1
             seen[$2]=1
         }
-        END {for(i=0;i<6;i++)if(!(i in seen))bad=1;exit bad+0}
+        END {for(i=0;i<7;i++)if(!(i in seen))bad=1;exit bad+0}
         ' "$root/markers" || { echo RAFT_OVERLAY_INVALID_READBACK; exit 1; }
         exit 0
     fi
