@@ -1,7 +1,10 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 public class Candle : MonoBehaviour {
-    void Report(string msg){
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Boot(){Report("RAFT_DISTORT_STAGE engine");}
+    void Awake(){Report("RAFT_DISTORT_STAGE awake");}
+    static void Report(string msg){
         Debug.Log(msg);
         try { System.IO.File.AppendAllText(System.IO.Path.Combine(Application.persistentDataPath,"distort.txt"),msg+"\n"); }
         catch(System.IO.IOException){} catch(System.UnauthorizedAccessException){}
@@ -44,6 +47,7 @@ public class Candle : MonoBehaviour {
             map.wrapMode=TextureWrapMode.Repeat;
             m.SetTexture("_DistortionTex",map);
             m.SetFloat("_DistortionIntensity",strength);
+            Report("RAFT_DISTORT_STAGE draw "+phase);
             Graphics.Blit(ramp,output,m,2);
             RenderTexture.active=output;
             reader.ReadPixels(new Rect(0,0,N,N),0,0);
