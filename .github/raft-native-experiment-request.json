@@ -1,5 +1,5 @@
 {
-  "request_id": "adreno-pixel-3342aec8",
-  "requested_from_sha": "3342aec89c50e91b5a0f1596659c356b75f45ffa",
-  "reason": "Owner requested integrated testing after selector and Ubuntu dependency fixes. Verify six-pass pixel FFT, preserve a private encrypted phone trial, and exercise guest world entry."
+  "request_id": "adreno-pixel-water-budget-0e67893f",
+  "requested_from_sha": "0e67893f20f95ea913f6bbe7b54c31e92a7a087d",
+  "reason": "Private follow-up to six-hour cancellation 50735013592. Verified three-core quota and bounded metadata reads in 50790900320, installer in 50790793709. Use 22 water programs, six-pass pixel FFT, sealed owner checkpoint and world checks."
 }
