@@ -37,7 +37,7 @@ for attempt in 1 2; do
     awk '!seen[$0]++' "$root/markers"
     if grep -q '^RAFT_EXCLUDE_FAIL' "$root/markers"; then exit 1; fi
     if grep -qx 'RAFT_EXCLUDE_PASS vulkan linear' "$root/markers"; then
-        for phase in 1 2 3 4 5 6 7 8; do grep -Eq "^RAFT_EXCLUDE_RGB $phase [0-9]+ [0-9]+ [0-9]+ 0$" "$root/markers"; done
+        awk -f qa/depth-exclusion/verify.awk "$root/markers" || { echo RAFT_EXCLUDE_INVALID_READBACK; exit 1; }
         exit 0
     fi
     adb logcat -d -b crash -v raw > "$root/crash.log"

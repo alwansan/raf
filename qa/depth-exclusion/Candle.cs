@@ -47,7 +47,7 @@ public class Candle : MonoBehaviour
         if(id==862){
             m.EnableKeyword("_WAVES_FFT");
             m.SetTexture("_SubtractiveMask",Solid(Color.clear));
-            m.SetVector("_WaterId",new Vector4(2,4,1.5f/256f,0));
+            m.SetVector("_WaterId",new Vector4(8,16,3.5f/256f,0));
         }
         m.SetVector("_WaterTileSizeInv",new Vector4(.0055f,.055f,.0016f,.00055f));
         m.SetFloat("_DetailFadeFactor",2);
@@ -63,13 +63,13 @@ public class Candle : MonoBehaviour
         var baseline=Draw(m,pass);
         int coverage=Changes(clear,baseline);
         if(coverage<=0 || coverage>=N*N)return false;
-        // Water index 1 uses bit 2, period 4. Test matching, unrelated,
+        // Water index 3 uses bit 8, period 16. Test matching, unrelated,
         // combined and wrapped bitsets, out-of-range depths and alpha bypass.
         Color[] tests={
-            new Color(2,-1,2,0),new Color(1,-1,2,0),
-            new Color(3,-1,2,0),new Color(4,-1,2,0),
-            new Color(6,-1,2,0),new Color(2,2,3,0),
-            new Color(2,-2,-1,0),new Color(2,-1,2,1)
+            new Color(8,-1,2,0),new Color(2,-1,2,0),
+            new Color(10,-1,2,0),new Color(16,-1,2,0),
+            new Color(24,-1,2,0),new Color(8,2,3,0),
+            new Color(8,-2,-1,0),new Color(8,-1,2,1)
         };
         bool ok=true;
         for(int i=0;i<tests.Length;i++){
@@ -86,7 +86,7 @@ public class Candle : MonoBehaviour
         return ok;
     }
     void Start() {
-        Debug.Log("RAFT_EXCLUDE_STAGE start");
+        Debug.Log("RAFT_EXCLUDE_STAGE index3");
         try {
             if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan || QualitySettings.activeColorSpace!=ColorSpace.Linear)
                 throw new System.Exception();
