@@ -24,7 +24,7 @@ import copy
 TARGETS = {
     859: ('UltimateWater/Utility/Noise','639434eb95a9f3d3252536cdde4c15b799e99f117a403ad5f894fda816fbb2db',(4,4,0,5)),
     872: ('UltimateWater/Volumes/Front','28395ec186fdc7ff7d4f96c3492a5b3fb6fd006f5ed0a949d98ce7a6009823bb',(2,2,0,4)),
-    869: ('UltimateWater/Underwater/Base IME','8d1cd0c5a51afca401bd29d26d2c0090328f8abd8516dadc6d6553e93f1d90f0',(8,14,0,12)),
+    869: ('UltimateWater/Underwater/Base IME','8d1cd0c5a51afca401bd29d26d2c0090328f8abd8516dadc6d6553e93f1d90f0',(8,14,0,6)),
 }
 
 
@@ -73,7 +73,8 @@ def compose(private, pairs, stage_records, layout, routes, parsed):
 
 
 def recover(owner,private,ident):
-    name,digest,topology=TARGETS[ident]
+    target=ident
+    name,digest,topology=TARGETS[target]
     assert fingerprint(owner)==PINS['Raft_Data/resources.assets']
     obj=UnityPy.load(str(owner)).file.objects[ident]
     assert sha256(obj.get_raw_data()).hexdigest()==digest
@@ -113,7 +114,7 @@ def recover(owner,private,ident):
                     for stage in ('vs','fs')}) for pair in pairs]
     shader=compose(private,materialized,named,layout,routes,parsed)
     (private/'Detail.shader').write_text(shader)
-    print('RAFT_DETAIL_SOURCE',ident,'passes',len(passes),'pairs',len(pairs),'digest',sha256(shader.encode()).hexdigest())
+    print('RAFT_DETAIL_SOURCE',target,'passes',len(passes),'pairs',len(pairs),'digest',sha256(shader.encode()).hexdigest())
 
 
 if __name__=='__main__':
