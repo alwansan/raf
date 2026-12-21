@@ -57,7 +57,14 @@ def keys(parsed,record):
 def assemble(parsed,passes,pairs,programs,grabs,private):
     """Reinsert named GrabPasses; derive the exact Cartesian product per pass."""
     from itertools import product
-    layout,_=shaderlab_layout(parsed,passes,expected_property_count=len(parsed['m_PropInfo']['m_Props']),
+    states=copy.deepcopy(passes)
+    for row in states:
+        # Unity serialized the inherited SubShader LOD again on each ordinary pass.
+        # Emit the exact parent value once; reject any independent override.
+        lod=parsed['m_SubShaders'][row['subshader']]['m_LOD']
+        assert lod in (50,300) and row['original_state']['m_LOD']==lod
+        row['original_state']['m_LOD']=0
+    layout,_=shaderlab_layout(parsed,states,expected_property_count=len(parsed['m_PropInfo']['m_Props']),
                               allow_out_of_range_defaults=True)
     subs=layout.split('SubShader {')
     assert len(subs)==len(grabs)+1
