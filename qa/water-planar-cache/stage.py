@@ -12,12 +12,16 @@ assert expression.count(DEPTH) == 1
 root = Path(dst).parent
 cache = root / 'RenderTexturesCache.cs'
 source = cache.read_text()
-assert source.count('RenderTexturesUpdater.EnsureInstance();') == 1
-assert source.count('Utilities.Destroy(') == 2
-# No scene lifetime updater in this one-frame fixture; leave keying, queue,
-# allocation flags and the original temporary wrapper intact.
-cache.write_text(source.replace('RenderTexturesUpdater.EnsureInstance();',';')
-                 .replace('Utilities.Destroy(', 'UnityEngine.Object.Destroy('))
+code = executable_only(source)
+counts = (code.count('class RenderTexturesUpdater'), code.count('RenderTexturesUpdater.EnsureInstance();'),
+          code.count('Utilities.Destroy('), code.count('OnApplicationQuit('))
+print('RAFT_PLANAR_CACHE_SHAPE', *counts, flush=True)
+# ILSpy includes the nested lifetime updater. Preserve its frame and quit
+# callbacks and all cache operations. Only the external destroy helper is
+# substituted in this disposable player, including its quit cleanup call.
+if counts != (1, 1, 3, 1):
+    raise ValueError('cache owner contract changed')
+cache.write_text(source.replace('Utilities.Destroy(', 'UnityEngine.Object.Destroy('))
 Path(dst).write_text("""using UnityEngine;
 using UltimateWater.Internal;
 internal class Allocator {
