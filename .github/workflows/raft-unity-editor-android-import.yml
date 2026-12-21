@@ -4096,6 +4096,10 @@ jobs:
           py="$RUNNER_TEMP/gt-p03-v2-venv/bin/python"
           PYTHONPATH=. "$py" -B qa/pixel-fft-android/recover.py "$RUNNER_TEMP/gt-native-remaining-original/Raft_Data" "$RUNNER_TEMP/pixel-fft-private"
           "$py" -B -m scripts.raft_pixel_fft_trial shader "$RUNNER_TEMP"
+      - name: Stage original underwater effects only for an opted-in private experiment
+        if: ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && contains(github.event.head_commit.message, '[raft-water-detail]') }}
+        shell: bash
+        run: '"$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.water_detail_trial'
       - name: Discard isolated FFT bundle, translation and private backup
         if: always()
         run: |
