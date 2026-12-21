@@ -46,6 +46,11 @@ public class Candle : MonoBehaviour {
                 if(!targets[j].Create()||targets[j].format!=(j==0?displacement:normals))return false;
                 ids[j]=new RenderTargetIdentifier(targets[j]);
             }
+            var expanded=new RenderTexture(N,N,0,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
+            if(!expanded.Create()||expanded.format!=RenderTextureFormat.ARGBFloat)return false;
+            bool half=normals==RenderTextureFormat.RGHalf;
+            var native=new Texture2D(N,N,half?TextureFormat.RGHalf:TextureFormat.RGFloat,false,true);
+            if(native.graphicsFormat!=targets[1].graphicsFormat)return false;
             Report("RAFT_DYNTARGET_STAGE route "+route);
             var background=new Color(.125f,.25f,.375f,.5f);
             System.Func<int,int,float> wave=(x,y)=>
@@ -76,6 +81,34 @@ public class Candle : MonoBehaviour {
                     reader.ReadPixels(new Rect(0,0,N,N),0,0);
                     RenderTexture.active=null;
                     var pixels=reader.GetPixels();
+                    if(j==1){
+                        // Read the two stored components without CPU RG-to-RGBA conversion.
+                        RenderTexture.active=targets[1];
+                        native.ReadPixels(new Rect(0,0,N,N),0,0,false);
+                        RenderTexture.active=null;
+                        byte[] data=native.GetRawTextureData();
+                        int stride=half?2:4;
+                        if(data.Length!=N*N*2*stride)return false;
+                        System.Func<int,float> channel=k=>half?
+                            Mathf.HalfToFloat(System.BitConverter.ToUInt16(data,k*stride)):
+                            System.BitConverter.ToSingle(data,k*stride);
+                        // GPU sampling supplies the missing blue and alpha components.
+                        Graphics.Blit(targets[1],expanded);
+                        RenderTexture.active=expanded;
+                        reader.ReadPixels(new Rect(0,0,N,N),0,0);
+                        RenderTexture.active=null;
+                        var sampled=reader.GetPixels();
+                        int directRG=0,directBA=0,disagree=0;
+                        for(int i=0;i<pixels.Length;i++){
+                            float r=channel(2*i),g=channel(2*i+1);
+                            if(pixels[i].r!=r||pixels[i].g!=g)directRG++;
+                            if(pixels[i].b!=0||pixels[i].a!=1)directBA++;
+                            if(!(Mathf.Abs(sampled[i].r-r)<.001f&&Mathf.Abs(sampled[i].g-g)<.001f))disagree++;
+                            pixels[i]=new Color(r,g,sampled[i].b,sampled[i].a);
+                        }
+                        Report("RAFT_DYNTARGET_STAGE read "+(7*route+phase)+" "+directRG+" "+directBA+" "+disagree);
+                        bad+=disagree;
+                    }
                     if(phase==0)first[j]=pixels;
                     int mismatch=0,flipped=0;
                     for(int i=0;i<pixels.Length;i++){
@@ -99,12 +132,14 @@ public class Candle : MonoBehaviour {
                         if(j==1&&(pixels[i].b!=0||pixels[i].a!=1))leaks++;
                         if(phase==6&&!pixels[i].Equals(first[j][i]))drift++;
                     }
-                    Report("RAFT_DYNTARGET_STAGE target "+phase+" "+j+" "+mismatch+" "+flipped);
+                    Report("RAFT_DYNTARGET_STAGE target "+(7*route+phase)+" "+j+" "+mismatch+" "+flipped);
                     bad+=mismatch;
                 }
                 Report("RAFT_DYNTARGET_RGB "+(7*route+phase)+" "+(2*N*N)+" "+bad+" "+leaks+" "+drift);
                 errors+=bad+leaks+drift;
             }
+            expanded.Release();
+            Destroy(native);
             foreach(var target in targets)target.Release();
         }
         return errors==0;
