@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 public class Candle : MonoBehaviour
 {
     const int N=96;
+    string stage="init";
     Camera cam;
     Mesh mesh;
     RenderTexture rt;
@@ -17,6 +18,8 @@ public class Candle : MonoBehaviour
         // WaterMaterials.OnWaterRender: (offset.x, water.y, offset.y, UniformWaterScale).
         var properties=new MaterialPropertyBlock();
         properties.SetVector("_SurfaceOffset",new Vector4(0,0,0,uniformWaterScale));
+        // WaterMaterials.CreateMaterials / OnWaterIdChanged, water index 1.
+        properties.SetVector("_WaterId",new Vector4(2,4,1.5f/256f,0));
         using(var commands=new CommandBuffer()) {
             Matrix4x4 vp=cam.projectionMatrix*cam.worldToCameraMatrix;
             properties.SetMatrix("_WaterProjectorVP",vp);
@@ -38,12 +41,13 @@ public class Candle : MonoBehaviour
         int count=0;
         for(int i=0;i<a.Length;i++) {
             Vector3 d=new Vector3(a[i].r-b[i].r,a[i].g-b[i].g,a[i].b-b[i].b);
-            if(float.IsNaN(d.sqrMagnitude)||float.IsInfinity(d.sqrMagnitude))throw new System.Exception();
+            if(float.IsNaN(d.sqrMagnitude)||float.IsInfinity(d.sqrMagnitude))throw new System.ArithmeticException();
             if(d.sqrMagnitude>1e-8f) count++;
         }
         return count;
     }
     bool Test(int id) {
+        stage="load";
         var shader=Resources.Load<Shader>("D"+id);
         if(!shader || !shader.isSupported) {Debug.Log("RAFT_SURFCOLOR_FAIL shader "+id);return false;}
         var m=new Material(shader);
@@ -57,6 +61,7 @@ public class Candle : MonoBehaviour
         m.SetFloat("_Cull",0);
         // Keep the serialized tile inverses and detail fade. At this distance
         // none of the four displacement bands should be faded out.
+        stage="bindings";
         var zero=Solid(Color.clear);
         var normal=Solid(new Color(.5f,.5f,1,1));
         foreach(string suffix in new[]{"","1","2","3"}){
@@ -67,23 +72,37 @@ public class Candle : MonoBehaviour
         m.SetTexture("_FoamMap",zero);
         m.SetTexture("_FoamNormalMap",normal);
         m.SetTexture("_FoamTex",zero);
-        m.SetTexture("_WaterlessDepthTexture",SystemInfo.usesReversedZBuffer?zero:Texture2D.whiteTexture);
+        // Supply valid finite background depth at ten world units.
+        float near=cam.nearClipPlane,far=cam.farClipPlane;
+        float depth=(1f-near/10f)/(1f-near/far);
+        if(SystemInfo.usesReversedZBuffer)depth=1f-depth;
+        m.SetTexture("_WaterlessDepthTexture",Solid(new Color(depth,depth,depth,1)));
         m.SetColor("_ReflectionColor",Color.white);
         m.SetFloat("_SrcBlend",1);
         m.SetFloat("_DstBlend",0);
         m.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
         m.SetTexture("_RefractionTex",Texture2D.blackTexture);
+        stage="clear";
         cam.Render();
         RenderTexture.active=rt;
         reader.ReadPixels(new Rect(0,0,N,N),0,0);
         RenderTexture.active=null;
         var clear=reader.GetPixels();
+        stage="baseline";
         var baseline=Draw(m,pass);
+        int invalid=0;
+        foreach(Color pixel in baseline){
+            float total=pixel.r+pixel.g+pixel.b+pixel.a;
+            if(float.IsInfinity(total)||float.IsNaN(total))invalid++;
+        }
+        Debug.Log("RAFT_SURFCOLOR_RGB 2408 5 "+invalid);
+        if(invalid!=0)return false;
         int coverage=Changes(clear,baseline);
         Debug.Log("RAFT_SURFCOLOR_RGB "+id+" 4 "+coverage);
         bool ok=coverage>0 && coverage<N*N;
         int index=0;
         foreach(string input in new[]{"_RefractionTex","_PlanarReflectionTex"}){
+            stage=index==0?"refraction":"reflection";
             m.SetTexture(input,Solid(new Color(.85f,.35f,.15f,1)));
             var active=Draw(m,pass);
             int response=Changes(baseline,active);
@@ -105,7 +124,8 @@ public class Candle : MonoBehaviour
             cam=new GameObject("Offscreen").AddComponent<Camera>();
             cam.enabled=false;cam.cullingMask=0;cam.targetTexture=rt;
             cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.25f,.5f,.75f,1);
-            cam.orthographic=true;cam.orthographicSize=1.6f;cam.aspect=1;
+            cam.orthographic=false;cam.fieldOfView=60;cam.aspect=1;
+            cam.nearClipPlane=.1f;cam.farClipPlane=100f;
             cam.transform.position=new Vector3(0,2,-2);cam.transform.LookAt(Vector3.zero);
             mesh=new Mesh();
             mesh.vertices=new[]{new Vector3(-.8f,0,-.8f),new Vector3(-.8f,0,.8f),new Vector3(.8f,0,.8f),new Vector3(.8f,0,-.8f)};
@@ -113,6 +133,8 @@ public class Candle : MonoBehaviour
             mesh.triangles=new[]{0,1,2,0,2,3};mesh.RecalculateNormals();mesh.RecalculateBounds();
             bool both=Test(2408);
             Debug.Log(both?"RAFT_SURFCOLOR_PASS vulkan linear":"RAFT_SURFCOLOR_FAIL response");
-        } catch(System.Exception){Debug.Log("RAFT_SURFCOLOR_FAIL setup");}
+        } catch(System.Exception e){
+            Debug.Log("RAFT_SURFCOLOR_FAIL "+stage+" "+e.GetType().Name.ToLowerInvariant());
+        }
     }
 }
