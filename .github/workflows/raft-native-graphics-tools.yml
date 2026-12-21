@@ -1,0 +1,36 @@
+name: Raft Ubuntu graphics toolchain smoke test
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: ['scripts/ci_native_graphics_tools.sh', '.github/workflows/raft-native-graphics-tools.yml']
+permissions:
+  contents: read
+jobs:
+  graphics-tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ci_native_graphics_tools.sh
+            /tests/test_native_depth_pristine_source.py
+            /.github/workflows/raft-unity-editor-android-import.yml
+      - name: Verify Ubuntu tooling without Unity or game assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci_native_graphics_tools.sh
+          python3 -m unittest discover -s tests -p test_native_depth_pristine_source.py -v
+          cd "$RUNNER_TEMP"
+          printf '%s\n' '#version 450' 'layout(local_size_x=1) in;' 'void main() {}' > check.comp
+          glslangValidator -V check.comp -o check.spv
+          spirv-val check.spv
+          spirv-cross check.spv --hlsl --shader-model 50 > check.hlsl
+          test -s check.hlsl
+          printf '%s\n' '#include <vulkan/vulkan.h>' 'int main(){uint32_t v=0;return vkEnumerateInstanceVersion(&v)!=VK_SUCCESS;}' > check.cpp
+          g++ -std=c++17 check.cpp -lvulkan -o check
+          ./check
+          echo RAFT_GRAPHICS_SMOKE_PASS
