@@ -13,9 +13,12 @@ public class Candle : MonoBehaviour
         t.SetPixels(new[]{v,v,v,v}); t.Apply(false,true);
         return t;
     }
-    Color[] Draw(Material mat,int pass) {
+    Color[] Draw(Material mat,int pass,float uniformWaterScale=1f) {
+        // WaterMaterials.OnWaterRender: (offset.x, water.y, offset.y, UniformWaterScale).
+        var properties=new MaterialPropertyBlock();
+        properties.SetVector("_SurfaceOffset",new Vector4(0,0,0,uniformWaterScale));
         using(var commands=new CommandBuffer()) {
-            commands.DrawMesh(mesh,Matrix4x4.identity,mat,0,pass);
+            commands.DrawMesh(mesh,Matrix4x4.identity,mat,0,pass,properties);
             cam.AddCommandBuffer(CameraEvent.AfterEverything,commands);
             try { cam.Render(); }
             finally { cam.RemoveCommandBuffer(CameraEvent.AfterEverything,commands); }
@@ -47,22 +50,29 @@ public class Candle : MonoBehaviour
         m.EnableKeyword("_WATER_OVERLAYS");
         m.EnableKeyword("_WAVES_FFT");
         m.SetFloat("_Cull",0);
-        m.SetFloat("_DetailFadeFactor",.01f);
-        m.SetVector("_WaterTileSizeInv",Vector4.one);
-        m.SetVector("_SurfaceOffset",Vector4.zero);
+        // Keep the serialized tile inverses and detail fade. At this distance
+        // none of the four displacement bands should be faded out.
         var zero=Solid(Color.clear);
         var shift=Solid(new Color(.22f,.12f,.14f,0));
         string[] maps={"_GlobalDisplacementMap","_GlobalDisplacementMap1","_GlobalDisplacementMap2","_GlobalDisplacementMap3"};
         foreach(string map in maps)m.SetTexture(map,zero);
+        cam.Render();
+        RenderTexture.active=rt;
+        reader.ReadPixels(new Rect(0,0,N,N),0,0);
+        RenderTexture.active=null;
+        var clear=reader.GetPixels();
         var baseline=Draw(m,pass);
-        bool ok=true;
+        int coverage=Changes(clear,baseline);
+        Debug.Log("RAFT_SURFMOVE_RGB "+id+" 4 "+coverage);
+        bool ok=coverage>0 && coverage<N*N;
         for(int i=0;i<4;i++){
             m.SetTexture(maps[i],shift);
+            int muted=Changes(baseline,Draw(m,pass,0f));
             int moved=Changes(baseline,Draw(m,pass));
             m.SetTexture(maps[i],zero);
             int drift=Changes(baseline,Draw(m,pass));
-            Debug.Log("RAFT_SURFMOVE_RGB "+id+" "+i+" "+moved+" "+drift);
-            ok &= moved>0 && drift==0;
+            Debug.Log("RAFT_SURFMOVE_RGB "+id+" "+i+" "+moved+" "+drift+" "+muted);
+            ok &= moved>0 && drift==0 && muted==0;
         }
         return ok;
     }
@@ -74,7 +84,7 @@ public class Candle : MonoBehaviour
             reader=new Texture2D(N,N,TextureFormat.RGBAFloat,false,true);
             cam=new GameObject("Offscreen").AddComponent<Camera>();
             cam.enabled=false;cam.cullingMask=0;cam.targetTexture=rt;
-            cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.123f,.234f,.345f,1);
+            cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.25f,.5f,.75f,1);
             cam.orthographic=true;cam.orthographicSize=1.6f;cam.aspect=1;
             cam.transform.position=new Vector3(0,2,-2);cam.transform.LookAt(Vector3.zero);
             mesh=new Mesh();
