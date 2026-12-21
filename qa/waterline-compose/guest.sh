@@ -6,33 +6,46 @@ timeout 100s adb install tiny/Candle.apk
 pkg=org.raftqa.candle
 component=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$pkg" | tr -d '\r' | tail -1)
 [[ "$component" == "$pkg/"* ]] || { echo RAFT_OVERRIDE_NO_ACTIVITY; exit 1; }
-adb logcat -c
-timeout 60s adb shell am start -W -n "$component" > "$root/launch.log"
-grep -q '^Status: ok' "$root/launch.log" || { echo RAFT_OVERRIDE_LAUNCH_FAIL; exit 1; }
-echo RAFT_OVERRIDE_LAUNCHED
 result="/sdcard/Android/data/$pkg/files/override.txt"
-for i in {1..120}; do
-    adb logcat -d -v raw Unity:I '*:S' > "$root/candle.log"
-    if (( i % 3 == 0 )); then
-        adb shell cat "$result" 2>/dev/null | tr -d '\r' >> "$root/candle.log" || true
+capture(){
+    timeout 15s adb logcat -d -v raw Unity:I '*:S' > "$root/candle.log"
+    timeout 10s adb shell cat "$result" 2>/dev/null | tr -d '\r' >> "$root/candle.log" || true
+    grep -E '^RAFT_OVERRIDE_(PASS|FAIL|RGB|STAGE) [a-z0-9 ]+$' "$root/candle.log" >> "$root/markers" || true
+}
+: > "$root/markers"
+adb logcat -c
+for attempt in 1 2; do
+    timeout 60s adb shell am start -W -n "$component" > "$root/launch.log"
+    grep -q '^Status: ok' "$root/launch.log" || { echo RAFT_OVERRIDE_LAUNCH_FAIL; exit 1; }
+    echo "RAFT_OVERRIDE_LAUNCHED $attempt"
+    for i in {1..120}; do
+        capture
+        if grep -Eq '^RAFT_OVERRIDE_(PASS|FAIL) ' "$root/markers"; then break; fi
+        if (( i % 5 == 0 )) && ! adb shell pidof "$pkg" >/dev/null; then
+            echo RAFT_OVERRIDE_PROCESS_EXIT
+            exit 1
+        fi
+        if (( i % 30 == 0 )); then
+            adb shell dumpsys window windows > "$root/window.log"
+            if grep 'mCurrentFocus' "$root/window.log" | grep -Fq "$pkg"; then echo RAFT_OVERRIDE_FOCUSED; else echo RAFT_OVERRIDE_NO_FOCUS; fi
+            echo "RAFT_OVERRIDE_UNITY_LINES $(wc -l < "$root/candle.log")"
+            if [[ "$attempt" == 1 && "$i" == 60 && ! -s "$root/markers" ]]; then break; fi
+        fi
+        sleep 2
+    done
+    capture
+    awk '!seen[$0]++' "$root/markers"
+    if grep -q '^RAFT_OVERRIDE_FAIL' "$root/markers"; then exit 1; fi
+    if grep -qx 'RAFT_OVERRIDE_PASS vulkan linear' "$root/markers"; then
+        for phase in 1 2 3; do grep -Eq "^RAFT_OVERRIDE_RGB $phase [0-9]+ [0-9]+ [0-9]+ 0$" "$root/markers"; done
+        exit 0
     fi
-    if grep -Eq '^RAFT_OVERRIDE_(PASS|FAIL) ' "$root/candle.log"; then break; fi
-    if (( i % 5 == 0 )) && ! adb shell pidof "$pkg" >/dev/null; then
-        echo RAFT_OVERRIDE_PROCESS_EXIT
-        break
-    fi
-    if (( i % 30 == 0 )); then
-        adb shell dumpsys activity activities > "$root/activity.log"
-        if grep 'mResumedActivity' "$root/activity.log" | grep -Fq "$pkg"; then echo RAFT_OVERRIDE_RESUMED; else echo RAFT_OVERRIDE_NOT_RESUMED; fi
-        if grep -q 'Unity' "$root/candle.log"; then echo RAFT_OVERRIDE_UNITY_LOG; fi
-    fi
-    sleep 2
+    adb logcat -d -b crash -v raw > "$root/crash.log"
+    if grep -Eq 'Fatal signal|FATAL EXCEPTION' "$root/crash.log"; then echo RAFT_OVERRIDE_GUEST_CRASH; exit 1; fi
+    if grep -qi 'exception' "$root/candle.log"; then echo RAFT_OVERRIDE_UNITY_EXCEPTION; exit 1; fi
+    if [[ -s "$root/markers" || "$attempt" == 2 ]]; then break; fi
+    echo RAFT_OVERRIDE_RESTART_BEFORE_ENGINE
+    adb shell am force-stop "$pkg"
 done
-grep -E '^RAFT_OVERRIDE_(PASS|FAIL|RGB|STAGE) [a-z0-9 ]+$' "$root/candle.log" | awk '!seen[$0]++' || true
-if grep -qx 'RAFT_OVERRIDE_PASS vulkan linear' "$root/candle.log"; then exit 0; fi
-if grep -q '^RAFT_OVERRIDE_FAIL' "$root/candle.log"; then exit 1; fi
-adb logcat -d -b crash -v raw > "$root/crash.log"
-if grep -Eq 'Fatal signal|FATAL EXCEPTION' "$root/crash.log"; then echo RAFT_OVERRIDE_GUEST_CRASH; fi
-if grep -qi 'exception' "$root/candle.log"; then echo RAFT_OVERRIDE_UNITY_EXCEPTION; fi
 echo RAFT_OVERRIDE_NO_RESULT
 exit 1

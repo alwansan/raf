@@ -1,7 +1,10 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 public class Candle : MonoBehaviour {
-    void Report(string msg){
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Boot(){Report("RAFT_OVERRIDE_STAGE engine");}
+    void Awake(){Report("RAFT_OVERRIDE_STAGE awake");}
+    static void Report(string msg){
         Debug.Log(msg);
         try { System.IO.File.AppendAllText(System.IO.Path.Combine(Application.persistentDataPath,"override.txt"),msg+"\n"); }
         catch(System.IO.IOException){} catch(System.UnauthorizedAccessException){}
@@ -94,12 +97,14 @@ public class Candle : MonoBehaviour {
                 }
                 cmd.Blit(image,output,m,1);
                 cam.AddCommandBuffer(CameraEvent.AfterEverything,cmd);
+                Report("RAFT_OVERRIDE_STAGE draw "+phase);
                 try{cam.Render();}finally{cam.RemoveCommandBuffer(CameraEvent.AfterEverything,cmd);}
             }
             RenderTexture.active=output;
             reader.ReadPixels(new Rect(0,0,N,N),0,0);
             RenderTexture.active=null;
             frames[phase]=reader.GetPixels();
+            Report("RAFT_OVERRIDE_STAGE read "+phase);
             if(phase==0)continue;
             int bad=0,wet=0,removed=0,added=0,expectedWet=0;
             for(int i=0;i<N*N;i++){
