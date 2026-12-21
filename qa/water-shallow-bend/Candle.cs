@@ -38,22 +38,26 @@ public class Candle : MonoBehaviour {
         m.SetMatrix("UNITY_MATRIX_VP_INVERSE",(GL.GetGPUProjectionMatrix(cam.projectionMatrix,true)*cam.worldToCameraMatrix).inverse);
         System.Func<float,float> raw=d=>(1f/d-1f/64)/(4f-1f/64);
         m.SetTexture("_CameraDepthTexture",Image(N,N,(x,y)=>Color.white*raw(2)));
-        // Constant depth along each scanline avoids cross-band sampling.
+        // Independently map readback rows to UVs using the foreground bypass.
         float[] gap={.03125f,.0625f,.09375f,.125f,.15625f,.1875f,.25f,.5f};
-        m.SetTexture("_WaterlessDepthTexture",Image(N,N,(x,y)=>Color.white*raw(2+gap[Mathf.Min(y,N-1-y)/4])));
+        var depths=Image(N,N,(x,y)=>Color.white*raw(2+gap[Mathf.Min(y,N-1-y)/4]));
+        var foreground=Image(N,N,(x,y)=>Color.white*raw(1));
+        var rows=Image(N,N,(x,y)=>new Color((y+.5f)/N,0,0,1));
         m.SetTexture("_WaterColorTex",Image(2,2,(x,y)=>new Color(.125f,.25f,.375f,1)));
         var props=new MaterialPropertyBlock();
         props.SetFloat("_EdgeBlendFactorInv",64);
         var lookup=Image(256,4,(x,y)=>new Color(.125f,.25f,.375f,1));
         m.SetTexture("_GlobalWaterLookupTex",lookup);
         int errors=0;
+        for(int diagonal=0;diagonal<=1;diagonal++)
         for(int sign=-1;sign<=1;sign+=2){
-            // Encoded normal x = +/-0.8, z = -0.6. The original offset
-            // is 0.04 * normal.x * lookup.a, or 2.048 pixels at this size.
-            m.SetTexture("_CameraGBufferTexture2",Image(2,2,(x,y)=>new Color(.5f+.4f*sign,.5f,.2f,1)));
-            Color[][] frames=new Color[4][];
+            float z=diagonal==1?-.6f:0;
+            var normal=new Color(.5f+.4f*sign,diagonal==1?.5f:.8f,.5f+.5f*z,1);
+            m.SetTexture("_CameraGBufferTexture2",Image(2,2,(x,y)=>normal));
+            Color[][] frames=new Color[5][];
             for(int phase=0;phase<frames.Length;phase++){
-                m.SetTexture("_RefractionTex",phase==0?low:phase==1?high:ramp);
+                m.SetTexture("_WaterlessDepthTexture",phase==4?foreground:depths);
+                m.SetTexture("_RefractionTex",phase==4?rows:phase==0?low:phase==1?high:ramp);
                 using(var cmd=new CommandBuffer()){
                     cmd.SetRenderTarget(output);
                     cmd.ClearRenderTarget(false,true,Color.clear);
@@ -69,10 +73,18 @@ public class Candle : MonoBehaviour {
     
             for(int band=0;band<8;band++){
                 int bad=0,drift=0,reads=0;
-                float shift=sign*.8f*.04f*N*Mathf.Clamp01(4*gap[band]);
+                int crossed=0;
                 for(int i=0;i<N*N;i++){
                     int y=i/N,x=i%N;
                     if(Mathf.Min(y,N-1-y)/4!=band)continue;
+                    int row=Mathf.FloorToInt(frames[4][i].r*N);
+                    if(row!=y && row!=N-1-y)return false;
+                    // The first depth read uses both components of the full
+                    // XZ offset. Only then does depth attenuate refraction.
+                    int sampleRow=Mathf.Clamp(Mathf.FloorToInt(row+.5f+z*.04f*N),0,N-1);
+                    int sourceBand=Mathf.Min(sampleRow,N-1-sampleRow)/4;
+                    if(sourceBand!=band)crossed++;
+                    float shift=sign*.8f*.04f*N*Mathf.Clamp01(4*gap[sourceBand]);
                     float position=Mathf.Clamp(x+.5f+shift,.5f,N-.5f)/N;
                     Color a=frames[0][i],b=frames[1][i],actual=frames[2][i];
                     // Black and white references remove water color and absorption.
@@ -81,8 +93,8 @@ public class Candle : MonoBehaviour {
                     if(!actual.Equals(frames[3][i]))drift++;
                     reads++;
                 }
-                Report("RAFT_SHALLOW_RGB "+(sign+1)+" "+band+" "+reads+" "+bad+" "+drift);
-                if(reads!=512||bad!=0||drift!=0)errors++;
+                Report("RAFT_SHALLOW_RGB "+diagonal+" "+(sign+1)+" "+band+" "+reads+" "+crossed+" "+bad+" "+drift);
+                if(reads!=512||crossed!=diagonal*((band==0||band==7)?128:256)||bad!=0||drift!=0)errors++;
             }
         }
         return errors==0;
