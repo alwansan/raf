@@ -57,6 +57,7 @@ jobs:
           done
           cp qa/candle-android/Build.cs tiny/Assets/Editor/
           cp qa/water-planar-mips/Candle.cs tiny/Assets/
+          cp qa/water-planar-mips/ReadLevel.shader tiny/Assets/Resources/
           echo '{"dependencies":{}}' > tiny/Packages/manifest.json
           echo 'm_EditorVersion: 2021.3.45f2' > tiny/ProjectSettings/ProjectVersion.txt
           PYTHONPATH=. python3 -B qa/water-detail/recover.py owners/sharedassets0.assets "$RUNNER_TEMP/local" 2450

@@ -17,6 +17,9 @@ public class Candle : MonoBehaviour {
         if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan||QualitySettings.activeColorSpace!=ColorSpace.Linear)return false;
         var utility=Resources.Load<Shader>("D2450");
         if(!utility||!utility.isSupported)return false;
+        var lodShader=Resources.Load<Shader>("ReadLevel");
+        if(!lodShader||!lodShader.isSupported)return false;
+        var sampleLevel=new Material(lodShader);
         var mat=new Material(utility);
         if(mat.passCount!=1)return false;
         int errors=0;
@@ -43,15 +46,34 @@ public class Candle : MonoBehaviour {
                 Graphics.Blit(source,output,mat,0);
                 RenderTexture.active=null;
                 RenderTexture.ReleaseTemporary(source);
-                int bad=0,alpha=0,drift=0,reads=0;
+                int bad=0,alpha=0,drift=0,reads=0,disagree=0,cropMismatch=0;
+                Color[] original=null;
                 for(int mip=0;mip<7;mip++){
                     int mw=Mathf.Max(1,w>>mip),mh=Mathf.Max(1,h>>mip);
                     int sx=w/mw,sy=h/mh;
                     var reader=new Texture2D(mw,mh,TextureFormat.RGBAFloat,false,true);
-                    Graphics.SetRenderTarget(output,mip);
-                    reader.ReadPixels(new Rect(0,0,mw,mh),0,0);
-                    RenderTexture.active=null;
+                    // Read only single-level targets for the verdict. Compare the raw copy
+                    // with a separate explicit-LOD shader sample before the legacy control.
+                    var single=RenderTexture.GetTemporary(mw,mh,0,format,RenderTextureReadWrite.Linear);
+                    if(single.useMipMap||single.format!=format)return false;
+                    var rect=new Rect(0,0,mw,mh);
+                    Graphics.CopyTexture(output,0,mip,single,0,0);
+                    RenderTexture.active=single;
+                    reader.ReadPixels(rect,0,0);
                     var pixels=reader.GetPixels();
+                    RenderTexture.active=null;
+                    sampleLevel.SetFloat("_Level",mip);
+                    Graphics.Blit(output,single,sampleLevel,0);
+                    RenderTexture.active=single;
+                    reader.ReadPixels(rect,0,0);
+                    var sampled=reader.GetPixels();
+                    RenderTexture.active=null;
+                    RenderTexture.ReleaseTemporary(single);
+                    if(mip==0)original=pixels;
+                    Graphics.SetRenderTarget(output,mip);
+                    reader.ReadPixels(rect,0,0);
+                    var legacy=reader.GetPixels();
+                    RenderTexture.active=null;
                     Destroy(reader);
                     for(int y=0;y<mh;y++)for(int x=0;x<mw;x++){
                         Color expected=Color.clear;
@@ -59,6 +81,9 @@ public class Candle : MonoBehaviour {
                             expected+=Reference(x*sx+dx,y*sy+dy,w,h,peak);
                         expected/=sx*sy;
                         Color a=pixels[y*mw+x];
+                        Vector4 difference=a-sampled[y*mw+x];
+                        if(!(difference.sqrMagnitude<.000001f))disagree++;
+                        if(!legacy[y*mw+x].Equals(original[y*w+x]))cropMismatch++;
                         float tol=route==0?.002f*(mip+1):.0005f*(mip+1);
                         if(!(Mathf.Abs(a.r-expected.r)<=tol&&Mathf.Abs(a.g-expected.g)<=tol&&Mathf.Abs(a.b-expected.b)<=tol))bad++;
                         if(!(Mathf.Abs(a.a-expected.a)<=tol))alpha++;
@@ -69,7 +94,8 @@ public class Candle : MonoBehaviour {
                     Report("RAFT_PLANARMIP_STAGE mip "+(route*3+step)+" "+mip+" "+bad+" "+alpha);
                 }
                 Report("RAFT_PLANARMIP_RGB "+(route*3+step)+" "+reads+" "+bad+" "+alpha+" "+drift);
-                if(reads!=2731)errors++;
+                Report("RAFT_PLANARMIP_STAGE compare "+(route*3+step)+" "+disagree+" "+cropMismatch);
+                if(reads!=2731||disagree!=0)errors++;
                 errors+=bad+alpha+drift;
                 output.Release();Destroy(output);Destroy(seed);
             }
