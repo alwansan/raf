@@ -132,6 +132,19 @@ class TrialTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'camera'):
             self.step('PLAYABLE',3,12)
 
+    def test_unobserved_open(self):
+        self.assertEqual(self.step('OPEN',0)[-1],1000)
+        rows=[Sample(i,'OPEN',640,300,1280,720,0,0,0) for i in range(3,9)]
+        for change in (dict(x=641),dict(state='NAME'),dict(down=1),dict(down=1,up=1)):
+            self.assertFalse(self.t.missed_open([rows[0]._replace(**change)]+rows[1:]))
+        self.assertFalse(self.t.missed_open(rows[1:]))
+        self.assertTrue(self.t.missed_open(rows))
+        self.assertEqual(self.t.decide(rows,(1280,720)),('swipe',640,300,640,300,2400))
+        self.assertEqual(self.t.edges,1)
+        self.assertFalse(self.t.missed_open([r._replace(seq=r.seq+6) for r in rows]))
+        self.seq=14
+        self.assertEqual(self.step('NAME',1)[0],'swipe')
+
     def test_gameplay_touch(self):
         self.t.phase,self.t.edges,self.t.frames = 'SHOW',3,35
         self.assertIsNone(self.step('PLAYABLE',3,36,x=0))

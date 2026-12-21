@@ -72,6 +72,15 @@ class Trial:
         self.phase = 'OPEN'
         self.edges = self.last = self.frames = 0
         self.typed = self.finished = False
+        self.open_target = None
+
+    def missed_open(self, rows):
+        if self.phase != 'NAME' or self.edges != 1 or not self.open_target or len(rows)<6:
+            return False
+        recent=rows[-6:]
+        return (recent[0].seq > self.last and
+                all(r.state=='OPEN' and r.down==r.up==0 and
+                    (r.x,r.y,r.w,r.h)==self.open_target for r in recent))
 
     def walk(self, b):
         require(self.phase == b.state == 'TURNED' and self.edges == b.up == b.down == 5 and
@@ -88,6 +97,12 @@ class Trial:
         if a.seq <= self.last or a.state != b.state or (a.w,a.h) != (b.w,b.h):
             return None
         require((b.w,b.h) == size, 'display_mismatch')
+        if self.missed_open(rows):
+            # One longer hold only if Unity has seen neither edge. Never
+            # advance the expected edge count or retry world creation.
+            self.open_target=None
+            self.last=b.seq
+            return ('swipe',b.x,b.y,b.x,b.y,2400)
         if b.up < self.edges or b.down != b.up:
             return None
         require(b.up == self.edges, 'unexpected_touch')
@@ -95,10 +110,12 @@ class Trial:
             if (a.x,a.y) != (b.x,b.y):
                 return None
             require(2 <= b.x < b.w-2 and 2 <= b.y < b.h-2, 'tap_bounds')
+            if b.state=='OPEN':
+                self.open_target=(b.x,b.y,b.w,b.h)
             self.phase = dict(OPEN='NAME', NAME='TYPE', CREATE='WORLD')[b.state]
             self.edges += 1
             self.last = b.seq
-            return ('swipe',b.x,b.y,b.x,b.y,260)
+            return ('swipe',b.x,b.y,b.x,b.y,1000)
         if self.phase == 'TYPE' and b.state == 'TYPE':
             self.typed = True
             self.phase = 'CREATE'
@@ -219,13 +236,15 @@ def run():
         b = rows[-1]
         previous = b.seq
         print('NATIVE_TOUCH_OBS',b.seq,b.state,b.down,b.up,b.frames,flush=True)
-        if b.state not in (trial.phase,'FINISH','PLAYABLE'):
+        if b.state not in (trial.phase,'FINISH','PLAYABLE') and not trial.missed_open(rows):
             continue
         require(focused(), 'focus')
         size, frame, crop = screen()
         action = trial.decide(rows,size)
         if not action:
             continue
+        if action[0]=='swipe' and action[-1]==2400:
+            print('NATIVE_TOUCH_OPEN_RETRY stable_samples=6 observed_edges=0',flush=True)
         if action[0] == 'capture':
             captures.append(frame)
             preserve(crop,'world'+str(len(captures)))
