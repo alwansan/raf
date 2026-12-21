@@ -71,8 +71,10 @@ def plan(project,trace,before,candidates):
     need(candidates.keys()==weights.keys(),"landscape_owner_scope")
     expected=Counter()
     writes=[]
+    from scripts.gt_install_original_particle108 import shader_meta_index
+    batch_index = shader_meta_index(project/"Assets")
     for key,(name,raw) in candidates.items():
-        path,_=prior.traced_shader(project/"Assets",trace,key)
+        path,_=prior.traced_shader(project/"Assets",trace,key, batch_index=batch_index)
         old=prior.read_bounded(path,prior.MAX_SHADER)
         need(0<len(raw)<=prior.MAX_SHADER and b"DummyShaderTextExporter" not in raw and
              b"DummyShaderTextExporter" in old and

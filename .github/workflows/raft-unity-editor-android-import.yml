@@ -4493,7 +4493,9 @@ jobs:
           # Run 50512969048 lost runner communication during the Editor step.
           # Match the full-player proof's CPU budget; leave host scheduling
           # capacity for the runner and diagnostics. No OOM was confirmed.
-          dockerCpuLimit: 2
+          # Trial 18 exhausted the hosted six-hour limit during shader compilation.
+          # Reserve one of four cores for runner services on private trials.
+          dockerCpuLimit: ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && 3 || 2 }}
           dockerMemoryLimit: 13g
           customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity
           buildMethod: ${{ ((github.event_name == 'workflow_dispatch' && inputs.build_mode == 'native') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[raft-native-build]'))) && 'RaftAndroid.Editor.AndroidNativeBuild.Build' || 'RaftAndroid.Editor.AndroidNativeBuild.ValidateSdkBindings' }}

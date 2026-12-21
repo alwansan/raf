@@ -72,13 +72,15 @@ def install(assets, trace, candidates, *, batch=False, depth_batch=False):
     if set(candidates) != set(checks):
         raise ValueError('incomplete water trial')
     plan = []
+    from scripts.gt_install_original_particle108 import shader_meta_index
+    batch_index = shader_meta_index(assets)
     for key, (name, count, digest) in checks.items():
         data = candidates[key]
         if (hashlib.sha256(data).hexdigest() != digest
                 or data.count(b'HLSLPROGRAM') != count
                 or exported_shader_identity(data.decode()) != name):
             raise ValueError('water trial provenance mismatch')
-        path, meta = traced_shader(assets, trace, (owner_for(key), key))
+        path, meta = traced_shader(assets, trace, (owner_for(key), key), batch_index=batch_index)
         old = read_bounded(path, MAX_SHADER)
         if (exported_shader_identity(old.decode('utf-8-sig')) != name
                 or b'DummyShaderTextExporter' not in old):

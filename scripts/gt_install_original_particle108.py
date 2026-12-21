@@ -133,7 +133,23 @@ def candidate_bytes(candidate, source_report, unity_report, *, smoke34=False, ca
     return data
 
 
-def traced_shader(assets, trace, source_key):
+def shader_meta_index(assets):
+    """One read-only planning pass per batch. Never reuse across writes."""
+    if not assets.is_dir() or assets.is_symlink():
+        raise ValueError("missing_or_unsafe_exported_particle108_assets")
+    files = list(assets.rglob("*"))
+    if len(files) > 150000 or any(path.is_symlink() for path in files):
+        raise ValueError("unsafe_exported_particle108_asset_tree")
+    index = {}
+    for path in files:
+        if path.is_file() and path.suffix == ".meta":
+            text = read_bounded(path, 8 * 1024 * 1024).decode("utf-8-sig")
+            for value in {x.lower() for x in GUID.findall(text)}:
+                index.setdefault(value, []).append(path)
+    return assets, index
+
+
+def traced_shader(assets, trace, source_key, *, batch_index=None):
     """Resolve a unique same-export source Shader48 pointer to its actual .meta."""
     if (type(trace) is not dict or trace.get("schema_version") != 1
             or type(trace.get("export_instance")) is not str
@@ -152,14 +168,10 @@ def traced_shader(assets, trace, source_key):
             or guid == "0" * 32 or sum(pointer(row["export"])[1] == guid for row in shaders) != 1):
         raise ValueError("invalid_or_aliased_original_particle108_Shader48_GUID")
 
-    if not assets.is_dir() or assets.is_symlink():
-        raise ValueError("missing_or_unsafe_exported_particle108_assets")
-    files = list(assets.rglob("*"))
-    if len(files) > 150000 or any(path.is_symlink() for path in files):
-        raise ValueError("unsafe_exported_particle108_asset_tree")
-    metas = [path for path in files if path.is_file() and path.suffix == ".meta"
-             and guid in {x.lower() for x in GUID.findall(
-                 read_bounded(path, 8 * 1024 * 1024).decode("utf-8-sig"))}]
+    root, index = shader_meta_index(assets) if batch_index is None else batch_index
+    if root != assets:
+        raise ValueError("wrong_shader_index_root")
+    metas = index.get(guid, [])
     if len(metas) != 1 or not metas[0].name.endswith(".shader.meta"):
         raise ValueError("original_particle108_GUID_does_not_identify_one_exported_shader")
     meta = metas[0]

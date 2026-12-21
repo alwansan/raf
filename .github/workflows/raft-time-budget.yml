@@ -1,0 +1,27 @@
+name: Raft private build time budget preflight
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: ['qa/runner-memory/index_test.py', '.github/workflows/raft-time-budget.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            qa/runner-memory
+            .github/workflows
+      - run: |
+          set -euo pipefail
+          python3 -m pip install --user PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0 dnfile==0.18.0
+          python3 -m py_compile scripts/gt_install_original_particle108.py scripts/gt_install_water_sky.py scripts/gt_install_effects.py scripts/gt_install_surfaces.py scripts/gt_install_lit.py scripts/gt_install_landscape.py scripts/water_detail_trial.py
+          PYTHONPATH=. python3 -B qa/runner-memory/index_test.py
+          python3 -m scripts.gt_p03_production_v2_integration --phase preflight
+          test "$(nproc)" -ge 4
+          docker run --rm --cpus=3 --memory=13g ubuntu:24.04 cat /sys/fs/cgroup/cpu.max | grep -x '300000 100000'

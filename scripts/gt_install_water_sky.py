@@ -107,9 +107,11 @@ def install(root):
     protected = json.loads(read_bounded(root/"gt-full-smoke-private-unchanged-material-meta.json", 80_000_000))
     wanted = dict(before["dummy_shader_material_counts_by_name_digest"])
     plan = []
+    from scripts.gt_install_original_particle108 import shader_meta_index
+    batch_index = shader_meta_index(project/"Assets")
     for number, raw in replay(root/"gt-native-remaining-original/Raft_Data").items():
         owner = "globalgamemanagers.assets" if number == 15 else "resources.assets"
-        target, meta = traced_shader(project/"Assets", trace, (owner, number))
+        target, meta = traced_shader(project/"Assets", trace, (owner, number), batch_index=batch_index)
         old = read_bounded(target, MAX_SHADER)
         name = exported_shader_identity(raw.decode("utf-8-sig"))
         need(name and exported_shader_identity(old.decode("utf-8-sig")) == name and

@@ -83,8 +83,10 @@ def install(root):
     need(before == prior.audit(project,rank_dummy_targets=True), "post40_drift")
     wanted = dict(before["dummy_shader_material_counts_by_name_digest"])
     plan = []
+    from scripts.gt_install_original_particle108 import shader_meta_index
+    batch_index = shader_meta_index(project/"Assets")
     for key,(name,raw) in replay(root/"gt-native-remaining-original/Raft_Data",workers=2).items():
-        target,_ = prior.traced_shader(project/"Assets",trace,key)
+        target,_ = prior.traced_shader(project/"Assets",trace,key, batch_index=batch_index)
         old = prior.read_bounded(target,prior.MAX_SHADER)
         need(b"DummyShaderTextExporter" in old and
              prior.exported_shader_identity(old.decode("utf-8-sig")) == name and
