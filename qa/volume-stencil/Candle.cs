@@ -8,7 +8,19 @@ public class Candle : MonoBehaviour
     Mesh mesh;
     RenderTexture rt;
     Texture2D reader;
+    int draw;
+    void Report(string marker){
+        Debug.Log(marker);
+        try {
+            System.IO.File.AppendAllText(System.IO.Path.Combine(Application.persistentDataPath,"stencil.txt"),marker+"\n");
+        } catch(System.IO.IOException){} catch(System.UnauthorizedAccessException){}
+    }
+    void Awake(){
+        Application.runInBackground=true;
+        Report("RAFT_STENCIL_STAGE awake");
+    }
     Material Load(int id,int passes,int stencil){
+        Report("RAFT_STENCIL_STAGE load "+id);
         Shader shader=Resources.Load<Shader>("D"+id);
         if(!shader || !shader.isSupported)throw new System.Exception();
         Material m=new Material(shader);
@@ -21,6 +33,7 @@ public class Candle : MonoBehaviour
         return m;
     }
     Color[] Draw(Material front,Material next=null,int pass=0){
+        Report("RAFT_STENCIL_STAGE render "+(++draw));
         using(var cmd=new CommandBuffer()){
             cmd.ClearRenderTarget(true,true,new Color(-1,-2,-3,.5f));
             cmd.DrawMesh(mesh,Matrix4x4.identity,front,0,0);
@@ -28,6 +41,7 @@ public class Candle : MonoBehaviour
             cam.AddCommandBuffer(CameraEvent.AfterEverything,cmd);
             try{cam.Render();}finally{cam.RemoveCommandBuffer(CameraEvent.AfterEverything,cmd);}
         }
+        Report("RAFT_STENCIL_STAGE read "+draw);
         RenderTexture.active=rt;
         reader.ReadPixels(new Rect(0,0,N,N),0,0);
         RenderTexture.active=null;
@@ -62,10 +76,12 @@ public class Candle : MonoBehaviour
                a.r!=b.r || a.b!=b.b || a.a!=b.a)bad++;
             if(b.g>=0 && b.g<=1)written++;
         }
-        Debug.Log("RAFT_STENCIL_RGB "+covered+" "+written+" "+bad);
+        Report("RAFT_STENCIL_RGB "+covered+" "+written+" "+bad);
         return covered>0 && covered<N*N && written==covered && bad==0;
     }
-    void Start() {
+    System.Collections.IEnumerator Start() {
+        Report("RAFT_STENCIL_STAGE start");
+        yield return null;
         try {
             if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan || QualitySettings.activeColorSpace!=ColorSpace.Linear)
                 throw new System.Exception();
@@ -81,7 +97,7 @@ public class Candle : MonoBehaviour
             mesh.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right};
             mesh.triangles=new[]{0,1,2,0,2,3,2,1,0,3,2,0};mesh.RecalculateNormals();mesh.RecalculateBounds();
             bool both=Test();
-            Debug.Log(both?"RAFT_STENCIL_PASS vulkan linear":"RAFT_STENCIL_FAIL response");
-        } catch(System.Exception){Debug.Log("RAFT_STENCIL_FAIL setup");}
+            Report(both?"RAFT_STENCIL_PASS vulkan linear":"RAFT_STENCIL_FAIL response");
+        } catch(System.Exception e){Report("RAFT_STENCIL_FAIL "+e.GetType().Name.ToLowerInvariant());}
     }
 }
