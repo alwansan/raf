@@ -1,0 +1,108 @@
+name: Raft original planar reflection cache reuse and depth isolation Vulkan
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: ['.github/workflows/raft-water-planar-cache.yml','qa/water-planar-cache/**']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    environment: UNITY_LICENSE
+    steps:
+      - name: Verify activation inputs before preparing shader sources
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        shell: bash
+        run: |
+          set -eu
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo '::error::Unity activation inputs unavailable'
+            exit 1
+          fi
+          echo RAFT_BUNDLE_ACTIVATION_INPUTS_PRESENT
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tools
+            qa/candle-android
+            qa/water-detail
+            qa/water-planar-depth
+            qa/water-planar-cache
+            qa/native-touch
+      - run: |
+          python3 -m pip install UnityPy==1.25.4 PyYAML dnfile
+          bash scripts/ci_native_graphics_tools.sh
+      - uses: actions/checkout@v4
+        with:
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Raft/Raft_Data/sharedassets0.assets/
+            /Raft/Raft_Data/Managed/
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Stage private allocation expression from the authenticated camera
+        run: |
+          set -euo pipefail
+          dll=original/Raft/Raft_Data/Managed/Assembly-CSharp.dll
+          echo '0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e  '"$dll" | sha256sum -c --status
+          dotnet tool install ilspycmd --version 11.2.0.10050 --tool-path "$RUNNER_TEMP/ilspy"
+          "$RUNNER_TEMP/ilspy/ilspycmd" -lv CSharp9_0 -t UltimateWater.PlanarReflection "$dll" > "$RUNNER_TEMP/owner.txt" 2>"$RUNNER_TEMP/decompile.log"
+          for owner in RenderTexturesCache TemporaryRenderTexture UInt64EqualityComparer; do
+            "$RUNNER_TEMP/ilspy/ilspycmd" -lv CSharp9_0 -t "UltimateWater.Internal.$owner" "$dll" > "$RUNNER_TEMP/$owner.cs" 2>>"$RUNNER_TEMP/decompile.log"
+          done
+          PYTHONPATH=. python3 -B qa/water-planar-cache/stage.py "$dll" "$RUNNER_TEMP/owner.txt" "$RUNNER_TEMP/Allocator.cs" 2>"$RUNNER_TEMP/stage.log" || { echo RAFT_PLANAR_LINK_FAIL; exit 1; }
+      - name: Stage authenticated planar reflection utility
+        run: |
+          set -euo pipefail
+          mkdir -p tiny/{Assets/Editor,Assets/Resources,Packages,ProjectSettings} owners
+          for asset in sharedassets0.assets; do
+            cat original/Raft/Raft_Data/"$asset"/part-* > "owners/$asset"
+          done
+          cp qa/candle-android/Build.cs tiny/Assets/Editor/
+          cp qa/water-planar-cache/Candle.cs tiny/Assets/
+          cp "$RUNNER_TEMP"/{Allocator,RenderTexturesCache,TemporaryRenderTexture,UInt64EqualityComparer}.cs tiny/Assets/
+          cp qa/water-planar-depth/Marker.shader tiny/Assets/Resources/
+          echo '{"dependencies":{}}' > tiny/Packages/manifest.json
+          echo 'm_EditorVersion: 2021.3.45f2' > tiny/ProjectSettings/ProjectVersion.txt
+          PYTHONPATH=. python3 -B qa/water-detail/recover.py owners/sharedassets0.assets "$RUNNER_TEMP/local" 2450
+          cp "$RUNNER_TEMP/local/Detail.shader" tiny/Assets/Resources/D2450.shader
+          echo '3dc3e2a458171f25b27fde85254ee53e0719bbab9237453c04dbd5942f2e6acc  tiny/Assets/Resources/D2450.shader' | sha256sum -c -
+      - name: Build only the private Android pixel fixture
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          projectPath: tiny
+          targetPlatform: Android
+          buildMethod: CandleBuild.Build
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 10g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 1
+      - name: Read aggregate GPU readback counts in the disposable Android guest
+        run: |
+          set -euo pipefail
+          test -s tiny/Candle.apk
+          sed '/^if \[\[ "\$#" = 1 /,$d' qa/native-touch/emulator.sh > "$RUNNER_TEMP/candle-guest.sh"
+          grep -q NATIVE_GUEST_BOOT_PASS "$RUNNER_TEMP/candle-guest.sh"
+          ! grep -q 'guest.sh' "$RUNNER_TEMP/candle-guest.sh"
+          cat qa/water-planar-depth/guest.sh >> "$RUNNER_TEMP/candle-guest.sh"
+          bash "$RUNNER_TEMP/candle-guest.sh"
