@@ -18,9 +18,14 @@ public class Candle : MonoBehaviour {
     }
     Color Pixel(RenderTexture cube,int face,int mip,Texture2D reader){
         var saved=RenderTexture.active;
-        Graphics.SetRenderTarget(cube,mip,(CubemapFace)face);
-        reader.ReadPixels(new Rect((cube.width>>mip)/2,(cube.height>>mip)/2,1,1),0,0);
+        int size=cube.width>>mip;
+        var single=RenderTexture.GetTemporary(size,size,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default);
+        if(single.useMipMap||single.graphicsFormat!=cube.graphicsFormat)throw new System.InvalidOperationException();
+        Graphics.CopyTexture(cube,face,mip,single,0,0);
+        RenderTexture.active=single;
+        reader.ReadPixels(new Rect(size/2,size/2,1,1),0,0);
         RenderTexture.active=saved;
+        RenderTexture.ReleaseTemporary(single);
         return reader.GetPixel(0,0);
     }
     static readonly Color[] hues={Color.red,new Color(1,1,0,1),Color.green,Color.cyan,Color.blue,Color.magenta};
@@ -50,6 +55,27 @@ public class Candle : MonoBehaviour {
             Fill(start,0);Fill(end,1);
             int levels=combined.mipmapCount;
             if(levels!=current.mipmapCount||levels!=(n==16?5:n==32?6:4)){Report("RAFT_CUBEMIP_FAIL levels");yield break;}
+            // A uniform face cannot detect a read from level zero. Rotate the six endpoint
+            // colors by level so each face changes at every mip including the last.
+            var prior=RenderTexture.active;
+            for(int mip=0;mip<levels;mip++)for(int face=0;face<6;face++){
+                Graphics.SetRenderTarget(snapshot,mip,(CubemapFace)face);
+                GL.Clear(false,true,hues[(face+mip)%6]);
+            }
+            RenderTexture.active=prior;
+            Graphics.CopyTexture(snapshot,check);
+            int wrongLevel=0,legacyBase=0;
+            for(int mip=0;mip<levels;mip++)for(int face=0;face<6;face++){
+                Color expected=hues[(face+mip)%6];
+                if(!Pixel(check,face,mip,reader).Equals(expected))wrongLevel++;
+                if(mip==0)continue;
+                Graphics.SetRenderTarget(snapshot,mip,(CubemapFace)face);
+                reader.ReadPixels(new Rect(0,0,1,1),0,0);
+                RenderTexture.active=prior;
+                if(reader.GetPixel(0,0).Equals(hues[face]))legacyBase++;
+            }
+            Report("RAFT_CUBEMIP_STAGE control "+phase+" "+(levels*6)+" "+wrongLevel+" "+legacyBase);
+            if(wrongLevel!=0){Report("RAFT_CUBEMIP_FAIL control");yield break;}
             var first=new Color[levels*6];
             int bad=0,copy=0,drift=0,reads=0;
             Report("RAFT_CUBEMIP_STAGE size "+phase+" "+n+" "+combined.mipmapCount+" "+current.mipmapCount);
