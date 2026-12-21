@@ -25,7 +25,19 @@ public class Candle : MonoBehaviour
     {
         RenderTexture.active=rt;
         GL.Clear(true,true,new Color(0,.25f,.5f,.75f));
-        Graphics.Blit(null,rt,m,0);
+        // Blit can discard existing channels on tile GPUs. Draw into the
+        // already-cleared target so the red-only write check has defined inputs.
+        GL.PushMatrix();
+        try {
+            GL.LoadOrtho();
+            if(!m.SetPass(0))throw new System.Exception();
+            GL.Begin(GL.QUADS);
+            GL.TexCoord2(0,0); GL.Vertex3(0,0,0);
+            GL.TexCoord2(1,0); GL.Vertex3(1,0,0);
+            GL.TexCoord2(1,1); GL.Vertex3(1,1,0);
+            GL.TexCoord2(0,1); GL.Vertex3(0,1,0);
+            GL.End();
+        } finally { GL.PopMatrix(); }
         reader.ReadPixels(new Rect(0,0,N,N),0,0);
         RenderTexture.active=null;
         return reader.GetPixels();
@@ -74,7 +86,9 @@ public class Candle : MonoBehaviour
         m.SetTexture("_FoamMapPrevious",zero);
         string[] maps={"_DisplacementDeltaMap","_DisplacementDeltaMap1","_DisplacementDeltaMap2","_DisplacementDeltaMap3"};
         foreach(string map in maps)m.SetTexture(map,zero);
+        Debug.Log("RAFT_LOCALFOAM_STAGE draw");
         var baseline=Draw(m);
+        Debug.Log("RAFT_LOCALFOAM_STAGE readback");
         int bad=Check(baseline,0,0);
         bool ok=true;
         for(int i=0;i<4;i++){
@@ -98,6 +112,7 @@ public class Candle : MonoBehaviour
     }
     void Start()
     {
+        Debug.Log("RAFT_LOCALFOAM_STAGE start");
         try{Debug.Log(Test()?"RAFT_LOCALFOAM_PASS vulkan linear":"RAFT_LOCALFOAM_FAIL response");}
         catch(System.Exception){Debug.Log("RAFT_LOCALFOAM_FAIL setup");}
     }
