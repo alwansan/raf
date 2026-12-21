@@ -68,7 +68,7 @@ def compose(private, pairs, stage_records, layout, routes, parsed):
     macros=[]
     for row,tail in zip(routes,pieces[1:]):
         keys=[v['name'] for v in row['keyword_universe']]
-        assert set(keys)<={'_WAVES_FFT','_WAVES_GERSTNER','_WAVES_ALIGN'}
+        assert set(keys)<={'_WAVES_FFT','_WAVES_GERSTNER','_WAVES_ALIGN','_BOUNDED_WATER'}
         assert not row['unmatched_vertex_keywords'] and len(row['routes'])==2**len(keys)
         lines=['HLSLPROGRAM','#pragma target 5.0','#pragma vertex gt_vs_main','#pragma fragment gt_fs_main']
         lines.extend('#pragma multi_compile __ '+k for k in keys)
@@ -86,7 +86,7 @@ def compose(private, pairs, stage_records, layout, routes, parsed):
     return text
 
 
-def recover(owner,private,ident):
+def recover(owner,private,ident,select=None):
     target=ident
     if target in MORE:
         suffix,topology=MORE[target]
@@ -102,6 +102,8 @@ def recover(owner,private,ident):
     tree=obj.read_typetree()
     parsed=tree['m_ParsedForm']
     assert parsed['m_Name']==name
+    if select is not None:
+        parsed=select(parsed,target)
     table,=[records(parts) for platform,parts in decoded_platforms(tree) if platform==4]
     pairs,orphans,passes,distinct=enumerate_all(parsed,table,variants=stage_variants,
         permutation=variant_key,linker=linked_program,topology=topology)

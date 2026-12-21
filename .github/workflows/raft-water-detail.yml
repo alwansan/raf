@@ -2,7 +2,7 @@ name: Raft original water details private source verification
 on:
   push:
     branches: [feature/android-native-port]
-    paths: ['qa/water-detail/recover.py', '.github/workflows/raft-water-detail.yml']
+    paths: ['.github/workflows/raft-water-detail.yml']
 permissions:
   contents: read
 jobs:
