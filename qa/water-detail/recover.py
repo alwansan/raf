@@ -28,26 +28,19 @@ TARGETS = {
 }
 
 
-# Pinned owner + original PathID + exact lookup + topology.
-EXTRA={
-    857: ('Volumes/Front Simple', (1,1,0,2)),
-    860: ('Dynamic/Translate', (1,1,0,2)),
-    881: ('IME/Water Drops Mask', (1,1,0,2)),
-    882: ('IME/Water Drops Normal', (1,1,0,2)),
-    892: ('Underwater/Compose Underwater Mask', (1,1,0,2)),
-    897: ('Dynamic/Depth', (1,1,0,2)),
-    898: ('Volumes/Back', (1,1,0,2)),
-    2413: ('Utility/MergeDisplacements', (2,2,0,3)),
-    2418: ('Utility/Map Local Displacements', (3,18,0,3)),
-    2423: ('Foam/Local', (1,1,0,2)),
-    2425: ('Utilities/Blur (Underwater)', (1,1,0,2)),
-    2431: ('Deferred/GBuffer0Mix', (1,1,0,2)),
-    2435: ('Deferred/GBuffer123Mix', (1,1,0,2)),
-    2437: ('Utility/ShorelineMaskRender', (3,3,0,6)),
-    2446: ('Deferred/FinalColorMix', (2,2,0,2)),
-    2449: ('Utility/ShadowEnforcer', (1,1,0,2)),
-    2450: ('Utilities/PlanarReflection - Utilities', (1,1,0,2)),
+# The complete owner SHA is checked before reading any of these Shader48 entries.
+MORE={
+    857: ('Volumes/Front Simple',(1,1,0,2)), 860: ('Dynamic/Translate',(1,1,0,2)),
+    881: ('IME/Water Drops Mask',(1,1,0,2)), 882: ('IME/Water Drops Normal',(1,1,0,2)),
+    892: ('Underwater/Compose Underwater Mask',(1,1,0,2)), 897: ('Dynamic/Depth',(1,1,0,2)),
+    898: ('Volumes/Back',(1,1,0,2)), 2413: ('Utility/MergeDisplacements',(2,2,0,3)),
+    2418: ('Utility/Map Local Displacements',(3,18,0,3)), 2423: ('Foam/Local',(1,1,0,2)),
+    2425: ('Utilities/Blur (Underwater)',(1,1,0,2)), 2431: ('Deferred/GBuffer0Mix',(1,1,0,2)),
+    2435: ('Deferred/GBuffer123Mix',(1,1,0,2)), 2437: ('Utility/ShorelineMaskRender',(3,3,0,6)),
+    2446: ('Deferred/FinalColorMix',(2,2,0,2)), 2449: ('Utility/ShadowEnforcer',(1,1,0,2)),
+    2450: ('Utilities/PlanarReflection - Utilities',(1,1,0,2)),
 }
+
 
 def compose(private, pairs, stage_records, layout, routes, parsed):
     if len(stage_records)!=2*len(pairs):
@@ -75,7 +68,7 @@ def compose(private, pairs, stage_records, layout, routes, parsed):
     macros=[]
     for row,tail in zip(routes,pieces[1:]):
         keys=[v['name'] for v in row['keyword_universe']]
-        assert set(keys)<={'_WAVES_FFT','_WAVES_GERSTNER','_WAVES_ALIGN','_BOUNDED_WATER'}
+        assert set(keys)<={'_WAVES_FFT','_WAVES_GERSTNER','_WAVES_ALIGN'}
         assert not row['unmatched_vertex_keywords'] and len(row['routes'])==2**len(keys)
         lines=['HLSLPROGRAM','#pragma target 5.0','#pragma vertex gt_vs_main','#pragma fragment gt_fs_main']
         lines.extend('#pragma multi_compile __ '+k for k in keys)
@@ -95,16 +88,17 @@ def compose(private, pairs, stage_records, layout, routes, parsed):
 
 def recover(owner,private,ident):
     target=ident
-    if target in EXTRA:
-        tail,topology=EXTRA[target]
-        name,digest='UltimateWater/'+tail,None
+    if target in MORE:
+        suffix,topology=MORE[target]
+        name,digest='UltimateWater/'+suffix,None
     else:
         name,digest,topology=TARGETS[target]
     expected='resources.assets' if target<2000 else 'sharedassets0.assets'
     assert owner.name==expected and fingerprint(owner)==PINS['Raft_Data/'+expected]
     obj=UnityPy.load(str(owner)).file.objects[ident]
-    assert obj.type.name=="Shader"
-    if digest is not None:assert sha256(obj.get_raw_data()).hexdigest()==digest
+    assert obj.type.name=='Shader'
+    if digest is not None:
+        assert sha256(obj.get_raw_data()).hexdigest()==digest
     tree=obj.read_typetree()
     parsed=tree['m_ParsedForm']
     assert parsed['m_Name']==name
@@ -112,20 +106,18 @@ def recover(owner,private,ident):
     pairs,orphans,passes,distinct=enumerate_all(parsed,table,variants=stage_variants,
         permutation=variant_key,linker=linked_program,topology=topology)
     routes,_=keyword_routes(parsed,pairs,orphans,passes)
-    # Serialized passes repeat the SubShader LOD. Emit it once, at its owner.
     states=copy.deepcopy(passes)
-    for row in states:
-        state=row['original_state']
-        if state['m_LOD']!=parsed['m_SubShaders'][row['subshader']]['m_LOD']:
-            raise ValueError('non-inherited pass LOD')
-        state['m_LOD']=0
     if ident in (857,872,898):
         # W1 emits literal references only. Preserve the exact two property references.
         refs=['_WaterStencilIdInv','_WaterStencilId'] if ident==872 else ['_WaterStencilId']
+        assert len(states)==len(refs)
         for row,ref in zip(states,refs):
             field=row['original_state']['stencilRef']
             assert field=={'val':0.0,'name':ref}
             field['name']='<noninit>'
+    if target==2449:
+        assert parsed['m_SubShaders'][0]['m_LOD']==states[0]['original_state']['m_LOD']==100
+        states[0]['original_state']['m_LOD']=0
     layout,_=shaderlab_layout(parsed,states,expected_property_count=len(parsed['m_PropInfo']['m_Props']))
     if ident in (857,872,898):
         assert layout.count('\nRef 0\n')==len(refs)
