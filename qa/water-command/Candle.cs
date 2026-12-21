@@ -17,30 +17,43 @@ public class Candle : MonoBehaviour
     Material water;
     MaterialPropertyBlock props;
     RenderTexture copy;
-    Color[] Frame(Color background,bool enabled,bool explicitCopy) {
+    Color[] Read(RenderTexture target){
+        RenderTexture.active=target;
+        reader.ReadPixels(new Rect(0,0,N,N),0,0);
+        RenderTexture.active=null;
+        return reader.GetPixels();
+    }
+    Color[] Frame(Color background,bool enabled,Color[] expectedClear) {
+        bool explicitCopy=expectedClear!=null;
         cam.backgroundColor=background;
+        if(explicitCopy){
+            // Capture the clear-only frame outside the camera command list. A Blit
+            // inside the list can change the active color/depth attachments.
+            cam.Render();
+            Graphics.Blit(rt,copy);
+            int badCopy=Changes(expectedClear,Read(copy));
+            Debug.Log("RAFT_CMDWATER_RGB 8 "+badCopy);
+            if(badCopy!=0)throw new System.InvalidOperationException();
+            props.SetTexture("_RefractionTex",copy);
+        }
         const CameraEvent evt=CameraEvent.BeforeImageEffectsOpaque;
         using(var cmd=new CommandBuffer()){
             if(enabled){
                 // WaterRenderer.RenderWaterBeforeImageEffectsOpaque: targets 2,5 and passes 0,1.
                 cmd.SetGlobalVector("_WorldSpaceLightPos0",new Vector4(0,1,0,0));
                 cmd.SetGlobalColor("_LightColor0",Color.white);
-                if(explicitCopy){
-                    cmd.Blit(BuiltinRenderTextureType.CameraTarget,copy);
-                    cmd.SetGlobalTexture("_RefractionTex",new RenderTargetIdentifier(copy));
+                if(!explicitCopy){
+                    cmd.SetRenderTarget(BuiltinRenderTextureType.CameraTarget,BuiltinRenderTextureType.ResolvedDepth);
+                    cmd.DrawMesh(mesh,Matrix4x4.identity,water,0,0,props);
                 }
-                cmd.SetRenderTarget(BuiltinRenderTextureType.CameraTarget,BuiltinRenderTextureType.ResolvedDepth);
-                if(!explicitCopy)cmd.DrawMesh(mesh,Matrix4x4.identity,water,0,0,props);
+                // Control uses the camera's already-bound color and depth pair.
                 cmd.DrawMesh(mesh,Matrix4x4.identity,water,0,1,props);
                 cam.AddCommandBuffer(evt,cmd);
             }
             try {cam.Render();}
             finally {if(enabled)cam.RemoveCommandBuffer(evt,cmd);}
         }
-        RenderTexture.active=rt;
-        reader.ReadPixels(new Rect(0,0,N,N),0,0);
-        RenderTexture.active=null;
-        return reader.GetPixels();
+        return Read(rt);
     }
     int Changes(Color[] a,Color[] b) {
         int count=0;
@@ -131,14 +144,25 @@ public class Candle : MonoBehaviour
             try {
                 if(i==0)Init();
                 stage="frame"+i;
-                frames[i]=Frame(i==1||i==3||i==6?b:a,i>=2,i>=5);
+                bool useB=i==1||i==3||i==6;
+                frames[i]=Frame(useB?b:a,i>=2,i>=5?frames[useB?1:0]:null);
                 if(i==4){
+                    Debug.Log("RAFT_CMDWATER_STAGE original");
                     original=Check(frames[2],frames[3],frames[0],frames[1],frames[4]);
                 }
                 if(i==7){
+                    Debug.Log("RAFT_CMDWATER_STAGE control");
                     bool control=Check(frames[5],frames[6],frames[0],frames[1],frames[7]);
                     Debug.Log("RAFT_CMDWATER_RGB 7 "+Changes(frames[2],frames[5])+" "+Changes(frames[3],frames[6]));
-                    bool ok=original && control;
+                    int maskMismatch=0;
+                    for(int k=0;k<2;k++)for(int j=0;j<N*N;j++){
+                        Color clear=frames[k][j];
+                        Vector4 originalDelta=frames[2+k][j]-clear,controlDelta=frames[5+k][j]-clear;
+                        originalDelta.w=controlDelta.w=0;
+                        if((originalDelta.sqrMagnitude>1e-6f)!=(controlDelta.sqrMagnitude>1e-6f))maskMismatch++;
+                    }
+                    Debug.Log("RAFT_CMDWATER_RGB 9 "+maskMismatch);
+                    bool ok=original && control && maskMismatch==0;
                     Debug.Log(ok?"RAFT_CMDWATER_PASS vulkan linear":"RAFT_CMDWATER_FAIL response");
                 }
             } catch(System.Exception e) {
