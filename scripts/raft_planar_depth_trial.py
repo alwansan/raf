@@ -10,7 +10,7 @@ TARGET = r'(?:this\.)?_CurrentTarget\.Texture\.'
 CALL = re.compile(
     r'\bRenderTexturesCache\.GetTemporary\(\s*' + TARGET + r'width\s*,\s*'
     + TARGET + r'height\s*,\s*(?P<depth>0)\s*,\s*' + TARGET +
-    r'format\s*,\s*(?:linear:\s*)?true\s*,\s*(?:uav:\s*)?false\s*,\s*(?:mipMaps:\s*)?false\s*\)'
+    r'format\s*,\s*(?:linear:\s*)?true\s*,\s*(?:uav:\s*)?false\s*(?:,\s*(?:mipMaps:\s*)?false\s*)?\)'
 )
 DEPTH = '\n#if UNITY_ANDROID && !UNITY_EDITOR\n16\n#else\n0\n#endif\n'
 
@@ -38,10 +38,26 @@ def main(dll, src, out):
     if hashlib.sha256(Path(dll).read_bytes()).hexdigest() != PIN:
         raise ValueError('assembly mismatch')
     original = Path(src).read_bytes().decode('utf-8-sig')
+    code = executable_only(original)
+    candidates = re.findall(r'\bRenderTexturesCache\.GetTemporary\(([^;{}()]*)\)', code)
+    print('RAFT_PLANAR_SHAPE methods', len(re.findall(r'\bvoid\s+RenderReflection\s*\(', code)),
+          'calls', len(candidates), 'matched', len(CALL.findall(code)),
+          'owner', int('namespace UltimateWater' in code and 'class PlanarReflection' in code))
+    for args in candidates:
+        parts = [x.strip() for x in args.split(',')]
+        print('RAFT_PLANAR_ARGS', len(parts), 'target', args.count('_CurrentTarget'),
+              'zero', int(parts[2:3] == ['0']), 'texture', args.count('.Texture.'))
     changed = patch(original)
     m = CALL.search(executable_only(original))
     assert changed.replace(DEPTH, '0', 1) == original
-    for invalid in (changed, original + '\n' + m.group(), original.replace('RenderReflection(', 'Other('),
+    # Parameter 7 is optional Boolean false in the pinned MethodDef 18646.
+    head = original[:m.start()] + 'RenderTexturesCache.GetTemporary(_CurrentTarget.Texture.width, _CurrentTarget.Texture.height, 0, _CurrentTarget.Texture.format, linear: true, uav: false'
+    tail = ')' + original[m.end():]
+    for last in ('', ', mipMaps: false'):
+        candidate = head + last + tail
+        if patch(candidate).replace(DEPTH, '0', 1) != candidate:
+            raise ValueError('optional argument round trip')
+    for invalid in (head + ', mipMaps: true' + tail, changed, original + '\n' + m.group(), original.replace('RenderReflection(', 'Other('),
                     original[:m.start('depth')] + '24' + original[m.end('depth'):]):
         try:
             patch(invalid)
@@ -52,7 +68,7 @@ def main(dll, src, out):
     expr = changed[m.start():m.end()+len(DEPTH)-1]
     harness = """
 class RenderTexturesCache {
-    public static int GetTemporary(int width,int height,int depthBuffer,int format,bool linear,bool uav,bool mipMaps){
+    public static int GetTemporary(int width,int height,int depthBuffer,int format,bool linear,bool uav,bool mipMaps=false){
         if(width!=64||height!=32||format!=2||!linear||uav||mipMaps)return -1;
         return depthBuffer;
     }
@@ -65,8 +81,16 @@ class Trial {
 }
 """
     Path(out).write_text(harness)
-    print('RAFT_PLANAR_PATCH_PASS rollback controls 4 source', hashlib.sha256(original.encode()).hexdigest())
+    print('RAFT_PLANAR_PATCH_PASS rollback controls 5 source', hashlib.sha256(original.encode()).hexdigest())
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    try:
+        main(*sys.argv[1:])
+    except Exception as error:
+        print('RAFT_PLANAR_REJECT', type(error).__name__,
+              str(error) if type(error) is ValueError and str(error) in {
+                  'unexpected method or target count', 'unexpected owner',
+                  'not within reflection camera method', 'assembly mismatch',
+                  'optional argument round trip', 'accepted changed source'} else 'private')
+        raise
