@@ -171,24 +171,34 @@ public class Candle : MonoBehaviour
         callback.enabled=true;callback.cullingMask=0;
         callback.projectionMatrix=cam.projectionMatrix;
         callback.worldToCameraMatrix=cam.worldToCameraMatrix;
-        // ValidateResources binds two packed half-float normal maps for four bands.
-        var pairs=new Texture2D[2,6,4,2];
-        int[] left={0,0,0,1,1,2},right={1,2,3,2,3,3};
-        for(int axis=0;axis<2;axis++)
-        for(int pair=0;pair<6;pair++)
-        for(int mode=0;mode<4;mode++)
-        for(int slot=0;slot<2;slot++){
-            // RG and BA each encode one band. Use exactly representable slopes.
-            var value=Color.clear;
-            int a=left[pair],b=right[pair];
-            if(a/2==slot)value[2*(a%2)+axis]=mode==2?.25f:.125f;
-            if(b/2==slot)value[2*(b%2)+axis]=mode==0?-.125f:mode==1?.125f:0f;
-            var tex=new Texture2D(4,4,TextureFormat.RGBAHalf,true,true);
-            var values=new Color[16];
-            for(int k=0;k<16;k++)values[k]=value;
-            tex.SetPixels(values);tex.Apply(true,false);
-            if(tex.GetPixel(0,0)!=value||tex.GetPixel(0,0,2)!=value)return false;
-            pairs[axis,pair,mode,slot]=tex;
+        stage="utilities";
+        var utilities=Resources.Load<Shader>("Utilities");
+        if(!utilities||!utilities.isSupported)return false;
+        var fft=new Material(utilities);
+        if(fft.passCount!=7)return false;
+        const int size=64;
+        fft.SetFloat("_MainTex_Texel_Size",1f/size);
+        // Equal tile sizes isolate channel routing from band intensity.
+        fft.SetFloat("_Intensity1",.58f*size/32f);
+        fft.SetFloat("_Intensity2",.58f*size/32f);
+        var inputs=new Texture2D[2];
+        var targets=new RenderTexture[2];
+        for(int i=0;i<2;i++){
+            var tex=new Texture2D(size,size,TextureFormat.RGBAHalf,false,true);
+            var values=new Color[size*size];
+            for(int k=0;k<values.Length;k++){
+                float heightValue=i==0?0f:.25f*Mathf.Sin(2*Mathf.PI*(3*(k%size)+2*(k/size))/size);
+                values[k]=new Color(0,heightValue,0,0);
+            }
+            tex.wrapMode=TextureWrapMode.Repeat;
+            tex.SetPixels(values);tex.Apply(false,true);
+            inputs[i]=tex;
+            var target=new RenderTexture(size,size,0,RenderTextureFormat.ARGBHalf,RenderTextureReadWrite.Linear);
+            target.wrapMode=TextureWrapMode.Repeat;
+            target.filterMode=FilterMode.Trilinear;
+            target.useMipMap=true;target.autoGenerateMips=true;
+            if(!target.Create())return false;
+            targets[i]=target;
         }
         var references=new System.Collections.Generic.Dictionary<int,Color[]>();
         for(int phase=0;phase<8;phase++){
@@ -253,20 +263,28 @@ public class Candle : MonoBehaviour
             Report("RAFT_LAYOUT_STAGE wall "+phase+" "+wallLit+" "+Changes(original,narrow));
             stage="normals";
             var names=new[]{"_GlobalNormalMap","_GlobalNormalMap1"};
-            stage="pairs";
-            for(int axis=0;axis<2;axis++)
-            for(int pair=0;pair<6;pair++){
-                var frames=new Color[4][];
-                for(int mode=0;mode<4;mode++){
-                    for(int slot=0;slot<2;slot++)bound.SetTexture(names[slot],pairs[axis,pair,mode,slot]);
-                    frames[mode]=Draw(m,pass);
+            stage="generated";
+            for(int band=0;band<4;band++){
+                Color[] first=null;
+                for(int turn=0;turn<3;turn++){
+                    int activeBand=turn==1?-1:band;
+                    for(int slot=0;slot<2;slot++){
+                        fft.SetTexture("_SecondTex",inputs[activeBand==2*slot+1?1:0]);
+                        Graphics.Blit(inputs[activeBand==2*slot?1:0],targets[slot],fft,0);
+                        RenderTexture.active=null;
+                        bound.SetTexture(names[slot],targets[slot]);
+                    }
+                    bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                    var dark=Draw(m,pass);
+                    bound.SetTexture("_PlanarReflectionTex",t);
+                    var frame=Draw(m,pass);
+                    int effect=Changes(narrow,frame);
+                    int reflected=Changes(dark,frame);
+                    if(turn==0)first=frame;
+                    int driftWave=turn==1?Changes(baseline,dark):Changes(first,frame);
+                    Report("RAFT_LAYOUT_STAGE generated "+phase+" "+band+" "+turn+" "+effect+" "+reflected+" "+driftWave);
+                    ok &= (turn==1?effect==0:effect>0)&&effect<=coverage&&reflected>0&&reflected<=coverage&&driftWave==0;
                 }
-                int cancel=Changes(narrow,frames[0]);
-                int sum=Changes(frames[1],frames[2]);
-                int distinguish=Changes(frames[1],frames[3]);
-                int active=Changes(narrow,frames[3]);
-                Report("RAFT_LAYOUT_STAGE pair "+phase+" "+axis+" "+pair+" "+cancel+" "+sum+" "+distinguish+" "+active);
-                ok &= cancel==0&&sum==0&&distinguish>0&&active>0;
             }
             foreach(string name in names)bound.SetTexture(name,zero);
             int recovery=Changes(narrow,Draw(m,pass));

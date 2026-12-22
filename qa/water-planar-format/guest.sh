@@ -55,10 +55,10 @@ for attempt in 1 2; do
             for(j=5;j<=8;j++)if($j!~/^[0-9]+$/ || $j>9216)bad=1
             bands[$3,$4]=1
         }
-        $1=="RAFT_LAYOUT_STAGE" && $2=="pair" {
-            if(NF!=9 || $3!~/^[0-7]$/ || $4!~/^[01]$/ || $5!~/^[0-5]$/ || $6!="0" || $7!="0")bad=1
-            for(j=8;j<=9;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
-            pairs[$3,$4,$5]=1
+        $1=="RAFT_LAYOUT_STAGE" && $2=="generated" {
+            if(NF!=8 || $3!~/^[0-7]$/ || $4!~/^[0-3]$/ || $5!~/^[0-2]$/ || $8!="0")bad=1
+            if($6!~/^[0-9]+$/ || $6>9216 || ($5==1 ? $6!=0 : $6<1) || $7!~/^[0-9]+$/ || $7<1 || $7>9216)bad=1
+            generated[$3,$4,$5]=1
         }
         $1=="RAFT_LAYOUT_STAGE" && $2=="recovery" {
             if(NF!=4 || $3!~/^[0-7]$/ || $4!="0")bad=1
@@ -71,7 +71,7 @@ for attempt in 1 2; do
         END {
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1
-                for(j=0;j<2;j++)for(k=0;k<6;k++)if(!((i,j,k) in pairs))bad=1
+                for(j=0;j<4;j++)for(k=0;k<3;k++)if(!((i,j,k) in generated))bad=1
             }
             for(i=0;i<8;i++)if(!(i in seen)||!(i in biases)||!(i in shapes)||!((i,0) in bands)||!((i,1) in bands))bad=1;exit bad+0}
         ' "$root/markers" || { echo RAFT_LAYOUT_INVALID_READBACK; exit 1; }

@@ -52,6 +52,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /Raft/Raft_Data/sharedassets0.assets/
+            /Raft/Raft_Data/resources.assets/
             /Raft/Raft_Data/Managed/
       - uses: actions/setup-dotnet@v4
         with:
@@ -71,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p tiny/{Assets/Editor,Assets/Resources,Packages,ProjectSettings} owners
-          for asset in sharedassets0.assets; do
+          for asset in sharedassets0.assets resources.assets; do
             cat original/Raft/Raft_Data/"$asset"/part-* > "owners/$asset"
           done
           cp qa/candle-android/Build.cs tiny/Assets/Editor/
@@ -79,6 +80,8 @@ jobs:
           cp qa/water-planar-depth/Marker.shader tiny/Assets/Resources/
           PYTHONPATH=. python3 -B qa/water-planar-format/bind.py "$RUNNER_TEMP/owner.txt" tiny/Assets/Binding.cs
           cp "$RUNNER_TEMP"/{Allocator,RenderTexturesCache,TemporaryRenderTexture,UInt64EqualityComparer}.cs tiny/Assets/
+          python3 -B -m scripts.gt_fft_utilities_restore --original owners --private "$RUNNER_TEMP/layout-fft" --compiler-control hlslcc --out "$RUNNER_TEMP/layout-fft.json"
+          cp "$RUNNER_TEMP/layout-fft/fft-utilities-private.shader" tiny/Assets/Resources/Utilities.shader
           PYTHONPATH=. python3 -B qa/water-surface/recover.py owners/sharedassets0.assets "$RUNNER_TEMP/surface" 2408
           cp "$RUNNER_TEMP/surface/Surface.shader" tiny/Assets/Resources/D2408.shader
           echo '44b7563b1de5721add8166d44f5806b073465239e11c7a646b9226f8fbb35b97  tiny/Assets/Resources/D2408.shader' | sha256sum -c -
