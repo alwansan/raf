@@ -6,6 +6,7 @@ import re
 import secrets
 import subprocess
 import time
+import xml.etree.ElementTree as ET
 from collections import namedtuple
 
 from PIL import Image, ImageChops
@@ -80,7 +81,22 @@ class Trial:
         recent=rows[-6:]
         return (recent[0].seq > self.last and
                 all(r.state=='OPEN' and r.down==r.up==0 and
-                    (r.x,r.y,r.w,r.h)==self.open_target for r in recent))
+                     (r.x,r.y,r.w,r.h)==self.open_target for r in recent))
+
+    def native_editor(self, row, value):
+        # Unity may stop reporting when its native Android dialog takes focus.
+        # Only the confirmed second press can authorize this short fallback.
+        if self.edges != 2 or row.down != 2 or row.up != 2 or self.finished:
+            return None
+        if row.state not in ('NAME','TYPE','EDITING','FINISH') or row.seq < self.last:
+            return None
+        if self.phase=='TYPE' and not self.typed and row.seq>self.last and value=='' and row.state in ('NAME','TYPE'):
+            self.phase,self.typed,self.last='CREATE',True,row.seq
+            return ('text','RaftProof')
+        if self.phase=='CREATE' and self.typed and value=='RaftProof':
+            self.finished,self.last=True,row.seq
+            return ('keyevent','KEYCODE_ENTER')
+        return None
 
     def walk(self, b):
         require(self.phase == b.state == 'TURNED' and self.edges == b.up == b.down == 5 and
@@ -192,6 +208,38 @@ def focused():
     return len(rows) == 1 and bool(re.fullmatch(
         r'mCurrentFocus=Window\{\S+ u0 '+re.escape(PACKAGE)+r'/[^ }\s]+\}',rows[0]))
 
+def editor_value(xml):
+    end=xml.find('</hierarchy>')
+    if end<0 or len(xml)>1048576 or '<!' in xml:
+        return None
+    try:
+        root=ET.fromstring(xml[:end+len('</hierarchy>')])
+    except ET.ParseError:
+        return None
+    editors=[n for n in root.iter('node') if n.get('class')=='android.widget.EditText']
+    if root.tag!='hierarchy' or len(editors)!=1:
+        return None
+    node=editors[0]
+    if (node.get('package')!=PACKAGE or node.get('focused')!='true' or
+            node.get('enabled')!='true' or node.get('password')!='false'):
+        return None
+    return node.get('text') if node.get('text') in ('','RaftProof') else None
+
+
+def probe_editor(trial,row,pid):
+    try:
+        xml=adb('exec-out','uiautomator','dump','/dev/tty')
+        value=editor_value(xml)
+        owner=focused()
+        print('NATIVE_EDITOR owned=%d eligible=%d' % (owner,value is not None),flush=True)
+        if not owner or value is None or adb('shell','pidof',PACKAGE)!=pid:
+            return None
+        return trial.native_editor(row,value)
+    except (subprocess.SubprocessError,UnicodeError):
+        print('NATIVE_EDITOR unavailable',flush=True)
+        return None
+
+
 def screen():
     png = adb('exec-out','screencap','-p',binary=True)
     require(len(png) < 32000000, 'capture_size')
@@ -218,6 +266,8 @@ def run():
     inspected = None
     until = time.monotonic()+960
     previous = None
+    probes=0
+    last_progress=time.monotonic()
     while time.monotonic() < until:
         time.sleep(1)
         require(adb('shell','pidof',PACKAGE) == pid, 'player_restarted')
@@ -231,8 +281,19 @@ def run():
                 sky, raft, bad_raft, fire, bad_fire = inspected
                 print('NATIVE_WORLD_MATERIALS sky=%s foundation=%d bad_foundation=%d fire=%d bad_fire=%d loaded_only=true' %
                       (('absent','azure','other')[sky],raft,bad_raft,fire,bad_fire),flush=True)
-        if len(rows)<2 or rows[-1].seq == previous:
+        if len(rows)<2:
             continue
+        if rows[-1].seq == previous:
+            if (trial.phase in ('TYPE','CREATE') and not trial.finished and
+                    trial.edges==rows[-1].down==rows[-1].up==2 and probes<4 and
+                    time.monotonic()-last_progress>=5):
+                probes+=1
+                action=probe_editor(trial,rows[-1],pid)
+                if action:
+                    adb('shell','input',*action)
+                last_progress=time.monotonic()
+            continue
+        last_progress=time.monotonic()
         b = rows[-1]
         previous = b.seq
         print('NATIVE_TOUCH_OBS',b.seq,b.state,b.down,b.up,b.frames,flush=True)

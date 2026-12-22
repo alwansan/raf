@@ -132,6 +132,32 @@ class TrialTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'camera'):
             self.step('PLAYABLE',3,12)
 
+    def test_native_dialog_while_unity_silent(self):
+        self.step('OPEN',0)
+        self.step('NAME',1)
+        row=Sample(19,'NAME',640,300,1280,720,2,2,0)
+        for change in (dict(seq=4),dict(down=1,up=1),dict(up=1),dict(state='CREATE')):
+            self.assertIsNone(self.t.native_editor(row._replace(**change),''))
+        self.assertIsNone(self.t.native_editor(row,None))
+        self.assertEqual(self.t.native_editor(row,''),('text','RaftProof'))
+        self.assertIsNone(self.t.native_editor(row,''))
+        self.assertIsNone(self.t.native_editor(row,'Raft'))
+        self.assertEqual(self.t.native_editor(row,'RaftProof'),('keyevent','KEYCODE_ENTER'))
+        self.assertIsNone(self.t.native_editor(row,'RaftProof'))
+        self.seq=19
+        self.assertEqual(self.step('CREATE',2)[0],'swipe')
+        self.assertEqual(self.t.edges,3)
+
+    def test_native_editor_ownership(self):
+        from drive import PACKAGE,editor_value
+        node='<node class="android.widget.EditText" package="'+PACKAGE+'" focused="true" enabled="true" password="false" text=""/>'
+        xml='<hierarchy>'+node+'</hierarchy>'
+        self.assertEqual(editor_value(xml+'UI hierarchy dumped'), '')
+        self.assertEqual(editor_value(xml.replace('text=""','text="RaftProof"')),'RaftProof')
+        for bad in (xml.replace(PACKAGE,'other'),xml.replace('false','true'),xml.replace('true','false'),
+                    xml.replace(node,node+node),xml.replace('text=""','text="private"'),xml[:-1],''):
+            self.assertIsNone(editor_value(bad))
+
     def test_unobserved_open(self):
         self.assertEqual(self.step('OPEN',0)[-1],1000)
         rows=[Sample(i,'OPEN',640,300,1280,720,0,0,0) for i in range(3,9)]
