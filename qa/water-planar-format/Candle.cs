@@ -216,6 +216,14 @@ public class Candle : MonoBehaviour
             }
         }
         var checkMap=new Texture2D(size,size,TextureFormat.RGBAFloat,false,true);
+        var levels=new RenderTexture[7];
+        var readers=new Texture2D[7];
+        for(int level=1;level<7;level++){
+            int extent=size>>level;
+            levels[level]=new RenderTexture(extent,extent,0,RenderTextureFormat.ARGBHalf,RenderTextureReadWrite.Linear);
+            if(!levels[level].Create())return false;
+            readers[level]=new Texture2D(extent,extent,TextureFormat.RGBAFloat,false,true);
+        }
         var targets=new RenderTexture[2];
         for(int i=0;i<2;i++){
             var target=new RenderTexture(size,size,0,RenderTextureFormat.ARGBHalf,RenderTextureReadWrite.Linear);
@@ -297,6 +305,7 @@ public class Candle : MonoBehaviour
                     Graphics.Blit(inputs[activeBand],atlas);
                     int errors=0;
                     int edges=0;
+                    int mipErrors=0,mipReads=0;
                     for(int slot=0;slot<2;slot++){
                         fft.SetVector("_Offset",offsets[slot]);
                         Graphics.Blit(atlas,targets[slot],fft,3);
@@ -310,10 +319,25 @@ public class Candle : MonoBehaviour
                             errors++;
                             if(n<size||n>=size*(size-1)||n%size==0||n%size==size-1)edges++;
                         }
+                        if(targets[slot].mipmapCount!=7)return false;
+                        for(int level=1;level<7;level++){
+                            int extent=size>>level;
+                            Graphics.CopyTexture(targets[slot],0,level,levels[level],0,0);
+                            RenderTexture.active=levels[level];
+                            readers[level].ReadPixels(new Rect(0,0,extent,extent),0,0,false);
+                            RenderTexture.active=null;
+                            var actualMip=readers[level].GetPixels();
+                            var cpuMip=controls[activeBand,slot].GetPixels(level);
+                            for(int n=0;n<actualMip.Length;n++){
+                                if(!actualMip[n].Equals(cpuMip[n]))mipErrors++;
+                                mipReads++;
+                            }
+                        }
                         bound.SetTexture(names[slot],targets[slot]);
                     }
                     Report("RAFT_LAYOUT_STAGE atlas "+phase+" "+band+" "+turn+" "+errors);
-                    ok &= errors==0;
+                    Report("RAFT_LAYOUT_STAGE mips "+phase+" "+band+" "+turn+" "+mipReads+" "+mipErrors);
+                    ok &= errors==0&&mipReads==2730&&mipErrors==0;
                     bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
                     var dark=Draw(m,pass);
                     bound.SetTexture("_PlanarReflectionTex",t);
