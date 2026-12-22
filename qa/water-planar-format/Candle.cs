@@ -590,6 +590,70 @@ public class Candle : MonoBehaviour
             }
             if(!binder.Finish(callback,0))return false;
         }
+        stage="refresh";
+        {
+            var mobile=RaftMobileProfile.Target(2400,1080);
+            var screen=new RenderTexture(mobile.x,mobile.y,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
+            if(!screen.Create())return false;
+            var capture=new Texture2D(mobile.x,mobile.y,TextureFormat.RGBA32,false,true);
+            var oldRT=rt;
+            var oldReader=reader;
+            var oldProjection=reflection.projectionMatrix;
+            float oldAspect=cam.aspect;
+            try{
+                rt=screen;reader=capture;cam.targetTexture=screen;
+                cam.aspect=(float)mobile.x/mobile.y;
+                callback.projectionMatrix=cam.projectionMatrix;
+                reflection.projectionMatrix=cam.projectionMatrix;
+                reflection.projectionMatrix=reflection.CalculateObliqueMatrix(new Vector4(normalView.x,normalView.y,normalView.z,-Vector3.Dot(point,normalView)));
+                reflection.allowHDR=false;
+                Color[] initial=null,alternate=null;
+                for(int tick=0;tick<3;tick++){
+                    if(!binder.Select(440,.5f,.25f,.25f,0))return false;
+                    var lease=binder.Target(mobile.x,mobile.y,reflection,true,true);
+                    var surface=lease.Texture;
+                    if(!surface.IsCreated()&&!surface.Create())return false;
+                    if(surface.width!=256||surface.height!=128||surface.mipmapCount!=9||
+                       (surface.format!=RenderTextureFormat.ARGB32&&surface.format!=RenderTextureFormat.BGRA32))return false;
+                    var depthTarget=new Allocator(surface).Allocate();
+                    bool priorCull=GL.invertCulling;
+                    try{
+                        if(depthTarget.Texture.depth!=16)return false;
+                        ceiling.GetComponent<Renderer>().sharedMaterial.SetVector("_Tint",tick==1?Color.blue:Color.yellow);
+                        reflection.targetTexture=depthTarget.Texture;
+                        GL.invertCulling=true;
+                        reflection.Render();
+                        GL.invertCulling=priorCull;
+                        reflection.targetTexture=null;
+                        Graphics.Blit(depthTarget.Texture,surface,blit,0);
+                        RenderTexture.active=null;
+                    }finally{
+                        GL.invertCulling=priorCull;reflection.targetTexture=null;depthTarget.Dispose();
+                    }
+                    if(!binder.Invoke(callback,reflection,lease,true,true,1))return false;
+                    bound=binder.Block;
+                    if(bound.GetTexture("_PlanarReflectionTex")!=surface||bound.GetFloat("_PlanarReflectionMipBias")!=-2)return false;
+                    bound.SetVector("_PlanarReflectionPack",pack);
+                    var live=Draw(m,pass);
+                    bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                    int contribution=Changes(live,Draw(m,pass));
+                    bound.SetTexture("_PlanarReflectionTex",surface);
+                    int replayDrift=Changes(live,Draw(m,pass));
+                    if(tick==0)initial=live;
+                    if(tick==1)alternate=live;
+                    int fromStart=Changes(initial,live);
+                    int fromBlue=tick==2?Changes(alternate,live):0;
+                    Report("RAFT_LAYOUT_STAGE refresh "+tick+" "+surface.width+" "+surface.height+" "+contribution+" "+fromStart+" "+fromBlue+" "+replayDrift);
+                    if(!binder.Finish(callback,0))return false;
+                    ok &= contribution>0&&replayDrift==0&&(tick==1?fromStart>0:fromStart==0)&&(tick==2?fromBlue>0:fromBlue==0);
+                }
+            }finally{
+                RenderTexture.active=null;cam.targetTexture=oldRT;cam.aspect=oldAspect;
+                reflection.projectionMatrix=oldProjection;callback.projectionMatrix=cam.projectionMatrix;
+                rt=oldRT;reader=oldReader;bound=null;
+                screen.Release();Destroy(screen);Destroy(capture);
+            }
+        }
         callback.enabled=false;
         bound=null;
         return ok&&references.Count==5&&Changes(baseline,Draw(m,pass))==0;
