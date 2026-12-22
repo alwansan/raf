@@ -84,8 +84,13 @@ for attempt in 1 2; do
                 if($j!~/^[0-9]+$/ || $j>18432)bad=1
                 if($j==0){if(route && route!=j)bad=1;route=j;matches++}
             }
-            if(matches!=1)bad=1
+            if(matches!=1 || route!=7)bad=1
             coords[$3,$4,$5]=1
+        }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="model" {
+            if(NF!=10 || $3!~/^[0-7]$/ || $4!~/^[0-3]$/ || $5!~/^[01]$/ || $6!="0" || $7!="0")bad=1
+            for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
+            models[$3,$4,$5]=1
         }
         $1=="RAFT_LAYOUT_STAGE" && $2=="vector" {
             if(NF!=10 || $3!~/^[0-7]$/ || $4!~/^[0-3]$/ || $5!~/^[01]$/ || $8!="0" || $9!="0" || $10!="0")bad=1
@@ -108,7 +113,7 @@ for attempt in 1 2; do
         END {
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1
-                for(j=0;j<4;j++)for(k=0;k<3;k++)if(!((i,j,0) in coords)||!((i,j,1) in coords)||!((i,j,0) in projected)||!((i,j,1) in projected)||!((i,j,0) in vector)||!((i,j,1) in vector)||!((i,j,k) in mips)||!((i,j,k) in offset)||!((i,j) in motion)||!((i,j,k) in generated)||!(("atlas",i,j,k) in checked)||!(("reference",i,j,k) in checked))bad=1
+                for(j=0;j<4;j++)for(k=0;k<3;k++)if(!((i,j,0) in models)||!((i,j,1) in models)||!((i,j,0) in coords)||!((i,j,1) in coords)||!((i,j,0) in projected)||!((i,j,1) in projected)||!((i,j,0) in vector)||!((i,j,1) in vector)||!((i,j,k) in mips)||!((i,j,k) in offset)||!((i,j) in motion)||!((i,j,k) in generated)||!(("atlas",i,j,k) in checked)||!(("reference",i,j,k) in checked))bad=1
             }
             for(i=0;i<8;i++)if(!(i in seen)||!(i in biases)||!(i in shapes)||!((i,0) in bands)||!((i,1) in bands))bad=1;exit bad+0}
         ' "$root/markers" || { echo RAFT_LAYOUT_INVALID_READBACK; exit 1; }

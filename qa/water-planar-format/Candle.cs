@@ -25,7 +25,7 @@ public class Candle : MonoBehaviour
         return t;
     }
     MaterialPropertyBlock bound;
-    Color[] Draw(Material mat,int pass,float uniformWaterScale=1f,float offsetX=0,float offsetZ=0) {
+    Color[] Draw(Material mat,int pass,float uniformWaterScale=1f,float offsetX=0,float offsetZ=0,Matrix4x4? model=null) {
         // WaterMaterials.OnWaterRender: (offset.x, water.y, offset.y, UniformWaterScale).
         var properties=bound??new MaterialPropertyBlock();
         properties.SetVector("_SurfaceOffset",new Vector4(offsetX,0,offsetZ,uniformWaterScale));
@@ -38,7 +38,7 @@ public class Candle : MonoBehaviour
             if(bound==null)properties.SetFloat("_PlanarReflectionMipBias",0);
             commands.SetGlobalVector("_WorldSpaceLightPos0",new Vector4(0,1,0,0));
             commands.SetGlobalColor("_LightColor0",Color.white);
-            commands.DrawMesh(mesh,Matrix4x4.identity,mat,0,pass,properties);
+            commands.DrawMesh(mesh,model??Matrix4x4.identity,mat,0,pass,properties);
             cam.AddCommandBuffer(CameraEvent.AfterEverything,commands);
             try { cam.Render(); }
             finally { cam.RemoveCommandBuffer(CameraEvent.AfterEverything,commands); }
@@ -421,7 +421,20 @@ public class Candle : MonoBehaviour
                                 }
                                 int response=Changes(combinedDark,combined);
                                 Report("RAFT_LAYOUT_STAGE coordinates "+phase+" "+band+" "+sign+" "+differences[0]+" "+differences[1]+" "+differences[2]+" "+response);
-                                ok &= matches==1&&response>0;
+                                ok &= matches==1&&coordinateRoute==1&&response>0;
+                                // Keep the original local mesh and translate only the model matrix.
+                                mesh.vertices=originalVertices;mesh.RecalculateBounds();
+                                var modelTranslation=Matrix4x4.Translate(shift);
+                                var matrixDark=Draw(m,pass,1f,-shift.x,-shift.z,modelTranslation);
+                                bound.SetTexture("_PlanarReflectionTex",t);
+                                var matrixLit=Draw(m,pass,1f,-shift.x,-shift.z,modelTranslation);
+                                int litError=Changes(combined,matrixLit);
+                                int darkError=Changes(combinedDark,matrixDark);
+                                int missingX=Changes(matrixLit,Draw(m,pass,1f,0,-shift.z,modelTranslation));
+                                int missingZ=Changes(matrixLit,Draw(m,pass,1f,-shift.x,0,modelTranslation));
+                                int matrixResponse=Changes(matrixLit,matrixDark);
+                                Report("RAFT_LAYOUT_STAGE model "+phase+" "+band+" "+sign+" "+litError+" "+darkError+" "+missingX+" "+missingZ+" "+matrixResponse);
+                                ok &= litError==0&&darkError==0&&missingX>0&&missingZ>0&&matrixResponse==response;
                             }finally{
                                 mesh.vertices=originalVertices;mesh.RecalculateBounds();
                                 bound.SetTexture("_PlanarReflectionTex",t);
