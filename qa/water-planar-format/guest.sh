@@ -37,6 +37,7 @@ for attempt in 1 2; do
     awk '!seen[$0]++' "$root/markers"
     if grep -q '^RAFT_LAYOUT_FAIL' "$root/markers"; then exit 1; fi
     if grep -qx 'RAFT_LAYOUT_PASS vulkan linear' "$root/markers"; then
+        grep -qx 'RAFT_LAYOUT_STAGE profile 1280 576 30' "$root/markers" || exit 1
         awk '
         BEGIN {
             split("512 512 512 512 256 128 256 512",dpi," ")

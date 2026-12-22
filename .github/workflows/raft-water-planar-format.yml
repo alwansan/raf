@@ -76,7 +76,21 @@ jobs:
             cat original/Raft/Raft_Data/"$asset"/part-* > "owners/$asset"
           done
           cp qa/candle-android/Build.cs tiny/Assets/Editor/
-          cp qa/water-planar-format/Candle.cs tiny/Assets/
+          cp qa/water-planar-format/{Candle,RaftMobileProfile,WaterCamera,ReflectionProbeUpdater}.cs tiny/Assets/
+          cp qa/water-planar-format/RaftForwardScene.cs tiny/Assets/Editor/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("tiny/Assets/Editor/Build.cs")
+          text=p.read_text()
+          needle='new GameObject("Candle").AddComponent<Candle>();'
+          assert text.count(needle)==1
+          p.write_text(text.replace(needle,needle+'''
+                  var probe=new GameObject("ProfileCheck");
+                  var cam=probe.AddComponent<Camera>();
+                  cam.enabled=false;cam.renderingPath=RenderingPath.DeferredShading;cam.allowHDR=true;cam.allowMSAA=true;
+                  probe.AddComponent<UltimateWater.WaterCamera>();
+                  probe.AddComponent<ReflectionProbeUpdater>();'''))
+          PY
           cp qa/water-planar-depth/Marker.shader tiny/Assets/Resources/
           PYTHONPATH=. python3 -B qa/water-planar-format/bind.py "$RUNNER_TEMP/owner.txt" tiny/Assets/Binding.cs
           cp "$RUNNER_TEMP"/{Allocator,RenderTexturesCache,TemporaryRenderTexture,UInt64EqualityComparer}.cs tiny/Assets/

@@ -4361,6 +4361,17 @@ jobs:
             --project "$RUNNER_TEMP/project/ExportedProject" \
             --verified-external-master-bank "$RUNNER_TEMP/gt-verified-audio/Raft_Data/StreamingAssets/MasterBank.bank" \
             --report "$RUNNER_TEMP/original-streaming-assets.json" --apply
+      - name: Stage Android forward rendering in private compatibility builds only
+        if: ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && contains(github.event.head_commit.message, '[raft-mobile-forward]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/project/ExportedProject/Assets"
+          mkdir -p "$assets/Editor/RaftAndroid" "$assets/RaftAndroid/QA"
+          cp qa/water-planar-format/RaftForwardScene.cs "$assets/Editor/RaftAndroid/"
+          cp qa/water-planar-format/RaftMobileProfile.cs "$assets/RaftAndroid/QA/"
+          cmp qa/water-planar-format/RaftForwardScene.cs "$assets/Editor/RaftAndroid/RaftForwardScene.cs"
+          cmp qa/water-planar-format/RaftMobileProfile.cs "$assets/RaftAndroid/QA/RaftMobileProfile.cs"
       - name: Stage native ARM64 build entry point without changing original scenes
         shell: bash
         run: |

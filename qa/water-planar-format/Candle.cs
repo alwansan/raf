@@ -554,10 +554,24 @@ public class Candle : MonoBehaviour
         try {
             if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan || QualitySettings.activeColorSpace!=ColorSpace.Linear)
                 throw new System.Exception();
+            stage="profile";
+            var probe=GameObject.Find("ProfileCheck");
+            var pc=probe.GetComponent<Camera>();
+            var wc=probe.GetComponent<UltimateWater.WaterCamera>();
+            if(pc.renderingPath!=RenderingPath.Forward||pc.allowHDR||pc.allowMSAA||
+               wc._RenderMode!=UltimateWater.WaterCamera.Mode.DefaultQueue||!wc._RenderWaterDepth||
+               probe.GetComponent<ReflectionProbeUpdater>().enabled||
+               Application.targetFrameRate!=30||QualitySettings.shadowDistance>32||
+               QualitySettings.realtimeReflectionProbes||
+               RaftMobileProfile.Target(2400,1080)!=new Vector2Int(1280,576)||
+               RaftMobileProfile.Target(1080,2400)!=new Vector2Int(576,1280)||
+               RaftMobileProfile.Target(960,540)!=new Vector2Int(960,540))throw new System.Exception();
+            Report("RAFT_LAYOUT_STAGE profile 1280 576 30");
             rt=new RenderTexture(N,N,24,RenderTextureFormat.ARGBHalf,RenderTextureReadWrite.Linear);
             reader=new Texture2D(N,N,TextureFormat.RGBAFloat,false,true);
             cam=new GameObject("Offscreen").AddComponent<Camera>();
             cam.enabled=false;cam.cullingMask=0;cam.targetTexture=rt;
+            cam.renderingPath=RenderingPath.Forward;cam.allowHDR=false;cam.allowMSAA=false;
             cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.25f,.5f,.75f,1);
             cam.orthographic=false;cam.fieldOfView=60;cam.aspect=1;
             cam.nearClipPlane=.1f;cam.farClipPlane=100f;
