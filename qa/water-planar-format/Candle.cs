@@ -234,6 +234,7 @@ public class Candle : MonoBehaviour
             targets[i]=target;
         }
         var shifts=new[]{new Vector3(.125f,.0625f,-.1875f),new Vector3(-.125f,-.0625f,.1875f)};
+        int coordinateRoute=-1;
         var originalVertices=mesh.vertices;
         // Spatially uniform normals prevent different world UVs from moving the wave pattern.
         var fixedSlopes=new[]{zero,Solid(new Color(.0625f,0,0,0)),Solid(new Color(0,-.0625f,0,0)),Solid(new Color(-.0625f,.0625f,0,0))};
@@ -363,6 +364,9 @@ public class Candle : MonoBehaviour
                             foreach(string displacementName in displacement)bound.SetTexture(displacementName,zero);
                             bound.SetTexture(displacement[band],pieces[sign,3]);
                             var combined=Draw(m,pass);
+                            bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                            var combinedDark=Draw(m,pass);
+                            bound.SetTexture("_PlanarReflectionTex",t);
                             bound.SetTexture(names[0],fixedSlopes[band]);
                             bound.SetTexture(names[1],zero);
                             var displacedLight=Draw(m,pass);
@@ -394,6 +398,30 @@ public class Candle : MonoBehaviour
                                 int reflectionDrift=Changes(deltaA,deltaB);
                                 Report("RAFT_LAYOUT_STAGE projected "+phase+" "+band+" "+sign+" "+visibleLight+" "+visibleReference+" "+litDrift+" "+darkDrift+" "+reflectionDrift);
                                 ok &= visibleLight>0&&visibleLight==visibleReference&&reflectionDrift==0;
+                                // Compare world-locked sampling, inverse translation and forward
+                                // translation. Require a single consistent match in both lighting states.
+                                bound.SetTexture(names[0],targets[0]);
+                                bound.SetTexture(names[1],targets[1]);
+                                var shift=shifts[sign];
+                                int[] differences=new int[3];
+                                int matches=0;
+                                for(int route=0;route<3;route++){
+                                    float factor=route==0?0:(route==1?-1:1);
+                                    float u=factor*shift.x,v=factor*shift.z;
+                                    bound.SetTexture("_PlanarReflectionTex",t);
+                                    int illuminated=Changes(combined,Draw(m,pass,1f,u,v));
+                                    bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                                    int unlit=Changes(combinedDark,Draw(m,pass,1f,u,v));
+                                    differences[route]=illuminated+unlit;
+                                    if(differences[route]==0){
+                                        if(coordinateRoute<0)coordinateRoute=route;
+                                        ok &= coordinateRoute==route;
+                                        matches++;
+                                    }
+                                }
+                                int response=Changes(combinedDark,combined);
+                                Report("RAFT_LAYOUT_STAGE coordinates "+phase+" "+band+" "+sign+" "+differences[0]+" "+differences[1]+" "+differences[2]+" "+response);
+                                ok &= matches==1&&response>0;
                             }finally{
                                 mesh.vertices=originalVertices;mesh.RecalculateBounds();
                                 bound.SetTexture("_PlanarReflectionTex",t);
