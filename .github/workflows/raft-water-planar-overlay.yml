@@ -1,8 +1,8 @@
-name: Raft isolated planar depth private import gate and Unity overlay
+name: Raft combined planar depth and camera state private overlay
 on:
   push:
     branches: [feature/android-native-port]
-    paths: ['.github/workflows/raft-water-planar-overlay.yml','scripts/raft_planar_overlay.py']
+    paths: ['.github/workflows/raft-water-planar-overlay.yml','scripts/raft_planar_overlay.py','scripts/raft_planar_state.py','scripts/raft_planar_pause.py']
 permissions:
   contents: read
 jobs:

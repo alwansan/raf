@@ -1,7 +1,29 @@
 """Opt-in scratch ILSpy edit. Never touch installed applications or source binaries."""
 from pathlib import Path
 import sys
+import re
+from scripts.raft_planar_state import patch_state, FIELDS, executable_only
 from scripts.raft_planar_stage import digest, OWNER, replace, DEPTH, patch
+
+
+def combined(raw):
+    text = raw.decode('utf-8')
+    owner, = re.finditer(r'\bclass\s+PlanarReflection\b[^;{}]*\{', executable_only(text))
+    edited = patch_state(patch(text))
+    pos = owner.end()
+    if edited[:pos] != text[:pos]:
+        raise ValueError('owner prefix drift')
+    edited = edited[:pos] + FIELDS + edited[pos:]
+    if edited.count(DEPTH) != 1 or edited.count(FIELDS) != 1:
+        raise ValueError('camera edit count')
+    # All six additions must disappear outside the Android player. Compare
+    # the whole resulting file, preserving original line endings and BOM.
+    without_depth = edited.replace(DEPTH, '0', 1)
+    restored, count = re.subn(r'\n#if UNITY_ANDROID && !UNITY_EDITOR\n(?:(?!\n#).)*\n#endif\n',
+                              '', without_depth, flags=re.S)
+    if count != 6 or restored.encode() != raw:
+        raise ValueError('non-player source drift')
+    return edited.encode()
 
 
 def stage(export):
@@ -15,9 +37,7 @@ def stage(export):
     text = raw.decode('utf-8-sig')
     if digest(text.encode()) != OWNER:
         raise ValueError('camera digest')
-    data = patch(raw.decode('utf-8')).encode()
-    if data.count(DEPTH.encode()) != 1 or data.replace(DEPTH.encode(), b'0') != raw:
-        raise ValueError('unexpected camera edit')
+    data = combined(raw)
     replace(path, data)
     try:
         if path.read_bytes() != data:
@@ -25,7 +45,7 @@ def stage(export):
     except BaseException:
         replace(path, raw)
         raise
-    print('RAFT_PLANAR_OVERLAY staged 16')
+    print('RAFT_PLANAR_OVERLAY staged depth 16 state 6')
     return data
 
 
@@ -60,7 +80,12 @@ def test(export, sandbox):
             assert target.read_bytes() == expected
             assert meta.exists() == linked and (not linked or meta.read_bytes() == identity)
             print('RAFT_PLANAR_OVERLAY case', int(enabled), int(linked), 'ok')
-    for invalid in (expected, raw+b'\n'):
+    assert expected.count(b'raftMirrors.Remove(') == 1
+    assert expected.count(b'raftMirrors.Clear()') == 1
+    assert expected.count(b'raftMirrors.TryGetValue(') == 1
+    assert expected.count(b'raftMirrors[waterCamera.CameraComponent]') == 1
+    depth_only = patch(raw.decode('utf-8')).encode()
+    for invalid in (expected, depth_only, raw+b'\n'):
         owner.write_bytes(invalid)
         try:
             stage(source)
@@ -69,7 +94,21 @@ def test(export, sandbox):
         else:
             raise AssertionError('changed source accepted')
     assert path.read_bytes() == raw
-    print('RAFT_PLANAR_OVERLAY_PASS cases 4 rejections 2')
+    owner.write_bytes(raw)
+    from unittest.mock import patch as mock
+    def corrupt(path, data):
+        replace(path, data)
+        if data == expected:
+            path.write_bytes(data+b' ')
+    with mock(__name__+'.replace', side_effect=corrupt):
+        try:
+            stage(source)
+        except ValueError as error:
+            assert str(error) == 'camera verification'
+        else:
+            raise AssertionError('corrupted write accepted')
+    assert owner.read_bytes() == raw
+    print('RAFT_PLANAR_OVERLAY_PASS cases 4 rejections 3 rollback 1')
 
 
 if __name__ == '__main__':
