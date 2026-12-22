@@ -29,7 +29,8 @@ public class Candle : MonoBehaviour
     readonly CommandBuffer[] recorded=new CommandBuffer[2];
     readonly Color[][] referenceFrames=new Color[2][];
     bool readyForFrames;
-    System.Func<int,int,CommandBuffer,bool> prepareLive;
+    System.Func<int,int,bool,CommandBuffer,bool> prepareLive;
+    readonly Color[][] movedFrames=new Color[5][];
     readonly Color[][] waveFrames=new Color[5][];
     System.Func<bool> finishLive;
     Color[] Draw(Material mat,int pass,float uniformWaterScale=1f,float offsetX=0,float offsetZ=0,Matrix4x4? model=null) {
@@ -679,10 +680,13 @@ public class Candle : MonoBehaviour
                             bound.SetTexture("_GlobalNormalMap",controls[sampleIndex,0]);
                             bound.SetTexture("_GlobalNormalMap1",controls[sampleIndex,1]);
                             waveFrames[sampleIndex]=Draw(m,pass);
+                            var translation=shifts[sampleIndex%2];
+                            movedFrames[sampleIndex]=Draw(m,pass,1f,-translation.x,-translation.z,Matrix4x4.Translate(translation));
                         }
                         bound.SetTexture("_GlobalNormalMap",zero);
                         bound.SetTexture("_GlobalNormalMap1",zero);
                         waveFrames[4]=live;
+                        movedFrames[4]=live;
                         ok &= Changes(live,Draw(m,pass))==0;
                     }
                     if(tick==1)alternate=live;
@@ -710,7 +714,7 @@ public class Candle : MonoBehaviour
                 }
                 // Last pan returned to the original wide, oblique mirror projection.
                 var liveProjection=reflection.projectionMatrix;
-                prepareLive=(shadeIndex,waveIndex,buffer)=>{
+                prepareLive=(shadeIndex,waveIndex,moveSurface,buffer)=>{
                     reflection.projectionMatrix=liveProjection;
                     if(!binder.Select(440,.5f,.25f,.25f,0))return false;
                     var activeLease=binder.Target(mobile.x,mobile.y,reflection,true,true);
@@ -746,6 +750,12 @@ public class Candle : MonoBehaviour
                                 props.SetTexture(pair==0?"_GlobalNormalMap":"_GlobalNormalMap1",targets[pair]);
                             }
                         }finally{RenderTexture.active=beforeFFT;}
+                    }
+                    if(moveSurface){
+                        foreach(var mapName in displacement)props.SetTexture(mapName,zero);
+                        // Split X/Y/Z across rotating bands; the reference uses only a model matrix.
+                        if(waveIndex<4)for(int axisIndex=0;axisIndex<3;axisIndex++)
+                            props.SetTexture(displacement[(waveIndex+axisIndex)%4],pieces[waveIndex%2,axisIndex]);
                     }
                     props.SetVector("_PlanarReflectionPack",pack);
                     props.SetVector("_SurfaceOffset",new Vector4(0,0,0,1));
@@ -810,8 +820,10 @@ public class Candle : MonoBehaviour
                 stable &= frame>previous&&drift==0&&stale>0;
                 previous=frame;
             }
-            foreach(bool animated in new[]{false,true}){
-                stage=animated?"wavestream":"stream";
+            for(int mode=0;mode<3;mode++){
+                bool animated=mode!=0;
+                bool moving=mode==2;
+                stage=moving?"movedstream":animated?"wavestream":"stream";
                 // No ReadPixels, CPU copy, or persistent reflection snapshot between submissions.
                 for(int k=0;k<delayed.Length;k++){
                     yield return null;
@@ -820,7 +832,7 @@ public class Candle : MonoBehaviour
                     cam.targetTexture=delayed[k];
                     cam.enabled=true;
                     using(var buffer=new CommandBuffer()){
-                        if(!prepareLive(animated?0:k%2,animated?k%5:-1,buffer)){Report("RAFT_LAYOUT_FAIL stream binding");yield break;}
+                        if(!prepareLive(animated?0:k%2,animated?k%5:-1,moving,buffer)){Report("RAFT_LAYOUT_FAIL stream binding");yield break;}
                         cam.AddCommandBuffer(CameraEvent.AfterEverything,buffer);
                         try{yield return new WaitForEndOfFrame();}
                         finally{cam.RemoveCommandBuffer(CameraEvent.AfterEverything,buffer);}
@@ -838,12 +850,25 @@ public class Candle : MonoBehaviour
                         copy.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
                     }finally{RenderTexture.active=prior;}
                     var pixels=copy.GetPixels();
-                    var expected=animated?waveFrames[k%5]:referenceFrames[k%2];
-                    var old=animated?waveFrames[(k+4)%5]:referenceFrames[1-k%2];
+                    var references=moving?movedFrames:waveFrames;
+                    var expected=animated?references[k%5]:referenceFrames[k%2];
+                    var old=animated?references[(k+4)%5]:referenceFrames[1-k%2];
                     int drift=Changes(expected,pixels);
                     int stale=Changes(old,pixels);
                     int flat=Changes(referenceFrames[0],pixels);
-                    if(animated){
+                    if(moving){
+                        var stationary=waveFrames[k%5];
+                        int changed=Changes(stationary,pixels);
+                        int edges=0,outlineError=0;
+                        Color background=referenceFrames[0][0];
+                        for(int px=0;px<pixels.Length;px++){
+                            bool outside=pixels[px].Equals(background);
+                            if(outside!=stationary[px].Equals(background))edges++;
+                            if(outside!=expected[px].Equals(background))outlineError++;
+                        }
+                        Report("RAFT_LAYOUT_STAGE movedstream "+k+" "+frameIds[k]+" "+drift+" "+stale+" "+changed+" "+edges+" "+outlineError);
+                        stable &= outlineError==0&&(k==4?changed==0&&edges==0:changed>=edges&&edges>0);
+                    }else if(animated){
                         Report("RAFT_LAYOUT_STAGE wavestream "+k+" "+frameIds[k]+" "+drift+" "+stale+" "+flat);
                         stable &= k==4?flat==0:flat>0;
                     }else Report("RAFT_LAYOUT_STAGE stream "+k+" "+frameIds[k]+" "+drift+" "+stale);
