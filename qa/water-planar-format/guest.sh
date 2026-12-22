@@ -93,6 +93,11 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="stream" {
+            if(NF!=6 || $3!~/^[0-5]$/ || $4!~/^[0-9]+$/ || $5!="0" || $6!~/^[0-9]+$/ || $6<1 || $6>737280)bad=1
+            if(($3 in stream) && (stream[$3]!=$4 || opposite[$3]!=$6))bad=1
+            stream[$3]=$4;opposite[$3]=$6
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="frames" {
             if(NF!=6 || $3!~/^[0-5]$/ || $4!~/^[0-9]+$/ || $5!="0" || $6!~/^[0-9]+$/ || $6<1 || $6>737280)bad=1
             frames[$3]=$4;stale[$3]=$6
@@ -136,6 +141,7 @@ for attempt in 1 2; do
             if(length(refresh)!=3 || refresh[0]!=refresh[2] || delta[1]!=delta[2])bad=1
             if(length(pan)!=3 || pan[2]!=refresh[0])bad=1
             for(i=0;i<6;i++)if(!(i in frames) || (i>0 && frames[i]+0<=frames[i-1]+0) || stale[i]!=delta[1])bad=1
+            for(i=0;i<6;i++)if(!(i in stream) || stream[i]+0!=frames[5]+i+1 || opposite[i]!=delta[1])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1
