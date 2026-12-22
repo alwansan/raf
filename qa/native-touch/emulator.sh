@@ -59,6 +59,9 @@ adb shell pm list features | grep -q 'android.hardware.vulkan.version'
 test "$(adb shell id -u | tr -d '\r')" = 2000
 echo 'NATIVE_GUEST_BOOT_PASS api=30 arm64_advertised=true vulkan_advertised=true'
 if [[ "$#" = 1 && "$1" = --boot-only ]]; then
+    if [[ "${RAFT_EDITOR_PROBE:-0}" == 1 ]]; then
+        timeout 150s bash qa/native-touch/editor_probe.sh
+    fi
     echo 'NATIVE_GUEST_TRANSPORT_ONLY game_installed=false'
     exit 0
 fi

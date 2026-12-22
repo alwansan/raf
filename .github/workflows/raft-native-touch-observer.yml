@@ -59,4 +59,8 @@ jobs:
           lfs: false
           sparse-checkout: qa/native-touch
       - name: Check clean API 30 guest transport without building or installing Raft
-        run: bash qa/native-touch/emulator.sh --boot-only
+        env:
+          RAFT_EDITOR_PROBE: '1'
+        run: |
+          python3 -m pip install --user Pillow==11.3.0
+          bash qa/native-touch/emulator.sh --boot-only
