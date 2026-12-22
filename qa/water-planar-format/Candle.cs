@@ -233,8 +233,16 @@ public class Candle : MonoBehaviour
             if(!target.Create())return false;
             targets[i]=target;
         }
-        var positive=new[]{Solid(new Color(.125f,0,0,0)),Solid(new Color(0,0,.125f,0))};
-        var negative=new[]{Solid(new Color(-.125f,0,0,0)),Solid(new Color(0,0,-.125f,0))};
+        var shifts=new[]{new Vector3(.125f,.0625f,-.1875f),new Vector3(-.125f,-.0625f,.1875f)};
+        var originalVertices=mesh.vertices;
+        var pieces=new Texture2D[2,4];
+        for(int sign=0;sign<2;sign++){
+            var d=shifts[sign];
+            pieces[sign,0]=Solid(new Color(d.x,0,0,0));
+            pieces[sign,1]=Solid(new Color(0,d.y,0,0));
+            pieces[sign,2]=Solid(new Color(0,0,d.z,0));
+            pieces[sign,3]=Solid(new Color(d.x,d.y,d.z,0));
+        }
         string[] displacement={"_GlobalDisplacementMap","_GlobalDisplacementMap1","_GlobalDisplacementMap2","_GlobalDisplacementMap3"};
         var references=new System.Collections.Generic.Dictionary<int,Color[]>();
         for(int phase=0;phase<8;phase++){
@@ -346,30 +354,34 @@ public class Candle : MonoBehaviour
                     bound.SetTexture("_PlanarReflectionTex",t);
                     var frame=Draw(m,pass);
                     if(turn==0){
-                        Color[] alongX=null;
-                        for(int axis=0;axis<2;axis++){
-                            var crest=positive[axis];
-                            var trough=negative[axis];
-                            string current=displacement[band],otherBand=displacement[(band+1)%4];
-                            bound.SetTexture(current,crest);
-                            var lifted=Draw(m,pass);
-                            bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
-                            int reflectedLift=Changes(lifted,Draw(m,pass));
-                            bound.SetTexture("_PlanarReflectionTex",t);
-                            bound.SetTexture(otherBand,trough);
-                            int cancelled=Changes(frame,Draw(m,pass));
-                            bound.SetTexture(current,zero);
-                            var lowered=Draw(m,pass);
-                            bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
-                            int reflectedLow=Changes(lowered,Draw(m,pass));
-                            bound.SetTexture("_PlanarReflectionTex",t);
-                            bound.SetTexture(otherBand,zero);
-                            int resetHeight=Changes(frame,Draw(m,pass));
-                            int direction=Changes(lifted,lowered);
-                            if(axis==0)alongX=lifted;
-                            int separation=axis==0?0:Changes(alongX,lifted);
-                            Report("RAFT_LAYOUT_STAGE lateral "+phase+" "+band+" "+axis+" "+separation+" "+direction+" "+reflectedLift+" "+reflectedLow+" "+cancelled+" "+resetHeight);
-                            ok &= direction>0&&reflectedLift>0&&reflectedLow>0&&cancelled==0&&resetHeight==0&&(axis==0||separation>0);
+                        for(int sign=0;sign<2;sign++){
+                            for(int part=0;part<3;part++)
+                                bound.SetTexture(displacement[(band+part)%4],pieces[sign,part]);
+                            var split=Draw(m,pass);
+                            foreach(string key in displacement)bound.SetTexture(key,zero);
+                            bound.SetTexture(displacement[band],pieces[sign,3]);
+                            var combined=Draw(m,pass);
+                            bound.SetTexture(displacement[band],zero);
+                            int mismatch=Changes(split,combined);
+                            int moved=Changes(frame,combined);
+                            var shifted=new Vector3[originalVertices.Length];
+                            for(int n=0;n<shifted.Length;n++)shifted[n]=originalVertices[n]+shifts[sign];
+                            Color[] geometric;
+                            try{
+                                mesh.vertices=shifted;mesh.RecalculateBounds();
+                                geometric=Draw(m,pass);
+                            }finally{
+                                mesh.vertices=originalVertices;mesh.RecalculateBounds();
+                            }
+                            int silhouette=0,outlineChange=0;
+                            for(int n=0;n<combined.Length;n++){
+                                bool inside=!combined[n].Equals(clear[n]);
+                                if(inside!=(!geometric[n].Equals(clear[n])))silhouette++;
+                                if(inside!=(!frame[n].Equals(clear[n])))outlineChange++;
+                            }
+                            int restore=Changes(frame,Draw(m,pass));
+                            Report("RAFT_LAYOUT_STAGE vector "+phase+" "+band+" "+sign+" "+moved+" "+outlineChange+" "+mismatch+" "+silhouette+" "+restore);
+                            ok &= moved>0&&outlineChange>0&&mismatch==0&&silhouette==0&&restore==0;
                         }
                     }
                     var east=Draw(m,pass,1f,1.375f,0);
