@@ -21,7 +21,8 @@ for name in ('OnWaterRender','OnWaterPostRender','ClearRenderTextures'):
     parts.append(staged[left:right])
 patched = FIELDS + '\n'.join(parts)
 control = original.replace('OnWaterRender', 'ControlRender', 1)
-Path(sys.argv[2]).write_text("""using UnityEngine;
+Path(sys.argv[2]).write_text("""using System.Collections.Generic;
+using UnityEngine;
 using UltimateWater.Internal;
 namespace UltimateWater.Internal {
     // Supply the fixture's pre-rendered mirror in place of the game camera manager.
@@ -44,8 +45,12 @@ internal class Binding {
     public bool Finish(Camera camera,int expected){
         if(camera)OnWaterPostRender(new WaterCamera{CameraComponent=camera});
         else ClearRenderTextures();
+#if UNITY_ANDROID && !UNITY_EDITOR
         Debug.Log("RAFT_STATE_STAGE cleanup "+expected+" "+raftMirrors.Count+" "+_TemporaryTargets.Count);
         return raftMirrors.Count==expected&&_TemporaryTargets.Count==expected;
+#else
+        throw new System.PlatformNotSupportedException();
+#endif
     }
     int captures;
     TemporaryRenderTexture next;
@@ -84,3 +89,13 @@ internal class Binding {
         return _Water.Renderer.PropertyBlock;
     }
 """ + control + "\n" + patched + "\n" + method + "\n}\n")
+
+# Check both Unity compilation contexts before invoking the builder.
+generated = Path(sys.argv[2]).read_text()
+assert 'using System.Collections.Generic;' in generated
+regions = re.findall(r'(?ms)^#if UNITY_ANDROID && !UNITY_EDITOR\n(.*?)^#endif', generated)
+assert any('raftMirrors.Count==expected' in region for region in regions)
+assert any('Dictionary<UnityEngine.Camera,RaftMirrorState> raftMirrors' in region for region in regions)
+editor = re.sub(r'(?ms)^#if UNITY_ANDROID && !UNITY_EDITOR\n.*?^#endif', '', generated)
+assert 'raftMirrors' not in executable_only(editor)
+print('RAFT_STATE_PLATFORM_GUARDS_PASS', len(regions))
