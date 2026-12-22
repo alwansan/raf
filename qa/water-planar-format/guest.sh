@@ -93,6 +93,12 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="wavestream" {
+            if(NF!=7 || $3!~/^[0-5]$/ || $4!~/^[0-9]+$/ || $5!="0" || $6<1 || ($3==4 ? $7!=0 : $7<1))bad=1
+            for(j=6;j<=7;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
+            if(($3 in waveid) && (waveid[$3]!=$4 || waveold[$3]!=$6 || waveflat[$3]!=$7))bad=1
+            waveid[$3]=$4;waveold[$3]=$6;waveflat[$3]=$7
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="stream" {
             if(NF!=6 || $3!~/^[0-5]$/ || $4!~/^[0-9]+$/ || $5!="0" || $6!~/^[0-9]+$/ || $6<1 || $6>737280)bad=1
             if(($3 in stream) && (stream[$3]!=$4 || opposite[$3]!=$6))bad=1
@@ -142,6 +148,8 @@ for attempt in 1 2; do
             if(length(pan)!=3 || pan[2]!=refresh[0])bad=1
             for(i=0;i<6;i++)if(!(i in frames) || (i>0 && frames[i]+0<=frames[i-1]+0) || stale[i]!=delta[1])bad=1
             for(i=0;i<6;i++)if(!(i in stream) || stream[i]+0!=frames[5]+i+1 || opposite[i]!=delta[1])bad=1
+            for(i=0;i<6;i++)if(!(i in waveid) || waveid[i]+0!=stream[5]+i+1)bad=1
+            if(waveflat[0]!=waveflat[5] || waveold[0]!=waveflat[0] || waveold[4]!=waveflat[3] || waveold[5]!=waveflat[5])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1

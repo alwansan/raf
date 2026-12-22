@@ -29,7 +29,8 @@ public class Candle : MonoBehaviour
     readonly CommandBuffer[] recorded=new CommandBuffer[2];
     readonly Color[][] referenceFrames=new Color[2][];
     bool readyForFrames;
-    System.Func<int,CommandBuffer,bool> prepareLive;
+    System.Func<int,int,CommandBuffer,bool> prepareLive;
+    readonly Color[][] waveFrames=new Color[5][];
     System.Func<bool> finishLive;
     Color[] Draw(Material mat,int pass,float uniformWaterScale=1f,float offsetX=0,float offsetZ=0,Matrix4x4? model=null) {
         // WaterMaterials.OnWaterRender: (offset.x, water.y, offset.y, UniformWaterScale).
@@ -671,7 +672,19 @@ public class Candle : MonoBehaviour
                         queued.DrawMesh(mesh,Matrix4x4.identity,m,0,pass,bound);
                         bound.SetTexture("_PlanarReflectionTex",surface);
                     }
-                    if(tick==0)initial=live;
+                    if(tick==0){
+                        initial=live;
+                        // Independently packed CPU controls, same mirror and viewport as the stream.
+                        for(int sampleIndex=0;sampleIndex<4;sampleIndex++){
+                            bound.SetTexture("_GlobalNormalMap",controls[sampleIndex,0]);
+                            bound.SetTexture("_GlobalNormalMap1",controls[sampleIndex,1]);
+                            waveFrames[sampleIndex]=Draw(m,pass);
+                        }
+                        bound.SetTexture("_GlobalNormalMap",zero);
+                        bound.SetTexture("_GlobalNormalMap1",zero);
+                        waveFrames[4]=live;
+                        ok &= Changes(live,Draw(m,pass))==0;
+                    }
                     if(tick==1)alternate=live;
                     int fromStart=Changes(initial,live);
                     int fromBlue=tick==2?Changes(alternate,live):0;
@@ -697,7 +710,7 @@ public class Candle : MonoBehaviour
                 }
                 // Last pan returned to the original wide, oblique mirror projection.
                 var liveProjection=reflection.projectionMatrix;
-                prepareLive=(shadeIndex,buffer)=>{
+                prepareLive=(shadeIndex,waveIndex,buffer)=>{
                     reflection.projectionMatrix=liveProjection;
                     if(!binder.Select(440,.5f,.25f,.25f,0))return false;
                     var activeLease=binder.Target(mobile.x,mobile.y,reflection,true,true);
@@ -723,6 +736,17 @@ public class Candle : MonoBehaviour
                     if(!binder.Invoke(cam,reflection,activeLease,true,true,1))return false;
                     var props=binder.Block;
                     if(props.GetTexture("_PlanarReflectionTex")!=mirrorImage||props.GetFloat("_PlanarReflectionMipBias")!=-2)return false;
+                    if(waveIndex>=0){
+                        var beforeFFT=RenderTexture.active;
+                        try{
+                            Graphics.Blit(inputs[waveIndex],atlas);
+                            for(int pair=0;pair<2;pair++){
+                                fft.SetVector("_Offset",offsets[pair]);
+                                Graphics.Blit(atlas,targets[pair],fft,3);
+                                props.SetTexture(pair==0?"_GlobalNormalMap":"_GlobalNormalMap1",targets[pair]);
+                            }
+                        }finally{RenderTexture.active=beforeFFT;}
+                    }
                     props.SetVector("_PlanarReflectionPack",pack);
                     props.SetVector("_SurfaceOffset",new Vector4(0,0,0,1));
                     props.SetVector("_WaterId",new Vector4(2,4,1.5f/256f,0));
@@ -786,37 +810,45 @@ public class Candle : MonoBehaviour
                 stable &= frame>previous&&drift==0&&stale>0;
                 previous=frame;
             }
-            stage="stream";
-            // No ReadPixels, CPU copy, or persistent reflection snapshot between submissions.
-            for(int k=0;k<delayed.Length;k++){
-                yield return null;
-                delayed[k]=new RenderTexture(output.descriptor);
-                if(!delayed[k].Create()){Report("RAFT_LAYOUT_FAIL stream allocation");yield break;}
-                cam.targetTexture=delayed[k];
-                cam.enabled=true;
-                using(var buffer=new CommandBuffer()){
-                    if(!prepareLive(k%2,buffer)){Report("RAFT_LAYOUT_FAIL stream binding");yield break;}
-                    cam.AddCommandBuffer(CameraEvent.AfterEverything,buffer);
-                    try{yield return new WaitForEndOfFrame();}
-                    finally{cam.RemoveCommandBuffer(CameraEvent.AfterEverything,buffer);}
-                    if(!finishLive()){Report("RAFT_LAYOUT_FAIL stream release");yield break;}
+            foreach(bool animated in new[]{false,true}){
+                stage=animated?"wavestream":"stream";
+                // No ReadPixels, CPU copy, or persistent reflection snapshot between submissions.
+                for(int k=0;k<delayed.Length;k++){
+                    yield return null;
+                    if(!animated)delayed[k]=new RenderTexture(output.descriptor);
+                    if(!delayed[k].IsCreated()&&!delayed[k].Create()){Report("RAFT_LAYOUT_FAIL stream allocation");yield break;}
+                    cam.targetTexture=delayed[k];
+                    cam.enabled=true;
+                    using(var buffer=new CommandBuffer()){
+                        if(!prepareLive(animated?0:k%2,animated?k%5:-1,buffer)){Report("RAFT_LAYOUT_FAIL stream binding");yield break;}
+                        cam.AddCommandBuffer(CameraEvent.AfterEverything,buffer);
+                        try{yield return new WaitForEndOfFrame();}
+                        finally{cam.RemoveCommandBuffer(CameraEvent.AfterEverything,buffer);}
+                        if(!finishLive()){Report("RAFT_LAYOUT_FAIL stream release");yield break;}
+                    }
+                    cam.enabled=false;
+                    frameIds[k]=Time.frameCount;
+                    stable &= frameIds[k]==previous+1;
+                    previous=frameIds[k];
                 }
-                cam.enabled=false;
-                frameIds[k]=Time.frameCount;
-                stable &= frameIds[k]==previous+1;
-                previous=frameIds[k];
-            }
-            for(int k=0;k<delayed.Length;k++){
-                var prior=RenderTexture.active;
-                try{
-                    RenderTexture.active=delayed[k];
-                    copy.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
-                }finally{RenderTexture.active=prior;}
-                var pixels=copy.GetPixels();
-                int drift=Changes(referenceFrames[k%2],pixels);
-                int stale=Changes(referenceFrames[1-k%2],pixels);
-                Report("RAFT_LAYOUT_STAGE stream "+k+" "+frameIds[k]+" "+drift+" "+stale);
-                stable &= drift==0&&stale>0;
+                for(int k=0;k<delayed.Length;k++){
+                    var prior=RenderTexture.active;
+                    try{
+                        RenderTexture.active=delayed[k];
+                        copy.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
+                    }finally{RenderTexture.active=prior;}
+                    var pixels=copy.GetPixels();
+                    var expected=animated?waveFrames[k%5]:referenceFrames[k%2];
+                    var old=animated?waveFrames[(k+4)%5]:referenceFrames[1-k%2];
+                    int drift=Changes(expected,pixels);
+                    int stale=Changes(old,pixels);
+                    int flat=Changes(referenceFrames[0],pixels);
+                    if(animated){
+                        Report("RAFT_LAYOUT_STAGE wavestream "+k+" "+frameIds[k]+" "+drift+" "+stale+" "+flat);
+                        stable &= k==4?flat==0:flat>0;
+                    }else Report("RAFT_LAYOUT_STAGE stream "+k+" "+frameIds[k]+" "+drift+" "+stale);
+                    stable &= drift==0&&stale>0;
+                }
             }
         }finally{
             cam.enabled=false;cam.targetTexture=rt;cam.aspect=savedAspect;
