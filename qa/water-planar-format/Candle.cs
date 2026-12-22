@@ -165,6 +165,8 @@ public class Candle : MonoBehaviour
         var wall=Marker(marker,0,2,Color.blue);
         wall.transform.position=new Vector3(0,2,1.8f);
         wall.transform.localScale=new Vector3(6,3.8f,.2f);
+        var ceiling=Marker(marker,0,5,Color.blue);
+        ceiling.transform.localScale=new Vector3(96,.2f,96);
         var callback=new GameObject("Source").AddComponent<Camera>();
         callback.enabled=true;callback.cullingMask=0;
         callback.projectionMatrix=cam.projectionMatrix;
@@ -190,6 +192,7 @@ public class Candle : MonoBehaviour
             var temp=new Allocator(t).Allocate();
             if(temp.Texture.depth!=16||temp.Texture.format!=t.format)return false;
             wall.SetActive(false);
+            ceiling.SetActive(false);
             stage="mirror";
             reflection.targetTexture=temp.Texture;
             bool saved=GL.invertCulling;
@@ -226,10 +229,46 @@ public class Candle : MonoBehaviour
             finally{GL.invertCulling=saved;reflection.targetTexture=null;}
             Graphics.Blit(temp.Texture,t,blit,0);
             RenderTexture.active=null;
+            int wallLit=Lit(t);
+            var narrow=Draw(m,pass);
+            Report("RAFT_LAYOUT_STAGE wall "+phase+" "+wallLit+" "+Changes(original,narrow));
+            stage="bands";
+            var mask=new Texture2D(w,h,TextureFormat.RGBA32,false,true);
+            var data=new Color32[w*h];
+            for(int axis=0;axis<2;axis++){
+                int[] hits=new int[4];
+                for(int band=0;band<4;band++){
+                    for(int k=0;k<data.Length;k++){
+                        int index=axis==0?(k%w)*4/w:(k/w)*4/h;
+                        byte v=index==band?(byte)255:(byte)0;
+                        data[k]=new Color32(v,v,v,255);
+                    }
+                    mask.SetPixels32(data);mask.Apply(false,false);
+                    Graphics.Blit(mask,t);
+                    RenderTexture.active=null;
+                    hits[band]=Changes(baseline,Draw(m,pass));
+                }
+                Report("RAFT_LAYOUT_STAGE bands "+phase+" "+axis+" "+hits[0]+" "+hits[1]+" "+hits[2]+" "+hits[3]);
+                ok &= hits[0]+hits[1]+hits[2]+hits[3]>=coverage;
+            }
+            Destroy(mask);
+            stage="ceiling";
+            ceiling.SetActive(true);
+            Color[] blue=null,pixels=null;
+            for(int shade=0;shade<2;shade++){
+                ceiling.GetComponent<Renderer>().sharedMaterial.SetVector("_Tint",shade==0?Color.blue:Color.yellow);
+                reflection.targetTexture=temp.Texture;
+                try{GL.invertCulling=true;reflection.Render();}
+                finally{GL.invertCulling=saved;reflection.targetTexture=null;}
+                Graphics.Blit(temp.Texture,t,blit,0);
+                RenderTexture.active=null;
+                pixels=Draw(m,pass);
+                if(shade==0)blue=pixels;
+            }
             int expanded=Lit(t);
             temp.Dispose();
-            var pixels=Draw(m,pass);
-            int geometry=Changes(original,pixels);
+            int geometry=Changes(blue,pixels);
+            ok &= wallLit>filtered&&expanded>wallLit&&Changes(original,pixels)>0&&counts[3]>0;
             Report("RAFT_LAYOUT_STAGE geometry "+phase+" "+filtered+" "+expanded+" "+geometry);
             ok &= restored==0&&expanded>filtered&&geometry>0&&geometry<=coverage;
             bound=new Binding().Apply(reflection,output,multiplier);
