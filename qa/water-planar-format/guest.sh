@@ -55,11 +55,24 @@ for attempt in 1 2; do
             for(j=5;j<=8;j++)if($j!~/^[0-9]+$/ || $j>9216)bad=1
             bands[$3,$4]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="normals" {
+            if(NF!=7 || $3!~/^[0-7]$/ || $4!~/^[0-6]$/ || $5<1 || $5>9216 || $6!~/^[0-9]+$/ || $6>9216 || $7!="0")bad=1
+            normals[$3,$4]=1
+        }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="recovery" {
+            if(NF!=4 || $3!~/^[0-7]$/ || $4!="0")bad=1
+            recovery[$3]=1
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="geometry" {
             if(NF!=6 || $3!~/^[0-7]$/ || $4<1 || $5<=$4 || $6<1 || $6>9216)bad=1
             shapes[$3]=1
         }
-        END {for(i=0;i<8;i++)if(!(i in seen)||!(i in biases)||!(i in shapes)||!((i,0) in bands)||!((i,1) in bands))bad=1;exit bad+0}
+        END {
+            for(i=0;i<8;i++){
+                if(!(i in recovery))bad=1
+                for(j=0;j<7;j++)if(!((i,j) in normals))bad=1
+            }
+            for(i=0;i<8;i++)if(!(i in seen)||!(i in biases)||!(i in shapes)||!((i,0) in bands)||!((i,1) in bands))bad=1;exit bad+0}
         ' "$root/markers" || { echo RAFT_LAYOUT_INVALID_READBACK; exit 1; }
         exit 0
     fi

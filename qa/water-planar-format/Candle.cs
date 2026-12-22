@@ -171,6 +171,10 @@ public class Candle : MonoBehaviour
         callback.enabled=true;callback.cullingMask=0;
         callback.projectionMatrix=cam.projectionMatrix;
         callback.worldToCameraMatrix=cam.worldToCameraMatrix;
+        // Only vary FFT normal inputs. Keep the foam normal and profile unchanged.
+        var normals=new[]{normal,Solid(new Color(0,0,1,1)),zero,
+            Solid(new Color(.125f,0,0,0)),Solid(new Color(-.125f,0,0,0)),
+            Solid(new Color(0,.125f,0,0)),Solid(new Color(0,-.125f,0,0))};
         var references=new System.Collections.Generic.Dictionary<int,Color[]>();
         for(int phase=0;phase<8;phase++){
             stage="allocate";
@@ -232,6 +236,26 @@ public class Candle : MonoBehaviour
             int wallLit=Lit(t);
             var narrow=Draw(m,pass);
             Report("RAFT_LAYOUT_STAGE wall "+phase+" "+wallLit+" "+Changes(original,narrow));
+            stage="normals";
+            var names=new[]{"_GlobalNormalMap","_GlobalNormalMap1","_GlobalNormalMap2","_GlobalNormalMap3"};
+            for(int test=0;test<normals.Length;test++){
+                foreach(string name in names)m.SetTexture(name,normals[test]);
+                bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                var dark=Draw(m,pass);
+                bound.SetTexture("_PlanarReflectionTex",Texture2D.whiteTexture);
+                int lit=Changes(dark,Draw(m,pass));
+                bound.SetTexture("_PlanarReflectionTex",t);
+                var scene=Draw(m,pass);
+                int hit=Changes(dark,scene);
+                int replay=Changes(scene,Draw(m,pass));
+                Report("RAFT_LAYOUT_STAGE normals "+phase+" "+test+" "+lit+" "+hit+" "+replay);
+                ok &= lit>0&&lit<=coverage&&hit<=coverage&&replay==0;
+                if(test==0)ok &= Changes(narrow,scene)==0&&Changes(baseline,dark)==0;
+            }
+            foreach(string name in names)m.SetTexture(name,normal);
+            int recovery=Changes(narrow,Draw(m,pass));
+            Report("RAFT_LAYOUT_STAGE recovery "+phase+" "+recovery);
+            ok &= recovery==0;
             stage="bands";
             var mask=new Texture2D(w,h,TextureFormat.RGBA32,false,true);
             var data=new Color32[w*h];
