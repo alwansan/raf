@@ -67,6 +67,17 @@ public class Candle : MonoBehaviour
         go.GetComponent<Renderer>().sharedMaterial=mat;
         return go;
     }
+    int Lit(RenderTexture target){
+        var previous=RenderTexture.active;
+        var copy=new Texture2D(target.width,target.height,TextureFormat.RGBAFloat,false,true);
+        try{
+            RenderTexture.active=target;
+            copy.ReadPixels(new Rect(0,0,target.width,target.height),0,0,false);
+            int count=0;
+            foreach(var v in copy.GetPixels())if(v.r+v.g+v.b>.01f)count++;
+            return count;
+        }finally{RenderTexture.active=previous;Destroy(copy);}
+    }
     bool Test(int id) {
         stage="load";
         var shader=Resources.Load<Shader>("D"+id);
@@ -153,6 +164,8 @@ public class Candle : MonoBehaviour
         back.transform.localScale=front.transform.localScale*1.5f;
         var callback=new GameObject("Source").AddComponent<Camera>();
         callback.enabled=true;callback.cullingMask=0;
+        callback.projectionMatrix=cam.projectionMatrix;
+        callback.worldToCameraMatrix=cam.worldToCameraMatrix;
         var references=new System.Collections.Generic.Dictionary<int,Color[]>();
         for(int phase=0;phase<8;phase++){
             stage="allocate";
@@ -178,14 +191,27 @@ public class Candle : MonoBehaviour
             bool saved=GL.invertCulling;
             try{GL.invertCulling=true;reflection.Render();}
             finally{GL.invertCulling=saved;reflection.targetTexture=null;}
+            int raw=Lit(temp.Texture);
             Graphics.Blit(temp.Texture,t,blit,0);
+            int filtered=Lit(t);
             RenderTexture.active=null;
             temp.Dispose();
             if(!binder.Invoke(callback,reflection,output,true,true,1))return false;
             bound=binder.Block;
             if(bound.GetTexture("_PlanarReflectionTex")!=t||bound.GetFloat("_PlanarReflectionMipBias")!=(small?-3:-2))return false;
             bound.SetVector("_PlanarReflectionPack",pack);
+            stage="binding";
+            var held=bound;
+            bound.SetTexture("_PlanarReflectionTex",Texture2D.whiteTexture);
+            int white=Changes(baseline,Draw(m,pass));
+            bound.SetTexture("_PlanarReflectionTex",t);
             var pixels=Draw(m,pass);
+            bound=new Binding().Apply(reflection,output,multiplier);
+            bound.SetVector("_PlanarReflectionPack",pack);
+            int direct=Changes(baseline,Draw(m,pass));
+            bound=held;
+            Report("RAFT_LAYOUT_STAGE probe "+phase+" "+raw+" "+filtered+" "+white+" "+direct);
+            ok &= raw>0&&filtered>0&&white>0&&direct>0;
             int visible=Changes(baseline,pixels),key=hdr?(portrait?2:0)+(small?1:0):4;
             if(!references.ContainsKey(key))references[key]=pixels;
             int drift=Changes(references[key],pixels);
