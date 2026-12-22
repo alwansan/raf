@@ -44,9 +44,54 @@ public class Candle : MonoBehaviour
             finally { cam.RemoveCommandBuffer(CameraEvent.AfterEverything,commands); }
         }
         RenderTexture.active=rt;
-        reader.ReadPixels(new Rect(0,0,N,N),0,0);
+        reader.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);
         RenderTexture.active=null;
         return reader.GetPixels();
+    }
+    bool Wide(Material mat,int pass,RenderTexture image){
+        var prior=rt;
+        var priorReader=reader;
+        float aspect=cam.aspect;
+        var priorBlock=bound;
+        var size=RaftMobileProfile.Target(2400,1080);
+        var target=new RenderTexture(size.x,size.y,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
+        if(!target.Create())return false;
+        var capture=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false,true);
+        try{
+            rt=target;reader=capture;cam.targetTexture=target;cam.aspect=(float)size.x/size.y;
+            cam.Render();
+            RenderTexture.active=rt;
+            reader.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
+            RenderTexture.active=null;
+            var clearWide=reader.GetPixels();
+            bound=new MaterialPropertyBlock();
+            bound.SetMatrix("_PlanarReflectionProj",priorBlock.GetMatrix("_PlanarReflectionProj"));
+            bound.SetFloat("_PlanarReflectionMipBias",priorBlock.GetFloat("_PlanarReflectionMipBias"));
+            bound.SetVector("_PlanarReflectionPack",priorBlock.GetVector("_PlanarReflectionPack"));
+            bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+            var unlit=Draw(mat,pass);
+            int covered=Changes(clearWide,unlit);
+            bound.SetTexture("_PlanarReflectionTex",image);
+            var first=Draw(mat,pass);
+            int reflected=Changes(first,unlit);
+            int replay=0,black=0,white=0;
+            for(int i=0;i<4;i++){
+                var next=Draw(mat,pass);
+                replay+=Changes(first,next);
+                foreach(var px in next){
+                    if(px.r==0&&px.g==0&&px.b==0)black++;
+                    if(px.r==1&&px.g==1&&px.b==1)white++;
+                }
+            }
+            bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+            int reset=Changes(unlit,Draw(mat,pass));
+            Report("RAFT_LAYOUT_STAGE wide "+size.x+" "+size.y+" "+covered+" "+reflected+" "+replay+" "+reset+" "+black+" "+white);
+            return covered>1000&&covered<first.Length&&reflected>0&&reflected<=covered&&replay==0&&reset==0&&black<4*covered&&white<4*covered;
+        }finally{
+            RenderTexture.active=null;cam.targetTexture=prior;cam.aspect=aspect;
+            rt=prior;reader=priorReader;bound=priorBlock;
+            target.Release();Destroy(target);Destroy(capture);
+        }
     }
     int Changes(Color[] a,Color[] b) {
         int count=0;
@@ -538,6 +583,11 @@ public class Candle : MonoBehaviour
             int repeat=Changes(pixels,Draw(m,pass));
             Report("RAFT_LAYOUT_STAGE layout "+phase+" "+w+" "+h+" "+visible+" "+drift+" "+repeat);
             ok &= visible>0&&visible<=coverage&&drift==0&&repeat==0;
+            if(phase==1){
+                stage="wide";
+                ok &= Wide(m,pass,t);
+                ok &= Changes(pixels,Draw(m,pass))==0;
+            }
             if(!binder.Finish(callback,0))return false;
         }
         callback.enabled=false;

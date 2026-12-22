@@ -93,6 +93,11 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="wide" {
+            if(NF!=10 || $3!=1280 || $4!=576 || $5<=1000 || $5>=737280 || $6<1 || $6>$5 || $7!="0" || $8!="0" || $9>=4*$5 || $10>=4*$5)bad=1
+            for(j=3;j<=10;j++)if($j!~/^[0-9]+$/)bad=1
+            wide=1
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="vector" {
             if(NF!=10 || $3!~/^[0-7]$/ || $4!~/^[0-3]$/ || $5!~/^[01]$/ || $8!="0" || $9!="0" || $10!="0")bad=1
             for(j=6;j<=7;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
@@ -112,6 +117,7 @@ for attempt in 1 2; do
             shapes[$3]=1
         }
         END {
+            if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1
                 for(j=0;j<4;j++)for(k=0;k<3;k++)if(!((i,j,0) in models)||!((i,j,1) in models)||!((i,j,0) in coords)||!((i,j,1) in coords)||!((i,j,0) in projected)||!((i,j,1) in projected)||!((i,j,0) in vector)||!((i,j,1) in vector)||!((i,j,k) in mips)||!((i,j,k) in offset)||!((i,j) in motion)||!((i,j,k) in generated)||!(("atlas",i,j,k) in checked)||!(("reference",i,j,k) in checked))bad=1
