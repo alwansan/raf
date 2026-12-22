@@ -148,8 +148,24 @@ public class Candle : MonoBehaviour
         if(!output.Texture.Create())return false;
         var allocator=new Allocator(output.Texture);
         Color[] closest=null,distant=null,correct=null,incorrect=null;
-        int[] depths={24,24,0,0,16,16,24,24,16,16};
-        for(int phase=0;phase<10;phase++){
+        int[] depths={24,24,0,0,16,16,24,24,16,16,16,16};
+        for(int phase=0;phase<depths.Length;phase++){
+            // A zero weighted profile stops OnWaterRender before it updates
+            // properties. Measure retained and explicitly neutralized bindings
+            // without capturing another frame, then resume on the same block.
+            if(phase==8||phase==9){
+                var disabled=pack;
+                disabled.x=0;
+                bound.SetVector("_PlanarReflectionPack",disabled);
+                if(phase==9)bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                var paused=Draw(m,pass);
+                int residual=Changes(baseline,paused);
+                int difference=Changes(correct,paused);
+                Debug.Log("RAFT_PARTIAL_STAGE paused "+phase+" "+residual+" "+difference);
+                if(phase==8)ok &= residual>0&&difference==0;
+                else ok &= residual==0&&difference>0;
+                continue;
+            }
             stage="capture";
             int bits=depths[phase];
             bool nearFirst=phase%2==0;
@@ -169,7 +185,7 @@ public class Candle : MonoBehaviour
             stage="surface";
             bound=binder.Apply(reflection,output,1);
             var settings=pack;
-            if(phase==8)settings.x=0;
+            if(phase==10||phase==11)stage="resumed";
             bound.SetVector("_PlanarReflectionPack",settings);
             var image=Draw(m,pass);
             if(phase==2)incorrect=image;
@@ -186,10 +202,9 @@ public class Candle : MonoBehaviour
             int order=phase<3?0:Changes(incorrect,image);
             Debug.Log("RAFT_PARTIAL_RGB "+phase+" "+bits+" "+changed+" "+fromNear+" "+fromFar+" "+leaks+" "+delta+" "+order);
             ok &= leaks==0&&changed<=coverage;
-            if(phase==8)ok &= changed==0&&delta>0;
-            else ok &= changed>0;
+            ok &= changed>0;
             if(phase==1)ok &= fromNear>0;
-            if(phase>=3&&phase!=8)ok &= fromNear>0&&fromFar>0&&delta==0&&order>0;
+            if(phase>=3)ok &= fromNear>0&&fromFar>0&&delta==0&&order>0;
         }
         bound=null;
         int reset=Changes(baseline,Draw(m,pass));
