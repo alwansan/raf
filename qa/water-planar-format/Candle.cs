@@ -235,6 +235,8 @@ public class Candle : MonoBehaviour
         }
         var shifts=new[]{new Vector3(.125f,.0625f,-.1875f),new Vector3(-.125f,-.0625f,.1875f)};
         var originalVertices=mesh.vertices;
+        // Spatially uniform normals prevent different world UVs from moving the wave pattern.
+        var fixedSlopes=new[]{zero,Solid(new Color(.0625f,0,0,0)),Solid(new Color(0,-.0625f,0,0)),Solid(new Color(-.0625f,.0625f,0,0))};
         var pieces=new Texture2D[2,4];
         for(int sign=0;sign<2;sign++){
             var d=shifts[sign];
@@ -361,6 +363,12 @@ public class Candle : MonoBehaviour
                             foreach(string displacementName in displacement)bound.SetTexture(displacementName,zero);
                             bound.SetTexture(displacement[band],pieces[sign,3]);
                             var combined=Draw(m,pass);
+                            bound.SetTexture(names[0],fixedSlopes[band]);
+                            bound.SetTexture(names[1],zero);
+                            var displacedLight=Draw(m,pass);
+                            bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                            var displacedDark=Draw(m,pass);
+                            bound.SetTexture("_PlanarReflectionTex",t);
                             bound.SetTexture(displacement[band],zero);
                             int mismatch=Changes(split,combined);
                             int moved=Changes(frame,combined);
@@ -370,8 +378,27 @@ public class Candle : MonoBehaviour
                             try{
                                 mesh.vertices=shifted;mesh.RecalculateBounds();
                                 geometric=Draw(m,pass);
+                                bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                                var geometricDark=Draw(m,pass);
+                                bound.SetTexture("_PlanarReflectionTex",t);
+                                int visibleLight=Changes(displacedLight,displacedDark);
+                                int visibleReference=Changes(geometric,geometricDark);
+                                int litDrift=Changes(displacedLight,geometric);
+                                int darkDrift=Changes(displacedDark,geometricDark);
+                                var deltaA=new Color[geometric.Length];
+                                var deltaB=new Color[geometric.Length];
+                                for(int pixel=0;pixel<geometric.Length;pixel++){
+                                    deltaA[pixel]=displacedLight[pixel]-displacedDark[pixel];
+                                    deltaB[pixel]=geometric[pixel]-geometricDark[pixel];
+                                }
+                                int reflectionDrift=Changes(deltaA,deltaB);
+                                Report("RAFT_LAYOUT_STAGE projected "+phase+" "+band+" "+sign+" "+visibleLight+" "+visibleReference+" "+litDrift+" "+darkDrift+" "+reflectionDrift);
+                                ok &= visibleLight>0&&visibleLight==visibleReference&&reflectionDrift==0;
                             }finally{
                                 mesh.vertices=originalVertices;mesh.RecalculateBounds();
+                                bound.SetTexture("_PlanarReflectionTex",t);
+                                bound.SetTexture(names[0],targets[0]);
+                                bound.SetTexture(names[1],targets[1]);
                             }
                             int silhouette=0,outlineChange=0;
                             for(int n=0;n<combined.Length;n++){
