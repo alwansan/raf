@@ -1,0 +1,38 @@
+name: Raft isolated planar depth private import gate and Unity overlay
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: ['.github/workflows/raft-water-planar-overlay.yml','scripts/raft_planar_overlay.py']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            .github/workflows
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: original
+          sparse-checkout: Raft/Raft_Data/Managed
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validate transactional camera staging against the complete private ILSpy project
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d "$RUNNER_TEMP/plane.XXXXXXXX")
+          trap 'rm -rf "$tmp"' EXIT
+          dll="$GITHUB_WORKSPACE/original/Raft/Raft_Data/Managed/Assembly-CSharp.dll"
+          echo '0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e  '"$dll" | sha256sum -c --status
+          dotnet tool install ilspycmd --version 11.2.0.10050 --tool-path "$tmp/tools"
+          "$tmp/tools/ilspycmd" -lv CSharp9_0 -t UltimateWater.PlanarReflection "$dll" > "$tmp/owner.txt" 2>"$tmp/decompile.log"
+          timeout 360s "$tmp/tools/ilspycmd" -p -lv CSharp9_0 -o "$tmp/export" "$dll" > "$tmp/project.log" 2>&1
+          python3 -B -m scripts.raft_planar_overlay test "$tmp/export" "$tmp/sandbox" 2>"$tmp/check.log" || { echo RAFT_PLANAR_STAGE_FAIL; exit 1; }
