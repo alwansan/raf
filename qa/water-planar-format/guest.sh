@@ -63,6 +63,11 @@ for attempt in 1 2; do
             if(NF!=6 || $3!~/^[0-7]$/ || $4!~/^[0-3]$/ || $5!~/^[0-9]+$/ || $5<1 || $5>9216 || $6!="0")bad=1
             motion[$3,$4]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="offset" {
+            if(NF!=9 || $3!~/^[0-7]$/ || $4!~/^[0-3]$/ || $5!~/^[0-2]$/ || $8!="0" || $9!="0")bad=1
+            for(j=6;j<=7;j++)if($j!~/^[0-9]+$/ || $j>9216 || ($5==1 ? $j!=0 : $j<1))bad=1
+            offset[$3,$4,$5]=1
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="generated" {
             if(NF!=8 || $3!~/^[0-7]$/ || $4!~/^[0-3]$/ || $5!~/^[0-2]$/ || $8!="0")bad=1
             if($6!~/^[0-9]+$/ || $6>9216 || ($5==1 ? $6!=0 : $6<1) || $7!~/^[0-9]+$/ || $7<1 || $7>9216)bad=1
@@ -79,7 +84,7 @@ for attempt in 1 2; do
         END {
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1
-                for(j=0;j<4;j++)for(k=0;k<3;k++)if(!((i,j) in motion)||!((i,j,k) in generated)||!(("atlas",i,j,k) in checked)||!(("reference",i,j,k) in checked))bad=1
+                for(j=0;j<4;j++)for(k=0;k<3;k++)if(!((i,j,k) in offset)||!((i,j) in motion)||!((i,j,k) in generated)||!(("atlas",i,j,k) in checked)||!(("reference",i,j,k) in checked))bad=1
             }
             for(i=0;i<8;i++)if(!(i in seen)||!(i in biases)||!(i in shapes)||!((i,0) in bands)||!((i,1) in bands))bad=1;exit bad+0}
         ' "$root/markers" || { echo RAFT_LAYOUT_INVALID_READBACK; exit 1; }

@@ -25,10 +25,10 @@ public class Candle : MonoBehaviour
         return t;
     }
     MaterialPropertyBlock bound;
-    Color[] Draw(Material mat,int pass,float uniformWaterScale=1f) {
+    Color[] Draw(Material mat,int pass,float uniformWaterScale=1f,float offsetX=0,float offsetZ=0) {
         // WaterMaterials.OnWaterRender: (offset.x, water.y, offset.y, UniformWaterScale).
         var properties=bound??new MaterialPropertyBlock();
-        properties.SetVector("_SurfaceOffset",new Vector4(0,0,0,uniformWaterScale));
+        properties.SetVector("_SurfaceOffset",new Vector4(offsetX,0,offsetZ,uniformWaterScale));
         // WaterMaterials.CreateMaterials / OnWaterIdChanged, water index 1.
         properties.SetVector("_WaterId",new Vector4(2,4,1.5f/256f,0));
         using(var commands=new CommandBuffer()) {
@@ -318,10 +318,18 @@ public class Candle : MonoBehaviour
                     var dark=Draw(m,pass);
                     bound.SetTexture("_PlanarReflectionTex",t);
                     var frame=Draw(m,pass);
+                    var east=Draw(m,pass,1f,1.375f,0);
+                    var north=Draw(m,pass,1f,0,-.875f);
+                    int dx=Changes(frame,east),dz=Changes(frame,north);
+                    int resetOffset=Changes(frame,Draw(m,pass));
                     var reference0=controls[activeBand,0];
                     var reference1=controls[activeBand,1];
                     bound.SetTexture(names[0],reference0);
                     bound.SetTexture(names[1],reference1);
+                    int offsetError=Changes(east,Draw(m,pass,1f,1.375f,0))+Changes(north,Draw(m,pass,1f,0,-.875f));
+                    Report("RAFT_LAYOUT_STAGE offset "+phase+" "+band+" "+turn+" "+dx+" "+dz+" "+resetOffset+" "+offsetError);
+                    ok &= resetOffset==0&&offsetError==0&&dx<=coverage&&dz<=coverage;
+                    ok &= turn==1?(dx==0&&dz==0):(dx>0&&dz>0);
                     int difference=Changes(frame,Draw(m,pass));
                     if(turn==0){
                         int motion=Changes(priorWave??narrow,frame);
