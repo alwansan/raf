@@ -358,7 +358,7 @@ public class Candle : MonoBehaviour
                             for(int part=0;part<3;part++)
                                 bound.SetTexture(displacement[(band+part)%4],pieces[sign,part]);
                             var split=Draw(m,pass);
-                            foreach(string key in displacement)bound.SetTexture(key,zero);
+                            foreach(string displacementName in displacement)bound.SetTexture(displacementName,zero);
                             bound.SetTexture(displacement[band],pieces[sign,3]);
                             var combined=Draw(m,pass);
                             bound.SetTexture(displacement[band],zero);
