@@ -14,6 +14,10 @@ public class Candle : MonoBehaviour {
     Color Signal(int index){
         return new Color((index+1)*.25f,index%2,1-index%2,1);
     }
+    bool Matches(Color value,Color expected){
+        return Mathf.Abs(value.r-expected.r)<=Mathf.Max(1f,expected.r)*.002f
+            && value.g==expected.g && value.b==expected.b;
+    }
     System.Collections.IEnumerator Run(){
         if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan||QualitySettings.activeColorSpace!=ColorSpace.Linear){
             Report("RAFT_PLANEDEPTH_FAIL device");yield break;
@@ -28,12 +32,18 @@ public class Candle : MonoBehaviour {
             cam.cullingMask=0;cam.allowHDR=true;cam.allowMSAA=false;
             cameras[i]=cam;
         }
+        var captures=new RenderTexture[8];
         var frames=new RenderTexture[8,6];
         var format=RenderTextureFormat.ARGBHalf;
         for(int n=0;n<8;n++)for(int mip=0;mip<6;mip++){
             var t=new RenderTexture(W>>mip,Mathf.Max(1,H>>mip),0,format,RenderTextureReadWrite.Linear);
             if(!t.Create()){Report("RAFT_PLANEDEPTH_FAIL snapshot");yield break;}
             frames[n,mip]=t;
+            if(mip==0){
+                var raw=new RenderTexture(W,H,0,format,RenderTextureReadWrite.Linear);
+                if(!raw.Create()){Report("RAFT_PLANEDEPTH_FAIL raw");yield break;}
+                captures[n]=raw;
+            }
         }
         var seen=new System.Collections.Generic.HashSet<int>();
         RenderTexture shared=null;
@@ -60,6 +70,8 @@ public class Candle : MonoBehaviour {
                 camera.backgroundColor=Signal(frame*2+i);
                 camera.Render();
                 camera.targetTexture=null;
+                // Freeze the delivered camera color without forcing a CPU sync.
+                Graphics.CopyTexture(src,0,0,captures[frame*2+i],0,0);
                 Graphics.Blit(src,output,mat,0);
                 RenderTexture.active=null;
                 temp.Dispose();
@@ -77,7 +89,20 @@ public class Candle : MonoBehaviour {
         int errors=seen.Count==2&&reused==7?0:1;
         for(int n=0;n<8;n++){
             int bad=0,alpha=0,stale=0,reads=0;
-            Color expected=Signal(n);
+            // Unity interprets Camera.backgroundColor as a display-space color.
+            Color expected=Signal(n).linear;
+            var rawReader=new Texture2D(W,H,TextureFormat.RGBAFloat,false,true);
+            RenderTexture.active=captures[n];
+            rawReader.ReadPixels(new Rect(0,0,W,H),0,0);
+            RenderTexture.active=null;
+            var rawPixels=rawReader.GetPixels();
+            Color delivered=rawPixels[0];
+            int sourceErrors=0;
+            foreach(var pixel in rawPixels)
+                if(!Matches(pixel,expected)||pixel.r!=delivered.r)sourceErrors++;
+            errors+=sourceErrors;
+            Report("RAFT_PLANEDEPTH_STAGE color "+n+" "+Mathf.RoundToInt(Signal(n).r*10000)+" "+Mathf.RoundToInt(expected.r*10000)+" "+Mathf.RoundToInt(delivered.r*10000)+" "+sourceErrors);
+            Destroy(rawReader);captures[n].Release();Destroy(captures[n]);
             for(int mip=0;mip<6;mip++){
                 var t=frames[n,mip];
                 int w=t.width,h=t.height,sx=W/w,sy=H/h;
@@ -88,8 +113,8 @@ public class Candle : MonoBehaviour {
                 var pixels=reader.GetPixels();
                 for(int y=0;y<h;y++)for(int x=0;x<w;x++){
                     Color a=pixels[y*w+x];
-                    if(a.r!=expected.r||a.g!=expected.g||a.b!=expected.b)bad++;
-                    if(a.r==Signal(n^1).r||(n>=2&&a.r==Signal(n-2).r))stale++;
+                    if(a.r!=delivered.r||a.g!=delivered.g||a.b!=delivered.b)bad++;
+                    if(Matches(a,Signal(n^1).linear)||(n>=2&&Matches(a,Signal(n-2).linear)))stale++;
                     float sum=0;
                     for(int j=0;j<sy;j++)for(int i=0;i<sx;i++){
                         float u=(x*sx+i+.5f)/W-.5f,v=(y*sy+j+.5f)/H-.5f;
