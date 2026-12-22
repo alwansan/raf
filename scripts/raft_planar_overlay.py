@@ -96,8 +96,9 @@ def test(export, sandbox):
     assert path.read_bytes() == raw
     owner.write_bytes(raw)
     from unittest.mock import patch as mock
+    write_original = replace
     def corrupt(path, data):
-        replace(path, data)
+        write_original(path, data)
         if data == expected:
             path.write_bytes(data+b' ')
     with mock(__name__+'.replace', side_effect=corrupt):
