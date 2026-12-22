@@ -46,7 +46,15 @@ for attempt in 1 2; do
             if(NF!=8 || $3!~/^[0-7]$/ || $4!=dpi[$3+1] || $5!=size[$3+1] || $6<1 || $6>9216 || $7!="0" || $8!="0") bad=1
             seen[$3]=1
         }
-        END {for(i=0;i<8;i++)if(!(i in seen))bad=1;exit bad+0}
+        $1=="RAFT_LAYOUT_STAGE" && $2=="bias" {
+            if(NF!=9 || $3!~/^[0-7]$/ || $9!="0")bad=1
+            biases[$3]=1
+        }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="geometry" {
+            if(NF!=6 || $3!~/^[0-7]$/ || $4<1 || $5<=$4 || $6<1 || $6>9216)bad=1
+            shapes[$3]=1
+        }
+        END {for(i=0;i<8;i++)if(!(i in seen)||!(i in biases)||!(i in shapes))bad=1;exit bad+0}
         ' "$root/markers" || { echo RAFT_LAYOUT_INVALID_READBACK; exit 1; }
         exit 0
     fi

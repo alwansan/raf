@@ -162,6 +162,9 @@ public class Candle : MonoBehaviour
         back.transform.position=eye+1.5f*(front.transform.position-eye);
         back.transform.position+=Vector3.right*.72f;
         back.transform.localScale=front.transform.localScale*1.5f;
+        var wall=Marker(marker,0,2,Color.blue);
+        wall.transform.position=new Vector3(0,2,1.8f);
+        wall.transform.localScale=new Vector3(6,3.8f,.2f);
         var callback=new GameObject("Source").AddComponent<Camera>();
         callback.enabled=true;callback.cullingMask=0;
         callback.projectionMatrix=cam.projectionMatrix;
@@ -186,6 +189,7 @@ public class Candle : MonoBehaviour
                (hdr?t.format!=RenderTextureFormat.ARGBHalf:(t.format!=RenderTextureFormat.ARGB32&&t.format!=RenderTextureFormat.BGRA32)))return false;
             var temp=new Allocator(t).Allocate();
             if(temp.Texture.depth!=16||temp.Texture.format!=t.format)return false;
+            wall.SetActive(false);
             stage="mirror";
             reflection.targetTexture=temp.Texture;
             bool saved=GL.invertCulling;
@@ -195,7 +199,7 @@ public class Candle : MonoBehaviour
             Graphics.Blit(temp.Texture,t,blit,0);
             int filtered=Lit(t);
             RenderTexture.active=null;
-            temp.Dispose();
+
             if(!binder.Invoke(callback,reflection,output,true,true,1))return false;
             bound=binder.Block;
             if(bound.GetTexture("_PlanarReflectionTex")!=t||bound.GetFloat("_PlanarReflectionMipBias")!=(small?-3:-2))return false;
@@ -205,10 +209,34 @@ public class Candle : MonoBehaviour
             bound.SetTexture("_PlanarReflectionTex",Texture2D.whiteTexture);
             int white=Changes(baseline,Draw(m,pass));
             bound.SetTexture("_PlanarReflectionTex",t);
+            var original=Draw(m,pass);
+            float bias=bound.GetFloat("_PlanarReflectionMipBias");
+            int[] counts=new int[4];
+            for(int i=0;i<4;i++){
+                bound.SetFloat("_PlanarReflectionMipBias",i*2);
+                counts[i]=Changes(baseline,Draw(m,pass));
+            }
+            bound.SetFloat("_PlanarReflectionMipBias",bias);
+            int restored=Changes(original,Draw(m,pass));
+            Report("RAFT_LAYOUT_STAGE bias "+phase+" "+Changes(baseline,original)+" "+counts[0]+" "+counts[1]+" "+counts[2]+" "+counts[3]+" "+restored);
+            stage="geometry";
+            wall.SetActive(true);
+            reflection.targetTexture=temp.Texture;
+            try{GL.invertCulling=true;reflection.Render();}
+            finally{GL.invertCulling=saved;reflection.targetTexture=null;}
+            Graphics.Blit(temp.Texture,t,blit,0);
+            RenderTexture.active=null;
+            int expanded=Lit(t);
+            temp.Dispose();
             var pixels=Draw(m,pass);
+            int geometry=Changes(original,pixels);
+            Report("RAFT_LAYOUT_STAGE geometry "+phase+" "+filtered+" "+expanded+" "+geometry);
+            ok &= restored==0&&expanded>filtered&&geometry>0&&geometry<=coverage;
             bound=new Binding().Apply(reflection,output,multiplier);
             bound.SetVector("_PlanarReflectionPack",pack);
-            int direct=Changes(baseline,Draw(m,pass));
+            var independent=Draw(m,pass);
+            int direct=Changes(baseline,independent);
+            ok &= Changes(independent,pixels)==0;
             bound=held;
             Report("RAFT_LAYOUT_STAGE probe "+phase+" "+raw+" "+filtered+" "+white+" "+direct);
             ok &= raw>0&&filtered>0&&white>0&&direct>0;
