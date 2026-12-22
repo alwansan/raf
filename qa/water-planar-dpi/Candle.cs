@@ -4,6 +4,15 @@ using UnityEngine.Rendering;
 
 public class Candle : MonoBehaviour
 {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Boot(){Report("RAFT_DPI_STAGE engine");}
+    void Awake(){Report("RAFT_DPI_STAGE awake");}
+    static void Report(string message){
+        Debug.Log(message);
+        try{
+            System.IO.File.AppendAllText(System.IO.Path.Combine(Application.persistentDataPath,"dpi.txt"),message+"\n");
+        }catch(System.IO.IOException){}catch(System.UnauthorizedAccessException){}
+    }
     const int N=96;
     string stage="init";
     Camera cam;
@@ -61,7 +70,7 @@ public class Candle : MonoBehaviour
     bool Test(int id) {
         stage="load";
         var shader=Resources.Load<Shader>("D"+id);
-        if(!shader || !shader.isSupported) {Debug.Log("RAFT_DPI_FAIL shader "+id);return false;}
+        if(!shader || !shader.isSupported) {Report("RAFT_DPI_FAIL shader "+id);return false;}
         var m=new Material(shader);
         int pass=m.FindPass("FORWARD");
         if(pass<0)return false;
@@ -110,10 +119,10 @@ public class Candle : MonoBehaviour
             float total=pixel.r+pixel.g+pixel.b+pixel.a;
             if(float.IsInfinity(total)||float.IsNaN(total))invalid++;
         }
-        Debug.Log("RAFT_DPI_RGB 2408 5 "+invalid);
+        Report("RAFT_DPI_RGB 2408 5 "+invalid);
         if(invalid!=0)return false;
         int coverage=Changes(clear,baseline);
-        Debug.Log("RAFT_DPI_RGB "+id+" 4 "+coverage);
+        Report("RAFT_DPI_RGB "+id+" 4 "+coverage);
         bool ok=coverage>0 && coverage<N*N;
         stage="linked";
         var utility=Resources.Load<Shader>("D2450");
@@ -184,7 +193,7 @@ public class Candle : MonoBehaviour
             callbackCamera.enabled=true;
             if(!binder.Invoke(callbackCamera,reflection,output,false,cycle==1,0))return false;
             if(held.GetTexture("_PlanarReflectionTex")!=(cycle==1?(Texture)Texture2D.blackTexture:old))return false;
-            Debug.Log("RAFT_DPI_STAGE callback "+cycle+" 0");
+            Report("RAFT_DPI_STAGE callback "+cycle+" 0");
             var before=Draw(m,pass);
             stage="reuse";
             var borrowed=RenderTexturesCache.GetTemporary(64,64,0,RenderTextureFormat.ARGBHalf,true,false,true);
@@ -209,14 +218,14 @@ public class Candle : MonoBehaviour
                 int leaks=0;
                 for(int i=0;i<paused.Length;i++)
                     if(clear[i].Equals(baseline[i])&&!paused[i].Equals(baseline[i]))leaks++;
-                Debug.Log("RAFT_DPI_STAGE reuse "+cycle+" "+step+" "+visible+" "+residual+" "+cross+" "+leaks);
+                Report("RAFT_DPI_STAGE reuse "+cycle+" "+step+" "+visible+" "+residual+" "+cross+" "+leaks);
                 ok &= visible>0&&visible<=coverage&&leaks==0;
                 ok &= cycle==0?(residual>0&&cross>0):(residual==0&&cross==0);
             }
             borrowed.Dispose();
             output=RenderTexturesCache.GetTemporary(64,64,0,RenderTextureFormat.ARGBHalf,true,false,true);
             if(output.Texture!=old)return false;
-            Debug.Log("RAFT_DPI_STAGE recovery "+cycle+" "+response+" "+drift);
+            Report("RAFT_DPI_STAGE recovery "+cycle+" "+response+" "+drift);
             ok &= response>0&&drift==0;
         }
         stage="restore";
@@ -239,12 +248,13 @@ public class Candle : MonoBehaviour
         references[0]=first;
         var initial=output.Texture;
         for(int phase=0;phase<dots.Length;phase++){
+            Report("RAFT_DPI_STAGE begin "+phase);
             int shift=shifts[phase];
             bool changed=shift!=last;
             float low=phase==6?.25f:1;
             float high=phase>=5?.25f:.5f;
             if(!binder.Select(dots[phase],low,high,1f/(1<<shift),changed?0:1)){
-                Debug.Log("RAFT_DPI_FAIL selection "+phase);return false;
+                Report("RAFT_DPI_FAIL selection "+phase);return false;
             }
             if(changed){
                 int size=64>>shift;
@@ -268,7 +278,7 @@ public class Candle : MonoBehaviour
             int visible=Changes(baseline,pixels);
             if(references[shift]==null)references[shift]=pixels;
             int drift=Changes(references[shift],pixels);
-            Debug.Log("RAFT_DPI_STAGE dpi "+phase+" "+dots[phase]+" "+output.Texture.width+" "+visible+" "+drift);
+            Report("RAFT_DPI_STAGE dpi "+phase+" "+dots[phase]+" "+output.Texture.width+" "+visible+" "+drift);
             ok &= visible>0&&visible<=coverage&&drift==0;
             last=shift;
         }
@@ -277,7 +287,13 @@ public class Candle : MonoBehaviour
         bound=null;
         return ok&&Changes(baseline,Draw(m,pass))==0;
     }
-    void Start() {
+    System.Collections.IEnumerator Start() {
+        Application.runInBackground=true;
+        Report("RAFT_DPI_STAGE start");
+        yield return null;
+        Run();
+    }
+    void Run() {
         try {
             if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan || QualitySettings.activeColorSpace!=ColorSpace.Linear)
                 throw new System.Exception();
@@ -294,9 +310,9 @@ public class Candle : MonoBehaviour
             mesh.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right};
             mesh.triangles=new[]{0,1,2,0,2,3};mesh.RecalculateNormals();mesh.RecalculateBounds();
             bool both=Test(2408);
-            Debug.Log(both?"RAFT_DPI_PASS vulkan linear":"RAFT_DPI_FAIL response");
+            Report(both?"RAFT_DPI_PASS vulkan linear":"RAFT_DPI_FAIL response "+stage);
         } catch(System.Exception e){
-            Debug.Log("RAFT_DPI_FAIL "+stage+" "+e.GetType().Name.ToLowerInvariant());
+            Report("RAFT_DPI_FAIL "+stage+" "+e.GetType().Name.ToLowerInvariant());
         }
     }
 }
