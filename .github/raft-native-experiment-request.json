@@ -1,5 +1,5 @@
 {
-  "request_id": "adreno-planar-state-20-32e30998",
-  "requested_from_sha": "32e309981da2e10b5aed6f230483bbe1a196b4e6",
-  "reason": "Owner-only encrypted Android trial 20. Test Android reflection depth and camera lifetime changes with the authenticated 22 water shaders and pixel FFT, then check touch/world in disposable guest. No public delivery."
+  "request_id": "adreno-forward-21-7ebc66f2",
+  "requested_from_sha": "7ebc66f21feb809274b4b340e55061bcb2b5d4cb",
+  "reason": "Owner-only encrypted QA21 after 69 GPU submission failures and an input ANR on QA20. Test forward camera and water, limited resolution and effects, PixelShaderFFT, planar state and 22 verified water shaders. Verify touch and world on disposable guest. No publication."
 }
