@@ -172,16 +172,23 @@ public class Candle : MonoBehaviour
         callback.projectionMatrix=cam.projectionMatrix;
         callback.worldToCameraMatrix=cam.worldToCameraMatrix;
         // ValidateResources binds two packed half-float normal maps for four bands.
-        var packed=new Texture2D[9];
-        for(int i=0;i<packed.Length;i++){
+        var pairs=new Texture2D[2,6,4,2];
+        int[] left={0,0,0,1,1,2},right={1,2,3,2,3,3};
+        for(int axis=0;axis<2;axis++)
+        for(int pair=0;pair<6;pair++)
+        for(int mode=0;mode<4;mode++)
+        for(int slot=0;slot<2;slot++){
+            // RG and BA each encode one band. Use exactly representable slopes.
             var value=Color.clear;
-            if(i>0)value[(i-1)/2]=(i%2==1?.125f:-.125f);
+            int a=left[pair],b=right[pair];
+            if(a/2==slot)value[2*(a%2)+axis]=mode==2?.25f:.125f;
+            if(b/2==slot)value[2*(b%2)+axis]=mode==0?-.125f:mode==1?.125f:0f;
             var tex=new Texture2D(4,4,TextureFormat.RGBAHalf,true,true);
             var values=new Color[16];
             for(int k=0;k<16;k++)values[k]=value;
             tex.SetPixels(values);tex.Apply(true,false);
             if(tex.GetPixel(0,0)!=value||tex.GetPixel(0,0,2)!=value)return false;
-            packed[i]=tex;
+            pairs[axis,pair,mode,slot]=tex;
         }
         var references=new System.Collections.Generic.Dictionary<int,Color[]>();
         for(int phase=0;phase<8;phase++){
@@ -246,27 +253,22 @@ public class Candle : MonoBehaviour
             Report("RAFT_LAYOUT_STAGE wall "+phase+" "+wallLit+" "+Changes(original,narrow));
             stage="normals";
             var names=new[]{"_GlobalNormalMap","_GlobalNormalMap1"};
-            for(int slot=0;slot<2;slot++){
-                var plus=new Color[4][];
-                foreach(string name in names)bound.SetTexture(name,packed[0]);
-                for(int test=0;test<packed.Length;test++){
-                    bound.SetTexture(names[slot],packed[test]);
-                    bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
-                    var dark=Draw(m,pass);
-                    bound.SetTexture("_PlanarReflectionTex",t);
-                    var scene=Draw(m,pass);
-                    int hit=Changes(dark,scene);
-                    int delta=Changes(narrow,scene);
-                    int replay=Changes(scene,Draw(m,pass));
-                    int opposite=0;
-                    if(test%2==1)plus[test/2]=scene;
-                    else if(test>0)opposite=Changes(plus[test/2-1],scene);
-                    Report("RAFT_LAYOUT_STAGE packed "+phase+" "+slot+" "+test+" "+hit+" "+delta+" "+opposite+" "+replay);
-                    ok &= hit<=coverage&&delta<=coverage&&replay==0;
-                    if(test==0)ok &= hit>0&&delta==0&&Changes(baseline,dark)==0;
+            stage="pairs";
+            for(int axis=0;axis<2;axis++)
+            for(int pair=0;pair<6;pair++){
+                var frames=new Color[4][];
+                for(int mode=0;mode<4;mode++){
+                    for(int slot=0;slot<2;slot++)bound.SetTexture(names[slot],pairs[axis,pair,mode,slot]);
+                    frames[mode]=Draw(m,pass);
                 }
+                int cancel=Changes(narrow,frames[0]);
+                int sum=Changes(frames[1],frames[2]);
+                int distinguish=Changes(frames[1],frames[3]);
+                int active=Changes(narrow,frames[3]);
+                Report("RAFT_LAYOUT_STAGE pair "+phase+" "+axis+" "+pair+" "+cancel+" "+sum+" "+distinguish+" "+active);
+                ok &= cancel==0&&sum==0&&distinguish>0&&active>0;
             }
-            foreach(string name in names)bound.SetTexture(name,packed[0]);
+            foreach(string name in names)bound.SetTexture(name,zero);
             int recovery=Changes(narrow,Draw(m,pass));
             Report("RAFT_LAYOUT_STAGE recovery "+phase+" "+recovery);
             ok &= recovery==0;
