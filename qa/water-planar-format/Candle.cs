@@ -25,6 +25,10 @@ public class Candle : MonoBehaviour
         return t;
     }
     MaterialPropertyBlock bound;
+    readonly RenderTexture[] snapshots=new RenderTexture[2];
+    readonly CommandBuffer[] recorded=new CommandBuffer[2];
+    readonly Color[][] referenceFrames=new Color[2][];
+    bool readyForFrames;
     Color[] Draw(Material mat,int pass,float uniformWaterScale=1f,float offsetX=0,float offsetZ=0,Matrix4x4? model=null) {
         // WaterMaterials.OnWaterRender: (offset.x, water.y, offset.y, UniformWaterScale).
         var properties=bound??new MaterialPropertyBlock();
@@ -649,6 +653,22 @@ public class Candle : MonoBehaviour
                     int contribution=Changes(live,Draw(m,pass));
                     bound.SetTexture("_PlanarReflectionTex",surface);
                     int replayDrift=Changes(live,Draw(m,pass));
+                    if(tick<2){
+                        // Retain independent copies of both reflection mip chains past lease cleanup.
+                        snapshots[tick]=new RenderTexture(surface.descriptor);
+                        snapshots[tick].filterMode=surface.filterMode;
+                        snapshots[tick].wrapMode=surface.wrapMode;
+                        if(!snapshots[tick].Create())return false;
+                        Graphics.CopyTexture(surface,snapshots[tick]);
+                        referenceFrames[tick]=live;
+                        bound.SetTexture("_PlanarReflectionTex",snapshots[tick]);
+                        var queued=new CommandBuffer();
+                        recorded[tick]=queued;
+                        queued.SetGlobalVector("_WorldSpaceLightPos0",new Vector4(0,1,0,0));
+                        queued.SetGlobalColor("_LightColor0",Color.white);
+                        queued.DrawMesh(mesh,Matrix4x4.identity,m,0,pass,bound);
+                        bound.SetTexture("_PlanarReflectionTex",surface);
+                    }
                     if(tick==0)initial=live;
                     if(tick==1)alternate=live;
                     int fromStart=Changes(initial,live);
@@ -691,6 +711,48 @@ public class Candle : MonoBehaviour
         Report("RAFT_LAYOUT_STAGE start");
         yield return null;
         Run();
+        if(!readyForFrames)yield break;
+        stage="frames";
+        var size=RaftMobileProfile.Target(2400,1080);
+        var output=new RenderTexture(size.x,size.y,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
+        var copy=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false,true);
+        var savedAspect=cam.aspect;
+        int previous=-1;
+        bool stable=true;
+        try{
+            if(!output.Create()){Report("RAFT_LAYOUT_FAIL frames allocation");yield break;}
+            cam.targetTexture=output;
+            cam.aspect=(float)size.x/size.y;
+            for(int index=0;index<6;index++){
+                yield return null;
+                int selected=index%2;
+                cam.AddCommandBuffer(CameraEvent.AfterEverything,recorded[selected]);
+                cam.enabled=true;
+                yield return new WaitForEndOfFrame();
+                cam.enabled=false;
+                cam.RemoveCommandBuffer(CameraEvent.AfterEverything,recorded[selected]);
+                var prior=RenderTexture.active;
+                try{
+                    RenderTexture.active=output;
+                    copy.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
+                }finally{RenderTexture.active=prior;}
+                var pixels=copy.GetPixels();
+                int drift=Changes(referenceFrames[selected],pixels);
+                int stale=Changes(referenceFrames[1-selected],pixels);
+                int frame=Time.frameCount;
+                Report("RAFT_LAYOUT_STAGE frames "+index+" "+frame+" "+drift+" "+stale);
+                stable &= frame>previous&&drift==0&&stale>0;
+                previous=frame;
+            }
+        }finally{
+            cam.enabled=false;cam.targetTexture=rt;cam.aspect=savedAspect;
+            for(int slot=0;slot<2;slot++){
+                recorded[slot].Dispose();
+                snapshots[slot].Release();Destroy(snapshots[slot]);
+            }
+            output.Release();Destroy(output);Destroy(copy);
+        }
+        Report(stable?"RAFT_LAYOUT_PASS vulkan linear":"RAFT_LAYOUT_FAIL frames drift");
     }
     void Run() {
         try {
@@ -723,7 +785,8 @@ public class Candle : MonoBehaviour
             mesh.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right};
             mesh.triangles=new[]{0,1,2,0,2,3};mesh.RecalculateNormals();mesh.RecalculateBounds();
             bool both=Test(2408);
-            Report(both?"RAFT_LAYOUT_PASS vulkan linear":"RAFT_LAYOUT_FAIL response "+stage);
+            readyForFrames=both;
+            if(!both)Report("RAFT_LAYOUT_FAIL response "+stage);
         } catch(System.Exception e){
             Report("RAFT_LAYOUT_FAIL "+stage+" "+e.GetType().Name.ToLowerInvariant());
         }
