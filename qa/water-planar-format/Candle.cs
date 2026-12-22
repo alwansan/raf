@@ -233,6 +233,9 @@ public class Candle : MonoBehaviour
             if(!target.Create())return false;
             targets[i]=target;
         }
+        var crest=Solid(new Color(0,.125f,0,0));
+        var trough=Solid(new Color(0,-.125f,0,0));
+        string[] displacement={"_GlobalDisplacementMap","_GlobalDisplacementMap1","_GlobalDisplacementMap2","_GlobalDisplacementMap3"};
         var references=new System.Collections.Generic.Dictionary<int,Color[]>();
         for(int phase=0;phase<8;phase++){
             stage="allocate";
@@ -342,6 +345,27 @@ public class Candle : MonoBehaviour
                     var dark=Draw(m,pass);
                     bound.SetTexture("_PlanarReflectionTex",t);
                     var frame=Draw(m,pass);
+                    if(turn==0){
+                        // Keep the generated moving slopes bound while varying height.
+                        string current=displacement[band],otherBand=displacement[(band+1)%4];
+                        bound.SetTexture(current,crest);
+                        var lifted=Draw(m,pass);
+                        bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                        int reflectedLift=Changes(lifted,Draw(m,pass));
+                        bound.SetTexture("_PlanarReflectionTex",t);
+                        bound.SetTexture(otherBand,trough);
+                        int cancelled=Changes(frame,Draw(m,pass));
+                        bound.SetTexture(current,zero);
+                        var lowered=Draw(m,pass);
+                        bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                        int reflectedLow=Changes(lowered,Draw(m,pass));
+                        bound.SetTexture("_PlanarReflectionTex",t);
+                        bound.SetTexture(otherBand,zero);
+                        int resetHeight=Changes(frame,Draw(m,pass));
+                        int direction=Changes(lifted,lowered);
+                        Report("RAFT_LAYOUT_STAGE height "+phase+" "+band+" "+direction+" "+reflectedLift+" "+reflectedLow+" "+cancelled+" "+resetHeight);
+                        ok &= direction>0&&reflectedLift>0&&reflectedLow>0&&cancelled==0&&resetHeight==0;
+                    }
                     var east=Draw(m,pass,1f,1.375f,0);
                     var north=Draw(m,pass,1f,0,-.875f);
                     int dx=Changes(frame,east),dz=Changes(frame,north);
