@@ -98,7 +98,7 @@ public class Candle : MonoBehaviour
         var normal=Solid(new Color(.5f,.5f,1,1));
         foreach(string suffix in new[]{"","1","2","3"}){
             m.SetTexture("_GlobalDisplacementMap"+suffix,zero);
-            m.SetTexture("_GlobalNormalMap"+suffix,normal);
+            if(suffix==""||suffix=="1")m.SetTexture("_GlobalNormalMap"+suffix,zero);
         }
         m.SetTexture("_LocalDiffuseMap",zero);
         m.SetTexture("_FoamMap",zero);
@@ -171,10 +171,18 @@ public class Candle : MonoBehaviour
         callback.enabled=true;callback.cullingMask=0;
         callback.projectionMatrix=cam.projectionMatrix;
         callback.worldToCameraMatrix=cam.worldToCameraMatrix;
-        // Only vary FFT normal inputs. Keep the foam normal and profile unchanged.
-        var normals=new[]{normal,Solid(new Color(0,0,1,1)),zero,
-            Solid(new Color(.125f,0,0,0)),Solid(new Color(-.125f,0,0,0)),
-            Solid(new Color(0,.125f,0,0)),Solid(new Color(0,-.125f,0,0))};
+        // ValidateResources binds two packed half-float normal maps for four bands.
+        var packed=new Texture2D[9];
+        for(int i=0;i<packed.Length;i++){
+            var value=Color.clear;
+            if(i>0)value[(i-1)/2]=(i%2==1?.125f:-.125f);
+            var tex=new Texture2D(4,4,TextureFormat.RGBAHalf,true,true);
+            var values=new Color[16];
+            for(int k=0;k<16;k++)values[k]=value;
+            tex.SetPixels(values);tex.Apply(true,false);
+            if(tex.GetPixel(0,0)!=value||tex.GetPixel(0,0,2)!=value)return false;
+            packed[i]=tex;
+        }
         var references=new System.Collections.Generic.Dictionary<int,Color[]>();
         for(int phase=0;phase<8;phase++){
             stage="allocate";
@@ -237,22 +245,28 @@ public class Candle : MonoBehaviour
             var narrow=Draw(m,pass);
             Report("RAFT_LAYOUT_STAGE wall "+phase+" "+wallLit+" "+Changes(original,narrow));
             stage="normals";
-            var names=new[]{"_GlobalNormalMap","_GlobalNormalMap1","_GlobalNormalMap2","_GlobalNormalMap3"};
-            for(int test=0;test<normals.Length;test++){
-                foreach(string name in names)m.SetTexture(name,normals[test]);
-                bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
-                var dark=Draw(m,pass);
-                bound.SetTexture("_PlanarReflectionTex",Texture2D.whiteTexture);
-                int lit=Changes(dark,Draw(m,pass));
-                bound.SetTexture("_PlanarReflectionTex",t);
-                var scene=Draw(m,pass);
-                int hit=Changes(dark,scene);
-                int replay=Changes(scene,Draw(m,pass));
-                Report("RAFT_LAYOUT_STAGE normals "+phase+" "+test+" "+lit+" "+hit+" "+replay);
-                ok &= lit>0&&lit<=coverage&&hit<=coverage&&replay==0;
-                if(test==0)ok &= Changes(narrow,scene)==0&&Changes(baseline,dark)==0;
+            var names=new[]{"_GlobalNormalMap","_GlobalNormalMap1"};
+            for(int slot=0;slot<2;slot++){
+                var plus=new Color[4][];
+                foreach(string name in names)bound.SetTexture(name,packed[0]);
+                for(int test=0;test<packed.Length;test++){
+                    bound.SetTexture(names[slot],packed[test]);
+                    bound.SetTexture("_PlanarReflectionTex",Texture2D.blackTexture);
+                    var dark=Draw(m,pass);
+                    bound.SetTexture("_PlanarReflectionTex",t);
+                    var scene=Draw(m,pass);
+                    int hit=Changes(dark,scene);
+                    int delta=Changes(narrow,scene);
+                    int replay=Changes(scene,Draw(m,pass));
+                    int opposite=0;
+                    if(test%2==1)plus[test/2]=scene;
+                    else if(test>0)opposite=Changes(plus[test/2-1],scene);
+                    Report("RAFT_LAYOUT_STAGE packed "+phase+" "+slot+" "+test+" "+hit+" "+delta+" "+opposite+" "+replay);
+                    ok &= hit<=coverage&&delta<=coverage&&replay==0;
+                    if(test==0)ok &= hit>0&&delta==0&&Changes(baseline,dark)==0;
+                }
             }
-            foreach(string name in names)m.SetTexture(name,normal);
+            foreach(string name in names)bound.SetTexture(name,packed[0]);
             int recovery=Changes(narrow,Draw(m,pass));
             Report("RAFT_LAYOUT_STAGE recovery "+phase+" "+recovery);
             ok &= recovery==0;
