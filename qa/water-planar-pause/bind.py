@@ -12,26 +12,47 @@ assert all(method.count(k) == 1 for k in ['SetTexture(', 'SetFloat(', 'SetMatrix
 from scripts.raft_planar_pause import locate, patch_pause
 start, _, end = locate(text)
 original = text[start:end]
+assert executable_only(original).count('Reflection.GetReflectionCamera(') == 1
 patched = patch_pause(original)
 control = original.replace('OnWaterRender', 'ControlRender', 1)
 Path(sys.argv[2]).write_text("""using UnityEngine;
 using UltimateWater.Internal;
+namespace UltimateWater.Internal {
+    // Supply the fixture's pre-rendered mirror in place of the game camera manager.
+    internal static class Reflection {
+        internal static Camera Source, Mirror;
+        internal static int Requests;
+        internal static Camera GetReflectionCamera(Camera camera){
+            if(camera!=Source||!Mirror||Mirror==camera)throw new System.InvalidOperationException();
+            Requests++;
+            return Mirror;
+        }
+    }
+}
 internal class Binding {
     class WaterCamera { public Camera CameraComponent; }
     bool _RenderPlanarReflections;
     readonly System.Collections.Generic.Dictionary<Camera,TemporaryRenderTexture> _TemporaryTargets =
         new System.Collections.Generic.Dictionary<Camera,TemporaryRenderTexture>();
-    static Camera GetReflectionCamera(Camera camera){return camera;}
     int captures;
     TemporaryRenderTexture next;
-    void RenderReflection(Camera source,Camera mirror){captures++;_CurrentTarget=next;}
-    public bool Invoke(Camera camera,TemporaryRenderTexture lease,bool active,bool guarded,int expected){
+    void RenderReflection(Camera source,Camera mirror){
+        if(source!=Reflection.Source||mirror!=Reflection.Mirror)throw new System.InvalidOperationException();
+        captures++;_CurrentTarget=next;
+    }
+    public bool Invoke(Camera camera,Camera mirror,TemporaryRenderTexture lease,bool active,bool guarded,int expected){
         _RenderPlanarReflections=active;
         captures=0;
         next=lease;
         var waterCamera=new WaterCamera{CameraComponent=camera};
-        if(guarded)OnWaterRender(waterCamera);else ControlRender(waterCamera);
-        return captures==expected;
+        Reflection.Source=camera;
+        Reflection.Mirror=mirror;
+        Reflection.Requests=0;
+        try {
+            if(guarded)OnWaterRender(waterCamera);else ControlRender(waterCamera);
+            Debug.Log("RAFT_PAUSE_STAGE requests "+expected+" "+Reflection.Requests+" "+captures);
+            return captures==expected&&Reflection.Requests==expected;
+        } finally {Reflection.Source=null;Reflection.Mirror=null;}
     }
     class WaterStub {
         public WaterStub Renderer => this;

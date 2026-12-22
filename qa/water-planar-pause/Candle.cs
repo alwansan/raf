@@ -155,8 +155,8 @@ public class Candle : MonoBehaviour
         var callbackCamera=new GameObject("WaterCamera").AddComponent<Camera>();
         callbackCamera.enabled=true;
         callbackCamera.cullingMask=0;
-        callbackCamera.projectionMatrix=reflection.projectionMatrix;
-        callbackCamera.worldToCameraMatrix=reflection.worldToCameraMatrix;
+        callbackCamera.projectionMatrix=cam.projectionMatrix;
+        callbackCamera.worldToCameraMatrix=cam.worldToCameraMatrix;
         Color[] first=null;
         for(int cycle=0;cycle<2;cycle++){
             stage="mirror";
@@ -180,9 +180,9 @@ public class Candle : MonoBehaviour
             var disabled=pack;disabled.x=0;
             held.SetVector("_PlanarReflectionPack",disabled);
             callbackCamera.enabled=false;
-            if(!binder.Invoke(callbackCamera,output,false,true,0)||held.GetTexture("_PlanarReflectionTex")!=old)return false;
+            if(!binder.Invoke(callbackCamera,reflection,output,false,true,0)||held.GetTexture("_PlanarReflectionTex")!=old)return false;
             callbackCamera.enabled=true;
-            if(!binder.Invoke(callbackCamera,output,false,cycle==1,0))return false;
+            if(!binder.Invoke(callbackCamera,reflection,output,false,cycle==1,0))return false;
             if(held.GetTexture("_PlanarReflectionTex")!=(cycle==1?(Texture)Texture2D.blackTexture:old))return false;
             Debug.Log("RAFT_PAUSE_STAGE callback "+cycle+" 0");
             var before=Draw(m,pass);
@@ -228,7 +228,7 @@ public class Candle : MonoBehaviour
         Graphics.Blit(restored.Texture,output.Texture,blit,0);
         RenderTexture.active=null;
         restored.Dispose();
-        if(!binder.Invoke(callbackCamera,output,true,true,1))return false;
+        if(!binder.Invoke(callbackCamera,reflection,output,true,true,1))return false;
         if(bound.GetTexture("_PlanarReflectionTex")!=output.Texture)return false;
         callbackCamera.enabled=false;
         bound.SetVector("_PlanarReflectionPack",pack);
