@@ -599,16 +599,26 @@ public class Candle : MonoBehaviour
             var oldRT=rt;
             var oldReader=reader;
             var oldProjection=reflection.projectionMatrix;
+            var homeView=cam.worldToCameraMatrix;
+            var previousMirror=Matrix4x4.identity;
             float oldAspect=cam.aspect;
             try{
                 rt=screen;reader=capture;cam.targetTexture=screen;
                 cam.aspect=(float)mobile.x/mobile.y;
                 callback.projectionMatrix=cam.projectionMatrix;
-                reflection.projectionMatrix=cam.projectionMatrix;
-                reflection.projectionMatrix=reflection.CalculateObliqueMatrix(new Vector4(normalView.x,normalView.y,normalView.z,-Vector3.Dot(point,normalView)));
                 reflection.allowHDR=false;
                 Color[] initial=null,alternate=null;
-                for(int tick=0;tick<3;tick++){
+                for(int tick=0;tick<6;tick++){
+                    if(tick>=3)stage="pan";
+                    float yaw=tick==3?8f:tick==4?-8f:0f;
+                    cam.worldToCameraMatrix=yaw==0?homeView:Matrix4x4.Rotate(Quaternion.AngleAxis(yaw,Vector3.up))*homeView;
+                    callback.worldToCameraMatrix=cam.worldToCameraMatrix;
+                    var movingView=cam.worldToCameraMatrix*mirror;
+                    reflection.worldToCameraMatrix=movingView;
+                    var movingPoint=movingView.MultiplyPoint(Vector3.up*.07f);
+                    var movingNormal=movingView.MultiplyVector(Vector3.up).normalized;
+                    reflection.projectionMatrix=cam.projectionMatrix;
+                    reflection.projectionMatrix=reflection.CalculateObliqueMatrix(new Vector4(movingNormal.x,movingNormal.y,movingNormal.z,-Vector3.Dot(movingPoint,movingNormal)));
                     if(!binder.Select(440,.5f,.25f,.25f,0))return false;
                     var lease=binder.Target(mobile.x,mobile.y,reflection,true,true);
                     var surface=lease.Texture;
@@ -643,12 +653,30 @@ public class Candle : MonoBehaviour
                     if(tick==1)alternate=live;
                     int fromStart=Changes(initial,live);
                     int fromBlue=tick==2?Changes(alternate,live):0;
-                    Report("RAFT_LAYOUT_STAGE refresh "+tick+" "+surface.width+" "+surface.height+" "+contribution+" "+fromStart+" "+fromBlue+" "+replayDrift);
+                    var freshMirror=bound.GetMatrix("_PlanarReflectionProj");
+                    if(tick<3){
+                        Report("RAFT_LAYOUT_STAGE refresh "+tick+" "+surface.width+" "+surface.height+" "+contribution+" "+fromStart+" "+fromBlue+" "+replayDrift);
+                        ok &= (tick==1?fromStart>0:fromStart==0)&&(tick==2?fromBlue>0:fromBlue==0);
+                    }else{
+                        var liveBlock=bound;
+                        bound.SetMatrix("_PlanarReflectionProj",previousMirror);
+                        int stalePixels=Changes(live,Draw(m,pass));
+                        bound.SetMatrix("_PlanarReflectionProj",freshMirror);
+                        bound=new Binding().Apply(reflection,lease,.25f);
+                        bound.SetVector("_PlanarReflectionPack",pack);
+                        int directDrift=Changes(live,Draw(m,pass));
+                        bound=liveBlock;
+                        Report("RAFT_LAYOUT_STAGE pan "+(tick-3)+" "+contribution+" "+fromStart+" "+stalePixels+" "+directDrift+" "+replayDrift);
+                        ok &= stalePixels>0&&directDrift==0&&(tick==5?fromStart==0:fromStart>0);
+                    }
+                    previousMirror=freshMirror;
                     if(!binder.Finish(callback,0))return false;
-                    ok &= contribution>0&&replayDrift==0&&(tick==1?fromStart>0:fromStart==0)&&(tick==2?fromBlue>0:fromBlue==0);
+                    ok &= contribution>0&&replayDrift==0;
                 }
             }finally{
                 RenderTexture.active=null;cam.targetTexture=oldRT;cam.aspect=oldAspect;
+                cam.ResetWorldToCameraMatrix();callback.worldToCameraMatrix=homeView;
+                reflection.worldToCameraMatrix=view;
                 reflection.projectionMatrix=oldProjection;callback.projectionMatrix=cam.projectionMatrix;
                 rt=oldRT;reader=oldReader;bound=null;
                 screen.Release();Destroy(screen);Destroy(capture);

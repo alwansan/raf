@@ -93,6 +93,12 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="pan" {
+            if(NF!=8 || $3!~/^[0-2]$/ || $4<1 || $6<1 || $7!="0" || $8!="0")bad=1
+            for(j=4;j<=8;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
+            if($3==2 ? $5!=0 : $5<1)bad=1
+            pan[$3]=$4
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="refresh" {
             if(NF!=9 || $3!~/^[0-2]$/ || $4!=256 || $5!=128 || $6<1 || $9!="0")bad=1
             for(j=4;j<=9;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
@@ -124,6 +130,7 @@ for attempt in 1 2; do
         }
         END {
             if(length(refresh)!=3 || refresh[0]!=refresh[2] || delta[1]!=delta[2])bad=1
+            if(length(pan)!=3 || pan[2]!=refresh[0])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1
