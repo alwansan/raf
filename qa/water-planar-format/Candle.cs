@@ -761,6 +761,12 @@ public class Candle : MonoBehaviour
                     props.SetVector("_SurfaceOffset",new Vector4(0,0,0,1));
                     props.SetVector("_WaterId",new Vector4(2,4,1.5f/256f,0));
                     props.SetMatrix("_WaterProjectorVP",cam.projectionMatrix*cam.worldToCameraMatrix);
+                    if(buffer==null){
+                        // Let Unity choose the Forward pass, light and queue for this camera.
+                        Graphics.DrawMesh(mesh,Matrix4x4.identity,m,9,cam,0,props,
+                            ShadowCastingMode.Off,false,null,LightProbeUsage.Off,null);
+                        return true;
+                    }
                     buffer.SetGlobalVector("_WorldSpaceLightPos0",new Vector4(0,1,0,0));
                     buffer.SetGlobalColor("_LightColor0",Color.white);
                     buffer.DrawMesh(mesh,Matrix4x4.identity,m,0,pass,props);
@@ -793,6 +799,8 @@ public class Candle : MonoBehaviour
         var savedAspect=cam.aspect;
         var delayed=new RenderTexture[6];
         var frameIds=new int[delayed.Length];
+        Light sun=null;
+        Color[] firstQueued=null;
         int previous=-1;
         bool stable=true;
         try{
@@ -820,10 +828,20 @@ public class Candle : MonoBehaviour
                 stable &= frame>previous&&drift==0&&stale>0;
                 previous=frame;
             }
-            for(int mode=0;mode<3;mode++){
+            for(int mode=0;mode<4;mode++){
                 bool animated=mode!=0;
-                bool moving=mode==2;
-                stage=moving?"movedstream":animated?"wavestream":"stream";
+                bool moving=mode>=2;
+                bool queued=mode==3;
+                stage=queued?"queue":moving?"movedstream":animated?"wavestream":"stream";
+                if(queued){
+                    cam.cullingMask=1<<9;
+                    sun=new GameObject("WaterQueueLight").AddComponent<Light>();
+                    sun.type=LightType.Directional;
+                    sun.cullingMask=cam.cullingMask;
+                    sun.transform.rotation=Quaternion.LookRotation(Vector3.down,Vector3.forward);
+                    sun.color=Color.white;sun.intensity=1f;sun.shadows=LightShadows.None;
+                    sun.renderMode=LightRenderMode.ForcePixel;
+                }
                 // No ReadPixels, CPU copy, or persistent reflection snapshot between submissions.
                 for(int k=0;k<delayed.Length;k++){
                     yield return null;
@@ -831,11 +849,11 @@ public class Candle : MonoBehaviour
                     if(!delayed[k].IsCreated()&&!delayed[k].Create()){Report("RAFT_LAYOUT_FAIL stream allocation");yield break;}
                     cam.targetTexture=delayed[k];
                     cam.enabled=true;
-                    using(var buffer=new CommandBuffer()){
-                        if(!prepareLive(animated?0:k%2,animated?k%5:-1,moving,buffer)){Report("RAFT_LAYOUT_FAIL stream binding");yield break;}
-                        cam.AddCommandBuffer(CameraEvent.AfterEverything,buffer);
+                    using(var buffer=queued?null:new CommandBuffer()){
+                        if(!prepareLive(animated?0:k%2,animated?k%5:-1,moving,buffer)){Report("RAFT_LAYOUT_FAIL "+stage+" binding");yield break;}
+                        if(!queued)cam.AddCommandBuffer(CameraEvent.AfterEverything,buffer);
                         try{yield return new WaitForEndOfFrame();}
-                        finally{cam.RemoveCommandBuffer(CameraEvent.AfterEverything,buffer);}
+                        finally{if(!queued)cam.RemoveCommandBuffer(CameraEvent.AfterEverything,buffer);}
                         if(!finishLive()){Report("RAFT_LAYOUT_FAIL stream release");yield break;}
                     }
                     cam.enabled=false;
@@ -856,6 +874,27 @@ public class Candle : MonoBehaviour
                     int drift=Changes(expected,pixels);
                     int stale=Changes(old,pixels);
                     int flat=Changes(referenceFrames[0],pixels);
+                    if(queued){
+                        // Automatic light and GrabPass can affect RGB. Require identical geometry
+                        // and repeatability, and expose RGB differences separately.
+                        if(k==0)firstQueued=pixels;
+                        int activePixels=0,maskError=0,white=0,black=0;
+                        Color bg=referenceFrames[0][0];
+                        for(int n=0;n<pixels.Length;n++){
+                            Color px=pixels[n];
+                            bool outside=px.Equals(bg);
+                            if(outside!=expected[n].Equals(bg))maskError++;
+                            if(outside)continue;
+                            activePixels++;
+                            if(px.r==1&&px.g==1&&px.b==1)white++;
+                            if(px.r==0&&px.g==0&&px.b==0)black++;
+                        }
+                        int delta=Changes(firstQueued,pixels);
+                        Report("RAFT_LAYOUT_STAGE queue "+k+" "+frameIds[k]+" "+activePixels+" "+maskError+" "+drift+" "+delta+" "+white+" "+black);
+                        stable &= activePixels>0&&maskError==0&&white+black<activePixels&&
+                            ((k==0||k==5)?delta==0:delta>0);
+                        continue;
+                    }
                     if(moving){
                         var stationary=waveFrames[k%5];
                         int changed=Changes(stationary,pixels);
@@ -878,6 +917,8 @@ public class Candle : MonoBehaviour
         }finally{
             cam.enabled=false;cam.targetTexture=rt;cam.aspect=savedAspect;
             foreach(var target in delayed)if(target){target.Release();Destroy(target);}
+            cam.cullingMask=0;
+            if(sun)Destroy(sun.gameObject);
             prepareLive=null;finishLive=null;
             for(int slot=0;slot<2;slot++){
                 recorded[slot].Dispose();

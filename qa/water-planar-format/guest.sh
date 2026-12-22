@@ -93,6 +93,13 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="queue" {
+            if(NF!=10 || $3!~/^[0-5]$/ || $4!~/^[0-9]+$/ || $5<1 || $6!="0" || $7>$5 || $9+$10>=$5)bad=1
+            for(j=5;j<=10;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
+            if(($3==0 || $3==5) ? $8!=0 : $8<1)bad=1
+            if(($3 in queueid) && qrow[$3]!=$0)bad=1
+            queueid[$3]=$4;qrow[$3]=$0;qcount[$3]=$5;qdrift[$3]=$7
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="movedstream" {
             if(NF!=9 || $3!~/^[0-5]$/ || $4!~/^[0-9]+$/ || $5!="0" || $6<1 || $9!="0")bad=1
             for(j=6;j<=8;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
@@ -159,6 +166,8 @@ for attempt in 1 2; do
             if(waveflat[0]!=waveflat[5] || waveold[0]!=waveflat[0] || waveold[4]!=waveflat[3] || waveold[5]!=waveflat[5])bad=1
             for(i=0;i<6;i++)if(!(i in moveid) || moveid[i]+0!=waveid[5]+i+1)bad=1
             if(movechange[0]!=movechange[5] || moveedges[0]!=moveedges[5] || moveold[0]!=moveold[5])bad=1
+            for(i=0;i<6;i++)if(!(i in queueid) || queueid[i]+0!=moveid[5]+i+1)bad=1
+            if(qcount[0]!=qcount[5] || qcount[0]!=qcount[2] || qcount[1]!=qcount[3] || qdrift[0]!=qdrift[5] || qcount[4]!=refresh[0])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1
