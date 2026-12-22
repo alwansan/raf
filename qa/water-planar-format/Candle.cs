@@ -78,6 +78,12 @@ public class Candle : MonoBehaviour
             return count;
         }finally{RenderTexture.active=previous;Destroy(copy);}
     }
+    static Color Flow(int band,int tick,int x,int y){
+        if(tick==4)return Color.clear;
+        int u=(x+(3+band)*tick+11*band)&63;
+        int v=(y-(2+band)*tick+7*band)&63;
+        return new Color((u-32)/512f,(v-32)/512f,0,0);
+    }
     bool Test(int id) {
         stage="load";
         var shader=Resources.Load<Shader>("D"+id);
@@ -183,17 +189,31 @@ public class Candle : MonoBehaviour
         atlas.filterMode=FilterMode.Point;
         if(!atlas.Create()||atlas.format!=RenderTextureFormat.RGHalf)return false;
         var inputs=new Texture2D[5];
-        var slope=new Color(.125f,-.0625f,0,0);
+        var controls=new Texture2D[5,2];
         for(int i=0;i<5;i++){
             var tex=new Texture2D(2*size,2*size,TextureFormat.RGBAHalf,false,true);
             var values=new Color[4*size*size];
             for(int k=0;k<values.Length;k++){
                 int quadrant=(k%(2*size))/size+2*(k/(2*size*size));
-                values[k]=i==quadrant?slope:Color.clear;
+                values[k]=Flow(quadrant,i,k%size,(k/(2*size))%size);
             }
             tex.filterMode=FilterMode.Point;
             tex.SetPixels(values);tex.Apply(false,true);
             inputs[i]=tex;
+            // Pack each band pair directly, without sampling the source atlas.
+            for(int slot=0;slot<2;slot++){
+                var control=new Texture2D(size,size,TextureFormat.RGBAHalf,true,true);
+                control.filterMode=FilterMode.Trilinear;
+                control.wrapMode=TextureWrapMode.Repeat;
+                var pixelsCPU=new Color[size*size];
+                for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+                    var rg=Flow(2*slot,i,x,y);
+                    var ba=Flow(2*slot+1,i,x,y);
+                    pixelsCPU[y*size+x]=new Color(rg.r,rg.g,ba.r,ba.g);
+                }
+                control.SetPixels(pixelsCPU);control.Apply(true,false);
+                controls[i,slot]=control;
+            }
         }
         var checkMap=new Texture2D(size,size,TextureFormat.RGBAFloat,false,true);
         var targets=new RenderTexture[2];
@@ -269,23 +289,27 @@ public class Candle : MonoBehaviour
             stage="normals";
             var names=new[]{"_GlobalNormalMap","_GlobalNormalMap1"};
             stage="generated";
+            Color[] priorWave=null;
             for(int band=0;band<4;band++){
                 Color[] first=null;
                 for(int turn=0;turn<3;turn++){
                     int activeBand=turn==1?4:band;
                     Graphics.Blit(inputs[activeBand],atlas);
                     int errors=0;
-                    var expected=new Color[2];
+                    int edges=0;
                     for(int slot=0;slot<2;slot++){
-                        if(activeBand==slot*2)expected[slot]=slope;
-                        if(activeBand==slot*2+1)expected[slot]=new Color(0,0,slope.r,slope.g);
                         fft.SetVector("_Offset",offsets[slot]);
                         Graphics.Blit(atlas,targets[slot],fft,3);
                         RenderTexture.active=targets[slot];
                         checkMap.ReadPixels(new Rect(0,0,size,size),0,0,false);
                         RenderTexture.active=null;
-                        foreach(var sample in checkMap.GetPixels())
-                            if(!sample.Equals(expected[slot]))errors++;
+                        var samples=checkMap.GetPixels();
+                        var expected=controls[activeBand,slot].GetPixels();
+                        for(int n=0;n<samples.Length;n++){
+                            if(samples[n].Equals(expected[n]))continue;
+                            errors++;
+                            if(n<size||n>=size*(size-1)||n%size==0||n%size==size-1)edges++;
+                        }
                         bound.SetTexture(names[slot],targets[slot]);
                     }
                     Report("RAFT_LAYOUT_STAGE atlas "+phase+" "+band+" "+turn+" "+errors);
@@ -294,12 +318,17 @@ public class Candle : MonoBehaviour
                     var dark=Draw(m,pass);
                     bound.SetTexture("_PlanarReflectionTex",t);
                     var frame=Draw(m,pass);
-                    var reference0=Solid(expected[0]);
-                    var reference1=Solid(expected[1]);
+                    var reference0=controls[activeBand,0];
+                    var reference1=controls[activeBand,1];
                     bound.SetTexture(names[0],reference0);
                     bound.SetTexture(names[1],reference1);
                     int difference=Changes(frame,Draw(m,pass));
-                    Destroy(reference0);Destroy(reference1);
+                    if(turn==0){
+                        int motion=Changes(priorWave??narrow,frame);
+                        Report("RAFT_LAYOUT_STAGE motion "+phase+" "+band+" "+motion+" "+edges);
+                        ok &= motion>0&&motion<=coverage;
+                        priorWave=frame;
+                    }
                     Report("RAFT_LAYOUT_STAGE reference "+phase+" "+band+" "+turn+" "+difference);
                     ok &= difference==0;
                     int effect=Changes(narrow,frame);
