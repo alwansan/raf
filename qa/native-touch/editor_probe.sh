@@ -24,17 +24,20 @@ import android.view.inputmethod.*;
 public class Main extends Activity {
     public void onCreate(android.os.Bundle state){
         super.onCreate(state);
-        Dialog dialog=new Dialog(this);
+        final Dialog dialog=new Dialog(this);
         EditText input=new EditText(this);
         input.setSingleLine(true);
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
         input.setMinEms(12);
-        input.setOnEditorActionListener((v,action,event)->{
-            if("RaftProof".equals(v.getText().toString())){
-                android.util.Log.i("EditorTest","EDITOR_COMMITTED");
-                dialog.dismiss();
+        input.setOnEditorActionListener(new TextView.OnEditorActionListener(){
+            @Override public boolean onEditorAction(TextView v,int action,android.view.KeyEvent event){
+                if(event!=null && event.getAction()!=android.view.KeyEvent.ACTION_DOWN)return true;
+                if("RaftProof".equals(v.getText().toString())){
+                    android.util.Log.i("EditorTest","EDITOR_COMMITTED");
+                    dialog.dismiss();
+                }
+                return true;
             }
-            return true;
         });
         dialog.setContentView(input);
         dialog.show();
@@ -49,6 +52,7 @@ javac -source 8 -target 8 -bootclasspath "$platform" -d . Main.java
 "$tools/zipalign" 4 raw.apk aligned.apk
 keytool -genkeypair -keystore probe.p12 -storepass temporary -alias probe -keyalg RSA -validity 1 -dname CN=Probe
 "$tools/apksigner" sign --ks probe.p12 --ks-pass pass:temporary --out editor.apk aligned.apk
+echo NATIVE_EDITOR_APK_READY
 adb install editor.apk
 adb shell wm dismiss-keyguard
 adb shell am start -W -n org.raftqa.editor/.Main >/dev/null
