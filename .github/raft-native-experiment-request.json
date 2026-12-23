@@ -1,5 +1,5 @@
 {
-  "request_id": "adreno-forward-21-7ebc66f2",
-  "requested_from_sha": "7ebc66f21feb809274b4b340e55061bcb2b5d4cb",
-  "reason": "Owner-only encrypted QA21 after 69 GPU submission failures and an input ANR on QA20. Test forward camera and water, limited resolution and effects, PixelShaderFFT, planar state and 22 verified water shaders. Verify touch and world on disposable guest. No publication."
+  "request_id": "qa22-early-astc-mesh-1c65c97a",
+  "requested_from_sha": "1c65c97a2c67984a14aabbf935ca4589a05d633e",
+  "reason": "Owner-authorized private rebuild after QA21 hit six hours. Verify single-pass Linear ASTC import and authenticated indexed stream checks with unchanged mobile Forward, original shader and world gates. Encrypted owner checkpoint only; no publication."
 }
