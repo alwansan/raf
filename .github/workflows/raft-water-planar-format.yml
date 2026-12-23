@@ -76,12 +76,25 @@ jobs:
             cat original/Raft/Raft_Data/"$asset"/part-* > "owners/$asset"
           done
           cp qa/candle-android/Build.cs tiny/Assets/Editor/
+          cp qa/water-planar-format/AstcImportProbe.cs tiny/Assets/Editor/
           cp qa/water-planar-format/{Candle,RaftMobileProfile,WaterCamera,ReflectionProbeUpdater}.cs tiny/Assets/
           cp qa/water-planar-format/RaftForwardScene.cs tiny/Assets/Editor/
           python3 - <<'PY'
           from pathlib import Path
           p=Path("tiny/Assets/Editor/Build.cs")
+          import struct,zlib
+          def chunk(tag,data):
+              return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data))
+          for channels in (3,4):
+              n=256
+              pixels=b''.join(b'\0'+bytes((x*3+y*5+ch*41)%256 for x in range(n) for ch in range(channels)) for y in range(n))
+              header=struct.pack('>IIBBBBB',n,n,8,2 if channels==3 else 6,0,0,0)
+              png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',header)+chunk(b'IDAT',zlib.compress(pixels))+chunk(b'IEND',b'')
+              Path(f'tiny/Assets/Resources/ImportProbe{channels}.png').write_bytes(png)
           text=p.read_text()
+          assert text.count('PlayerSettings.SetApplicationIdentifier(')==text.count('EditorApplication.Exit(0);')==1
+          text=text.replace('PlayerSettings.SetApplicationIdentifier(', 'AstcImportProbe.Begin();\n        PlayerSettings.SetApplicationIdentifier(')
+          text=text.replace('EditorApplication.Exit(0);','AstcImportProbe.End();\n        EditorApplication.Exit(0);')
           needle='new GameObject("Candle").AddComponent<Candle>();'
           assert text.count(needle)==1
           p.write_text(text.replace(needle,needle+'''
@@ -120,7 +133,7 @@ jobs:
           allowDirtyBuild: true
           dockerMemoryLimit: 10g
           dockerCpuLimit: 2
-          customParameters: -job-worker-count 1
+          customParameters: -job-worker-count 1 -setDefaultPlatformTextureFormat astc
       - name: Read aggregate GPU readback counts in the disposable Android guest
         run: |
           set -euo pipefail
