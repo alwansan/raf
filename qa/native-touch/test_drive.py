@@ -2,6 +2,25 @@ import unittest
 from drive import Trial, samples, Sample
 
 
+class MenuTimingTests(unittest.TestCase):
+    def test_stable_open_then_unconsumed_press(self):
+        from drive import menu_ready
+        trial=Trial()
+        rows=[Sample(i,'OPEN',640,300,1280,720,0,0,0) for i in range(1,7)]
+        self.assertFalse(menu_ready(trial,rows[:5]))
+        self.assertFalse(menu_ready(trial,[rows[0]._replace(x=641)]+rows[1:]))
+        self.assertTrue(menu_ready(trial,rows))
+        self.assertEqual(trial.decide(rows,(1280,720))[0],'swipe')
+        after=[rows[-1]._replace(seq=i,down=1,up=1) for i in range(7,37)]
+        self.assertTrue(menu_ready(trial,after[:-1]))
+        for event in (dict(state='WAIT'),dict(x=641),dict(up=0),dict(seq=1)):
+            self.assertTrue(menu_ready(trial,[after[0]._replace(**event)]+after[1:]))
+        with self.assertRaisesRegex(RuntimeError,'open_delivered_no_dialog'):
+            menu_ready(trial,after)
+        self.assertEqual((trial.phase,trial.edges),('NAME',1))
+        self.assertEqual(trial.decide([r._replace(state='NAME') for r in after[-2:]],(1280,720))[0],'swipe')
+
+
 class DiagnosticTests(unittest.TestCase):
     def test_foam_pair_evidence(self):
         import json

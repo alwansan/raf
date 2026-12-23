@@ -250,6 +250,31 @@ def screen():
         return image.size,crop.resize((160,90)),crop
 
 
+def stable_open(rows, count, edges, since, target):
+    if len(rows) < count:
+        return False
+    recent = rows[-count:]
+    return (recent[0].seq > since and
+            all(b.seq == a.seq + 1 for a,b in zip(recent, recent[1:])) and
+            all(r.state == 'OPEN' and r.down == r.up == edges and
+                (r.x,r.y,r.w,r.h) == target for r in recent))
+
+
+def menu_ready(trial, rows):
+    b = rows[-1]
+    if b.state != 'OPEN':
+        return True
+    if trial.phase == 'OPEN':
+        # Avoid dispatch during the first two selectable menu frames.
+        return stable_open(rows, 6, 0, 0, (b.x,b.y,b.w,b.h))
+    if trial.phase == 'NAME' and trial.edges == 1 and trial.open_target:
+        # The device delivered both edges, but the same button still raycasts.
+        # Do not inject another click or silently treat this as a name dialog.
+        if stable_open(rows, 30, 1, trial.last, trial.open_target):
+            raise RuntimeError('open_delivered_no_dialog')
+    return True
+
+
 def run():
     require(adb('shell','getprop','ro.kernel.qemu') == '1', 'emulator_required')
     require(not any(PACKAGE in l for l in adb('shell','ps','-A').splitlines()), 'already_running')
@@ -297,6 +322,8 @@ def run():
         b = rows[-1]
         previous = b.seq
         print('NATIVE_TOUCH_OBS',b.seq,b.state,b.down,b.up,b.frames,flush=True)
+        if not menu_ready(trial,rows):
+            continue
         if b.state not in (trial.phase,'FINISH','PLAYABLE') and not trial.missed_open(rows):
             continue
         require(focused(), 'focus')
