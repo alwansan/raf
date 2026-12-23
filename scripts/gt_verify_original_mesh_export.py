@@ -61,7 +61,7 @@ def source_stream_descriptor(stream):
     return name, offset, size
 
 
-def source_geometry(tree, source, records, verified_streams):
+def source_geometry(tree, source, records, verified_streams, *, ranges=None):
     vertex = tree["m_VertexData"]
     payload = source_byte_array(vertex["m_DataSize"])
     indices = source_byte_array(tree["m_IndexBuffer"])
@@ -73,7 +73,8 @@ def source_geometry(tree, source, records, verified_streams):
         file = source / name
         # The set is accounting only, never authorization for later reads.
         # Correctness takes precedence over the historical cached fast path.
-        streamed = verified_range(file, (stream_size, sha), offset, size)
+        read = verified_range if ranges is None else ranges.read
+        streamed = read(file, (stream_size, sha), offset, size)
         if len(streamed) != size or (payload and streamed != payload):
             raise ValueError("conflicting_original_mesh_vertex_payload")
         verified_streams.add(name)
@@ -251,10 +252,14 @@ def index_project(project, guids):
     return targets
 
 
-def inspect(source, records, project, trace, same_instance, owners=OWNERS, *, stream_source=None):
+def inspect(source, records, project, trace, same_instance, owners=OWNERS, *, stream_source=None, indexed=False):
     import UnityPy
     from yaml import YAMLError
 
+    ranges = None
+    if indexed:
+        from scripts.raft_mesh_ranges import MeshRanges
+        ranges = MeshRanges()
     meshes = trace_meshes(trace, same_instance, owners)
     guids = {
         row["export"]["guid"] for row in meshes.values()
@@ -295,7 +300,7 @@ def inspect(source, records, project, trace, same_instance, owners=OWNERS, *, st
             used_targets.add((guid, fid))
             try:
                 expected = source_geometry(
-                    obj.read_typetree(), stream_source or source, records, verified_streams,
+                    obj.read_typetree(), stream_source or source, records, verified_streams, ranges=ranges,
                 )
                 actual = export_geometry(target, fid)
             except (ValueError, KeyError, TypeError, OSError, YAMLError, struct.error):
@@ -312,6 +317,9 @@ def inspect(source, records, project, trace, same_instance, owners=OWNERS, *, st
                 counts["matched_mesh_geometry"] += 1
         del env
         gc.collect()
+    if ranges is not None:
+        ranges.finish()
+        print("RAFT_MESH_INDEX streams=%d bytes_read=%d" % (len(ranges.entries), ranges.bytes_read))
     counts["unmatched_source_trace_records"] = len(meshes.keys() - seen)
     return {
         "schema": "GT_ORIGINAL_MESH_EXPORT_GEOMETRY_V1",
@@ -332,6 +340,7 @@ def main():
     for option in ("source", "zip2-checkout", "project", "mesh-trace", "export-trace", "report"):
         parser.add_argument("--" + option, type=Path, required=True)
     parser.add_argument("--stream-source", type=Path)
+    parser.add_argument("--indexed-streams", action="store_true")
     args = parser.parse_args()
     if any(args.report.resolve().is_relative_to(root.resolve())
            for root in (args.source, args.stream_source, args.project, args.zip2_checkout)
@@ -342,7 +351,7 @@ def main():
             args.source, manifest(args.zip2_checkout), args.project,
             json.loads(args.mesh_trace.read_text()),
             json.loads(args.export_trace.read_text())["export_instance"],
-            stream_source=args.stream_source,
+            stream_source=args.stream_source, indexed=args.indexed_streams,
         )
     except Exception as ex:
         # Only publish aggregate information, including when parsing fails.

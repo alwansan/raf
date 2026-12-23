@@ -67,6 +67,22 @@ def mesh_range_trial():
         new_ms = round(1000 * (perf_counter() - start))
         assert baseline == actual and cache.bytes_read * 8 < len(data) * len(reads)
         measured = cache.bytes_read
+        from scripts.gt_verify_original_mesh_export import source_geometry
+        a, b = block-5, 12
+        tree = dict(m_VertexData=dict(m_DataSize=b"", m_VertexCount=1, m_Channels=[]),
+                    m_IndexBuffer=b"", m_IndexFormat=0, m_SubMeshes=[], m_BindPose=[],
+                    m_StreamData=dict(path=path.name, offset=a, size=b),
+                    m_CompressedMesh=dict(m_UVInfo=0), m_BoneNameHashes=[],
+                    m_VariableBoneCountWeights=dict(m_Data=[]))
+        records = {"Raft_Data/"+path.name: (None, *pin)}
+        seen = set()
+        original = source_geometry(tree, path.parent, records, set())
+        assert original == source_geometry(tree, path.parent, records, seen, ranges=cache)
+        assert seen == {path.name}
+        tree["m_VertexData"]["m_DataSize"] = b"conflict"
+        reject(lambda: source_geometry(tree, path.parent, records, seen, ranges=cache))
+        cache.finish()
+        print("RAFT_MESH_GEOMETRY_PASS boundary=match conflict=reject")
         wrong = (len(data), "0"*64)
         reject(lambda: cache.read(path, wrong, 0, 1))
         reject(lambda: ranges.MeshRanges().read(path, wrong, 0, 1))

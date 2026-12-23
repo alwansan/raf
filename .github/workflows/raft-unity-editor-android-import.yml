@@ -486,7 +486,11 @@ jobs:
           rm -f "$RUNNER_TEMP/gt-p03-split-source-private.log"
           test -s "$RUNNER_TEMP/project/ExportedProject/Assets/Editor/RaftAndroid/GTOriginalArrayImportContract.json"
           # Compare all original Mesh buffers and layout with the same export.
-          python3 -m scripts.gt_verify_original_mesh_export \
+          mesh_options=()
+          if [[ "${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test }}" == true ]]; then
+            mesh_options+=(--indexed-streams)
+          fi
+          python3 -m scripts.gt_verify_original_mesh_export "${mesh_options[@]}" \
             --source "$original_owners" \
             --stream-source "$RUNNER_TEMP/input/Raft_Data" \
             --zip2-checkout zip2-original \
