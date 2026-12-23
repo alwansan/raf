@@ -111,3 +111,30 @@ def mesh_range_trial():
 
 
 mesh_range_trial()
+
+def private_import_contract():
+    import yaml
+    import shlex
+    cfg = yaml.safe_load(Path(".github/workflows/raft-unity-editor-android-import.yml").read_text())
+    steps = [step for job in cfg["jobs"].values() for step in job.get("steps", [])]
+    build, = [step for step in steps if step.get("name") == "Unity Editor 2021.3.45f2 Android import and compile"]
+    options = build["with"]["customParameters"]
+    selector = "${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && '-setDefaultPlatformTextureFormat astc' || '' }}"
+    assert options.count(selector) == 1
+    expected = "-job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity".split()
+    assert shlex.split(options.replace(selector, "")) == expected
+    early = "-setDefaultPlatformTextureFormat astc"
+    assert shlex.split(options.replace(selector, early)) == expected + early.split()
+    fixture = yaml.safe_load(Path(".github/workflows/raft-water-planar-format.yml").read_text())
+    probe, = [s for s in fixture["jobs"]["validate"]["steps"] if s.get("uses") == "game-ci/unity-builder@v4"]
+    assert probe["with"]["customParameters"].endswith(" " + early)
+    native = Path("android-port/Editor/AndroidNativeBuild.cs").read_text()
+    assert "EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;" in native
+    mesh, = [s for s in steps if "python3 -m scripts.gt_verify_original_mesh_export " in s.get("run","")]
+    assert steps.index(mesh) < steps.index(build)
+    assert "mesh_options+=(--indexed-streams)" in mesh["run"]
+    assert "scripts.b04_restore_original_color_settings" in str(steps[:steps.index(build)])
+    print("RAFT_PRIVATE_IMPORT_PASS early=astc final=astc mesh=indexed public=unchanged")
+
+
+private_import_contract()
