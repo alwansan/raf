@@ -879,9 +879,20 @@ public class Candle : MonoBehaviour
                         // and repeatability, and expose RGB differences separately.
                         if(k==0)firstQueued=pixels;
                         int activePixels=0,maskError=0,white=0,black=0;
+                        int peak=0,aboveOne=0,aboveThree=0,totalRGB=0,alphaChanges=0;
                         Color bg=referenceFrames[0][0];
                         for(int n=0;n<pixels.Length;n++){
                             Color px=pixels[n];
+                            Color32 actualByte=px,expectedByte=expected[n];
+                            int dr=Mathf.Abs(actualByte.r-expectedByte.r);
+                            int dg=Mathf.Abs(actualByte.g-expectedByte.g);
+                            int db=Mathf.Abs(actualByte.b-expectedByte.b);
+                            int worst=Mathf.Max(dr,Mathf.Max(dg,db));
+                            peak=Mathf.Max(peak,worst);
+                            totalRGB+=dr+dg+db;
+                            if(worst>1)aboveOne++;
+                            if(worst>3)aboveThree++;
+                            if(actualByte.a!=expectedByte.a)alphaChanges++;
                             bool outside=px.Equals(bg);
                             if(outside!=expected[n].Equals(bg))maskError++;
                             if(outside)continue;
@@ -889,6 +900,8 @@ public class Candle : MonoBehaviour
                             if(px.r==1&&px.g==1&&px.b==1)white++;
                             if(px.r==0&&px.g==0&&px.b==0)black++;
                         }
+                        Report("RAFT_LAYOUT_STAGE precision "+k+" "+peak+" "+aboveOne+" "+aboveThree+" "+totalRGB+" "+alphaChanges);
+                        stable &= aboveThree==0&&alphaChanges==0;
                         int delta=Changes(firstQueued,pixels);
                         Report("RAFT_LAYOUT_STAGE queue "+k+" "+frameIds[k]+" "+activePixels+" "+maskError+" "+drift+" "+delta+" "+white+" "+black);
                         stable &= activePixels>0&&maskError==0&&white+black<activePixels&&
