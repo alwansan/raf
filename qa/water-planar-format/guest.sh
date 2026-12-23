@@ -93,6 +93,13 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="occlusion" {
+            if(NF!=9 || $3!~/^[0-3]$/ || $4!~/^[0-9]+$/ || $5<=100 || $7!="0" || $8!="0")bad=1
+            for(j=5;j<=9;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
+            if(($3<2 ? $6!=$5 : $6!=0) || ($3==3 && $9!=0))bad=1
+            if(($3 in occid) && occrow[$3]!=$0)bad=1
+            occid[$3]=$4;occrow[$3]=$0;occmask[$3]=$5
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="precision" {
             if(NF!=8 || $3!~/^[0-5]$/ || $4>3 || $6!="0" || $8!="0")bad=1
             for(j=4;j<=8;j++)if($j!~/^[0-9]+$/)bad=1
@@ -179,6 +186,7 @@ for attempt in 1 2; do
                 if((peak[i]>1)!=(high[i]>0) || (peak[i]>0)!=(qdrift[i]>0))bad=1
             }
             if(peak[0]!=peak[5] || high[0]!=high[5] || rgbtotal[0]!=rgbtotal[5])bad=1
+            for(i=0;i<4;i++)if(!(i in occid) || occid[i]+0!=queueid[5]+i+1 || occmask[i]!=occmask[0] || occmask[i]>=qcount[4])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1

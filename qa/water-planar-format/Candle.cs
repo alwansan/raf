@@ -800,7 +800,8 @@ public class Candle : MonoBehaviour
         var delayed=new RenderTexture[6];
         var frameIds=new int[delayed.Length];
         Light sun=null;
-        Color[] firstQueued=null;
+        Color[] firstQueued=null,flatQueued=null;
+        GameObject occluder=null;
         int previous=-1;
         bool stable=true;
         try{
@@ -878,6 +879,7 @@ public class Candle : MonoBehaviour
                         // Automatic light and GrabPass can affect RGB. Require identical geometry
                         // and repeatability, and expose RGB differences separately.
                         if(k==0)firstQueued=pixels;
+                        if(k==4)flatQueued=pixels;
                         int activePixels=0,maskError=0,white=0,black=0;
                         int peak=0,aboveOne=0,aboveThree=0,totalRGB=0,alphaChanges=0;
                         Color bg=referenceFrames[0][0];
@@ -927,7 +929,50 @@ public class Candle : MonoBehaviour
                     stable &= drift==0&&stale>0;
                 }
             }
+            stage="occlusion";
+            // Keep projected silhouette fixed while moving the opaque cube along
+            // the camera ray. A marker-only draw establishes its exact footprint.
+            occluder=Marker(Resources.Load<Shader>("Marker"),0,0,Color.magenta);
+            occluder.layer=9;
+            var eyePos=cam.transform.position;
+            Color[] footprint=null;
+            for(int step=0;step<4;step++){
+                yield return null;
+                float depthScale=step==2?1.25f:.75f;
+                occluder.SetActive(step!=3);
+                occluder.transform.position=eyePos*(1f-depthScale);
+                occluder.transform.localScale=Vector3.one*(.32f*depthScale);
+                cam.targetTexture=delayed[step];
+                cam.enabled=true;
+                if(step!=0&&!prepareLive(0,4,true,null)){Report("RAFT_LAYOUT_FAIL occlusion binding");yield break;}
+                yield return new WaitForEndOfFrame();
+                if(step!=0&&!finishLive()){Report("RAFT_LAYOUT_FAIL occlusion cleanup");yield break;}
+                cam.enabled=false;
+                var prior=RenderTexture.active;
+                try{
+                    RenderTexture.active=delayed[step];
+                    copy.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
+                }finally{RenderTexture.active=prior;}
+                var pixels=copy.GetPixels();
+                if(step==0)footprint=pixels;
+                int mask=0,visible=0,leaked=0,missed=0;
+                for(int i=0;i<pixels.Length;i++){
+                    bool inside=footprint[i].Equals(Color.magenta);
+                    bool shown=pixels[i].Equals(Color.magenta);
+                    if(inside)mask++;
+                    if(shown)visible++;
+                    if(shown&&(!inside||step>=2))leaked++;
+                    if(inside&&step<2&&!shown)missed++;
+                }
+                int difference=Changes(flatQueued,pixels);
+                int frame=Time.frameCount;
+                Report("RAFT_LAYOUT_STAGE occlusion "+step+" "+frame+" "+mask+" "+visible+" "+leaked+" "+missed+" "+difference);
+                stable &= frame==previous+1&&mask>100&&mask<61164&&leaked==0&&missed==0&&
+                    (step<2?visible==mask:visible==0)&&(step!=3||difference==0);
+                previous=frame;
+            }
         }finally{
+            if(occluder)Destroy(occluder);
             cam.enabled=false;cam.targetTexture=rt;cam.aspect=savedAspect;
             foreach(var target in delayed)if(target){target.Release();Destroy(target);}
             cam.cullingMask=0;
