@@ -93,6 +93,13 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="tide" {
+            if(NF!=11 || $3!~/^[0-3]$/ || $4!~/^[0-9]+$/ || $7!="0" || $8!="0" || $9!="0")bad=1
+            for(j=5;j<=11;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
+            if(($3==2 ? $10!=0 : $10<1) || (($3==0 || $3==3) ? $11!=0 : $11<1))bad=1
+            if(($3 in tideid) && tiderow[$3]!=$0)bad=1
+            tideid[$3]=$4;tiderow[$3]=$0;surfaced[$3]=$5;submerged[$3]=$6;tidedelta[$3]=$10
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="intersection" {
             if(NF!=10 || $3!~/^[12]$/ || $4!~/^[0-9]+$/ || $5<=100 || $6<=100 || $7>100 || $8!="0" || $9!="0" || $10!="0")bad=1
             for(j=5;j<=10;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
@@ -195,6 +202,10 @@ for attempt in 1 2; do
             for(i=0;i<4;i++)if(!(i in occid) || occid[i]+0!=queueid[5]+i+1 || occmask[i]!=occmask[0] || occmask[i]>=qcount[4])bad=1
             for(i=1;i<=2;i++)if(!(i in crossid) || crossid[i]+0!=occid[3]+i+1 || upper[i]+lower[i]+seam[i]!=occmask[0])bad=1
             if(upper[1]!=upper[2] || lower[1]!=lower[2])bad=1
+            # Independent pinhole camera ray/box counts, 60 degree FOV, 1280x576.
+            split("2660 4484 3616 2660",expectedTide," ")
+            for(i=0;i<4;i++)if(!(i in tideid) || tideid[i]+0!=crossid[2]+i+1 || surfaced[i]!=expectedTide[i+1] || surfaced[i]+submerged[i]!=occmask[0])bad=1
+            if(tidedelta[0]!=tidedelta[3] || surfaced[2]!=upper[1])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1

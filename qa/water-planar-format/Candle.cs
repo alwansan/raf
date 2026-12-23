@@ -29,6 +29,7 @@ public class Candle : MonoBehaviour
     readonly CommandBuffer[] recorded=new CommandBuffer[2];
     readonly Color[][] referenceFrames=new Color[2][];
     bool readyForFrames;
+    int tidePhase=-1;
     System.Func<int,int,bool,CommandBuffer,bool> prepareLive;
     readonly Color[][] movedFrames=new Color[5][];
     readonly Color[][] waveFrames=new Color[5][];
@@ -754,7 +755,12 @@ public class Candle : MonoBehaviour
                     if(moveSurface){
                         foreach(var mapName in displacement)props.SetTexture(mapName,zero);
                         // Split X/Y/Z across rotating bands; the reference uses only a model matrix.
-                        if(waveIndex<4)for(int axisIndex=0;axisIndex<3;axisIndex++)
+                        if(tidePhase>=0){
+                            // Two signed vertical contributions, changing the carrier pair on replay.
+                            int firstBand=tidePhase==0||tidePhase==2?0:1;
+                            props.SetTexture(displacement[firstBand],pieces[tidePhase==1?1:0,1]);
+                            props.SetTexture(displacement[firstBand+2],pieces[tidePhase==0||tidePhase==3?0:1,1]);
+                        }else if(waveIndex<4)for(int axisIndex=0;axisIndex<3;axisIndex++)
                             props.SetTexture(displacement[(waveIndex+axisIndex)%4],pieces[waveIndex%2,axisIndex]);
                     }
                     props.SetVector("_PlanarReflectionPack",pack);
@@ -977,9 +983,12 @@ public class Candle : MonoBehaviour
             occluder.transform.localScale=Vector3.one*.32f;
             var hull=new Bounds(Vector3.zero,occluder.transform.localScale);
             Color[] crossing=null;
-            for(int sample=0;sample<3;sample++){
+            Color[] crest=null;
+            float[] heights={0f,0f,0f,.125f,-.125f,0f,.125f};
+            for(int sample=0;sample<heights.Length;sample++){
                 yield return null;
-                cam.targetTexture=delayed[sample];
+                if(sample>=3){stage="tide";tidePhase=sample-3;}
+                cam.targetTexture=delayed[sample%delayed.Length];
                 cam.enabled=true;
                 if(sample>0&&!prepareLive(0,4,true,null)){Report("RAFT_LAYOUT_FAIL intersection binding");yield break;}
                 yield return new WaitForEndOfFrame();
@@ -987,7 +996,7 @@ public class Candle : MonoBehaviour
                 cam.enabled=false;
                 var saved=RenderTexture.active;
                 try{
-                    RenderTexture.active=delayed[sample];
+                    RenderTexture.active=cam.targetTexture;
                     copy.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
                 }finally{RenderTexture.active=saved;}
                 var pixels=copy.GetPixels();
@@ -1004,15 +1013,24 @@ public class Candle : MonoBehaviour
                     var ray=cam.ScreenPointToRay(new Vector3(i%size.x+.5f,i/size.x+.5f,0));
                     float distance;
                     if(!hull.IntersectRay(ray,out distance)){wrong++;continue;}
-                    float y=ray.GetPoint(distance).y;
+                    float y=ray.GetPoint(distance).y-heights[sample];
                     if(Mathf.Abs(y)<.0005f){seam++;continue;}
                     if(y>0)above++;else below++;
                     if(visible!=(y>0))wrong++;
                 }
                 int drift=Changes(crossing,pixels);
                 int frame=Time.frameCount;
-                Report("RAFT_LAYOUT_STAGE intersection "+sample+" "+frame+" "+above+" "+below+" "+seam+" "+wrong+" "+spill+" "+drift);
-                stable &= frame==previous+sample+1&&above>100&&below>100&&seam<=100&&wrong==0&&spill==0&&drift==0;
+                if(sample<3){
+                    Report("RAFT_LAYOUT_STAGE intersection "+sample+" "+frame+" "+above+" "+below+" "+seam+" "+wrong+" "+spill+" "+drift);
+                    stable &= drift==0;
+                }else{
+                    if(tidePhase==0)crest=pixels;
+                    int crestDiff=Changes(crest,pixels);
+                    Report("RAFT_LAYOUT_STAGE tide "+tidePhase+" "+frame+" "+above+" "+below+" "+seam+" "+wrong+" "+spill+" "+drift+" "+crestDiff);
+                    stable &= seam==0&&(tidePhase==2?drift==0:drift>0)&&
+                        ((tidePhase==0||tidePhase==3)?crestDiff==0:crestDiff>0);
+                }
+                stable &= frame==previous+sample+1&&above>100&&below>100&&seam<=100&&wrong==0&&spill==0;
             }
         }finally{
             if(occluder)Destroy(occluder);
