@@ -29,3 +29,69 @@ with TemporaryDirectory() as tmp:
     except ValueError: pass
     else: raise AssertionError('symlink')
     print('RAFT_INDEX_PASS old_reads=576 new_reads=24 aliases=reject symlinks=reject')
+
+
+# Independent timing experiment only; no native player or original payloads.
+def mesh_range_trial():
+    import os
+    from hashlib import sha256
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from time import perf_counter
+    from unittest.mock import patch
+    from scripts import raft_mesh_ranges as ranges
+    from scripts.gt_particle108_source_pixel_parity import verified_range
+
+    def reject(call):
+        try:
+            call()
+        except ValueError:
+            return
+        raise AssertionError("mesh range control accepted")
+
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / "test.resS"
+        block = ranges.BLOCK
+        data = os.urandom(32 * block + 127)
+        path.write_bytes(data)
+        pin = (len(data), sha256(data).hexdigest())
+        reads = [(0, 1), (block - 4, 9), (block, 2 * block), (len(data)-8, 8)]
+        reads += [((i * 81917) % (len(data)-65000), 65000) for i in range(92)]
+        start = perf_counter()
+        baseline = [verified_range(path, pin, a, b) for a, b in reads]
+        old_ms = round(1000 * (perf_counter() - start))
+        cache = ranges.MeshRanges()
+        start = perf_counter()
+        actual = [cache.read(path, pin, a, b) for a, b in reads]
+        cache.finish()
+        new_ms = round(1000 * (perf_counter() - start))
+        assert baseline == actual and cache.bytes_read * 8 < len(data) * len(reads)
+        measured = cache.bytes_read
+        wrong = (len(data), "0"*64)
+        reject(lambda: cache.read(path, wrong, 0, 1))
+        reject(lambda: ranges.MeshRanges().read(path, wrong, 0, 1))
+        for a, b in [(-1, 1), (0, 0), (len(data), 1), (True, 5), (0, False)]:
+            reject(lambda: cache.read(path, pin, a, b))
+        link = path.with_name("alias")
+        link.symlink_to(path)
+        reject(lambda: cache.read(link, pin, 0, 1))
+        link.unlink()
+        # Simulate unchanged metadata and corrupt a byte outside the requested
+        # slice but inside its authenticated block.
+        with patch.object(ranges, "stamp", return_value=cache.entries[path][1]):
+            with path.open("r+b") as f:
+                f.seek(800)
+                f.write(bytes([data[800] ^ 1]))
+            reject(lambda: cache.read(path, pin, 0, 1))
+            reject(cache.finish)
+        reject(lambda: cache.read(path, pin, block, 1))
+        path.unlink()
+        path.write_bytes(data)
+        reject(lambda: cache.read(path, pin, 0, 1))
+        link.hardlink_to(path)
+        reject(lambda: ranges.MeshRanges().read(path, pin, 0, 1))
+        print("RAFT_MESH_RANGE_PASS ranges=%d baseline_bytes=%d indexed_bytes=%d baseline_ms=%d indexed_ms=%d controls=13" %
+              (len(reads), len(data)*len(reads), measured, old_ms, new_ms))
+
+
+mesh_range_trial()
