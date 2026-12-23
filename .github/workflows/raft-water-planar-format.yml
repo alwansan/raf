@@ -82,6 +82,11 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           p=Path("tiny/Assets/Editor/Build.cs")
+          # Native export B04 is already Linear when Unity opens the project.
+          Path("tiny/ProjectSettings/ProjectSettings.asset").write_text(
+              "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n"
+              "  m_ObjectHideFlags: 0\n  serializedVersion: 26\n  companyName: RaftQA\n"
+              "  productName: LayoutProbe\n  m_ActiveColorSpace: 1\n")
           import struct,zlib
           def chunk(tag,data):
               return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data))
@@ -95,6 +100,13 @@ jobs:
           assert text.count('PlayerSettings.SetApplicationIdentifier(')==text.count('EditorApplication.Exit(0);')==1
           text=text.replace('PlayerSettings.SetApplicationIdentifier(', 'AstcImportProbe.Begin();\n        PlayerSettings.SetApplicationIdentifier(')
           text=text.replace('EditorApplication.Exit(0);','AstcImportProbe.End();\n        EditorApplication.Exit(0);')
+          for phase,statement in [
+              ('platform','PlayerSettings.Android.useAPKExpansionFiles=false;'),
+              ('defaultapi','PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);'),
+              ('vulkan','PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});'),
+              ('linear','PlayerSettings.colorSpace=ColorSpace.Linear;')]:
+              assert text.count(statement)==1
+              text=text.replace(statement,statement+'\n        AstcImportProbe.Observe("'+phase+'");')
           needle='new GameObject("Candle").AddComponent<Candle>();'
           assert text.count(needle)==1
           p.write_text(text.replace(needle,needle+'''

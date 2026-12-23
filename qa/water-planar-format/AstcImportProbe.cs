@@ -30,6 +30,7 @@ public sealed class AstcImportProbe : AssetPostprocessor
                 " first="+(history.Length>0?history[0]:"none")+" resolved="+format+
                 " loaded="+image.format+" target="+EditorUserBuildSettings.androidBuildSubtarget);
             if (history.Length!=1 || !format.StartsWith("ASTC") ||
+                !image.format.ToString().StartsWith("ASTC") || PlayerSettings.colorSpace!=ColorSpace.Linear ||
                 image.width!=256 || image.height!=256 || image.mipmapCount!=9 ||
                 importer.GetPlatformTextureSettings("Android").overridden) errors++;
         }
@@ -37,10 +38,21 @@ public sealed class AstcImportProbe : AssetPostprocessor
     }
 
     static int initial;
+    public static void Observe(string phase)
+    {
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        Debug.Log("RAFT_ASTC_PHASE "+phase+" color="+PlayerSettings.colorSpace+
+            " graphics="+string.Join(",",PlayerSettings.GetGraphicsAPIs(BuildTarget.Android)));
+        initial+=Check(phase);
+        if (phase=="linear" && initial!=0)
+            throw new System.Exception("Import changed before player build; see RAFT_ASTC_PHASE");
+    }
+
     public static void Begin()
     {
         initial=Check("initial");
         EditorUserBuildSettings.androidBuildSubtarget=MobileTextureSubtarget.ASTC;
+        Observe("subtarget");
     }
 
     public static void End()
