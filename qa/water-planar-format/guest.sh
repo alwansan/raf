@@ -93,6 +93,13 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="display" {
+            if(NF!=8 || $3!~/^[0-2]$/ || $4<1 || $5>2 || $6!="0" || $7<1 || $7>$4)bad=1
+            for(j=4;j<=8;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
+            if($3==1 ? $8<1 : $8!=0)bad=1
+            if(($3 in displayrow) && displayrow[$3]!=$0)bad=1
+            displayrow[$3]=$0;displaycount[$3]=$4
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="tide" {
             if(NF!=11 || $3!~/^[0-3]$/ || $4!~/^[0-9]+$/ || $7!="0" || $8!="0" || $9!="0")bad=1
             for(j=5;j<=11;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
@@ -206,6 +213,7 @@ for attempt in 1 2; do
             split("2660 4484 3616 2660",expectedTide," ")
             for(i=0;i<4;i++)if(!(i in tideid) || tideid[i]+0!=crossid[2]+i+1 || surfaced[i]!=expectedTide[i+1] || surfaced[i]+submerged[i]!=occmask[0])bad=1
             if(tidedelta[0]!=tidedelta[3] || surfaced[2]!=upper[1])bad=1
+            for(i=0;i<3;i++)if(!(i in displayrow) || displaycount[i]!=qcount[i==1?0:4])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1

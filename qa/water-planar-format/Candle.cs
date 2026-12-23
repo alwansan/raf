@@ -28,6 +28,11 @@ public class Candle : MonoBehaviour
     readonly RenderTexture[] snapshots=new RenderTexture[2];
     readonly CommandBuffer[] recorded=new CommandBuffer[2];
     readonly Color[][] referenceFrames=new Color[2][];
+    static int EncodeDisplay(float channel){
+        double x=Mathf.Clamp01(channel);
+        double y=x<=.0031308?12.92*x:1.055*System.Math.Pow(x,1.0/2.4)-.055;
+        return (int)System.Math.Round(255*y);
+    }
     bool readyForFrames;
     int tidePhase=-1;
     System.Func<int,int,bool,CommandBuffer,bool> prepareLive;
@@ -1031,6 +1036,60 @@ public class Candle : MonoBehaviour
                         ((tidePhase==0||tidePhase==3)?crestDiff==0:crestDiff>0);
                 }
                 stable &= frame==previous+sample+1&&above>100&&below>100&&seam<=100&&wrong==0&&spill==0;
+            }
+            stage="display";
+            occluder.SetActive(false);
+            tidePhase=-1;
+            var radiance=new RenderTexture(size.x,size.y,24,RenderTextureFormat.ARGBHalf,RenderTextureReadWrite.Linear);
+            var display=new RenderTexture(size.x,size.y,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB);
+            var linearRead=new Texture2D(size.x,size.y,TextureFormat.RGBAFloat,false,true);
+            var encodedRead=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false,false);
+            try{
+                if(!radiance.Create()||!display.Create()||radiance.sRGB||!display.sRGB){
+                    Report("RAFT_LAYOUT_FAIL display format");yield break;
+                }
+                Color[] reference=null;
+                Color32[] originalDisplay=null;
+                for(int shot=0;shot<6;shot++){
+                    yield return null;
+                    bool encode=shot%2==1;
+                    int state=shot/2;
+                    cam.targetTexture=encode?display:radiance;
+                    cam.enabled=true;
+                    if(!prepareLive(0,state==1?0:4,true,null)){Report("RAFT_LAYOUT_FAIL display binding");yield break;}
+                    yield return new WaitForEndOfFrame();
+                    if(!finishLive()){Report("RAFT_LAYOUT_FAIL display cleanup");yield break;}
+                    cam.enabled=false;
+                    var oldTarget=RenderTexture.active;
+                    try{
+                        RenderTexture.active=cam.targetTexture;
+                        (encode?encodedRead:linearRead).ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
+                    }finally{RenderTexture.active=oldTarget;}
+                    if(!encode){reference=linearRead.GetPixels();continue;}
+                    var bytes=encodedRead.GetPixels32();
+                    if(state==0)originalDisplay=bytes;
+                    int covered=0,peakError=0,errors=0,wrongSpace=0,changed=0;
+                    var mask=state==1?movedFrames[0]:referenceFrames[0];
+                    for(int i=0;i<bytes.Length;i++){
+                        Color32 got=bytes[i];
+                        if(!got.Equals(originalDisplay[i]))changed++;
+                        if(mask[i].Equals(referenceFrames[0][0]))continue;
+                        covered++;
+                        Color v=reference[i];
+                        int error=Mathf.Max(Mathf.Abs(got.r-EncodeDisplay(v.r)),
+                            Mathf.Max(Mathf.Abs(got.g-EncodeDisplay(v.g)),Mathf.Abs(got.b-EncodeDisplay(v.b))));
+                        peakError=Mathf.Max(peakError,error);
+                        if(error>2)errors++;
+                        Color32 raw=v;
+                        if(Mathf.Abs(raw.r-got.r)>3||Mathf.Abs(raw.g-got.g)>3||Mathf.Abs(raw.b-got.b)>3)wrongSpace++;
+                    }
+                    Report("RAFT_LAYOUT_STAGE display "+state+" "+covered+" "+peakError+" "+errors+" "+wrongSpace+" "+changed);
+                    stable &= covered>0&&peakError<=2&&errors==0&&wrongSpace>0&&(state==1?changed>0:changed==0);
+                }
+            }finally{
+                cam.targetTexture=rt;
+                radiance.Release();display.Release();Destroy(radiance);Destroy(display);
+                Destroy(linearRead);Destroy(encodedRead);
             }
         }finally{
             if(occluder)Destroy(occluder);
