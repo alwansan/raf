@@ -93,6 +93,12 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="intersection" {
+            if(NF!=10 || $3!~/^[12]$/ || $4!~/^[0-9]+$/ || $5<=100 || $6<=100 || $7>100 || $8!="0" || $9!="0" || $10!="0")bad=1
+            for(j=5;j<=10;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
+            if(($3 in crossid) && crossrow[$3]!=$0)bad=1
+            crossid[$3]=$4;crossrow[$3]=$0;upper[$3]=$5;lower[$3]=$6;seam[$3]=$7
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="occlusion" {
             if(NF!=9 || $3!~/^[0-3]$/ || $4!~/^[0-9]+$/ || $5<=100 || $7!="0" || $8!="0")bad=1
             for(j=5;j<=9;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
@@ -187,6 +193,8 @@ for attempt in 1 2; do
             }
             if(peak[0]!=peak[5] || high[0]!=high[5] || rgbtotal[0]!=rgbtotal[5])bad=1
             for(i=0;i<4;i++)if(!(i in occid) || occid[i]+0!=queueid[5]+i+1 || occmask[i]!=occmask[0] || occmask[i]>=qcount[4])bad=1
+            for(i=1;i<=2;i++)if(!(i in crossid) || crossid[i]+0!=occid[3]+i+1 || upper[i]+lower[i]+seam[i]!=occmask[0])bad=1
+            if(upper[1]!=upper[2] || lower[1]!=lower[2])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1

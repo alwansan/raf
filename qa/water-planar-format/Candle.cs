@@ -971,6 +971,49 @@ public class Candle : MonoBehaviour
                     (step<2?visible==mask:visible==0)&&(step!=3||difference==0);
                 previous=frame;
             }
+            stage="intersection";
+            occluder.SetActive(true);
+            occluder.transform.position=Vector3.zero;
+            occluder.transform.localScale=Vector3.one*.32f;
+            var hull=new Bounds(Vector3.zero,occluder.transform.localScale);
+            Color[] crossing=null;
+            for(int sample=0;sample<3;sample++){
+                yield return null;
+                cam.targetTexture=delayed[sample];
+                cam.enabled=true;
+                if(sample>0&&!prepareLive(0,4,true,null)){Report("RAFT_LAYOUT_FAIL intersection binding");yield break;}
+                yield return new WaitForEndOfFrame();
+                if(sample>0&&!finishLive()){Report("RAFT_LAYOUT_FAIL intersection cleanup");yield break;}
+                cam.enabled=false;
+                var saved=RenderTexture.active;
+                try{
+                    RenderTexture.active=delayed[sample];
+                    copy.ReadPixels(new Rect(0,0,size.x,size.y),0,0,false);
+                }finally{RenderTexture.active=saved;}
+                var pixels=copy.GetPixels();
+                if(sample==0){footprint=pixels;continue;}
+                if(sample==1)crossing=pixels;
+                int above=0,below=0,seam=0,wrong=0,spill=0;
+                for(int i=0;i<pixels.Length;i++){
+                    bool visible=pixels[i].Equals(Color.magenta);
+                    if(!footprint[i].Equals(Color.magenta)){
+                        if(visible)spill++;
+                        continue;
+                    }
+                    // Derive the front surface in world space at the centre of each pixel.
+                    var ray=cam.ScreenPointToRay(new Vector3(i%size.x+.5f,i/size.x+.5f,0));
+                    float distance;
+                    if(!hull.IntersectRay(ray,out distance)){wrong++;continue;}
+                    float y=ray.GetPoint(distance).y;
+                    if(Mathf.Abs(y)<.0005f){seam++;continue;}
+                    if(y>0)above++;else below++;
+                    if(visible!=(y>0))wrong++;
+                }
+                int drift=Changes(crossing,pixels);
+                int frame=Time.frameCount;
+                Report("RAFT_LAYOUT_STAGE intersection "+sample+" "+frame+" "+above+" "+below+" "+seam+" "+wrong+" "+spill+" "+drift);
+                stable &= frame==previous+sample+1&&above>100&&below>100&&seam<=100&&wrong==0&&spill==0&&drift==0;
+            }
         }finally{
             if(occluder)Destroy(occluder);
             cam.enabled=false;cam.targetTexture=rt;cam.aspect=savedAspect;
