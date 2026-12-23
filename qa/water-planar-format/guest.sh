@@ -93,6 +93,14 @@ for attempt in 1 2; do
             for(j=8;j<=10;j++)if($j!~/^[0-9]+$/ || $j<1 || $j>9216)bad=1
             models[$3,$4,$5]=1
         }
+        $1=="RAFT_LAYOUT_STAGE" && $2=="screen" {
+            if(NF!=10 || $3!~/^[0-2]$/ || $4<128 || $5<128 || $4>1280 || $5>1280)bad=1
+            for(j=4;j<=10;j++)if($j!~/^[0-9]+$/ || $j>1638400)bad=1
+            if($6<=int($4*$5/40) || $6>=int($4*$5/2) || $7!="0" || $8<1 || $8>$6 || $10>=$6)bad=1
+            if($3==1 ? ($9<1 || $9>$4*$5) : $9!=0)bad=1
+            if(($3 in screenrow) && screenrow[$3]!=$0)bad=1
+            screenrow[$3]=$0;screenw[$3]=$4;screenh[$3]=$5;screenwater[$3]=$6
+        }
         $1=="RAFT_LAYOUT_STAGE" && $2=="display" {
             if(NF!=8 || $3!~/^[0-2]$/ || $4<1 || $5>2 || $6!="0" || $7<1 || $7>$4)bad=1
             for(j=4;j<=8;j++)if($j!~/^[0-9]+$/ || $j>737280)bad=1
@@ -214,6 +222,8 @@ for attempt in 1 2; do
             for(i=0;i<4;i++)if(!(i in tideid) || tideid[i]+0!=crossid[2]+i+1 || surfaced[i]!=expectedTide[i+1] || surfaced[i]+submerged[i]!=occmask[0])bad=1
             if(tidedelta[0]!=tidedelta[3] || surfaced[2]!=upper[1])bad=1
             for(i=0;i<3;i++)if(!(i in displayrow) || displaycount[i]!=qcount[i==1?0:4])bad=1
+            for(i=0;i<3;i++)if(!(i in screenrow) || screenw[i]!=screenw[0] || screenh[i]!=screenh[0])bad=1
+            if(screenwater[0]!=screenwater[2])bad=1
             if(!wide)bad=1
             for(i=0;i<8;i++){
                 if(!(i in recovery))bad=1

@@ -28,6 +28,9 @@ public class Candle : MonoBehaviour
     readonly RenderTexture[] snapshots=new RenderTexture[2];
     readonly CommandBuffer[] recorded=new CommandBuffer[2];
     readonly Color[][] referenceFrames=new Color[2][];
+    static int ScreenError(Color32 a,Color32 b){
+        return Mathf.Max(Mathf.Abs(a.r-b.r),Mathf.Max(Mathf.Abs(a.g-b.g),Mathf.Abs(a.b-b.b)));
+    }
     static int EncodeDisplay(float channel){
         double x=Mathf.Clamp01(channel);
         double y=x<=.0031308?12.92*x:1.055*System.Math.Pow(x,1.0/2.4)-.055;
@@ -1090,6 +1093,55 @@ public class Candle : MonoBehaviour
                 cam.targetTexture=rt;
                 radiance.Release();display.Release();Destroy(radiance);Destroy(display);
                 Destroy(linearRead);Destroy(encodedRead);
+            }
+            stage="screen";
+            // Keep the same projection and mirror bindings for both destinations.
+            // Read Unity's backbuffer before presentation; no OS screenshots.
+            int sw=Screen.width,sh=Screen.height;
+            if(sw<128||sh<128||sw>1280||sh>1280){
+                Report("RAFT_LAYOUT_FAIL screen dimensions");yield break;
+            }
+            var matchTarget=new RenderTexture(sw,sh,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB);
+            var screenReader=new Texture2D(sw,sh,TextureFormat.RGBA32,false,false);
+            try{
+                if(!matchTarget.Create()||!matchTarget.sRGB){Report("RAFT_LAYOUT_FAIL screen srgb");yield break;}
+                Color32[] offscreen=null,firstScreen=null;
+                for(int drawIndex=0;drawIndex<6;drawIndex++){
+                    yield return null;
+                    int pose=drawIndex/2;
+                    bool direct=drawIndex%2==1;
+                    cam.targetTexture=direct?null:matchTarget;
+                    cam.aspect=(float)size.x/size.y;
+                    cam.enabled=true;
+                    if(!prepareLive(0,pose==1?0:4,true,null)){Report("RAFT_LAYOUT_FAIL screen binding");yield break;}
+                    yield return new WaitForEndOfFrame();
+                    if(!finishLive()){Report("RAFT_LAYOUT_FAIL screen cleanup");yield break;}
+                    cam.enabled=false;
+                    if(Screen.width!=sw||Screen.height!=sh){Report("RAFT_LAYOUT_FAIL screen resized");yield break;}
+                    var beforeRead=RenderTexture.active;
+                    try{
+                        RenderTexture.active=direct?null:matchTarget;
+                        screenReader.ReadPixels(new Rect(0,0,sw,sh),0,0,false);
+                    }finally{RenderTexture.active=beforeRead;}
+                    var rgb=screenReader.GetPixels32();
+                    if(!direct){offscreen=rgb;continue;}
+                    if(pose==0)firstScreen=rgb;
+                    int waterPixels=0,badRGB=0,flipped=0,motion=0,blackout=0;
+                    for(int i=0;i<rgb.Length;i++){
+                        var pixel=rgb[i];
+                        if(ScreenError(pixel,firstScreen[i])>2)motion++;
+                        if(ScreenError(offscreen[i],offscreen[0])<=2)continue;
+                        waterPixels++;
+                        if(ScreenError(pixel,offscreen[i])>2)badRGB++;
+                        if(ScreenError(pixel,offscreen[(sh-1-i/sw)*sw+i%sw])>2)flipped++;
+                        if((pixel.r==0&&pixel.g==0&&pixel.b==0)||(pixel.r==255&&pixel.g==255&&pixel.b==255))blackout++;
+                    }
+                    Report("RAFT_LAYOUT_STAGE screen "+pose+" "+sw+" "+sh+" "+waterPixels+" "+badRGB+" "+flipped+" "+motion+" "+blackout);
+                    stable &= waterPixels>sw*sh/40&&waterPixels<sw*sh/2&&badRGB==0&&flipped>0&&
+                        blackout<waterPixels&&(pose==1?motion>0:motion==0);
+                }
+            }finally{
+                cam.targetTexture=rt;matchTarget.Release();Destroy(matchTarget);Destroy(screenReader);
             }
         }finally{
             if(occluder)Destroy(occluder);
