@@ -1,5 +1,5 @@
 {
-  "request_id": "qa23-runtime-forward-10841334",
-  "requested_from_sha": "10841334ad7d8d9c1144b8cdf69caf78941557ce",
-  "reason": "Owner-authorized private QA23 after isolated Vulkan run 51520898265. Test runtime player camera replacement, Forward without HDR/MSAA, DefaultQueue water depth and 30 FPS after settings updates. Preserve QA22 assets and encrypted owner checkpoint before world gate; no publication."
+  "request_id": "qa24-player-astc-cb10fbac",
+  "requested_from_sha": "cb10fbaceb6564c94d37de991711c770380c5a2a",
+  "reason": "Owner-authorized private QA24 after synthetic player 51582439901 matched all ASTC mips. Validate full import counts and packaged textures, runtime Forward player camera, water depth and 30 FPS. Retain original assets, private encrypted checkpoint, integrated world gate and bounded host diagnostics. No public delivery."
 }
