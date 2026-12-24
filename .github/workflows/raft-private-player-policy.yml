@@ -1,0 +1,43 @@
+name: Private Android player ASTC staging policy
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - android-port/Editor/AndroidNativeBuild.cs
+      - .github/workflows/raft-unity-editor-android-import.yml
+      - .github/workflows/raft-private-player-policy.yml
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            android-port/Editor
+            .github/workflows
+            qa/astc-player
+      - name: Verify private-only activation and match tested Unity player assignment
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          src=Path("android-port/Editor/AndroidNativeBuild.cs").read_text()
+          workflow=Path(".github/workflows/raft-unity-editor-android-import.yml").read_text()
+          probe=Path("qa/astc-player/ImportTiming.cs").read_text()
+          line,=[x for x in workflow.splitlines() if "-raftPrivatePlayerAstc" in x]
+          assert "inputs.build_lane == 'experiment' && !inputs.publish_early_test && '-setDefaultPlatformTextureFormat astc -raftPrivatePlayerAstc 1' || ''" in line
+          assert "-raftPackageLayout split -raftTextureProfile fidelity" in line
+          assert 'bool privateAstc = Argument("-raftPrivatePlayerAstc", "0") == "1";' in src
+          assert src.count('playerOptions.subtarget =') == 1
+          block=src.split('if (privateAstc)')[1].split('var report = BuildPipeline.BuildPlayer(playerOptions);')[0]
+          assert 'textureProfile != "fidelity"' in block and 'MobileTextureSubtarget.ASTC' in block
+          expression='.subtarget = (int)EditorUserBuildSettings.androidBuildSubtarget;'
+          assert 'playerOptions'+expression in block and 'options'+expression in probe
+          assert src.count('BuildPipeline.BuildPlayer(playerOptions)') == 1
+          assert 'if (privateAstc && EditorUserBuildSettings.androidBuildSubtarget != MobileTextureSubtarget.ASTC)' in src
+          assert workflow.index('id: seal_phone') < workflow.index('id: guest_world')
+          print('RAFT_PRIVATE_ASTC_POLICY_PASS')
+          PY

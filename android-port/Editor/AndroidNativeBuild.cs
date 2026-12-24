@@ -169,13 +169,25 @@ namespace RaftAndroid.Editor
                       " architectures=" + PlayerSettings.Android.targetArchitectures +
                       " enabledScenes=" + scenes.Length);
 
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            var playerOptions = new BuildPlayerOptions
             {
                 scenes = scenes,
                 target = BuildTarget.Android,
                 locationPathName = output,
                 options = BuildOptions.CompressWithLz4
-            });
+            };
+            // BuildPlayerOptions otherwise selects Generic even after an ASTC import.
+            bool privateAstc = Argument("-raftPrivatePlayerAstc", "0") == "1";
+            if (privateAstc)
+            {
+                if (textureProfile != "fidelity" || EditorUserBuildSettings.androidBuildSubtarget != MobileTextureSubtarget.ASTC)
+                    throw new BuildFailedException("Unexpected private player texture settings");
+                playerOptions.subtarget = (int)EditorUserBuildSettings.androidBuildSubtarget;
+                Debug.Log("RAFT_PRIVATE_PLAYER_ASTC requested=" + playerOptions.subtarget);
+            }
+            var report = BuildPipeline.BuildPlayer(playerOptions);
+            if (privateAstc && EditorUserBuildSettings.androidBuildSubtarget != MobileTextureSubtarget.ASTC)
+                throw new BuildFailedException("Private player texture subtarget changed during build");
             ReportDiagnosticClasses(report);
             Debug.Log("RAFT_ANDROID_NATIVE_RESULT result=" + report.summary.result +
                       " errors=" + report.summary.totalErrors +

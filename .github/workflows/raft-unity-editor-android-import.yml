@@ -4518,7 +4518,7 @@ jobs:
           dockerMemoryLimit: 13g
           # The native B04 check already requires Linear before import. Select the
           # same ASTC subtarget as AndroidNativeBuild before the first PNG pass.
-          customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && '-setDefaultPlatformTextureFormat astc' || '' }}
+          customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && '-setDefaultPlatformTextureFormat astc -raftPrivatePlayerAstc 1' || '' }}
           buildMethod: ${{ ((github.event_name == 'workflow_dispatch' && inputs.build_mode == 'native') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[raft-native-build]'))) && 'RaftAndroid.Editor.AndroidNativeBuild.Build' || 'RaftAndroid.Editor.AndroidNativeBuild.ValidateSdkBindings' }}
           androidExportType: androidPackage
           buildName: RaftAndroidExperimental
