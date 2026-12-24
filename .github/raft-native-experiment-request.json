@@ -1,5 +1,5 @@
 {
-  "request_id": "qa22-early-astc-mesh-1c65c97a",
-  "requested_from_sha": "1c65c97a2c67984a14aabbf935ca4589a05d633e",
-  "reason": "Owner-authorized private rebuild after QA21 hit six hours. Verify single-pass Linear ASTC import and authenticated indexed stream checks with unchanged mobile Forward, original shader and world gates. Encrypted owner checkpoint only; no publication."
+  "request_id": "qa23-runtime-forward-10841334",
+  "requested_from_sha": "10841334ad7d8d9c1144b8cdf69caf78941557ce",
+  "reason": "Owner-authorized private QA23 after isolated Vulkan run 51520898265. Test runtime player camera replacement, Forward without HDR/MSAA, DefaultQueue water depth and 30 FPS after settings updates. Preserve QA22 assets and encrypted owner checkpoint before world gate; no publication."
 }
