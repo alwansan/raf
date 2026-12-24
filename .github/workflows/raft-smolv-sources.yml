@@ -1,0 +1,31 @@
+name: Verify pinned SMOL-V inputs and offline shader stages
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - scripts/raft_smolv_sources.py
+      - scripts/test_raft_smolv_sources.py
+      - .github/workflows/raft-smolv-sources.yml
+      - .github/workflows/raft-unity-editor-android-import.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            .github/workflows
+      - name: Verify both pins, transient failure handling and local-only staging
+        run: |
+          set -euo pipefail
+          python3 -B scripts/raft_smolv_sources.py --prepare
+          python3 -B scripts/test_raft_smolv_sources.py -v
+          work=$(mktemp -d)
+          python3 -B scripts/raft_smolv_sources.py "$work"
+          c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
+          test -x "$work/decode"

@@ -134,6 +134,8 @@ jobs:
           lfs: false
           fetch-depth: 1
           persist-credentials: true
+      - name: Preflight pinned SMOL-V sources once before acquiring private data
+        run: python3 -B scripts/raft_smolv_sources.py --prepare
       - name: Verify admitted P03 V2 source and private native wiring before original acquisition
         shell: bash
         run: |
@@ -1011,9 +1013,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-blockpaint"
           project="$GITHUB_WORKSPACE/gt-native-blockpaint-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1084,9 +1084,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-dirtpile"
           project="$GITHUB_WORKSPACE/gt-native-dirtpile-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1157,9 +1155,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-vegetation"
           project="$GITHUB_WORKSPACE/gt-native-vegetation-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1230,9 +1226,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-grassplot"
           project="$GITHUB_WORKSPACE/gt-native-grassplot-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1303,9 +1297,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-skin"
           project="$GITHUB_WORKSPACE/gt-native-skin-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1376,9 +1368,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-shimmer"
           project="$GITHUB_WORKSPACE/gt-native-shimmer-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1449,9 +1439,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-sailpaint"
           project="$GITHUB_WORKSPACE/gt-native-sailpaint-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1522,9 +1510,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-hair"
           project="$GITHUB_WORKSPACE/gt-native-hair-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -1595,9 +1581,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/gt-native-billboard"
           project="$GITHUB_WORKSPACE/gt-native-billboard-unity"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$work/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$work/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$work"
           c++ -std=c++11 -O2 -I"$work" scripts/gt_decode_smolv.cpp "$work/smolv.cpp" -o "$work/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-original-921" \
@@ -2075,9 +2059,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next30-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next30-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next30" \
@@ -2258,9 +2240,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next23-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next23-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next23" \
@@ -2449,9 +2429,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next18-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next18-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next18" \
@@ -2645,9 +2623,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next17-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next17-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next17" \
@@ -2842,9 +2818,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next15-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next15-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next15" \
@@ -3039,9 +3013,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next11-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next11-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next11" \
@@ -3236,9 +3208,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next10p33-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next10p33-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next10p33" \
@@ -3433,9 +3403,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next10p31-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next10p31-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next10p31" \
@@ -3630,9 +3598,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next7p11-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next7p11-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next7p11" \
@@ -3827,9 +3793,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-next7p33-full-export-unity"
           smolv="$RUNNER_TEMP/gt-next7p33-full-export-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           python3 -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-next7p33" \
@@ -4034,9 +3998,7 @@ jobs:
           project="$GITHUB_WORKSPACE/gt-fft-utilities-unity"
           smolv="$RUNNER_TEMP/gt-fft-smolv"
           mkdir -p "$smolv"
-          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
-          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
-          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          python3 -B scripts/raft_smolv_sources.py "$smolv"
           c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_verify_921_shader_bundle \
             --bundle "$project/ProbeResults/Private/gt-fft-utilities" \
