@@ -43,6 +43,8 @@ if [[ ${1:-} == run ]]; then
     if ((target && budget)); then
         shift
         echo "RAFT_MEMORY_POLICY ram_gib=13 combined_gib=$combined" >&2
+        # Follow this PID across exec. No Docker arguments or step secrets in the log.
+        python3 -B "$GITHUB_WORKSPACE/qa/runner-memory/heartbeat.py" "$" </dev/null >&2 &
         exec "$real" run "--memory-swap=${combined}g" "$@"
     fi
 fi

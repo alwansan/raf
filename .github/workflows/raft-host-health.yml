@@ -1,0 +1,32 @@
+name: Verify Unity host diagnostics without game or license
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: ['qa/runner-memory/heartbeat.py','qa/runner-memory/reserve.sh','.github/workflows/raft-host-health.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/runner-memory
+      - name: Verify numeric allowlist and stop on Docker client exit
+        working-directory: qa/runner-memory
+        run: |
+          set -euo pipefail
+          bash -n reserve.sh
+          python3 -B - <<'PY'
+          import heartbeat, tempfile, pathlib
+          with tempfile.TemporaryDirectory() as tmp:
+              p = pathlib.Path(tmp)
+              (p/"meminfo").write_text("MemAvailable: 4096 kB\nSwapFree: invalid kB\nPRIVATE: 999 kB")
+              (p/"pressure").mkdir()
+              (p/"pressure/io").write_text("some avg60=1.25 private=example")
+              (p/"pressure/cpu").write_text("some avg60=nan")
+              assert heartbeat.counters(p,p/"absent") == {"MemAvailable_mib":4, "io_stall_pct_60s":1.25}
+          PY
+          timeout 12 bash -c 'python3 -B heartbeat.py "$$" & exec sleep 2' | grep -E '^RAFT_HOST_HEALTH .*MemAvailable_mib'
