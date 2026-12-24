@@ -19,7 +19,7 @@ BRIDGE=Path("scripts/gt_p03_split_source_bridge.py")
 WORKFLOW=Path(".github/workflows/raft-unity-editor-android-import.yml")
 REL=Path("Assets/Editor/RaftAndroid")
 CONTRACT=REL/"GTOriginalArrayImportContract.json"
-PINS={PROOF:"4a951bf2392961c800fe6a8c6c5f912b3d7c2c0d",GRAPH:"c7163b323f26dbf26070a364244e073197f1301e",BUILD:"1188d896cc8a2f18640571d5e06dac5edc23ddcc",GUARD:"14a55f068622b836f74ec769d508b0398696b824",BRIDGE:"13c8e28d197d5427231e37cb1436f051da64bbbb"}
+PINS={PROOF:"4a951bf2392961c800fe6a8c6c5f912b3d7c2c0d",GRAPH:"c7163b323f26dbf26070a364244e073197f1301e",BUILD:"81300694f0efadc1c224ce15962df743d7de0d26",GUARD:"14a55f068622b836f74ec769d508b0398696b824",BRIDGE:"13c8e28d197d5427231e37cb1436f051da64bbbb"}
 OLD=b"OriginalTextureArrayImportGuard.Validate();"
 NEW=b"OriginalTextureArrayImportGuardV2.Validate();"
 SAVE=b"            AssetDatabase.SaveAssets();"
@@ -55,6 +55,7 @@ def transform(raw):
     need(out.count(NEW)==2 and out.count(FINAL)==1 and OLD not in out,"entry_call_count")
     need(out.replace(FINAL,SAVE).replace(NEW,OLD)==raw,"entry_reverse")
     need(out.index(FINAL)<out.index(b"BuildPipeline.BuildPlayer("),"entry_final_order")
+    need(out.index(FINAL)<out.index(b"playerOptions.subtarget = (int)EditorUserBuildSettings.androidBuildSubtarget;")<out.index(b"BuildPipeline.BuildPlayer(playerOptions)"),"private_astc_guard_order")
     return out
 def contract_bytes(project):
     need(project.is_absolute() and project.is_dir() and not project.is_symlink(),"project_path")
