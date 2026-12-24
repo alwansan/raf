@@ -804,6 +804,8 @@ public class Candle : MonoBehaviour
         Application.runInBackground=true;
         Report("RAFT_LAYOUT_STAGE start");
         yield return null;
+        yield return CheckRuntimeCamera();
+        if(!runtimePassed){Report("RAFT_LAYOUT_FAIL runtime-camera");yield break;}
         Run();
         if(!readyForFrames)yield break;
         stage="frames";
@@ -1157,6 +1159,42 @@ public class Candle : MonoBehaviour
             output.Release();Destroy(output);Destroy(copy);
         }
         Report(stable?"RAFT_LAYOUT_PASS vulkan linear":"RAFT_LAYOUT_FAIL "+stage+" drift");
+    }
+    bool runtimePassed;
+    System.Collections.IEnumerator CheckRuntimeCamera(){
+        var old=Camera.main;
+        if(old)old.tag="Untagged";
+        var scene=UnityEngine.SceneManagement.SceneManager.CreateScene("RuntimeCameraCheck");
+        var target=new RenderTexture(32,32,16);
+        for(int generation=0;generation<2;generation++){
+            var go=new GameObject("RuntimePlayer");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,scene);
+            go.tag="MainCamera";
+            var player=go.AddComponent<Camera>();
+            player.cullingMask=0;
+            player.renderingPath=RenderingPath.DeferredShading;
+            player.allowHDR=true;player.allowMSAA=true;
+            player.targetTexture=target;
+            var water=go.AddComponent<UltimateWater.WaterCamera>();
+            yield return null;
+            if(Camera.main!=player||!player.allowHDR||!player.allowMSAA||
+               player.renderingPath!=RenderingPath.DeferredShading||water.rebuilds!=0)yield break;
+            player.targetTexture=null;
+            Application.targetFrameRate=60;
+            yield return null;
+            if(Application.targetFrameRate!=30||player.renderingPath!=RenderingPath.Forward||
+               player.allowHDR||player.allowMSAA||!water.RenderWaterDepth||
+               water.RenderMode!=UltimateWater.WaterRenderMode.DefaultQueue||water.rebuilds!=1)yield break;
+            player.allowHDR=true;
+            yield return null;
+            if(player.allowHDR||water.rebuilds!=1)yield break;
+            go.SetActive(false);
+            Destroy(go);
+        }
+        if(old)old.tag="MainCamera";
+        target.Release();Destroy(target);
+        yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(scene);
+        runtimePassed=true;
     }
     void Run() {
         try {

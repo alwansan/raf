@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Staged only for the private Android compatibility trial.
+[DefaultExecutionOrder(30000)]
 public sealed class RaftMobileProfile : MonoBehaviour
 {
     public static Vector2Int Target(int w,int h){
@@ -37,11 +38,34 @@ public sealed class RaftMobileProfile : MonoBehaviour
     void Loaded(Scene scene,LoadSceneMode mode){
         Apply(); samples=0; next=0;
     }
+    int corrections;
     void LateUpdate(){
+        // GameManager.Update restores the saved desktop cap.
+        if(Application.targetFrameRate!=30)Application.targetFrameRate=30;
+        var cam=Camera.main;
+        // Do not touch reflection, depth, preview or other offscreen cameras.
+        if(cam && cam.cameraType==CameraType.Game && !cam.targetTexture){
+            bool changed=cam.renderingPath!=RenderingPath.Forward||cam.allowHDR||cam.allowMSAA;
+            if(cam.renderingPath!=RenderingPath.Forward)cam.renderingPath=RenderingPath.Forward;
+            if(cam.allowHDR)cam.allowHDR=false;
+            if(cam.allowMSAA)cam.allowMSAA=false;
+            UltimateWater.WaterCamera water;
+            if(cam.TryGetComponent(out water) && water.isActiveAndEnabled){
+                if(!water.RenderWaterDepth){water.RenderWaterDepth=true;changed=true;}
+                // The mode setter rebuilds command buffers via OnDisable/OnEnable.
+                if(water.RenderMode!=UltimateWater.WaterRenderMode.DefaultQueue){
+                    water.RenderMode=UltimateWater.WaterRenderMode.DefaultQueue;
+                    changed=true;
+                }
+            }
+            if(changed && corrections++<12)
+                Debug.Log("RAFT_RUNTIME_FORWARD id="+cam.GetInstanceID()+" scene="+cam.gameObject.scene.name+
+                    " path="+cam.actualRenderingPath+" hdr="+cam.allowHDR+" msaa="+cam.allowMSAA+
+                    " water="+(water?water.RenderMode.ToString():"none"));
+        }
         if(samples>=8||Time.realtimeSinceStartup<next)return;
         next=Time.realtimeSinceStartup+3;
-        if(samples++==0)Apply();
-        var cam=Camera.main;
+        samples++;
         Debug.Log("RAFT_MOBILE_PROFILE size="+Screen.width+"x"+Screen.height+" fpsCap="+Application.targetFrameRate+
             " camera="+(cam?cam.actualRenderingPath.ToString():"none")+" hdr="+(cam&&cam.allowHDR)+
             " shadows="+QualitySettings.shadowDistance+" probes="+QualitySettings.realtimeReflectionProbes);
