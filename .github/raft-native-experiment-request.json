@@ -1,5 +1,5 @@
 {
-  "request_id": "qa26-water-depth-mask-088e15da",
-  "requested_from_sha": "088e15da1f1c6ead613fafacb31f623b812d83fb",
-  "reason": "Owner-authorized private QA26 after QA25 gameplay review. Exercise the 24-shader water batch with paired depth and screen-space mask, Forward camera diagnostics, readable RGBA32 cursor under ASTC, and bounded scene memory probes. Seal the signed owner checkpoint before the integrated observer. No publication."
+  "request_id": "qa27-runner-affinity-surface-cd9907ca",
+  "requested_from_sha": "cd9907ca7ac3e5f33ed0289a76a85698c763cf7c",
+  "reason": "Owner-authorized private QA27 after QA26 runner disconnect. Exercise Docker CPU isolation, live host counters and two-worker surface recovery. Retain 24 water shaders, depth and mask, Forward diagnostics, ASTC with readable cursor and bounded scene memory probes. Seal the signed owner checkpoint before integrated world checks. No publication."
 }
