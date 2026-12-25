@@ -1,5 +1,5 @@
 {
-  "request_id": "qa25-offline-smolv-0f17b929",
-  "requested_from_sha": "0f17b929702332a92023ff2fb2fd6116bd997c31",
-  "reason": "New owner-authorized private build with digest-checked SMOL-V preflight and offline shader stages verified by 51607145703. Check ASTC player, runtime camera and water, host diagnostics, sealed owner checkpoint before integrated world observer. No publication."
+  "request_id": "qa26-water-depth-mask-088e15da",
+  "requested_from_sha": "088e15da1f1c6ead613fafacb31f623b812d83fb",
+  "reason": "Owner-authorized private QA26 after QA25 gameplay review. Exercise the 24-shader water batch with paired depth and screen-space mask, Forward camera diagnostics, readable RGBA32 cursor under ASTC, and bounded scene memory probes. Seal the signed owner checkpoint before the integrated observer. No publication."
 }
