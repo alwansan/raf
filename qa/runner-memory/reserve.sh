@@ -33,9 +33,13 @@ cat >> "$dir/docker" <<'SH'
 if [[ ${1:-} == run ]]; then
     target=0
     budget=0
+    three=0
+    pinned=0
     for arg in "$@"; do
         case "$arg" in
           --memory=13g) budget=1 ;;
+          --cpus=3) three=1 ;;
+          --cpuset-cpus|--cpuset-cpus=*) pinned=1 ;;
           --memory-swap*) exec "$real" "$@" ;;
           *:/entrypoint.sh:z) target=1 ;;
         esac
@@ -44,7 +48,16 @@ if [[ ${1:-} == run ]]; then
         shift
         echo "RAFT_MEMORY_POLICY ram_gib=13 combined_gib=$combined" >&2
         # Follow this PID across exec. No Docker arguments or step secrets in the log.
-        python3 -B "$GITHUB_WORKSPACE/qa/runner-memory/heartbeat.py" "$" </dev/null >&2 &
+        # A quota alone still permits bursts on all four hosted CPUs.
+        # Only narrow affinity on the known four-CPU private build shape.
+        if ((three && !pinned)); then
+            cpus=$(python3 -c 'import os; a=sorted(os.sched_getaffinity(0)); print(",".join(map(str,a[1:])) if a==[0,1,2,3] else "")')
+            if [[ -n "$cpus" ]]; then
+                set -- "--cpuset-cpus=$cpus" "$@"
+                echo "RAFT_CPU_POLICY build_cpus=3 excluded_cpus=1" >&2
+            fi
+        fi
+        python3 -B "$GITHUB_WORKSPACE/qa/runner-memory/heartbeat.py" "$$" </dev/null >&2 &
         exec "$real" run "--memory-swap=${combined}g" "$@"
     fi
 fi

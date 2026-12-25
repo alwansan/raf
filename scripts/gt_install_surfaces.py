@@ -2,6 +2,8 @@
 import json
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 from pathlib import Path
 from scripts import gt_install_water_sky as prior
 from scripts import gt_decal_source_pairs as decal
@@ -21,25 +23,31 @@ PINS={
 WEIGHTS={890:23,719:4,729:1,695:1,722:1}
 
 
+def _surface_owner(data, number):
+    with tempfile.TemporaryDirectory(prefix="verified-surface-") as tmp:
+        if number==890:
+            owner="resources.assets"
+            code,name,keys=decal.build(data,Path(tmp))
+            counts=decal.COUNTS
+        else:
+            targets=sparse.TARGETS if number in sparse.TARGETS else mixed.TARGETS
+            owner="sharedassets%d.assets"%targets[number][0]
+            code,name,keys=surface.recover(data,number,Path(tmp),{},targets)
+            counts=targets[number][4]
+        raw=code.encode()
+        need(tuple(map(len,keys))==counts and prior.sha(raw)==PINS[number] and
+             len(raw)<=prior.MAX_SHADER and prior.exported_shader_identity(code)==name and
+             b"DummyShaderTextExporter" not in raw,"surface_candidate_drift")
+        return (owner,number),(name,raw)
+
+
 def replay(data):
-    result={}
     need(PINS.keys()==WEIGHTS.keys(),"surface_pin_set")
-    for number,digest in PINS.items():
-        with tempfile.TemporaryDirectory(prefix="verified-surface-") as tmp:
-            if number==890:
-                owner="resources.assets"
-                code,name,keys=decal.build(data,Path(tmp))
-                counts=decal.COUNTS
-            else:
-                targets=sparse.TARGETS if number in sparse.TARGETS else mixed.TARGETS
-                owner="sharedassets%d.assets"%targets[number][0]
-                code,name,keys=surface.recover(data,number,Path(tmp),{},targets)
-                counts=targets[number][4]
-            raw=code.encode()
-            need(tuple(map(len,keys))==counts and prior.sha(raw)==digest and
-                 len(raw)<=prior.MAX_SHADER and prior.exported_shader_identity(code)==name and
-                 b"DummyShaderTextExporter" not in raw,"surface_candidate_drift")
-            result[owner,number]=(name,raw)
+    # Only immutable owner reads and private scratch files in workers.
+    # Preserve pin order; no project writes until every digest matches.
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        result=dict(pool.map(_surface_owner,repeat(data),PINS))
+    need([n for _,n in result]==list(PINS),"surface_owner_order")
     print("SURFACE_SOURCE_REPLAY",len(result),"material_weight",sum(WEIGHTS.values()))
     return result
 

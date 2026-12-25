@@ -2,7 +2,7 @@ name: Raft isolated Docker memory budget test without Unity
 on:
   push:
     branches: [feature/android-native-port]
-    paths: [.github/workflows/raft-unity-memory-probe.yml, qa/runner-memory/reserve.sh]
+    paths: [.github/workflows/raft-unity-memory-probe.yml, qa/runner-memory/reserve.sh, qa/runner-memory/heartbeat.py]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,9 @@ jobs:
           touch "$RUNNER_TEMP/dummy.sh"
           image=ubuntu:24.04
           docker pull "$image"
-          cap=$(docker run --rm --memory=13g --cpus=2 --volume "$RUNNER_TEMP/dummy.sh:/entrypoint.sh:z" "$image" cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.swap.max)
+          cap=$(docker run --rm --memory=13g --cpus=3 --volume "$RUNNER_TEMP/dummy.sh:/entrypoint.sh:z" "$image" sh -ec 'cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.swap.max; grep -x "300000 100000" /sys/fs/cgroup/cpu.max >&2; grep -x "1-3" /sys/fs/cgroup/cpuset.cpus.effective >&2; sleep 2' 2>"$RUNNER_TEMP/policy.log")
+          cat "$RUNNER_TEMP/policy.log"
+          grep -q '^RAFT_HOST_HEALTH .*MemAvailable_mib' "$RUNNER_TEMP/policy.log"
           swap=$(( $(stat -c %s /mnt/raft-unity.swap) - 1073741824 ))
           test "$cap" = "$(printf '13958643712\n%s' "$swap")"
           test "$(docker run --rm --memory=13g "$image" cat /sys/fs/cgroup/memory.swap.max)" = 13958643712

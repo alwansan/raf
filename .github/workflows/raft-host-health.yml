@@ -2,7 +2,7 @@ name: Verify Unity host diagnostics without game or license
 on:
   push:
     branches: [feature/android-native-port]
-    paths: ['qa/runner-memory/heartbeat.py','qa/runner-memory/reserve.sh','.github/workflows/raft-host-health.yml']
+    paths: ['qa/runner-memory/heartbeat.py','qa/runner-memory/reserve.sh','qa/runner-memory/test_wrapper.py','.github/workflows/raft-host-health.yml']
 permissions:
   contents: read
 jobs:
@@ -29,4 +29,4 @@ jobs:
               (p/"pressure/cpu").write_text("some avg60=nan")
               assert heartbeat.counters(p,p/"absent") == {"MemAvailable_mib":4, "io_stall_pct_60s":1.25}
           PY
-          timeout 12 bash -c 'python3 -B heartbeat.py "$$" & exec sleep 2' | grep -E '^RAFT_HOST_HEALTH .*MemAvailable_mib'
+          timeout 15 python3 -B test_wrapper.py
