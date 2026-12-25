@@ -35,6 +35,7 @@ jobs:
             tools
             qa/candle-android
             qa/water-detail
+            qa/depth-pair
             qa/water-planar-depth
             qa/water-planar-cache
             qa/water-planar-binding
@@ -117,6 +118,13 @@ jobs:
                   probe.AddComponent<ReflectionProbeUpdater>();'''))
           PY
           cp qa/water-planar-depth/Marker.shader tiny/Assets/Resources/
+          for id in 862 893; do
+            PYTHONPATH=. python3 -B qa/water-detail/depth_routes.py owners/resources.assets "$RUNNER_TEMP/detail-$id" "$id"
+            cp "$RUNNER_TEMP/detail-$id/Detail.shader" "tiny/Assets/Resources/D$id.shader"
+          done
+          python3 -B qa/depth-pair/pair.py
+          echo 'a26343907858359a5af95591d6d66db9f72581752d0f9e7650d03ec3da28ac80  tiny/Assets/Resources/D862.shader' | sha256sum -c -
+          echo 'ce17c388e4fc49a1edf1bb4e2ca0564b9acbcd83ea3a5f58fb06c24b3c9ffede  tiny/Assets/Resources/D893.shader' | sha256sum -c -
           PYTHONPATH=. python3 -B qa/water-planar-format/bind.py "$RUNNER_TEMP/owner.txt" tiny/Assets/Binding.cs
           cp "$RUNNER_TEMP"/{Allocator,RenderTexturesCache,TemporaryRenderTexture,UInt64EqualityComparer}.cs tiny/Assets/
           python3 -B -m scripts.gt_fft_utilities_restore --original owners --private "$RUNNER_TEMP/layout-fft" --compiler-control hlslcc --out "$RUNNER_TEMP/layout-fft.json"

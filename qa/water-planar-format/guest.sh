@@ -11,8 +11,10 @@ capture(){
     timeout 15s adb logcat -d -v raw Unity:I '*:S' > "$root/candle.log"
     timeout 10s adb shell cat "$result" 2>/dev/null | tr -d '\r' >> "$root/candle.log" || true
     grep -E '^RAFT_LAYOUT_(PASS|FAIL|RGB|STAGE) [a-z0-9 ]+$' "$root/candle.log" >> "$root/markers" || true
+    grep -E '^RAFT_WATER_CAMERA ' "$root/candle.log" >> "$root/cameras" || true
 }
 : > "$root/markers"
+: > "$root/cameras"
 adb logcat -c
 for attempt in 1 2; do
     timeout 60s adb shell am start -W -n "$component" > "$root/launch.log"
@@ -37,6 +39,8 @@ for attempt in 1 2; do
     awk '!seen[$0]++' "$root/markers"
     if grep -q '^RAFT_LAYOUT_FAIL' "$root/markers"; then exit 1; fi
     if grep -qx 'RAFT_LAYOUT_PASS vulkan linear' "$root/markers"; then
+        awk '/^RAFT_WATER_CAMERA id=.* sample=1 path=Forward layer0=False .*depthShader=2:True maskShader=1:True .*pixelsVerified=false/ {seen[$2]=1}
+             END {print "RAFT_WATER_CAMERA_PAIRS",length(seen);exit(length(seen)!=2)}' "$root/cameras"
         grep -qx 'RAFT_LAYOUT_STAGE profile 1280 576 30' "$root/markers" || exit 1
         awk '
         BEGIN {

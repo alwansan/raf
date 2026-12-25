@@ -33,8 +33,54 @@ public sealed class RaftMobileProfile : MonoBehaviour
     }
     int samples;
     float next;
-    void OnEnable(){SceneManager.sceneLoaded+=Loaded;}
-    void OnDisable(){SceneManager.sceneLoaded-=Loaded;}
+    void OnEnable(){
+        SceneManager.sceneLoaded+=Loaded;
+        Camera.onPostRender+=AfterCamera;
+    }
+    void OnDisable(){
+        SceneManager.sceneLoaded-=Loaded;
+        Camera.onPostRender-=AfterCamera;
+        pending=null;
+    }
+    Camera pending;
+    int observedCamera, observations;
+    float observeAt;
+    static string TargetInfo(string key){
+        var texture=Shader.GetGlobalTexture(key);
+        if(!texture)return "unset";
+        var rt=texture as RenderTexture;
+        return texture.width+"x"+texture.height+(rt?":"+rt.format+":"+rt.IsCreated():":texture");
+    }
+    static string ShaderInfo(string key){
+        var shader=Shader.Find(key);
+        return shader?shader.passCount+":"+shader.isSupported:"absent";
+    }
+    void AfterCamera(Camera cam){
+        if(!pending||cam!=pending)return;
+        pending=null;
+        if(cam.targetTexture||cam!=Camera.main||cam.cameraType!=CameraType.Game)return;
+        // A post-render snapshot can see fallback bindings or released temporaries.
+        // It cannot prove that a specific pass contributed visible pixels.
+        try{
+            var projector=Shader.GetGlobalMatrix("_WaterProjectorVP");
+            var lights=Light.GetLights(LightType.Directional,0);
+            float brightest=0;
+            foreach(var light in lights)
+                if(light&&light.isActiveAndEnabled)brightest=Mathf.Max(brightest,light.intensity);
+            Debug.Log("RAFT_WATER_CAMERA id="+cam.GetInstanceID()+" sample="+observations+
+                " path="+cam.actualRenderingPath+" layer0="+((cam.cullingMask&1)!=0)+
+                " depthMode="+cam.depthTextureMode+" buffers="+cam.commandBufferCount+
+                " depthShader="+ShaderInfo("UltimateWater/Depth/Water Depth")+
+                " maskShader="+ShaderInfo("UltimateWater/Underwater/Screen-Space Mask")+
+                " waterless="+TargetInfo("_WaterlessDepthTexture")+
+                " water="+TargetInfo("_WaterDepthTexture")+
+                " projectorDet="+projector.determinant+
+                " directional="+brightest+" ambient="+RenderSettings.ambientSkyColor+
+                " mipLimit="+QualitySettings.masterTextureLimit+" pixelsVerified=false");
+        }catch(System.Exception ex){
+            Debug.LogWarning("RAFT_WATER_CAMERA unavailable="+ex.GetType().Name);
+        }
+    }
     void Loaded(Scene scene,LoadSceneMode mode){
         Apply(); samples=0; next=0;
     }
@@ -51,6 +97,14 @@ public sealed class RaftMobileProfile : MonoBehaviour
             if(cam.allowMSAA)cam.allowMSAA=false;
             UltimateWater.WaterCamera water;
             if(cam.TryGetComponent(out water) && water.isActiveAndEnabled){
+                if(observedCamera!=cam.GetInstanceID()){
+                    observedCamera=cam.GetInstanceID();observations=0;observeAt=0;
+                }
+                if(observations<12&&Time.realtimeSinceStartup>=observeAt){
+                    pending=cam;
+                    observations++;
+                    observeAt=Time.realtimeSinceStartup+(observations<4?3f:15f);
+                }
                 if(!water.RenderWaterDepth){water.RenderWaterDepth=true;changed=true;}
                 // The mode setter rebuilds command buffers via OnDisable/OnEnable.
                 if(water.RenderMode!=UltimateWater.WaterRenderMode.DefaultQueue){

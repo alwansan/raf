@@ -1162,6 +1162,10 @@ public class Candle : MonoBehaviour
     }
     bool runtimePassed;
     System.Collections.IEnumerator CheckRuntimeCamera(){
+        var depth=Resources.Load<Shader>("D862");
+        var mask=Resources.Load<Shader>("D893");
+        if(!depth||!mask||depth.passCount!=2||mask.passCount!=1||
+           !depth.isSupported||!mask.isSupported)yield break;
         var old=Camera.main;
         if(old)old.tag="Untagged";
         var scene=UnityEngine.SceneManagement.SceneManager.CreateScene("RuntimeCameraCheck");
