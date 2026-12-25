@@ -346,9 +346,23 @@ namespace RaftAndroid.Platform
             catch (Exception) { }
             return "unavailable";
         }
-        // Capture existing partial process/driver counters at infrequent scene
-        // boundaries. Neither counter is total GPU allocation or proof of OOM
-        // causality; absent development-build data must remain "unavailable".
+        // Additive landmarks can all unload on a single frame. Avoid repeatedly
+        // walking the process memory map and JNI graphics counters in that burst.
+        // Still record every scene event; never label old readings as fresh.
+        private static long nextSceneMemoryTick;
+        private static string SceneMemory(bool single)
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (!single && now < nextSceneMemoryTick)
+                return "boundary_memory=rate_limited";
+            nextSceneMemoryTick = now + 3L * System.Diagnostics.Stopwatch.Frequency;
+            string snapshot = GraphicsMemoryAtBoundary();
+            long elapsed = System.Diagnostics.Stopwatch.GetTimestamp() - now;
+            return snapshot + "; boundary_memory_ms=" +
+                (elapsed * 1000L / System.Diagnostics.Stopwatch.Frequency);
+        }
+        // These partial process/driver counters don't measure total GPU memory.
+        // The low-memory callback always takes an independent fresh sample.
         private static string GraphicsMemoryAtBoundary()
         {
             return "process_pss=" + ProcessPss() + "; process_rss=" + ProcessRss() +
@@ -390,7 +404,7 @@ namespace RaftAndroid.Platform
         {
             sceneContentRevision++;
             RaftAndroid.Diagnostics.AndroidRuntimeLog.Write("scene", "loaded",
-                scene.name + "; mode=" + mode + "; " + GraphicsMemoryAtBoundary(), true);
+                scene.name + "; mode=" + mode + "; " + SceneMemory(mode == LoadSceneMode.Single), true);
             // Diagnostic only. Do not sample or instantiate materials every frame.
             StartCoroutine(ReportSceneShaderSnapshot(scene));
             if (mode == LoadSceneMode.Single) StartCoroutine(ReportActiveWaterPasses(scene));
@@ -646,7 +660,7 @@ namespace RaftAndroid.Platform
         {
             sceneContentRevision++;
             RaftAndroid.Diagnostics.AndroidRuntimeLog.Write("scene", "unloaded",
-                scene.name + "; " + GraphicsMemoryAtBoundary(), true);
+                scene.name + "; " + SceneMemory(false), true);
         }
         private static void ActiveSceneChanged(Scene before, Scene after)
         {

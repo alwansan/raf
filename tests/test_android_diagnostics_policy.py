@@ -80,7 +80,17 @@ class AndroidDiagnosticsPolicyTests(unittest.TestCase):
         self.assertIn('partial process/driver counters', self.source)
         scenes = self.source.split("private void SceneLoaded(Scene scene, LoadSceneMode mode)", 1)[1]
         scenes = scenes.split("private void OnApplicationPause(", 1)[0]
-        self.assertEqual(scenes.count("GraphicsMemoryAtBoundary()"), 2)
+        self.assertNotIn("GraphicsMemoryAtBoundary()", scenes)
+        self.assertEqual(scenes.count("SceneMemory(mode == LoadSceneMode.Single)"), 1)
+        self.assertEqual(scenes.count("SceneMemory(false)"), 1)
+        burst = self.source.split("private static string SceneMemory(bool single)", 1)[1]
+        burst = burst.split("private static string GraphicsMemoryAtBoundary()", 1)[0]
+        self.assertIn("if (!single && now < nextSceneMemoryTick)", burst)
+        self.assertIn("3L * System.Diagnostics.Stopwatch.Frequency", burst)
+        self.assertEqual(burst.count("GraphicsMemoryAtBoundary()"), 1)
+        self.assertLess(burst.index('return "boundary_memory=rate_limited";'),
+                        burst.index("GraphicsMemoryAtBoundary()"))
+        self.assertIn("boundary_memory_ms=", burst)
         self.assertIn('AndroidRuntimeLog.Write("scene", "loaded"', scenes)
         self.assertIn('AndroidRuntimeLog.Write("scene", "unloaded"', scenes)
         # SceneLoaded is intentionally an instance callback: the bounded
