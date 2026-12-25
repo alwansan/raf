@@ -1180,18 +1180,42 @@ public class Candle : MonoBehaviour
             player.allowHDR=true;player.allowMSAA=true;
             player.targetTexture=target;
             var water=go.AddComponent<UltimateWater.WaterCamera>();
+            var post=go.AddComponent<UnityEngine.PostProcessing.PostProcessingBehaviour>();
+            var front=new Material(Resources.Load<Shader>("D2408"));
+            water.MainWater=go.AddComponent<UltimateWater.Water>();
+            water.MainWater.Materials.SurfaceMaterial=front;
+            var back=new Material(front);
+            back.EnableKeyword("_WATER_FRONT");
+            back.EnableKeyword("_WATER_BACK");
+            water.MainWater.Materials.SurfaceBackMaterial=back;
+            front.SetFloat("_Cull",2);
+            player.depthTextureMode=DepthTextureMode.DepthNormals;
             yield return null;
             if(Camera.main!=player||!player.allowHDR||!player.allowMSAA||
-               player.renderingPath!=RenderingPath.DeferredShading||water.rebuilds!=0)yield break;
+               player.renderingPath!=RenderingPath.DeferredShading||water.rebuilds!=0||
+               !post.enabled||front.GetFloat("_Cull")!=2)yield break;
             player.targetTexture=null;
             Application.targetFrameRate=60;
             yield return null;
             if(Application.targetFrameRate!=30||player.renderingPath!=RenderingPath.Forward||
                player.allowHDR||player.allowMSAA||!water.RenderWaterDepth||
+               player.useOcclusionCulling||post.enabled||
+               (player.depthTextureMode&DepthTextureMode.Depth)==0||
+               !front.IsKeywordEnabled("_WATER_FRONT")||!front.IsKeywordEnabled("_PROJECTION_GRID_OFF")||
+               back.IsKeywordEnabled("_WATER_FRONT")||!back.IsKeywordEnabled("_WATER_BACK")||
+               front.GetFloat("_Cull")!=0||
                water.RenderMode!=UltimateWater.WaterRenderMode.DefaultQueue||water.rebuilds!=1)yield break;
             player.allowHDR=true;
+            water.ContainingWater=water.MainWater;
+            front.EnableKeyword("_PROJECTION_GRID");
+            player.depthTextureMode=DepthTextureMode.DepthNormals;
             yield return null;
-            if(player.allowHDR||water.rebuilds!=1)yield break;
+            if(player.allowHDR||water.rebuilds!=1||front.GetFloat("_Cull")!=2||
+               front.IsKeywordEnabled("_PROJECTION_GRID_OFF")||
+               !front.IsKeywordEnabled("_PROJECTION_GRID")||
+               player.depthTextureMode!=(DepthTextureMode.DepthNormals|DepthTextureMode.Depth))yield break;
+            Destroy(front);
+            Destroy(back);
             go.SetActive(false);
             Destroy(go);
         }
@@ -1205,6 +1229,19 @@ public class Candle : MonoBehaviour
             if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan || QualitySettings.activeColorSpace!=ColorSpace.Linear)
                 throw new System.Exception();
             stage="profile";
+            var terrain=GameObject.Find("TerrainCheck").GetComponent<Terrain>();
+            if(terrain.drawInstanced || !terrain.drawHeightmap ||
+               terrain.terrainData!=terrain.GetComponent<TerrainCollider>().terrainData ||
+               Mathf.Abs(terrain.terrainData.GetHeight(16,16)-8f)>.01f ||
+               terrain.terrainData.GetHeight(0,0)!=0f)throw new System.Exception();
+            terrain.gameObject.SetActive(false);
+            var paint=new Material(Resources.Load<Shader>("PaintProbe"));
+            var control=new Material(Resources.Load<Shader>("D2408"));
+            paint.enableInstancing=control.enableInstancing=true;
+            if(!RaftMobileProfile.Paint(paint)||paint.enableInstancing||RaftMobileProfile.Paint(paint)||
+               RaftMobileProfile.Paint(control)||!control.enableInstancing)throw new System.Exception();
+            Destroy(paint);Destroy(control);
+            Report("RAFT_LAYOUT_STAGE terrain 33 8");
             var probe=GameObject.Find("ProfileCheck");
             var pc=probe.GetComponent<Camera>();
             var wc=probe.GetComponent<UltimateWater.WaterCamera>();

@@ -9,8 +9,16 @@ public sealed class RaftForwardScene : IProcessSceneWithReport {
     public int callbackOrder { get { return 9900; } }
     public void OnProcessScene(Scene scene,BuildReport report){
         if(report==null||report.summary.platform!=BuildTarget.Android)return;
-        int cameras=0,waters=0,disabled=0;
+        int cameras=0,waters=0,disabled=0,terrainChanges=0;
         foreach(var root in scene.GetRootGameObjects()){
+            // Use Unity's CPU-built terrain patches, retaining TerrainData, colliders,
+            // material, quality settings and all original shader variants.
+            foreach(var terrain in root.GetComponentsInChildren<UnityEngine.Terrain>(true)){
+                if(!terrain.drawInstanced || !terrain.drawHeightmap)continue;
+                terrain.drawInstanced=false;
+                if(terrain.drawInstanced)throw new BuildFailedException("Terrain patch selection failed");
+                terrainChanges++;
+            }
             foreach(var cam in root.GetComponentsInChildren<Camera>(true)){
                 if(cam.targetTexture!=null)continue;
                 cam.renderingPath=RenderingPath.Forward;
@@ -41,6 +49,6 @@ public sealed class RaftForwardScene : IProcessSceneWithReport {
                 }
             }
         }
-        Debug.Log("RAFT_FORWARD_SCENE cameras="+cameras+" waters="+waters+" effects="+disabled);
+        Debug.Log("RAFT_FORWARD_SCENE cameras="+cameras+" waters="+waters+" effects="+disabled+" terrainCPU="+terrainChanges);
     }
 }

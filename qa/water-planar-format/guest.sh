@@ -42,6 +42,7 @@ for attempt in 1 2; do
         awk '/^RAFT_WATER_CAMERA id=.* sample=1 path=Forward layer0=False .*depthShader=2:True maskShader=1:True .*pixelsVerified=false/ {seen[$2]=1}
              END {print "RAFT_WATER_CAMERA_PAIRS",length(seen);exit(length(seen)!=2)}' "$root/cameras"
         grep -qx 'RAFT_LAYOUT_STAGE profile 1280 576 30' "$root/markers" || exit 1
+        grep -qx 'RAFT_LAYOUT_STAGE terrain 33 8' "$root/markers" || exit 1
         awk '
         BEGIN {
             split("512 512 512 512 256 128 256 512",dpi," ")

@@ -45,6 +45,80 @@ public sealed class RaftMobileProfile : MonoBehaviour
     Camera pending;
     int observedCamera, observations;
     float observeAt;
+    float paintCheck=-1;
+    int paintReports;
+    float nextGround;
+    int groundSamples;
+    static void Ground(Camera cam,Vector3 direction,string ray){
+        RaycastHit hit;
+        if(!Physics.Raycast(cam.transform.position,direction,out hit,100f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)){
+            Debug.Log("RAFT_GROUND "+ray+" none");
+            return;
+        }
+        var terrain=hit.collider.GetComponent<UnityEngine.Terrain>();
+        var renderer=hit.collider.GetComponentInParent<Renderer>();
+        var material=renderer?renderer.sharedMaterial:null;
+        Debug.Log("RAFT_GROUND "+ray+" distance="+hit.distance+" collider="+hit.collider.GetType().Name+
+            " layer="+hit.collider.gameObject.layer+
+            " terrain="+(terrain&&terrain.terrainData?terrain.terrainData.heightmapResolution:0)+
+            " instanced="+(terrain && terrain.drawInstanced)+
+            " renderer="+(renderer?renderer.enabled.ToString():"unlinked")+
+            " paintBatch="+(material && material.enableInstancing));
+    }
+    internal static bool Paint(Material material){
+        if(!material || !material.enableInstancing || !material.shader)return false;
+        var name=material.shader.name;
+        if(name!=" BlockPaint" && name!="BlockPaint")return false;
+        material.enableInstancing=false;
+        return true;
+    }
+    void CheckPaint(){
+        int changed=0;
+        foreach(var material in Resources.FindObjectsOfTypeAll<Material>())
+            if(Paint(material))changed++;
+        if(paintReports++<8)Debug.Log("RAFT_PAINT nonInstanced="+changed);
+    }
+    MonoBehaviour[] effects;
+    Camera effectOwner;
+    void PrepareDepth(Camera cam){
+        if(effectOwner!=cam){
+            effectOwner=cam;
+            effects=cam.GetComponents<MonoBehaviour>();
+        }
+        // The runtime player prefab bypasses IProcessSceneWithReport. Its
+        // post stack replaces depthTextureMode in OnPreCull and clears it on disable.
+        foreach(var effect in effects){
+            if(!effect || !effect.enabled)continue;
+            var type=effect.GetType().FullName;
+            if(type=="UnityEngine.PostProcessing.PostProcessingBehaviour" ||
+               type=="UnityEngine.AzureSky.AzureSkyFogScattering"){
+                effect.enabled=false;
+                Debug.Log("RAFT_CAMERA_EFFECT disabled="+type);
+            }
+        }
+        if((cam.depthTextureMode & DepthTextureMode.Depth)==0)
+            cam.depthTextureMode|=DepthTextureMode.Depth;
+    }
+    static void Surface(UltimateWater.WaterCamera wc){
+        var water=wc.MainWater;
+        if(!water || !water.isActiveAndEnabled || water.Materials==null)return;
+        var front=water.Materials.SurfaceMaterial;
+        if(!front || !front.shader || !front.HasProperty("_Cull"))return;
+        // Preserve the geometry selected by the owner. Make the default sides
+        // of the paired multi_compile axes explicit, as in the Vulkan fixture.
+        if(!front.IsKeywordEnabled("_PROJECTION_GRID") && !front.IsKeywordEnabled("_PROJECTION_GRID_OFF"))
+            front.EnableKeyword("_PROJECTION_GRID_OFF");
+        if(front.IsKeywordEnabled("_PROJECTION_GRID") && front.IsKeywordEnabled("_PROJECTION_GRID_OFF"))
+            front.DisableKeyword("_PROJECTION_GRID_OFF");
+        if(!front.IsKeywordEnabled("_WATER_BACK") && !front.IsKeywordEnabled("_WATER_FRONT"))
+            front.EnableKeyword("_WATER_FRONT");
+        var back=water.Materials.SurfaceBackMaterial;
+        if(back && back!=front && back.IsKeywordEnabled("_WATER_BACK") && back.IsKeywordEnabled("_WATER_FRONT"))
+            back.DisableKeyword("_WATER_FRONT");
+        // Below the surface the engine submits a separate back material.
+        float cull=wc.ContainingWater ? 2f : 0f;
+        if(front.GetFloat("_Cull")!=cull)front.SetFloat("_Cull",cull);
+    }
     static string TargetInfo(string key){
         var texture=Shader.GetGlobalTexture(key);
         if(!texture)return "unset";
@@ -67,6 +141,16 @@ public sealed class RaftMobileProfile : MonoBehaviour
             float brightest=0;
             foreach(var light in lights)
                 if(light&&light.isActiveAndEnabled)brightest=Mathf.Max(brightest,light.intensity);
+            var wc=cam.GetComponent<UltimateWater.WaterCamera>();
+            var water=wc?wc.MainWater:null;
+            var mat=water && water.Materials!=null?water.Materials.SurfaceMaterial:null;
+            string surface=mat&&mat.shader ? mat.shader.name+" queue="+mat.renderQueue+
+                " passes="+mat.passCount+" grid="+mat.IsKeywordEnabled("_PROJECTION_GRID")+
+                " front="+mat.IsKeywordEnabled("_WATER_FRONT")+
+                " cull="+(mat.HasProperty("_Cull")?mat.GetFloat("_Cull"):-1f) : "none";
+            Debug.Log("RAFT_SURFACE id="+cam.GetInstanceID()+" geometry="+(wc?wc.GeometryType.ToString():"none")+
+                " afterDepth="+cam.GetCommandBuffers(UnityEngine.Rendering.CameraEvent.AfterDepthTexture).Length+
+                " under="+(wc && wc.ContainingWater)+" material="+surface);
             Debug.Log("RAFT_WATER_CAMERA id="+cam.GetInstanceID()+" sample="+observations+
                 " path="+cam.actualRenderingPath+" layer0="+((cam.cullingMask&1)!=0)+
                 " depthMode="+cam.depthTextureMode+" buffers="+cam.commandBufferCount+
@@ -83,9 +167,19 @@ public sealed class RaftMobileProfile : MonoBehaviour
     }
     void Loaded(Scene scene,LoadSceneMode mode){
         Apply(); samples=0; next=0;
+        if(scene.name=="MainScene" || scene.name=="MainMenuScene"){
+            nextGround=Time.realtimeSinceStartup+5f;
+            groundSamples=0;
+            CheckPaint();
+            paintCheck=Time.realtimeSinceStartup+6f;
+        }
     }
     int corrections;
     void LateUpdate(){
+        if(paintCheck>=0 && Time.realtimeSinceStartup>=paintCheck){
+            paintCheck=-1;
+            CheckPaint();
+        }
         // GameManager.Update restores the saved desktop cap.
         if(Application.targetFrameRate!=30)Application.targetFrameRate=30;
         var cam=Camera.main;
@@ -97,6 +191,7 @@ public sealed class RaftMobileProfile : MonoBehaviour
             if(cam.allowMSAA)cam.allowMSAA=false;
             UltimateWater.WaterCamera water;
             if(cam.TryGetComponent(out water) && water.isActiveAndEnabled){
+                if(cam.useOcclusionCulling)cam.useOcclusionCulling=false;
                 if(observedCamera!=cam.GetInstanceID()){
                     observedCamera=cam.GetInstanceID();observations=0;observeAt=0;
                 }
@@ -110,6 +205,15 @@ public sealed class RaftMobileProfile : MonoBehaviour
                 if(water.RenderMode!=UltimateWater.WaterRenderMode.DefaultQueue){
                     water.RenderMode=UltimateWater.WaterRenderMode.DefaultQueue;
                     changed=true;
+                }
+                PrepareDepth(cam);
+                Surface(water);
+                if(groundSamples<90 && Time.realtimeSinceStartup>=nextGround &&
+                   SceneManager.GetActiveScene().name=="MainScene"){
+                    groundSamples++;
+                    nextGround=Time.realtimeSinceStartup+6f;
+                    Ground(cam,Vector3.down,"below");
+                    Ground(cam,cam.transform.forward,"ahead");
                 }
             }
             if(changed && corrections++<12)

@@ -110,7 +110,20 @@ jobs:
               text=text.replace(statement,statement+'\n        AstcImportProbe.Observe("'+phase+'");')
           needle='new GameObject("Candle").AddComponent<Candle>();'
           assert text.count(needle)==1
+          Path("tiny/Assets/Resources/PaintProbe.shader").write_text(
+              'Shader " BlockPaint" { SubShader { Pass { Color (1,1,1,1) } } }')
           p.write_text(text.replace(needle,needle+'''
+                  var data=new TerrainData();
+                  data.heightmapResolution=33;
+                  data.size=new Vector3(32,16,32);
+                  float[,] heights=new float[33,33];
+                  heights[16,16]=.5f;
+                  data.SetHeights(0,0,heights);
+                  AssetDatabase.CreateAsset(data,"Assets/TestTerrain.asset");
+                  var island=Terrain.CreateTerrainGameObject(data);
+                  island.name="TerrainCheck";
+                  island.GetComponent<Terrain>().drawInstanced=true;
+                  if(!island.GetComponent<Terrain>().drawInstanced)throw new System.Exception();
                   var probe=new GameObject("ProfileCheck");
                   var cam=probe.AddComponent<Camera>();
                   cam.enabled=false;cam.renderingPath=RenderingPath.DeferredShading;cam.allowHDR=true;cam.allowMSAA=true;
@@ -132,7 +145,7 @@ jobs:
           PYTHONPATH=. python3 -B qa/water-surface/recover.py owners/sharedassets0.assets "$RUNNER_TEMP/surface" 2408
           cp "$RUNNER_TEMP/surface/Surface.shader" tiny/Assets/Resources/D2408.shader
           echo '44b7563b1de5721add8166d44f5806b073465239e11c7a646b9226f8fbb35b97  tiny/Assets/Resources/D2408.shader' | sha256sum -c -
-          echo '{"dependencies":{}}' > tiny/Packages/manifest.json
+          echo '{"dependencies":{"com.unity.modules.physics":"1.0.0","com.unity.modules.terrain":"1.0.0","com.unity.modules.terrainphysics":"1.0.0"}}' > tiny/Packages/manifest.json
           echo 'm_EditorVersion: 2021.3.45f2' > tiny/ProjectSettings/ProjectVersion.txt
           PYTHONPATH=. python3 -B qa/water-detail/recover.py owners/sharedassets0.assets "$RUNNER_TEMP/local" 2450
           cp "$RUNNER_TEMP/local/Detail.shader" tiny/Assets/Resources/D2450.shader
