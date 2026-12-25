@@ -1,5 +1,5 @@
 {
-  "request_id": "qa27-runner-affinity-surface-cd9907ca",
-  "requested_from_sha": "cd9907ca7ac3e5f33ed0289a76a85698c763cf7c",
-  "reason": "Owner-authorized private QA27 after QA26 runner disconnect. Exercise Docker CPU isolation, live host counters and two-worker surface recovery. Retain 24 water shaders, depth and mask, Forward diagnostics, ASTC with readable cursor and bounded scene memory probes. Seal the signed owner checkpoint before integrated world checks. No publication."
+  "request_id": "qa28-terrain-paint-water-d7bc9419",
+  "requested_from_sha": "d7bc94196cf9dba2775b703a10fbde64736c270d",
+  "reason": "Owner-authorized private QA28 after QA27 video review. Test CPU terrain patches, non-instanced BlockPaint, runtime camera depth and water faces, ground diagnostics and both readable cursor textures. Isolated checks 51813775903 and 51814597973 passed. Keep full shader coverage, ASTC and sealed owner checkpoint before world observer. No publication."
 }
