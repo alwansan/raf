@@ -30,6 +30,9 @@ for mode in ("control", "explicit"):
     (root / "Assets/Texture2D/MouseCursor_Left.png").write_bytes(
         b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB",44,44,8,6,0,0,0)) +
         chunk(b"IDAT",zlib.compress(pixels)) + chunk(b"IEND",b""))
+    (root / "Assets/Texture2D/MouseCursor.png").write_bytes(
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB",44,44,8,6,0,0,0)) +
+        chunk(b"IDAT",zlib.compress(pixels.replace(b"\x30\x80\xff",b"\xff\x80\x30"))) + chunk(b"IEND",b""))
     (root / "mode.txt").write_text(mode)
     for kind in ("Color", "Normal", "Data"):
         rows = bytearray()

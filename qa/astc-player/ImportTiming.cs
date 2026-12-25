@@ -40,11 +40,13 @@ public sealed class ImportTiming : AssetPostprocessor
             UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,
             UnityEditor.SceneManagement.NewSceneMode.Single);
         new GameObject("Probe").AddComponent<Camera>();
-        var cursor = AssetDatabase.LoadAssetAtPath<Texture2D>(RaftCursorImport.Source);
-        File.WriteAllBytes("cursor.bin", cursor.GetRawTextureData());
-        var material = new Material(Shader.Find("Unlit/Texture"));
-        material.mainTexture = cursor;
-        AssetDatabase.CreateAsset(material, "Assets/Resources/CursorProbe.mat");
+        foreach (var path in new[]{RaftCursorImport.Primary, RaftCursorImport.Source}) {
+            var cursor = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            File.WriteAllBytes(cursor.name+".bin", cursor.GetRawTextureData());
+            var material = new Material(Shader.Find("Unlit/Texture"));
+            material.mainTexture = cursor;
+            AssetDatabase.CreateAsset(material, "Assets/Resources/"+cursor.name+".mat");
+        }
         if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(blank, scene))
             throw new Exception("Scene save failed");
         PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[]{UnityEngine.Rendering.GraphicsDeviceType.Vulkan});

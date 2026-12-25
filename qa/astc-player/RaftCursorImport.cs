@@ -3,14 +3,15 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-// Original sharedassets0:1358. Cursor.SetCursor requires readable RGBA32.
+// GameManager.cursorTexture -> globalgamemanagers.assets:4; alternate sharedassets0:1358.
 public sealed class RaftCursorImport : AssetPostprocessor
 {
     public const string Source = "Assets/Texture2D/MouseCursor_Left.png";
+    public const string Primary = "Assets/Texture2D/MouseCursor.png";
 
     void OnPreprocessTexture()
     {
-        if (assetPath != Source || EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+        if ((assetPath != Source && assetPath != Primary) || EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
             return;
         var importer = (TextureImporter)assetImporter;
         importer.isReadable = true;
@@ -32,10 +33,16 @@ public sealed class RaftCursorCheck : IPreprocessBuildWithReport
     public void OnPreprocessBuild(BuildReport report)
     {
         if (report.summary.platform != BuildTarget.Android) return;
-        var image = AssetDatabase.LoadAssetAtPath<Texture2D>(RaftCursorImport.Source);
+        Check(RaftCursorImport.Primary);
+        Check(RaftCursorImport.Source);
+    }
+
+    static void Check(string path)
+    {
+        var image = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         if (!image || !image.isReadable || image.width != 44 || image.height != 44 ||
             image.mipmapCount != 1 || image.format != TextureFormat.RGBA32)
             throw new BuildFailedException("Unexpected Android cursor texture");
-        Debug.Log("RAFT_CURSOR_IMPORT readable=true format=RGBA32 size=44x44 mips=1");
+        Debug.Log("RAFT_CURSOR_IMPORT readable=true format=RGBA32 size=44x44 mips=1 primary="+(path==RaftCursorImport.Primary));
     }
 }
