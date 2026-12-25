@@ -24,6 +24,12 @@ for mode in ("control", "explicit"):
         "  m_ObjectHideFlags: 0\n  serializedVersion: 26\n  companyName: RaftQA\n"
         "  productName: ImportProbe\n  m_ActiveColorSpace: 1\n  applicationIdentifier:\n    Android: com.qa.textureprobe\n  AndroidMinSdkVersion: 22\n")
     shutil.copyfile(Path(__file__).with_name("ImportTiming.cs"), root / "Assets/Editor/ImportTiming.cs")
+    shutil.copyfile(Path(__file__).with_name("RaftCursorImport.cs"), root / "Assets/Editor/RaftCursorImport.cs")
+    (root / "Assets/Texture2D").mkdir()
+    pixels = b"".join(b"\0" + bytes((48, 128, 255, y*5))*44 for y in range(44))
+    (root / "Assets/Texture2D/MouseCursor_Left.png").write_bytes(
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB",44,44,8,6,0,0,0)) +
+        chunk(b"IDAT",zlib.compress(pixels)) + chunk(b"IEND",b""))
     (root / "mode.txt").write_text(mode)
     for kind in ("Color", "Normal", "Data"):
         rows = bytearray()

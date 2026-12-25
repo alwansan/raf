@@ -41,4 +41,5 @@ jobs:
           mkdir owners
           cat original/Raft/Raft_Data/sharedassets0.assets/part-* > owners/sharedassets0.assets
           cat original/Raft/Raft_Data/resources.assets/part-* > owners/resources.assets
+          PYTHONPATH=. python3 -B qa/water-batch-depth/cli_test.py
           PYTHONPATH=. python3 -B qa/water-batch-depth/install_test.py

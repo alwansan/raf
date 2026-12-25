@@ -120,10 +120,16 @@ def recover(owner, root, *, batch=False, depth_batch=False):
     return result
 
 
-if __name__ == '__main__':
+def main(args):
+    if args not in ([], ['--batch'], ['--depth-batch']):
+        raise ValueError('unknown water installation mode')
     temp = Path(os.environ['RUNNER_TEMP'])
-    batch = sys.argv[1:] == ['--batch']
+    mode = dict(batch=args == ['--batch'], depth_batch=args == ['--depth-batch'])
     with tempfile.TemporaryDirectory(dir=temp) as work:
-        data = recover(temp / 'gt-native-remaining-original/Raft_Data/resources.assets', Path(work), batch=batch)
+        data = recover(temp / 'gt-native-remaining-original/Raft_Data/resources.assets', Path(work), **mode)
         trace = json.loads(read_bounded(temp / 'private-export-lineage.json', 40000000))
-        install(temp / 'project/ExportedProject/Assets', trace, data, batch=batch)
+        install(temp / 'project/ExportedProject/Assets', trace, data, **mode)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
