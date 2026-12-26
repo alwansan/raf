@@ -1,5 +1,5 @@
 {
-  "request_id": "qa28-terrain-paint-water-d7bc9419",
-  "requested_from_sha": "d7bc94196cf9dba2775b703a10fbde64736c270d",
-  "reason": "Owner-authorized private QA28 after QA27 video review. Test CPU terrain patches, non-instanced BlockPaint, runtime camera depth and water faces, ground diagnostics and both readable cursor textures. Isolated checks 51813775903 and 51814597973 passed. Keep full shader coverage, ASTC and sealed owner checkpoint before world observer. No publication."
+  "request_id": "qa29-sky-terrain-input-518bb4e7",
+  "requested_from_sha": "518bb4e7b57f99651f1ecb5ecc6ab49cd3cc95ce",
+  "reason": "Private QA29: test original sky routes, terrain base dependencies, menu and world fog separation, shadow isolation and physical input reconnection. Export 51896663727 and landscape replay 51896663729 passed. Keep the encrypted owner checkpoint before the emulator gate. No release."
 }
