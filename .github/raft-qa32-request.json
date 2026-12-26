@@ -1,5 +1,5 @@
 {
-  "request_id": "qa32-private-a8d6cd65e8",
-  "requested_from_sha": "d5cc4ed5a83cdf49c83d6c0bab4a7555fcfcf87b",
+  "request_id": "qa32-private-3ba4d86cfd",
+  "requested_from_sha": "818878c23161aa4aa1c036df96145165098ceff1",
   "reason": "Private Android QA32 restoration and verification trial. Sealed checkpoint for owner only."
 }
