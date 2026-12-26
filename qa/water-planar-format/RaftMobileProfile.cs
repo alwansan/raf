@@ -26,7 +26,9 @@ public sealed class RaftMobileProfile : MonoBehaviour
         Application.targetFrameRate=30;
         QualitySettings.antiAliasing=0;
         QualitySettings.pixelLightCount=1;
-        QualitySettings.shadows=ShadowQuality.HardOnly;
+        // Avoid sampling desktop screen-space shadow masks from a mobile
+        // Forward shadow atlas. Keep the original no-shadow lighting variants.
+        QualitySettings.shadows=ShadowQuality.Disable;
         QualitySettings.shadowDistance=Mathf.Min(QualitySettings.shadowDistance,32f);
         QualitySettings.shadowCascades=0;
         QualitySettings.realtimeReflectionProbes=false;
@@ -51,7 +53,15 @@ public sealed class RaftMobileProfile : MonoBehaviour
     int groundSamples;
     static void Ground(Camera cam,Vector3 direction,string ray){
         RaycastHit hit;
-        if(!Physics.Raycast(cam.transform.position,direction,out hit,100f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)){
+        var hits=Physics.RaycastNonAlloc(cam.transform.position,direction,groundHits,100f,
+                                         Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
+        hit=default;
+        for(int n=0;n<hits;n++){
+            var candidate=groundHits[n];
+            if(candidate.collider is CharacterController && candidate.distance<2f)continue;
+            if(!hit.collider||candidate.distance<hit.distance)hit=candidate;
+        }
+        if(!hit.collider){
             Debug.Log("RAFT_GROUND "+ray+" none");
             return;
         }
@@ -63,12 +73,23 @@ public sealed class RaftMobileProfile : MonoBehaviour
             " terrain="+(terrain&&terrain.terrainData?terrain.terrainData.heightmapResolution:0)+
             " instanced="+(terrain && terrain.drawInstanced)+
             " renderer="+(renderer?renderer.enabled.ToString():"unlinked")+
+            " shader="+(material&&material.shader?material.shader.name:"none")+
             " paintBatch="+(material && material.enableInstancing));
+    }
+    static readonly RaycastHit[] groundHits=new RaycastHit[24];
+    internal static bool Individual(string name){
+        switch(name){
+            case " BlockPaint":case "BlockPaint":case "Shark":case "Shimmer":
+            case "Vegetation":case "Tri-Planar":case "Terrain_Boulders":
+            case "GlobalVertexAnimation":case "CaravanIslandRocks":case "Mountains":
+                return true;
+            default:return false;
+        }
     }
     internal static bool Paint(Material material){
         if(!material || !material.enableInstancing || !material.shader)return false;
         var name=material.shader.name;
-        if(name!=" BlockPaint" && name!="BlockPaint")return false;
+        if(!Individual(name))return false;
         material.enableInstancing=false;
         return true;
     }
@@ -80,10 +101,23 @@ public sealed class RaftMobileProfile : MonoBehaviour
     }
     MonoBehaviour[] effects;
     Camera effectOwner;
+    int effectReports;
+    bool menu;
+    void OwnFog(){
+        // SettingsUpdate re-enables skyFog every dry frame. Suppress only
+        // that policy on live settings instances, never edit the saved options.
+        if(menu)return;
+        foreach(var box in Object.FindObjectsOfType<GraphicsSettingsBox>(true))
+            if(box && box.gameObject.scene.isLoaded && box.disableEffectsUnderwater){
+                box.disableEffectsUnderwater=false;
+                if(effectReports++<12)Debug.Log("RAFT_CAMERA_EFFECT worldFogOwner=mobile");
+            }
+    }
     void PrepareDepth(Camera cam){
         if(effectOwner!=cam){
             effectOwner=cam;
             effects=cam.GetComponents<MonoBehaviour>();
+            OwnFog();
         }
         // The runtime player prefab bypasses IProcessSceneWithReport. Its
         // post stack replaces depthTextureMode in OnPreCull and clears it on disable.
@@ -91,9 +125,9 @@ public sealed class RaftMobileProfile : MonoBehaviour
             if(!effect || !effect.enabled)continue;
             var type=effect.GetType().FullName;
             if(type=="UnityEngine.PostProcessing.PostProcessingBehaviour" ||
-               type=="UnityEngine.AzureSky.AzureSkyFogScattering"){
+               (!menu && type=="UnityEngine.AzureSky.AzureSkyFogScattering")){
                 effect.enabled=false;
-                Debug.Log("RAFT_CAMERA_EFFECT disabled="+type);
+                if(effectReports++<12)Debug.Log("RAFT_CAMERA_EFFECT disabled="+type);
             }
         }
         if((cam.depthTextureMode & DepthTextureMode.Depth)==0)
@@ -149,6 +183,10 @@ public sealed class RaftMobileProfile : MonoBehaviour
                 " front="+mat.IsKeywordEnabled("_WATER_FRONT")+
                 " cull="+(mat.HasProperty("_Cull")?mat.GetFloat("_Cull"):-1f) : "none";
             Debug.Log("RAFT_SURFACE id="+cam.GetInstanceID()+" geometry="+(wc?wc.GeometryType.ToString():"none")+
+                " sourceGeometry="+(water&&water.Geometry!=null?water.Geometry.GeometryType.ToString():"none")+
+                " sky="+(RenderSettings.skybox&&RenderSettings.skybox.shader?RenderSettings.skybox.shader.name:"none")+
+                " shadows="+QualitySettings.shadows+" clip="+cam.nearClipPlane+"/"+cam.farClipPlane+
+                " mask="+cam.cullingMask+" invert="+GL.invertCulling+
                 " afterDepth="+cam.GetCommandBuffers(UnityEngine.Rendering.CameraEvent.AfterDepthTexture).Length+
                 " under="+(wc && wc.ContainingWater)+" material="+surface);
             Debug.Log("RAFT_WATER_CAMERA id="+cam.GetInstanceID()+" sample="+observations+
@@ -168,6 +206,9 @@ public sealed class RaftMobileProfile : MonoBehaviour
     void Loaded(Scene scene,LoadSceneMode mode){
         Apply(); samples=0; next=0;
         if(scene.name=="MainScene" || scene.name=="MainMenuScene"){
+            menu=scene.name=="MainMenuScene";
+            effectOwner=null;
+            pending=null;
             nextGround=Time.realtimeSinceStartup+5f;
             groundSamples=0;
             CheckPaint();
@@ -179,9 +220,11 @@ public sealed class RaftMobileProfile : MonoBehaviour
         if(paintCheck>=0 && Time.realtimeSinceStartup>=paintCheck){
             paintCheck=-1;
             CheckPaint();
+            OwnFog();
         }
         // GameManager.Update restores the saved desktop cap.
         if(Application.targetFrameRate!=30)Application.targetFrameRate=30;
+        if(QualitySettings.shadows!=ShadowQuality.Disable)QualitySettings.shadows=ShadowQuality.Disable;
         var cam=Camera.main;
         // Do not touch reflection, depth, preview or other offscreen cameras.
         if(cam && cam.cameraType==CameraType.Game && !cam.targetTexture){
@@ -195,7 +238,7 @@ public sealed class RaftMobileProfile : MonoBehaviour
                 if(observedCamera!=cam.GetInstanceID()){
                     observedCamera=cam.GetInstanceID();observations=0;observeAt=0;
                 }
-                if(observations<12&&Time.realtimeSinceStartup>=observeAt){
+                if(observations<60&&Time.realtimeSinceStartup>=observeAt){
                     pending=cam;
                     observations++;
                     observeAt=Time.realtimeSinceStartup+(observations<4?3f:15f);

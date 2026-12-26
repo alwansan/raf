@@ -1181,6 +1181,8 @@ public class Candle : MonoBehaviour
             player.targetTexture=target;
             var water=go.AddComponent<UltimateWater.WaterCamera>();
             var post=go.AddComponent<UnityEngine.PostProcessing.PostProcessingBehaviour>();
+            var fog=go.AddComponent<UnityEngine.AzureSky.AzureSkyFogScattering>();
+            var settings=go.AddComponent<GraphicsSettingsBox>();
             var front=new Material(Resources.Load<Shader>("D2408"));
             water.MainWater=go.AddComponent<UltimateWater.Water>();
             water.MainWater.Materials.SurfaceMaterial=front;
@@ -1193,13 +1195,14 @@ public class Candle : MonoBehaviour
             yield return null;
             if(Camera.main!=player||!player.allowHDR||!player.allowMSAA||
                player.renderingPath!=RenderingPath.DeferredShading||water.rebuilds!=0||
-               !post.enabled||front.GetFloat("_Cull")!=2)yield break;
+               !post.enabled||!fog.enabled||!settings.disableEffectsUnderwater||front.GetFloat("_Cull")!=2)yield break;
             player.targetTexture=null;
             Application.targetFrameRate=60;
             yield return null;
             if(Application.targetFrameRate!=30||player.renderingPath!=RenderingPath.Forward||
                player.allowHDR||player.allowMSAA||!water.RenderWaterDepth||
-               player.useOcclusionCulling||post.enabled||
+                player.useOcclusionCulling||post.enabled||fog.enabled||settings.disableEffectsUnderwater||
+                QualitySettings.shadows!=ShadowQuality.Disable||
                (player.depthTextureMode&DepthTextureMode.Depth)==0||
                !front.IsKeywordEnabled("_WATER_FRONT")||!front.IsKeywordEnabled("_PROJECTION_GRID_OFF")||
                back.IsKeywordEnabled("_WATER_FRONT")||!back.IsKeywordEnabled("_WATER_BACK")||
@@ -1229,6 +1232,9 @@ public class Candle : MonoBehaviour
             if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Vulkan || QualitySettings.activeColorSpace!=ColorSpace.Linear)
                 throw new System.Exception();
             stage="profile";
+            if(!RaftMobileProfile.Individual("Vegetation")||!RaftMobileProfile.Individual("Tri-Planar")||
+               !RaftMobileProfile.Individual("Shark")||RaftMobileProfile.Individual("Standard")||
+               RaftMobileProfile.Individual("Nature/SpeedTree8"))throw new System.Exception();
             var terrain=GameObject.Find("TerrainCheck").GetComponent<Terrain>();
             if(terrain.drawInstanced || !terrain.drawHeightmap ||
                terrain.terrainData!=terrain.GetComponent<TerrainCollider>().terrainData ||
