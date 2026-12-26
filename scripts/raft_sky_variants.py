@@ -27,11 +27,20 @@ def replay(path):
             tree=obj.read_typetree()
             name=tree["m_ParsedForm"]["m_Name"]
             compiler.need(name.startswith("Azure[Sky]/"),"sky_owner")
+            if n==19:
+                # This single pass repeats its enclosing LOD. Emit it once
+                # at SubShader scope, where ShaderLab selects the tier.
+                sub,=tree["m_ParsedForm"]["m_SubShaders"]
+                single,=sub["m_Passes"]
+                compiler.need(single["m_State"]["m_LOD"]==sub["m_LOD"]==100,"sky_lod")
+                single["m_State"]["m_LOD"]=0
             report={}
             try:
                 with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), \
                      contextlib.redirect_stderr(io.StringIO()):
                     shader,proof=compiler.recover(tree,Path(tmp),report,n)
+                    if n==19:
+                        compiler.need(shader.count("\nLOD 100\n")==1,"sky_lod_output")
                     compiler.need(proof["entrypoints"]==2 and shader.count("HLSLPROGRAM")==1,"sky_pass")
                     recovered[n]=(name,shader.encode())
             except Exception as error:

@@ -70,14 +70,38 @@ LARGE_TERRAIN = {
 }
 
 
+# Reverse only the exact transformations in gt_install_landscape.with_bases.
+# Both forms must reproduce the original pinned Android compiler input.
+_EXPANDED={}
+for _size,_suffix,_id in (
+    (10304581,"","1461473431"), (10463795," (1)","834624635"),
+    (11685166,"","-455847255"), (10217966,"","-835193902"),
+):
+    _name="MicroSplat/Terrain"+_suffix
+    _target="Hidden/"+_name+"_Base"+_id
+    _dep=('Dependency "BaseMapShader" = "'+_target+'"\n').encode()
+    _fallback=('Fallback "'+_target+'"\n').encode()
+    _editor=b'CustomEditor "MicroSplatShaderGUI"\n'
+    _EXPANDED[_size+len(_dep)]=(_size,((_dep+_fallback,_fallback),))
+    _EXPANDED[_size+len(_target)-len(_name)-len(_fallback)]=(_size,(
+        (('Shader "'+_target+'" {').encode(),('Shader "'+_name+'" {').encode()),
+        (_editor,_fallback+_editor)))
+
+
 def _shader_text(path:Path):
     size=path.stat().st_size
     if size<=MAX_SHADER:
         return _read(path,MAX_SHADER)
-    if size in LARGE_TERRAIN:
+    if size in LARGE_TERRAIN or size in _EXPANDED:
         with path.open("rb") as stream:
             data=stream.read(size+1)
-        if len(data)==size and sha256(data).hexdigest()==LARGE_TERRAIN[size]:
+        original,edits=_EXPANDED.get(size,(size,()))
+        check=data
+        for old,new in edits:
+            if check.count(old)!=1:
+                raise ValueError("oversized_material_shader_audit_input")
+            check=check.replace(old,new,1)
+        if len(data)==size and len(check)==original and sha256(check).hexdigest()==LARGE_TERRAIN[original]:
             return data.decode("utf-8-sig")
     raise ValueError("oversized_material_shader_audit_input")
 
