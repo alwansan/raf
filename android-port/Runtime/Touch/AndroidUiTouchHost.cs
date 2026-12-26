@@ -48,7 +48,21 @@ namespace RaftAndroid.TouchInput
             }
         }
 
-        void OnDisable() { Release(); }
+        // A scheme change may temporarily leave the two actions disabled or
+        // performing while the cursor moves. Reopen the bounded retry window
+        // on a real reconnection without swapping actions in an input callback.
+        void DeviceChanged(InputDevice device, InputDeviceChange change)
+        {
+            if (device.native && (change == InputDeviceChange.Reconnected ||
+                change == InputDeviceChange.Added || change == InputDeviceChange.Enabled))
+                attempts = 0;
+        }
+        void OnEnable() { InputSystem.onDeviceChange += DeviceChanged; }
+        void OnDisable()
+        {
+            InputSystem.onDeviceChange -= DeviceChanged;
+            Release();
+        }
 
         void LateUpdate()
         {
@@ -81,6 +95,8 @@ namespace RaftAndroid.TouchInput
                 (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)) return;
             if (!module.point || !module.leftClick || module.point.action == null ||
                 module.leftClick.action == null || !module.point.action.enabled || !module.leftClick.action.enabled) return;
+            if (module.point.action.phase != InputActionPhase.Waiting ||
+                module.leftClick.action.phase != InputActionPhase.Waiting) return;
             attempts++;
             binding = AndroidUiTouchBinding.Apply(module);
             if (binding.swapFailure != null && binding.swapFailure != binding.status) Report(binding.swapFailure);

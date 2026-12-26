@@ -40,7 +40,7 @@ struct MouseState {
   buttons = pressed ? buttons | (1 << (int)button) : buttons & ~(1 << (int)button); return this;
  }
 }
-class Mouse { public bool added = true; }
+class Mouse : InputDevice {}
 static class Input {
  public static bool physical;
  public static bool GetKey(KeyCode key) => physical;
@@ -49,6 +49,7 @@ static class Input {
 }
 static class Time { public static int frameCount = 10; }
 static class InputSystem {
+ public static List<InputDevice> devices=new List<InputDevice>();
  public static List<MouseState> states = new List<MouseState>();
  public static void QueueStateEvent(Mouse mouse, MouseState state) { states.Add(state); }
 }
@@ -86,7 +87,93 @@ __METHODS__
    }
   }
   Input.physical = true; Require(GetKey(KeyCode.Mouse1) && GetKeyDown(KeyCode.Space) && GetKeyUp(KeyCode.Mouse2));
+  new Reconnect().Test();
   Console.WriteLine("RAFT_TOUCH_POINTER_MOUSE_MAPPING checks=" + checks + " syntheticButton=left legacyKey=Mouse0 physicalDevicesPreserved=true actualUnityDeviceExecution=false");
+ }
+}
+'''
+
+ROUTING = r'''
+namespace UnityEngine.InputSystem.Users {
+ class InputUser {
+  public bool valid=true;
+  public static List<int> all=new List<int>{1};
+  public static int? FindUserPairedToDevice(Mouse m)=>m.paired ? 1 : (int?)null;
+  public static void PerformPairingWithDevice(Mouse m,InputUser u){m.paired=true;}
+ }
+}
+class InputDevice {
+ public bool native=true,added=true,enabled=true,paired;
+ public string layout;
+ public PlayerInput owner;
+}
+class Control {
+ public bool wasPressedThisFrame;
+ public float sqrMagnitude;
+ public Control ReadValue()=>this;
+}
+class Gamepad:InputDevice {
+ public static List<Gamepad> all=new List<Gamepad>();
+ public Control buttonSouth=new(),buttonNorth=new(),buttonWest=new(),buttonEast=new(),
+ startButton=new(),selectButton=new(),leftShoulder=new(),rightShoulder=new(),leftTrigger=new(),
+ rightTrigger=new(),leftStickButton=new(),rightStickButton=new(),dpad=new(),leftStick=new(),rightStick=new();
+}
+class Keyboard:InputDevice {public static Keyboard current=new();public Control anyKey=new();}
+class Map {public string name="UI";}
+class PlayerInput {
+ public static List<PlayerInput> all=new();
+ public UnityEngine.InputSystem.Users.InputUser user=new();
+ public bool actions=true,inputIsActive=true,neverAutoSwitchControlSchemes,hasMissingRequiredDevices;
+ public static implicit operator bool(PlayerInput p)=>p!=null;
+ public Map currentActionMap=new();
+ public string currentControlScheme="Gamepad";
+ public List<InputDevice> paired=new();
+ public static PlayerInput FindFirstPairedToDevice(InputDevice d)=>d.owner;
+ public T GetDevice<T>() where T:InputDevice=>paired.Find(d=>d is T) as T;
+ public bool SwitchCurrentControlScheme(params InputDevice[] ds) {
+  if(ds.Length==1 && ds[0] is Gamepad) currentControlScheme="Gamepad";
+  else if(ds.Length==2 && ds[0] is Keyboard && ds[1] is Mouse)currentControlScheme="Keyboard&Mouse";
+  else return false;
+  paired=new(ds);return true;
+ }
+}
+class Debug { public static void Log(string s){} }
+class PhysicalMouseButtonWheelFrame {public struct Snapshot {public int DownMask;public float Vertical,Horizontal;}}
+class Reconnect {
+ bool focused=true,paused;
+ int deviceReports;
+ PhysicalMouseButtonWheelFrame.Snapshot frame;
+ bool TryCapturedFrame(out PhysicalMouseButtonWheelFrame.Snapshot s){s=frame;return true;}
+ __ROUTING__
+ public void Test(){
+  var p=new PlayerInput();PlayerInput.all.Add(p);
+  var pad=new Gamepad();Gamepad.all.Add(pad);
+  var cursor=new Mouse{native=false,layout="VirtualMouse"};
+  var touch=new Mouse{native=false,layout="Mouse"};
+  var mouse=new Mouse();InputSystem.devices.AddRange(new[]{touch,cursor,mouse});
+  p.paired.Add(new Gamepad{added=false});
+  pad.leftStick.sqrMagnitude=.1f;RoutePhysicalInput();
+  if(cursor.paired||p.GetDevice<Gamepad>()==pad)throw new Exception("Drift");
+  pad.buttonSouth.wasPressedThisFrame=true;
+  p.currentActionMap.name="NoInput";RoutePhysicalInput();
+  if(cursor.paired||p.GetDevice<Gamepad>()==pad)throw new Exception("NoInput");
+  p.currentActionMap.name="UI";RoutePhysicalInput();
+  if(!cursor.paired||touch.paired||p.GetDevice<Gamepad>()!=pad)throw new Exception("Pad replacement");
+  pad.buttonSouth.wasPressedThisFrame=false;
+  foreach(int mask in new[]{1,2,4,0}){
+   p.currentControlScheme="Gamepad";p.paired=new(){pad};
+   frame=new(){DownMask=mask,Vertical=mask==0 ? -1 : 0};
+   RoutePhysicalInput();
+   if(p.GetDevice<Mouse>()!=mouse||p.GetDevice<Keyboard>()!=Keyboard.current)throw new Exception("Desktop switch");
+  }
+  frame=default;pad.buttonWest.wasPressedThisFrame=true;
+  pad.owner=new PlayerInput();RoutePhysicalInput();
+  if(p.currentControlScheme!="Keyboard&Mouse")throw new Exception("Foreign device");
+  pad.owner=null;pad.native=false;RoutePhysicalInput();
+  if(p.currentControlScheme!="Keyboard&Mouse")throw new Exception("Synthetic pad");
+  pad.native=true;RoutePhysicalInput();
+  if(p.GetDevice<Gamepad>()!=pad)throw new Exception("Return to pad");
+  Console.WriteLine("RAFT_SCHEME_ROUTE_PASS simulated=true");
  }
 }
 '''
@@ -99,7 +186,11 @@ def generate(output, root=Path('.')):
         'public static bool ' + name + '(KeyCode key)' for name in ('GetKey', 'GetKeyDown', 'GetKeyUp')]
     actual = '\n'.join(method(source, signature) for signature in signatures)
     output.mkdir(parents=True, exist_ok=False)
-    (output / 'Program.cs').write_text(HARNESS.replace('__METHODS__', actual))
+    bridge=(runtime / 'AndroidPhysicalMouseCapture.cs').read_text()
+    routing='\n'.join(method(bridge, s) for s in ('private static bool Eligible(',
+        'private static void RestorePadCursor(', 'private void RoutePhysicalInput()'))
+    (output / 'Program.cs').write_text(HARNESS.replace('__METHODS__', actual)+
+                                      ROUTING.replace('__ROUTING__',routing))
     shutil.copy2(runtime / 'TouchPointerButtons.cs', output / 'TouchPointerButtons.cs')
     (output / 'Mapping.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>9.0</LangVersion></PropertyGroup></Project>')
 

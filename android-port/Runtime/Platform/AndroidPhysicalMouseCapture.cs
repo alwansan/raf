@@ -406,8 +406,29 @@ namespace RaftAndroid.Platform
             return !owner || owner == player;
         }
 
+        // GamepadCursor.Start pairs the optional VirtualMouse only once.
+        // Automatic scheme changes can unpair it without re-running Start.
+        private static void RestorePadCursor(PlayerInput player)
+        {
+            if (player.currentControlScheme != "Gamepad" || player.currentActionMap == null ||
+                player.currentActionMap.name != "UI") return;
+            Mouse cursor = null;
+            foreach (var device in InputSystem.devices)
+            {
+                if (!(device is Mouse mouse) || mouse.native || mouse.layout != "VirtualMouse" ||
+                    !mouse.added || !mouse.enabled) continue;
+                if (cursor != null || UnityEngine.InputSystem.Users.InputUser.FindUserPairedToDevice(mouse).HasValue)
+                    return;
+                cursor = mouse;
+            }
+            if (cursor != null)
+                UnityEngine.InputSystem.Users.InputUser.PerformPairingWithDevice(cursor, player.user);
+        }
+
         private void RoutePhysicalInput()
         {
+            PhysicalMouseButtonWheelFrame.Snapshot frame;
+            bool click = TryCapturedFrame(out frame) && (frame.DownMask != 0 || frame.Vertical != 0 || frame.Horizontal != 0);
             if (paused || !focused || PlayerInput.all.Count != 1 ||
                 UnityEngine.InputSystem.Users.InputUser.all.Count != 1) return;
             var player = PlayerInput.all[0];
@@ -418,8 +439,7 @@ namespace RaftAndroid.Platform
             // appeared. Ignore the overlay pad, virtual mouse and stick drift.
             foreach (var pad in Gamepad.all)
             {
-                if (!Eligible(pad, player) ||
-                    (player.currentControlScheme == "Gamepad" && player.GetDevice<Gamepad>() == pad)) continue;
+                if (!Eligible(pad, player)) continue;
                 if (!pad.buttonSouth.wasPressedThisFrame && !pad.buttonNorth.wasPressedThisFrame &&
                     !pad.buttonWest.wasPressedThisFrame && !pad.buttonEast.wasPressedThisFrame &&
                     !pad.startButton.wasPressedThisFrame && !pad.selectButton.wasPressedThisFrame &&
@@ -428,14 +448,17 @@ namespace RaftAndroid.Platform
                     !pad.leftStickButton.wasPressedThisFrame && !pad.rightStickButton.wasPressedThisFrame &&
                     pad.dpad.ReadValue().sqrMagnitude < .5f && pad.leftStick.ReadValue().sqrMagnitude < .25f &&
                     pad.rightStick.ReadValue().sqrMagnitude < .25f) continue;
+                if (player.currentControlScheme == "Gamepad" && player.GetDevice<Gamepad>() == pad &&
+                    !player.hasMissingRequiredDevices)
+                {
+                    RestorePadCursor(player);
+                    continue;
+                }
                 bool switched = player.SwitchCurrentControlScheme(pad);
+                if (switched) RestorePadCursor(player);
                 if (deviceReports++ < 48) Debug.Log("RAFT_DEVICE pad=" + switched + " scheme=" + player.currentControlScheme);
                 return;
             }
-            // Consume the pending edges once per Unity frame even when no
-            // original getter runs (menus, gamepad scheme, or item cooldown).
-            PhysicalMouseButtonWheelFrame.Snapshot frame;
-            bool click = TryCapturedFrame(out frame) && (frame.DownMask != 0 || frame.Vertical != 0 || frame.Horizontal != 0);
             var keyboard = Keyboard.current;
             bool keys = Eligible(keyboard, player);
             if (!click && !(keys && keyboard.anyKey.wasPressedThisFrame)) return;
