@@ -25,7 +25,13 @@ HARNESS = r'''
 using System;
 using System.Collections.Generic;
 using RaftAndroid.Platform;
-enum KeyCode { Mouse0, Mouse1, Mouse2, Space }
+enum KeyCode { Mouse0=323, Mouse1, Mouse2, Mouse3, Space=32 }
+static class AndroidPhysicalMouseCapture {
+ public static int target=-1, phase;
+ public static bool GetMouseButton(int button) => button==target && phase==0;
+ public static bool GetMouseButtonDown(int button) => button==target && phase==1;
+ public static bool GetMouseButtonUp(int button) => button==target && phase==2;
+}
 enum MouseButton { Left = 0, Right = 1 }
 struct Vector2 { public float x, y; }
 struct MouseState {
@@ -70,6 +76,15 @@ __METHODS__
   Require(InputSystem.states[1].buttons == 0);
   instance.mouse.added = false; instance.Send(new Vector2()); Require(InputSystem.states.Count == 2);
   instance = null; Input.physical = false; Require(!GetKey(KeyCode.Mouse0));
+  for(int i=0;i<3;i++) for(int p=0;p<3;p++) {
+   AndroidPhysicalMouseCapture.target=i; AndroidPhysicalMouseCapture.phase=p;
+   foreach(KeyCode key in Enum.GetValues(typeof(KeyCode))) {
+    bool match=(int)key==323+i;
+    Require(GetKey(key)==(match && p==0));
+    Require(GetKeyDown(key)==(match && p==1));
+    Require(GetKeyUp(key)==(match && p==2));
+   }
+  }
   Input.physical = true; Require(GetKey(KeyCode.Mouse1) && GetKeyDown(KeyCode.Space) && GetKeyUp(KeyCode.Mouse2));
   Console.WriteLine("RAFT_TOUCH_POINTER_MOUSE_MAPPING checks=" + checks + " syntheticButton=left legacyKey=Mouse0 physicalDevicesPreserved=true actualUnityDeviceExecution=false");
  }

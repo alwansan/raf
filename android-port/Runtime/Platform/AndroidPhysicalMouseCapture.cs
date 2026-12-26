@@ -10,6 +10,7 @@ namespace RaftAndroid.Platform
     // synthetic LEFT-touch mouse, PlayerInput, buttons or wheel.
     // Android 8+ View pointer capture is requested on Android's UI thread,
     // only after original game code explicitly requests a locked cursor.
+    [DefaultExecutionOrder(-8000)]
     public sealed class AndroidPhysicalMouseCapture : MonoBehaviour
     {
         private const string VirtualTouchMouse = "RaftAndroidTouchLeft";
@@ -356,6 +357,7 @@ namespace RaftAndroid.Platform
         {
             if (instance != null && instance != this) { enabled = false; return; }
             instance = this;
+            InputSystem.onDeviceChange += DeviceChanged;
             try
             {
                 using (var version = new AndroidJavaClass("android.os.Build$VERSION"))
@@ -375,14 +377,83 @@ namespace RaftAndroid.Platform
             // Input System devices on Android. A real added Input System mouse
             // may exist even when legacy mousePresent reports false. Conversely,
             // the virtual LEFT-touch mouse must never trigger pointer capture.
-            foreach (var mouse in Mouse.all)
-                if (mouse != null && mouse.added && mouse.name != VirtualTouchMouse)
+            // Mouse.all is inherited from InputDevice in the shipped package.
+            foreach (var device in InputSystem.devices)
+                if (device is Mouse mouse && mouse.native && mouse.enabled && mouse.added && mouse.name != VirtualTouchMouse)
                     return true;
             return false;
         }
 
+        private int deviceReports;
+        private bool resetMouse;
+        private void DeviceChanged(InputDevice device, InputDeviceChange change)
+        {
+            if (!device.native || !(device is Gamepad || device is Mouse || device is Keyboard)) return;
+            if (change != InputDeviceChange.Added && change != InputDeviceChange.Reconnected &&
+                change != InputDeviceChange.Disconnected && change != InputDeviceChange.Removed &&
+                change != InputDeviceChange.Enabled && change != InputDeviceChange.Disabled) return;
+            // No user mutation inside an InputSystem callback. A replacement
+            // device can have a different id, even with the same Bluetooth name.
+            if (device is Mouse) resetMouse = true;
+            if (deviceReports++ < 48)
+                Debug.Log("RAFT_DEVICE " + device.GetType().Name + " " + change + " id=" + device.deviceId);
+        }
+
+        private static bool Eligible(InputDevice device, PlayerInput player)
+        {
+            if (device == null || !device.native || !device.added || !device.enabled) return false;
+            var owner = PlayerInput.FindFirstPairedToDevice(device);
+            return !owner || owner == player;
+        }
+
+        private void RoutePhysicalInput()
+        {
+            if (paused || !focused || PlayerInput.all.Count != 1 ||
+                UnityEngine.InputSystem.Users.InputUser.all.Count != 1) return;
+            var player = PlayerInput.all[0];
+            if (!player || !player.inputIsActive || !player.actions || !player.user.valid ||
+                player.neverAutoSwitchControlSchemes || player.currentActionMap == null ||
+                player.currentActionMap.name == "NoInput") return;
+            // Re-evaluate on genuine activity, never merely because a device
+            // appeared. Ignore the overlay pad, virtual mouse and stick drift.
+            foreach (var pad in Gamepad.all)
+            {
+                if (!Eligible(pad, player) ||
+                    (player.currentControlScheme == "Gamepad" && player.GetDevice<Gamepad>() == pad)) continue;
+                if (!pad.buttonSouth.wasPressedThisFrame && !pad.buttonNorth.wasPressedThisFrame &&
+                    !pad.buttonWest.wasPressedThisFrame && !pad.buttonEast.wasPressedThisFrame &&
+                    !pad.startButton.wasPressedThisFrame && !pad.selectButton.wasPressedThisFrame &&
+                    !pad.leftShoulder.wasPressedThisFrame && !pad.rightShoulder.wasPressedThisFrame &&
+                    !pad.leftTrigger.wasPressedThisFrame && !pad.rightTrigger.wasPressedThisFrame &&
+                    !pad.leftStickButton.wasPressedThisFrame && !pad.rightStickButton.wasPressedThisFrame &&
+                    pad.dpad.ReadValue().sqrMagnitude < .5f && pad.leftStick.ReadValue().sqrMagnitude < .25f &&
+                    pad.rightStick.ReadValue().sqrMagnitude < .25f) continue;
+                bool switched = player.SwitchCurrentControlScheme(pad);
+                if (deviceReports++ < 48) Debug.Log("RAFT_DEVICE pad=" + switched + " scheme=" + player.currentControlScheme);
+                return;
+            }
+            // Consume the pending edges once per Unity frame even when no
+            // original getter runs (menus, gamepad scheme, or item cooldown).
+            PhysicalMouseButtonWheelFrame.Snapshot frame;
+            bool click = TryCapturedFrame(out frame) && (frame.DownMask != 0 || frame.Vertical != 0 || frame.Horizontal != 0);
+            var keyboard = Keyboard.current;
+            bool keys = Eligible(keyboard, player);
+            if (!click && !(keys && keyboard.anyKey.wasPressedThisFrame)) return;
+            Mouse mouse = null;
+            foreach (var device in InputSystem.devices)
+                if (device is Mouse candidate && Eligible(candidate, player)) { mouse = candidate; break; }
+            if (player.currentControlScheme != "Gamepad" && !player.hasMissingRequiredDevices &&
+                (!click || player.GetDevice<Mouse>() == mouse) && (!keys || player.GetDevice<Keyboard>() == keyboard)) return;
+            if (mouse == null && !keys) return;
+            bool ok = mouse != null && keys ? player.SwitchCurrentControlScheme(keyboard, mouse) :
+                player.SwitchCurrentControlScheme(mouse != null ? (InputDevice)mouse : keyboard);
+            if (deviceReports++ < 48) Debug.Log("RAFT_DEVICE desktop=" + ok + " scheme=" + player.currentControlScheme);
+        }
+
         private void Update()
         {
+            if (resetMouse) { resetMouse = false; if (requested) ReleaseCapture(); }
+            RoutePhysicalInput();
             if (!supported) return;
             // Escape offers an immediate physical exit even if original pause
             // transition sets cursor state on a subsequent frame.
@@ -735,6 +806,7 @@ namespace RaftAndroid.Platform
 
         private void OnDisable()
         {
+            InputSystem.onDeviceChange -= DeviceChanged;
             ReleaseCapture();
             if (instance == this) instance = null;
         }

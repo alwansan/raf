@@ -155,14 +155,26 @@ namespace RaftAndroid.Platform
             if (instance == this) instance = null;
         }
 
-        // Original MyInput uses legacy KeyCode calls. Merge only Mouse0 with
+        // MyInput uses KeyCode, not GetMouseButton. Merge only Mouse0 with
         // this pointer; real peripherals and every other key retain their path.
         public static bool GetKey(KeyCode key)
-        { return Input.GetKey(key) || (key == KeyCode.Mouse0 && instance != null && instance.buttons.Pressed); }
+        {
+            int button = (int)key - (int)KeyCode.Mouse0;
+            return Input.GetKey(key) || ((uint)button < 3 && AndroidPhysicalMouseCapture.GetMouseButton(button))
+                || (key == KeyCode.Mouse0 && instance != null && instance.buttons.Pressed);
+        }
         public static bool GetKeyDown(KeyCode key)
-        { return Input.GetKeyDown(key) || (key == KeyCode.Mouse0 && instance != null && instance.pressedFrame == Time.frameCount); }
+        {
+            int button = (int)key - (int)KeyCode.Mouse0;
+            return Input.GetKeyDown(key) || ((uint)button < 3 && AndroidPhysicalMouseCapture.GetMouseButtonDown(button))
+                || (key == KeyCode.Mouse0 && instance != null && instance.pressedFrame == Time.frameCount);
+        }
         public static bool GetKeyUp(KeyCode key)
-        { return Input.GetKeyUp(key) || (key == KeyCode.Mouse0 && instance != null && instance.releasedFrame == Time.frameCount); }
+        {
+            int button = (int)key - (int)KeyCode.Mouse0;
+            return Input.GetKeyUp(key) || ((uint)button < 3 && AndroidPhysicalMouseCapture.GetMouseButtonUp(button))
+                || (key == KeyCode.Mouse0 && instance != null && instance.releasedFrame == Time.frameCount);
+        }
     }
 }
 #endif
