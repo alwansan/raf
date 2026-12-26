@@ -79,6 +79,14 @@ jobs:
                   assert land.prior.sha(raw)==land.PINS[number]
           assert land.contract.texture_sampler_bindings is original
           assert set(candidates)=={s for _,s,_ in joins}
+          candidates=land.with_bases(data,candidates)
+          assert len(candidates)==9
+          for (owner,number),(name,raw) in candidates.items():
+              if number in land.BASES:
+                  target,child=candidates[owner,land.BASES[number][0]]
+                  assert ('Dependency "BaseMapShader" = "'+target+'"').encode() in raw
+                  assert b'Fallback "' not in child and b'Dependency "' not in child
+                  assert child.count(b'Pass {')==raw.count(b'Pass {')==4
           with tempfile.TemporaryDirectory() as tmp:
               root=Path(tmp)
               for key,(name,raw) in candidates.items():
@@ -88,7 +96,7 @@ jobs:
                   path.write_bytes(raw)
                   path.with_suffix(".shader.meta").write_text("guid: "+land.prior.sha(raw)[:32]+"\n")
               profiles=audit._shader_profiles(list(root.iterdir()))
-              assert len(profiles)==5
+              assert len(profiles)==9
               assert all(not r["dummy"] and not r["unbalanced"] and r["programmed"]>0 for r in profiles.values())
               print("LANDSCAPE_PRODUCTION_PROFILE_PASS",len(profiles),"materials",len(joins),"slots",sum(len(t) for _,_,t in joins))
           PY

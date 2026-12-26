@@ -87,6 +87,63 @@ def plan(project,trace,before,candidates):
     return writes
 
 
+BASES={
+    718:(723,"03fd1e67aaa38bae3071a5faa4fafb83079f2a2afe82fea68a12cf6e4965b319"),
+    724:(728,"469de34bccc27dafaa2b4fbcca87af539a19e35683b7e1aaa6295afa1ea5bf98"),
+    576:(573,"e535454d9c847135295f6a3c01cacaa5dbe9af7f984d50e7fd8a983bf4070dd2"),
+    939:(940,"33e4c30a54185974fee8b3b153135e863cc5b59f07febc2f3039c459af515943"),
+}
+
+
+def base_identity(data,number):
+    """Only share translated code when *all* original runtime fields match."""
+    owner,digest,_=terrain.OWNERS[number]
+    hidden,pin=BASES[number]
+    with (data/("sharedassets%d.assets"%owner)).open("rb") as f:
+        objs=surface.batch.SerializedFile(surface.batch.EndianBinaryReader(f)).objects
+        rows=[]
+        for ident,expected in ((number,digest),(hidden,pin)):
+            obj=objs[ident]
+            need(obj.type.name=="Shader" and prior.sha(obj.get_raw_data())==expected,"base_origin")
+            row=obj.read_typetree()
+            form=row["m_ParsedForm"]
+            passes,=form["m_SubShaders"]
+            need(len(passes["m_Passes"])==4,"base_pass_count")
+            for p in passes["m_Passes"]:
+                p.pop("m_EditorDataHash")
+                p["m_State"].pop("gpuProgramID")
+            rows.append(row)
+    main,base=rows
+    a,b=main["m_ParsedForm"],base["m_ParsedForm"]
+    name,target=a["m_Name"],b["m_Name"]
+    need(target.startswith("Hidden/MicroSplat/") and a["m_FallbackName"]==target and
+         a["m_Dependencies"]==[{"from":"BaseMapShader","to":target}] and
+         not b["m_Dependencies"] and not b["m_FallbackName"],"base_link")
+    need(main["m_Dependencies"].pop()=={"m_FileID":0,"m_PathID":hidden},"base_pointer")
+    a.update(m_Name=target,m_Dependencies=[],m_FallbackName="")
+    need(main==base,"base_program_or_state_drift")
+    return name,target
+
+
+def with_bases(data,candidates):
+    result=dict(candidates)
+    for number,(hidden,_) in BASES.items():
+        owner="sharedassets%d.assets"%terrain.OWNERS[number][0]
+        name,target=base_identity(data,number)
+        source,raw=candidates[owner,number]
+        header=('Shader "'+name+'" {').encode()
+        fallback=('Fallback "'+target+'"\n').encode()
+        need(name==source and prior.sha(raw)==PINS[number] and raw.count(header)==1 and
+             raw.count(fallback)==1 and b'Dependency "BaseMapShader"' not in raw,"base_layout")
+        dep=('Dependency "BaseMapShader" = "'+target+'"\n').encode()
+        result[owner,number]=(name,raw.replace(fallback,dep+fallback))
+        child=raw.replace(header,('Shader "'+target+'" {').encode()).replace(fallback,b'')
+        need((owner,hidden) not in result and prior.exported_shader_identity(child.decode())==target,
+             "base_duplicate")
+        result[owner,hidden]=(target,child)
+    return result
+
+
 def install(root):
     root=prior.check_safe_ancestors(root)
     project=root/"project/ExportedProject"
@@ -99,6 +156,22 @@ def install(root):
     protected=read("gt-full-smoke-private-unchanged-material-meta.json",80_000_000)
     candidates=replay(root/"gt-native-remaining-original/Raft_Data",workers=2)
     writes=plan(project,trace,before,candidates)
+    expanded=with_bases(root/"gt-native-remaining-original/Raft_Data",candidates)
+    from scripts.gt_install_original_particle108 import shader_meta_index
+    assets=project/"Assets"
+    index=shader_meta_index(assets)
+    targets={path:(old,raw) for path,old,raw in writes}
+    for key,(name,raw) in expanded.items():
+        path,_=prior.traced_shader(assets,trace,key,batch_index=index)
+        old=prior.read_bounded(path,prior.MAX_SHADER)
+        need(0<len(raw)<=prior.MAX_SHADER and b"DummyShaderTextExporter" not in raw and
+             b"DummyShaderTextExporter" in old and
+             prior.exported_shader_identity(old.decode("utf-8-sig"))==name==
+             prior.exported_shader_identity(raw.decode()) and
+             ((path in targets)==(key in candidates)),"base_target")
+        targets[path]=(old,raw)
+    need(len(targets)==9,"base_alias")
+    writes=[(path,*pair) for path,pair in targets.items()]
     result=prior.commit(writes,lambda:verify(project,protected))
     (root/"gt-landscape-postrestore-safe.json").write_text(json.dumps(result,sort_keys=True))
     print("LANDSCAPE_SAME_EXPORT_INSTALLED",json.dumps(result["counts"],sort_keys=True))
