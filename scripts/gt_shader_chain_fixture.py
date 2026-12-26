@@ -17,6 +17,8 @@ def check(root):
     refs=[]
     rows=[]
     stages=[]
+    identities={}
+    pins={}
     for batch,expected in ((water,92),(effects,79),(surfaces,49),(lit,7),(land,0)):
         if batch is land:
             weights=land.Counter((owner,n) for owner,_,n,*_ in land.join.ROWS)
@@ -34,6 +36,17 @@ def check(root):
             rows.append(dict(class_id=48,source=dict(owner=owner,path_id=n),
                              export=dict(file_id=4800000,guid=guid,type=3)))
             raw=(head+"// "+str(n)+"\nSubShader { Pass {} }\n}\n").encode()
+            if batch is land and n in land.BASES:
+                hidden=land.BASES[n][0]
+                target="Hidden/MicroSplat/Test"+str(hidden)
+                identities[n]=(name,target)
+                raw=raw[:-2]+('Fallback "'+target+'"\n}\n').encode()
+                pins[n]=water.sha(raw)
+                hg=water.sha(str(hidden).encode())[:32]
+                (assets/f"{hidden}.shader").write_text('Shader "'+target+'" {\n//DummyShaderTextExporter\n}\n')
+                (assets/f"{hidden}.shader.meta").write_text("guid: "+hg+"\n")
+                rows.append(dict(class_id=48,source=dict(owner=owner,path_id=hidden),
+                                 export=dict(file_id=4800000,guid=hg,type=3)))
             if batch is water: candidates[n]=raw
             else: candidates[owner,n]=(name,raw)
         stages.append((batch,candidates,expected))
@@ -53,13 +66,19 @@ def check(root):
          {x.name:water.sha(x.read_bytes()) for x in assets.iterdir() if x.suffix in {".meta",".mat"}})
     save("gt-twentythree-shader-postrestore-quality.json",water.audit(project,rank_dummy_targets=True))
     # Only original translations and external texture joins are out of scope.
-    with patch.object(land.join,"verify") as join:
+    with patch.object(land.join,"verify") as join, patch.object(land,"PINS",pins), \
+         patch.object(land,"base_identity",side_effect=lambda data,n:identities[n]):
         for batch,candidates,expected in stages:
             with patch.object(batch,"replay",return_value=candidates):
                 batch.install(root)
             counts=water.audit(project,rank_dummy_targets=True)["counts"]
             assert counts["material_documents"]==1536 and counts["material_docs_using_dummy_Shader"]==expected
         join.assert_called_once_with(root)
+    for n,(_,target) in identities.items():
+        hidden=land.BASES[n][0]
+        assert 'Dependency "BaseMapShader" = "'+target+'"' in (assets/f"{n}.shader").read_text()
+        child=(assets/f"{hidden}.shader").read_text()
+        assert 'Fallback' not in child and '// '+str(n)+'\n' in child
     print("SYNTHETIC_RECEIPT_CHAIN_PASS materials=1536 remaining=98,92,79,49,7,0")
 
 
