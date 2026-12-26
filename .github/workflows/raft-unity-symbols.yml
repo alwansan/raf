@@ -1,0 +1,32 @@
+name: Resolve Android player crash frames without importing or building the game
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths: ['.github/workflows/raft-unity-symbols.yml']
+permissions: {}
+jobs:
+  frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Read matching ARM64 symbols with host binutils
+        shell: bash
+        run: |
+          set -euo pipefail
+          image=unityci/editor:ubuntu-2021.3.45f2-android-3
+          docker pull -q "$image"
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          docker run --rm --network none --entrypoint bash "$image" -c '
+            cd /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+            find . -iname "libunity*.so*" -path "*/arm64-v8a/*" -type f -print0 | tar --null -cf - -T -
+          ' | tar -xf - -C "$work"
+          matched=0
+          while IFS= read -r -d '' f; do
+            if readelf -n "$f" | grep -F bf7f2a416d2bd78fc444d43f7f2754ff29d9a69f; then
+              echo RAFT_UNITY_BUILD_MATCH "$(basename "$f")"
+              addr2line -C -f -e "$f" 0xdce760 0xdceb84 0x3650a8 0x363e44 0x36610c 0xc2ba78 0xc2b8f4 0xbe4434 0xc280cc 0xc236dc 0xc1b1d4 0xc1b014 0x3c0554 0x3c04c0 0x3707fc 0x458e60 0x458f6c 0x46a22c 0x479d44 0x478fc0 0x479930 0x46d704 0x46d744 0x46d97c 0x60ec84 0x627c18 0xdcec00 0xdcebb8 0xbec098 0xbebf30 0xc22c44 0xb7e3c0 0x6259c8 0x60f0d8 0x6279a8 | sed -n '1~2p' | cut -c1-165 > "$work/frames"
+              if grep -qvFx '??' "$work/frames"; then cat "$work/frames"; matched=1; fi
+            fi
+          done < <(find "$work" -name 'libunity*.so*' -type f -print0)
+          test "$matched" = 1

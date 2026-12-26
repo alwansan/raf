@@ -3935,6 +3935,10 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.gt_install_landscape "$RUNNER_TEMP"
 
+      - name: Restore six authenticated Azure programs for private sky trials
+        if: ${{ inputs.build_lane == 'experiment' && !inputs.publish_early_test && contains(github.event.head_commit.message, '[raft-sky-trial]') }}
+        run: '"$RUNNER_TEMP/gt-p03-v2-venv/bin/python" -B -m scripts.raft_sky_variants --install "$RUNNER_TEMP"'
+
       - name: Recover all twelve original programs; bounded FFT HLSLcc compiler-lowering control
         run: |
           set -euo pipefail

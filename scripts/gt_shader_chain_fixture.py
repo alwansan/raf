@@ -7,6 +7,7 @@ from unittest.mock import patch
 from scripts import gt_install_water_sky as water, gt_install_effects as effects
 from scripts import gt_install_surfaces as surfaces, gt_install_lit as lit
 from scripts import gt_install_landscape as land
+from scripts import raft_sky_variants as sky
 from scripts.t3_audit_exported_material_programs import ENGINE
 
 
@@ -51,6 +52,16 @@ def check(root):
             else: candidates[owner,n]=(name,raw)
         stages.append((batch,candidates,expected))
     assert len(refs)==98
+    sky_candidates={}
+    for n in sky.PINS:
+        name="Azure[Sky]/Fixture"+str(n)
+        guid=water.sha(name.encode())[:32]
+        head='Shader "'+name+'" {\n'
+        (assets/f"sky{n}.shader").write_text(head+"//DummyShaderTextExporter\n}\n")
+        (assets/f"sky{n}.shader.meta").write_text("guid: "+guid+"\n")
+        rows.append(dict(class_id=48,source=dict(owner="globalgamemanagers.assets",path_id=n),
+                         export=dict(file_id=4800000,guid=guid,type=3)))
+        sky_candidates[n]=(name,(head+"SubShader { Pass {} }\n}\n").encode())
     guid="a"*32
     (assets/"other.shader").write_text('Shader "Other" {\nSubShader { Pass {} }\n}\n')
     (assets/"other.shader.meta").write_text("guid: "+guid+"\n")
@@ -74,6 +85,17 @@ def check(root):
             counts=water.audit(project,rank_dummy_targets=True)["counts"]
             assert counts["material_documents"]==1536 and counts["material_docs_using_dummy_Shader"]==expected
         join.assert_called_once_with(root)
+    with patch.object(sky,"replay",return_value=sky_candidates):
+        with patch.object(land,"verify",side_effect=ValueError("rollback_probe")):
+            try:
+                sky.install(root)
+            except ValueError as exc:
+                assert str(exc)=="rollback_probe"
+            else:
+                raise AssertionError("verification bypassed")
+        assert all("DummyShaderTextExporter" in (assets/f"sky{n}.shader").read_text() for n in sky.PINS)
+        sky.install(root)
+        assert all((assets/f"sky{n}.shader").read_bytes()==raw for n,(_,raw) in sky_candidates.items())
     for n,(_,target) in identities.items():
         hidden=land.BASES[n][0]
         assert 'Dependency "BaseMapShader" = "'+target+'"' in (assets/f"{n}.shader").read_text()
