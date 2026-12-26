@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   native-request-gate:
-    if: ${{ github.event.before == '818878c23161aa4aa1c036df96145165098ceff1' && contains(github.event.head_commit.message, '[raft-private-qa32]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
+    if: ${{ github.event.before == '686d191b9fa3010902937e7e46ced35244e8c0cd' && contains(github.event.head_commit.message, '[raft-private-qa32]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -108,12 +108,12 @@ jobs:
       - name: Stage confidential input segment 1
         shell: bash
         env:
-          RAFT_Q32_3BA4D86CFD_00: ${{ secrets.RAFT_Q32_3BA4D86CFD_00 }}
-          RAFT_Q32_3BA4D86CFD_01: ${{ secrets.RAFT_Q32_3BA4D86CFD_01 }}
-          RAFT_Q32_3BA4D86CFD_02: ${{ secrets.RAFT_Q32_3BA4D86CFD_02 }}
-          RAFT_Q32_3BA4D86CFD_03: ${{ secrets.RAFT_Q32_3BA4D86CFD_03 }}
-          RAFT_Q32_3BA4D86CFD_04: ${{ secrets.RAFT_Q32_3BA4D86CFD_04 }}
-          RAFT_Q32_3BA4D86CFD_05: ${{ secrets.RAFT_Q32_3BA4D86CFD_05 }}
+          RAFT_Q32_B7BB1B6F29_00: ${{ secrets.RAFT_Q32_B7BB1B6F29_00 }}
+          RAFT_Q32_B7BB1B6F29_01: ${{ secrets.RAFT_Q32_B7BB1B6F29_01 }}
+          RAFT_Q32_B7BB1B6F29_02: ${{ secrets.RAFT_Q32_B7BB1B6F29_02 }}
+          RAFT_Q32_B7BB1B6F29_03: ${{ secrets.RAFT_Q32_B7BB1B6F29_03 }}
+          RAFT_Q32_B7BB1B6F29_04: ${{ secrets.RAFT_Q32_B7BB1B6F29_04 }}
+          RAFT_Q32_B7BB1B6F29_05: ${{ secrets.RAFT_Q32_B7BB1B6F29_05 }}
         run: |
           set -euo pipefail
           umask 077
@@ -121,18 +121,18 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q32_3BA4D86CFD_00', 'RAFT_Q32_3BA4D86CFD_01', 'RAFT_Q32_3BA4D86CFD_02', 'RAFT_Q32_3BA4D86CFD_03', 'RAFT_Q32_3BA4D86CFD_04', 'RAFT_Q32_3BA4D86CFD_05']:
+          for key in ['RAFT_Q32_B7BB1B6F29_00', 'RAFT_Q32_B7BB1B6F29_01', 'RAFT_Q32_B7BB1B6F29_02', 'RAFT_Q32_B7BB1B6F29_03', 'RAFT_Q32_B7BB1B6F29_04', 'RAFT_Q32_B7BB1B6F29_05']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 2
         shell: bash
         env:
-          RAFT_Q32_3BA4D86CFD_06: ${{ secrets.RAFT_Q32_3BA4D86CFD_06 }}
-          RAFT_Q32_3BA4D86CFD_07: ${{ secrets.RAFT_Q32_3BA4D86CFD_07 }}
-          RAFT_Q32_3BA4D86CFD_08: ${{ secrets.RAFT_Q32_3BA4D86CFD_08 }}
-          RAFT_Q32_3BA4D86CFD_09: ${{ secrets.RAFT_Q32_3BA4D86CFD_09 }}
-          RAFT_Q32_3BA4D86CFD_10: ${{ secrets.RAFT_Q32_3BA4D86CFD_10 }}
-          RAFT_Q32_3BA4D86CFD_11: ${{ secrets.RAFT_Q32_3BA4D86CFD_11 }}
+          RAFT_Q32_B7BB1B6F29_06: ${{ secrets.RAFT_Q32_B7BB1B6F29_06 }}
+          RAFT_Q32_B7BB1B6F29_07: ${{ secrets.RAFT_Q32_B7BB1B6F29_07 }}
+          RAFT_Q32_B7BB1B6F29_08: ${{ secrets.RAFT_Q32_B7BB1B6F29_08 }}
+          RAFT_Q32_B7BB1B6F29_09: ${{ secrets.RAFT_Q32_B7BB1B6F29_09 }}
+          RAFT_Q32_B7BB1B6F29_10: ${{ secrets.RAFT_Q32_B7BB1B6F29_10 }}
+          RAFT_Q32_B7BB1B6F29_11: ${{ secrets.RAFT_Q32_B7BB1B6F29_11 }}
         run: |
           set -euo pipefail
           umask 077
@@ -140,18 +140,18 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q32_3BA4D86CFD_06', 'RAFT_Q32_3BA4D86CFD_07', 'RAFT_Q32_3BA4D86CFD_08', 'RAFT_Q32_3BA4D86CFD_09', 'RAFT_Q32_3BA4D86CFD_10', 'RAFT_Q32_3BA4D86CFD_11']:
+          for key in ['RAFT_Q32_B7BB1B6F29_06', 'RAFT_Q32_B7BB1B6F29_07', 'RAFT_Q32_B7BB1B6F29_08', 'RAFT_Q32_B7BB1B6F29_09', 'RAFT_Q32_B7BB1B6F29_10', 'RAFT_Q32_B7BB1B6F29_11']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 3
         shell: bash
         env:
-          RAFT_Q32_3BA4D86CFD_12: ${{ secrets.RAFT_Q32_3BA4D86CFD_12 }}
-          RAFT_Q32_3BA4D86CFD_13: ${{ secrets.RAFT_Q32_3BA4D86CFD_13 }}
-          RAFT_Q32_3BA4D86CFD_14: ${{ secrets.RAFT_Q32_3BA4D86CFD_14 }}
-          RAFT_Q32_3BA4D86CFD_15: ${{ secrets.RAFT_Q32_3BA4D86CFD_15 }}
-          RAFT_Q32_3BA4D86CFD_16: ${{ secrets.RAFT_Q32_3BA4D86CFD_16 }}
-          RAFT_Q32_3BA4D86CFD_17: ${{ secrets.RAFT_Q32_3BA4D86CFD_17 }}
+          RAFT_Q32_B7BB1B6F29_12: ${{ secrets.RAFT_Q32_B7BB1B6F29_12 }}
+          RAFT_Q32_B7BB1B6F29_13: ${{ secrets.RAFT_Q32_B7BB1B6F29_13 }}
+          RAFT_Q32_B7BB1B6F29_14: ${{ secrets.RAFT_Q32_B7BB1B6F29_14 }}
+          RAFT_Q32_B7BB1B6F29_15: ${{ secrets.RAFT_Q32_B7BB1B6F29_15 }}
+          RAFT_Q32_B7BB1B6F29_16: ${{ secrets.RAFT_Q32_B7BB1B6F29_16 }}
+          RAFT_Q32_B7BB1B6F29_17: ${{ secrets.RAFT_Q32_B7BB1B6F29_17 }}
         run: |
           set -euo pipefail
           umask 077
@@ -159,18 +159,18 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q32_3BA4D86CFD_12', 'RAFT_Q32_3BA4D86CFD_13', 'RAFT_Q32_3BA4D86CFD_14', 'RAFT_Q32_3BA4D86CFD_15', 'RAFT_Q32_3BA4D86CFD_16', 'RAFT_Q32_3BA4D86CFD_17']:
+          for key in ['RAFT_Q32_B7BB1B6F29_12', 'RAFT_Q32_B7BB1B6F29_13', 'RAFT_Q32_B7BB1B6F29_14', 'RAFT_Q32_B7BB1B6F29_15', 'RAFT_Q32_B7BB1B6F29_16', 'RAFT_Q32_B7BB1B6F29_17']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 4
         shell: bash
         env:
-          RAFT_Q32_3BA4D86CFD_18: ${{ secrets.RAFT_Q32_3BA4D86CFD_18 }}
-          RAFT_Q32_3BA4D86CFD_19: ${{ secrets.RAFT_Q32_3BA4D86CFD_19 }}
-          RAFT_Q32_3BA4D86CFD_20: ${{ secrets.RAFT_Q32_3BA4D86CFD_20 }}
-          RAFT_Q32_3BA4D86CFD_21: ${{ secrets.RAFT_Q32_3BA4D86CFD_21 }}
-          RAFT_Q32_3BA4D86CFD_22: ${{ secrets.RAFT_Q32_3BA4D86CFD_22 }}
-          RAFT_Q32_3BA4D86CFD_23: ${{ secrets.RAFT_Q32_3BA4D86CFD_23 }}
+          RAFT_Q32_B7BB1B6F29_18: ${{ secrets.RAFT_Q32_B7BB1B6F29_18 }}
+          RAFT_Q32_B7BB1B6F29_19: ${{ secrets.RAFT_Q32_B7BB1B6F29_19 }}
+          RAFT_Q32_B7BB1B6F29_20: ${{ secrets.RAFT_Q32_B7BB1B6F29_20 }}
+          RAFT_Q32_B7BB1B6F29_21: ${{ secrets.RAFT_Q32_B7BB1B6F29_21 }}
+          RAFT_Q32_B7BB1B6F29_22: ${{ secrets.RAFT_Q32_B7BB1B6F29_22 }}
+          RAFT_Q32_B7BB1B6F29_23: ${{ secrets.RAFT_Q32_B7BB1B6F29_23 }}
         run: |
           set -euo pipefail
           umask 077
@@ -178,15 +178,15 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q32_3BA4D86CFD_18', 'RAFT_Q32_3BA4D86CFD_19', 'RAFT_Q32_3BA4D86CFD_20', 'RAFT_Q32_3BA4D86CFD_21', 'RAFT_Q32_3BA4D86CFD_22', 'RAFT_Q32_3BA4D86CFD_23']:
+          for key in ['RAFT_Q32_B7BB1B6F29_18', 'RAFT_Q32_B7BB1B6F29_19', 'RAFT_Q32_B7BB1B6F29_20', 'RAFT_Q32_B7BB1B6F29_21', 'RAFT_Q32_B7BB1B6F29_22', 'RAFT_Q32_B7BB1B6F29_23']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 5
         shell: bash
         env:
-          RAFT_Q32_3BA4D86CFD_24: ${{ secrets.RAFT_Q32_3BA4D86CFD_24 }}
-          RAFT_Q32_3BA4D86CFD_25: ${{ secrets.RAFT_Q32_3BA4D86CFD_25 }}
-          RAFT_Q32_3BA4D86CFD_26: ${{ secrets.RAFT_Q32_3BA4D86CFD_26 }}
+          RAFT_Q32_B7BB1B6F29_24: ${{ secrets.RAFT_Q32_B7BB1B6F29_24 }}
+          RAFT_Q32_B7BB1B6F29_25: ${{ secrets.RAFT_Q32_B7BB1B6F29_25 }}
+          RAFT_Q32_B7BB1B6F29_26: ${{ secrets.RAFT_Q32_B7BB1B6F29_26 }}
         run: |
           set -euo pipefail
           umask 077
@@ -194,7 +194,7 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q32_3BA4D86CFD_24', 'RAFT_Q32_3BA4D86CFD_25', 'RAFT_Q32_3BA4D86CFD_26']:
+          for key in ['RAFT_Q32_B7BB1B6F29_24', 'RAFT_Q32_B7BB1B6F29_25', 'RAFT_Q32_B7BB1B6F29_26']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Authenticate private QA32 trial inputs
@@ -207,7 +207,7 @@ jobs:
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
           folder=root/'qa31-incoming'
           blob=b''.join(p.read_bytes() for p in sorted(folder.iterdir()))
-          if hashlib.sha256(blob).hexdigest()!='3ba4d86cfd452efe0a7c1c9c30c817dc3c06d0eddfac6e5354fe725cf30413e5':raise SystemExit('private input drift')
+          if hashlib.sha256(blob).hexdigest()!='b7bb1b6f293c617fbdf31f381765460a51b399570c4492b678383c1438261123':raise SystemExit('private input drift')
           dest=root/'qa31-input';dest.mkdir(mode=0o700)
           with tarfile.open(fileobj=io.BytesIO(lzma.decompress(blob)),mode='r:') as t:
               for item in t:
