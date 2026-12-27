@@ -1,0 +1,51 @@
+name: Synthetic checkpoint recovery
+on:
+  push:
+    branches: [experiment/qa32-resume]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare deterministic synthetic inputs
+        if: github.event.created
+        run: node probe.js prepare
+      - name: Save before downstream failure
+        if: github.event.created
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-only
+          path: checkpoint.bin
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Simulate a late failure after durable upload
+        if: github.event.created
+        run: node probe.js finish
+      - name: Identify the failed predecessor by exact commit and workflow
+        if: ${{ !github.event.created }}
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PRIOR&per_page=100" > runs.json
+          id=$(jq -er --arg sha "$PRIOR" '[.workflow_runs[] | select(.head_sha==$sha and .head_branch=="experiment/qa32-resume" and .path==".github/workflows/probe.yml" and .event=="push" and .run_attempt==1 and .conclusion=="failure")] | select(length==1) | .[0].id' runs.json)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Restore only from the identified run
+        if: ${{ !github.event.created }}
+        uses: actions/download-artifact@v4
+        with:
+          name: synthetic-only
+          run-id: ${{ steps.source.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Reject changed inputs and corrupt bytes, then resume
+        if: ${{ !github.event.created }}
+        run: node probe.js restore
