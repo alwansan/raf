@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   native-request-gate:
-    if: ${{ github.event.before == 'c19f5f9890159b56f93ada9cef023e4dae15a0f6' && contains(github.event.head_commit.message, '[raft-private-qa33]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
+    if: ${{ github.event.before == '56d4a78724072a556c71ab3ba9d180c6d0b7de09' && contains(github.event.head_commit.message, '[raft-private-qa33]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -108,12 +108,12 @@ jobs:
       - name: Stage confidential input segment 1
         shell: bash
         env:
-          RAFT_Q33_D87F16D0FE_00: ${{ secrets.RAFT_Q33_D87F16D0FE_00 }}
-          RAFT_Q33_D87F16D0FE_01: ${{ secrets.RAFT_Q33_D87F16D0FE_01 }}
-          RAFT_Q33_D87F16D0FE_02: ${{ secrets.RAFT_Q33_D87F16D0FE_02 }}
-          RAFT_Q33_D87F16D0FE_03: ${{ secrets.RAFT_Q33_D87F16D0FE_03 }}
-          RAFT_Q33_D87F16D0FE_04: ${{ secrets.RAFT_Q33_D87F16D0FE_04 }}
-          RAFT_Q33_D87F16D0FE_05: ${{ secrets.RAFT_Q33_D87F16D0FE_05 }}
+          RAFT_Q33_0B71656355_00: ${{ secrets.RAFT_Q33_0B71656355_00 }}
+          RAFT_Q33_0B71656355_01: ${{ secrets.RAFT_Q33_0B71656355_01 }}
+          RAFT_Q33_0B71656355_02: ${{ secrets.RAFT_Q33_0B71656355_02 }}
+          RAFT_Q33_0B71656355_03: ${{ secrets.RAFT_Q33_0B71656355_03 }}
+          RAFT_Q33_0B71656355_04: ${{ secrets.RAFT_Q33_0B71656355_04 }}
+          RAFT_Q33_0B71656355_05: ${{ secrets.RAFT_Q33_0B71656355_05 }}
         run: |
           set -euo pipefail
           umask 077
@@ -121,18 +121,18 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q33_D87F16D0FE_00', 'RAFT_Q33_D87F16D0FE_01', 'RAFT_Q33_D87F16D0FE_02', 'RAFT_Q33_D87F16D0FE_03', 'RAFT_Q33_D87F16D0FE_04', 'RAFT_Q33_D87F16D0FE_05']:
+          for key in ['RAFT_Q33_0B71656355_00', 'RAFT_Q33_0B71656355_01', 'RAFT_Q33_0B71656355_02', 'RAFT_Q33_0B71656355_03', 'RAFT_Q33_0B71656355_04', 'RAFT_Q33_0B71656355_05']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 2
         shell: bash
         env:
-          RAFT_Q33_D87F16D0FE_06: ${{ secrets.RAFT_Q33_D87F16D0FE_06 }}
-          RAFT_Q33_D87F16D0FE_07: ${{ secrets.RAFT_Q33_D87F16D0FE_07 }}
-          RAFT_Q33_D87F16D0FE_08: ${{ secrets.RAFT_Q33_D87F16D0FE_08 }}
-          RAFT_Q33_D87F16D0FE_09: ${{ secrets.RAFT_Q33_D87F16D0FE_09 }}
-          RAFT_Q33_D87F16D0FE_10: ${{ secrets.RAFT_Q33_D87F16D0FE_10 }}
-          RAFT_Q33_D87F16D0FE_11: ${{ secrets.RAFT_Q33_D87F16D0FE_11 }}
+          RAFT_Q33_0B71656355_06: ${{ secrets.RAFT_Q33_0B71656355_06 }}
+          RAFT_Q33_0B71656355_07: ${{ secrets.RAFT_Q33_0B71656355_07 }}
+          RAFT_Q33_0B71656355_08: ${{ secrets.RAFT_Q33_0B71656355_08 }}
+          RAFT_Q33_0B71656355_09: ${{ secrets.RAFT_Q33_0B71656355_09 }}
+          RAFT_Q33_0B71656355_10: ${{ secrets.RAFT_Q33_0B71656355_10 }}
+          RAFT_Q33_0B71656355_11: ${{ secrets.RAFT_Q33_0B71656355_11 }}
         run: |
           set -euo pipefail
           umask 077
@@ -140,18 +140,18 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q33_D87F16D0FE_06', 'RAFT_Q33_D87F16D0FE_07', 'RAFT_Q33_D87F16D0FE_08', 'RAFT_Q33_D87F16D0FE_09', 'RAFT_Q33_D87F16D0FE_10', 'RAFT_Q33_D87F16D0FE_11']:
+          for key in ['RAFT_Q33_0B71656355_06', 'RAFT_Q33_0B71656355_07', 'RAFT_Q33_0B71656355_08', 'RAFT_Q33_0B71656355_09', 'RAFT_Q33_0B71656355_10', 'RAFT_Q33_0B71656355_11']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 3
         shell: bash
         env:
-          RAFT_Q33_D87F16D0FE_12: ${{ secrets.RAFT_Q33_D87F16D0FE_12 }}
-          RAFT_Q33_D87F16D0FE_13: ${{ secrets.RAFT_Q33_D87F16D0FE_13 }}
-          RAFT_Q33_D87F16D0FE_14: ${{ secrets.RAFT_Q33_D87F16D0FE_14 }}
-          RAFT_Q33_D87F16D0FE_15: ${{ secrets.RAFT_Q33_D87F16D0FE_15 }}
-          RAFT_Q33_D87F16D0FE_16: ${{ secrets.RAFT_Q33_D87F16D0FE_16 }}
-          RAFT_Q33_D87F16D0FE_17: ${{ secrets.RAFT_Q33_D87F16D0FE_17 }}
+          RAFT_Q33_0B71656355_12: ${{ secrets.RAFT_Q33_0B71656355_12 }}
+          RAFT_Q33_0B71656355_13: ${{ secrets.RAFT_Q33_0B71656355_13 }}
+          RAFT_Q33_0B71656355_14: ${{ secrets.RAFT_Q33_0B71656355_14 }}
+          RAFT_Q33_0B71656355_15: ${{ secrets.RAFT_Q33_0B71656355_15 }}
+          RAFT_Q33_0B71656355_16: ${{ secrets.RAFT_Q33_0B71656355_16 }}
+          RAFT_Q33_0B71656355_17: ${{ secrets.RAFT_Q33_0B71656355_17 }}
         run: |
           set -euo pipefail
           umask 077
@@ -159,18 +159,18 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q33_D87F16D0FE_12', 'RAFT_Q33_D87F16D0FE_13', 'RAFT_Q33_D87F16D0FE_14', 'RAFT_Q33_D87F16D0FE_15', 'RAFT_Q33_D87F16D0FE_16', 'RAFT_Q33_D87F16D0FE_17']:
+          for key in ['RAFT_Q33_0B71656355_12', 'RAFT_Q33_0B71656355_13', 'RAFT_Q33_0B71656355_14', 'RAFT_Q33_0B71656355_15', 'RAFT_Q33_0B71656355_16', 'RAFT_Q33_0B71656355_17']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 4
         shell: bash
         env:
-          RAFT_Q33_D87F16D0FE_18: ${{ secrets.RAFT_Q33_D87F16D0FE_18 }}
-          RAFT_Q33_D87F16D0FE_19: ${{ secrets.RAFT_Q33_D87F16D0FE_19 }}
-          RAFT_Q33_D87F16D0FE_20: ${{ secrets.RAFT_Q33_D87F16D0FE_20 }}
-          RAFT_Q33_D87F16D0FE_21: ${{ secrets.RAFT_Q33_D87F16D0FE_21 }}
-          RAFT_Q33_D87F16D0FE_22: ${{ secrets.RAFT_Q33_D87F16D0FE_22 }}
-          RAFT_Q33_D87F16D0FE_23: ${{ secrets.RAFT_Q33_D87F16D0FE_23 }}
+          RAFT_Q33_0B71656355_18: ${{ secrets.RAFT_Q33_0B71656355_18 }}
+          RAFT_Q33_0B71656355_19: ${{ secrets.RAFT_Q33_0B71656355_19 }}
+          RAFT_Q33_0B71656355_20: ${{ secrets.RAFT_Q33_0B71656355_20 }}
+          RAFT_Q33_0B71656355_21: ${{ secrets.RAFT_Q33_0B71656355_21 }}
+          RAFT_Q33_0B71656355_22: ${{ secrets.RAFT_Q33_0B71656355_22 }}
+          RAFT_Q33_0B71656355_23: ${{ secrets.RAFT_Q33_0B71656355_23 }}
         run: |
           set -euo pipefail
           umask 077
@@ -178,15 +178,15 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q33_D87F16D0FE_18', 'RAFT_Q33_D87F16D0FE_19', 'RAFT_Q33_D87F16D0FE_20', 'RAFT_Q33_D87F16D0FE_21', 'RAFT_Q33_D87F16D0FE_22', 'RAFT_Q33_D87F16D0FE_23']:
+          for key in ['RAFT_Q33_0B71656355_18', 'RAFT_Q33_0B71656355_19', 'RAFT_Q33_0B71656355_20', 'RAFT_Q33_0B71656355_21', 'RAFT_Q33_0B71656355_22', 'RAFT_Q33_0B71656355_23']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Stage confidential input segment 5
         shell: bash
         env:
-          RAFT_Q33_D87F16D0FE_24: ${{ secrets.RAFT_Q33_D87F16D0FE_24 }}
-          RAFT_Q33_D87F16D0FE_25: ${{ secrets.RAFT_Q33_D87F16D0FE_25 }}
-          RAFT_Q33_D87F16D0FE_26: ${{ secrets.RAFT_Q33_D87F16D0FE_26 }}
+          RAFT_Q33_0B71656355_24: ${{ secrets.RAFT_Q33_0B71656355_24 }}
+          RAFT_Q33_0B71656355_25: ${{ secrets.RAFT_Q33_0B71656355_25 }}
+          RAFT_Q33_0B71656355_26: ${{ secrets.RAFT_Q33_0B71656355_26 }}
         run: |
           set -euo pipefail
           umask 077
@@ -194,7 +194,7 @@ jobs:
           import base64,os,pathlib
           folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"qa31-incoming"
           folder.mkdir(exist_ok=True,mode=0o700)
-          for key in ['RAFT_Q33_D87F16D0FE_24', 'RAFT_Q33_D87F16D0FE_25', 'RAFT_Q33_D87F16D0FE_26']:
+          for key in ['RAFT_Q33_0B71656355_24', 'RAFT_Q33_0B71656355_25', 'RAFT_Q33_0B71656355_26']:
               with (folder/key).open("xb") as out:out.write(base64.b64decode(os.environ[key],validate=True))
           PY
       - name: Authenticate private QA33 trial inputs
@@ -207,7 +207,7 @@ jobs:
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
           folder=root/'qa31-incoming'
           blob=b''.join(p.read_bytes() for p in sorted(folder.iterdir()))
-          if hashlib.sha256(blob).hexdigest()!='d87f16d0fed081c6048940d9a8f7bbb079a80cc6cd0981c7271ca7a1975263ae':raise SystemExit('private input drift')
+          if hashlib.sha256(blob).hexdigest()!='0b716563556d237182952b131d097adf57729613bcef0d7eb50eecd7502c66a0':raise SystemExit('private input drift')
           dest=root/'qa31-input';dest.mkdir(mode=0o700)
           with tarfile.open(fileobj=io.BytesIO(lzma.decompress(blob)),mode='r:') as t:
               for item in t:
@@ -482,27 +482,19 @@ jobs:
             --root "$RUNNER_TEMP/input/Raft_Data" --manifest config/mesh-stream-ranges.json \
             --cache "$RUNNER_TEMP/verified-original-mesh-ranges"
           python3 -m scripts.audit_original_mesh_positions --root "$RUNNER_TEMP/input/Raft_Data" --manifest config/mesh-stream-ranges.json
-      - name: Fetch encrypted checkpoint 29
+      - name: Fetch encrypted checkpoint 253
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 52103976130
-          name: q33-29-full
-          path: ${{ runner.temp }}/q33-in
-      - name: Fetch encrypted checkpoint 224
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52103976130
-          name: q33-224-d29
+          run-id: 52234045774
+          name: q33-253-full
           path: ${{ runner.temp }}/q33-in
       - name: Authenticate reusable stage or start clean
         id: resume33
         continue-on-error: true
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: |
           set -euo pipefail
           command -v zstd
@@ -581,7 +573,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 29
       - name: Persist encrypted checkpoint 29
         id: upload29
@@ -691,7 +683,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 30
       - name: Persist encrypted checkpoint 30
         id: upload30
@@ -776,7 +768,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 36
       - name: Persist encrypted checkpoint 36
         id: upload36
@@ -1215,7 +1207,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 61
       - name: Persist encrypted checkpoint 61
         id: upload61
@@ -1543,7 +1535,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 81
       - name: Persist encrypted checkpoint 81
         id: upload81
@@ -2000,7 +1992,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 107
       - name: Persist encrypted checkpoint 107
         id: upload107
@@ -2345,7 +2337,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 128
       - name: Persist encrypted checkpoint 128
         id: upload128
@@ -3168,7 +3160,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 161
       - name: Persist encrypted checkpoint 161
         id: upload161
@@ -4408,7 +4400,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 209
       - name: Persist encrypted checkpoint 209
         id: upload209
@@ -4458,7 +4450,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 212
       - name: Persist encrypted checkpoint 212
         id: upload212
@@ -4493,7 +4485,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 213
       - name: Persist encrypted checkpoint 213
         id: upload213
@@ -4528,7 +4520,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 214
       - name: Persist encrypted checkpoint 214
         id: upload214
@@ -4710,7 +4702,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 224
       - name: Persist encrypted checkpoint 224
         id: upload224
@@ -5122,7 +5114,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 253
       - name: Persist encrypted checkpoint 253
         id: upload253
@@ -5196,6 +5188,12 @@ jobs:
           echo "QA32_RECLAIM starting"
           bash qa/runner-memory/reclaim.sh
           bash qa/runner-memory/reserve.sh
+          wrapper="$RUNNER_TEMP/raft-builder-bin/docker"
+          grep -Fq 'a[1:])) if a==[0,1,2,3]' "$wrapper"
+          sed -i 's/a\[1:\]/a[2:]/;s/build_cpus=3 excluded_cpus=1/build_cpus=2 excluded_cpus=2/;s/exec "\$real" run "--memory-swap/exec "$real" run --cpu-shares=512 "--memory-swap/' "$wrapper"
+          grep -Fq 'a[2:])) if a==[0,1,2,3]' "$wrapper"
+          grep -Fq 'run --cpu-shares=512 "--memory-swap' "$wrapper"
+          bash -n "$wrapper"
           free -m
           df -h / /mnt
           python3 -m scripts.ci_memory_watch --output "$RUNNER_TEMP/unity-memory.jsonl" --interval 15 --samples 1440 > /dev/null 2>&1 &
@@ -5244,7 +5242,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
-          Q33_KEY: ${{ secrets.RAFT_Q33_D87F16D0FE_SEAL }}
+          Q33_KEY: ${{ secrets.RAFT_Q33_0B71656355_SEAL }}
         run: python3 -B "$RUNNER_TEMP/qa31-input/checkpoint.py" save 258
       - name: Persist encrypted checkpoint 258
         id: upload258
