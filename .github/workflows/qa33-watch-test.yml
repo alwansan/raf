@@ -1,0 +1,12 @@
+name: QA33 isolated notification test
+on:
+  push:
+    branches: ['experiment/qa33-watch-1228']
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Synthetic failure
+        run: exit 17
