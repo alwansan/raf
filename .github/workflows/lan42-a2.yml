@@ -1,0 +1,88 @@
+name: Android isolated UDP lab a2
+on:
+  push:
+    branches: [feature/android-lan42-a2]
+    paths: [.github/workflows/lan42-a2.yml]
+permissions:
+  contents: read
+jobs:
+  peers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate isolated input
+        env:
+          LAB: ${{ secrets.LAB42_INPUT_A2 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/probe"
+          cd "$RUNNER_TEMP/probe"
+          test -n "$LAB" || { echo "Input not available"; exit 1; }
+          printf %s "$LAB" | base64 -d > input.tar.gz
+          echo "60b4a6a8f545f004efa0cbe31eb141bc0f627696665f0ec497c7176fa3a16247  input.tar.gz" | sha256sum -c -
+          tar xzf input.tar.gz
+      - name: Prepare Android SDK and managed runtime
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager 'system-images;android-35;google_apis;x86_64' emulator 'platforms;android-36' 'build-tools;36.0.0' > "$RUNNER_TEMP/sdk.log"
+          "$ANDROID_HOME/emulator/emulator" -version | head -3
+          cd "$RUNNER_TEMP/probe"
+          git init -q dep
+          git -C dep fetch -q --depth=1 https://github.com/RevenantX/LiteNetLib.git 6263b09120399c9c5405cf28a1624b864ad97767
+          git -C dep archive FETCH_HEAD LiteNetLib | tar xf -
+          dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+          dotnet workload install android --skip-manifest-update > "$RUNNER_TEMP/runtime.log" || { tail -5 "$RUNNER_TEMP/runtime.log"; exit 1; }
+      - name: Compile isolated APK
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/probe"
+          dotnet build -c Debug -t:SignAndroidPackage -p:AndroidSdkDirectory="$ANDROID_HOME" > "$RUNNER_TEMP/build.log" 2>&1 || { grep -Eo 'error [A-Z]+[0-9]+' "$RUNNER_TEMP/build.log" | sort -u; exit 1; }
+          cp "$(find bin -name '*-Signed.apk' -print -quit)" "$RUNNER_TEMP/lab.apk"
+      - name: Boot two distinct AVDs and exercise discovery and join
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          adb start-server
+          trap 'for p in 5554 5556; do adb -s emulator-$p emu kill || true; done' EXIT
+          for p in 5554 5556; do
+            echo no | avdmanager create avd -n "lab$p" -k 'system-images;android-35;google_apis;x86_64' --device pixel_6 --force
+            emulator -avd "lab$p" -port "$p" -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 -accel on > "$RUNNER_TEMP/emu$p.log" 2>&1 &
+          done
+          declare -A ip
+          for p in 5554 5556; do
+            export ANDROID_SERIAL="emulator-$p"
+            timeout 180 adb wait-for-device || { tail -10 "$RUNNER_TEMP/emu$p.log"; exit 1; }
+            timeout 240 adb shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done'
+            test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+            adb install "$RUNNER_TEMP/lab.apk"
+            timeout 60 adb shell 'until ip -4 addr show wlan0 | grep -q "inet "; do sleep 1; done'
+            ip[$p]=$(adb shell ip -4 addr show wlan0 | awk '/inet /{split($2,a,"/");print a[1];exit}')
+            echo "$p ${ip[$p]}"
+          done
+          test "${ip[5554]}" != "${ip[5556]}"
+          result=0
+          for mode in auto manual; do
+            echo "Test $mode"
+            for p in 5554 5556; do
+              export ANDROID_SERIAL="emulator-$p"
+              adb shell am force-stop org.example.twolab
+              adb logcat -c
+              extra=()
+              if [[ "$p" = 5554 ]]; then extra=(--ez host true); elif [[ "$mode" = manual ]]; then extra=(--es manual "${ip[5554]}"); fi
+              adb shell am start -W -n org.example.twolab/.Probe --es local "${ip[$p]}" "${extra[@]}"
+              if [[ "$p" = 5554 ]]; then sleep 4; fi
+            done
+            for n in {1..60}; do
+              a=$(adb -s emulator-5554 logcat -d -s TwoLab:I)
+              b=$(adb -s emulator-5556 logcat -d -s TwoLab:I)
+              if [[ "$a$b" = *FAIL* || ( "$a" = *HOST_ACK* && "$b" = *GUEST_SNAPSHOT_OK* ) ]]; then break; fi
+              sleep 1
+            done
+            echo "$a"; echo "$b"
+            [[ "$a" = *HOST_ACK* && "$b" = *GUEST_SNAPSHOT_OK* && "$b" = *"${mode^^}_FOUND"* ]] || result=1
+          done
+          exit "$result"
