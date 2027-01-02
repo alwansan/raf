@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   native-request-gate:
-    if: ${{ github.event.before == '8f81c90db73dca33d16e72d9ca62618583612f65' && contains(github.event.head_commit.message, '[raft-private-qa43-vulkan]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
+    if: ${{ github.event.before == '85b8fca896a8d39d6e596c439c66e733eee74d6b' && contains(github.event.head_commit.message, '[raft-private-qa43-vulkan]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
