@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   native-request-gate:
-    if: ${{ github.event.before == 'ae724d260ec72959f3653178d0c9e6eba19883fb' && contains(github.event.head_commit.message, '[raft-private-unity67]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
+    if: ${{ github.event.before == 'dd5f7103ad28eea6789764a361257439e3ec12e3' && contains(github.event.head_commit.message, '[raft-private-unity67]') && !contains(github.event.head_commit.message, '[raft-device-test]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -300,7 +300,7 @@ jobs:
           set -euo pipefail
           umask 077
           printf %s "$PORT" | base64 -d > "$RUNNER_TEMP/port67.py"
-          echo "753dac7821e2dcea3c205d907719a0409919ca850046a12496a8b1198faa408a  $RUNNER_TEMP/port67.py" | sha256sum -c -
+          echo "8d1a4ee4233f054206bd9d98651e02ec05af915e8fba4041d1774cfe8263f671  $RUNNER_TEMP/port67.py" | sha256sum -c -
       - name: Authenticate private Unity 6.7 Vulkan trial inputs
         shell: bash
         run: |
