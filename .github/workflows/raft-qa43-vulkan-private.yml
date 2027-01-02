@@ -5298,6 +5298,17 @@ jobs:
           sed -i 's/a\[1:\]/a[2:]/;s/build_cpus=3 excluded_cpus=1/build_cpus=2 excluded_cpus=2/;s/exec "\$real" run "--memory-swap/exec "$real" run --cpu-shares=512 "--memory-swap/' "$wrapper"
           grep -Fq 'a[2:])) if a==[0,1,2,3]' "$wrapper"
           grep -Fq 'run --cpu-shares=512 "--memory-swap' "$wrapper"
+          # Keep the daemon and runner responsive during bulk asset import.
+          sed -i 's/--cpu-shares=512 /--cpu-shares=512 --memory-reservation=11g --oom-score-adj=400 /' "$wrapper"
+          python3 - "$wrapper" <<'PY'
+          import sys,pathlib
+          f=pathlib.Path(sys.argv[1])
+          s=f.read_text()
+          line,=[l for l in s.splitlines() if 'exec "$real" run --cpu-shares' in l]
+          # Keep exec and the original exit code. Filter both output streams.
+          dest=" > >(awk '/^Start importing Assets\\// {if (++n%1000==0) {print \"QA43 import count\",n; fflush()} next} {print; fflush()}') 2>&1"
+          f.write_text(s.replace(line,line+dest))
+          PY
           bash -n "$wrapper"
           free -m
           df -h / /mnt
@@ -5331,7 +5342,7 @@ jobs:
           dockerMemoryLimit: 13g
           # The native B04 check already requires Linear before import. Select the
           # same ASTC subtarget as AndroidNativeBuild before the first PNG pass.
-          customParameters: -job-worker-count 1 -raftPackageLayout split -raftTextureProfile fidelity ${{ '-setDefaultPlatformTextureFormat astc -raftPrivatePlayerAstc 1' || '' }} ${{ contains(github.event.head_commit.message, '[raft-screen-shadows]') && '-raftScreenShadows 1' || '' }}
+          customParameters: -job-worker-count 1 -maxImportWorkerCount 1 -desiredImportWorkerCount 1 -raftPackageLayout split -raftTextureProfile fidelity ${{ '-setDefaultPlatformTextureFormat astc -raftPrivatePlayerAstc 1' || '' }} ${{ contains(github.event.head_commit.message, '[raft-screen-shadows]') && '-raftScreenShadows 1' || '' }}
           buildMethod: ${{ contains(github.event.head_commit.message, '[raft-fidelity]') && 'RaftLandscape.Build' || ((github.event_name == 'workflow_dispatch' && true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[raft-native-build]'))) && 'RaftAndroid.Editor.AndroidNativeBuild.Build' || 'RaftAndroid.Editor.AndroidNativeBuild.ValidateSdkBindings' }}
           androidExportType: androidPackage
           buildName: RaftAndroidExperimental

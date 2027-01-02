@@ -1,5 +1,5 @@
 {
-  "request_id": "qa43-vulkan-38a1eac251f9",
-  "requested_from_sha": "8f81c90db73dca33d16e72d9ca62618583612f65",
+  "request_id": "qa43-vulkan-38a1eac251f9-r2",
+  "requested_from_sha": "84d32e8f1d64f3aadb7fecd77488de76c6ca4b09",
   "reason": "QA43 vulkan private Android phone trial; owner review only."
 }
